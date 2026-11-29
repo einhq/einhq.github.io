@@ -21,7 +21,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Core
 
-[All 240 in full](commands-core.md).
+[All 239 in full](commands-core.md).
 
 | Command | What it does |
 | --- | --- |
@@ -110,7 +110,6 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [host-metrics](commands-core.md#host-metrics) | The machine's CPU and memory, this container's share of each, and event-loop lag now, with their recent history from metrics-sampler. |
 | [http-server](commands-core.md#http-server) | Start an HTTP server. |
 | [info](commands-core.md#info) | Display node ID and type. |
-| [invitation](commands-core.md#invitation) | Make, list and turn off invitations: tokens that open stream and socket nodes over a WebSocket to someone with no account here. |
 | [jq](commands-core.md#jq) | Lightweight JSON processor. |
 | [label](commands-core.md#label) | Manage labels/tags (add, remove, list, prune) |
 | [labels](commands-core.md#labels) | List labels (all, or of a node); search --tag <label> finds what carries one. |
@@ -508,15 +507,16 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Games
 
-[All 8 in full](../games/commands.md).
+[All 9 in full](../games/commands.md).
 
 | Command | What it does |
 | --- | --- |
+| [games-fetch](../games/commands.md#games-fetch) | Fetch a free game a game module offers into the module's folder, as Download on the Games page does: its release is fetched, checked against its SHA-256 and, a zip, unpacked, and what the module keeps of it moved into place, where nothing is already, readable by everyone when the offer is public; a game whose module fetches it itself is fetched with the module's own command. |
 | [games-folders](../games/commands.md#games-folders) | Keep each game module's folder out of the media work, so the pictures in it are not taken for the family's photos: give it an empty processing attribute. The games-folders pipeline does it for a game module's folder as it is made. |
-| [games-host](../games/commands.md#games-host) | Host a game that others here join, or guests from another EiN with games-invite: its module's service runs it until you stop it with games-stop or nobody has played for five minutes. |
-| [games-invite](../games/commands.md#games-invite) | Invite someone on another EiN into a hosted game: an invitation that connects whoever has its link to the game's socket, played with their own EiN's copy of the game. |
+| [games-host](../games/commands.md#games-host) | Host a game that others here join, and whoever holds a share link to the game made with --sockets: its module's service runs it until you stop it with games-stop or nobody has played for five minutes. |
 | [games-join](../games/commands.md#games-join) | The way into a hosted game: its socket node, which a player's page connects to and carries the game's datagrams both ways over, and the address the game connects to. |
 | [games-list](../games/commands.md#games-list) | List the game modules installed and their games: each module's drop-in in /etc/games.d, and the games its list command answers, run as the caller. |
+| [games-of](../games/commands.md#games-of) | List one game module's games as its list command answers them, run as the caller, all it says of each kept: what its page plays them with. With a path, only the game there, as someone who opened a share link to it reads it, once the path is a game's in the module's folder. |
 | [games-relay](../games/commands.md#games-relay) | Run the games hosted of every game module whose players play peer to peer, passing each player's datagrams to the others; no game runs on the server (the games-relay service) |
 | [games-servers](../games/commands.md#games-servers) | List the games people host, of every game module or of one, with who plays in each. |
 | [games-stop](../games/commands.md#games-stop) | Stop a hosted game, which drops everyone in it; the one who hosted it or an administrator may. |

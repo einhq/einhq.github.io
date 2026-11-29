@@ -2,7 +2,7 @@
 
 # Node types
 
-Every node has a type, which decides what it holds and how it behaves. These are the 35 types of an EiN with all its modules. [Nodes and node types](../concepts/nodes.md) explains what a node is.
+Every node has a type, which decides what it holds and how it behaves. These are the 34 types of an EiN with all its modules. [Nodes and node types](../concepts/nodes.md) explains what a node is.
 
 ## Content
 
@@ -45,7 +45,6 @@ How EiN runs: its commands, logs, queues and the other parts of the system that 
 | `device-app` App pairing | The EiN app's pairing with a phone: a one-time pairing code waiting for the app and the token the app was given, each kept as its SHA-256, in the phone's child .app, readable by the administrator alone. `device-app` pairs the app and takes it away. |  | Core |
 | `device-key` Device key | The key a device carries to write to /file/dev/<device> without signing in, as a phone posting its position does: the device's child .key, readable by the administrator alone. `device-key` makes, shows and takes it away. |  | Core |
 | `embedding` Embedding | A numeric fingerprint of an image, a face or a text, kept for similarity search: what finds photos by what they show and faces of the same person. |  | Core |
-| `invitation` Invitation | A token that opens stream nodes over a WebSocket, each to read or to write, and socket nodes to connect to, to someone with no account here, from a page of any address, as the account that made it; under /var/invitations, keeping only the token's hash, with when it expires and how often it was used. `invitation` makes, lists and turns them off. |  | Core |
 | `log` Log | An append-only record of entries kept for a retention period, such as the system log under /var/logs. A device's readings and events are logs under it, one an endpoint. |  | Core |
 | `null` Null | /dev/null: reading it gives nothing and what is written to it is thrown away, for output nobody wants. |  | Core |
 | `pool` Pool | Background jobs waiting for a worker with the right resources, under /var/pools. `pool stat` shows what is waiting. |  | Core |

@@ -628,7 +628,7 @@ board.onclose = (event) => {
   nobody listens the socket is closed with 4503.
 - **`accept`** answers each connection in turn, and `undefined` once the listener is closed or the
   node removed. A connection's `peer` says who opened it: the account's `uid` and `gid`, and the
-  `invitation` it came through (below).
+  share `link` it came through (below).
 - **Messages** are binary, at most 8 MiB each, and arrive whole, each `send` one message and each
   `read` one message when its size holds it. What a page sends before the service accepts it waits
   in its connection.
@@ -672,8 +672,8 @@ moves.onmessage = (event) => show(new Uint8Array(event.data));
 
 Who may open either is decided as for any `/file/` address: as the account signed in, with the
 node's own permissions, and only from EiN's own pages; a page from any other address cannot use the
-sign-in. A file ticket (`?ticket=`) reads a stream instead, and never writes, and an invitation
-(`?invite=`) opens its own nodes from a page at any address (below). `nodeSocketUrl(path, mode)`
+sign-in. A file ticket (`?ticket=`) reads a stream instead, and never writes, and a share link's
+visitor connects to the sockets under what the link opens (below). `nodeSocketUrl(path, mode)`
 gives a socket's address without opening it. Any other node type is refused.
 
 What could not open, and how a socket ended, is in its close code, with a reason a page can show.
@@ -689,52 +689,37 @@ All of them are in `NODE_SOCKET_CLOSE`:
 | 4001 | `behind`            | The reader, or one end of a connection, fell more than 8 MiB behind                            |
 | 4400 | `badRequest`        | No `mode`, a mode the node does not open with, or a node that is neither a stream nor a socket |
 | 4401 | `signIn`            | Not signed in, where visitors may not browse                                                   |
-| 4403 | `forbidden`         | The account may not open the node in that mode, or the ticket or invitation does not open it   |
+| 4403 | `forbidden`         | The account may not open the node in that mode, or the ticket does not open it                 |
 | 4404 | `notFound`          | Nothing at the path                                                                            |
 | 4409 | `conflict`          | The stream has a writer already                                                                |
-| 4410 | `gone`              | The node was removed under its writer, or the invitation expired or was turned off             |
+| 4410 | `gone`              | The node was removed under its writer, or the share link expired or was turned off             |
 | 4503 | `unavailable`       | Nobody listens on the socket, or too many connections wait for its listener                    |
 
 ### Someone with no account here
 
-Someone without an account here, or a page served by another EiN, takes part through an
-[invitation](../admin/permissions.md#invitations): a token that opens the nodes it names, a socket to
-connect to or a stream to read or to write, as the account that made it, until it expires or is
-turned off. The service makes one when someone is invited, and hands its link to whoever invites
-them:
+Someone without an account here takes part through a share link made with `--sockets`
+([Visitors and share links](../admin/permissions.md#visitors-and-share-links)): whoever holds it
+reads what it opens, and connects to the socket nodes under it, a socket made since included, as
+the account that made the link, until it expires or is turned off. Keep a module's sockets under the
+node its link opens, as the games keep each game's servers in the game's folder, and give the link
+the page that shows it:
 
 ```bash
-# in the service: someone from elsewhere is invited to the board
-invitation create --connect /tmp/recipes/board
-# /__invite/Xq3…  opens rw /tmp/recipes/board until …
+# in EiN's terminal, as someone who may change the board's folder
+share-link create /groups/family/board --page /board --sockets
+# /s/Xq3…  opens /groups/family/board at /board, its sockets to connect to until …
 ```
 
-It works for 24 hours unless `--expires` says otherwise. With `JSON_OUTPUT=1` in front it answers
-the token, the link and the nodes as JSON. Either way it gives the token once: only a hash of it is
-kept. Put the server's own address in front of the link, `https://ein.example/__invite/Xq3…`, and
-send that. A page that is handed it, on this EiN or another, asks the link what it opens and opens
-each node with the token instead of a sign-in:
-
-```tsx
-import { fetchInvitation, openNodeSocket } from '@ein/ui/lib';
-
-const invitation = await fetchInvitation(link);
-const sockets = invitation.nodes.map((node) => openNodeSocket(node.path, node.mode, { origin: invitation.origin, invite: invitation.token }));
-```
-
-`fetchInvitation` reads `GET <origin>/__invite/<token>`, which answers a page at any address with the
-nodes and the expiry, `{ "nodes": [{ "path": …, "mode": "rw" }], "expires": "2026-…Z" }`, or `404`
-once the invitation opens nothing; `parseInvitationLink` splits a link into its EiN and token without
-asking. The socket is `wss://ein.example/file/<path>?mode=<mode>&invite=<token>`: on it EiN reads no
-cookie and does not ask which page it came from, and opens only the invitation's nodes, each in its
-own mode. A connection made with it is its maker's, and its `peer.invitation` is the invitation's
-id, so the service can tell a guest from the maker. When the invitation expires or is turned off,
-its sockets close with 4410.
+A page makes the same link with `ShareButton` from `@ein/ui/components`, given
+`link={{ page, sockets: true }}`. The visitor's page connects with `openNodeSocket(path, 'rw')`, as
+anyone's does; a connection through the link is its maker's, and its `peer.link` is the link's id,
+so the service can tell a visitor from the maker. When the link expires or is turned off, its
+sockets close with 4410.
 
 `openNodeSocket`, `nodeSocketUrl` and `NODE_SOCKET_CLOSE` came with core's module contract 0.15.71;
-invitations, `fetchInvitation`, `parseInvitationLink` and `openNodeSocket`'s `origin` and `invite`
-with 0.15.73; and socket nodes, `isSocketListener`, `isSocketConnection` and `rw` with 0.15.74: give
-a module that uses them `"coreApi": "^0.15.74"`.
+socket nodes, `isSocketListener`, `isSocketConnection` and `rw` with 0.15.74; and share links'
+`--page` and `--sockets`, `peer.link` and `ShareButton`'s `link` with 0.15.79: give a module that
+uses them `"coreApi": "^0.15.79"`.
 
 ## React to changes with pipelines
 
@@ -899,6 +884,18 @@ module:
   "list": "rover-list",
   "fetch": "rover-fetch",
   "folder": "/groups/users/rover",
+  "offers": [
+    {
+      "id": "demo",
+      "title": "Star Rover (demo)",
+      "about": "The first three levels, free to play and pass on.",
+      "download": 8990046,
+      "url": "https://example.com/rover/rover-demo.zip",
+      "sha256": "f6db68de2a4b7dd8b250e2d8ab1c9a83ea321fabd2bb63c4c0dd5fed6f69e61a",
+      "keep": [{ "from": "ROVER/DATA0.PAK", "to": "demo/data0.pak" }, { "from": "ROVER/LICENSE.TXT", "to": "demo/license.txt" }]
+    },
+    { "id": "classic", "title": "Star Rover (classic)", "about": "The 1996 release.", "download": 2898794, "keep": [{ "to": "classic/data0.pak" }] }
+  ],
   "drops": [
     { "place": "own-folder", "label": "a Star Rover game", "name": "\\.rvr$", "magic": [{ "at": 0, "text": "RVR1" }] },
     { "place": "module", "label": "Star Rover's game data", "contains": "rover.dat" },
@@ -920,10 +917,29 @@ module:
 | `icon`        | A [Tabler](https://tabler.io/icons) icon name, or a picture's path in EiN's tree; a card without a cover stands with it                                                                                                                       |
 | `route`       | Where its games are played: a game's page is `<route>/<id>`, which the module's `mod.json` routes. A path, without a query or a `/` at its end                                                                                                |
 | `list`        | The command that lists its games, run as the person looking ([The list command](#the-list-command))                                                                                                                                           |
-| `fetch`       | The command that fetches an offered game, given its id; only an administrator is offered it, since it downloads. Without it, offered games are shown and cannot be fetched                                                                    |
+| `fetch`       | The command that fetches an offered game that has no `url`, given its id, for a release `games-fetch` cannot unpack itself; only an administrator is offered it, since it downloads                                                           |
+| `offers`      | The free games it offers, which **Download** fetches with `games-fetch` ([Free games](#free-games))                                                                                                                                           |
 | `folder`      | Where its games are, an absolute path, such as a folder in the household's shared home; a dropped thing placed `module` or `own-folder` goes into it. Games keeps it out of the media work as it is made in `/groups/users` (`games-folders`) |
 | `drops`       | The rules it recognises dropped files by ([Dropped files](#dropped-files))                                                                                                                                                                    |
 | `multiplayer` | How its games are played together, when they are ([Playing together](#playing-together))                                                                                                                                                      |
+
+#### Free games
+
+An offer says what the Games page shows of a game not there yet, `title`, `about` and the bytes it
+downloads (`download`), with `family` when the module has several engines; and, for `games-fetch`
+to fetch it, the release's `url` (https) and its `sha256`, and what of it is kept (`keep`): each a
+file or a folder by its path in the module's folder (`to`) and, from a zip, its path in the zip
+(`from`), or, with one `to` alone, the release itself, whole. **Download**, an administrator's,
+runs `games-fetch <module> <id>`: it fetches the release into a hidden folder of the module's
+folder, checks its SHA-256, unpacks a zip there, and moves each kept path into place, unless one is
+there already, someone's upload say; then it removes the hidden folder. With `"public": true` what
+is kept is readable by everyone, and the folders it is in, for something every game plays on that a
+share link's visitor reads beside the game. An offer without `url` is fetched by the module's own
+`fetch` command, given its id, for a release that is no zip.
+
+The module's list command answers its offers too, each while the first of its `keep` is not in its
+folder: `offeredGames(cmd, module)` from `@games/offers` reads them from the drop-in and answers
+those not there yet as offered entries.
 
 A drop-in with one wrong part is wrong as a whole: `games-list` leaves the module out and says why
 among its problems, which the Games page shows its administrator.
@@ -955,26 +971,31 @@ rover/
 
 `games-list` runs every module's `list` command as the caller, with `JSON_OUTPUT=1` in front, and
 reads its answer as a list of `GameEntry`, one for each game, installed or offered. The answer may
-hold more of a game, what the module's own page needs to start it; Games reads only these:
+hold more of a game, what the module's own page needs to start it: the game's page and the card
+read the module's games with `games-of <module>`, which answers them whole, each the adapter's
+game. Given a path, `games-of` runs the list command with it, for someone who opened a share link
+to the game, who reads that game and nothing else of the module's folder: the list command answers
+only the game there. `games-of` gives it only a path below the module's `folder` with no hidden
+part, and answers none for any other. Every game with a `path` can be shared. Games reads only these:
 
-| Field         | What it is                                                                                                                                                                                           |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `id`          | Which game it is in the module, the last part of its page's route; unique in the module. Required                                                                                                    |
-| `title`       | Its name on its card and its page. Required                                                                                                                                                          |
-| `state`       | `installed`, here and playable, or `offered`, free to fetch with `fetch`. Required                                                                                                                   |
-| `detail`      | A line under an installed game's title: what it is, how large                                                                                                                                        |
-| `description` | What the game is, a sentence or two, shown under its title on its page; for the games the module knows                                                                                               |
-| `about`       | What an offered game is                                                                                                                                                                              |
-| `download`    | The bytes fetching an offered game downloads                                                                                                                                                         |
-| `size`        | An installed game's bytes                                                                                                                                                                            |
-| `cover`       | Its picture, at the game's own shape: a path in EiN's tree, or a `data:` URL                                                                                                                         |
-| `coverPath`   | An installed game: where a picture of it taken on its page goes, a PNG in EiN's tree that the module reads `cover` from from then on; without it the page does not offer **Use this frame as cover** |
-| `path`        | An installed game's folder or file. **Delete game** removes it, and a dropped file placed `game` goes into it; without it neither is offered                                                         |
-| `family`      | What plays it, when the module has more than one engine (`rover`, `rover2`): drop rules name families, and an invitation is played with a game of its own                                            |
-| `maps`        | An installed game's maps by name (`level1`, `arena3`): what it is hosted on, and started on                                                                                                          |
-| `mapTitles`   | The titles the game itself shows for its `maps`, by name (`e1m1`: `The Slipgate Complex`), which **Play on a map** lists and filters by                                                              |
-| `hostable`    | Whether it can be hosted for others to join: the module plays together, and the game has maps                                                                                                        |
-| `sealed`      | A game that reads nothing but its own files, as a shareware episode does: dropped files are never put into it                                                                                        |
+| Field         | What it is                                                                                                                                                                                                     |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`          | Which game it is in the module, the last part of its page's route; unique in the module. Required                                                                                                              |
+| `title`       | Its name on its card and its page. Required                                                                                                                                                                    |
+| `state`       | `installed`, here and playable, or `offered`, one of the drop-in's `offers` not there yet. Required                                                                                                            |
+| `detail`      | A line under an installed game's title: what it is, how large                                                                                                                                                  |
+| `description` | What the game is, a sentence or two, shown under its title on its page; for the games the module knows                                                                                                         |
+| `about`       | What an offered game is                                                                                                                                                                                        |
+| `download`    | The bytes fetching an offered game downloads                                                                                                                                                                   |
+| `size`        | An installed game's bytes                                                                                                                                                                                      |
+| `cover`       | Its picture, at the game's own shape: a path in EiN's tree, or a `data:` URL                                                                                                                                   |
+| `coverPath`   | An installed game: where a picture of it taken on its page goes, a PNG in EiN's tree that the module reads `cover` from from then on; without it the page does not offer **Use this frame as cover**           |
+| `path`        | An installed game's folder or file. **Delete game** removes it, and a dropped file placed `game` goes into it, and when it was made is when the game was added, for **Newest added**; without it none of these |
+| `family`      | What plays it, when the module has more than one engine (`rover`, `rover2`): drop rules name families                                                                                                          |
+| `maps`        | An installed game's maps by name (`level1`, `arena3`): what it is hosted on, and started on                                                                                                                    |
+| `mapTitles`   | The titles the game itself shows for its `maps`, by name (`e1m1`: `The Slipgate Complex`), which **Play on a map** lists and filters by                                                                        |
+| `hostable`    | Whether it can be hosted for others to join: the module plays together, and the game has maps                                                                                                                  |
+| `sealed`      | A game that reads nothing but its own files, as a shareware episode does: dropped files are never put into it                                                                                                  |
 
 ```json
 [
@@ -1061,7 +1082,6 @@ the card drive:
 ```ts
 import type { GameAdapter } from '@games/adapter';
 import type { GameEntry } from '@games/api';
-import { execCommand } from '@ein/ui/signals';
 import { startRover } from './engine.ts';
 
 /** A game as rover-list answers it, with what the engine needs to start it. */
@@ -1070,7 +1090,6 @@ export type RoverGame = GameEntry & { data: string[] };
 export const adapter: GameAdapter<RoverGame> = {
   module: 'rover',
   title: 'Star Rover',
-  list: () => execCommand<RoverGame[]>('rover-list'),
   start: startRover,
   help: 'The mouse steers and fires, W A S D move, Space jumps, Escape opens the menu.',
   pointer: true,
@@ -1083,14 +1102,15 @@ export const adapter: GameAdapter<RoverGame> = {
 | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `module`      | The module's name, as its drop-in's folder in `/etc/games.d` is named                                                                                                                                                                                |
 | `title`       | What the page says before it knows the game                                                                                                                                                                                                          |
-| `list()`      | The module's games, with all `start` needs: its list command's answer                                                                                                                                                                                |
 | `start()`     | Load the engine and the game's files, and start it; answers a `RunningGame`                                                                                                                                                                          |
 | `help`        | The line under the game's description: how the game is played. Left out while the header shows the keys' panel                                                                                                                                       |
 | `keys`        | The game's controller drawn with the player's keys on it (`GameKeys`), which the page shows where a keyboard plays: below. None for a game whose keys `help` says                                                                                    |
+| `touch`       | The game's controls on a touch screen (`GameTouch`), drawn beside the game where a touch screen plays it on its side: below. None for a game that needs a keyboard, or that a tap plays as a click                                                   |
 | `pointer`     | Whether the game is played with the mouse: a click on it then hands it the mouse (the browser's pointer lock), and fullscreen does too                                                                                                               |
 | `kept`        | The player's files the game keeps, by their paths in the player's saves folder: those `pattern` matches, found `depth` folders deep; those `shared` matches too are kept once for every game of the module. None for a game that keeps nothing       |
 | `startsOnMap` | Whether a game can start on one of its `maps`, which the page then offers as **Play on a map**                                                                                                                                                       |
 | `frame`       | The shape the game is always shown at, whatever size it draws at: 640 by 480 for an engine drawing 320 by 200 for a 4:3 screen. Without it the shape is each frame's own, starting at 640 by 480, so a wider video mode the player picks shows wider |
+| `dialogs`     | The module's dialogs of its own for a game (`GameDialog`), an entry each in the game page's **⋮**: below                                                                                                                                             |
 
 A game played on a controller, such as a console's pad, can have the page draw it, with the
 player's key on each button, and let the player change them. `keys` is a `GameKeys`:
@@ -1103,51 +1123,151 @@ keys: {
 },
 ```
 
-| Member      | What it is for                                                                                                                                                                                                                              |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Pad`       | A component, `{ game, editable }`: the game's controller with the player's keys on it. In the header `editable` is false, to look at; in the **Keys** dialog it is true, where a click on a button and then a key gives the button that key |
-| `has(game)` | Whether the game has a controller to draw; every game when left out                                                                                                                                                                         |
-| `shortcuts` | The module's keys of its own beside the controller's, a row each: the key, a [Tabler icon](https://tabler.io/icons)'s name and what it does                                                                                                 |
+| Member      | What it is for                                                                                                                                                                                                                                                                                                                |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Pad`       | A component, `{ game, editable, kept }`: the game's controller with the player's keys on it, read from `kept`, the player's kept files of the game (`KeptFiles`, below). In the header `editable` is false, to look at; in the **Keys** dialog it is true, where a click on a button and then a key gives the button that key |
+| `has(game)` | Whether the game has a controller to draw; every game when left out                                                                                                                                                                                                                                                           |
+| `shortcuts` | The module's keys of its own beside the controller's, a row each: the key, a [Tabler icon](https://tabler.io/icons)'s name and what it does                                                                                                                                                                                   |
+
+The games kit draws a controller for the module. `@games/keyboard` has the drawing, 320 by 124
+(`PadDrawing`, with what goes under it as `below`), its key caps (`KeyCap`: a label, the name under
+it, a tooltip, dim or lit while it waits for its new key), names (`PadName`), and the mouse
+(`MouseDrawing`: its buttons, its wheel, its middle click and lines under it). For keys that change
+in the **Keys** dialog, `useKeyPicker(onKey, takes)` keeps the piece picked: the next key pressed
+goes to `onKey` with it, unless `takes` refuses it, and Escape or a click elsewhere lets go;
+`pickProps` makes a piece of the module's own drawing one to pick, and `PickerLine` is the line
+under it with **Reset**. `PadNote` is the line for keys changed in the game's own menu.
+`@games/key-names` names a `KeyboardEvent.code` for a cap (`keyLabel`: `W`, `↑`, `Ctrl`) and a
+tooltip (`keyName`: `up arrow`, `right Shift`), and `typedCharacter(code, shift)` is the character
+it types on a US keyboard, for a game whose fields are typed into.
 
 On a computer with a mouse, a header at least 1100 pixels wide shows the controller at its top right, above its buttons,
 on a dark panel, then the `shortcuts` and the page's own <kbd>F11</kbd> **Fullscreen**, whose row
 is the fullscreen button; the header's fullscreen button and the help line's sentence on
 <kbd>F11</kbd> are left out then. **Keys** under **⋮** opens the dialog wherever the module draws a
-controller and a keyboard plays. Which keys the player has, and where they are kept, is the
-module's: a file in the player's module folder, `~/.rover/keys.json`, has them on every computer.
+controller and a keyboard plays. The player's keys are in a file the game keeps ([Saves](#saves)),
+its settings say: `kept` is the files the page has of the game now, read as the page shows the
+game and again whenever the game writes one, so the drawing follows a key changed in the game's own
+menu.
+
+| `KeptFiles`         | What it is for                                                                                                                                                                                           |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `read`              | Whether the files are read; until then every file is `undefined`                                                                                                                                         |
+| `file(name)`        | The file at `name`, its path in the saves folder as `kept` matches it: its bytes, or `null` when the player has none                                                                                     |
+| `text(name)`        | The same file as text                                                                                                                                                                                    |
+| `write(name, data)` | Keep `data`, bytes or text, as the file `name`: written after whatever the game wrote before it, and handed to the game running (`RunningGame.changed`). Without an account it lasts as long as the page |
+
+A game played with a pad can be played on a phone or a tablet too. `touch` is a `GameTouch`, the
+controls the page draws left and right of the game, each pressing a key the game takes through
+`RunningGame.key`, as long as a finger is on it:
+
+```ts
+touch: {
+  has: (game) => game.pad !== undefined,
+  controls: (game, kept) => ({
+    left: [{ kind: 'dpad', id: 'dpad', x: 50, y: 96, size: 84, keys: { up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight' } }],
+    right: [
+      { kind: 'button', id: 'b', x: 30, y: 110, size: 36, key: 'KeyZ', label: 'B', color: '#c8342e' },
+      { kind: 'button', id: 'a', x: 72, y: 86, size: 36, key: 'KeyX', label: 'A', color: '#c8342e' },
+      { kind: 'button', id: 'start', x: 50, y: 160, size: 36, key: 'Enter', label: 'Start', shape: 'pill' },
+    ],
+  }),
+},
+```
+
+| Member                 | What it is for                                                                                                           |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `has(game)`            | Whether the game has touch controls; every game when left out                                                            |
+| `controls(game, kept)` | The controls, `left` and `right` of the game, pressing the player's own keys as their kept files (`KeptFiles`) have them |
+| `look`                 | For a game that looks with the mouse: how far a finger dragged over the game moves it (`RunningGame.mouse`), per pixel   |
+
+Each side is 100 wide and 200 high, drawn as large as fits beside the game, and a control is placed
+by its centre, `x` and `y`, and `size` across; a control placed past the side's edge towards the
+middle stands over the game, each side reaching to the middle of the frame. A `dpad` is a round
+joystick, its knob following the finger: it presses the key of each direction a finger points it
+in from its middle, two at a diagonal, and keeps the finger put down on it until it is lifted. With
+`turn`, for a game that turns with the mouse, its left and right move the mouse instead of pressing
+keys: nothing in its middle, then faster the further out the finger is, up to `turn` a second at its
+rim, so a thumb aims finely near the middle; a games page without `turn` presses the keys. With
+`center`, a key and a label, a quick tap that stays in its middle presses that key, the label drawn
+in its knob. A `slider`, for a game that looks with the mouse, stands upright, `size` high: a finger
+on it looks up and down by the mouse, slowly near its middle and up to `look` a second at its ends,
+and its knob goes back to the middle as the finger lets go; slid a little aside from where it was
+put down, the finger also holds its `keys.left` or `keys.right`, named by its `labels`, as Jump and
+Fire; with `center`, letting go presses that key, the game's key that levels the view. A `button`
+with `toggle` holds its key down from one tap to the next, as running on and off. A `button`
+presses its `key`, shows its `label`, and is round, or a `pill` as a console's Start is, in its
+`color` when given. A finger slid onto another button presses that one, and one between two close
+buttons presses both. With `look`, a finger dragged over the game, between the two sides, moves the
+mouse `look` for each pixel it moves, which turns and looks in a shooter; a tap there is no click.
+Every game, with `touch` or without, is shown fullscreen in landscape on a touch screen: Play does
+it, turning the screen to landscape does too, and Back or holding the phone upright pauses it ([Play on a phone or a tablet](../games/index.md#play-on-a-phone-or-a-tablet)).
+
+A control's `id` names it whatever key it presses, the same for every game of the module, and is
+what a game's layout changes it by: the players lay out each game's controls for everyone who plays
+it ([Lay out a game's controls](../games/index.md#lay-out-a-games-controls)), and the page keeps the
+layout in the game itself, `<game>/.touch.json`, as each control's changes by its id:
+
+```json
+{ "select": { "hidden": true }, "b": { "label": "Jump" }, "a": { "y": 40, "size": 44 } }
+```
+
+A control can be `hidden`, put on the other `side`, at another `x` and `y` (past the side, over the
+game, too), of another `size`, and a button given another `label`. A control without an `id` stays as the module draws it. `controls`
+may give a game fewer controls than its console has, as for a game its file says needs fewer
+buttons; the layout's changes to a control the module no longer gives are left aside.
+
+What a module has for a game beyond playing it, its add-ons to fetch say, goes in a dialog of its
+own, which an entry of the game page's **⋮** opens. `dialogs` is a list of `GameDialog`:
+
+```ts
+dialogs: [{ label: 'Packs', icon: 'package', has: (game) => game.packs !== undefined, Dialog: RoverPacks }],
+```
+
+| Member      | What it is for                                                                                               |
+| ----------- | ------------------------------------------------------------------------------------------------------------ |
+| `label`     | The entry's text in **⋮**                                                                                    |
+| `icon`      | A [Tabler icon](https://tabler.io/icons)'s name, beside it                                                   |
+| `has(game)` | Whether the game has the dialog; every game when left out                                                    |
+| `Dialog`    | A component, `{ game, opened, onClose }`: the dialog the entry opens, which shows and does what the module's |
 
 `start` is given `StartOptions`:
 
-| Option   | What it is                                                                                                                                                                                                                     |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `game`   | The entry, as `list` answered it                                                                                                                                                                                               |
-| `sound`  | The game's sound on Web Audio, opened in the click on **Play**: `effects(render)` pulls the samples the engine mixes, `music(folder, tracks)` plays a track's file, and an engine's own nodes go to `output`. None on the card |
-| `log`    | Where the game's printed lines go, one at a time; the last few are shown when it fails                                                                                                                                         |
-| `kept`   | The player's kept files, each its path in the saves folder and its bytes, for the game to read as it starts                                                                                                                    |
-| `onKeep` | Call it with each file the game writes that is to be kept, a save or its settings; with `folder`, a save slot's folder whose files replace all it had. None without an account                                                 |
-| `name`   | The player's account's name, to play under when they have none of their own in the game                                                                                                                                        |
-| `map`    | The map to start on, with `startsOnMap`                                                                                                                                                                                        |
-| `online` | A hosted game to play in: `network`, the `Network` to it, and `address`, what the engine connects to ([Playing together](#playing-together))                                                                                   |
-| `demo`   | Play the game's own demos, as it does when nobody plays, for the card                                                                                                                                                          |
+| Option       | What it is                                                                                                                                                                                                                                           |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `game`       | The entry, as `list` answered it                                                                                                                                                                                                                     |
+| `sound`      | The game's sound on Web Audio, opened in the click on **Play**: `effects(render)` pulls the samples the engine mixes, `music(folder, tracks)` plays a track's file, and an engine's own nodes go to `output`. None on the card                       |
+| `log`        | Where the game's printed lines go, one at a time; the last few are shown when it fails                                                                                                                                                               |
+| `kept`       | The player's kept files, each its path in the saves folder and its bytes, for the game to read as it starts                                                                                                                                          |
+| `onKeep`     | Call it with each file the game writes that is to be kept, a save or its settings; with `folder`, a save slot's folder whose files replace all it had. Without an account what it is given lasts as long as the page                                 |
+| `onProgress` | Call it with what the game is doing while it starts, `{ label, fraction, fetched }` (what it does, how far it has come from 0 to 1, and the bytes it fetched from EiN): the page keeps its spinner until the game's first frame, with these under it |
+| `onStatus`   | A line the game says of itself while it runs, which the page shows in the header's line beside the hosted game's: who plays which controller, say; empty takes it back                                                                               |
+| `name`       | The player's account's name, to play under when they have none of their own in the game                                                                                                                                                              |
+| `map`        | The map to start on, with `startsOnMap`                                                                                                                                                                                                              |
+| `online`     | A hosted game to play in: `network`, the `Network` to it, `address`, what the engine connects to, and `server`, the hosted game's `ServerInfo`, its map and mode among the rest ([Playing together](#playing-together))                              |
+| `lobby`      | For a module whose players are relayed: the games hosted of the game, which its own menus join and leave while it runs ([Through the relay](#through-the-relay))                                                                                     |
+| `demo`       | Play the game's own demos, as it does when nobody plays, for the card                                                                                                                                                                                |
 
 The page runs the `RunningGame` it answers:
 
-| Member                              | What it is for                                                                                                                                                                                                                                                                                       |
-| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `step()`                            | Run the game on, once each animation frame, which stop while the page is hidden. Throws when the game ends: what `quitted()` recognises when the player chose Quit, anything else when it failed                                                                                                     |
-| `frames()`                          | How many frames the game has drawn; a new number is a new frame to show                                                                                                                                                                                                                              |
-| `width()`, `height()`               | The frame's size, which the game's video options may change                                                                                                                                                                                                                                          |
-| `draw(image)`                       | Copy the current frame into `image`, an `ImageData` of that size. A game gives `draw` or `paint`, not both: `draw` when its frame is pixels it can copy at once                                                                                                                                      |
-| `paint(context)`                    | Draw the current frame onto `context`, a `CanvasRenderingContext2D` whose canvas the page has made that size, for a game that has its frame as something drawable: an `ImageBitmap` from a worker's `OffscreenCanvas`, or a canvas of its own                                                        |
-| `key(pressed, code)`                | A key (`KeyboardEvent.code`) went down or up; answers whether the game takes it, which the page then keeps from EiN                                                                                                                                                                                  |
-| `button(pressed, button)`           | A mouse button went down or up while the game has the mouse; answers whether it takes it                                                                                                                                                                                                             |
-| `mouse(dx, dy)`                     | The mouse moved while the game has it                                                                                                                                                                                                                                                                |
-| `wheel(up)`                         | The wheel turned while the game has the mouse                                                                                                                                                                                                                                                        |
-| `keep()`                            | Write the player's settings now, as the game does on Quit: the page is closing, or stops the game                                                                                                                                                                                                    |
-| `disconnect()`                      | Leave the hosted game, telling its server                                                                                                                                                                                                                                                            |
-| `stop()`                            | The page or card is done with the game: it was stopped, it ended, Quit included, or another game took its place. Called once, after `keep()` and `disconnect()`, but not when the tab closes, since the browser may bring the page back. Optional: `startWorkerGame`'s ends the engine's worker then |
-| `menu()`                            | Whether a menu of the game's or its console is up, which the player works without the mouse. Optional: with it, the game has the mouse on the page only while none is up, and the browser's own **Escape** opens its menu                                                                            |
-| `fullscreen()`, `setFullscreen(on)` | Whether the game is to be shown fullscreen, as its own video menu sets it. Optional: the page follows it, and sets it for **F11**, its button, or the browser leaving fullscreen itself. Without them the page keeps its own                                                                         |
+| Member                              | What it is for                                                                                                                                                                                                                                                                                                                                                                                    |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `step()`                            | Run the game on, once each animation frame, which stop while the page is hidden. Throws when the game ends: what `quitted()` recognises when the player chose Quit, anything else when it failed                                                                                                                                                                                                  |
+| `frames()`                          | How many frames the game has drawn; a new number is a new frame to show                                                                                                                                                                                                                                                                                                                           |
+| `width()`, `height()`               | The frame's size, which the game's video options may change                                                                                                                                                                                                                                                                                                                                       |
+| `draw(image)`                       | Copy the current frame into `image`, an `ImageData` of that size. A game gives one of `draw`, `paint` and `element`: `draw` when its frame is pixels it can copy at once                                                                                                                                                                                                                          |
+| `paint(context)`                    | Draw the current frame onto `context`, a `CanvasRenderingContext2D` whose canvas the page has made that size, for a game that has its frame as something drawable: an `ImageBitmap` from a worker's `OffscreenCanvas`, or a canvas of its own                                                                                                                                                     |
+| `element`                           | The element the game shows its frames on itself, for an engine that draws on a canvas of its own the page cannot copy from: the page puts it in the frame, filling it, in place of its canvas, and draws nothing. The mouse over it is the game's to listen to, as a position on the frame. **Use this frame as cover** takes its picture: the element when it is a canvas, else the canvas in it |
+| `key(pressed, code)`                | A key (`KeyboardEvent.code`) went down or up; answers whether the game takes it, which the page then keeps from EiN                                                                                                                                                                                                                                                                               |
+| `button(pressed, button)`           | A mouse button went down or up while the game has the mouse; answers whether it takes it                                                                                                                                                                                                                                                                                                          |
+| `mouse(dx, dy)`                     | The mouse moved while the game has it                                                                                                                                                                                                                                                                                                                                                             |
+| `wheel(up)`                         | The wheel turned while the game has the mouse                                                                                                                                                                                                                                                                                                                                                     |
+| `keep()`                            | Write the player's settings now, as the game does on Quit: the page is closing, or stops the game                                                                                                                                                                                                                                                                                                 |
+| `disconnect()`                      | Leave the hosted game, telling its server                                                                                                                                                                                                                                                                                                                                                         |
+| `stop()`                            | The page or card is done with the game: it was stopped, it ended, Quit included, or another game took its place. Called once, after `keep()` and `disconnect()`, but not when the tab closes, since the browser may bring the page back. Optional: `startWorkerGame`'s ends the engine's worker then                                                                                              |
+| `menu()`                            | Whether a menu of the game's or its console is up, which the player works without the mouse. Optional: with it, the game has the mouse on the page only while none is up, and the browser's own **Escape** opens its menu                                                                                                                                                                         |
+| `fullscreen()`, `setFullscreen(on)` | Whether the game is to be shown fullscreen, as its own video menu sets it. Optional: the page follows it, and sets it for **F11**, its button, or the browser leaving fullscreen itself. Without them the page keeps its own                                                                                                                                                                      |
+| `changed(file)`                     | The page wrote the player's kept file `file`, `{ name, data }`, as the **Keys** dialog changed a key (`KeptFiles.write`): the game plays with it from now on. Optional                                                                                                                                                                                                                            |
 
 `quitted(error)` recognises an engine built with Emscripten exiting with status 0, which Quit in its
 menu does; the page then shows **Play** again. Every key and button a game took down is let go of
@@ -1159,7 +1279,8 @@ until fullscreen is turned off or the game ends.
 
 A game's engine runs in a Web Worker of its module, not on the page: there it may read the game's
 files a piece at a time as it asks for them, with synchronous range requests, and a slow frame does
-not stall the page. Games gives both ends, so `start` is one call. The engine has a platform layer
+not stall the page. The pieces read are kept in the browser, so the game's next start there reads
+them without asking EiN again. Games gives both ends, so `start` is one call. The engine has a platform layer
 of its own, as doomgeneric's is, and not SDL: SDL's browser port listens to the page's DOM events,
 which a worker has none of. Everything between the two goes by `postMessage`, frames and sound
 transferred rather than copied, and nothing is shared memory: EiN's pages are not cross-origin
@@ -1217,7 +1338,7 @@ export const startRover = ({ game, kept, map, ...options }: StartOptions<RoverGa
 | `start.files`                                     | Files the engine is given whole, each its path and its bytes: small ones, and the player's `kept` files                                                                                                                                            |
 | `start.music`                                     | The game's music, `{ folder, tracks }`, the file of each track by its number, which the page plays when the engine asks                                                                                                                            |
 | `start.controls(post)`                            | The game's `key`, `button` and `wheel`, and optionally `mouse` and `step`: what each posts to the engine, `{ type: 'key', pressed, key }`, `char`, `mouse`, `button`, or `{ type: 'input', data }` for anything else. `step` runs before each tick |
-| `options`                                         | `sound`, `log`, `onKeep` and `online` of the `StartOptions`, as `start` was given them                                                                                                                                                             |
+| `options`                                         | `sound`, `log`, `onKeep`, `onProgress`, `onStatus` and `online` of the `StartOptions`, as `start` was given them                                                                                                                                   |
 
 `keyControls(post, { key, button, wheel })` is the controls of an engine that takes everything as its
 keys: `key(code)` and `button(button)` give the engine's number for a key or a mouse button, or
@@ -1302,25 +1423,36 @@ An `Engine` is the module's; `boot`, `tick` and `frame` are required:
 | `disconnect()`                                | Leave the hosted game                                                                                                                                                                                                                       |
 
 Anything `boot` or a tick throws ends the game, Emscripten's `ExitStatus` of 0 as Quit. The page's
-services on `boot` are `log(line)`; `keep({ files, folder })`, files of the player's for `onKeep`;
+services on `boot` are `log(line)`; `progress({ label, fraction })`, what the engine is doing as it
+starts, for `onProgress`, merged into what it said before (`startEmscripten` adds the bytes its lazy
+files fetch); `status(line)`, a line of the game's own while it runs, for `onStatus`;
+`keep({ files, folder })`, files of the player's for `onKeep`;
 `network`, when the game plays online, with `open(port)` (0 for a free port), `close`, `send(from,
-ip, to, data)`, `recv(port)` and `waiting(port)`, as a `Network`'s; `music`, when the page plays the
+ip, to, data)`, `recv(port)` and `waiting(port)`, as a `Network`'s, and in a relayed game `relay`,
+who plays as the relay last said it (`you`, `host` and `players`, [Through the relay](#through-the-relay)),
+which the page brings with the first tick after it changed, before that tick's datagrams, and
+`onRoster(listener)` hears; `lobby`, when the game has one, the games hosted as `GameLobby` has them,
+for the engine's menus (`servers`, `onServers`, `join(id)`, `leave()`, and `joined` and
+`onJoined(listener)`, which hears the game joined or left, or why one could not be joined, after
+`network.relay` has changed with it); `music`, when the page plays the
 game's music, a `MusicSink`; and `end(error?)`, for an engine that ends outside a tick, as one whose
 main loop runs on its own does.
 
 For an engine built with Emscripten, `@games/engine` has the rest. Build it as an ES module
 (`-sMODULARIZE -sEXPORT_ES6`) that does not run its `main` by itself (`-sINVOKE_RUN=0`), with `FS`
 and the heap views it uses exported, and keep the glue and the wasm in the module's files, outside
-the UI build:
+the UI build. A module's worker may not evaluate a string as script, which EiN's Content Security
+Policy forbids, so `emscripten_run_script` throws there: call JavaScript from C through `EM_JS` or a
+`--js-library`.
 
-| Helper                                           | What it does                                                                                                                                                                                                                                                                                                                                                                                         |
-| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `startEmscripten(boot, { glue, wasm }, options)` | Loads the glue and compiles the wasm from its bytes, gives `Module` the page's services where the platform layer calls them (`print`, `printErr`, `einNet`, `einMusic`, and `einWrote(path)` with `options.written`), puts `lazy` and `files` in its file system, and answers the module. `options.canvas` is the canvas the engine draws on with WebGL, `options.module` more of `Module`'s options |
-| `lazyFile(fs, path, url, size?)`                 | A file of the engine's file system read from EiN a megabyte at a time, each piece fetched once with a synchronous range request                                                                                                                                                                                                                                                                      |
-| `FrameCanvas`                                    | The `OffscreenCanvas` frames come from: `take()` what the engine drew on `canvas` with WebGL, `rgba(pixels, width, height)` a frame of R, G, B, A bytes from the engine's memory                                                                                                                                                                                                                     |
-| `heapSound(module, render)`                      | An `Engine.sound` from a mixer that renders into the engine's memory                                                                                                                                                                                                                                                                                                                                 |
-| `argv(module, args)`                             | A command line as a C program's `argv`                                                                                                                                                                                                                                                                                                                                                               |
-| `ChangedFiles`, `keptPath(path, skip)`           | Which written files differ from what the page already has, so a settings file written again unchanged is not saved again; and a written path's name among the kept files, without its first folders                                                                                                                                                                                                  |
+| Helper                                           | What it does                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `startEmscripten(boot, { glue, wasm }, options)` | Loads the glue and compiles the wasm from its bytes, gives `Module` the page's services where the platform layer calls them (`print`, `printErr`, `einNet`, `einMusic`, and `einWrote(path)` with `options.written`), puts `lazy` and `files` in its file system, and answers the module. `options.canvas` is the canvas the engine draws on with WebGL, `options.module` more of `Module`'s options                                   |
+| `lazyFile(fs, path, url, size?, chunk?, hooks?)` | A file of the engine's file system read from EiN a megabyte at a time (`chunk`), each piece fetched once with a synchronous range request; `hooks` may have the pieces read before (`pieces`), keep those fetched (`keep`) and hear each fetch's bytes (`fetched`). `startEmscripten` gives it the pieces kept in the browser's IndexedDB, by the file's URL and size, so a game's next start fetches only what it has not read before |
+| `FrameCanvas`                                    | The `OffscreenCanvas` frames come from: `take()` what the engine drew on `canvas` with WebGL, `rgba(pixels, width, height)` a frame of R, G, B, A bytes from the engine's memory                                                                                                                                                                                                                                                       |
+| `heapSound(module, render)`                      | An `Engine.sound` from a mixer that renders into the engine's memory                                                                                                                                                                                                                                                                                                                                                                   |
+| `argv(module, args)`                             | A command line as a C program's `argv`                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `ChangedFiles`, `keptPath(path, skip)`           | Which written files differ from what the page already has, so a settings file written again unchanged is not saved again; and a written path's name among the kept files, without its first folders                                                                                                                                                                                                                                    |
 
 `einWrote(path)` hands the page the file the game wrote at `path`, when it changed, or a folder, a
 save slot, with all its files; `written` says where the path is in the file system and its name
@@ -1335,7 +1467,10 @@ in the order the game wrote them. A save slot written as a whole (`{ files, fold
 empties the slot's folder first. Files `kept.shared` matches as well are kept once for every game of
 the module, in `~/.rover` itself: settings a player has whatever they play, as
 `kept: { pattern: /^(rover\.cfg|save\/s\d+\/[^/]+)$/, depth: 2, shared: /^rover\.cfg$/ }` keeps the
-key bindings in `~/.rover/rover.cfg`. Someone not signed in keeps nothing.
+key bindings in `~/.rover/rover.cfg`. Someone not signed in, as whoever opened a share link to the
+game, keeps nothing past the page, and `start` is given no `name` for them: they play under the name
+they give in the game. The controller and the touch controls are given the same files
+(`KeptFiles`), and a key the **Keys** dialog changes is written among them.
 
 ### Dropped files
 
@@ -1361,14 +1496,22 @@ installed game. Nothing starts by itself.
 ### Playing together
 
 A game is hosted, joined and stopped by Games' commands, the same for every module:
-`games-host <module> <game> [map] --max N --mode M`, `games-servers`, `games-join <id>`,
-`games-invite <id>` and `games-stop <id>`. A hosted game is a folder,
-`/groups/users/games/servers/<module>/<id>`, with its `server.json` (`ServerInfo`: its game, map,
-mode, who hosted it, its state and players) and one socket node, `socket`, which each player's page
-connects to with `rw`, or with an invitation from another EiN
-([Talk live with a page](#talk-live-with-a-page)). The service that runs the module's games makes
-the module's folder, which is how `games-host` knows the service runs, and runs each game
-`games-host` asks for in it.
+`games-host <module> <game> [map] --max N --mode M`, `games-servers [--game <folder>]`,
+`games-join <id> [--game <folder>]` and `games-stop <id>`. A hosted game is a folder in its game's
+servers folder, in the game, `<game>/.servers/<id>`, a game that is one file as one that is a folder,
+since any node holds children. It has its `server.json` (`ServerInfo`:
+its game, where the game is, `path`, its servers folder, `servers`, map, mode, who hosted it, its
+state and players) and one socket node, `socket`, which each player's page connects to with `rw`
+([Talk live with a page](#talk-live-with-a-page)). Being in the game, it is shared as the game is:
+a share link to the game made with `--sockets`, as **Share** makes it, lets whoever holds it join
+it, and `--game` looks in that game alone, which is all they may read. A hosted game's
+`server.json` is made its writer's, since what is made under a file is otherwise the file's
+owner's. A game hosted needs a place of its own, its entry's `path`, a folder or a file. The service
+that runs the module's games makes the servers folder of each game its list command answers
+installed and `hostable`, wherever in the module's folder it is (a console's folder of game files,
+say), open to every account, and lists the games again when anything in the folder but a hosted game
+changes. It also makes a folder for the module in `/groups/users/games/services`, which is how
+`games-host` knows the service runs.
 
 The drop-in's `multiplayer` says how:
 
@@ -1378,6 +1521,7 @@ The drop-in's `multiplayer` says how:
 | `maxPlayers`     | The most players a game is hosted for, from 2                                                                                                      |
 | `defaultPlayers` | The players a host is offered first, from 2 to `maxPlayers`                                                                                        |
 | `defaultMaps`    | The maps offered first, in order, when a game has them; else its first                                                                             |
+| `watchers`       | A relayed game: how many more than play may join to watch; the relay seats them too, and the engine says who plays                                 |
 | `transport`      | `server`, the players play against a server the module's own service runs; `relay`, they play peer to peer, through Games' `games-relay`           |
 
 Either way a link carries one datagram in each message. The engine's socket layer hands its
@@ -1385,15 +1529,24 @@ datagrams to a `Network` from `@games/net` in place of UDP, and reads them from 
 `open(port)` (0 for a free port), `close(port)`, `send(from, ip, to, data)`, `recv(port)`, which
 answers `{ ip, port, data }` or nothing, and `waiting(port)`. An address is one number, as
 `addressNumber('10.66.0.1')` and `addressText` turn it. A socket keeps 256 datagrams unread before
-it drops the oldest, and a datagram for nobody is dropped, as UDP drops it.
+it drops the oldest, 16,384 in a relayed game, whose peers count on all of them arriving, those sent
+while a level loads too; and a datagram for nobody is dropped, as UDP drops it.
 
 #### Against a server
 
 Each message is a frame: the port the datagram is from and the port it is for, two bytes each,
 big-endian (`FRAME_HEADER`, 4 bytes), then its bytes, at most 65,535. `frame(from, to, data)` and
-`unframe(message)` make and read one. A player sees the server at `SERVER_ADDRESS`, `10.66.0.1`,
-which is `online.address`: the page's `Network` sends every datagram up the link, whatever address
-it is for, and gives every one that comes down as from that address.
+`unframe(message)` make and read one.
+
+The page gives a game whose module plays against servers `servers`, a `Network` every running
+server of the game is on, each at an address of its own, `10.66.1.1`, `10.66.2.1` and on, kept
+while the game runs, whether or not the game joins one as it starts. A datagram for a server's
+address goes up that server's link, which the page opens as the game first sends it anything; one
+for `BROADCAST_ADDRESS`, `255.255.255.255`, goes up every server's; and every one that comes down
+is from the address of the server it came from. So an engine's own search for local games, a
+broadcast on its own port, hears every server answer, and connecting to an address plays there:
+pass the broadcast on rather than drop it. Joining a server from the start, as the play button
+does, `online` is the same network with that server's address.
 
 The module's own service runs its games with `GameServers` from `@games/host` and a `ServerEngine`
 of its own. The service is a command with `admin: true` and `daemon: true` in its `spec`, run by
@@ -1437,12 +1590,12 @@ count what it runs, as Games' own `games-relay` does:
 }
 ```
 
-`GameServers` does everything but the game: it makes the module's folder and empties it as it
-starts, starts each game whose `server.json` says `starting` and marks it `running` once it runs,
+`GameServers` does everything but the game: it makes each of the module's games' servers folders and
+empties it as it starts, one for a game added since too, starts each game whose `server.json` says `starting` and marks it `running` once it runs,
 stops one asked to stop (`games-stop` leaves a `stop` file in its folder) or whose folder has gone, stops one nobody has played for five
 minutes, and keeps a failed one listed for a minute with why. It makes each game's socket and
 listens on it. Whoever connects sits down at an address of the game's, `10.66.0.2`, `10.66.0.3` and
-on (`playerAddress(n)`), kept by their seat's name, the account's or `guest` for an invitation's,
+on (`playerAddress(n)`), kept by their seat's name, the account's or `visitor` for a share link's,
 with `-2`, `-3` for another of the same, so a player who reloads the page is the same player to the
 game. It gives the engine every frame a player sends with their address, and sends every frame the
 engine gives for an address down that player's link.
@@ -1466,6 +1619,29 @@ A server in a worker reads its players' datagrams while it runs without returnin
 could reach it: the service writes each frame into a `Ring` (`@games/net`), memory the two share,
 and the worker's `Network` reads it in its `pump`, given as the second argument, before each read.
 
+A server built with Emscripten needs none of that written: `startWasmServer` from
+`@games/wasm-server` runs it in a worker of its own and answers its `HostedGame`.
+
+```ts
+import { startWasmServer } from '@games/wasm-server';
+
+export const serverEngine = (cmd: Command): ServerEngine => ({
+  start: async (info, io) =>
+    startWasmServer(cmd, {
+      glue: '/usr/modules/rover/assets/rover-server.js',
+      wasm: '/usr/modules/rover/assets/rover-server.wasm',
+      args: ['rover-server', '+map', info.map, '+maxplayers', String(info.maxPlayers)],
+      files: [{ path: '/base/pak0.pak', data: await readPak(cmd, info) }],
+    }, io),
+});
+```
+
+The glue is built with `MODULARIZE` and `EXPORT_ES6`, and is given the network as `einNet`; the
+files are written at their paths in its file system before `ein_start(argc, argv)` runs with
+`args`. The server exports `ein_tick()`, which the worker calls every 5 milliseconds, `ein_status()`,
+the JSON `{ "map": …, "players": [{ "name": …, "address": … }] }` it is asked for every two seconds
+and `status` hears, and, to hear that a player's link closed, `ein_left(ip)`.
+
 #### Through the relay
 
 A module whose engine plays peer to peer needs no service: `games-relay`, Games' own, runs every
@@ -1483,7 +1659,12 @@ The relay's own word is JSON, in a frame from `SERVER_ADDRESS`, port `CONTROL_PO
 where an engine's sockets never are (`RelayControl`):
 
 ```json
-{ "type": "roster", "you": "10.66.0.3", "players": [{ "address": "10.66.0.2", "seat": "anna" }, { "address": "10.66.0.3", "seat": "olle" }] }
+{
+  "type": "roster",
+  "you": "10.66.0.3",
+  "host": "10.66.0.2",
+  "players": [{ "address": "10.66.0.2", "seat": "anna" }, { "address": "10.66.0.3", "seat": "olle" }]
+}
 ```
 
 ```json
@@ -1492,16 +1673,38 @@ where an engine's sockets never are (`RelayControl`):
 
 Every player is sent the roster when they sit down, with their own address as `you`, and again
 whenever someone sits down or leaves. It lists every player, them too, by address, in the same
-order for everyone, so peers that number their players agree on the numbers. A player the game has
-no room for is sent `refused`, and their link is closed.
+order for everyone, so peers that number their players agree on the numbers. `host` is the player
+seated longest, for an engine whose peers play through one of them, as a star: it changes only when
+that player leaves, to whoever has then been seated longest, so a player who comes back to the game
+does not take it over. A player the game has no room for is sent `refused`, and their link is
+closed.
 
 The page gives a relayed game's engine a `RelayNetwork` as `online.network`, and the relay's
-`SERVER_ADDRESS` as `address`. Once the first roster has come, which the page waits for before it
-starts the game, `self` is the player's own address and `players` who plays, `seated` has settled,
-and `onRoster(listener)` hears each later roster. `send` sends each datagram to the address it is
+`SERVER_ADDRESS` as `address`; the host's engine starts the game `online.server` says, on its map
+and in its mode. Once the first roster has come, which the page waits for before it starts the
+game, `self` is the player's own address, `host` the host's, `players` who plays and `roster` all
+of it, `seated` has settled, and `onRoster(listener)` hears each later roster. An engine in a worker
+has the same in `boot.network.relay`.
+
+A relayed game is also given `lobby`, a `GameLobby`, so its own menus list the games hosted of it
+and join one while it runs, as a game played against servers finds them on `servers`: `servers()`
+are the running ones as the page last heard them and `onServers(listener)` hears each change;
+`join(id)` opens the relay's link to that game, leaving the one played in before, and answers its
+`RelayNetwork` and `ServerInfo` once the player is seated, or rejects with why; `leave()` leaves it.
+The page shows the game joined as it shows one joined from the start, and stops the game when its
+relay ends. In a worker, the kit carries it all: `boot.lobby` asks the page to join or leave, and
+the game's sockets are opened on the network of the game joined. `send` sends each datagram to the address it is
 for, or `BROADCAST_ADDRESS`; one to the player's own address comes back without leaving, and `recv`
 gives each with the address it is from. `relayFrame`, `unrelayFrame` and `controlFrame` make and
 read the frames, for an engine or a test that speaks to the relay itself.
+
+An engine whose messages may be longer than a datagram carries, a game's whole state handed to a
+player who joins, sends them with `RelayMessages` from `@games/engine` on one port of its
+`EngineNetwork`: each message's first byte says what it is, one of the module's kinds, all but
+`PART` (255). `send(address, message)` sends one, a long one as `PART` datagrams one after the
+other, and `receive((address, message) => …)` hands over every whole one that came, in order;
+`forget()` lets go of a message not yet whole, as the players change. `relayMessage(kind, body)`
+makes one. The relay loses nothing and keeps the order, so nothing is acknowledged or sent again.
 
 ## Write documentation for it
 

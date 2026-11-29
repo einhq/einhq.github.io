@@ -2,11 +2,30 @@
 
 # Games commands
 
-The commands the games module adds. They are there once the module is installed. 8 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
+The commands the games module adds. They are there once the module is installed. 9 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
 
-[games-folders](#games-folders) · [games-host](#games-host) · [games-invite](#games-invite) · [games-join](#games-join) · [games-list](#games-list) · [games-relay](#games-relay) · [games-servers](#games-servers) · [games-stop](#games-stop)
+[games-fetch](#games-fetch) · [games-folders](#games-folders) · [games-host](#games-host) · [games-join](#games-join) · [games-list](#games-list) · [games-of](#games-of) · [games-relay](#games-relay) · [games-servers](#games-servers) · [games-stop](#games-stop)
 
 ## G
+
+### `games-fetch`
+
+Fetch a free game a game module offers into the module's folder, as Download on the Games page does: its release is fetched, checked against its SHA-256 and, a zip, unpacked, and what the module keeps of it moved into place, where nothing is already, readable by everyone when the offer is public; a game whose module fetches it itself is fetched with the module's own command.
+
+<small>administrators only · changes things</small>
+
+```text
+games-fetch <module> <game>
+```
+
+| Argument   | What it is                                     |
+| ---------- | ---------------------------------------------- |
+| `<module>` | the game module, as games-list lists it.       |
+| `<game>`   | the game, by its id among the module's offers. |
+
+```bash
+games-fetch rover demo
+```
 
 ### `games-folders`
 
@@ -31,7 +50,7 @@ With `JSON_OUTPUT=1`: One entry per game module: its name, its folder and what w
 
 ### `games-host`
 
-Host a game that others here join, or guests from another EiN with games-invite: its module's service runs it until you stop it with games-stop or nobody has played for five minutes.
+Host a game that others here join, and whoever holds a share link to the game made with --sockets: its module's service runs it until you stop it with games-stop or nobody has played for five minutes.
 
 <small>changes things</small>
 
@@ -55,32 +74,7 @@ games-host arcade demo
 games-host arcade full arena2 --max 4 --mode coop
 ```
 
-With `JSON_OUTPUT=1`: The hosted game as its server.json has it once it runs: id, module, game, title, family, map, mode, maxPlayers, startedBy, startedAt, state and players.
-
-### `games-invite`
-
-Invite someone on another EiN into a hosted game: an invitation that connects whoever has its link to the game's socket, played with their own EiN's copy of the game.
-
-<small>changes things</small>
-
-```text
-games-invite [--hours=<number>] <id>
-```
-
-| Argument | What it is                                       |
-| -------- | ------------------------------------------------ |
-| `<id>`   | the hosted game's id, as games-servers lists it. |
-
-| Option             | What it does                                                            |
-| ------------------ | ----------------------------------------------------------------------- |
-| `--hours=<number>` | how long the link lets the guest in, at most a week; 12 when not given. |
-
-```bash
-games-invite k3x9
-games-invite k3x9 --hours 2
-```
-
-With `JSON_OUTPUT=1`: The way in as games-join answers it, with the invitation's link, its path on this EiN's address followed by #<module>:<family>:<game>:<map>, each part URI-encoded, and when it expires.
+With `JSON_OUTPUT=1`: The hosted game as its server.json has it once it runs: id, module, game, path (where the game is), servers (the folder its hosted games are in), title, family, map, mode, maxPlayers, watchers (how many more may watch, a relayed game whose module says so), startedBy, startedAt, state and players.
 
 ### `games-join`
 
@@ -89,15 +83,20 @@ The way into a hosted game: its socket node, which a player's page connects to a
 <small>reads only</small>
 
 ```text
-games-join <id>
+games-join [--game=<path>] <id>
 ```
 
 | Argument | What it is                                       |
 | -------- | ------------------------------------------------ |
 | `<id>`   | the hosted game's id, as games-servers lists it. |
 
+| Option          | What it does                                                                                                                                     |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `--game=<path>` | Look only at the game at this path, its folder or its file: all a share link's visitor to it reads, who may not look through the module's games. |
+
 ```bash
 games-join k3x9
+games-join k3x9 --game /groups/users/arcade/demo
 ```
 
 With `JSON_OUTPUT=1`: The hosted game's id, its module, the game's id, title and family, its map, the path of its socket, and the address the game connects to.
@@ -116,7 +115,29 @@ games-list
 games-list
 ```
 
-With `JSON_OUTPUT=1`: The game modules (title, icon, the route a game is played at, its list and fetch commands, its folder, the rules it takes dropped files by, how it plays together, how to add its games in Markdown), every game each lists (id, module, title, installed or offered, size or download, cover, path, family, maps), installed games first, and what could not be read: a drop-in that is wrong, a list command that failed.
+With `JSON_OUTPUT=1`: The game modules (title, icon, the route a game is played at, its list and fetch commands, its folder, the rules it takes dropped files by, how it plays together, how to add its games in Markdown), every game each lists (id, module, title, installed or offered, size or download, cover, path, when it was added, family, maps), installed games first, and what could not be read: a drop-in that is wrong, a list command that failed.
+
+### `games-of`
+
+List one game module's games as its list command answers them, run as the caller, all it says of each kept: what its page plays them with. With a path, only the game there, as someone who opened a share link to it reads it, once the path is a game's in the module's folder.
+
+<small>reads only</small>
+
+```text
+games-of <module> [<path>]
+```
+
+| Argument   | What it is                                                                 |
+| ---------- | -------------------------------------------------------------------------- |
+| `<module>` | the game module, as games-list lists it.                                   |
+| `[<path>]` | only the game at this path in the module's folder: its folder or its file. |
+
+```bash
+games-of rover
+games-of rover /groups/users/rover/demo
+```
+
+With `JSON_OUTPUT=1`: One entry per game, as the module's list command answers it: id, title, state, and whatever else the module says of it; with a path, the game there, or none when the path is no game's in the module's folder.
 
 ### `games-relay`
 
@@ -139,21 +160,23 @@ List the games people host, of every game module or of one, with who plays in ea
 <small>reads only</small>
 
 ```text
-games-servers [--module=<string>] [--relay] [--count]
+games-servers [--module=<string>] [--game=<path>] [--relay] [--count]
 ```
 
-| Option              | What it does                                                                                       |
-| ------------------- | -------------------------------------------------------------------------------------------------- |
-| `--module=<string>` | Only the games of this game module.                                                                |
-| `--relay`           | Only the games the games-relay service runs: those of the modules whose players play peer to peer. |
-| `--count`           | Say only how many games run and how many play, in one line.                                        |
+| Option              | What it does                                                                                                                                                                       |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--module=<string>` | Only the games of this game module.                                                                                                                                                |
+| `--game=<path>`     | Only the games hosted of the game at this path, its folder or its file, looking nowhere else: all a share link's visitor to it reads, who may not look through the module's games. |
+| `--relay`           | Only the games the games-relay service runs: those of the modules whose players play peer to peer.                                                                                 |
+| `--count`           | Say only how many games run and how many play, in one line.                                                                                                                        |
 
 ```bash
 games-servers
 games-servers --module arcade --count
+games-servers --game /groups/users/arcade/demo
 ```
 
-With `JSON_OUTPUT=1`: One entry per hosted game: its id, its module, the game's id, title and family, the map, the mode, how many may play, who hosted it and when, its state (starting, running or failed, with the error), and its players with their frags, pings and seats.
+With `JSON_OUTPUT=1`: One entry per hosted game: its id, its module, the game's id, where it is (path), the folder its hosted games are in (servers), its title and family, the map, the mode, how many may play, who hosted it and when, its state (starting, running or failed, with the error), and its players with their frags, pings and seats.
 
 ### `games-stop`
 

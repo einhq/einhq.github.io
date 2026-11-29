@@ -193,10 +193,12 @@ for what a module offers them for: albums, which come with the Archive, and dash
    right. EiN says "Link copied to clipboard".
 4. Paste the link into a message to the person.
 
-The address starts with the address you opened EiN at. Open EiN at an address the person can
-reach before you copy the link: one with `localhost` in it works only on the machine EiN runs on,
-and one such as `http://ein.local:8080` only on your home network. Reaching EiN from outside the
-home is the administrator's to set up; see [Ports, HTTPS and remote access](../admin/network.md).
+The address starts with EiN's public address, when the administrator has given one under
+**Settings → Permissions → Visitors** ([`CFG_PUBLIC_URL`](../reference/settings.md#cfg_public_url)),
+and otherwise with the address you opened EiN at. Without a public address, open EiN at an address
+the person can reach before you copy the link: one with `localhost` in it works only on the machine
+EiN runs on, and one such as `http://ein.local:8080` only on your home network. Reaching EiN from
+outside the home is the administrator's to set up; see [Ports, HTTPS and remote access](../admin/network.md).
 
 Under the address, the link's row says when it stops working and how often it has been opened:
 
@@ -388,7 +390,7 @@ a link, or give the expired one a new time, and send it again.
 
 **The link does not load for them at all.** The address points somewhere they cannot reach, such
 as `localhost` or your home network. Open EiN at an address they can reach and copy the link
-again.
+again, or ask the administrator to set EiN's public address.
 
 **The person with the link sees the album as their own account sees it.** They were signed in when
 they opened the link, and then their own access counts. If they sign out and open the link again,

@@ -27,6 +27,14 @@ Under rootless podman, EiN does not sit on that network: there a published port 
 
 `setup.sh` moves one to the next free port when another program has it, and writes it to `.env`, as with EiN's own ports. Under Docker and rootful podman these lines do nothing. EiN reaches the sidecar at the machine's loopback too, on its own ports, and under Docker and rootful podman at the machine's address on the containers' network, which is why the sidecar needs `EIN_BIND` to be `0.0.0.0` there.
 
+Which network of its own depends on the podman-compose that starts the containers. With podman-compose 1.1 or newer, as in the supervisor's image, it is pasta, which carries what the machine's network does. podman-compose 1.0, as Ubuntu 24.04 and Linux Mint 22 install it, knows no pasta, so EiN gets slirp4netns, which carries about a fifth of a gigabit network: a computer on your network then gets EiN's files at 20–25 MB/s rather than 110. `setup.sh` says so when pasta is installed but goes unused. Without the supervisor, install a newer podman-compose for your user, which `podman compose` then runs, and update EiN on it:
+
+```bash
+sudo apt install pipx
+pipx install podman-compose     # in ~/.local/bin, ahead of the system's 1.0 in a new login shell
+~/ein/setup.sh
+```
+
 EiN itself serves plain HTTP only. It has no certificate and no HTTPS port of its own. On your home network that is fine; for anything else, an HTTPS proxy goes in front of it, as described in [Put EiN behind HTTPS](#put-ein-behind-https).
 
 ## Change the ports or the address
@@ -266,7 +274,7 @@ EiN believes `X-Forwarded-For` and `Forwarded` only from a proxy whose connectio
 TRUSTED_PROXIES=192.0.2.10
 ```
 
-Of the addresses in `X-Forwarded-For` or `Forwarded`, EiN takes the last one that is not a proxy it believes: a proxy adds the address it was reached from after whatever the client sent, so what the client wrote before it counts for nothing. Name only your proxy's address: a client that reaches EiN from an address in the list can make `who`, the access log and the sign-in throttle show any address it likes. Under rootless podman with a `podman-compose` older than 1.1, as on Ubuntu 24.04, a proxy on the same machine reaches EiN from `10.0.2.2` rather than from the loopback address; `setup.sh` adds `10.0.2.2` to the list there itself, so such a proxy needs no line.
+Of the addresses in `X-Forwarded-For` or `Forwarded`, EiN takes the last one that is not a proxy it believes: a proxy adds the address it was reached from after whatever the client sent, so what the client wrote before it counts for nothing. Name only your proxy's address: a client that reaches EiN from an address in the list can make `who`, the access log and the sign-in throttle show any address it likes. Under rootless podman with a `podman-compose` older than 1.1, as on Ubuntu 24.04, a proxy on the same machine reaches EiN from `10.0.2.2` rather than from the loopback address; `setup.sh` adds `10.0.2.2` to the list there itself, so such a proxy needs no line. Under pasta, with a newer `podman-compose`, such a proxy reaches EiN from loopback when it points at `127.0.0.1`, but from your router's address when it points at the machine's own network address: point it at `127.0.0.1`.
 
 ```bash
 # in EiN's terminal, as an administrator

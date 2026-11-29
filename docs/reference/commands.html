@@ -107,7 +107,7 @@
 </ul>
 <p>A command of a family, such as <code>mod-install</code> or <code>user-passwd</code>, can be typed as two words where the family has a command of its own: <code>mod install archive</code>. In the shell, <code>&lt;command&gt; --help</code> says the same as these pages, for what is installed there; the documentation page in the Web UI has them too.</p>
 <h2 id="core">Core<a class="anchor" href="#core" aria-label="Link to this section"></a></h2>
-<p><a href="commands-core.html">All 240 in full</a>.</p>
+<p><a href="commands-core.html">All 239 in full</a>.</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -454,10 +454,6 @@
 <tr>
 <td><a href="commands-core.html#info">info</a></td>
 <td>Display node ID and type.</td>
-</tr>
-<tr>
-<td><a href="commands-core.html#invitation">invitation</a></td>
-<td>Make, list and turn off invitations: tokens that open stream and socket nodes over a WebSocket to someone with no account here.</td>
 </tr>
 <tr>
 <td><a href="commands-core.html#jq">jq</a></td>
@@ -1919,7 +1915,7 @@
 </tbody></table>
 </div>
 <h2 id="games">Games<a class="anchor" href="#games" aria-label="Link to this section"></a></h2>
-<p><a href="../games/commands.html">All 8 in full</a>.</p>
+<p><a href="../games/commands.html">All 9 in full</a>.</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -1928,16 +1924,16 @@
 </tr>
 </thead>
 <tbody><tr>
+<td><a href="../games/commands.html#games-fetch">games-fetch</a></td>
+<td>Fetch a free game a game module offers into the module&#39;s folder, as Download on the Games page does: its release is fetched, checked against its SHA-256 and, a zip, unpacked, and what the module keeps of it moved into place, where nothing is already, readable by everyone when the offer is public; a game whose module fetches it itself is fetched with the module&#39;s own command.</td>
+</tr>
+<tr>
 <td><a href="../games/commands.html#games-folders">games-folders</a></td>
 <td>Keep each game module&#39;s folder out of the media work, so the pictures in it are not taken for the family&#39;s photos: give it an empty processing attribute. The games-folders pipeline does it for a game module&#39;s folder as it is made.</td>
 </tr>
 <tr>
 <td><a href="../games/commands.html#games-host">games-host</a></td>
-<td>Host a game that others here join, or guests from another EiN with games-invite: its module&#39;s service runs it until you stop it with games-stop or nobody has played for five minutes.</td>
-</tr>
-<tr>
-<td><a href="../games/commands.html#games-invite">games-invite</a></td>
-<td>Invite someone on another EiN into a hosted game: an invitation that connects whoever has its link to the game&#39;s socket, played with their own EiN&#39;s copy of the game.</td>
+<td>Host a game that others here join, and whoever holds a share link to the game made with --sockets: its module&#39;s service runs it until you stop it with games-stop or nobody has played for five minutes.</td>
 </tr>
 <tr>
 <td><a href="../games/commands.html#games-join">games-join</a></td>
@@ -1946,6 +1942,10 @@
 <tr>
 <td><a href="../games/commands.html#games-list">games-list</a></td>
 <td>List the game modules installed and their games: each module&#39;s drop-in in /etc/games.d, and the games its list command answers, run as the caller.</td>
+</tr>
+<tr>
+<td><a href="../games/commands.html#games-of">games-of</a></td>
+<td>List one game module&#39;s games as its list command answers them, run as the caller, all it says of each kept: what its page plays them with. With a path, only the game there, as someone who opened a share link to it reads it, once the path is a game&#39;s in the module&#39;s folder.</td>
 </tr>
 <tr>
 <td><a href="../games/commands.html#games-relay">games-relay</a></td>

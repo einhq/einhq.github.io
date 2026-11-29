@@ -408,10 +408,12 @@ for what a module offers them for: albums, which come with the Archive, and dash
 right. EiN says &quot;Link copied to clipboard&quot;.</li>
 <li>Paste the link into a message to the person.</li>
 </ol>
-<p>The address starts with the address you opened EiN at. Open EiN at an address the person can
-reach before you copy the link: one with <code>localhost</code> in it works only on the machine EiN runs on,
-and one such as <code>http://ein.local:8080</code> only on your home network. Reaching EiN from outside the
-home is the administrator&#39;s to set up; see <a href="../admin/network.html">Ports, HTTPS and remote access</a>.</p>
+<p>The address starts with EiN&#39;s public address, when the administrator has given one under
+<strong>Settings → Permissions → Visitors</strong> (<a href="../reference/settings.html#cfg_public_url"><code>CFG_PUBLIC_URL</code></a>),
+and otherwise with the address you opened EiN at. Without a public address, open EiN at an address
+the person can reach before you copy the link: one with <code>localhost</code> in it works only on the machine
+EiN runs on, and one such as <code>http://ein.local:8080</code> only on your home network. Reaching EiN from
+outside the home is the administrator&#39;s to set up; see <a href="../admin/network.html">Ports, HTTPS and remote access</a>.</p>
 <p>Under the address, the link&#39;s row says when it stops working and how often it has been opened:</p>
 <ul>
 <li><strong>When it stops working.</strong> A new link works for 30 days: &quot;Expires in 30 days, on 24 Nov&quot;. Click
@@ -589,7 +591,7 @@ deleted, or the address was cut short when it was pasted. Look in the album&#39;
 a link, or give the expired one a new time, and send it again.</p>
 <p><strong>The link does not load for them at all.</strong> The address points somewhere they cannot reach, such
 as <code>localhost</code> or your home network. Open EiN at an address they can reach and copy the link
-again.</p>
+again, or ask the administrator to set EiN&#39;s public address.</p>
 <p><strong>The person with the link sees the album as their own account sees it.</strong> They were signed in when
 they opened the link, and then their own access counts. If they sign out and open the link again,
 it opens the album for them.</p>

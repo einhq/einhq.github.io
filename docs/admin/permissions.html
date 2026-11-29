@@ -663,12 +663,6 @@ those on every start, whatever they were changed to.</p>
 <td>A share link&#39;s record, holding its token.</td>
 </tr>
 <tr>
-<td><code>/var/invitations/&lt;id&gt;</code></td>
-<td><code>admin</code></td>
-<td><code>0600</code></td>
-<td>An <a href="#invitations">invitation</a>&#39;s record, holding only a hash of its token.</td>
-</tr>
-<tr>
 <td><code>/var/logs</code></td>
 <td><code>admin</code>, <code>users</code></td>
 <td><code>0750</code></td>
@@ -712,44 +706,29 @@ comments on what is shared with them, and <code>ls -l</code> shows them owners a
 <p>The guest never writes, whatever a mode or an access list says, its own <code>/home/guest</code> included.</p>
 <p>A share link is a principal of its own: a uid nobody else holds, in no group. Making a link adds an
 entry <code>rx</code> for it on the node and on everything below it that its creator may change, passing over
-pinned nodes. Whoever opens the link reads what it opens and nothing an earlier link opened, never
+pinned nodes, and an entry <code>x</code> on each folder above the node that it could not pass through
+otherwise, such as a group&#39;s folder: enough to reach the node, not to list the folder. A creator who
+may not change such a folder cannot make the link. Whoever opens the link reads what it opens and nothing an earlier link opened, never
 writes, and loses the access when the link expires. Turning a link off takes its entry off every
 node, wherever the node has moved since. Someone already signed in who opens a link stays themselves.
 Every opening is recorded, with the address it came from, on the Status page&#39;s
 <a href="monitoring.html#the-activity-tab">Activity tab</a>. How to make and send one is on <a href="../guide/sharing.html#share-an-album-with-a-link">Sharing</a>.</p>
-<h2 id="invitations">Invitations<a class="anchor" href="#invitations" aria-label="Link to this section"></a></h2>
-<p>An invitation lets someone with no account here, or a page on another EiN, take part in something
-live: it opens socket and stream nodes, such as the socket a module&#39;s service listens on for the
-people who join, over a WebSocket (see
-<a href="../develop/modules.html#talk-live-with-a-page">Talk live with a page</a>). Whoever holds its link opens
-those nodes and nothing else. It is made with <code>invitation</code>, by a module&#39;s command or by hand:</p>
+<p>Two things a link can be made with, for something other than an album:</p>
+<ul>
+<li><code>--page &lt;route&gt;</code>: the page it opens, in place of the one the node&#39;s type or folder has. A game&#39;s
+folder, say, opens at the game&#39;s page. The visitor is held to that page as to any link&#39;s.</li>
+<li><code>--sockets</code>: whoever holds it may also connect to the socket nodes under what it opens, to take
+part in something live there, such as a game&#39;s server. That is the one thing a link&#39;s visitor does
+that writes. The connection is made as the link&#39;s creator, as that account may now, so it never
+reaches more than they do. A socket made under the node after the link counts too. Turning the link off, or its expiry, closes the connections.</li>
+</ul>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
-invitation create --connect /tmp/board/socket
-<span class="hljs-comment"># /__invite/Xq3…  opens rw /tmp/board/socket until 2026-11-28T09:12:00.000Z</span>
-invitation list
-invitation remove 3f9a0c51d2e8b7a4</code></pre></div>
-<p>What it can do:</p>
-<ul>
-<li>Open each of its nodes in its own mode, <code>rw</code> to connect to a socket, <code>r</code> to read a stream or <code>w</code> to
-write one (<code>--connect</code>, <code>--read</code>, <code>--write</code>), from a page at any address, without signing in: the
-socket carries the token, and EiN neither reads a cookie on it nor asks which page it came from.</li>
-<li>Write and read as the account that made it, as that account may now: it never reaches more than its
-maker does, and stops when the maker&#39;s account is disabled or deleted.</li>
-</ul>
-<p>What it cannot do:</p>
-<ul>
-<li>Open anything but socket and stream nodes, or a node it does not name, or one of its nodes in
-another mode. Asking for any other path gets the same refusal whether the path exists or not.</li>
-<li>List, read or change anything else, or sign anyone in. For an album, send a
-<a href="../guide/sharing.html#share-an-album-with-a-link">share link</a> instead.</li>
-<li>Make itself again: EiN keeps only a hash of its token, so the link is shown once, when it is made.</li>
-</ul>
-<p>It works for 24 hours unless <code>--expires</code> says otherwise, and for at most 90 days. When it expires, or
-<code>invitation remove</code> turns it off, the sockets it opened close with 4410 and its link opens nothing
-more; the session-reaper removes expired ones&#39; records. Only its maker or an administrator lists and
-removes it. Its link, <code>https://&lt;your EiN&gt;/__invite/&lt;token&gt;</code>, answers which nodes it opens and until
-when, to a page at any address:</p>
-<div class="code" data-lang="json"><pre tabindex="0"><code><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;nodes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;path&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/tmp/board/wren/out&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;mode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;r&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;path&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/tmp/board/wren/in&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;mode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;w&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;expires&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-11-28T09:12:00.000Z&quot;</span> <span class="hljs-punctuation">}</span></code></pre></div>
+share-link create /groups/family/game --page /games --sockets
+<span class="hljs-comment"># /s/Xq3…  opens /groups/family/game at /games, its sockets to connect to until 2026-12-28T09:12:00.000Z</span></code></pre></div>
+<p>A link is sent as <code>&lt;address&gt;/s/&lt;token&gt;</code>, the address being the <strong>Public address</strong>
+(<a href="../reference/settings.html#cfg_public_url"><code>CFG_PUBLIC_URL</code></a>) when the administrator gives one, else
+the one EiN was opened at. Set it to the address people outside reach EiN at, such as
+<code>https://ein.example.org</code>, so that a link copied on the home network opens elsewhere too.</p>
 <h2 id="administrators">Administrators<a class="anchor" href="#administrators" aria-label="Link to this section"></a></h2>
 <p>The administrator, uid <code>0</code>, passes every check, as root does on Linux: other people&#39;s homes and
 private albums included. A member of the <code>sudo</code> group passes them too while their
@@ -821,7 +800,7 @@ soft links.</li>
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/admin/permissions.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#the-four-parts-of-a-nodes-access">The four parts of a node's access</a></li><li class="nested"><a href="#how-ein-decides">How EiN decides</a></li><li><a href="#who-you-are-to-ein">Who you are to EiN</a></li><li><a href="#see-a-nodes-permissions">See a node's permissions</a></li><li class="nested"><a href="#in-the-web-ui">In the Web UI</a></li><li class="nested"><a href="#in-the-terminal">In the terminal</a></li><li><a href="#change-the-mode">Change the mode</a></li><li class="nested"><a href="#the-sticky-bit">The sticky bit</a></li><li><a href="#change-the-owner-and-the-group">Change the owner and the group</a></li><li><a href="#grant-more-people-with-an-access-list">Grant more people with an access list</a></li><li><a href="#set-it-all-at-once-with-share-set">Set it all at once with share-set</a></li><li class="nested"><a href="#keep-one-photos-own-sharing">Keep one photo's own sharing</a></li><li><a href="#what-a-recursive-change-does">What a recursive change does</a></li><li><a href="#what-a-new-node-starts-with">What a new node starts with</a></li><li class="nested"><a href="#the-default-sharing">The default sharing</a></li><li><a href="#a-folder-governs-what-is-under-it">A folder governs what is under it</a></li><li><a href="#the-other-bits-are-the-systems">The other bits are the system's</a></li><li><a href="#visitors-and-share-links">Visitors and share links</a></li><li><a href="#invitations">Invitations</a></li><li><a href="#administrators">Administrators</a></li><li><a href="#over-ssh-sftp-and-the-web">Over SSH, SFTP and the web</a></li><li><a href="#when-something-goes-differently">When something goes differently</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#the-four-parts-of-a-nodes-access">The four parts of a node's access</a></li><li class="nested"><a href="#how-ein-decides">How EiN decides</a></li><li><a href="#who-you-are-to-ein">Who you are to EiN</a></li><li><a href="#see-a-nodes-permissions">See a node's permissions</a></li><li class="nested"><a href="#in-the-web-ui">In the Web UI</a></li><li class="nested"><a href="#in-the-terminal">In the terminal</a></li><li><a href="#change-the-mode">Change the mode</a></li><li class="nested"><a href="#the-sticky-bit">The sticky bit</a></li><li><a href="#change-the-owner-and-the-group">Change the owner and the group</a></li><li><a href="#grant-more-people-with-an-access-list">Grant more people with an access list</a></li><li><a href="#set-it-all-at-once-with-share-set">Set it all at once with share-set</a></li><li class="nested"><a href="#keep-one-photos-own-sharing">Keep one photo's own sharing</a></li><li><a href="#what-a-recursive-change-does">What a recursive change does</a></li><li><a href="#what-a-new-node-starts-with">What a new node starts with</a></li><li class="nested"><a href="#the-default-sharing">The default sharing</a></li><li><a href="#a-folder-governs-what-is-under-it">A folder governs what is under it</a></li><li><a href="#the-other-bits-are-the-systems">The other bits are the system's</a></li><li><a href="#visitors-and-share-links">Visitors and share links</a></li><li><a href="#administrators">Administrators</a></li><li><a href="#over-ssh-sftp-and-the-web">Over SSH, SFTP and the web</a></li><li><a href="#when-something-goes-differently">When something goes differently</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
     </div>
   </body>
 </html>

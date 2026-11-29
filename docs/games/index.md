@@ -2,9 +2,9 @@
 
 The Games module gives EiN a **Games** page: a card for each game you can play in the browser, on
 the computer you sit at, with the keyboard and the mouse. Your saved games and settings are kept in
-your home, so you go on where you left off on any computer, and a game can be played together, by
-the people here and by someone you invite from another EiN. This page is for everyone who plays, and
-for the administrator who sets the games up.
+your home, so you go on where you left off on any computer. A game can be played together by the
+people here, and shared by a link with someone who has no account here. This page is for everyone
+who plays, and for the administrator who sets the games up.
 
 The games themselves come from **game modules**. Games names none of them: each game module brings
 the engine that plays its games and the commands that fetch and list them, and Games gives every one
@@ -35,6 +35,13 @@ Games by itself, `mod install games`, but its page then says that no game module
 its size. A card opens the game's own page. With more than one game module installed, each card
 also names the module its game is from. Type in **Filter games…** to narrow the cards by title.
 
+On the right of the filter box, with more than one game module installed, **All** and a choice for
+each game module show every game or only that module's, as **All**, **Image** and **Video** do in an
+album. Beside it, the sort puts the installed games in order: **Name (A-Z)**, as they first show, or
+**Newest added**, the games put on EiN last first. On a phone, both are in the menu of the button
+beside the filter box. The free downloads are always in order of their names. **Games** at the top
+of a game's page goes back to the cards as you left them, filtered and in the order you chose.
+
 Under **Free downloads** are the games a game module offers but that are not here yet, such as a
 free demo or a game whose makers gave it away, each with what it is. Only an administrator downloads
 one, since it comes from the internet: **Download** on its card, where an installed game's picture
@@ -51,7 +58,10 @@ Choose a game's card. Its page has the game's picture and title in the header, a
 the game is, for a game its module knows, and how it is played: its keys, what a click does now, and
 that <kbd>F11</kbd> toggles fullscreen. Below
 is the game's frame, its cover whole and dimmed behind the play button, at the game's shape,
-until the game runs and again after it ends. Choose the play button to start it.
+until the game runs and again after it ends. Choose the play button to start it: a spinner stands
+over the cover until the game draws its first picture, with what the game says it is doing under
+it, how far it has come, and how much it has fetched; the first start of a large game in a browser
+takes longest, as the browser keeps what the game read for the next.
 
 - **The keyboard**: while the game has the keyboard, it takes every key it uses, before EiN does, so
   EiN's own shortcuts wait until you leave the game. A key held down with <kbd>⌘</kbd> (Meta) stays
@@ -76,8 +86,8 @@ until the game runs and again after it ends. Choose the play button to start it.
   A game whose keys are bound in its own menus has them shown only, and the dialog says where in the
   game they are changed.
 - **Fullscreen**: <kbd>F11</kbd>, or the button in the header, shows the running game on the whole
-  screen, and again leaves it; a game may offer it in its own video menu as well. A game always
-  starts in the page, since a browser goes fullscreen only when you press a key or click. In
+  screen, and again leaves it; a game may offer it in its own video menu as well. On a computer a
+  game always starts in the page, since a browser goes fullscreen only when you press a key or click. In
   fullscreen the game keeps the mouse, its menus up or not, and <kbd>Escape</kbd> is the game's
   alone: turn fullscreen off, press <kbd>F11</kbd>, or quit the game to leave. That takes Chrome or
   Edge, with EiN's address starting `https://` (or on the computer EiN runs on); holding
@@ -86,6 +96,61 @@ until the game runs and again after it ends. Choose the play button to start it.
 - **Sound off** and **Sound on**, the loudspeaker in the header, turn the game's sound off and on.
   Your browser remembers it, for every game.
 - **Quit** from the game's own menu ends the game, and the page shows the play button again.
+
+### Play on a phone or a tablet
+
+Every game is played on the whole screen of a phone or a tablet, on its side. A game whose module
+draws controls for a touch screen, such as a console's pad or a shooter's buttons, is played without
+a keyboard; one played with clicks takes a tap as a click. The line under the title says how:
+
+- **Play** shows the game on the whole screen and turns the screen on its side, where the browser
+  lets a page (Chrome on Android does). Turning the phone on its side on a game's page does the same:
+  it starts the game, or goes on with a paused one.
+- On its side, the controls stand left and right of the game: the d-pad on the left, the buttons on
+  the right, as the game's module draws them, with a short buzz for each press where the phone has
+  one. The d-pad is a joystick: put your thumb on it and slide, and its knob follows, pressing the
+  direction you push towards, two at a diagonal; a tap on one of its arrows presses that direction.
+  In a game that turns with the mouse, left and right on the joystick turn slowly near its middle
+  and faster the further out you push, so you can aim finely, and a quick tap in its middle may use
+  or open, as its knob says. Such a game may also have an upright slider by its right edge: slide
+  up or down to look, faster the further from its middle, and let go to stop and level the view;
+  while sliding, move your thumb a little to one side to do what that side says, such as jump or
+  fire. A button such as **Run** may stay on from one tap to the next, lit while it is.
+  Slide a finger from one button to the next to press it instead, or put it between two to
+  press both. On a tablet, whose screen has less room beside the game, they stand over its edges.
+  In a game that looks around with the mouse, drag a finger over the game, between the controls, to
+  turn and look.
+- **Back** leaves the whole screen and pauses the game, its sound with it, and so does holding the
+  phone upright again, or turning the screen to portrait. Where the browser cannot tell how the
+  phone is held (EiN opened at an address starting `http://`, or Safari, which asks first), a pause
+  button stands at the top instead. **Play** over the paused game, or turning the phone on its side
+  again, goes on where it stood; if the browser refuses the whole screen, the game waits paused
+  for a tap on **Play**. A game played together is not paused, since the others play on.
+- While the game runs, the screen stays on, so a game played with a gamepad, or watched, does not
+  go dark; a paused one lets the phone sleep. Browsers allow that only at an address starting
+  `https://`; see [Ports, HTTPS and remote access](../admin/network.md).
+
+Where a browser shows no page on the whole screen, as Safari on an iPhone, the game covers the page
+on its side instead.
+
+#### Lay out a game's controls
+
+Each game can have controls of its own: only the buttons it uses, where they suit it, and named for
+what they do in it, such as **Jump** rather than **A**. Pause the game and choose **Edit controls**
+under the play button; the controls stand beside the paused game, with a panel at the top.
+
+- Drag a control to move it, beside the game or over it: each side reaches to the middle of the
+  screen, so a button moved or made larger towards the middle stands over the game, and a tap on it
+  there presses it while a tap on the game elsewhere stays the game's.
+- Tap a control to pick it: the panel then takes a new name for a button (leave it empty for the
+  game module's own), makes it smaller or larger, hides it or shows it again, and moves it to the
+  other side. A hidden control is drawn faint while you edit, to be shown again.
+- **Done** keeps the layout, **Reset** goes back to the game module's, and **Cancel** or **Back**
+  leaves it as it was.
+
+The layout is the game's, for everyone who plays it here, as its picture is: it is kept with the
+game, so a share link's visitor plays with it too. Changing it takes an account and the right to
+write the game's files.
 
 A game stands still while its page is hidden, such as in another tab, and its sound waits with it.
 Leaving the page stops the game. When a game stops by itself with an error, the frame says so, with
@@ -162,21 +227,54 @@ as the folder is made, by giving it an empty `processing` attribute
 that was there before its game module was installed is kept out by running `games-folders` once, as
 the administrator.
 
+## Share a game by a link
+
+You can send a game to someone who has no account here, as you send an album: they open the link in
+their browser and play it, alone or on a server of it that runs here.
+
+1. On the game's page, choose **⋮ → Share**.
+2. Under **Share with a link**, choose **Create link**, and how long it works.
+3. Copy the address and send it to them.
+
+Whoever opens the link sees the game's page and nothing else of EiN. They play the game as you do,
+and join a server of it while one runs (see [Play together](#play-together)), under the name they give
+in the game's own settings. Nothing of theirs is kept: no saved games and no settings, so the next
+time they start over. They cannot start a server, and they write nothing on EiN but what they send
+the game's server.
+
+The link works until it expires, or until you choose **Delete link** in the same dialog, which also
+drops them from a server they play on. The **Share** dialog's other rows share the game with people
+and groups who have accounts, as for anything else ([Sharing](../guide/sharing.md)).
+
+Two things make a link work for someone outside your home:
+
+- EiN has to be reachable from outside. When the administrator sets EiN's **Public address**
+  ([`CFG_PUBLIC_URL`](../reference/settings.md#cfg_public_url)), links are made with it, whatever
+  address you opened EiN at; without it, open EiN at the address they reach before you copy the link.
+- The game's module has to list a game by its folder, which is what the link opens. A game module
+  that does not has no **Share** in the menu.
+
 ## Play together
 
-A game that can be played together, one whose module plays together and that has maps, has more
-buttons in its header: **Start server**, **Invite** and **Connect**.
+A game that can be played together, one whose module plays together and that has maps, has a button
+in its header for those signed in: **Start server**.
 
 ### Start a server here
 
 **Start server** has EiN run the game on the server for others to join. Choose the **Map**, how it
-is played, such as **Deathmatch** or **Cooperative**, when the game has more than one way, and how
-many **Players** it has room for. Then **Start server**. It takes a moment to start; you need to be
+is played, such as **Deathmatch** or **Cooperative**, and how many **Players** it has room for, each
+asked only when there is a choice: a game with one map, or for two players, asks none of them.
+Then **Start server**. It takes a moment to start; you need to be
 signed in.
 
-While it runs, the play button says whose server it is and who plays: "On anna's server, arena3,
-deathmatch, 1/4 playing". The play button then enters the game on that server, for you and for everyone
-else here who opens the game's page. A player who reloads the page comes back as the same player.
+While it runs, a button at the foot of the game's frame says whose server it is and who plays:
+"Join anna's server", with "arena3 · deathmatch · 1/4 playing" under it. It starts the game on that
+server at once, for you, for everyone else here who opens the game's page, and for anyone who
+opened a link to the game. A game that others may watch says how many do: "2/2 playing · 1
+watching". Once you are in, the game may say more of itself in the line under its title, such as
+who plays which controller. The play button above it starts the game alone, as at any time; the
+game's own menus find the server from there too (below). A player who reloads the page comes back
+as the same player.
 
 The server runs until it is stopped:
 
@@ -185,27 +283,19 @@ The server runs until it is stopped:
 - When nobody has played on it for five minutes, it stops by itself.
 - It stops when the service that runs it stops.
 
-When the server stops while you play, the frame says that the game on the server ended.
+### Find a server in the game
 
-### Invite someone from another EiN
-
-While a server of the game runs here, **Invite** gives a link for someone on another EiN, such as a
-friend's. Copy it and send it to them; it lets them in until the time the dialog gives, twelve hours
-from now. They need the same game on their EiN, with the map the server plays: they play with their
-own copy of the game there, and their browser plays in the server here.
-
-### Connect to a game on another EiN
-
-When someone on another EiN invites you, open the game's page here and choose **Connect**, paste the
-link and choose **Connect**. The link says which game and map it is for. If the game is another of
-your games of the same kind that has the map, its page opens instead. The play button then says "On the
-server at" their EiN's address, and enters their game. **Disconnect** goes back to playing here.
-
-**Connect** is there while no server of the game runs here; while one does, the play button enters that one.
+A game played against a server also finds the servers of it that run here from its own menus, as
+it would on a home network: its search for local games, or its server browser's LAN list, shows every
+one, by its map and who plays, and choosing one joins it. Each server is at an address of its own
+there, such as `10.66.1.1`, which the game's console also connects to. This works whether you started
+the game with the play button or with **Join**, and for someone who opened a link to the game too.
 
 ### The services that run them
 
-A hosted game is run by a service, which runs while its module is installed:
+A hosted game is run by a service, which runs while its module is installed. It keeps what it runs
+in a hidden folder in the game, `.servers`, a game that is one file too, so whoever the game is
+shared with sees its servers too.
 
 - A game module whose games play against a server brings that server as a service of its own, with a
   name of its own.
@@ -239,15 +329,16 @@ games-list                                # the game modules and their games
 games-host rover classic arena3 --max 4 --mode deathmatch
 # k3x9
 games-servers                             # the games hosted, and who plays in each
-games-invite k3x9 --hours 2               # an invitation's link, valid two hours
+games-servers --game /groups/users/rover/classic   # the games hosted of one game
 games-stop k3x9
+share-link create /groups/users/rover/classic --page /games/rover/classic --sockets   # a game's link
 games-folders                             # keep the game modules' folders out of the media work
 ```
 
 `games-host` answers the hosted game's id once it runs, and `games-servers` lists each with its
-module, game, map, mode, players and state. `games-invite` answers the link's path on this EiN's
-address: put the address in front of it before you send it, such as
-`https://ein.example/__invite/…#rover::classic:arena3`. Downloading a game, and its game module's own
+module, game, map, mode, players and state. `share-link create` makes the same link **Share** does
+([Visitors and share links](../admin/permissions.md#visitors-and-share-links)): `--page` is the game's
+page and `--sockets` lets its visitors join its servers. Downloading a game, and its game module's own
 commands, are the game module's.
 
 ## Related pages

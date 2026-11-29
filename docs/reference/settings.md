@@ -2,7 +2,7 @@
 
 # Settings
 
-Every setting of an EiN with all its modules: 128 of them, in the groups the Settings page shows. [Configuration](../admin/configuration.md) says where each value comes from and how to change it.
+Every setting of an EiN with all its modules: 129 of them, in the groups the Settings page shows. [Configuration](../admin/configuration.md) says where each value comes from and how to change it.
 
 - **Who it is for**: _everyone_ is a system setting, which only an administrator changes, on Settings → System or with `config set`; _each person_ is a preference everyone sets for themselves, on Profile → Preferences.
 - **Default**: the value until someone changes it. A deployment can set another in `.env`, and a module can choose one.
@@ -1305,6 +1305,16 @@ Every setting of an EiN with all its modules: 128 of them, in the groups the Set
 | Who it is for | Everyone (an administrator sets it) |
 | Default | `0750` |
 | Kind | mode |
+
+### `CFG_PUBLIC_URL`
+
+**Public address**. The address people outside reach EiN at, such as https://ein.example.org: a share link is made with it, so one copied on the home network still opens elsewhere.
+
+| | |
+| --- | --- |
+| Who it is for | Everyone (an administrator sets it) |
+| Default | empty, which means the address EiN is opened at |
+| Kind | string |
 
 ### `CFG_GUEST_BROWSING`
 

@@ -422,7 +422,6 @@ those on every start, whatever they were changed to.
 | `/etc/users/<name>/.password` | `admin`                    | `0600` | Its user can neither read nor replace it.                                                                                                                                                                                                                               |
 | `/etc/groups/<group>/users`   | its creator, the group     | `0750` | Members may see who else is in the group, not add anyone.                                                                                                                                                                                                               |
 | `/var/links/<id>`             | `admin`                    | `0600` | A share link's record, holding its token.                                                                                                                                                                                                                               |
-| `/var/invitations/<id>`       | `admin`                    | `0600` | An [invitation](#invitations)'s record, holding only a hash of its token.                                                                                                                                                                                               |
 | `/var/logs`                   | `admin`, `users`           | `0750` | What EiN logs. The system log and the service logs in it are the `admin` group's alone.                                                                                                                                                                                 |
 | `/var/queues`, `/var/pools`   | `admin`                    | `0750` | The work EiN has in hand, which the **System** page shows; the `admin` group's alone. Reading a queue takes its entries, so a queue is read only by those who may write it; `queue-peek` shows its entries to those who may read it.                                    |
 | `/var/pipelines`              | `admin`, `users`           | `0750` | The pipelines; the runs, under `instances`, are the `admin` group's alone.                                                                                                                                                                                              |
@@ -459,53 +458,33 @@ The guest never writes, whatever a mode or an access list says, its own `/home/g
 
 A share link is a principal of its own: a uid nobody else holds, in no group. Making a link adds an
 entry `rx` for it on the node and on everything below it that its creator may change, passing over
-pinned nodes. Whoever opens the link reads what it opens and nothing an earlier link opened, never
+pinned nodes, and an entry `x` on each folder above the node that it could not pass through
+otherwise, such as a group's folder: enough to reach the node, not to list the folder. A creator who
+may not change such a folder cannot make the link. Whoever opens the link reads what it opens and nothing an earlier link opened, never
 writes, and loses the access when the link expires. Turning a link off takes its entry off every
 node, wherever the node has moved since. Someone already signed in who opens a link stays themselves.
 Every opening is recorded, with the address it came from, on the Status page's
 [Activity tab](monitoring.md#the-activity-tab). How to make and send one is on [Sharing](../guide/sharing.md#share-an-album-with-a-link).
 
-## Invitations
+Two things a link can be made with, for something other than an album:
 
-An invitation lets someone with no account here, or a page on another EiN, take part in something
-live: it opens socket and stream nodes, such as the socket a module's service listens on for the
-people who join, over a WebSocket (see
-[Talk live with a page](../develop/modules.md#talk-live-with-a-page)). Whoever holds its link opens
-those nodes and nothing else. It is made with `invitation`, by a module's command or by hand:
+- `--page <route>`: the page it opens, in place of the one the node's type or folder has. A game's
+  folder, say, opens at the game's page. The visitor is held to that page as to any link's.
+- `--sockets`: whoever holds it may also connect to the socket nodes under what it opens, to take
+  part in something live there, such as a game's server. That is the one thing a link's visitor does
+  that writes. The connection is made as the link's creator, as that account may now, so it never
+  reaches more than they do. A socket made under the node after the link counts too. Turning the link off, or its expiry, closes the connections.
 
 ```bash
 # in EiN's terminal
-invitation create --connect /tmp/board/socket
-# /__invite/Xq3…  opens rw /tmp/board/socket until 2026-11-28T09:12:00.000Z
-invitation list
-invitation remove 3f9a0c51d2e8b7a4
+share-link create /groups/family/game --page /games --sockets
+# /s/Xq3…  opens /groups/family/game at /games, its sockets to connect to until 2026-12-28T09:12:00.000Z
 ```
 
-What it can do:
-
-- Open each of its nodes in its own mode, `rw` to connect to a socket, `r` to read a stream or `w` to
-  write one (`--connect`, `--read`, `--write`), from a page at any address, without signing in: the
-  socket carries the token, and EiN neither reads a cookie on it nor asks which page it came from.
-- Write and read as the account that made it, as that account may now: it never reaches more than its
-  maker does, and stops when the maker's account is disabled or deleted.
-
-What it cannot do:
-
-- Open anything but socket and stream nodes, or a node it does not name, or one of its nodes in
-  another mode. Asking for any other path gets the same refusal whether the path exists or not.
-- List, read or change anything else, or sign anyone in. For an album, send a
-  [share link](../guide/sharing.md#share-an-album-with-a-link) instead.
-- Make itself again: EiN keeps only a hash of its token, so the link is shown once, when it is made.
-
-It works for 24 hours unless `--expires` says otherwise, and for at most 90 days. When it expires, or
-`invitation remove` turns it off, the sockets it opened close with 4410 and its link opens nothing
-more; the session-reaper removes expired ones' records. Only its maker or an administrator lists and
-removes it. Its link, `https://<your EiN>/__invite/<token>`, answers which nodes it opens and until
-when, to a page at any address:
-
-```json
-{ "nodes": [{ "path": "/tmp/board/wren/out", "mode": "r" }, { "path": "/tmp/board/wren/in", "mode": "w" }], "expires": "2026-11-28T09:12:00.000Z" }
-```
+A link is sent as `<address>/s/<token>`, the address being the **Public address**
+([`CFG_PUBLIC_URL`](../reference/settings.md#cfg_public_url)) when the administrator gives one, else
+the one EiN was opened at. Set it to the address people outside reach EiN at, such as
+`https://ein.example.org`, so that a link copied on the home network opens elsewhere too.
 
 ## Administrators
 

@@ -923,7 +923,7 @@ or with any mode that writes when it opens the node itself (<code>vfs.open</code
 nobody listens the socket is closed with 4503.</li>
 <li><strong><code>accept</code></strong> answers each connection in turn, and <code>undefined</code> once the listener is closed or the
 node removed. A connection&#39;s <code>peer</code> says who opened it: the account&#39;s <code>uid</code> and <code>gid</code>, and the
-<code>invitation</code> it came through (below).</li>
+share <code>link</code> it came through (below).</li>
 <li><strong>Messages</strong> are binary, at most 8 MiB each, and arrive whole, each <code>send</code> one message and each
 <code>read</code> one message when its size holds it. What a page sends before the service accepts it waits
 in its connection.</li>
@@ -959,8 +959,8 @@ and then closed with 4001.</li>
 <h3 id="who-may-open-them-and-how-they-end">Who may open them, and how they end<a class="anchor" href="#who-may-open-them-and-how-they-end" aria-label="Link to this section"></a></h3>
 <p>Who may open either is decided as for any <code>/file/</code> address: as the account signed in, with the
 node&#39;s own permissions, and only from EiN&#39;s own pages; a page from any other address cannot use the
-sign-in. A file ticket (<code>?ticket=</code>) reads a stream instead, and never writes, and an invitation
-(<code>?invite=</code>) opens its own nodes from a page at any address (below). <code>nodeSocketUrl(path, mode)</code>
+sign-in. A file ticket (<code>?ticket=</code>) reads a stream instead, and never writes, and a share link&#39;s
+visitor connects to the sockets under what the link opens (below). <code>nodeSocketUrl(path, mode)</code>
 gives a socket&#39;s address without opening it. Any other node type is refused.</p>
 <p>What could not open, and how a socket ended, is in its close code, with a reason a page can show.
 All of them are in <code>NODE_SOCKET_CLOSE</code>:</p>
@@ -1015,7 +1015,7 @@ All of them are in <code>NODE_SOCKET_CLOSE</code>:</p>
 <tr>
 <td>4403</td>
 <td><code>forbidden</code></td>
-<td>The account may not open the node in that mode, or the ticket or invitation does not open it</td>
+<td>The account may not open the node in that mode, or the ticket does not open it</td>
 </tr>
 <tr>
 <td>4404</td>
@@ -1030,7 +1030,7 @@ All of them are in <code>NODE_SOCKET_CLOSE</code>:</p>
 <tr>
 <td>4410</td>
 <td><code>gone</code></td>
-<td>The node was removed under its writer, or the invitation expired or was turned off</td>
+<td>The node was removed under its writer, or the share link expired or was turned off</td>
 </tr>
 <tr>
 <td>4503</td>
@@ -1040,35 +1040,24 @@ All of them are in <code>NODE_SOCKET_CLOSE</code>:</p>
 </tbody></table>
 </div>
 <h3 id="someone-with-no-account-here">Someone with no account here<a class="anchor" href="#someone-with-no-account-here" aria-label="Link to this section"></a></h3>
-<p>Someone without an account here, or a page served by another EiN, takes part through an
-<a href="../admin/permissions.html#invitations">invitation</a>: a token that opens the nodes it names, a socket to
-connect to or a stream to read or to write, as the account that made it, until it expires or is
-turned off. The service makes one when someone is invited, and hands its link to whoever invites
-them:</p>
-<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in the service: someone from elsewhere is invited to the board</span>
-invitation create --connect /tmp/recipes/board
-<span class="hljs-comment"># /__invite/Xq3…  opens rw /tmp/recipes/board until …</span></code></pre></div>
-<p>It works for 24 hours unless <code>--expires</code> says otherwise. With <code>JSON_OUTPUT=1</code> in front it answers
-the token, the link and the nodes as JSON. Either way it gives the token once: only a hash of it is
-kept. Put the server&#39;s own address in front of the link, <code>https://ein.example/__invite/Xq3…</code>, and
-send that. A page that is handed it, on this EiN or another, asks the link what it opens and opens
-each node with the token instead of a sign-in:</p>
-<div class="code" data-lang="tsx"><pre tabindex="0"><code>import { fetchInvitation, openNodeSocket } from '@ein/ui/lib';
-
-const invitation = await fetchInvitation(link);
-const sockets = invitation.nodes.map((node) =&gt; openNodeSocket(node.path, node.mode, { origin: invitation.origin, invite: invitation.token }));</code></pre></div>
-<p><code>fetchInvitation</code> reads <code>GET &lt;origin&gt;/__invite/&lt;token&gt;</code>, which answers a page at any address with the
-nodes and the expiry, <code>{ &quot;nodes&quot;: [{ &quot;path&quot;: …, &quot;mode&quot;: &quot;rw&quot; }], &quot;expires&quot;: &quot;2026-…Z&quot; }</code>, or <code>404</code>
-once the invitation opens nothing; <code>parseInvitationLink</code> splits a link into its EiN and token without
-asking. The socket is <code>wss://ein.example/file/&lt;path&gt;?mode=&lt;mode&gt;&amp;invite=&lt;token&gt;</code>: on it EiN reads no
-cookie and does not ask which page it came from, and opens only the invitation&#39;s nodes, each in its
-own mode. A connection made with it is its maker&#39;s, and its <code>peer.invitation</code> is the invitation&#39;s
-id, so the service can tell a guest from the maker. When the invitation expires or is turned off,
-its sockets close with 4410.</p>
+<p>Someone without an account here takes part through a share link made with <code>--sockets</code>
+(<a href="../admin/permissions.html#visitors-and-share-links">Visitors and share links</a>): whoever holds it
+reads what it opens, and connects to the socket nodes under it, a socket made since included, as
+the account that made the link, until it expires or is turned off. Keep a module&#39;s sockets under the
+node its link opens, as the games keep each game&#39;s servers in the game&#39;s folder, and give the link
+the page that shows it:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal, as someone who may change the board&#x27;s folder</span>
+share-link create /groups/family/board --page /board --sockets
+<span class="hljs-comment"># /s/Xq3…  opens /groups/family/board at /board, its sockets to connect to until …</span></code></pre></div>
+<p>A page makes the same link with <code>ShareButton</code> from <code>@ein/ui/components</code>, given
+<code>link={{ page, sockets: true }}</code>. The visitor&#39;s page connects with <code>openNodeSocket(path, &#39;rw&#39;)</code>, as
+anyone&#39;s does; a connection through the link is its maker&#39;s, and its <code>peer.link</code> is the link&#39;s id,
+so the service can tell a visitor from the maker. When the link expires or is turned off, its
+sockets close with 4410.</p>
 <p><code>openNodeSocket</code>, <code>nodeSocketUrl</code> and <code>NODE_SOCKET_CLOSE</code> came with core&#39;s module contract 0.15.71;
-invitations, <code>fetchInvitation</code>, <code>parseInvitationLink</code> and <code>openNodeSocket</code>&#39;s <code>origin</code> and <code>invite</code>
-with 0.15.73; and socket nodes, <code>isSocketListener</code>, <code>isSocketConnection</code> and <code>rw</code> with 0.15.74: give
-a module that uses them <code>&quot;coreApi&quot;: &quot;^0.15.74&quot;</code>.</p>
+socket nodes, <code>isSocketListener</code>, <code>isSocketConnection</code> and <code>rw</code> with 0.15.74; and share links&#39;
+<code>--page</code> and <code>--sockets</code>, <code>peer.link</code> and <code>ShareButton</code>&#39;s <code>link</code> with 0.15.79: give a module that
+uses them <code>&quot;coreApi&quot;: &quot;^0.15.79&quot;</code>.</p>
 <h2 id="react-to-changes-with-pipelines">React to changes with pipelines<a class="anchor" href="#react-to-changes-with-pipelines" aria-label="Link to this section"></a></h2>
 <p>A pipeline runs commands when something happens in the tree, such as a photo&#39;s metadata being read.
 Each file in <code>pipelines/</code> defines one:</p>
@@ -1273,6 +1262,18 @@ module:</p>
   <span class="hljs-attr">&quot;list&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;rover-list&quot;</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;fetch&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;rover-fetch&quot;</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;folder&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/groups/users/rover&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;offers&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;demo&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Star Rover (demo)&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;about&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;The first three levels, free to play and pass on.&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;download&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">8990046</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;url&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;https://example.com/rover/rover-demo.zip&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;sha256&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;f6db68de2a4b7dd8b250e2d8ab1c9a83ea321fabd2bb63c4c0dd5fed6f69e61a&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;keep&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;from&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ROVER/DATA0.PAK&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;to&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;demo/data0.pak&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;from&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ROVER/LICENSE.TXT&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;to&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;demo/license.txt&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;classic&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Star Rover (classic)&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;about&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;The 1996 release.&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;download&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2898794</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;keep&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;to&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;classic/data0.pak&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;drops&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
     <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;place&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;own-folder&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;label&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;a Star Rover game&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;\\.rvr$&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;magic&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;at&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;text&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;RVR1&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
     <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;place&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;module&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;label&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Star Rover&#x27;s game data&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;contains&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;rover.dat&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
@@ -1311,7 +1312,11 @@ module:</p>
 </tr>
 <tr>
 <td><code>fetch</code></td>
-<td>The command that fetches an offered game, given its id; only an administrator is offered it, since it downloads. Without it, offered games are shown and cannot be fetched</td>
+<td>The command that fetches an offered game that has no <code>url</code>, given its id, for a release <code>games-fetch</code> cannot unpack itself; only an administrator is offered it, since it downloads</td>
+</tr>
+<tr>
+<td><code>offers</code></td>
+<td>The free games it offers, which <strong>Download</strong> fetches with <code>games-fetch</code> (<a href="#free-games">Free games</a>)</td>
 </tr>
 <tr>
 <td><code>folder</code></td>
@@ -1327,6 +1332,21 @@ module:</p>
 </tr>
 </tbody></table>
 </div>
+<h4 id="free-games">Free games<a class="anchor" href="#free-games" aria-label="Link to this section"></a></h4>
+<p>An offer says what the Games page shows of a game not there yet, <code>title</code>, <code>about</code> and the bytes it
+downloads (<code>download</code>), with <code>family</code> when the module has several engines; and, for <code>games-fetch</code>
+to fetch it, the release&#39;s <code>url</code> (https) and its <code>sha256</code>, and what of it is kept (<code>keep</code>): each a
+file or a folder by its path in the module&#39;s folder (<code>to</code>) and, from a zip, its path in the zip
+(<code>from</code>), or, with one <code>to</code> alone, the release itself, whole. <strong>Download</strong>, an administrator&#39;s,
+runs <code>games-fetch &lt;module&gt; &lt;id&gt;</code>: it fetches the release into a hidden folder of the module&#39;s
+folder, checks its SHA-256, unpacks a zip there, and moves each kept path into place, unless one is
+there already, someone&#39;s upload say; then it removes the hidden folder. With <code>&quot;public&quot;: true</code> what
+is kept is readable by everyone, and the folders it is in, for something every game plays on that a
+share link&#39;s visitor reads beside the game. An offer without <code>url</code> is fetched by the module&#39;s own
+<code>fetch</code> command, given its id, for a release that is no zip.</p>
+<p>The module&#39;s list command answers its offers too, each while the first of its <code>keep</code> is not in its
+folder: <code>offeredGames(cmd, module)</code> from <code>@games/offers</code> reads them from the drop-in and answers
+those not there yet as offered entries.</p>
 <p>A drop-in with one wrong part is wrong as a whole: <code>games-list</code> leaves the module out and says why
 among its problems, which the Games page shows its administrator.</p>
 <p>Beside it, <code>etc/games.d/help.md</code> shows how to put the module&#39;s games together before they are
@@ -1351,7 +1371,12 @@ rover/
 <h3 id="the-list-command">The list command<a class="anchor" href="#the-list-command" aria-label="Link to this section"></a></h3>
 <p><code>games-list</code> runs every module&#39;s <code>list</code> command as the caller, with <code>JSON_OUTPUT=1</code> in front, and
 reads its answer as a list of <code>GameEntry</code>, one for each game, installed or offered. The answer may
-hold more of a game, what the module&#39;s own page needs to start it; Games reads only these:</p>
+hold more of a game, what the module&#39;s own page needs to start it: the game&#39;s page and the card
+read the module&#39;s games with <code>games-of &lt;module&gt;</code>, which answers them whole, each the adapter&#39;s
+game. Given a path, <code>games-of</code> runs the list command with it, for someone who opened a share link
+to the game, who reads that game and nothing else of the module&#39;s folder: the list command answers
+only the game there. <code>games-of</code> gives it only a path below the module&#39;s <code>folder</code> with no hidden
+part, and answers none for any other. Every game with a <code>path</code> can be shared. Games reads only these:</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -1369,7 +1394,7 @@ hold more of a game, what the module&#39;s own page needs to start it; Games rea
 </tr>
 <tr>
 <td><code>state</code></td>
-<td><code>installed</code>, here and playable, or <code>offered</code>, free to fetch with <code>fetch</code>. Required</td>
+<td><code>installed</code>, here and playable, or <code>offered</code>, one of the drop-in&#39;s <code>offers</code> not there yet. Required</td>
 </tr>
 <tr>
 <td><code>detail</code></td>
@@ -1401,11 +1426,11 @@ hold more of a game, what the module&#39;s own page needs to start it; Games rea
 </tr>
 <tr>
 <td><code>path</code></td>
-<td>An installed game&#39;s folder or file. <strong>Delete game</strong> removes it, and a dropped file placed <code>game</code> goes into it; without it neither is offered</td>
+<td>An installed game&#39;s folder or file. <strong>Delete game</strong> removes it, and a dropped file placed <code>game</code> goes into it, and when it was made is when the game was added, for <strong>Newest added</strong>; without it none of these</td>
 </tr>
 <tr>
 <td><code>family</code></td>
-<td>What plays it, when the module has more than one engine (<code>rover</code>, <code>rover2</code>): drop rules name families, and an invitation is played with a game of its own</td>
+<td>What plays it, when the module has more than one engine (<code>rover</code>, <code>rover2</code>): drop rules name families</td>
 </tr>
 <tr>
 <td><code>maps</code></td>
@@ -1487,7 +1512,6 @@ with the game as a parameter its list command fills:</p>
 the card drive:</p>
 <div class="code" data-lang="ts"><pre tabindex="0"><code><span class="hljs-keyword">import</span> <span class="hljs-keyword">type</span> { <span class="hljs-title class_">GameAdapter</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@games/adapter&#x27;</span>;
 <span class="hljs-keyword">import</span> <span class="hljs-keyword">type</span> { <span class="hljs-title class_">GameEntry</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@games/api&#x27;</span>;
-<span class="hljs-keyword">import</span> { execCommand } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@ein/ui/signals&#x27;</span>;
 <span class="hljs-keyword">import</span> { startRover } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./engine.ts&#x27;</span>;
 
 <span class="hljs-comment">/** A game as rover-list answers it, with what the engine needs to start it. */</span>
@@ -1496,7 +1520,6 @@ the card drive:</p>
 <span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> <span class="hljs-attr">adapter</span>: <span class="hljs-title class_">GameAdapter</span>&lt;<span class="hljs-title class_">RoverGame</span>&gt; = {
   <span class="hljs-attr">module</span>: <span class="hljs-string">&#x27;rover&#x27;</span>,
   <span class="hljs-attr">title</span>: <span class="hljs-string">&#x27;Star Rover&#x27;</span>,
-  <span class="hljs-attr">list</span>: <span class="hljs-function">() =&gt;</span> execCommand&lt;<span class="hljs-title class_">RoverGame</span>[]&gt;(<span class="hljs-string">&#x27;rover-list&#x27;</span>),
   <span class="hljs-attr">start</span>: startRover,
   <span class="hljs-attr">help</span>: <span class="hljs-string">&#x27;The mouse steers and fires, W A S D move, Space jumps, Escape opens the menu.&#x27;</span>,
   <span class="hljs-attr">pointer</span>: <span class="hljs-literal">true</span>,
@@ -1519,10 +1542,6 @@ the card drive:</p>
 <td>What the page says before it knows the game</td>
 </tr>
 <tr>
-<td><code>list()</code></td>
-<td>The module&#39;s games, with all <code>start</code> needs: its list command&#39;s answer</td>
-</tr>
-<tr>
 <td><code>start()</code></td>
 <td>Load the engine and the game&#39;s files, and start it; answers a <code>RunningGame</code></td>
 </tr>
@@ -1533,6 +1552,10 @@ the card drive:</p>
 <tr>
 <td><code>keys</code></td>
 <td>The game&#39;s controller drawn with the player&#39;s keys on it (<code>GameKeys</code>), which the page shows where a keyboard plays: below. None for a game whose keys <code>help</code> says</td>
+</tr>
+<tr>
+<td><code>touch</code></td>
+<td>The game&#39;s controls on a touch screen (<code>GameTouch</code>), drawn beside the game where a touch screen plays it on its side: below. None for a game that needs a keyboard, or that a tap plays as a click</td>
 </tr>
 <tr>
 <td><code>pointer</code></td>
@@ -1549,6 +1572,10 @@ the card drive:</p>
 <tr>
 <td><code>frame</code></td>
 <td>The shape the game is always shown at, whatever size it draws at: 640 by 480 for an engine drawing 320 by 200 for a 4:3 screen. Without it the shape is each frame&#39;s own, starting at 640 by 480, so a wider video mode the player picks shows wider</td>
+</tr>
+<tr>
+<td><code>dialogs</code></td>
+<td>The module&#39;s dialogs of its own for a game (<code>GameDialog</code>), an entry each in the game page&#39;s <strong>⋮</strong>: below</td>
 </tr>
 </tbody></table>
 </div>
@@ -1568,7 +1595,7 @@ player&#39;s key on each button, and let the player change them. <code>keys</cod
 </thead>
 <tbody><tr>
 <td><code>Pad</code></td>
-<td>A component, <code>{ game, editable }</code>: the game&#39;s controller with the player&#39;s keys on it. In the header <code>editable</code> is false, to look at; in the <strong>Keys</strong> dialog it is true, where a click on a button and then a key gives the button that key</td>
+<td>A component, <code>{ game, editable, kept }</code>: the game&#39;s controller with the player&#39;s keys on it, read from <code>kept</code>, the player&#39;s kept files of the game (<code>KeptFiles</code>, below). In the header <code>editable</code> is false, to look at; in the <strong>Keys</strong> dialog it is true, where a click on a button and then a key gives the button that key</td>
 </tr>
 <tr>
 <td><code>has(game)</code></td>
@@ -1580,12 +1607,143 @@ player&#39;s key on each button, and let the player change them. <code>keys</cod
 </tr>
 </tbody></table>
 </div>
+<p>The games kit draws a controller for the module. <code>@games/keyboard</code> has the drawing, 320 by 124
+(<code>PadDrawing</code>, with what goes under it as <code>below</code>), its key caps (<code>KeyCap</code>: a label, the name under
+it, a tooltip, dim or lit while it waits for its new key), names (<code>PadName</code>), and the mouse
+(<code>MouseDrawing</code>: its buttons, its wheel, its middle click and lines under it). For keys that change
+in the <strong>Keys</strong> dialog, <code>useKeyPicker(onKey, takes)</code> keeps the piece picked: the next key pressed
+goes to <code>onKey</code> with it, unless <code>takes</code> refuses it, and Escape or a click elsewhere lets go;
+<code>pickProps</code> makes a piece of the module&#39;s own drawing one to pick, and <code>PickerLine</code> is the line
+under it with <strong>Reset</strong>. <code>PadNote</code> is the line for keys changed in the game&#39;s own menu.
+<code>@games/key-names</code> names a <code>KeyboardEvent.code</code> for a cap (<code>keyLabel</code>: <code>W</code>, <code>↑</code>, <code>Ctrl</code>) and a
+tooltip (<code>keyName</code>: <code>up arrow</code>, <code>right Shift</code>), and <code>typedCharacter(code, shift)</code> is the character
+it types on a US keyboard, for a game whose fields are typed into.</p>
 <p>On a computer with a mouse, a header at least 1100 pixels wide shows the controller at its top right, above its buttons,
 on a dark panel, then the <code>shortcuts</code> and the page&#39;s own <kbd>F11</kbd> <strong>Fullscreen</strong>, whose row
 is the fullscreen button; the header&#39;s fullscreen button and the help line&#39;s sentence on
 <kbd>F11</kbd> are left out then. <strong>Keys</strong> under <strong>⋮</strong> opens the dialog wherever the module draws a
-controller and a keyboard plays. Which keys the player has, and where they are kept, is the
-module&#39;s: a file in the player&#39;s module folder, <code>~/.rover/keys.json</code>, has them on every computer.</p>
+controller and a keyboard plays. The player&#39;s keys are in a file the game keeps (<a href="#saves">Saves</a>),
+its settings say: <code>kept</code> is the files the page has of the game now, read as the page shows the
+game and again whenever the game writes one, so the drawing follows a key changed in the game&#39;s own
+menu.</p>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>KeptFiles</code></th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>read</code></td>
+<td>Whether the files are read; until then every file is <code>undefined</code></td>
+</tr>
+<tr>
+<td><code>file(name)</code></td>
+<td>The file at <code>name</code>, its path in the saves folder as <code>kept</code> matches it: its bytes, or <code>null</code> when the player has none</td>
+</tr>
+<tr>
+<td><code>text(name)</code></td>
+<td>The same file as text</td>
+</tr>
+<tr>
+<td><code>write(name, data)</code></td>
+<td>Keep <code>data</code>, bytes or text, as the file <code>name</code>: written after whatever the game wrote before it, and handed to the game running (<code>RunningGame.changed</code>). Without an account it lasts as long as the page</td>
+</tr>
+</tbody></table>
+</div>
+<p>A game played with a pad can be played on a phone or a tablet too. <code>touch</code> is a <code>GameTouch</code>, the
+controls the page draws left and right of the game, each pressing a key the game takes through
+<code>RunningGame.key</code>, as long as a finger is on it:</p>
+<div class="code" data-lang="ts"><pre tabindex="0"><code><span class="hljs-attr">touch</span>: {
+  <span class="hljs-attr">has</span>: <span class="hljs-function">(<span class="hljs-params">game</span>) =&gt;</span> game.<span class="hljs-property">pad</span> !== <span class="hljs-literal">undefined</span>,
+  <span class="hljs-attr">controls</span>: <span class="hljs-function">(<span class="hljs-params">game, kept</span>) =&gt;</span> ({
+    <span class="hljs-attr">left</span>: [{ <span class="hljs-attr">kind</span>: <span class="hljs-string">&#x27;dpad&#x27;</span>, <span class="hljs-attr">id</span>: <span class="hljs-string">&#x27;dpad&#x27;</span>, <span class="hljs-attr">x</span>: <span class="hljs-number">50</span>, <span class="hljs-attr">y</span>: <span class="hljs-number">96</span>, <span class="hljs-attr">size</span>: <span class="hljs-number">84</span>, <span class="hljs-attr">keys</span>: { <span class="hljs-attr">up</span>: <span class="hljs-string">&#x27;ArrowUp&#x27;</span>, <span class="hljs-attr">down</span>: <span class="hljs-string">&#x27;ArrowDown&#x27;</span>, <span class="hljs-attr">left</span>: <span class="hljs-string">&#x27;ArrowLeft&#x27;</span>, <span class="hljs-attr">right</span>: <span class="hljs-string">&#x27;ArrowRight&#x27;</span> } }],
+    <span class="hljs-attr">right</span>: [
+      { <span class="hljs-attr">kind</span>: <span class="hljs-string">&#x27;button&#x27;</span>, <span class="hljs-attr">id</span>: <span class="hljs-string">&#x27;b&#x27;</span>, <span class="hljs-attr">x</span>: <span class="hljs-number">30</span>, <span class="hljs-attr">y</span>: <span class="hljs-number">110</span>, <span class="hljs-attr">size</span>: <span class="hljs-number">36</span>, <span class="hljs-attr">key</span>: <span class="hljs-string">&#x27;KeyZ&#x27;</span>, <span class="hljs-attr">label</span>: <span class="hljs-string">&#x27;B&#x27;</span>, <span class="hljs-attr">color</span>: <span class="hljs-string">&#x27;#c8342e&#x27;</span> },
+      { <span class="hljs-attr">kind</span>: <span class="hljs-string">&#x27;button&#x27;</span>, <span class="hljs-attr">id</span>: <span class="hljs-string">&#x27;a&#x27;</span>, <span class="hljs-attr">x</span>: <span class="hljs-number">72</span>, <span class="hljs-attr">y</span>: <span class="hljs-number">86</span>, <span class="hljs-attr">size</span>: <span class="hljs-number">36</span>, <span class="hljs-attr">key</span>: <span class="hljs-string">&#x27;KeyX&#x27;</span>, <span class="hljs-attr">label</span>: <span class="hljs-string">&#x27;A&#x27;</span>, <span class="hljs-attr">color</span>: <span class="hljs-string">&#x27;#c8342e&#x27;</span> },
+      { <span class="hljs-attr">kind</span>: <span class="hljs-string">&#x27;button&#x27;</span>, <span class="hljs-attr">id</span>: <span class="hljs-string">&#x27;start&#x27;</span>, <span class="hljs-attr">x</span>: <span class="hljs-number">50</span>, <span class="hljs-attr">y</span>: <span class="hljs-number">160</span>, <span class="hljs-attr">size</span>: <span class="hljs-number">36</span>, <span class="hljs-attr">key</span>: <span class="hljs-string">&#x27;Enter&#x27;</span>, <span class="hljs-attr">label</span>: <span class="hljs-string">&#x27;Start&#x27;</span>, <span class="hljs-attr">shape</span>: <span class="hljs-string">&#x27;pill&#x27;</span> },
+    ],
+  }),
+},</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>has(game)</code></td>
+<td>Whether the game has touch controls; every game when left out</td>
+</tr>
+<tr>
+<td><code>controls(game, kept)</code></td>
+<td>The controls, <code>left</code> and <code>right</code> of the game, pressing the player&#39;s own keys as their kept files (<code>KeptFiles</code>) have them</td>
+</tr>
+<tr>
+<td><code>look</code></td>
+<td>For a game that looks with the mouse: how far a finger dragged over the game moves it (<code>RunningGame.mouse</code>), per pixel</td>
+</tr>
+</tbody></table>
+</div>
+<p>Each side is 100 wide and 200 high, drawn as large as fits beside the game, and a control is placed
+by its centre, <code>x</code> and <code>y</code>, and <code>size</code> across; a control placed past the side&#39;s edge towards the
+middle stands over the game, each side reaching to the middle of the frame. A <code>dpad</code> is a round
+joystick, its knob following the finger: it presses the key of each direction a finger points it
+in from its middle, two at a diagonal, and keeps the finger put down on it until it is lifted. With
+<code>turn</code>, for a game that turns with the mouse, its left and right move the mouse instead of pressing
+keys: nothing in its middle, then faster the further out the finger is, up to <code>turn</code> a second at its
+rim, so a thumb aims finely near the middle; a games page without <code>turn</code> presses the keys. With
+<code>center</code>, a key and a label, a quick tap that stays in its middle presses that key, the label drawn
+in its knob. A <code>slider</code>, for a game that looks with the mouse, stands upright, <code>size</code> high: a finger
+on it looks up and down by the mouse, slowly near its middle and up to <code>look</code> a second at its ends,
+and its knob goes back to the middle as the finger lets go; slid a little aside from where it was
+put down, the finger also holds its <code>keys.left</code> or <code>keys.right</code>, named by its <code>labels</code>, as Jump and
+Fire; with <code>center</code>, letting go presses that key, the game&#39;s key that levels the view. A <code>button</code>
+with <code>toggle</code> holds its key down from one tap to the next, as running on and off. A <code>button</code>
+presses its <code>key</code>, shows its <code>label</code>, and is round, or a <code>pill</code> as a console&#39;s Start is, in its
+<code>color</code> when given. A finger slid onto another button presses that one, and one between two close
+buttons presses both. With <code>look</code>, a finger dragged over the game, between the two sides, moves the
+mouse <code>look</code> for each pixel it moves, which turns and looks in a shooter; a tap there is no click.
+Every game, with <code>touch</code> or without, is shown fullscreen in landscape on a touch screen: Play does
+it, turning the screen to landscape does too, and Back or holding the phone upright pauses it (<a href="../games/index.html#play-on-a-phone-or-a-tablet">Play on a phone or a tablet</a>).</p>
+<p>A control&#39;s <code>id</code> names it whatever key it presses, the same for every game of the module, and is
+what a game&#39;s layout changes it by: the players lay out each game&#39;s controls for everyone who plays
+it (<a href="../games/index.html#lay-out-a-games-controls">Lay out a game&#39;s controls</a>), and the page keeps the
+layout in the game itself, <code>&lt;game&gt;/.touch.json</code>, as each control&#39;s changes by its id:</p>
+<div class="code" data-lang="json"><pre tabindex="0"><code><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;select&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;hidden&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;b&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;label&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Jump&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;a&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;y&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">40</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;size&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">44</span> <span class="hljs-punctuation">}</span> <span class="hljs-punctuation">}</span></code></pre></div>
+<p>A control can be <code>hidden</code>, put on the other <code>side</code>, at another <code>x</code> and <code>y</code> (past the side, over the
+game, too), of another <code>size</code>, and a button given another <code>label</code>. A control without an <code>id</code> stays as the module draws it. <code>controls</code>
+may give a game fewer controls than its console has, as for a game its file says needs fewer
+buttons; the layout&#39;s changes to a control the module no longer gives are left aside.</p>
+<p>What a module has for a game beyond playing it, its add-ons to fetch say, goes in a dialog of its
+own, which an entry of the game page&#39;s <strong>⋮</strong> opens. <code>dialogs</code> is a list of <code>GameDialog</code>:</p>
+<div class="code" data-lang="ts"><pre tabindex="0"><code><span class="hljs-attr">dialogs</span>: [{ <span class="hljs-attr">label</span>: <span class="hljs-string">&#x27;Packs&#x27;</span>, <span class="hljs-attr">icon</span>: <span class="hljs-string">&#x27;package&#x27;</span>, <span class="hljs-attr">has</span>: <span class="hljs-function">(<span class="hljs-params">game</span>) =&gt;</span> game.<span class="hljs-property">packs</span> !== <span class="hljs-literal">undefined</span>, <span class="hljs-title class_">Dialog</span>: <span class="hljs-title class_">RoverPacks</span> }],</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>label</code></td>
+<td>The entry&#39;s text in <strong>⋮</strong></td>
+</tr>
+<tr>
+<td><code>icon</code></td>
+<td>A <a href="https://tabler.io/icons">Tabler icon</a>&#39;s name, beside it</td>
+</tr>
+<tr>
+<td><code>has(game)</code></td>
+<td>Whether the game has the dialog; every game when left out</td>
+</tr>
+<tr>
+<td><code>Dialog</code></td>
+<td>A component, <code>{ game, opened, onClose }</code>: the dialog the entry opens, which shows and does what the module&#39;s</td>
+</tr>
+</tbody></table>
+</div>
 <p><code>start</code> is given <code>StartOptions</code>:</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
@@ -1612,7 +1770,15 @@ module&#39;s: a file in the player&#39;s module folder, <code>~/.rover/keys.json
 </tr>
 <tr>
 <td><code>onKeep</code></td>
-<td>Call it with each file the game writes that is to be kept, a save or its settings; with <code>folder</code>, a save slot&#39;s folder whose files replace all it had. None without an account</td>
+<td>Call it with each file the game writes that is to be kept, a save or its settings; with <code>folder</code>, a save slot&#39;s folder whose files replace all it had. Without an account what it is given lasts as long as the page</td>
+</tr>
+<tr>
+<td><code>onProgress</code></td>
+<td>Call it with what the game is doing while it starts, <code>{ label, fraction, fetched }</code> (what it does, how far it has come from 0 to 1, and the bytes it fetched from EiN): the page keeps its spinner until the game&#39;s first frame, with these under it</td>
+</tr>
+<tr>
+<td><code>onStatus</code></td>
+<td>A line the game says of itself while it runs, which the page shows in the header&#39;s line beside the hosted game&#39;s: who plays which controller, say; empty takes it back</td>
 </tr>
 <tr>
 <td><code>name</code></td>
@@ -1624,7 +1790,11 @@ module&#39;s: a file in the player&#39;s module folder, <code>~/.rover/keys.json
 </tr>
 <tr>
 <td><code>online</code></td>
-<td>A hosted game to play in: <code>network</code>, the <code>Network</code> to it, and <code>address</code>, what the engine connects to (<a href="#playing-together">Playing together</a>)</td>
+<td>A hosted game to play in: <code>network</code>, the <code>Network</code> to it, <code>address</code>, what the engine connects to, and <code>server</code>, the hosted game&#39;s <code>ServerInfo</code>, its map and mode among the rest (<a href="#playing-together">Playing together</a>)</td>
+</tr>
+<tr>
+<td><code>lobby</code></td>
+<td>For a module whose players are relayed: the games hosted of the game, which its own menus join and leave while it runs (<a href="#through-the-relay">Through the relay</a>)</td>
 </tr>
 <tr>
 <td><code>demo</code></td>
@@ -1654,11 +1824,15 @@ module&#39;s: a file in the player&#39;s module folder, <code>~/.rover/keys.json
 </tr>
 <tr>
 <td><code>draw(image)</code></td>
-<td>Copy the current frame into <code>image</code>, an <code>ImageData</code> of that size. A game gives <code>draw</code> or <code>paint</code>, not both: <code>draw</code> when its frame is pixels it can copy at once</td>
+<td>Copy the current frame into <code>image</code>, an <code>ImageData</code> of that size. A game gives one of <code>draw</code>, <code>paint</code> and <code>element</code>: <code>draw</code> when its frame is pixels it can copy at once</td>
 </tr>
 <tr>
 <td><code>paint(context)</code></td>
 <td>Draw the current frame onto <code>context</code>, a <code>CanvasRenderingContext2D</code> whose canvas the page has made that size, for a game that has its frame as something drawable: an <code>ImageBitmap</code> from a worker&#39;s <code>OffscreenCanvas</code>, or a canvas of its own</td>
+</tr>
+<tr>
+<td><code>element</code></td>
+<td>The element the game shows its frames on itself, for an engine that draws on a canvas of its own the page cannot copy from: the page puts it in the frame, filling it, in place of its canvas, and draws nothing. The mouse over it is the game&#39;s to listen to, as a position on the frame. <strong>Use this frame as cover</strong> takes its picture: the element when it is a canvas, else the canvas in it</td>
 </tr>
 <tr>
 <td><code>key(pressed, code)</code></td>
@@ -1696,6 +1870,10 @@ module&#39;s: a file in the player&#39;s module folder, <code>~/.rover/keys.json
 <td><code>fullscreen()</code>, <code>setFullscreen(on)</code></td>
 <td>Whether the game is to be shown fullscreen, as its own video menu sets it. Optional: the page follows it, and sets it for <strong>F11</strong>, its button, or the browser leaving fullscreen itself. Without them the page keeps its own</td>
 </tr>
+<tr>
+<td><code>changed(file)</code></td>
+<td>The page wrote the player&#39;s kept file <code>file</code>, <code>{ name, data }</code>, as the <strong>Keys</strong> dialog changed a key (<code>KeptFiles.write</code>): the game plays with it from now on. Optional</td>
+</tr>
 </tbody></table>
 </div>
 <p><code>quitted(error)</code> recognises an engine built with Emscripten exiting with status 0, which Quit in its
@@ -1706,7 +1884,8 @@ until fullscreen is turned off or the game ends.</p>
 <h3 id="the-engine-in-a-worker">The engine in a worker<a class="anchor" href="#the-engine-in-a-worker" aria-label="Link to this section"></a></h3>
 <p>A game&#39;s engine runs in a Web Worker of its module, not on the page: there it may read the game&#39;s
 files a piece at a time as it asks for them, with synchronous range requests, and a slow frame does
-not stall the page. Games gives both ends, so <code>start</code> is one call. The engine has a platform layer
+not stall the page. The pieces read are kept in the browser, so the game&#39;s next start there reads
+them without asking EiN again. Games gives both ends, so <code>start</code> is one call. The engine has a platform layer
 of its own, as doomgeneric&#39;s is, and not SDL: SDL&#39;s browser port listens to the page&#39;s DOM events,
 which a worker has none of. Everything between the two goes by <code>postMessage</code>, frames and sound
 transferred rather than copied, and nothing is shared memory: EiN&#39;s pages are not cross-origin
@@ -1772,7 +1951,7 @@ the worker&#39;s, which answers the <code>RunningGame</code> once the engine has
 </tr>
 <tr>
 <td><code>options</code></td>
-<td><code>sound</code>, <code>log</code>, <code>onKeep</code> and <code>online</code> of the <code>StartOptions</code>, as <code>start</code> was given them</td>
+<td><code>sound</code>, <code>log</code>, <code>onKeep</code>, <code>onProgress</code>, <code>onStatus</code> and <code>online</code> of the <code>StartOptions</code>, as <code>start</code> was given them</td>
 </tr>
 </tbody></table>
 </div>
@@ -1885,14 +2064,25 @@ and Quit ends it as <code>quitted</code> recognises.</p>
 </tbody></table>
 </div>
 <p>Anything <code>boot</code> or a tick throws ends the game, Emscripten&#39;s <code>ExitStatus</code> of 0 as Quit. The page&#39;s
-services on <code>boot</code> are <code>log(line)</code>; <code>keep({ files, folder })</code>, files of the player&#39;s for <code>onKeep</code>;
-<code>network</code>, when the game plays online, with <code>open(port)</code> (0 for a free port), <code>close</code>, <code>send(from, ip, to, data)</code>, <code>recv(port)</code> and <code>waiting(port)</code>, as a <code>Network</code>&#39;s; <code>music</code>, when the page plays the
+services on <code>boot</code> are <code>log(line)</code>; <code>progress({ label, fraction })</code>, what the engine is doing as it
+starts, for <code>onProgress</code>, merged into what it said before (<code>startEmscripten</code> adds the bytes its lazy
+files fetch); <code>status(line)</code>, a line of the game&#39;s own while it runs, for <code>onStatus</code>;
+<code>keep({ files, folder })</code>, files of the player&#39;s for <code>onKeep</code>;
+<code>network</code>, when the game plays online, with <code>open(port)</code> (0 for a free port), <code>close</code>, <code>send(from, ip, to, data)</code>, <code>recv(port)</code> and <code>waiting(port)</code>, as a <code>Network</code>&#39;s, and in a relayed game <code>relay</code>,
+who plays as the relay last said it (<code>you</code>, <code>host</code> and <code>players</code>, <a href="#through-the-relay">Through the relay</a>),
+which the page brings with the first tick after it changed, before that tick&#39;s datagrams, and
+<code>onRoster(listener)</code> hears; <code>lobby</code>, when the game has one, the games hosted as <code>GameLobby</code> has them,
+for the engine&#39;s menus (<code>servers</code>, <code>onServers</code>, <code>join(id)</code>, <code>leave()</code>, and <code>joined</code> and
+<code>onJoined(listener)</code>, which hears the game joined or left, or why one could not be joined, after
+<code>network.relay</code> has changed with it); <code>music</code>, when the page plays the
 game&#39;s music, a <code>MusicSink</code>; and <code>end(error?)</code>, for an engine that ends outside a tick, as one whose
 main loop runs on its own does.</p>
 <p>For an engine built with Emscripten, <code>@games/engine</code> has the rest. Build it as an ES module
 (<code>-sMODULARIZE -sEXPORT_ES6</code>) that does not run its <code>main</code> by itself (<code>-sINVOKE_RUN=0</code>), with <code>FS</code>
 and the heap views it uses exported, and keep the glue and the wasm in the module&#39;s files, outside
-the UI build:</p>
+the UI build. A module&#39;s worker may not evaluate a string as script, which EiN&#39;s Content Security
+Policy forbids, so <code>emscripten_run_script</code> throws there: call JavaScript from C through <code>EM_JS</code> or a
+<code>--js-library</code>.</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -1905,8 +2095,8 @@ the UI build:</p>
 <td>Loads the glue and compiles the wasm from its bytes, gives <code>Module</code> the page&#39;s services where the platform layer calls them (<code>print</code>, <code>printErr</code>, <code>einNet</code>, <code>einMusic</code>, and <code>einWrote(path)</code> with <code>options.written</code>), puts <code>lazy</code> and <code>files</code> in its file system, and answers the module. <code>options.canvas</code> is the canvas the engine draws on with WebGL, <code>options.module</code> more of <code>Module</code>&#39;s options</td>
 </tr>
 <tr>
-<td><code>lazyFile(fs, path, url, size?)</code></td>
-<td>A file of the engine&#39;s file system read from EiN a megabyte at a time, each piece fetched once with a synchronous range request</td>
+<td><code>lazyFile(fs, path, url, size?, chunk?, hooks?)</code></td>
+<td>A file of the engine&#39;s file system read from EiN a megabyte at a time (<code>chunk</code>), each piece fetched once with a synchronous range request; <code>hooks</code> may have the pieces read before (<code>pieces</code>), keep those fetched (<code>keep</code>) and hear each fetch&#39;s bytes (<code>fetched</code>). <code>startEmscripten</code> gives it the pieces kept in the browser&#39;s IndexedDB, by the file&#39;s URL and size, so a game&#39;s next start fetches only what it has not read before</td>
 </tr>
 <tr>
 <td><code>FrameCanvas</code></td>
@@ -1937,7 +2127,10 @@ in the order the game wrote them. A save slot written as a whole (<code>{ files,
 empties the slot&#39;s folder first. Files <code>kept.shared</code> matches as well are kept once for every game of
 the module, in <code>~/.rover</code> itself: settings a player has whatever they play, as
 <code>kept: { pattern: /^(rover\.cfg|save\/s\d+\/[^/]+)$/, depth: 2, shared: /^rover\.cfg$/ }</code> keeps the
-key bindings in <code>~/.rover/rover.cfg</code>. Someone not signed in keeps nothing.</p>
+key bindings in <code>~/.rover/rover.cfg</code>. Someone not signed in, as whoever opened a share link to the
+game, keeps nothing past the page, and <code>start</code> is given no <code>name</code> for them: they play under the name
+they give in the game. The controller and the touch controls are given the same files
+(<code>KeptFiles</code>), and a key the <strong>Keys</strong> dialog changes is written among them.</p>
 <h3 id="dropped-files">Dropped files<a class="anchor" href="#dropped-files" aria-label="Link to this section"></a></h3>
 <p>Each rule in <code>drops</code> is tried on each thing dropped on the Games page, a file or a folder, in the
 browser, before anything is uploaded. Every condition a rule gives must hold, and it gives at least
@@ -1985,14 +2178,22 @@ or none, the person chooses: among those that hold, or, when none does, any modu
 installed game. Nothing starts by itself.</p>
 <h3 id="playing-together">Playing together<a class="anchor" href="#playing-together" aria-label="Link to this section"></a></h3>
 <p>A game is hosted, joined and stopped by Games&#39; commands, the same for every module:
-<code>games-host &lt;module&gt; &lt;game&gt; [map] --max N --mode M</code>, <code>games-servers</code>, <code>games-join &lt;id&gt;</code>,
-<code>games-invite &lt;id&gt;</code> and <code>games-stop &lt;id&gt;</code>. A hosted game is a folder,
-<code>/groups/users/games/servers/&lt;module&gt;/&lt;id&gt;</code>, with its <code>server.json</code> (<code>ServerInfo</code>: its game, map,
-mode, who hosted it, its state and players) and one socket node, <code>socket</code>, which each player&#39;s page
-connects to with <code>rw</code>, or with an invitation from another EiN
-(<a href="#talk-live-with-a-page">Talk live with a page</a>). The service that runs the module&#39;s games makes
-the module&#39;s folder, which is how <code>games-host</code> knows the service runs, and runs each game
-<code>games-host</code> asks for in it.</p>
+<code>games-host &lt;module&gt; &lt;game&gt; [map] --max N --mode M</code>, <code>games-servers [--game &lt;folder&gt;]</code>,
+<code>games-join &lt;id&gt; [--game &lt;folder&gt;]</code> and <code>games-stop &lt;id&gt;</code>. A hosted game is a folder in its game&#39;s
+servers folder, in the game, <code>&lt;game&gt;/.servers/&lt;id&gt;</code>, a game that is one file as one that is a folder,
+since any node holds children. It has its <code>server.json</code> (<code>ServerInfo</code>:
+its game, where the game is, <code>path</code>, its servers folder, <code>servers</code>, map, mode, who hosted it, its
+state and players) and one socket node, <code>socket</code>, which each player&#39;s page connects to with <code>rw</code>
+(<a href="#talk-live-with-a-page">Talk live with a page</a>). Being in the game, it is shared as the game is:
+a share link to the game made with <code>--sockets</code>, as <strong>Share</strong> makes it, lets whoever holds it join
+it, and <code>--game</code> looks in that game alone, which is all they may read. A hosted game&#39;s
+<code>server.json</code> is made its writer&#39;s, since what is made under a file is otherwise the file&#39;s
+owner&#39;s. A game hosted needs a place of its own, its entry&#39;s <code>path</code>, a folder or a file. The service
+that runs the module&#39;s games makes the servers folder of each game its list command answers
+installed and <code>hostable</code>, wherever in the module&#39;s folder it is (a console&#39;s folder of game files,
+say), open to every account, and lists the games again when anything in the folder but a hosted game
+changes. It also makes a folder for the module in <code>/groups/users/games/services</code>, which is how
+<code>games-host</code> knows the service runs.</p>
 <p>The drop-in&#39;s <code>multiplayer</code> says how:</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
@@ -2018,6 +2219,10 @@ the module&#39;s folder, which is how <code>games-host</code> knows the service 
 <td>The maps offered first, in order, when a game has them; else its first</td>
 </tr>
 <tr>
+<td><code>watchers</code></td>
+<td>A relayed game: how many more than play may join to watch; the relay seats them too, and the engine says who plays</td>
+</tr>
+<tr>
 <td><code>transport</code></td>
 <td><code>server</code>, the players play against a server the module&#39;s own service runs; <code>relay</code>, they play peer to peer, through Games&#39; <code>games-relay</code></td>
 </tr>
@@ -2028,13 +2233,21 @@ datagrams to a <code>Network</code> from <code>@games/net</code> in place of UDP
 <code>open(port)</code> (0 for a free port), <code>close(port)</code>, <code>send(from, ip, to, data)</code>, <code>recv(port)</code>, which
 answers <code>{ ip, port, data }</code> or nothing, and <code>waiting(port)</code>. An address is one number, as
 <code>addressNumber(&#39;10.66.0.1&#39;)</code> and <code>addressText</code> turn it. A socket keeps 256 datagrams unread before
-it drops the oldest, and a datagram for nobody is dropped, as UDP drops it.</p>
+it drops the oldest, 16,384 in a relayed game, whose peers count on all of them arriving, those sent
+while a level loads too; and a datagram for nobody is dropped, as UDP drops it.</p>
 <h4 id="against-a-server">Against a server<a class="anchor" href="#against-a-server" aria-label="Link to this section"></a></h4>
 <p>Each message is a frame: the port the datagram is from and the port it is for, two bytes each,
 big-endian (<code>FRAME_HEADER</code>, 4 bytes), then its bytes, at most 65,535. <code>frame(from, to, data)</code> and
-<code>unframe(message)</code> make and read one. A player sees the server at <code>SERVER_ADDRESS</code>, <code>10.66.0.1</code>,
-which is <code>online.address</code>: the page&#39;s <code>Network</code> sends every datagram up the link, whatever address
-it is for, and gives every one that comes down as from that address.</p>
+<code>unframe(message)</code> make and read one.</p>
+<p>The page gives a game whose module plays against servers <code>servers</code>, a <code>Network</code> every running
+server of the game is on, each at an address of its own, <code>10.66.1.1</code>, <code>10.66.2.1</code> and on, kept
+while the game runs, whether or not the game joins one as it starts. A datagram for a server&#39;s
+address goes up that server&#39;s link, which the page opens as the game first sends it anything; one
+for <code>BROADCAST_ADDRESS</code>, <code>255.255.255.255</code>, goes up every server&#39;s; and every one that comes down
+is from the address of the server it came from. So an engine&#39;s own search for local games, a
+broadcast on its own port, hears every server answer, and connecting to an address plays there:
+pass the broadcast on rather than drop it. Joining a server from the start, as the play button
+does, <code>online</code> is the same network with that server&#39;s address.</p>
 <p>The module&#39;s own service runs its games with <code>GameServers</code> from <code>@games/host</code> and a <code>ServerEngine</code>
 of its own. The service is a command with <code>admin: true</code> and <code>daemon: true</code> in its <code>spec</code>, run by
 <code>services/rover-server/start.sh</code>:</p>
@@ -2069,12 +2282,12 @@ count what it runs, as Games&#39; own <code>games-relay</code> does:</p>
   <span class="hljs-attr">&quot;restartPolicy&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;on-failure&quot;</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;statusCommand&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;games-servers --module rover --count&quot;</span>
 <span class="hljs-punctuation">}</span></code></pre></div>
-<p><code>GameServers</code> does everything but the game: it makes the module&#39;s folder and empties it as it
-starts, starts each game whose <code>server.json</code> says <code>starting</code> and marks it <code>running</code> once it runs,
+<p><code>GameServers</code> does everything but the game: it makes each of the module&#39;s games&#39; servers folders and
+empties it as it starts, one for a game added since too, starts each game whose <code>server.json</code> says <code>starting</code> and marks it <code>running</code> once it runs,
 stops one asked to stop (<code>games-stop</code> leaves a <code>stop</code> file in its folder) or whose folder has gone, stops one nobody has played for five
 minutes, and keeps a failed one listed for a minute with why. It makes each game&#39;s socket and
 listens on it. Whoever connects sits down at an address of the game&#39;s, <code>10.66.0.2</code>, <code>10.66.0.3</code> and
-on (<code>playerAddress(n)</code>), kept by their seat&#39;s name, the account&#39;s or <code>guest</code> for an invitation&#39;s,
+on (<code>playerAddress(n)</code>), kept by their seat&#39;s name, the account&#39;s or <code>visitor</code> for a share link&#39;s,
 with <code>-2</code>, <code>-3</code> for another of the same, so a player who reloads the page is the same player to the
 game. It gives the engine every frame a player sends with their address, and sends every frame the
 engine gives for an address down that player&#39;s link.</p>
@@ -2093,6 +2306,24 @@ five minutes is stopped.</li>
 <p>A server in a worker reads its players&#39; datagrams while it runs without returning, when no message
 could reach it: the service writes each frame into a <code>Ring</code> (<code>@games/net</code>), memory the two share,
 and the worker&#39;s <code>Network</code> reads it in its <code>pump</code>, given as the second argument, before each read.</p>
+<p>A server built with Emscripten needs none of that written: <code>startWasmServer</code> from
+<code>@games/wasm-server</code> runs it in a worker of its own and answers its <code>HostedGame</code>.</p>
+<div class="code" data-lang="ts"><pre tabindex="0"><code><span class="hljs-keyword">import</span> { startWasmServer } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@games/wasm-server&#x27;</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> serverEngine = (<span class="hljs-attr">cmd</span>: <span class="hljs-title class_">Command</span>): <span class="hljs-function"><span class="hljs-params">ServerEngine</span> =&gt;</span> ({
+  <span class="hljs-attr">start</span>: <span class="hljs-title function_">async</span> (info, io) =&gt;
+    <span class="hljs-title function_">startWasmServer</span>(cmd, {
+      <span class="hljs-attr">glue</span>: <span class="hljs-string">&#x27;/usr/modules/rover/assets/rover-server.js&#x27;</span>,
+      <span class="hljs-attr">wasm</span>: <span class="hljs-string">&#x27;/usr/modules/rover/assets/rover-server.wasm&#x27;</span>,
+      <span class="hljs-attr">args</span>: [<span class="hljs-string">&#x27;rover-server&#x27;</span>, <span class="hljs-string">&#x27;+map&#x27;</span>, info.<span class="hljs-property">map</span>, <span class="hljs-string">&#x27;+maxplayers&#x27;</span>, <span class="hljs-title class_">String</span>(info.<span class="hljs-property">maxPlayers</span>)],
+      <span class="hljs-attr">files</span>: [{ <span class="hljs-attr">path</span>: <span class="hljs-string">&#x27;/base/pak0.pak&#x27;</span>, <span class="hljs-attr">data</span>: <span class="hljs-keyword">await</span> <span class="hljs-title function_">readPak</span>(cmd, info) }],
+    }, io),
+});</code></pre></div>
+<p>The glue is built with <code>MODULARIZE</code> and <code>EXPORT_ES6</code>, and is given the network as <code>einNet</code>; the
+files are written at their paths in its file system before <code>ein_start(argc, argv)</code> runs with
+<code>args</code>. The server exports <code>ein_tick()</code>, which the worker calls every 5 milliseconds, <code>ein_status()</code>,
+the JSON <code>{ &quot;map&quot;: …, &quot;players&quot;: [{ &quot;name&quot;: …, &quot;address&quot;: … }] }</code> it is asked for every two seconds
+and <code>status</code> hears, and, to hear that a player&#39;s link closed, <code>ein_left(ip)</code>.</p>
 <h4 id="through-the-relay">Through the relay<a class="anchor" href="#through-the-relay" aria-label="Link to this section"></a></h4>
 <p>A module whose engine plays peer to peer needs no service: <code>games-relay</code>, Games&#39; own, runs every
 relayed game with no game on the server, seats as many players as it was hosted for, and passes
@@ -2107,19 +2338,44 @@ on as they came.</li>
 </ul>
 <p>The relay&#39;s own word is JSON, in a frame from <code>SERVER_ADDRESS</code>, port <code>CONTROL_PORT</code> (0), to port 0,
 where an engine&#39;s sockets never are (<code>RelayControl</code>):</p>
-<div class="code" data-lang="json"><pre tabindex="0"><code><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;roster&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;you&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;10.66.0.3&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;players&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;address&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;10.66.0.2&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;seat&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;anna&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;address&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;10.66.0.3&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;seat&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;olle&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span></code></pre></div>
+<div class="code" data-lang="json"><pre tabindex="0"><code><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;roster&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;you&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;10.66.0.3&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;host&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;10.66.0.2&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;players&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;address&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;10.66.0.2&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;seat&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;anna&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;address&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;10.66.0.3&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;seat&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;olle&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
 <div class="code" data-lang="json"><pre tabindex="0"><code><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;refused&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;reason&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;the game has room for 4 players, and that many play&quot;</span> <span class="hljs-punctuation">}</span></code></pre></div>
 <p>Every player is sent the roster when they sit down, with their own address as <code>you</code>, and again
 whenever someone sits down or leaves. It lists every player, them too, by address, in the same
-order for everyone, so peers that number their players agree on the numbers. A player the game has
-no room for is sent <code>refused</code>, and their link is closed.</p>
+order for everyone, so peers that number their players agree on the numbers. <code>host</code> is the player
+seated longest, for an engine whose peers play through one of them, as a star: it changes only when
+that player leaves, to whoever has then been seated longest, so a player who comes back to the game
+does not take it over. A player the game has no room for is sent <code>refused</code>, and their link is
+closed.</p>
 <p>The page gives a relayed game&#39;s engine a <code>RelayNetwork</code> as <code>online.network</code>, and the relay&#39;s
-<code>SERVER_ADDRESS</code> as <code>address</code>. Once the first roster has come, which the page waits for before it
-starts the game, <code>self</code> is the player&#39;s own address and <code>players</code> who plays, <code>seated</code> has settled,
-and <code>onRoster(listener)</code> hears each later roster. <code>send</code> sends each datagram to the address it is
+<code>SERVER_ADDRESS</code> as <code>address</code>; the host&#39;s engine starts the game <code>online.server</code> says, on its map
+and in its mode. Once the first roster has come, which the page waits for before it starts the
+game, <code>self</code> is the player&#39;s own address, <code>host</code> the host&#39;s, <code>players</code> who plays and <code>roster</code> all
+of it, <code>seated</code> has settled, and <code>onRoster(listener)</code> hears each later roster. An engine in a worker
+has the same in <code>boot.network.relay</code>.</p>
+<p>A relayed game is also given <code>lobby</code>, a <code>GameLobby</code>, so its own menus list the games hosted of it
+and join one while it runs, as a game played against servers finds them on <code>servers</code>: <code>servers()</code>
+are the running ones as the page last heard them and <code>onServers(listener)</code> hears each change;
+<code>join(id)</code> opens the relay&#39;s link to that game, leaving the one played in before, and answers its
+<code>RelayNetwork</code> and <code>ServerInfo</code> once the player is seated, or rejects with why; <code>leave()</code> leaves it.
+The page shows the game joined as it shows one joined from the start, and stops the game when its
+relay ends. In a worker, the kit carries it all: <code>boot.lobby</code> asks the page to join or leave, and
+the game&#39;s sockets are opened on the network of the game joined. <code>send</code> sends each datagram to the address it is
 for, or <code>BROADCAST_ADDRESS</code>; one to the player&#39;s own address comes back without leaving, and <code>recv</code>
 gives each with the address it is from. <code>relayFrame</code>, <code>unrelayFrame</code> and <code>controlFrame</code> make and
 read the frames, for an engine or a test that speaks to the relay itself.</p>
+<p>An engine whose messages may be longer than a datagram carries, a game&#39;s whole state handed to a
+player who joins, sends them with <code>RelayMessages</code> from <code>@games/engine</code> on one port of its
+<code>EngineNetwork</code>: each message&#39;s first byte says what it is, one of the module&#39;s kinds, all but
+<code>PART</code> (255). <code>send(address, message)</code> sends one, a long one as <code>PART</code> datagrams one after the
+other, and <code>receive((address, message) =&gt; …)</code> hands over every whole one that came, in order;
+<code>forget()</code> lets go of a message not yet whole, as the players change. <code>relayMessage(kind, body)</code>
+makes one. The relay loses nothing and keeps the order, so nothing is acknowledged or sent again.</p>
 <h2 id="write-documentation-for-it">Write documentation for it<a class="anchor" href="#write-documentation-for-it" aria-label="Link to this section"></a></h2>
 <p>A module&#39;s documentation in EiN comes from what it already declares: each command&#39;s <code>spec</code> or
 <code>arg</code> lines, each setting&#39;s <code>label</code> and <code>description</code>, and in <code>mod.json</code> its <code>nodeTypes</code> and the
