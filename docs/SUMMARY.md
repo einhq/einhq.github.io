@@ -128,6 +128,11 @@
 - [Recipes](recipes/index.md)
 - [Recipes commands](recipes/commands.md)
 
+## Documents
+
+- [Documents](documents/index.md)
+- [Documents commands](documents/commands.md)
+
 ## Dashboards
 
 - [Dashboards](dashboard/index.md)

@@ -2,7 +2,7 @@
 
 # Settings
 
-Every setting of an EiN with all its modules: 129 of them, in the groups the Settings page shows. [Configuration](../admin/configuration.md) says where each value comes from and how to change it.
+Every setting of an EiN with all its modules: 133 of them, in the groups the Settings page shows. [Configuration](../admin/configuration.md) says where each value comes from and how to change it.
 
 - **Who it is for**: _everyone_ is a system setting, which only an administrator changes, on Settings → System or with `config set`; _each person_ is a preference everyone sets for themselves, on Profile → Preferences.
 - **Default**: the value until someone changes it. A deployment can set another in `.env`, and a module can choose one.
@@ -424,6 +424,52 @@ Every setting of an EiN with all its modules: 129 of them, in the groups the Set
 | Default | `public` |
 | Kind | string |
 | From the module | Devices |
+
+## Documents
+
+### `CFG_DOCUMENTS_SUGGESTIONS`
+
+**Documents suggestions**. What is done with what a new document's text suggests: its correspondent, type, date and fields' values. suggest fills them in on the inbox's form, to file as they are or change; apply also sets the sure ones as the document's own as soon as its text is read: a rule or a name in the text, a filed document very like it, a date the text labels as its own, and a field's value read beside one of its labels.
+
+| | |
+| --- | --- |
+| Who it is for | Everyone (an administrator sets it) |
+| Default | `suggest` |
+| Kind | string |
+| From the module | Documents |
+
+### `CFG_DOCUMENTS_SEPARATOR_BARCODE`
+
+**Separator barcode**. The text of the barcode on a separator sheet, PATCHT as Paperless-ngx prints its sheets. Any barcode a scanner reads will do: QR, Code 128 and the like.
+
+| | |
+| --- | --- |
+| Who it is for | Everyone (an administrator sets it) |
+| Default | `PATCHT` |
+| Kind | string |
+| From the module | Documents |
+
+### `CFG_DOCUMENTS_SEPARATOR`
+
+**Separator sheets**. What parts a batch scan, a document scanner's run of several letters, into the documents it holds when it lands in the inbox: barcode, a sheet with the Separator barcode on it; blank, a blank page; both; or off, to leave every scan whole. Blank pages are left out of the documents either way. Blank as a separator suits a scanner that scans one side: scanning both, each one-sided sheet's back is blank too.
+
+| | |
+| --- | --- |
+| Who it is for | Everyone (an administrator sets it) |
+| Default | `barcode` |
+| Kind | string |
+| From the module | Documents |
+
+### `CFG_DOCUMENTS_PATH`
+
+**Where documents are filed**. The folders under /archive/documents a document is filed into, made of {year}, {month}, {correspondent} and {type}, each the document's own; a part the document lacks is left out. A document filed already moves when it is filed again.
+
+| | |
+| --- | --- |
+| Who it is for | Everyone (an administrator sets it) |
+| Default | `{year}/{correspondent}` |
+| Kind | string |
+| From the module | Documents |
 
 ## Faces
 

@@ -78,6 +78,7 @@ const MODULES: Record<string, string> = {
   automation: 'Automation',
   dashboard: 'Dashboards',
   devices: 'Devices',
+  documents: 'Documents',
   ems: 'Media service',
   games: 'Games',
   media: 'Media',

@@ -2,7 +2,7 @@
 
 # Commands
 
-Every command an EiN with all its modules has: 491 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
+Every command an EiN with all its modules has: 508 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
 
 ## Reading an entry
 
@@ -486,6 +486,29 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [devices-snmp](../devices/commands.md#devices-snmp) | Walk a device's SNMP objects under an OID (the system group unless one is given), for members of the devices group. |
 | [devices-status](../devices/commands.md#devices-status) | Whether the devices bridge hears the MQTT broker, which drivers it registered, how many devices under /dev they drive, what they cannot read, and whether the sidecar is one this module speaks; or whether the restreamer answers. |
 
+## Documents
+
+[All 16 in full](../documents/commands.md).
+
+| Command | What it does |
+| --- | --- |
+| [correspondents](../documents/commands.md#correspondents) | List the correspondents documents are from or to: the files in /archive/documents/correspondents, a name and other names each. |
+| [document-field](../documents/commands.md#document-field) | Define a field documents may carry, or change the one of that name: its kind, the types of document it is offered for, a choice's options, a money field's currency, and the labels its value stands beside in a text, which suggest it. What is not given is kept. |
+| [document-fields](../documents/commands.md#document-fields) | List the fields a document may carry: the files in /archive/documents/fields, each a field's name, kind, the types it is offered for and the labels its value stands beside in a text. |
+| [document-file](../documents/commands.md#document-file) | File documents into /archive/documents, each in the folder Where documents are filed (CFG_DOCUMENTS_PATH) makes of its date, correspondent and type. |
+| [document-scan](../documents/commands.md#document-scan) | Make photos of a paper a document: each page found in its photo, flattened, stood up and evenly lit, one PDF of them in their order, the photos kept until it is filed. With --inbox, as the documents inbox does with a photo put in it: one loose in the inbox becomes a document of its own, and those in a folder of the inbox one together once no photo has come into it for a minute. |
+| [document-searchable](../documents/commands.md#document-searchable) | Make scanned documents' searchable PDFs: a scanned PDF's or a photographed page's text read and laid invisibly over the words, kept beside the original as searchable.pdf. |
+| [document-set](../documents/commands.md#document-set) | Say what a document is: its title, correspondent, type, date, tags, archive serial number, note and its fields' values; one given empty is taken away. |
+| [document-show](../documents/commands.md#document-show) | Say what is known about a document: its title, correspondent, type, date, tags, archive serial number and note. |
+| [document-split](../documents/commands.md#document-split) | Cut a batch scan into the documents it holds, each a PDF beside it, the scan kept until they are all filed. Its pages are read for separator sheets, as Separator sheets (CFG_DOCUMENTS_SEPARATOR) says, and blank pages are left out; or it is cut at the pages --at names. A barcode ASN<number> on a document gives it its archive serial number. |
+| [document-suggest](../documents/commands.md#document-suggest) | Say what documents' texts suggest they are: the correspondent and type by the rules and names in the labels' files and by the filed documents most like them, and the date the text gives as its own. |
+| [document-tags](../documents/commands.md#document-tags) | List the tags the documents in /archive/documents carry, the most used first. |
+| [document-types](../documents/commands.md#document-types) | List the kinds of document there are: the files in /archive/documents/types, a name and other names each. |
+| [document-view](../documents/commands.md#document-view) | Save a view of the library under a name, the household's or one's own (--mine), replacing the one of that name: what it narrows to, what it is sorted by and the fields it shows. Named alone, an existing view is pinned to one's own sidebar, unpinned or removed. |
+| [document-views](../documents/commands.md#document-views) | List the saved views of the library: one's own in ~/.documents/views, and the household's in /archive/documents/views that one's own do not shadow. |
+| [documents](../documents/commands.md#documents) | List the documents in /archive/documents: what waits in the inbox, or the library by date or a field, narrowed by fields' values and found by words, or as a saved view shows them. |
+| [search-paperwork](../documents/commands.md#search-paperwork) | Search the documents of /archive/documents by title, file name or note, by the words their text holds, and by what it is about. |
+
 ## Media service
 
 [All 12 in full](../ems/commands.md).
@@ -507,7 +530,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Games
 
-[All 9 in full](../games/commands.md).
+[All 10 in full](../games/commands.md).
 
 | Command | What it does |
 | --- | --- |
@@ -519,6 +542,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [games-of](../games/commands.md#games-of) | List one game module's games as its list command answers them, run as the caller, all it says of each kept: what its page plays them with. With a path, only the game there, as someone who opened a share link to it reads it, once the path is a game's in the module's folder. |
 | [games-relay](../games/commands.md#games-relay) | Run the games hosted of every game module whose players play peer to peer, passing each player's datagrams to the others; no game runs on the server (the games-relay service) |
 | [games-servers](../games/commands.md#games-servers) | List the games people host, of every game module or of one, with who plays in each. |
+| [games-shelf](../games/commands.md#games-shelf) | Put games of a module with a shelf on your own shelf, which the Games page shows you, or with --everyone, as the administrator, on the module's, which it shows everyone; -d takes them off. Without a path, list what is on both. |
 | [games-stop](../games/commands.md#games-stop) | Stop a hosted game, which drops everyone in it; the one who hosted it or an administrator may. |
 
 ## Media

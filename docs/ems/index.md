@@ -28,20 +28,22 @@ request naming the file, and the media service answers or writes the result wher
 keeps no data of its own and knows nothing of the tree: it reads the files EiN stores, and nothing
 else.
 
-| Work                                                  | What you see in EiN                                                                         |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Reading dates, places, cameras and codecs             | Dates and places on pictures; staging can group files                                       |
-| Thumbnails, picture sizes, posters and waveforms      | Pictures, videos and recordings show in the grids and the viewer                            |
-| Video and audio renditions (AV1 video, AAC audio)     | Videos and recordings play in the browser                                                   |
-| H.264 streams of videos, made while they play         | Videos for screens that cannot play AV1 (`video-stream`)                                    |
-| Pages of EiN rendered into live video                 | [A dashboard on a TV](../dashboard/screens.md#on-a-tv) (`page-stream`)                      |
-| H.264 of a camera's live video, made while it is read | [A camera's codec](../devices/index.md#a-camera-a-browser-cannot-play) (`stream-transcode`) |
-| Faces, voices and who is speaking                     | [People and faces](../archive/people.md)                                                    |
-| Transcripts and language detection                    | What is said in videos and recordings, searchable                                           |
-| Text in pictures and handwriting, text in documents   | Text found in photographed pages, letters and PDFs, searchable                              |
-| Picture and text vectors                              | Finding pictures by what they show, and text by meaning                                     |
-| Fingerprints and copy detection                       | [Duplicates](../archive/duplicates.md)                                                      |
-| Shot boundaries                                       | Chapters in a video                                                                         |
+| Work                                                  | What you see in EiN                                                                                         |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Reading dates, places, cameras and codecs             | Dates and places on pictures; staging can group files                                                       |
+| Thumbnails, picture sizes, posters and waveforms      | Pictures, videos and recordings show in the grids and the viewer                                            |
+| Video and audio renditions (AV1 video, AAC audio)     | Videos and recordings play in the browser                                                                   |
+| H.264 streams of videos, made while they play         | Videos for screens that cannot play AV1 (`video-stream`)                                                    |
+| Pages of EiN rendered into live video                 | [A dashboard on a TV](../dashboard/screens.md#on-a-tv) (`page-stream`)                                      |
+| H.264 of a camera's live video, made while it is read | [A camera's codec](../devices/index.md#a-camera-a-browser-cannot-play) (`stream-transcode`)                 |
+| Faces, voices and who is speaking                     | [People and faces](../archive/people.md)                                                                    |
+| Transcripts and language detection                    | What is said in videos and recordings, searchable                                                           |
+| Text in pictures and handwriting, text in documents   | Text found in photographed pages, letters and PDFs, searchable                                              |
+| Pages found in photos, flattened and evenly lit       | [Photos of a paper](../documents/index.md#photos-of-a-paper) made a document                                |
+| Barcodes and blank pages of scans                     | [A stack of letters in one scan](../documents/index.md#a-stack-of-letters-in-one-scan) cut into its letters |
+| Picture and text vectors                              | Finding pictures by what they show, and text by meaning                                                     |
+| Fingerprints and copy detection                       | [Duplicates](../archive/duplicates.md)                                                                      |
+| Shot boundaries                                       | Chapters in a video                                                                                         |
 
 The media service generates no text. The chat belongs to the assistant's
 [language model](../assistant/language-model.md), and no processing step depends on it.
@@ -98,6 +100,7 @@ the scratch detector also when a scan arrives, to tell how dusty and scratched i
 | Dates, places, cameras: metadata                        | [ExifTool](https://exiftool.org/), with [Archive::Zip](https://metacpan.org/dist/Archive-Zip) to look inside Office files                                                                                                          | The same terms as Perl: [Artistic][artistic] or [GPL][gpl-perl]                                                |                                                         |
 | Camera RAW files                                        | [rawpy](https://github.com/letmaik/rawpy) with [LibRaw](https://github.com/LibRaw/LibRaw)                                                                                                                                          | [MIT][mit]; [LGPL-2.1][lgpl-2.1] or [CDDL-1.0][cddl]                                                           |                                                         |
 | Pictures for the models, HEIC included                  | [Pillow](https://github.com/python-pillow/Pillow) and [pi-heif](https://github.com/bigcat88/pillow_heif), pillow-heif without its encoders                                                                                         | [MIT-CMU][mit-cmu]; [BSD-3-Clause][bsd-3]                                                                      | Its wheels bundle libheif and libde265, both LGPL-3.0   |
+| Barcodes on scanned pages                               | [zxing-cpp](https://github.com/zxing-cpp/zxing-cpp)                                                                                                                                                                                | [Apache-2.0][apache]                                                                                           |                                                         |
 | Text and pages of PDF files                             | [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) with [PDFium](https://pdfium.googlesource.com/pdfium)                                                                                                                     | [Apache-2.0][apache] or [BSD-3-Clause][bsd-3]; PDFium [BSD-3-Clause][bsd-3]                                    |                                                         |
 | Text of Word and OpenDocument files                     | [python-docx](https://github.com/python-openxml/python-docx) and [odfpy](https://github.com/eea/odfpy)                                                                                                                             | [MIT][mit]; [GPL-2.0 or later][gpl-2.0], or [Apache-2.0][apache]                                               |                                                         |
 | Pictures of documents; old Word and RTF as PDF and text | [LibreOffice](https://www.libreoffice.org/), Debian's `libreoffice-writer-nogui`, with the [Liberation fonts](https://github.com/liberationfonts/liberation-fonts)                                                                 | [MPL-2.0][mpl]; fonts [OFL-1.1][ofl]                                                                           | Runs as a program of its own                            |

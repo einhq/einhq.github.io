@@ -2,9 +2,9 @@
 
 # Games commands
 
-The commands the games module adds. They are there once the module is installed. 9 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
+The commands the games module adds. They are there once the module is installed. 10 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
 
-[games-fetch](#games-fetch) · [games-folders](#games-folders) · [games-host](#games-host) · [games-join](#games-join) · [games-list](#games-list) · [games-of](#games-of) · [games-relay](#games-relay) · [games-servers](#games-servers) · [games-stop](#games-stop)
+[games-fetch](#games-fetch) · [games-folders](#games-folders) · [games-host](#games-host) · [games-join](#games-join) · [games-list](#games-list) · [games-of](#games-of) · [games-relay](#games-relay) · [games-servers](#games-servers) · [games-shelf](#games-shelf) · [games-stop](#games-stop)
 
 ## G
 
@@ -55,7 +55,7 @@ Host a game that others here join, and whoever holds a share link to the game ma
 <small>changes things</small>
 
 ```text
-games-host [--max=<number>] [--mode=<string>] <module> <game> <map>
+games-host [--max=<number>] [--mode=<string>] [--bots=<string>] [--fill=<number>] [--frags=<number>] [--minutes=<number>] <module> <game> <map>
 ```
 
 | Argument   | What it is                                                                                                 |
@@ -64,17 +64,23 @@ games-host [--max=<number>] [--mode=<string>] <module> <game> <map>
 | `<game>`   | the game, by its id in the module, as games-list lists it.                                                 |
 | `<map>`    | the map to start on, one of the game's; the first of the module's usual maps the game has, else its first. |
 
-| Option            | What it does                                                                              |
-| ----------------- | ----------------------------------------------------------------------------------------- |
-| `--max=<number>`  | how many may play, from 2 to the module's most; the module's usual number when not given. |
-| `--mode=<string>` | how the game is played, one of the module's modes; its first when not given.              |
+| Option               | What it does                                                                                                                                                                |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--max=<number>`     | how many may play, from 2 to the module's most; the module's usual number when not given.                                                                                   |
+| `--mode=<string>`    | how the game is played, one of the module's modes; its first when not given.                                                                                                |
+| `--bots=<string>`    | bots play too, at this skill, one of the module's, for a game and a mode its module's bots play: they take the seats nobody has, and each gives theirs up as someone joins. |
+| `--fill=<number>`    | how many play, bots among them, while nobody else has joined, from 2 to --max; --max when not given.                                                                        |
+| `--frags=<number>`   | the frags a player reaches to end the match, 0 for no limit, for a game and a mode its module's engine has a frag limit in; 20 when not given.                              |
+| `--minutes=<number>` | the minutes a match lasts, 0 for no limit, for a game and a mode its module's engine has a time limit in; no limit when not given.                                          |
 
 ```bash
 games-host arcade demo
 games-host arcade full arena2 --max 4 --mode coop
+games-host arcade full arena2 --max 8 --bots hard --fill 4
+games-host arcade full arena2 --frags 30 --minutes 15
 ```
 
-With `JSON_OUTPUT=1`: The hosted game as its server.json has it once it runs: id, module, game, path (where the game is), servers (the folder its hosted games are in), title, family, map, mode, maxPlayers, watchers (how many more may watch, a relayed game whose module says so), startedBy, startedAt, state and players.
+With `JSON_OUTPUT=1`: The hosted game as its server.json has it once it runs: id, module, game, path (where the game is), servers (the folder its hosted games are in), title, family, map, mode, maxPlayers, watchers (how many more may watch, a relayed game whose module says so), bots (skill and fill, when it has bots), limits (frags and minutes that end a match, 0 for none, each the engine of its module has), startedBy, startedAt, state and players.
 
 ### `games-join`
 
@@ -177,6 +183,34 @@ games-servers --game /groups/users/arcade/demo
 ```
 
 With `JSON_OUTPUT=1`: One entry per hosted game: its id, its module, the game's id, where it is (path), the folder its hosted games are in (servers), its title and family, the map, the mode, how many may play, who hosted it and when, its state (starting, running or failed, with the error), and its players with their frags, pings and seats.
+
+### `games-shelf`
+
+Put games of a module with a shelf on your own shelf, which the Games page shows you, or with --everyone, as the administrator, on the module's, which it shows everyone; -d takes them off. Without a path, list what is on both.
+
+<small>changes things</small>
+
+```text
+games-shelf [--everyone] [-d] <path>...
+```
+
+| Argument    | What it is                                           |
+| ----------- | ---------------------------------------------------- |
+| `<path>...` | the games, where they are, as games-list lists them. |
+
+| Option       | What it does                                                                                     |
+| ------------ | ------------------------------------------------------------------------------------------------ |
+| `--everyone` | the module's shelf, which shows the games to everyone who reads its folder; the administrator's. |
+| `-d`         | take the games off the shelf.                                                                    |
+
+```bash
+games-shelf
+games-shelf /groups/users/rover/star-rover
+games-shelf --everyone /groups/users/rover/star-rover
+games-shelf -d /groups/users/rover/star-rover
+```
+
+With `JSON_OUTPUT=1`: Without a path, the games on a shelf (the shelf, everyone or own; the module; where the game is). With paths, { ok: true } in JSON mode.
 
 ### `games-stop`
 

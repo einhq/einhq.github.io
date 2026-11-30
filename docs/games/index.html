@@ -77,6 +77,7 @@
 <section><h2>Album folders</h2><ul><li><a href="../album-folders/index.html">Album folders</a></li><li><a href="../album-folders/commands.html">Album folders commands</a></li></ul></section>
 <section><h2>Todo</h2><ul><li><a href="../todo/index.html">Todo lists</a></li><li><a href="../todo/commands.html">Todo commands</a></li></ul></section>
 <section><h2>Recipes</h2><ul><li><a href="../recipes/index.html">Recipes</a></li><li><a href="../recipes/commands.html">Recipes commands</a></li></ul></section>
+<section><h2>Documents</h2><ul><li><a href="../documents/index.html">Documents</a></li><li><a href="../documents/commands.html">Documents commands</a></li></ul></section>
 <section><h2>Dashboards</h2><ul><li><a href="../dashboard/index.html">Dashboards</a></li><li><a href="../dashboard/screens.html">Show a dashboard on a screen</a></li><li><a href="../dashboard/commands.html">Dashboards commands</a></li></ul></section>
 <section><h2>Västtrafik</h2><ul><li><a href="../vasttrafik/index.html">Västtrafik</a></li><li><a href="../vasttrafik/commands.html">Västtrafik commands</a></li></ul></section>
 <section class="here"><h2>Games</h2><ul><li><a href="index.html" aria-current="page">Games</a></li><li><a href="commands.html">Games commands</a></li></ul></section>
@@ -132,6 +133,23 @@ is, which also says how much it downloads. Everyone else sees &quot;An administr
 Once it is downloaded, it moves up among the installed games.</p>
 <p>To the administrator, the page also lists at its foot what the game modules could not answer, such
 as a game module whose list of games failed.</p>
+<h3 id="shelves">Shelves<a class="anchor" href="#shelves" aria-label="Link to this section"></a></h3>
+<p>A game module with hundreds of games, such as one for a console&#39;s, keeps them on shelves: while
+nothing is typed in <strong>Filter games…</strong>, the page shows only those of its games that are on a shelf,
+and says how many more there are under the cards, &quot;873 more games are on no shelf&quot;. Type in the
+filter to find any of them, and the buttons at the top right of a card&#39;s picture put it on a shelf
+or take it off:</p>
+<ul>
+<li><strong>Put it on your shelf</strong>, the pin, puts the game on your own shelf, which the page shows you
+alone, filled while the game is on it. Everyone who is signed in has one.</li>
+<li><strong>Show it to everyone</strong>, beside the pin for the administrator, puts it on the game module&#39;s
+shelf, which the page shows everyone who sees the module&#39;s games.</li>
+</ul>
+<p>A game a module puts on no shelf by itself, a new one too, stays off the page until someone puts it
+on one; it is played from the filter&#39;s cards as any other. A game keeps its place on the shelves when
+it is moved or renamed. Your own shelf is in your home, <code>~/.games/.shelf</code>, the module&#39;s in its
+folder, <code>.shelf</code> there, each a folder of links to the games on it. Game modules with a handful of
+games have no shelf, and the page shows all of them.</p>
 <h2 id="play-a-game">Play a game<a class="anchor" href="#play-a-game" aria-label="Link to this section"></a></h2>
 <p>Choose a game&#39;s card. Its page has the game&#39;s picture and title in the header, at its foot, with
 <strong>Games ›</strong> above the title to go back, and its buttons at the bottom right. Under the title are what
@@ -198,7 +216,15 @@ fire. A button such as <strong>Run</strong> may stay on from one tap to the next
 Slide a finger from one button to the next to press it instead, or put it between two to
 press both. On a tablet, whose screen has less room beside the game, they stand over its edges.
 In a game that looks around with the mouse, drag a finger over the game, between the controls, to
-turn and look.</li>
+turn and look. A game whose own buttons are small, as a strategy game&#39;s, may bring them out to the
+sides instead: each shows that part of the game&#39;s screen as the game draws it, larger, and a tap on
+it clicks the game&#39;s button there. Its module may play a finger over the game as the mouse too,
+with a double tap for the right button.</li>
+<li>A game that takes text, such as a player&#39;s name, a saved game&#39;s or a chat line, has a keyboard
+button at the top: a tap brings up the phone&#39;s keyboard and the next puts it away. What you type
+reaches the game as a US keyboard&#39;s keys, a letter with an accent as the letter alone (é as e), and
+the keyboard&#39;s corrections as erasing and typing again. Where the game&#39;s module can tell that the
+game waits for text, the keyboard comes up by itself as the field opens and goes once it closes.</li>
 <li><strong>Back</strong> leaves the whole screen and pauses the game, its sound with it, and so does holding the
 phone upright again, or turning the screen to portrait. Where the browser cannot tell how the
 phone is held (EiN opened at an address starting <code>http://</code>, or Safari, which asks first), a pause
@@ -230,7 +256,9 @@ game, so a share link&#39;s visitor plays with it too. Changing it takes an acco
 write the game&#39;s files.</p>
 <p>A game stands still while its page is hidden, such as in another tab, and its sound waits with it.
 Leaving the page stops the game. When a game stops by itself with an error, the frame says so, with
-the last lines the game wrote, which often say why, and <strong>Play again</strong>.</p>
+the last lines the game wrote, which often say why, and <strong>Play again</strong>. A game that broke down, with
+an error such as &quot;memory access out of bounds&quot;, also says where in its code it did, the line under
+the error: worth handing on with the error when reporting it.</p>
 <h3 id="start-on-a-map">Start on a map<a class="anchor" href="#start-on-a-map" aria-label="Link to this section"></a></h3>
 <p>Some games can start on any of their maps, rather than at their own beginning. Their page has a
 <strong>Play on a map</strong> button (a map) in the header. It opens a list of the game&#39;s maps, with their titles
@@ -238,11 +266,11 @@ where the game has them, and a filter at its top: type part of a map&#39;s name 
 <code>arena</code>, and choose <code>arena3</code> to start the game there.</p>
 <h3 id="saved-games-and-settings">Saved games and settings<a class="anchor" href="#saved-games-and-settings" aria-label="Link to this section"></a></h3>
 <p>When you are signed in, what the game writes for you, its saved games and its settings, is kept in
-your home, in a folder of each game&#39;s: <code>~/.rover/classic</code> for the game <code>classic</code> of a game module
-named <code>rover</code>. The next time you play the game, on any computer, it reads them from there, and its
+your home, in a folder of each game&#39;s: <code>~/.games/rover/classic</code> for the game <code>classic</code> of a game
+module named <code>rover</code>. The next time you play the game, on any computer, it reads them from there, and its
 own menus list your saved games. Nobody else sees them, and each game has its own, so a save is only
-ever loaded into the game it was made in. A game module may keep your settings once for all its
-games, in <code>~/.rover</code> itself, so your key bindings are the same whichever of its games you play.
+ever loaded into the game it was made in, or into an expansion of that game, which shares its
+folder. A game module may keep your settings once for all its games, in <code>~/.games/rover</code> itself, so your key bindings are the same whichever of its games you play.
 Without an account nothing is kept beyond the page.</p>
 <h3 id="use-a-frame-as-the-games-picture">Use a frame as the game&#39;s picture<a class="anchor" href="#use-a-frame-as-the-games-picture" aria-label="Link to this section"></a></h3>
 <p>While a game runs, <strong>Use this frame as cover</strong> under <strong>⋮</strong> in the header takes what is on the screen
@@ -321,12 +349,22 @@ is played, such as <strong>Deathmatch</strong> or <strong>Cooperative</strong>, 
 asked only when there is a choice: a game with one map, or for two players, asks none of them.
 Then <strong>Start server</strong>. It takes a moment to start; you need to be
 signed in.</p>
+<p>A game whose module has bots for it also has <strong>Bots</strong>, players the computer plays, off at first, in a
+mode they play: a module may have them for some of its games and modes only. Turned on, it asks their
+<strong>Skill</strong> and how many to <strong>Fill up to</strong>: bots take the seats nobody has until that many
+play, you among them, so you can play alone against the computer, or a game for four that two have
+joined still has four. Each gives up their seat as someone joins.</p>
+<p>A game whose module has limits for it also asks what ends a match, in a mode they hold in, such as
+<strong>Deathmatch</strong>: a <strong>Frag limit</strong>, the frags a player reaches to win, 20 at first, and a <strong>Time
+limit</strong>, the minutes a match lasts, none at first; 0 is no limit for either. A module may have one
+of them only, or have them for some of its games only. When a match ends, the game shows its
+scores and goes on to the next, as the game itself does.</p>
 <p>While it runs, a button at the foot of the game&#39;s frame says whose server it is and who plays:
-&quot;Join anna&#39;s server&quot;, with &quot;arena3 · deathmatch · 1/4 playing&quot; under it. It starts the game on that
+&quot;Join anna&#39;s server&quot;, with &quot;arena3 · deathmatch to 20 frags · 1/4 playing&quot; under it. It starts the game on that
 server at once, for you, for everyone else here who opens the game&#39;s page, and for anyone who
 opened a link to the game. A game that others may watch says how many do: &quot;2/2 playing · 1
-watching&quot;. Once you are in, the game may say more of itself in the line under its title, such as
-who plays which controller. The play button above it starts the game alone, as at any time; the
+watching&quot;, and one with bots says &quot;with bots&quot;, who are not counted. Once you are
+in, the game may say more of itself in the line under its title, such as who plays which controller. The play button above it starts the game alone, as at any time; the
 game&#39;s own menus find the server from there too (below). A player who reloads the page comes back
 as the same player.</p>
 <p>The server runs until it is stopped:</p>
@@ -368,11 +406,15 @@ other. Add it as any card; it is listed under the game module.</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>games-list                                <span class="hljs-comment"># the game modules and their games</span>
 games-host rover classic arena3 --max 4 --mode deathmatch
 <span class="hljs-comment"># k3x9</span>
+games-host rover classic arena3 --max 8 --bots hard --fill 4   <span class="hljs-comment"># bots until four play</span>
 games-servers                             <span class="hljs-comment"># the games hosted, and who plays in each</span>
 games-servers --game /groups/users/rover/classic   <span class="hljs-comment"># the games hosted of one game</span>
 games-stop k3x9
 share-link create /groups/users/rover/classic --page /games/rover/classic --sockets   <span class="hljs-comment"># a game&#x27;s link</span>
-games-folders                             <span class="hljs-comment"># keep the game modules&#x27; folders out of the media work</span></code></pre></div>
+games-folders                             <span class="hljs-comment"># keep the game modules&#x27; folders out of the media work</span>
+games-shelf /groups/users/rover/classic   <span class="hljs-comment"># on your own shelf; -d takes it off</span>
+games-shelf --everyone /groups/users/rover/classic   <span class="hljs-comment"># on the module&#x27;s shelf, as the administrator</span>
+games-shelf                               <span class="hljs-comment"># what is on both</span></code></pre></div>
 <p><code>games-host</code> answers the hosted game&#39;s id once it runs, and <code>games-servers</code> lists each with its
 module, game, map, mode, players and state. <code>share-link create</code> makes the same link <strong>Share</strong> does
 (<a href="../admin/permissions.html#visitors-and-share-links">Visitors and share links</a>): <code>--page</code> is the game&#39;s
@@ -392,7 +434,7 @@ commands, are the game module&#39;s.</p>
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/games/index.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#install-it">Install it</a></li><li><a href="#the-games-page">The Games page</a></li><li><a href="#play-a-game">Play a game</a></li><li class="nested"><a href="#play-on-a-phone-or-a-tablet">Play on a phone or a tablet</a></li><li class="nested"><a href="#start-on-a-map">Start on a map</a></li><li class="nested"><a href="#saved-games-and-settings">Saved games and settings</a></li><li class="nested"><a href="#use-a-frame-as-the-games-picture">Use a frame as the game's picture</a></li><li class="nested"><a href="#delete-a-game">Delete a game</a></li><li><a href="#add-games-and-maps-by-dropping-them">Add games and maps by dropping them</a></li><li class="nested"><a href="#game-pictures-are-not-photos">Game pictures are not photos</a></li><li><a href="#share-a-game-by-a-link">Share a game by a link</a></li><li><a href="#play-together">Play together</a></li><li class="nested"><a href="#start-a-server-here">Start a server here</a></li><li class="nested"><a href="#find-a-server-in-the-game">Find a server in the game</a></li><li class="nested"><a href="#the-services-that-run-them">The services that run them</a></li><li><a href="#on-a-dashboard">On a dashboard</a></li><li><a href="#from-the-terminal">From the terminal</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#install-it">Install it</a></li><li><a href="#the-games-page">The Games page</a></li><li class="nested"><a href="#shelves">Shelves</a></li><li><a href="#play-a-game">Play a game</a></li><li class="nested"><a href="#play-on-a-phone-or-a-tablet">Play on a phone or a tablet</a></li><li class="nested"><a href="#start-on-a-map">Start on a map</a></li><li class="nested"><a href="#saved-games-and-settings">Saved games and settings</a></li><li class="nested"><a href="#use-a-frame-as-the-games-picture">Use a frame as the game's picture</a></li><li class="nested"><a href="#delete-a-game">Delete a game</a></li><li><a href="#add-games-and-maps-by-dropping-them">Add games and maps by dropping them</a></li><li class="nested"><a href="#game-pictures-are-not-photos">Game pictures are not photos</a></li><li><a href="#share-a-game-by-a-link">Share a game by a link</a></li><li><a href="#play-together">Play together</a></li><li class="nested"><a href="#start-a-server-here">Start a server here</a></li><li class="nested"><a href="#find-a-server-in-the-game">Find a server in the game</a></li><li class="nested"><a href="#the-services-that-run-them">The services that run them</a></li><li><a href="#on-a-dashboard">On a dashboard</a></li><li><a href="#from-the-terminal">From the terminal</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
     </div>
   </body>
 </html>

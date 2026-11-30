@@ -2809,7 +2809,7 @@ search-document [--kinds] [--within=<path>] [--not-within=<path>] [-l <number>] 
 search-document 'ett protokoll från styrelsemötet' -l 10
 ```
 
-With `JSON_OUTPUT=1`: matching documents, best first, each with its path and score.
+With `JSON_OUTPUT=1`: matching documents, best first, each with its path and score: 0 at the text space's floor, 1 at its strict level.
 
 ### `search-location`
 

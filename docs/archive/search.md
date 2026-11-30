@@ -50,15 +50,16 @@ Each search looks in several places at once and puts the results together:
 | What a photo shows, and what a video shows in its frames                          | By meaning; nothing needs a label or a description first | `Christmas tree`, `harbour`                                                                                          |
 | Text in pictures: printed and handwritten letters, postcards, recipe cards, signs | By meaning and by its exact words                        | `the cottage is ours` finds Peggy's postcard from Cornwall in 1968; `self-raising flour` finds her recipe for scones |
 | What is said in videos and recordings                                             | By meaning and by its exact words                        | `the knife's gone blunt` finds Arthur carving the goose at Christmas 1998                                            |
-| Documents: PDF, Word (`.docx`), OpenDocument (`.odt`) and plain text              | By what their text is about                              | `Christmas letter` finds the family newsletter from 2019                                                             |
+| Documents: PDF, Word (`.docx`), OpenDocument (`.odt`) and plain text              | By meaning and by its exact words                        | `Christmas letter` finds the family newsletter from 2019; `a terrible jumper` finds it by its words                  |
 | Descriptions someone wrote                                                        | By meaning                                               |                                                                                                                      |
 | File names                                                                        | By the name; an underscore and a space count alike       | `DSC_0215`, `IMG_0525`                                                                                               |
 
 A match in something said opens the video or recording at the moment the words are said, not at the
 start. A name said once in an hour of tape is found by its words. Write what you remember being said
 as a sentence: when half or more of its longer words are said in one of the recordings that match it
-best, that recording counts as an exact match and comes near the top. Documents have no preview in
-EiN and show as plain tiles; [Supported files](file-types.md) lists which files EiN reads text from.
+best, that recording counts as an exact match and comes near the top. A document whose text is
+close to your words comes before the photos, and one that is only loosely about them after the
+photos that match. Documents have no preview in EiN and show as plain tiles; [Supported files](file-types.md) lists which files EiN reads text from.
 
 ### Match percentages
 
@@ -282,7 +283,7 @@ sentence. Your administrator installs both; see [The media service](../ems/index
 | Finding files, albums, people, locations and cameras by name; `@` picks; labels; years and kinds read from a sentence     | The Archive alone                                             |
 | Finding pictures by what they show; text in pictures and speech by meaning; documents; albums by what their pictures show | The media service, answering when you search                  |
 | Searching with a picture you choose                                                                                       | The media service, answering when you search                  |
-| Finding text in pictures and speech by their exact words                                                                  | The media service to have read them once; not when you search |
+| Finding text in pictures, documents and speech by their exact words                                                       | The media service to have read them once; not when you search |
 | Reading people, places and descriptive words from a sentence, and `me` or `my mother`                                     | A language model                                              |
 
 A file is found by what it shows or says only once the media service has looked at it: a picture

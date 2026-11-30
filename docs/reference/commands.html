@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Commands – EiN documentation</title>
-    <meta name="description" content="Every command an EiN with all its modules has: 491 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.">
+    <meta name="description" content="Every command an EiN with all its modules has: 508 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.">
     <meta name="theme-color" content="#12151c">
     <meta name="color-scheme" content="dark">
     <link rel="canonical" href="https://einhq.eu/docs/reference/commands.html">
     <meta property="og:title" content="Commands – EiN documentation">
-    <meta property="og:description" content="Every command an EiN with all its modules has: 491 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.">
+    <meta property="og:description" content="Every command an EiN with all its modules has: 508 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.">
     <meta property="og:image" content="https://einhq.eu/assets/og.jpg">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="EiN">
@@ -77,6 +77,7 @@
 <section><h2>Album folders</h2><ul><li><a href="../album-folders/index.html">Album folders</a></li><li><a href="../album-folders/commands.html">Album folders commands</a></li></ul></section>
 <section><h2>Todo</h2><ul><li><a href="../todo/index.html">Todo lists</a></li><li><a href="../todo/commands.html">Todo commands</a></li></ul></section>
 <section><h2>Recipes</h2><ul><li><a href="../recipes/index.html">Recipes</a></li><li><a href="../recipes/commands.html">Recipes commands</a></li></ul></section>
+<section><h2>Documents</h2><ul><li><a href="../documents/index.html">Documents</a></li><li><a href="../documents/commands.html">Documents commands</a></li></ul></section>
 <section><h2>Dashboards</h2><ul><li><a href="../dashboard/index.html">Dashboards</a></li><li><a href="../dashboard/screens.html">Show a dashboard on a screen</a></li><li><a href="../dashboard/commands.html">Dashboards commands</a></li></ul></section>
 <section><h2>Västtrafik</h2><ul><li><a href="../vasttrafik/index.html">Västtrafik</a></li><li><a href="../vasttrafik/commands.html">Västtrafik commands</a></li></ul></section>
 <section><h2>Games</h2><ul><li><a href="../games/index.html">Games</a></li><li><a href="../games/commands.html">Games commands</a></li></ul></section>
@@ -95,7 +96,7 @@
           <h1>Commands</h1>
         </header>
         <article class="prose">
-<!-- Written by tools/reference.ts from `docs commands` on a running EiN: make reference, never by hand. --><p>Every command an EiN with all its modules has: 491 of them. Each module&#39;s page describes its commands in full; this page lists them by what they are for, in a line each.</p>
+<!-- Written by tools/reference.ts from `docs commands` on a running EiN: make reference, never by hand. --><p>Every command an EiN with all its modules has: 508 of them. Each module&#39;s page describes its commands in full; this page lists them by what they are for, in a line each.</p>
 <h2 id="reading-an-entry">Reading an entry<a class="anchor" href="#reading-an-entry" aria-label="Link to this section"></a></h2>
 <p>Each command is shown with how it is typed:</p>
 <div class="code"><pre tabindex="0"><code>share-link [--expires=&lt;string&gt;] [--never] [--session] &lt;subcommand&gt; &lt;target&gt;</code></pre></div>
@@ -1855,6 +1856,81 @@
 </tr>
 </tbody></table>
 </div>
+<h2 id="documents">Documents<a class="anchor" href="#documents" aria-label="Link to this section"></a></h2>
+<p><a href="../documents/commands.html">All 16 in full</a>.</p>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="../documents/commands.html#correspondents">correspondents</a></td>
+<td>List the correspondents documents are from or to: the files in /archive/documents/correspondents, a name and other names each.</td>
+</tr>
+<tr>
+<td><a href="../documents/commands.html#document-field">document-field</a></td>
+<td>Define a field documents may carry, or change the one of that name: its kind, the types of document it is offered for, a choice&#39;s options, a money field&#39;s currency, and the labels its value stands beside in a text, which suggest it. What is not given is kept.</td>
+</tr>
+<tr>
+<td><a href="../documents/commands.html#document-fields">document-fields</a></td>
+<td>List the fields a document may carry: the files in /archive/documents/fields, each a field&#39;s name, kind, the types it is offered for and the labels its value stands beside in a text.</td>
+</tr>
+<tr>
+<td><a href="../documents/commands.html#document-file">document-file</a></td>
+<td>File documents into /archive/documents, each in the folder Where documents are filed (CFG_DOCUMENTS_PATH) makes of its date, correspondent and type.</td>
+</tr>
+<tr>
+<td><a href="../documents/commands.html#document-scan">document-scan</a></td>
+<td>Make photos of a paper a document: each page found in its photo, flattened, stood up and evenly lit, one PDF of them in their order, the photos kept until it is filed. With --inbox, as the documents inbox does with a photo put in it: one loose in the inbox becomes a document of its own, and those in a folder of the inbox one together once no photo has come into it for a minute.</td>
+</tr>
+<tr>
+<td><a href="../documents/commands.html#document-searchable">document-searchable</a></td>
+<td>Make scanned documents&#39; searchable PDFs: a scanned PDF&#39;s or a photographed page&#39;s text read and laid invisibly over the words, kept beside the original as searchable.pdf.</td>
+</tr>
+<tr>
+<td><a href="../documents/commands.html#document-set">document-set</a></td>
+<td>Say what a document is: its title, correspondent, type, date, tags, archive serial number, note and its fields&#39; values; one given empty is taken away.</td>
+</tr>
+<tr>
+<td><a href="../documents/commands.html#document-show">document-show</a></td>
+<td>Say what is known about a document: its title, correspondent, type, date, tags, archive serial number and note.</td>
+</tr>
+<tr>
+<td><a href="../documents/commands.html#document-split">document-split</a></td>
+<td>Cut a batch scan into the documents it holds, each a PDF beside it, the scan kept until they are all filed. Its pages are read for separator sheets, as Separator sheets (CFG_DOCUMENTS_SEPARATOR) says, and blank pages are left out; or it is cut at the pages --at names. A barcode ASN<number> on a document gives it its archive serial number.</td>
+</tr>
+<tr>
+<td><a href="../documents/commands.html#document-suggest">document-suggest</a></td>
+<td>Say what documents&#39; texts suggest they are: the correspondent and type by the rules and names in the labels&#39; files and by the filed documents most like them, and the date the text gives as its own.</td>
+</tr>
+<tr>
+<td><a href="../documents/commands.html#document-tags">document-tags</a></td>
+<td>List the tags the documents in /archive/documents carry, the most used first.</td>
+</tr>
+<tr>
+<td><a href="../documents/commands.html#document-types">document-types</a></td>
+<td>List the kinds of document there are: the files in /archive/documents/types, a name and other names each.</td>
+</tr>
+<tr>
+<td><a href="../documents/commands.html#document-view">document-view</a></td>
+<td>Save a view of the library under a name, the household&#39;s or one&#39;s own (--mine), replacing the one of that name: what it narrows to, what it is sorted by and the fields it shows. Named alone, an existing view is pinned to one&#39;s own sidebar, unpinned or removed.</td>
+</tr>
+<tr>
+<td><a href="../documents/commands.html#document-views">document-views</a></td>
+<td>List the saved views of the library: one&#39;s own in ~/.documents/views, and the household&#39;s in /archive/documents/views that one&#39;s own do not shadow.</td>
+</tr>
+<tr>
+<td><a href="../documents/commands.html#documents">documents</a></td>
+<td>List the documents in /archive/documents: what waits in the inbox, or the library by date or a field, narrowed by fields&#39; values and found by words, or as a saved view shows them.</td>
+</tr>
+<tr>
+<td><a href="../documents/commands.html#search-paperwork">search-paperwork</a></td>
+<td>Search the documents of /archive/documents by title, file name or note, by the words their text holds, and by what it is about.</td>
+</tr>
+</tbody></table>
+</div>
 <h2 id="media-service">Media service<a class="anchor" href="#media-service" aria-label="Link to this section"></a></h2>
 <p><a href="../ems/commands.html">All 12 in full</a>.</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
@@ -1915,7 +1991,7 @@
 </tbody></table>
 </div>
 <h2 id="games">Games<a class="anchor" href="#games" aria-label="Link to this section"></a></h2>
-<p><a href="../games/commands.html">All 9 in full</a>.</p>
+<p><a href="../games/commands.html">All 10 in full</a>.</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -1954,6 +2030,10 @@
 <tr>
 <td><a href="../games/commands.html#games-servers">games-servers</a></td>
 <td>List the games people host, of every game module or of one, with who plays in each.</td>
+</tr>
+<tr>
+<td><a href="../games/commands.html#games-shelf">games-shelf</a></td>
+<td>Put games of a module with a shelf on your own shelf, which the Games page shows you, or with --everyone, as the administrator, on the module&#39;s, which it shows everyone; -d takes them off. Without a path, list what is on both.</td>
 </tr>
 <tr>
 <td><a href="../games/commands.html#games-stop">games-stop</a></td>
@@ -2220,7 +2300,7 @@
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/reference/commands.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#reading-an-entry">Reading an entry</a></li><li><a href="#core">Core</a></li><li><a href="#album-folders">Album folders</a></li><li><a href="#archive">Archive</a></li><li><a href="#assistant">Assistant</a></li><li><a href="#automation">Automation</a></li><li><a href="#dashboards">Dashboards</a></li><li><a href="#devices">Devices</a></li><li><a href="#media-service">Media service</a></li><li><a href="#games">Games</a></li><li><a href="#media">Media</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#todo">Todo</a></li><li><a href="#västtrafik">Västtrafik</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#reading-an-entry">Reading an entry</a></li><li><a href="#core">Core</a></li><li><a href="#album-folders">Album folders</a></li><li><a href="#archive">Archive</a></li><li><a href="#assistant">Assistant</a></li><li><a href="#automation">Automation</a></li><li><a href="#dashboards">Dashboards</a></li><li><a href="#devices">Devices</a></li><li><a href="#documents">Documents</a></li><li><a href="#media-service">Media service</a></li><li><a href="#games">Games</a></li><li><a href="#media">Media</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#todo">Todo</a></li><li><a href="#västtrafik">Västtrafik</a></li></ul></aside>
     </div>
   </body>
 </html>

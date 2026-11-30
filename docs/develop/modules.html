@@ -77,6 +77,7 @@
 <section><h2>Album folders</h2><ul><li><a href="../album-folders/index.html">Album folders</a></li><li><a href="../album-folders/commands.html">Album folders commands</a></li></ul></section>
 <section><h2>Todo</h2><ul><li><a href="../todo/index.html">Todo lists</a></li><li><a href="../todo/commands.html">Todo commands</a></li></ul></section>
 <section><h2>Recipes</h2><ul><li><a href="../recipes/index.html">Recipes</a></li><li><a href="../recipes/commands.html">Recipes commands</a></li></ul></section>
+<section><h2>Documents</h2><ul><li><a href="../documents/index.html">Documents</a></li><li><a href="../documents/commands.html">Documents commands</a></li></ul></section>
 <section><h2>Dashboards</h2><ul><li><a href="../dashboard/index.html">Dashboards</a></li><li><a href="../dashboard/screens.html">Show a dashboard on a screen</a></li><li><a href="../dashboard/commands.html">Dashboards commands</a></li></ul></section>
 <section><h2>Västtrafik</h2><ul><li><a href="../vasttrafik/index.html">Västtrafik</a></li><li><a href="../vasttrafik/commands.html">Västtrafik commands</a></li></ul></section>
 <section><h2>Games</h2><ul><li><a href="../games/index.html">Games</a></li><li><a href="../games/commands.html">Games commands</a></li></ul></section>
@@ -1249,7 +1250,8 @@ of the game module&#39;s is in EiN: it depends on Games, as any module depends o
 <code>GameEntry</code>, <code>DropRule</code>, <code>MultiplayerSpec</code>, <code>ServerInfo</code>); <code>@games/adapter</code>, the engine&#39;s interface
 (<code>GameAdapter</code>); <code>@games/page</code> and <code>@games/card</code>, the play page and the dashboard&#39;s card;
 <code>@games/worker</code> and <code>@games/engine</code>, the two ends of the worker the engine runs in;
-<code>@games/net</code> and <code>@games/host</code>, playing together; and <code>@games/png</code>, for covers. The examples below
+<code>@games/net</code> and <code>@games/host</code>, playing together; <code>@games/layout</code>, where a touch screen&#39;s sides
+are; and <code>@games/png</code>, for covers. The examples below
 are of <code>rover</code>, a module whose games are called Star Rover.</p>
 <h3 id="the-drop-in">The drop-in<a class="anchor" href="#the-drop-in" aria-label="Link to this section"></a></h3>
 <p>A game module says what it is in <code>etc/games.d/games.json</code>, which <code>mod setup</code> links as
@@ -1329,6 +1331,10 @@ module:</p>
 <tr>
 <td><code>multiplayer</code></td>
 <td>How its games are played together, when they are (<a href="#playing-together">Playing together</a>)</td>
+</tr>
+<tr>
+<td><code>shelf</code></td>
+<td><code>true</code> for a module with many games: the Games page shows those on a shelf alone while its filter is empty, and the filter finds the rest (<a href="../games/index.html#shelves">Shelves</a>)</td>
 </tr>
 </tbody></table>
 </div>
@@ -1448,6 +1454,18 @@ part, and answers none for any other. Every game with a <code>path</code> can be
 <td><code>sealed</code></td>
 <td>A game that reads nothing but its own files, as a shareware episode does: dropped files are never put into it</td>
 </tr>
+<tr>
+<td><code>bots</code></td>
+<td><code>false</code> for a game its module&#39;s bots (<code>multiplayer.bots</code>) do not play, in a module with games of more than one engine: <strong>Start server</strong> offers none for it</td>
+</tr>
+<tr>
+<td><code>limits</code></td>
+<td><code>false</code> for a game whose engine has none of its module&#39;s limits (<code>multiplayer.limits</code>), in a module with games of more than one engine: <strong>Start server</strong> asks none for it</td>
+</tr>
+<tr>
+<td><code>saves</code></td>
+<td>An installed game whose player&#39;s files are another game&#39;s of the module, by its id: its saves folder is that game&#39;s, as an expansion set up over its game shares the game&#39;s saved games</td>
+</tr>
 </tbody></table>
 </div>
 <div class="code" data-lang="json"><pre tabindex="0"><code><span class="hljs-punctuation">[</span>
@@ -1559,7 +1577,7 @@ the card drive:</p>
 </tr>
 <tr>
 <td><code>pointer</code></td>
-<td>Whether the game is played with the mouse: a click on it then hands it the mouse (the browser&#39;s pointer lock), and fullscreen does too</td>
+<td>Whether the game is played with the mouse: a click on it then hands it the mouse (the browser&#39;s pointer lock), and fullscreen does too With <code>&#39;fullscreen&#39;</code> only while the game is shown fullscreen, where a 4:3 frame is narrower than a wide screen: the game then moves its own pointer by the mouse (<code>mouse(dx, dy)</code>) within its frame, so it stops at the frame&#39;s edge as at a screen&#39;s; in the page its clicks are its own</td>
 </tr>
 <tr>
 <td><code>kept</code></td>
@@ -1684,6 +1702,10 @@ controls the page draws left and right of the game, each pressing a key the game
 <td><code>look</code></td>
 <td>For a game that looks with the mouse: how far a finger dragged over the game moves it (<code>RunningGame.mouse</code>), per pixel</td>
 </tr>
+<tr>
+<td><code>keyboard</code></td>
+<td>The game takes text, a name, a saved game&#39;s or a chat line: a button at the top shows and hides the phone&#39;s keyboard, whose typing reaches the game as a US keyboard&#39;s keys (<code>RunningGame.key</code>); with <code>RunningGame.typing()</code> it comes up by itself</td>
+</tr>
 </tbody></table>
 </div>
 <p>Each side is 100 wide and 200 high, drawn as large as fits beside the game, and a control is placed
@@ -1702,7 +1724,14 @@ put down, the finger also holds its <code>keys.left</code> or <code>keys.right</
 Fire; with <code>center</code>, letting go presses that key, the game&#39;s key that levels the view. A <code>button</code>
 with <code>toggle</code> holds its key down from one tap to the next, as running on and off. A <code>button</code>
 presses its <code>key</code>, shows its <code>label</code>, and is round, or a <code>pill</code> as a console&#39;s Start is, in its
-<code>color</code> when given. A finger slid onto another button presses that one, and one between two close
+<code>color</code> when given. A <code>spot</code> brings one of the game&#39;s own buttons out to the side: <code>spot</code> is its
+part of the frame, <code>{ x, y, width, height }</code> in the frame&#39;s pixels, which is its face, copied as the
+game draws it and <code>size</code> wide at that part&#39;s shape; a tap on it clicks the game there
+(<code>RunningGame.click</code>), and <code>label</code> says what it is in the layout editor. With <code>through</code>, a spot is
+a window onto its part, for one a finger plays in rather than taps, as a strategy game&#39;s minimap: the
+finger is the game&#39;s at the place on the frame under it, put down, moved and lifted there
+(<code>RunningGame.finger</code>), or for a game without <code>finger</code> a click where it was put down. A finger put
+down on a spot presses nothing else until it is lifted. A finger slid onto another button presses that one, and one between two close
 buttons presses both. With <code>look</code>, a finger dragged over the game, between the two sides, moves the
 mouse <code>look</code> for each pixel it moves, which turns and looks in a shooter; a tap there is no click.
 Every game, with <code>touch</code> or without, is shown fullscreen in landscape on a touch screen: Play does
@@ -1815,6 +1844,10 @@ own, which an entry of the game page&#39;s <strong>⋮</strong> opens. <code>dia
 <td>Run the game on, once each animation frame, which stop while the page is hidden. Throws when the game ends: what <code>quitted()</code> recognises when the player chose Quit, anything else when it failed</td>
 </tr>
 <tr>
+<td><code>pause(paused)</code></td>
+<td>The page holds the game, <code>true</code>, while it is paused or the page is hidden, and lets it go on, <code>false</code>; it is told again each time either changes. Optional: a game run only by <code>step()</code> stands still without it, and one whose engine runs on by itself, on a main loop of its own, stops that here, its sound with it</td>
+</tr>
+<tr>
 <td><code>frames()</code></td>
 <td>How many frames the game has drawn; a new number is a new frame to show</td>
 </tr>
@@ -1848,7 +1881,27 @@ own, which an entry of the game page&#39;s <strong>⋮</strong> opens. <code>dia
 </tr>
 <tr>
 <td><code>wheel(up)</code></td>
-<td>The wheel turned while the game has the mouse</td>
+<td>The wheel turned a step while the game has the mouse: the page makes one step of a notch the browser splits into several <code>wheel</code> events</td>
+</tr>
+<tr>
+<td><code>click(x, y)</code></td>
+<td>Click the game&#39;s left button at <code>x</code>,<code>y</code> on its frame: a <code>spot</code> of its touch controls was tapped. A game with spots gives it</td>
+</tr>
+<tr>
+<td><code>finger(id, phase, x, y)</code></td>
+<td>A finger on a <code>spot</code> that passes it <code>through</code>, at <code>x</code>,<code>y</code> on the frame within the part the spot shows: put down (<code>&#39;down&#39;</code>), moved (<code>&#39;move&#39;</code>) and lifted or taken by the browser (<code>&#39;up&#39;</code>), <code>id</code> telling fingers apart. The game plays it as a finger on its frame there. Optional: without it a tap clicks where the finger was put down</td>
+</tr>
+<tr>
+<td><code>spot(id)</code></td>
+<td>Where the game draws the part of its frame the <code>spot</code> with that id shows, as it draws it now; none hides the spot, as in the game&#39;s menus. Without it each spot shows the part its control names</td>
+</tr>
+<tr>
+<td><code>view()</code></td>
+<td>The part of its frame, <code>{ x, y, width, height }</code> in the frame&#39;s pixels, the game shows while it is played, as large as fits (between the sides on a touch screen): a strategy game&#39;s map without the console its own controls stand in for. None shows the whole frame, as in the game&#39;s menus. Optional; the page asks again as it goes, on a touch screen while the game is played there fullscreen on its side, elsewhere while it is not paused</td>
+</tr>
+<tr>
+<td><code>overlay</code></td>
+<td>An element of the game&#39;s own controls, which the page puts over the game&#39;s whole area, the game and the sides beside it, above the frame and the sides&#39; controls, while the game is played (as for <code>view()</code>), and hides otherwise. Fingers and the mouse go through it but for the parts the game lets take them (<code>pointer-events</code>). <code>sideBoxes</code> from <code>@games/layout</code> says where the sides are over it, for controls that stand beside the sides&#39; own. Optional</td>
 </tr>
 <tr>
 <td><code>keep()</code></td>
@@ -1865,6 +1918,14 @@ own, which an entry of the game page&#39;s <strong>⋮</strong> opens. <code>dia
 <tr>
 <td><code>menu()</code></td>
 <td>Whether a menu of the game&#39;s or its console is up, which the player works without the mouse. Optional: with it, the game has the mouse on the page only while none is up, and the browser&#39;s own <strong>Escape</strong> opens its menu</td>
+</tr>
+<tr>
+<td><code>takesMouse()</code></td>
+<td>Whether the game takes the mouse now, for one the pointer lock hands it (<code>pointer</code>). Optional: while it does not, the page lets the mouse go, and the pointer works the page and the game&#39;s <code>overlay</code>; without it the game takes the mouse whenever it may</td>
+</tr>
+<tr>
+<td><code>typing()</code></td>
+<td>Whether the game waits for text now: a field for a name or a saved game&#39;s is up, or its chat line. Optional, for a game with touch <code>keyboard</code>: the page asks a few times a second while the game is played on a touch screen, and brings the phone&#39;s keyboard up as it starts to wait and puts it away as it stops</td>
 </tr>
 <tr>
 <td><code>fullscreen()</code>, <code>setFullscreen(on)</code></td>
@@ -1885,7 +1946,10 @@ until fullscreen is turned off or the game ends.</p>
 <p>A game&#39;s engine runs in a Web Worker of its module, not on the page: there it may read the game&#39;s
 files a piece at a time as it asks for them, with synchronous range requests, and a slow frame does
 not stall the page. The pieces read are kept in the browser, so the game&#39;s next start there reads
-them without asking EiN again. Games gives both ends, so <code>start</code> is one call. The engine has a platform layer
+them without asking EiN again. The engine waits for each such request, the whole game with it, so a
+stream it plays as it reads, its music say, is read ahead: the next piece is fetched in the
+background, between its frames, before the stream reaches it. An engine that knows what it will
+read soon fetches it ahead the same way, with <code>fetchAhead</code>. Games gives both ends, so <code>start</code> is one call. The engine has a platform layer
 of its own, as doomgeneric&#39;s is, and not SDL: SDL&#39;s browser port listens to the page&#39;s DOM events,
 which a worker has none of. Everything between the two goes by <code>postMessage</code>, frames and sound
 transferred rather than copied, and nothing is shared memory: EiN&#39;s pages are not cross-origin
@@ -2096,7 +2160,11 @@ Policy forbids, so <code>emscripten_run_script</code> throws there: call JavaScr
 </tr>
 <tr>
 <td><code>lazyFile(fs, path, url, size?, chunk?, hooks?)</code></td>
-<td>A file of the engine&#39;s file system read from EiN a megabyte at a time (<code>chunk</code>), each piece fetched once with a synchronous range request; <code>hooks</code> may have the pieces read before (<code>pieces</code>), keep those fetched (<code>keep</code>) and hear each fetch&#39;s bytes (<code>fetched</code>). <code>startEmscripten</code> gives it the pieces kept in the browser&#39;s IndexedDB, by the file&#39;s URL and size, so a game&#39;s next start fetches only what it has not read before</td>
+<td>A file of the engine&#39;s file system read from EiN a megabyte at a time (<code>chunk</code>), each piece fetched once with a synchronous range request; <code>hooks</code> may have the pieces read before (<code>pieces</code>), keep those fetched (<code>keep</code>) and hear each fetch&#39;s bytes (<code>fetched</code>). <code>startEmscripten</code> gives it the pieces kept in the browser&#39;s IndexedDB, by the file&#39;s URL and size, so a game&#39;s next start fetches only what it has not read before. A read that goes on, 10 ms or more later, from where an earlier one ended, past the middle of its piece, is a stream&#39;s: the next piece is fetched in the background, and given up if the engine reads it first</td>
+</tr>
+<tr>
+<td><code>fetchAhead(path, from, to)</code></td>
+<td>Fetches in the background, between the engine&#39;s frames, the pieces of the lazy file at <code>path</code> holding its bytes from <code>from</code> up to <code>to</code>, those not here yet, and keeps them: for an engine that knows what it will read soon, such as a player&#39;s model it has been told of. The promise resolves once each is in, or given up</td>
 </tr>
 <tr>
 <td><code>FrameCanvas</code></td>
@@ -2120,14 +2188,16 @@ Policy forbids, so <code>emscripten_run_script</code> throws there: call JavaScr
 save slot, with all its files; <code>written</code> says where the path is in the file system and its name
 among the kept files.</p>
 <h3 id="saves">Saves<a class="anchor" href="#saves" aria-label="Link to this section"></a></h3>
-<p>What the game keeps of a player is in their home, <code>~/.rover/&lt;game id&gt;</code>, a folder for each game, so a
-save is only ever loaded into the game it was made in. The page makes the folder, reads the files
+<p>What the game keeps of a player is in their home, <code>~/.games/rover/&lt;game id&gt;</code>, a folder for each game,
+so a save is only ever loaded into the game it was made in. A game whose entry names another game of
+the module as its <code>saves</code> keeps them in that game&#39;s folder instead, as an expansion set up over its
+game shares the game&#39;s saved games. The page makes the folder, reads the files
 <code>kept</code> matches into <code>StartOptions.kept</code> before the game starts, and writes each <code>onKeep</code> hands it
 in the order the game wrote them. A save slot written as a whole (<code>{ files, folder: &#39;save/s1&#39; }</code>)
 empties the slot&#39;s folder first. Files <code>kept.shared</code> matches as well are kept once for every game of
-the module, in <code>~/.rover</code> itself: settings a player has whatever they play, as
+the module, in <code>~/.games/rover</code> itself: settings a player has whatever they play, as
 <code>kept: { pattern: /^(rover\.cfg|save\/s\d+\/[^/]+)$/, depth: 2, shared: /^rover\.cfg$/ }</code> keeps the
-key bindings in <code>~/.rover/rover.cfg</code>. Someone not signed in, as whoever opened a share link to the
+key bindings in <code>~/.games/rover/rover.cfg</code>. Someone not signed in, as whoever opened a share link to the
 game, keeps nothing past the page, and <code>start</code> is given no <code>name</code> for them: they play under the name
 they give in the game. The controller and the touch controls are given the same files
 (<code>KeptFiles</code>), and a key the <strong>Keys</strong> dialog changes is written among them.</p>
@@ -2178,12 +2248,13 @@ or none, the person chooses: among those that hold, or, when none does, any modu
 installed game. Nothing starts by itself.</p>
 <h3 id="playing-together">Playing together<a class="anchor" href="#playing-together" aria-label="Link to this section"></a></h3>
 <p>A game is hosted, joined and stopped by Games&#39; commands, the same for every module:
-<code>games-host &lt;module&gt; &lt;game&gt; [map] --max N --mode M</code>, <code>games-servers [--game &lt;folder&gt;]</code>,
-<code>games-join &lt;id&gt; [--game &lt;folder&gt;]</code> and <code>games-stop &lt;id&gt;</code>. A hosted game is a folder in its game&#39;s
+<code>games-host &lt;module&gt; &lt;game&gt; [map] --max N --mode M [--bots &lt;skill&gt; --fill F] [--frags N --minutes T]</code>,
+<code>games-servers [--game &lt;folder&gt;]</code>, <code>games-join &lt;id&gt; [--game &lt;folder&gt;]</code> and <code>games-stop &lt;id&gt;</code>. A hosted game is a folder in its game&#39;s
 servers folder, in the game, <code>&lt;game&gt;/.servers/&lt;id&gt;</code>, a game that is one file as one that is a folder,
 since any node holds children. It has its <code>server.json</code> (<code>ServerInfo</code>:
-its game, where the game is, <code>path</code>, its servers folder, <code>servers</code>, map, mode, who hosted it, its
-state and players) and one socket node, <code>socket</code>, which each player&#39;s page connects to with <code>rw</code>
+its game, where the game is, <code>path</code>, its servers folder, <code>servers</code>, map, mode, its bots
+when it has them, <code>bots</code>, <code>{ skill, fill }</code>, what ends a match, <code>limits</code>, <code>{ frags, minutes }</code>, 0 for
+none, those its module has for the game and mode, who hosted it, its state and players) and one socket node, <code>socket</code>, which each player&#39;s page connects to with <code>rw</code>
 (<a href="#talk-live-with-a-page">Talk live with a page</a>). Being in the game, it is shared as the game is:
 a share link to the game made with <code>--sockets</code>, as <strong>Share</strong> makes it, lets whoever holds it join
 it, and <code>--game</code> looks in that game alone, which is all they may read. A hosted game&#39;s
@@ -2221,6 +2292,14 @@ changes. It also makes a folder for the module in <code>/groups/users/games/serv
 <tr>
 <td><code>watchers</code></td>
 <td>A relayed game: how many more than play may join to watch; the relay seats them too, and the engine says who plays</td>
+</tr>
+<tr>
+<td><code>bots</code></td>
+<td>The engine&#39;s bots, <code>{ &quot;skills&quot;: [{ &quot;value&quot;, &quot;label&quot; }], &quot;modes&quot;: [...] }</code>, skills worst first, and the modes they play, every mode when left out: a host picks a skill and a fill, the <code>ServerInfo</code>&#39;s <code>bots</code></td>
+</tr>
+<tr>
+<td><code>limits</code></td>
+<td>What ends a match, when the engine has it, <code>{ &quot;frags&quot;: true, &quot;minutes&quot;: true, &quot;modes&quot;: [...] }</code>: a player&#39;s frags reaching a number, minutes played, or both, in the modes listed, every mode when left out. A host sets each, 20 frags and no time limit at first, 0 for none, the <code>ServerInfo</code>&#39;s <code>limits</code>, which the module&#39;s server is started with</td>
 </tr>
 <tr>
 <td><code>transport</code></td>

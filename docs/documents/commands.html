@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Documents commands – EiN documentation</title>
+    <meta name="description" content="The commands the documents module adds. They are there once the module is installed. 16 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
+    <meta name="theme-color" content="#12151c">
+    <meta name="color-scheme" content="dark">
+    <link rel="canonical" href="https://einhq.eu/docs/documents/commands.html">
+    <meta property="og:title" content="Documents commands – EiN documentation">
+    <meta property="og:description" content="The commands the documents module adds. They are there once the module is installed. 16 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
+    <meta property="og:image" content="https://einhq.eu/assets/og.jpg">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="EiN">
+    <meta property="og:url" content="https://einhq.eu/docs/documents/commands.html">
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../assets/icon-180.png">
+    <link rel="preload" href="../../assets/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/site.css">
+    <link rel="stylesheet" href="../../assets/docs.css">
+    <script type="module" src="../../assets/docs.js"></script>
+  </head>
+  <body class="docs" data-search="../../docs/search.json">
+    <a class="skip" href="#main">Skip to the content</a>
+
+    <p class="notice">
+      <strong>Work in progress</strong>
+      <span class="notice-long">EiN runs, but nothing is released yet, and what these pages describe may change.</span>
+      <span class="notice-short">Nothing is released yet.</span>
+    </p>
+
+    <header class="bar" data-strip>
+      <div class="bar-hats" aria-hidden="true"></div>
+      <a class="brand" href="../../" aria-label="EiN, the presentation page">
+        <img src="../../assets/favicon.svg" alt="" width="26" height="26">
+        <span>EiN</span>
+      </a>
+      <nav id="chapters" aria-label="Chapters">
+        <a class="ch-core" href="../../#top">Core</a>
+        <a class="ch-assistant" href="../../#assistant">Assistant</a>
+        <a class="ch-archive" href="../../#archive">Archive</a>
+        <a class="ch-screenshots" href="../../#screenshots">Screenshots</a>
+        <a class="ch-start" href="../../#start">Getting started</a>
+        <a class="ch-docs" href="../../docs/" aria-current="true">Docs</a>
+      </nav>
+      <a class="bar-source" href="https://github.com/einhq">
+        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" />
+        </svg>
+        <span class="bar-source-label">GitHub</span>
+      </a>
+      <button class="bar-menu" type="button" aria-label="Chapters" aria-controls="chapters" aria-expanded="false" hidden><span></span></button>
+    </header>
+
+    <div class="docs-layout">
+      <div class="docs-band" data-band="mixed" data-jagged aria-hidden="true"></div>
+      <aside class="docs-side" id="docs-side" aria-label="Documentation">
+        <form class="docs-search" role="search" action="https://duckduckgo.com/" method="get">
+          <label class="visually-hidden" for="docs-q">Search the documentation</label>
+          <input id="docs-q" name="q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false">
+          <input type="hidden" name="sites" value="einhq.eu">
+          <kbd aria-hidden="true">/</kbd>
+          <div class="docs-results" role="listbox" aria-label="Results" hidden></div>
+        </form>
+        <nav class="docs-nav" aria-label="Pages">
+<ul class="top"><li><a href="../index.html">Welcome</a></li></ul>
+<p class="docs-part">Core</p><section><h2>Getting started</h2><ul><li><a href="../start/how-ein-works.html">How EiN works</a></li><li><a href="../start/demo.html">Try the demo</a></li><li><a href="../start/install.html">Install EiN</a></li><li><a href="../start/first-steps.html">First steps</a></li></ul></section>
+<section><h2>Using EiN</h2><ul><li><a href="../guide/interface.html">Finding your way around</a></li><li><a href="../guide/search.html">Search and the finder</a></li><li><a href="../guide/home.html">Home and statistics</a></li><li><a href="../guide/devices.html">Devices</a></li><li><a href="../guide/sharing.html">Sharing</a></li><li><a href="../guide/profile.html">Your profile, favourites and trash</a></li><li><a href="../guide/customizing.html">Your sidebar and top bar</a></li><li><a href="../guide/phone.html">EiN on a phone</a></li><li><a href="../guide/app-privacy.html">The EiN app's privacy policy</a></li><li><a href="../guide/webdav.html">WebDAV</a></li></ul></section>
+<section><h2>The shell and SSH</h2><ul><li><a href="../shell/terminal.html">The terminal</a></li><li><a href="../shell/bash.html">The shell language</a></li><li><a href="../shell/commands.html">Commands by task</a></li><li><a href="../shell/editor.html">The editor</a></li><li><a href="../shell/ssh-sftp.html">SSH and SFTP</a></li><li><a href="../shell/remote.html">Reaching other machines</a></li></ul></section>
+<section><h2>Administration</h2><ul><li><a href="../admin/install.html">Installing in detail</a></li><li><a href="../admin/network.html">Ports, HTTPS and remote access</a></li><li><a href="../admin/configuration.html">Configuration</a></li><li><a href="../admin/modules.html">Modules</a></li><li><a href="../admin/accounts.html">Accounts and groups</a></li><li><a href="../admin/permissions.html">Permissions in depth</a></li><li><a href="../admin/devices.html">Devices and their keys</a></li><li><a href="../admin/monitoring.html">Health and status</a></li><li><a href="../admin/processing.html">Processing and pipelines</a></li><li><a href="../admin/services-logs.html">Services and logs</a></li><li><a href="../admin/performance.html">Performance and sizing</a></li><li><a href="../admin/updating.html">Updating</a></li><li><a href="../admin/supervisor.html">The supervisor</a></li><li><a href="../admin/data.html">Your data: backup, moving and removing</a></li><li><a href="../admin/troubleshooting.html">Troubleshooting</a></li></ul></section>
+<section><h2>Concepts</h2><ul><li><a href="../concepts/nodes.html">Nodes and node types</a></li><li><a href="../concepts/tree.html">The tree</a></li><li><a href="../concepts/links.html">Links</a></li><li><a href="../concepts/files.html">Files and storage</a></li><li><a href="../concepts/pipelines.html">Changes and pipelines</a></li><li><a href="../concepts/devices.html">Devices, endpoints and drivers</a></li></ul></section>
+<section><h2>Reference</h2><ul><li><a href="../reference/commands.html">Commands</a></li><li class="nested"><a href="../reference/commands-core.html">Core commands</a></li><li><a href="../reference/settings.html">Settings</a></li><li><a href="../reference/environment.html">Environment variables</a></li><li><a href="../reference/node-types.html">Node types</a></li><li><a href="../reference/config-files.html">Configuration files</a></li><li><a href="../reference/shortcuts.html">Keyboard shortcuts</a></li><li><a href="../reference/routes.html">Addresses in the Web UI</a></li><li><a href="../reference/glossary.html">Glossary</a></li></ul></section>
+<section><h2>Developing</h2><ul><li><a href="../develop/modules.html">Writing a module</a></li><li><a href="../develop/manifest.html">The module manifest</a></li><li><a href="../develop/drivers.html">Writing a driver</a></li><li><a href="../develop/source.html">Building from source</a></li></ul></section>
+<p class="docs-part">Modules</p><section><h2>Archive</h2><ul><li><a href="../archive/index.html">The Archive</a></li><li><a href="../archive/importing.html">Getting your photos in</a></li><li><a href="../archive/staging.html">Sorting in staging</a></li><li><a href="../archive/duplicates.html">Duplicates</a></li><li><a href="../archive/dates-places.html">Dates and places of pictures</a></li><li><a href="../archive/albums.html">Albums</a></li><li><a href="../archive/viewer.html">Viewing photos, videos and recordings</a></li><li><a href="../archive/media.html">Media, Year and labels</a></li><li><a href="../archive/search.html">Searching your pictures</a></li><li><a href="../archive/people.html">People and faces</a></li><li><a href="../archive/family.html">Family tree, events and homes</a></li><li><a href="../archive/places.html">Locations and the map</a></li><li><a href="../archive/cameras.html">Cameras</a></li><li><a href="../archive/tracks.html">Trips</a></li><li><a href="../archive/home.html">Memories, news and events on Home</a></li><li><a href="../archive/file-types.html">Supported files</a></li><li><a href="../archive/processing.html">Processing pictures</a></li><li><a href="../archive/staging-admin.html">Staging for administrators</a></li><li><a href="../archive/tasks.html">Archive commands by task</a></li><li><a href="../archive/commands.html">Archive commands</a></li></ul></section>
+<section><h2>Assistant</h2><ul><li><a href="../assistant/index.html">The Assistant</a></li><li><a href="../assistant/chat.html">Chatting with the assistant</a></li><li><a href="../assistant/language-model.html">The language model</a></li><li><a href="../assistant/teaching.html">Teaching the assistant</a></li><li><a href="../assistant/tasks.html">Assistant commands by task</a></li><li><a href="../assistant/commands.html">Assistant commands</a></li></ul></section>
+<section><h2>Album folders</h2><ul><li><a href="../album-folders/index.html">Album folders</a></li><li><a href="../album-folders/commands.html">Album folders commands</a></li></ul></section>
+<section><h2>Todo</h2><ul><li><a href="../todo/index.html">Todo lists</a></li><li><a href="../todo/commands.html">Todo commands</a></li></ul></section>
+<section><h2>Recipes</h2><ul><li><a href="../recipes/index.html">Recipes</a></li><li><a href="../recipes/commands.html">Recipes commands</a></li></ul></section>
+<section class="here"><h2>Documents</h2><ul><li><a href="index.html">Documents</a></li><li><a href="commands.html" aria-current="page">Documents commands</a></li></ul></section>
+<section><h2>Dashboards</h2><ul><li><a href="../dashboard/index.html">Dashboards</a></li><li><a href="../dashboard/screens.html">Show a dashboard on a screen</a></li><li><a href="../dashboard/commands.html">Dashboards commands</a></li></ul></section>
+<section><h2>Västtrafik</h2><ul><li><a href="../vasttrafik/index.html">Västtrafik</a></li><li><a href="../vasttrafik/commands.html">Västtrafik commands</a></li></ul></section>
+<section><h2>Games</h2><ul><li><a href="../games/index.html">Games</a></li><li><a href="../games/commands.html">Games commands</a></li></ul></section>
+<section><h2>Devices</h2><ul><li><a href="../devices/index.html">Devices</a></li><li><a href="../devices/commands.html">Devices commands</a></li></ul></section>
+<section><h2>Automation</h2><ul><li><a href="../automation/index.html">Automation</a></li><li><a href="../automation/automations.html">Automations</a></li><li><a href="../automation/virtual-devices.html">Virtual devices</a></li><li><a href="../automation/commands.html">Automation commands</a></li></ul></section>
+<section><h2>Media</h2><ul><li><a href="../media/index.html">Media</a></li><li><a href="../media/commands.html">Media commands</a></li></ul></section>
+<section><h2>Media service</h2><ul><li><a href="../ems/index.html">The media service</a></li><li><a href="../ems/gpu.html">The graphics card</a></li><li><a href="../ems/instances.html">More than one media service</a></li><li><a href="../ems/commands.html">Media service commands</a></li></ul></section>
+<p class="side-foot"><a href="../../">einhq.eu</a> · <a href="https://github.com/einhq">GitHub</a></p>
+        </nav>
+      </aside>
+
+      <main id="main" class="docs-main">
+        <button class="docs-menu" type="button" aria-controls="docs-side" aria-expanded="false" hidden>Contents<span class="docs-menu-page">Documents commands</span></button>
+        <header class="docs-head">
+          <p class="crumb">Documents</p>
+          <h1>Documents commands</h1>
+        </header>
+        <article class="prose">
+<!-- Written by tools/reference.ts from `docs commands` on a running EiN: make reference, never by hand. --><p>The commands the documents module adds. They are there once the module is installed. 16 of them, by name. Every command also says this with <code>--help</code>; <a href="../reference/commands.html">Commands</a> explains how to read an entry.</p>
+<p><a href="#correspondents">correspondents</a> · <a href="#document-field">document-field</a> · <a href="#document-fields">document-fields</a> · <a href="#document-file">document-file</a> · <a href="#document-scan">document-scan</a> · <a href="#document-searchable">document-searchable</a> · <a href="#document-set">document-set</a> · <a href="#document-show">document-show</a> · <a href="#document-split">document-split</a> · <a href="#document-suggest">document-suggest</a> · <a href="#document-tags">document-tags</a> · <a href="#document-types">document-types</a> · <a href="#document-view">document-view</a> · <a href="#document-views">document-views</a> · <a href="#documents">documents</a> · <a href="#search-paperwork">search-paperwork</a></p>
+<h2 id="c">C<a class="anchor" href="#c" aria-label="Link to this section"></a></h2>
+<h3 id="correspondents"><code>correspondents</code><a class="anchor" href="#correspondents" aria-label="Link to this section"></a></h3>
+<p>List the correspondents documents are from or to: the files in /archive/documents/correspondents, a name and other names each.</p>
+<p><small>reads only</small></p>
+<div class="code"><pre tabindex="0"><code>correspondents</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>correspondents</code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: Each correspondent: slug, path, name, aliases and how many documents name it.</p>
+<h2 id="d">D<a class="anchor" href="#d" aria-label="Link to this section"></a></h2>
+<h3 id="document-field"><code>document-field</code><a class="anchor" href="#document-field" aria-label="Link to this section"></a></h3>
+<p>Define a field documents may carry, or change the one of that name: its kind, the types of document it is offered for, a choice&#39;s options, a money field&#39;s currency, and the labels its value stands beside in a text, which suggest it. What is not given is kept.</p>
+<p><small>changes things</small></p>
+<div class="code"><pre tabindex="0"><code>document-field [--kind=&lt;string&gt;] [--type=&lt;string&gt;] [--option=&lt;string&gt;] [--currency=&lt;string&gt;] [--find=&lt;string&gt;] &lt;name&gt;</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&lt;name&gt;</code></td>
+<td>the field&#39;s name, as the form shows it.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--kind=&lt;string&gt;</code></td>
+<td>what its values are: text, number, money, date, yesno, document, choice; text unless said.</td>
+</tr>
+<tr>
+<td><code>--type=&lt;string&gt;</code></td>
+<td>a type of document it is offered for, by name or slug, again for each; every document when none.</td>
+</tr>
+<tr>
+<td><code>--option=&lt;string&gt;</code></td>
+<td>a choice&#39;s option, again for each, or several separated by commas.</td>
+</tr>
+<tr>
+<td><code>--currency=&lt;string&gt;</code></td>
+<td>a money field&#39;s currency when a value names none: SEK, GBP.</td>
+</tr>
+<tr>
+<td><code>--find=&lt;string&gt;</code></td>
+<td>a label its value stands beside in a text, again for each, the most telling first: Förfallodatum, Due date.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>document-field Paid --kind yesno --<span class="hljs-built_in">type</span> Invoice
+document-field <span class="hljs-string">&#x27;Policy number&#x27;</span> --kind text --<span class="hljs-built_in">type</span> Policy --find <span class="hljs-string">&#x27;Policy number&#x27;</span> --find Försäkringsnummer
+document-field Amount --currency SEK</code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: The field as its file now defines it.</p>
+<h3 id="document-fields"><code>document-fields</code><a class="anchor" href="#document-fields" aria-label="Link to this section"></a></h3>
+<p>List the fields a document may carry: the files in /archive/documents/fields, each a field&#39;s name, kind, the types it is offered for and the labels its value stands beside in a text.</p>
+<p><small>reads only</small></p>
+<div class="code"><pre tabindex="0"><code>document-fields</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>document-fields</code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: Each field: slug, path, name, kind, types, options, currency, find, and problem when its file has one.</p>
+<h3 id="document-file"><code>document-file</code><a class="anchor" href="#document-file" aria-label="Link to this section"></a></h3>
+<p>File documents into /archive/documents, each in the folder Where documents are filed (CFG_DOCUMENTS_PATH) makes of its date, correspondent and type.</p>
+<p><small>changes things</small></p>
+<div class="code"><pre tabindex="0"><code>document-file &lt;documents&gt;...</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&lt;documents&gt;...</code></td>
+<td>the documents, from the inbox or filed already.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>document-file /archive/documents/inbox/scan.pdf
+<span class="hljs-built_in">cd</span> /archive/documents/inbox &amp;&amp; document-file *.pdf</code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: Each document filed: from where, and its path now.</p>
+<h3 id="document-scan"><code>document-scan</code><a class="anchor" href="#document-scan" aria-label="Link to this section"></a></h3>
+<p>Make photos of a paper a document: each page found in its photo, flattened, stood up and evenly lit, one PDF of them in their order, the photos kept until it is filed. With --inbox, as the documents inbox does with a photo put in it: one loose in the inbox becomes a document of its own, and those in a folder of the inbox one together once no photo has come into it for a minute.</p>
+<p><small>changes things</small></p>
+<div class="code"><pre tabindex="0"><code>document-scan [--to=&lt;string&gt;] [--inbox=&lt;boolean&gt;] &lt;photos&gt;...</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&lt;photos&gt;...</code></td>
+<td>the photos, a page each, in order.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--to=&lt;string&gt;</code></td>
+<td>the PDF to make; beside the first photo, named after it, by default.</td>
+</tr>
+<tr>
+<td><code>--inbox=&lt;boolean&gt;</code></td>
+<td>make the document the inbox makes of this photo: itself alone, or its inbox folder&#39;s photos together.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>document-scan /archive/documents/inbox/IMG_4003.HEIC
+<span class="hljs-built_in">cd</span> /archive/documents/inbox &amp;&amp; document-scan IMG_4001.HEIC IMG_4002.HEIC --to <span class="hljs-string">&quot;Housing association notice.pdf&quot;</span></code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: The document made (path), the photos it was made of, for each page where it lay in its photo (corners, null when it filled it), the quarter turns and degrees it was turned by, and its size; or skipped, and why nothing was made.</p>
+<h3 id="document-searchable"><code>document-searchable</code><a class="anchor" href="#document-searchable" aria-label="Link to this section"></a></h3>
+<p>Make scanned documents&#39; searchable PDFs: a scanned PDF&#39;s or a photographed page&#39;s text read and laid invisibly over the words, kept beside the original as searchable.pdf.</p>
+<p><small>changes things</small></p>
+<div class="code"><pre tabindex="0"><code>document-searchable &lt;documents&gt;...</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&lt;documents&gt;...</code></td>
+<td>the documents, PDFs or pictures.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>document-searchable /archive/documents/inbox/scan.pdf</code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: Each document: its path, copy (the searchable PDF, when one was made), pages, read, turned, and skipped with why when none could be.</p>
+<h3 id="document-set"><code>document-set</code><a class="anchor" href="#document-set" aria-label="Link to this section"></a></h3>
+<p>Say what a document is: its title, correspondent, type, date, tags, archive serial number, note and its fields&#39; values; one given empty is taken away.</p>
+<p><small>changes things</small></p>
+<div class="code"><pre tabindex="0"><code>document-set [--title=&lt;string&gt;] [--correspondent=&lt;string&gt;] [--type=&lt;string&gt;] [--date=&lt;string&gt;] [--tags=&lt;string&gt;] [--asn=&lt;string&gt;] [--note=&lt;string&gt;] [--field=&lt;string&gt;] &lt;document&gt;</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&lt;document&gt;</code></td>
+<td>the document file, anywhere.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--title=&lt;string&gt;</code></td>
+<td>what it is called; empty for its file name.</td>
+</tr>
+<tr>
+<td><code>--correspondent=&lt;string&gt;</code></td>
+<td>who sent it, or whom it was sent to: a correspondent by name, other name or slug; a new name makes one.</td>
+</tr>
+<tr>
+<td><code>--type=&lt;string&gt;</code></td>
+<td>what kind of document it is, as a correspondent is given: Invoice, Receipt.</td>
+</tr>
+<tr>
+<td><code>--date=&lt;string&gt;</code></td>
+<td>its own date, YYYY-MM-DD, or YYYY-MM when only the month is known.</td>
+</tr>
+<tr>
+<td><code>--tags=&lt;string&gt;</code></td>
+<td>its tags, separated by commas; they replace the ones it has.</td>
+</tr>
+<tr>
+<td><code>--asn=&lt;string&gt;</code></td>
+<td>its archive serial number, the one on the paper copy, or next for the next free one.</td>
+</tr>
+<tr>
+<td><code>--note=&lt;string&gt;</code></td>
+<td>a note about it.</td>
+</tr>
+<tr>
+<td><code>--field=&lt;string&gt;</code></td>
+<td>a field&#39;s value, as <field>=<value> by its name or slug, again for each field: amount=1250.00, due=2026-12-31; <field>= takes it away.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>document-set inbox/scan.pdf --correspondent <span class="hljs-string">&#x27;Thamesway Energy&#x27;</span> --<span class="hljs-built_in">type</span> Invoice --<span class="hljs-built_in">date</span> 2025-09-05
+document-set inbox/scan.pdf --asn next --tags home,electricity
+document-set inbox/bill.pdf --field amount=713,00 --field due=2025-09-30</code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: The document as it is now.</p>
+<h3 id="document-show"><code>document-show</code><a class="anchor" href="#document-show" aria-label="Link to this section"></a></h3>
+<p>Say what is known about a document: its title, correspondent, type, date, tags, archive serial number and note.</p>
+<p><small>reads only</small></p>
+<div class="code"><pre tabindex="0"><code>document-show &lt;document&gt;</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&lt;document&gt;</code></td>
+<td>the document file.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>document-show /archive/documents/inbox/scan.pdf</code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: The document: path, name, title, mimetype, inbox, correspondent, documentType, documentDate, tags, asn, note, addedAt.</p>
+<h3 id="document-split"><code>document-split</code><a class="anchor" href="#document-split" aria-label="Link to this section"></a></h3>
+<p>Cut a batch scan into the documents it holds, each a PDF beside it, the scan kept until they are all filed. Its pages are read for separator sheets, as Separator sheets (CFG_DOCUMENTS_SEPARATOR) says, and blank pages are left out; or it is cut at the pages --at names. A barcode ASN<number> on a document gives it its archive serial number.</p>
+<p><small>changes things</small></p>
+<div class="code"><pre tabindex="0"><code>document-split [--at=&lt;string&gt;] &lt;pdf&gt;</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&lt;pdf&gt;</code></td>
+<td>the batch scan, a PDF.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--at=&lt;string&gt;</code></td>
+<td>the separator pages, left out, separated by commas: 3,5. Every other page is kept.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>document-split /archive/documents/inbox/20251206_140517.pdf
+document-split /archive/documents/inbox/scan.pdf --at 3,5</code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: The PDF (path), its page count (pages), the separator pages, and the parts cut with their pages and archive serial numbers; or skipped, and why none was cut, with the archive serial number of a PDF that holds one document; problems with an archive serial number.</p>
+<h3 id="document-suggest"><code>document-suggest</code><a class="anchor" href="#document-suggest" aria-label="Link to this section"></a></h3>
+<p>Say what documents&#39; texts suggest they are: the correspondent and type by the rules and names in the labels&#39; files and by the filed documents most like them, and the date the text gives as its own.</p>
+<p><small>changes things</small></p>
+<div class="code"><pre tabindex="0"><code>document-suggest [--keep] &lt;documents&gt;...</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&lt;documents&gt;...</code></td>
+<td>the documents, whose text has been read.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--keep</code></td>
+<td>keep the suggestions on each document, as the inbox shows them; with Documents suggestions (CFG_DOCUMENTS_SUGGESTIONS) at apply, also set the sure ones in the fields it lacks.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>document-suggest /archive/documents/inbox/scan.pdf
+document-suggest --keep /archive/documents/inbox/*</code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: Each document: its path and suggested (correspondent, documentType and documentDate: value, by, score, sure, because; at), or the problem.</p>
+<h3 id="document-tags"><code>document-tags</code><a class="anchor" href="#document-tags" aria-label="Link to this section"></a></h3>
+<p>List the tags the documents in /archive/documents carry, the most used first.</p>
+<p><small>reads only</small></p>
+<div class="code"><pre tabindex="0"><code>document-tags</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>document-tags</code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: Each tag: name and how many documents carry it.</p>
+<h3 id="document-types"><code>document-types</code><a class="anchor" href="#document-types" aria-label="Link to this section"></a></h3>
+<p>List the kinds of document there are: the files in /archive/documents/types, a name and other names each.</p>
+<p><small>reads only</small></p>
+<div class="code"><pre tabindex="0"><code>document-types</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>document-types</code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: Each type: slug, path, name, aliases and how many documents name it.</p>
+<h3 id="document-view"><code>document-view</code><a class="anchor" href="#document-view" aria-label="Link to this section"></a></h3>
+<p>Save a view of the library under a name, the household&#39;s or one&#39;s own (--mine), replacing the one of that name: what it narrows to, what it is sorted by and the fields it shows. Named alone, an existing view is pinned to one&#39;s own sidebar, unpinned or removed.</p>
+<p><small>changes things</small></p>
+<div class="code"><pre tabindex="0"><code>document-view [--mine] [--inbox] [--correspondent=&lt;string&gt;] [--type=&lt;string&gt;] [--tag=&lt;string&gt;] [--from=&lt;string&gt;] [--to=&lt;string&gt;] [--words=&lt;string&gt;] [--field=&lt;string&gt;] [--sort=&lt;string&gt;] [--columns=&lt;string&gt;] [--pin] [--unpin] [--remove] &lt;name&gt;</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&lt;name&gt;</code></td>
+<td>the view&#39;s name, as the sidebar and the Documents page show it.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--mine</code></td>
+<td>one&#39;s own view, in ~/.documents/views, rather than the household&#39;s.</td>
+</tr>
+<tr>
+<td><code>--inbox</code></td>
+<td>of the inbox rather than the library.</td>
+</tr>
+<tr>
+<td><code>--correspondent=&lt;string&gt;</code></td>
+<td>only those of this correspondent.</td>
+</tr>
+<tr>
+<td><code>--type=&lt;string&gt;</code></td>
+<td>only those of this type.</td>
+</tr>
+<tr>
+<td><code>--tag=&lt;string&gt;</code></td>
+<td>only those with this tag.</td>
+</tr>
+<tr>
+<td><code>--from=&lt;string&gt;</code></td>
+<td>only those dated from this day or month, or today, today-30.</td>
+</tr>
+<tr>
+<td><code>--to=&lt;string&gt;</code></td>
+<td>only those dated to this day or month, or today, today+30.</td>
+</tr>
+<tr>
+<td><code>--words=&lt;string&gt;</code></td>
+<td>only those these words find.</td>
+</tr>
+<tr>
+<td><code>--field=&lt;string&gt;</code></td>
+<td>a filter on a field, as documents --field takes it, again for each: due&lt;=today+30.</td>
+</tr>
+<tr>
+<td><code>--sort=&lt;string&gt;</code></td>
+<td>date or a field, and :asc or :desc: due:asc.</td>
+</tr>
+<tr>
+<td><code>--columns=&lt;string&gt;</code></td>
+<td>the fields its list shows, separated by commas: amount,due.</td>
+</tr>
+<tr>
+<td><code>--pin</code></td>
+<td>put it in one&#39;s own sidebar, under Documents.</td>
+</tr>
+<tr>
+<td><code>--unpin</code></td>
+<td>take it out of one&#39;s own sidebar.</td>
+</tr>
+<tr>
+<td><code>--remove</code></td>
+<td>take the view away.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>document-view <span class="hljs-string">&#x27;Due this month&#x27;</span> --<span class="hljs-built_in">type</span> Invoice --field <span class="hljs-string">&#x27;due&gt;=today&#x27;</span> --field <span class="hljs-string">&#x27;due&lt;=today+30&#x27;</span> --<span class="hljs-built_in">sort</span> due:asc --columns amount,due --pin
+document-view <span class="hljs-string">&#x27;Insurance&#x27;</span> --correspondent <span class="hljs-string">&#x27;Kestrel Mutual&#x27;</span> --mine
+document-view <span class="hljs-string">&#x27;Due this month&#x27;</span> --unpin</code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: The view as it is now.</p>
+<h3 id="document-views"><code>document-views</code><a class="anchor" href="#document-views" aria-label="Link to this section"></a></h3>
+<p>List the saved views of the library: one&#39;s own in ~/.documents/views, and the household&#39;s in /archive/documents/views that one&#39;s own do not shadow.</p>
+<p><small>reads only</small></p>
+<div class="code"><pre tabindex="0"><code>document-views</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>document-views</code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: Each view: slug, path, name, mine, filter, sort, columns, pinned (in one&#39;s own sidebar), and problem when its file has one.</p>
+<h3 id="documents"><code>documents</code><a class="anchor" href="#documents" aria-label="Link to this section"></a></h3>
+<p>List the documents in /archive/documents: what waits in the inbox, or the library by date or a field, narrowed by fields&#39; values and found by words, or as a saved view shows them.</p>
+<p><small>reads only</small></p>
+<div class="code"><pre tabindex="0"><code>documents [--inbox] [--correspondent=&lt;string&gt;] [--type=&lt;string&gt;] [--tag=&lt;string&gt;] [--from=&lt;string&gt;] [--to=&lt;string&gt;] [--field=&lt;string&gt;] [--sort=&lt;string&gt;] [--view=&lt;string&gt;] [--limit=&lt;number&gt;] [--after=&lt;string&gt;] &lt;words&gt;</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&lt;words&gt;</code></td>
+<td>words its title, file name or note holds, or its text is about; the best first.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--inbox</code></td>
+<td>the documents waiting in the inbox, the oldest first.</td>
+</tr>
+<tr>
+<td><code>--correspondent=&lt;string&gt;</code></td>
+<td>only those of this correspondent, by name or slug.</td>
+</tr>
+<tr>
+<td><code>--type=&lt;string&gt;</code></td>
+<td>only those of this type, by name or slug.</td>
+</tr>
+<tr>
+<td><code>--tag=&lt;string&gt;</code></td>
+<td>only those with this tag.</td>
+</tr>
+<tr>
+<td><code>--from=&lt;string&gt;</code></td>
+<td>only those dated on or after this day or month (YYYY-MM-DD, YYYY-MM)</td>
+</tr>
+<tr>
+<td><code>--to=&lt;string&gt;</code></td>
+<td>only those dated on or before this day or month.</td>
+</tr>
+<tr>
+<td><code>--field=&lt;string&gt;</code></td>
+<td>only those whose field compares so, again for each: due&lt;2026-12-31, amount&gt;=1000, paid=no; a date may be today, today+30 or today-7; a field alone, those that have it, !field those that do not.</td>
+</tr>
+<tr>
+<td><code>--sort=&lt;string&gt;</code></td>
+<td>the library by date or a field&#39;s values, :asc or :desc (the default): due:asc.</td>
+</tr>
+<tr>
+<td><code>--view=&lt;string&gt;</code></td>
+<td>as a saved view shows them, by its name or slug; the other flags narrow it further.</td>
+</tr>
+<tr>
+<td><code>--limit=&lt;number&gt;</code></td>
+<td>how many to list, 50 unless said.</td>
+</tr>
+<tr>
+<td><code>--after=&lt;string&gt;</code></td>
+<td>the next page, as the previous page answered it.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>documents --inbox
+documents --correspondent <span class="hljs-string">&quot;Thamesway Energy&quot;</span> --from 2025
+documents electricity bill --<span class="hljs-built_in">type</span> Invoice
+documents --field <span class="hljs-string">&#x27;due&gt;=today&#x27;</span> --field <span class="hljs-string">&#x27;due&lt;=today+30&#x27;</span> --<span class="hljs-built_in">sort</span> due:asc
+documents --view <span class="hljs-string">&quot;Due this month&quot;</span></code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: documents (path, name, title, mimetype, inbox, correspondent, documentType, documentDate, tags, asn, note, fields, addedAt), and next when there are more.</p>
+<h2 id="s">S<a class="anchor" href="#s" aria-label="Link to this section"></a></h2>
+<h3 id="search-paperwork"><code>search-paperwork</code><a class="anchor" href="#search-paperwork" aria-label="Link to this section"></a></h3>
+<p>Search the documents of /archive/documents by title, file name or note, by the words their text holds, and by what it is about.</p>
+<p><small>reads only</small></p>
+<div class="code"><pre tabindex="0"><code>search-paperwork [--kinds] [-l &lt;number&gt;] &lt;query&gt;</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&lt;query&gt;</code></td>
+<td>Search query text.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--kinds</code></td>
+<td>print the content kinds this provider can return, and exit.</td>
+</tr>
+<tr>
+<td><code>-l &lt;number&gt;</code></td>
+<td>Max results per channel (default 10)</td>
+</tr>
+</tbody></table>
+</div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>search-paperwork <span class="hljs-string">&#x27;home insurance renewal&#x27;</span></code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: matching documents, one row per channel that found it (name, content, document), best first within each; a text that holds the query as words of its own is confident.</p>
+
+        </article>
+        <footer class="docs-foot">
+          <nav class="pager" aria-label="Previous and next page"><a class="prev" href="index.html" rel="prev"><span>Previous</span>Documents</a><a class="next" href="../dashboard/index.html" rel="next"><span>Next</span>Dashboards</a></nav>
+          <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/documents/commands.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
+        </footer>
+      </main>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#c">C</a></li><li class="nested"><a href="#correspondents">correspondents</a></li><li><a href="#d">D</a></li><li class="nested"><a href="#document-field">document-field</a></li><li class="nested"><a href="#document-fields">document-fields</a></li><li class="nested"><a href="#document-file">document-file</a></li><li class="nested"><a href="#document-scan">document-scan</a></li><li class="nested"><a href="#document-searchable">document-searchable</a></li><li class="nested"><a href="#document-set">document-set</a></li><li class="nested"><a href="#document-show">document-show</a></li><li class="nested"><a href="#document-split">document-split</a></li><li class="nested"><a href="#document-suggest">document-suggest</a></li><li class="nested"><a href="#document-tags">document-tags</a></li><li class="nested"><a href="#document-types">document-types</a></li><li class="nested"><a href="#document-view">document-view</a></li><li class="nested"><a href="#document-views">document-views</a></li><li class="nested"><a href="#documents">documents</a></li><li><a href="#s">S</a></li><li class="nested"><a href="#search-paperwork">search-paperwork</a></li></ul></aside>
+    </div>
+  </body>
+</html>

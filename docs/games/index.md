@@ -51,6 +51,25 @@ Once it is downloaded, it moves up among the installed games.
 To the administrator, the page also lists at its foot what the game modules could not answer, such
 as a game module whose list of games failed.
 
+### Shelves
+
+A game module with hundreds of games, such as one for a console's, keeps them on shelves: while
+nothing is typed in **Filter games…**, the page shows only those of its games that are on a shelf,
+and says how many more there are under the cards, "873 more games are on no shelf". Type in the
+filter to find any of them, and the buttons at the top right of a card's picture put it on a shelf
+or take it off:
+
+- **Put it on your shelf**, the pin, puts the game on your own shelf, which the page shows you
+  alone, filled while the game is on it. Everyone who is signed in has one.
+- **Show it to everyone**, beside the pin for the administrator, puts it on the game module's
+  shelf, which the page shows everyone who sees the module's games.
+
+A game a module puts on no shelf by itself, a new one too, stays off the page until someone puts it
+on one; it is played from the filter's cards as any other. A game keeps its place on the shelves when
+it is moved or renamed. Your own shelf is in your home, `~/.games/.shelf`, the module's in its
+folder, `.shelf` there, each a folder of links to the games on it. Game modules with a handful of
+games have no shelf, and the page shows all of them.
+
 ## Play a game
 
 Choose a game's card. Its page has the game's picture and title in the header, at its foot, with
@@ -119,7 +138,15 @@ a keyboard; one played with clicks takes a tap as a click. The line under the ti
   Slide a finger from one button to the next to press it instead, or put it between two to
   press both. On a tablet, whose screen has less room beside the game, they stand over its edges.
   In a game that looks around with the mouse, drag a finger over the game, between the controls, to
-  turn and look.
+  turn and look. A game whose own buttons are small, as a strategy game's, may bring them out to the
+  sides instead: each shows that part of the game's screen as the game draws it, larger, and a tap on
+  it clicks the game's button there. Its module may play a finger over the game as the mouse too,
+  with a double tap for the right button.
+- A game that takes text, such as a player's name, a saved game's or a chat line, has a keyboard
+  button at the top: a tap brings up the phone's keyboard and the next puts it away. What you type
+  reaches the game as a US keyboard's keys, a letter with an accent as the letter alone (é as e), and
+  the keyboard's corrections as erasing and typing again. Where the game's module can tell that the
+  game waits for text, the keyboard comes up by itself as the field opens and goes once it closes.
 - **Back** leaves the whole screen and pauses the game, its sound with it, and so does holding the
   phone upright again, or turning the screen to portrait. Where the browser cannot tell how the
   phone is held (EiN opened at an address starting `http://`, or Safari, which asks first), a pause
@@ -154,7 +181,9 @@ write the game's files.
 
 A game stands still while its page is hidden, such as in another tab, and its sound waits with it.
 Leaving the page stops the game. When a game stops by itself with an error, the frame says so, with
-the last lines the game wrote, which often say why, and **Play again**.
+the last lines the game wrote, which often say why, and **Play again**. A game that broke down, with
+an error such as "memory access out of bounds", also says where in its code it did, the line under
+the error: worth handing on with the error when reporting it.
 
 ### Start on a map
 
@@ -166,11 +195,11 @@ where the game has them, and a filter at its top: type part of a map's name or t
 ### Saved games and settings
 
 When you are signed in, what the game writes for you, its saved games and its settings, is kept in
-your home, in a folder of each game's: `~/.rover/classic` for the game `classic` of a game module
-named `rover`. The next time you play the game, on any computer, it reads them from there, and its
+your home, in a folder of each game's: `~/.games/rover/classic` for the game `classic` of a game
+module named `rover`. The next time you play the game, on any computer, it reads them from there, and its
 own menus list your saved games. Nobody else sees them, and each game has its own, so a save is only
-ever loaded into the game it was made in. A game module may keep your settings once for all its
-games, in `~/.rover` itself, so your key bindings are the same whichever of its games you play.
+ever loaded into the game it was made in, or into an expansion of that game, which shares its
+folder. A game module may keep your settings once for all its games, in `~/.games/rover` itself, so your key bindings are the same whichever of its games you play.
 Without an account nothing is kept beyond the page.
 
 ### Use a frame as the game's picture
@@ -267,12 +296,24 @@ asked only when there is a choice: a game with one map, or for two players, asks
 Then **Start server**. It takes a moment to start; you need to be
 signed in.
 
+A game whose module has bots for it also has **Bots**, players the computer plays, off at first, in a
+mode they play: a module may have them for some of its games and modes only. Turned on, it asks their
+**Skill** and how many to **Fill up to**: bots take the seats nobody has until that many
+play, you among them, so you can play alone against the computer, or a game for four that two have
+joined still has four. Each gives up their seat as someone joins.
+
+A game whose module has limits for it also asks what ends a match, in a mode they hold in, such as
+**Deathmatch**: a **Frag limit**, the frags a player reaches to win, 20 at first, and a **Time
+limit**, the minutes a match lasts, none at first; 0 is no limit for either. A module may have one
+of them only, or have them for some of its games only. When a match ends, the game shows its
+scores and goes on to the next, as the game itself does.
+
 While it runs, a button at the foot of the game's frame says whose server it is and who plays:
-"Join anna's server", with "arena3 · deathmatch · 1/4 playing" under it. It starts the game on that
+"Join anna's server", with "arena3 · deathmatch to 20 frags · 1/4 playing" under it. It starts the game on that
 server at once, for you, for everyone else here who opens the game's page, and for anyone who
 opened a link to the game. A game that others may watch says how many do: "2/2 playing · 1
-watching". Once you are in, the game may say more of itself in the line under its title, such as
-who plays which controller. The play button above it starts the game alone, as at any time; the
+watching", and one with bots says "with bots", who are not counted. Once you are
+in, the game may say more of itself in the line under its title, such as who plays which controller. The play button above it starts the game alone, as at any time; the
 game's own menus find the server from there too (below). A player who reloads the page comes back
 as the same player.
 
@@ -328,11 +369,15 @@ The same is there in EiN's terminal:
 games-list                                # the game modules and their games
 games-host rover classic arena3 --max 4 --mode deathmatch
 # k3x9
+games-host rover classic arena3 --max 8 --bots hard --fill 4   # bots until four play
 games-servers                             # the games hosted, and who plays in each
 games-servers --game /groups/users/rover/classic   # the games hosted of one game
 games-stop k3x9
 share-link create /groups/users/rover/classic --page /games/rover/classic --sockets   # a game's link
 games-folders                             # keep the game modules' folders out of the media work
+games-shelf /groups/users/rover/classic   # on your own shelf; -d takes it off
+games-shelf --everyone /groups/users/rover/classic   # on the module's shelf, as the administrator
+games-shelf                               # what is on both
 ```
 
 `games-host` answers the hosted game's id once it runs, and `games-servers` lists each with its
