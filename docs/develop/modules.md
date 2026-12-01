@@ -17,19 +17,20 @@ When EiN sets a module up, it finds most of what the module brings by where it i
 The manifest says who the module is, what it shares with other modules, and what it adds to
 machinery core already has. Nothing in the manifest is code.
 
-| In the module             | What EiN does with it at setup                                                                                                                                              |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `mod.json`                | Reads and checks it; refuses the module when it is wrong                                                                                                                    |
-| `bin/`                    | Adds the folder to every shell's `PATH`; each file is a command, in bash or TypeScript                                                                                      |
-| `services/<name>/`        | Registers and enables a background service: `start.sh` with a `config.json`; a single script `services/<name>` is wrapped in a folder of its own                            |
-| `pipelines/*.yaml`        | Registers each pipeline definition                                                                                                                                          |
-| `ui/`                     | Bundles the pages `mod.json` names; links `ui/nav.json` as the module's sidebar and top-bar entries                                                                         |
-| `ui/index.html`           | Links a built `ui/` as a site of its own, `/var/www/<name>`                                                                                                                 |
-| `etc/config`              | Links it as `/etc/config.d/<name>`: the module's own choice of settings                                                                                                     |
-| `etc/<x>.d/`              | Links it as `/etc/<x>.d/<name>`, for the module that reads that folder; `mod install` restarts the services that read it when it changes ([`dropIns`](manifest.md#dropins)) |
-| `etc/` (anything else)    | Copies it into `/etc` when it is not there yet; never overwrites                                                                                                            |
-| `lib/`, `types/`, `test/` | Nothing; ordinary source, reached through the manifest's `imports` and `exports`                                                                                            |
-| `uninstall.sh`            | Runs it when the module is removed                                                                                                                                          |
+| In the module             | What EiN does with it at setup                                                                                                                                                                                                                        |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mod.json`                | Reads and checks it; refuses the module when it is wrong                                                                                                                                                                                              |
+| `bin/`                    | Adds the folder to every shell's `PATH`; each file is a command, in bash or TypeScript                                                                                                                                                                |
+| `services/<name>/`        | Registers and enables a background service: `start.sh` with a `config.json`; a single script `services/<name>` is wrapped in a folder of its own                                                                                                      |
+| `pipelines/*.yaml`        | Registers each pipeline definition                                                                                                                                                                                                                    |
+| `ui/`                     | Bundles the pages `mod.json` names; links `ui/nav.json` as the module's sidebar and top-bar entries                                                                                                                                                   |
+| `ui/index.html`           | Links a built `ui/` as a site of its own, `/var/www/<name>`                                                                                                                                                                                           |
+| `etc/config`              | Links it as `/etc/config.d/<name>`: the module's own choice of settings                                                                                                                                                                               |
+| `etc/<x>.d/`              | Links it as `/etc/<x>.d/<name>`, for the module that reads that folder; `mod install` restarts the services that read it when it changes ([`dropIns`](manifest.md#dropins))                                                                           |
+| `etc/` (anything else)    | Copies it into `/etc` when it is not there yet; never overwrites                                                                                                                                                                                      |
+| `lib/`, `types/`, `test/` | Nothing; ordinary source, reached through the manifest's `imports` and `exports`                                                                                                                                                                      |
+| `setup.sh`                | Runs it, as the administrator, at the end of each setup: as the module is installed, updated and at every start of EiN; for what the module fetches once, which the script fetches only when it is not there. Its failure is said, not a failed setup |
+| `uninstall.sh`            | Runs it when the module is removed                                                                                                                                                                                                                    |
 
 ![A module's folder beside what EiN makes of each part at mod setup: mod.json is checked and its settings, node types, archive roots and indexes registered; bin/ becomes commands on every shell's PATH; services/ are registered in /etc/services and enabled; pipelines/ are defined in /var/pipelines/definitions; ui/ gives pages bundled by ui-build and sidebar and top-bar entries linked into /etc/ui/nav.d; etc/ gives settings values and drop-ins, linked, and other files copied once into /etc; and uninstall.sh, dashed, runs when mod remove takes the module away](../diagrams/module.svg "EiN finds most of a module by where each part sits in its folder; mod.json says the rest.")
 
@@ -103,16 +104,17 @@ Start `mod.json` with who the module is and the core it is written for:
 }
 ```
 
-| Field         | What it does here                                                                                                       |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `name`        | The module's name; it must match the folder it is installed in                                                          |
-| `version`     | Its semver version, which other modules' `dependencies` ranges are checked against                                      |
-| `description` | One sentence for `mod list`, **Settings → Modules** and the documentation                                               |
-| `coreApi`     | The range of core's module API the module is written against; `mod setup` refuses it when this core does not satisfy it |
-| `roots`       | Folders under `/archive` the module's content lives in; setup creates a missing one and nothing ever removes one        |
-| `nodeTypes`   | The node types it defines, for the documentation; one with a `root` is what an `@` in the search box completes to       |
-| `ui.routes`   | Its pages, each route with the file that draws it                                                                       |
-| `ui.workers`  | Web Workers its pages start, each name with its script                                                                  |
+| Field         | What it does here                                                                                                                                                                                   |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`        | The module's name; it must match the folder it is installed in                                                                                                                                      |
+| `version`     | Its semver version, which other modules' `dependencies` ranges are checked against                                                                                                                  |
+| `description` | One sentence for `mod list`, **Settings → Modules** and the documentation                                                                                                                           |
+| `genre`       | Its genre, named as libretro's database names genres (`Shooter`, `Strategy`, `Platform`, `Role-playing (RPG)`), so that **Genre** on the Games page puts one genre's games of every module together |
+| `coreApi`     | The range of core's module API the module is written against; `mod setup` refuses it when this core does not satisfy it                                                                             |
+| `roots`       | Folders under `/archive` the module's content lives in; setup creates a missing one and nothing ever removes one                                                                                    |
+| `nodeTypes`   | The node types it defines, for the documentation; one with a `root` is what an `@` in the search box completes to                                                                                   |
+| `ui.routes`   | Its pages, each route with the file that draws it                                                                                                                                                   |
+| `ui.workers`  | Web Workers its pages start, each name with its script                                                                                                                                              |
 
 `mod info` on any installed module shows the range it asks for under **Core API**, followed by the
 core API this EiN provides, which `system-info` also shows on its `api` line. A module without `coreApi` still installs,
@@ -868,8 +870,29 @@ Games exports the contract a game module writes against: `@games/api`, the data 
 (`GameAdapter`); `@games/page` and `@games/card`, the play page and the dashboard's card;
 `@games/worker` and `@games/engine`, the two ends of the worker the engine runs in;
 `@games/net` and `@games/host`, playing together; `@games/layout`, where a touch screen's sides
-are; and `@games/png`, for covers. The examples below
+are; and `@games/cover` and `@games/png`, for covers. The examples below
 are of `rover`, a module whose games are called Star Rover.
+
+### Where games are
+
+Every game is a node of type `game` in the archive, `/archive/games/<name>`, whatever module plays
+it. It holds the module's files of the game, a ROM, a WAD, a game's data files, as a folder does,
+and beside them its cover, `coverPhoto`, and `.servers`, where its hosted games are reached. The
+name of the node is the game's id everywhere: its page's route, `<route>/<name>`, its players' saves,
+`~/.games/<module>/<name>`, and its hosted games. Its attribute `module` names the module that plays
+it, and what is known of it is kept beside, the same for every module, which search and the finder
+find it by: `name`, its title as it is shown, `genre`, `description`, `year`, `developer`,
+`publisher`, `players`, the most who play at once, `platform`, what it was made for, such as `snes`,
+and `needs`, the name of another game it is played with, as an expansion needs its game.
+`games-describe <path>` writes them from what the module's list command answers for the game; an
+upload, a download and the move of the games run it, and a module may write them itself.
+
+`@games/nodes` reads and makes them: `gameNodes(cmd, module, path?)` answers the module's game
+nodes, `{ name, path, attrs }`, or with a path the one there when it is the module's; `newGame(cmd,
+module, name)` makes one. A dropped game is made a node by `games-new <module> <name>`, which takes
+the first free name after the one given, `Star Rover (2)`. What a module keeps that is no game, a
+download every game plays on or a cache, goes in its data folder, `dataFolder(module)` from
+`@games/api`, `/var/lib/games/<module>`, which only the administrator writes and everyone reads.
 
 ### The drop-in
 
@@ -884,7 +907,6 @@ module:
   "route": "/rover",
   "list": "rover-list",
   "fetch": "rover-fetch",
-  "folder": "/groups/users/rover",
   "offers": [
     {
       "id": "demo",
@@ -893,13 +915,13 @@ module:
       "download": 8990046,
       "url": "https://example.com/rover/rover-demo.zip",
       "sha256": "f6db68de2a4b7dd8b250e2d8ab1c9a83ea321fabd2bb63c4c0dd5fed6f69e61a",
-      "keep": [{ "from": "ROVER/DATA0.PAK", "to": "demo/data0.pak" }, { "from": "ROVER/LICENSE.TXT", "to": "demo/license.txt" }]
+      "keep": [{ "from": "ROVER/DATA0.PAK", "to": "data0.pak" }, { "from": "ROVER/LICENSE.TXT", "to": "license.txt" }]
     },
-    { "id": "classic", "title": "Star Rover (classic)", "about": "The 1996 release.", "download": 2898794, "keep": [{ "to": "classic/data0.pak" }] }
+    { "id": "classic", "title": "Star Rover (classic)", "about": "The 1996 release.", "download": 2898794, "keep": [{ "to": "data0.pak" }] }
   ],
   "drops": [
-    { "place": "own-folder", "label": "a Star Rover game", "name": "\\.rvr$", "magic": [{ "at": 0, "text": "RVR1" }] },
-    { "place": "module", "label": "Star Rover's game data", "contains": "rover.dat" },
+    { "place": "new", "label": "a Star Rover game", "name": "\\.rvr$", "magic": [{ "at": 0, "text": "RVR1" }] },
+    { "place": "new", "label": "Star Rover's game data", "contains": "rover.dat" },
     { "place": "game", "label": "a Star Rover map", "name": "\\.map$", "into": "maps", "families": ["rover2"] }
   ],
   "multiplayer": {
@@ -912,36 +934,38 @@ module:
 }
 ```
 
-| Field         | What it is                                                                                                                                                                                                                                    |
-| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `title`       | The module's name for its games, as the Games page and its chooser of a dropped file say it                                                                                                                                                   |
-| `icon`        | A [Tabler](https://tabler.io/icons) icon name, or a picture's path in EiN's tree; a card without a cover stands with it                                                                                                                       |
-| `route`       | Where its games are played: a game's page is `<route>/<id>`, which the module's `mod.json` routes. A path, without a query or a `/` at its end                                                                                                |
-| `list`        | The command that lists its games, run as the person looking ([The list command](#the-list-command))                                                                                                                                           |
-| `fetch`       | The command that fetches an offered game that has no `url`, given its id, for a release `games-fetch` cannot unpack itself; only an administrator is offered it, since it downloads                                                           |
-| `offers`      | The free games it offers, which **Download** fetches with `games-fetch` ([Free games](#free-games))                                                                                                                                           |
-| `folder`      | Where its games are, an absolute path, such as a folder in the household's shared home; a dropped thing placed `module` or `own-folder` goes into it. Games keeps it out of the media work as it is made in `/groups/users` (`games-folders`) |
-| `drops`       | The rules it recognises dropped files by ([Dropped files](#dropped-files))                                                                                                                                                                    |
-| `multiplayer` | How its games are played together, when they are ([Playing together](#playing-together))                                                                                                                                                      |
-| `shelf`       | `true` for a module with many games: the Games page shows those on a shelf alone while its filter is empty, and the filter finds the rest ([Shelves](../games/index.md#shelves))                                                              |
+| Field         | What it is                                                                                                                                                                          |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`       | The module's name for its games, as the Games page and its chooser of a dropped file say it                                                                                         |
+| `icon`        | A [Tabler](https://tabler.io/icons) icon name, or a picture's path in EiN's tree; a card without a cover stands with it                                                             |
+| `route`       | Where its games are played: a game's page is `<route>/<id>`, which the module's `mod.json` routes. A path, without a query or a `/` at its end                                      |
+| `list`        | The command that lists its games, run as the person looking ([The list command](#the-list-command))                                                                                 |
+| `fetch`       | The command that fetches an offered game that has no `url`, given its id, for a release `games-fetch` cannot unpack itself; only an administrator is offered it, since it downloads |
+| `offers`      | The free games it offers, which **Download** fetches with `games-fetch` ([Free games](#free-games))                                                                                 |
+| `drops`       | The rules it recognises dropped files by ([Dropped files](#dropped-files))                                                                                                          |
+| `multiplayer` | How its games are played together, when they are ([Playing together](#playing-together))                                                                                            |
 
 #### Free games
 
 An offer says what the Games page shows of a game not there yet, `title`, `about` and the bytes it
-downloads (`download`), with `family` when the module has several engines; and, for `games-fetch`
+downloads (`download`), with `family` when the module has several engines and `genre` as its
+game's entry says it ([The list command](#the-list-command)); and, for `games-fetch`
 to fetch it, the release's `url` (https) and its `sha256`, and what of it is kept (`keep`): each a
-file or a folder by its path in the module's folder (`to`) and, from a zip, its path in the zip
-(`from`), or, with one `to` alone, the release itself, whole. **Download**, an administrator's,
-runs `games-fetch <module> <id>`: it fetches the release into a hidden folder of the module's
-folder, checks its SHA-256, unpacks a zip there, and moves each kept path into place, unless one is
-there already, someone's upload say; then it removes the hidden folder. With `"public": true` what
-is kept is readable by everyone, and the folders it is in, for something every game plays on that a
+file or a folder by its path in the game made of it (`to`) and, from a zip, its path in the zip
+(`from`), or, with one `to` alone, the release itself, whole. The game is a new game node named as
+the offer's `id`. **Download**, an administrator's, runs `games-fetch <module> <id>`: it fetches
+the release into a hidden folder in `/var/lib/games`, checks its SHA-256, unpacks a zip there, makes
+the game and moves each kept path into it, then removes the hidden folder and keeps on the game
+what the module says of it. An offer with `"data": true` is no game but what the module's games
+play on: it is kept by the same paths in the module's data folder. With `"public": true` what is
+kept is readable by everyone, and the folders it is in, for something every game plays on that a
 share link's visitor reads beside the game. An offer without `url` is fetched by the module's own
-`fetch` command, given its id, for a release that is no zip.
+`fetch` command, given its id, for a release that is no zip; that command makes the game itself,
+with `games-new`.
 
-The module's list command answers its offers too, each while the first of its `keep` is not in its
-folder: `offeredGames(cmd, module)` from `@games/offers` reads them from the drop-in and answers
-those not there yet as offered entries.
+The module's list command answers its offers too, each while there is no game by its name, or for
+data, while the first of its `keep` is not in the data folder: `offeredGames(cmd, module)` from
+`@games/offers` reads them from the drop-in and answers those not there yet as offered entries.
 
 A drop-in with one wrong part is wrong as a whole: `games-list` leaves the module out and says why
 among its problems, which the Games page shows its administrator.
@@ -950,9 +974,8 @@ Beside it, `etc/games.d/help.md` shows how to put the module's games together be
 dropped, by example more than in words: a game's folder as it is dropped, with its data files, its
 music and its maps, and a line on anything that is not played. It is Markdown without a title of
 its own, its headings from `####` on: the Games page's **How to add games** shows it in a card under
-the drop-in's `icon`, `title` and `folder`, and `games-list` answers it as the module's `help`. A
-module without one shows its folder alone. A fence marked `text` keeps a folder's tree as it is
-written:
+the drop-in's `icon` and `title`, and `games-list` answers it as the module's `help`. A fence marked
+`text` keeps a folder's tree as it is written:
 
 ````markdown
 Drop the game's folder.
@@ -975,32 +998,35 @@ rover/
 reads its answer as a list of `GameEntry`, one for each game, installed or offered. The answer may
 hold more of a game, what the module's own page needs to start it: the game's page and the card
 read the module's games with `games-of <module>`, which answers them whole, each the adapter's
-game. Given a path, `games-of` runs the list command with it, for someone who opened a share link
-to the game, who reads that game and nothing else of the module's folder: the list command answers
-only the game there. `games-of` gives it only a path below the module's `folder` with no hidden
-part, and answers none for any other. Every game with a `path` can be shared. Games reads only these:
+game. The list command lists the module's game nodes (`gameNodes`) and answers each from its files
+and its attributes. Given a path, `games-of` runs the list command with it, for someone who opened
+a share link to the game, who reads that game and nothing else: the list command answers only the
+game there. `games-of` gives it only a path that is a game node of the module, and answers none for
+any other. Every game with a `path` can be shared. Games reads only these:
 
-| Field         | What it is                                                                                                                                                                                                     |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `id`          | Which game it is in the module, the last part of its page's route; unique in the module. Required                                                                                                              |
-| `title`       | Its name on its card and its page. Required                                                                                                                                                                    |
-| `state`       | `installed`, here and playable, or `offered`, one of the drop-in's `offers` not there yet. Required                                                                                                            |
-| `detail`      | A line under an installed game's title: what it is, how large                                                                                                                                                  |
-| `description` | What the game is, a sentence or two, shown under its title on its page; for the games the module knows                                                                                                         |
-| `about`       | What an offered game is                                                                                                                                                                                        |
-| `download`    | The bytes fetching an offered game downloads                                                                                                                                                                   |
-| `size`        | An installed game's bytes                                                                                                                                                                                      |
-| `cover`       | Its picture, at the game's own shape: a path in EiN's tree, or a `data:` URL                                                                                                                                   |
-| `coverPath`   | An installed game: where a picture of it taken on its page goes, a PNG in EiN's tree that the module reads `cover` from from then on; without it the page does not offer **Use this frame as cover**           |
-| `path`        | An installed game's folder or file. **Delete game** removes it, and a dropped file placed `game` goes into it, and when it was made is when the game was added, for **Newest added**; without it none of these |
-| `family`      | What plays it, when the module has more than one engine (`rover`, `rover2`): drop rules name families                                                                                                          |
-| `maps`        | An installed game's maps by name (`level1`, `arena3`): what it is hosted on, and started on                                                                                                                    |
-| `mapTitles`   | The titles the game itself shows for its `maps`, by name (`e1m1`: `The Slipgate Complex`), which **Play on a map** lists and filters by                                                                        |
-| `hostable`    | Whether it can be hosted for others to join: the module plays together, and the game has maps                                                                                                                  |
-| `sealed`      | A game that reads nothing but its own files, as a shareware episode does: dropped files are never put into it                                                                                                  |
-| `bots`        | `false` for a game its module's bots (`multiplayer.bots`) do not play, in a module with games of more than one engine: **Start server** offers none for it                                                     |
-| `limits`      | `false` for a game whose engine has none of its module's limits (`multiplayer.limits`), in a module with games of more than one engine: **Start server** asks none for it                                      |
-| `saves`       | An installed game whose player's files are another game's of the module, by its id: its saves folder is that game's, as an expansion set up over its game shares the game's saved games                        |
+| Field                                                   | What it is                                                                                                                                                                                                                  |
+| ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`                                                    | Which game it is: an installed game's node's name, the last part of its page's route; an offered game's offer's id. Required                                                                                                |
+| `title`                                                 | Its name on its card and its page. Required                                                                                                                                                                                 |
+| `state`                                                 | `installed`, here and playable, or `offered`, one of the drop-in's `offers` not there yet. Required                                                                                                                         |
+| `detail`                                                | A line under an installed game's title: what it is, how large                                                                                                                                                               |
+| `description`                                           | What the game is, a sentence or two, shown under its title on its page; for the games the module knows                                                                                                                      |
+| `year`, `developer`, `publisher`, `players`, `platform` | When it came out, who made and published it, the most who play it at once, what it was made for, when the module knows; kept on its node                                                                                    |
+| `needs`                                                 | The name of another game of the module it is played with, as a Doom PWAD needs its IWAD; kept on its node                                                                                                                   |
+| `about`                                                 | What an offered game is                                                                                                                                                                                                     |
+| `download`                                              | The bytes fetching an offered game downloads                                                                                                                                                                                |
+| `size`                                                  | An installed game's bytes                                                                                                                                                                                                   |
+| `cover`                                                 | Its picture, at the game's own shape: a path in EiN's tree, its `coverPhoto` as `keepCover` keeps it, which the browser caches                                                                                              |
+| `coverPath`                                             | An installed game: where a picture of it taken on its page goes, a PNG in EiN's tree that the module reads `cover` from from then on, its `coverPhoto`; without it the page does not offer **Use this frame as cover**      |
+| `path`                                                  | An installed game's node, `/archive/games/<id>`. **Delete game** removes it, and a dropped file placed `game` goes into it, and when it was made is when the game was added, for **Newest added**; without it none of these |
+| `family`                                                | What plays it, when the module has more than one engine (`rover`, `rover2`): drop rules name families                                                                                                                       |
+| `maps`                                                  | An installed game's maps by name (`level1`, `arena3`): what it is hosted on, and started on                                                                                                                                 |
+| `mapTitles`                                             | The titles the game itself shows for its `maps`, by name (`e1m1`: `The Slipgate Complex`), which **Play on a map** lists and filters by                                                                                     |
+| `hostable`                                              | Whether it can be hosted for others to join: the module plays together, and the game has maps                                                                                                                               |
+| `sealed`                                                | A game that reads nothing but its own files, as a shareware episode does: dropped files are never put into it                                                                                                               |
+| `bots`                                                  | `false` for a game its module's bots (`multiplayer.bots`) do not play, in a module with games of more than one engine: **Start server** offers none for it                                                                  |
+| `limits`                                                | `false` for a game whose engine has none of its module's limits (`multiplayer.limits`), in a module with games of more than one engine: **Start server** asks none for it                                                   |
+| `saves`                                                 | An installed game whose player's files are another game's of the module, by its id: its saves folder is that game's, as an expansion set up over its game shares the game's saved games                                     |
 
 ```json
 [
@@ -1010,8 +1036,9 @@ part, and answers none for any other. Every game with a `path` can be shared. Ga
     "state": "installed",
     "detail": "The first episode, 12 MB",
     "size": 12582912,
-    "cover": "data:image/png;base64,iVBORw0…",
-    "path": "/groups/users/rover/classic",
+    "cover": "/archive/games/classic/coverPhoto",
+    "coverPath": "/archive/games/classic/coverPhoto",
+    "path": "/archive/games/classic",
     "family": "rover",
     "maps": ["level1", "level2", "arena3"],
     "hostable": true
@@ -1021,10 +1048,14 @@ part, and answers none for any other. Every game with a `path` can be shared. Ga
 ```
 
 An entry without an `id`, a `title` or a `state`, or with an `id` listed before, is left out and
-named among the problems. A module that decodes a game's picture from the game's own files encodes
-it with `@games/png`, which uses nothing but web standards and so runs in a command:
-`pngDataUrl(width, height, rgba)` answers a `data:` URL from RGBA pixels a row after another, and
-`encodePng` the PNG file's bytes.
+named among the problems. A game's cover is a file in it, `coverPhoto`, as an album's or a person's
+cover is the `coverPhoto` beneath them. A module that decodes a
+game's picture from the game's own files keeps it there with `@games/cover`:
+`keepCover(cmd, path, make)` answers the cover's path, and the first time the game has none it calls
+`make` for the picture (`{ bytes, mimetype }`) and writes it, so the game's files are read for it
+once; `coverPathOf(path)` is where it is, the entry's `coverPath`. `@games/png` encodes the picture:
+`encodePng(width, height, rgba)` answers a PNG file's bytes from RGBA pixels a row after another,
+and uses nothing but web standards, so it runs in a command.
 
 ### The page and the card
 
@@ -1237,12 +1268,12 @@ own, which an entry of the game page's **⋮** opens. `dialogs` is a list of `Ga
 dialogs: [{ label: 'Packs', icon: 'package', has: (game) => game.packs !== undefined, Dialog: RoverPacks }],
 ```
 
-| Member      | What it is for                                                                                               |
-| ----------- | ------------------------------------------------------------------------------------------------------------ |
-| `label`     | The entry's text in **⋮**                                                                                    |
-| `icon`      | A [Tabler icon](https://tabler.io/icons)'s name, beside it                                                   |
-| `has(game)` | Whether the game has the dialog; every game when left out                                                    |
-| `Dialog`    | A component, `{ game, opened, onClose }`: the dialog the entry opens, which shows and does what the module's |
+| Member      | What it is for                                                                                                                                                                                                                                                         |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `label`     | The entry's text in **⋮**                                                                                                                                                                                                                                              |
+| `icon`      | A [Tabler icon](https://tabler.io/icons)'s name, beside it                                                                                                                                                                                                             |
+| `has(game)` | Whether the game has the dialog; every game when left out                                                                                                                                                                                                              |
+| `Dialog`    | A component, `{ game, opened, onClose, onChanged }`: the dialog the entry opens, which shows and does what the module's; it calls `onChanged` when it changed what the module lists of the game, its title or its picture, and the page reads the module's games again |
 
 `start` is given `StartOptions`:
 
@@ -1505,41 +1536,40 @@ Each rule in `drops` is tried on each thing dropped on the Games page, a file or
 browser, before anything is uploaded. Every condition a rule gives must hold, and it gives at least
 one of `name`, `contains` and `magic`:
 
-| Field      | What it is                                                                                                                                                                                                                                                                 |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `place`    | Where a match goes: `module`, into the module's `folder` as it was dropped, a folder by its name; `own-folder`, a file into a folder of its own in `folder`, named after the file without its extension (a game that is one file); `game`, into an installed game's `path` |
-| `label`    | What the match is, in the chooser and the notice: `a Star Rover map`. Required                                                                                                                                                                                             |
-| `name`     | A regular expression the file's or the folder's name matches, without regard to case                                                                                                                                                                                       |
-| `contains` | A dropped folder: the name of a file at its top, without regard to case                                                                                                                                                                                                    |
-| `magic`    | A dropped file: bytes it starts with, any one of a list of `{ "at": offset, "text": "RVR1" }` (printable ASCII) or `{ "at": offset, "hex": "52565231" }`                                                                                                                   |
-| `into`     | With `game`: the folder under the game's `path` it goes into, such as `maps`                                                                                                                                                                                               |
-| `families` | With `game`: the families of the games that take it; every installed game of the module's when not given                                                                                                                                                                   |
+| Field      | What it is                                                                                                                                                                                                                                                                                                                                                                          |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `place`    | Where a match goes: `new`, a new game of the module, named after it, a file's name without its extension, a dropped file into it and a dropped folder's files below the folder; `each`, a dropped folder whose files at its top that one of the module's `new` rules with a `name` takes are each a new game (a console's folder of games); `game`, into an installed game's `path` |
+| `label`    | What the match is, in the chooser and the notice: `a Star Rover map`. Required                                                                                                                                                                                                                                                                                                      |
+| `name`     | A regular expression the file's or the folder's name matches, without regard to case                                                                                                                                                                                                                                                                                                |
+| `contains` | A dropped folder: the name of a file at its top, without regard to case                                                                                                                                                                                                                                                                                                             |
+| `magic`    | A dropped file: bytes it starts with, any one of a list of `{ "at": offset, "text": "RVR1" }` (printable ASCII) or `{ "at": offset, "hex": "52565231" }`                                                                                                                                                                                                                            |
+| `into`     | With `game`: the folder under the game's `path` it goes into, such as `maps`                                                                                                                                                                                                                                                                                                        |
+| `families` | With `game`: the families of the games that take it; every installed game of the module's when not given                                                                                                                                                                                                                                                                            |
 
 A `game` rule is a place for each installed game it fits, and none when no game fits. When exactly
 one place holds for a thing, it is uploaded there; when several do, across rules, games and modules,
-or none, the person chooses: among those that hold, or, when none does, any module's folder and any
-installed game. Nothing starts by itself.
+or none, the person chooses: among those that hold, or, when none does, a new game of any module
+and any installed game. Nothing starts by itself.
 
 ### Playing together
 
 A game is hosted, joined and stopped by Games' commands, the same for every module:
 `games-host <module> <game> [map] --max N --mode M [--bots <skill> --fill F] [--frags N --minutes T]`,
-`games-servers [--game <folder>]`, `games-join <id> [--game <folder>]` and `games-stop <id>`. A hosted game is a folder in its game's
-servers folder, in the game, `<game>/.servers/<id>`, a game that is one file as one that is a folder,
-since any node holds children. It has its `server.json` (`ServerInfo`:
+`games-servers [--game <path>]`, `games-join <id> [--game <path>]` and `games-stop <id>`. A hosted game is a folder in its game's
+servers folder, `<game>/.servers/<id>`: a softlink in the game the service makes, as the
+administrator, to the game's folder in `/var/lib/games/servers`, so hosted games are kept apart from
+the archive and still reached from the game. It has its `server.json` (`ServerInfo`:
 its game, where the game is, `path`, its servers folder, `servers`, map, mode, its bots
 when it has them, `bots`, `{ skill, fill }`, what ends a match, `limits`, `{ frags, minutes }`, 0 for
 none, those its module has for the game and mode, who hosted it, its state and players) and one socket node, `socket`, which each player's page connects to with `rw`
-([Talk live with a page](#talk-live-with-a-page)). Being in the game, it is shared as the game is:
-a share link to the game made with `--sockets`, as **Share** makes it, lets whoever holds it join
-it, and `--game` looks in that game alone, which is all they may read. A hosted game's
-`server.json` is made its writer's, since what is made under a file is otherwise the file's
-owner's. A game hosted needs a place of its own, its entry's `path`, a folder or a file. The service
-that runs the module's games makes the servers folder of each game its list command answers
-installed and `hostable`, wherever in the module's folder it is (a console's folder of game files,
-say), open to every account, and lists the games again when anything in the folder but a hosted game
-changes. It also makes a folder for the module in `/groups/users/games/services`, which is how
-`games-host` knows the service runs.
+([Talk live with a page](#talk-live-with-a-page)). Reached from the game, it is shared as the game
+is: a share link to the game made with `--sockets`, as **Share** makes it, lets whoever holds it join
+it, since a softlink the administrator made in what a link opens leads its sockets on, and `--game`
+looks in that game alone, which is all they may read. A hosted game's `server.json` is made its
+writer's. A game hosted needs a place of its own, its entry's `path`. The service that runs the
+module's games makes the servers folder of each game its list command answers installed and
+`hostable`, open to every account, and lists the games again when a game changes. It also makes a
+folder for the module in `/var/lib/games/services`, which is how `games-host` knows the service runs.
 
 The drop-in's `multiplayer` says how:
 

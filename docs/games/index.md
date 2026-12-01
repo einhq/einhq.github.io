@@ -33,13 +33,18 @@ Games by itself, `mod install games`, but its page then says that no game module
 
 **Games** shows a card for each installed game, with its picture and a line on what it is, such as
 its size. A card opens the game's own page. With more than one game module installed, each card
-also names the module its game is from. Type in **Filter games…** to narrow the cards by title.
+also names the module its game is from. The cards are drawn as you scroll, so a page of hundreds
+of games opens as fast as one of a few.
 
-On the right of the filter box, with more than one game module installed, **All** and a choice for
-each game module show every game or only that module's, as **All**, **Image** and **Video** do in an
-album. Beside it, the sort puts the installed games in order: **Name (A-Z)**, as they first show, or
-**Newest added**, the games put on EiN last first. On a phone, both are in the menu of the button
-beside the filter box. The free downloads are always in order of their names. **Games** at the top
+On the right of the filter box, **Genre** shows every game of one genre, such as **Shooter**,
+**Platform** or **Strategy**, a favourite or not, or **Every genre**. It lists the genres the games
+have, as their game modules say them, and the modules name genres alike, so one genre brings
+together the games of every module; a game whose module knows no genre for it shows under **Every
+genre** alone. **Genre** is there when the games have more than one way to narrow them. Type in
+**Filter games…** to narrow what the genre shows, by title, genre or game module. Beside **Genre**,
+the sort puts the installed games in order: **Name (A-Z)**, as they first show, or **Newest added**,
+the games put on EiN last first. On a phone, both are in the menu of the button beside the filter
+box. The free downloads are always in order of their names. **Games** at the top
 of a game's page goes back to the cards as you left them, filtered and in the order you chose.
 
 Under **Free downloads** are the games a game module offers but that are not here yet, such as a
@@ -51,24 +56,17 @@ Once it is downloaded, it moves up among the installed games.
 To the administrator, the page also lists at its foot what the game modules could not answer, such
 as a game module whose list of games failed.
 
-### Shelves
+### Favourites
 
-A game module with hundreds of games, such as one for a console's, keeps them on shelves: while
-nothing is typed in **Filter games…**, the page shows only those of its games that are on a shelf,
-and says how many more there are under the cards, "873 more games are on no shelf". Type in the
-filter to find any of them, and the buttons at the top right of a card's picture put it on a shelf
-or take it off:
+The page opens on your favourite games, so the games you play are not lost among the hundreds a
+module for a console's may have; while you have none, it opens on every game. The heart at the top
+right of a card's picture makes the game one of your favourites, filled while it is one, and takes
+it out again. Under your favourites the page says how many more games there are, "851 more games
+are here"; choose a genre or type in the filter to find any of them.
 
-- **Put it on your shelf**, the pin, puts the game on your own shelf, which the page shows you
-  alone, filled while the game is on it. Everyone who is signed in has one.
-- **Show it to everyone**, beside the pin for the administrator, puts it on the game module's
-  shelf, which the page shows everyone who sees the module's games.
-
-A game a module puts on no shelf by itself, a new one too, stays off the page until someone puts it
-on one; it is played from the filter's cards as any other. A game keeps its place on the shelves when
-it is moved or renamed. Your own shelf is in your home, `~/.games/.shelf`, the module's in its
-folder, `.shelf` there, each a folder of links to the games on it. Game modules with a handful of
-games have no shelf, and the page shows all of them.
+Favourites are your own, the same ones you give pictures on the Media page, kept as links in your
+home's `stars` folder (`star`, in EiN's terminal). A game keeps its heart when it is moved or
+renamed. The guest has no favourites, and sees no hearts.
 
 ## Play a game
 
@@ -226,19 +224,20 @@ drop of it would.
 
 How each game module wants its games put together, which files a game is, how its folder is laid
 out, where its music goes and in which format, is under **?** in the header (**How to add games**,
-also on the page while it has no games): a card for each installed game module, with the folder its
-games go into and examples of the folders it takes.
+also on the page while it has no games): a card for each installed game module, with examples of
+the files and folders it takes.
 
 Each game module says which files are its own: by their names, such as a name ending in `.rvr`; for
 a folder, by a file at its top; and for a file, by the bytes it starts with. The page tries every
 thing you drop, a file or a folder, against each module's rules, without uploading anything first:
 
-- When exactly one place takes it, it is uploaded there: a game's files into the game module's
-  folder, a map into the `maps/` folder of the game it is for.
+- When exactly one place takes it, it is uploaded there: a game is a new game of its game module,
+  named after what you dropped, and a map goes into the `maps/` folder of the game it is for. A
+  folder of games, such as a console's folder of ROMs, is a new game for each of them.
 - When more than one place could take it, such as a map that two of your games can play, or when no
   game module recognises it, a dialog, **Where do they go?**, asks for each such thing where it goes.
-  A recognised thing has the first place chosen already; one nobody recognised can go into any game
-  module's folder or into any installed game. **Leave it out** uploads it nowhere. **Upload** sends
+  A recognised thing has the first place chosen already; one nobody recognised can be a new game of
+  any game module or go into any installed game. **Leave it out** uploads it nowhere. **Upload** sends
   the rest.
 
 What is uploaded goes through EiN's uploads, as any upload does, and once it has landed, a notice
@@ -246,15 +245,25 @@ says what went where, such as "Uploaded level9.map, a Star Rover map, into Star 
 the cards are read again. Nothing starts by itself: a new game is a new card, and a new map is
 played from its game's page, with **Play on a map** or as the map to host a game on.
 
+A game that is here already is not added twice. As the upload lands, each game it brought is
+compared with its module's games by its files' contents, whatever it is called: a game that is one
+file by that file, a folder by the files in it. A copy is removed again, and a notice says so,
+"Sonic The Hedgehog was here already". A game whose name a game here has already, such as a second
+`ID1`, is made under a name of its own, `ID1 (2)`, rather than added to that game.
+
+Every game is kept in the archive, in `/archive/games`, one game each, whatever module plays it, with
+what is known of it: its title, genre, year, who made it. Search and the finder (<kbd>Ctrl</kbd>+<kbd>K</kbd>)
+find a game by them, and open its page.
+
 ### Game pictures are not photos
 
-A game module's folder, and every picture in it, such as a game's cover or a scraper's box art, is
-kept out of EiN's media work: the pictures are not given sizes, their faces are not looked for,
-their text is not read and they are not found by search, as the family's photos are. Games does it
-as the folder is made, by giving it an empty `processing` attribute
-([Which processing a folder wants](../concepts/pipelines.md#which-processing-a-folder-wants)). A folder
-that was there before its game module was installed is kept out by running `games-folders` once, as
-the administrator.
+The games in `/archive/games`, and every picture in them, such as a game's cover, are kept out of
+EiN's media work and the library's views: their faces are not looked for, their text is not read,
+and they are not among the photos, the timeline or the pictures search finds, as the family's photos
+are. They are given sizes all the same, so that a game found by search shows its cover. Games gives
+the folder the `processing` attribute `["renditions"]`
+([Which processing a folder wants](../concepts/pipelines.md#which-processing-a-folder-wants)) and
+marks it unlisted as it is set up.
 
 ## Share a game by a link
 
@@ -335,8 +344,8 @@ the game with the play button or with **Join**, and for someone who opened a lin
 ### The services that run them
 
 A hosted game is run by a service, which runs while its module is installed. It keeps what it runs
-in a hidden folder in the game, `.servers`, a game that is one file too, so whoever the game is
-shared with sees its servers too.
+in `/var/lib/games/servers`, a folder for each game, which the game reaches by a hidden link in it,
+`.servers`, so whoever the game is shared with sees its servers too.
 
 - A game module whose games play against a server brings that server as a service of its own, with a
   name of its own.
@@ -371,13 +380,13 @@ games-host rover classic arena3 --max 4 --mode deathmatch
 # k3x9
 games-host rover classic arena3 --max 8 --bots hard --fill 4   # bots until four play
 games-servers                             # the games hosted, and who plays in each
-games-servers --game /groups/users/rover/classic   # the games hosted of one game
+games-servers --game /archive/games/classic   # the games hosted of one game
 games-stop k3x9
-share-link create /groups/users/rover/classic --page /games/rover/classic --sockets   # a game's link
-games-folders                             # keep the game modules' folders out of the media work
-games-shelf /groups/users/rover/classic   # on your own shelf; -d takes it off
-games-shelf --everyone /groups/users/rover/classic   # on the module's shelf, as the administrator
-games-shelf                               # what is on both
+share-link create /archive/games/classic --page /games/rover/classic --sockets   # a game's link
+games-new rover 'Star Rover'              # a new game of rover's, for an upload to fill
+games-describe /archive/games/classic     # keep on the game what its module says of it
+search-game rover                         # find games by title, genre or maker
+star /archive/games/classic               # one of your favourites; -d takes it out
 ```
 
 `games-host` answers the hosted game's id once it runs, and `games-servers` lists each with its

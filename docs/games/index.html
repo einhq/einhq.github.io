@@ -119,12 +119,17 @@ Games by itself, <code>mod install games</code>, but its page then says that no 
 <h2 id="the-games-page">The Games page<a class="anchor" href="#the-games-page" aria-label="Link to this section"></a></h2>
 <p><strong>Games</strong> shows a card for each installed game, with its picture and a line on what it is, such as
 its size. A card opens the game&#39;s own page. With more than one game module installed, each card
-also names the module its game is from. Type in <strong>Filter games…</strong> to narrow the cards by title.</p>
-<p>On the right of the filter box, with more than one game module installed, <strong>All</strong> and a choice for
-each game module show every game or only that module&#39;s, as <strong>All</strong>, <strong>Image</strong> and <strong>Video</strong> do in an
-album. Beside it, the sort puts the installed games in order: <strong>Name (A-Z)</strong>, as they first show, or
-<strong>Newest added</strong>, the games put on EiN last first. On a phone, both are in the menu of the button
-beside the filter box. The free downloads are always in order of their names. <strong>Games</strong> at the top
+also names the module its game is from. The cards are drawn as you scroll, so a page of hundreds
+of games opens as fast as one of a few.</p>
+<p>On the right of the filter box, <strong>Genre</strong> shows every game of one genre, such as <strong>Shooter</strong>,
+<strong>Platform</strong> or <strong>Strategy</strong>, a favourite or not, or <strong>Every genre</strong>. It lists the genres the games
+have, as their game modules say them, and the modules name genres alike, so one genre brings
+together the games of every module; a game whose module knows no genre for it shows under <strong>Every
+genre</strong> alone. <strong>Genre</strong> is there when the games have more than one way to narrow them. Type in
+<strong>Filter games…</strong> to narrow what the genre shows, by title, genre or game module. Beside <strong>Genre</strong>,
+the sort puts the installed games in order: <strong>Name (A-Z)</strong>, as they first show, or <strong>Newest added</strong>,
+the games put on EiN last first. On a phone, both are in the menu of the button beside the filter
+box. The free downloads are always in order of their names. <strong>Games</strong> at the top
 of a game&#39;s page goes back to the cards as you left them, filtered and in the order you chose.</p>
 <p>Under <strong>Free downloads</strong> are the games a game module offers but that are not here yet, such as a
 free demo or a game whose makers gave it away, each with what it is. Only an administrator downloads
@@ -133,23 +138,15 @@ is, which also says how much it downloads. Everyone else sees &quot;An administr
 Once it is downloaded, it moves up among the installed games.</p>
 <p>To the administrator, the page also lists at its foot what the game modules could not answer, such
 as a game module whose list of games failed.</p>
-<h3 id="shelves">Shelves<a class="anchor" href="#shelves" aria-label="Link to this section"></a></h3>
-<p>A game module with hundreds of games, such as one for a console&#39;s, keeps them on shelves: while
-nothing is typed in <strong>Filter games…</strong>, the page shows only those of its games that are on a shelf,
-and says how many more there are under the cards, &quot;873 more games are on no shelf&quot;. Type in the
-filter to find any of them, and the buttons at the top right of a card&#39;s picture put it on a shelf
-or take it off:</p>
-<ul>
-<li><strong>Put it on your shelf</strong>, the pin, puts the game on your own shelf, which the page shows you
-alone, filled while the game is on it. Everyone who is signed in has one.</li>
-<li><strong>Show it to everyone</strong>, beside the pin for the administrator, puts it on the game module&#39;s
-shelf, which the page shows everyone who sees the module&#39;s games.</li>
-</ul>
-<p>A game a module puts on no shelf by itself, a new one too, stays off the page until someone puts it
-on one; it is played from the filter&#39;s cards as any other. A game keeps its place on the shelves when
-it is moved or renamed. Your own shelf is in your home, <code>~/.games/.shelf</code>, the module&#39;s in its
-folder, <code>.shelf</code> there, each a folder of links to the games on it. Game modules with a handful of
-games have no shelf, and the page shows all of them.</p>
+<h3 id="favourites">Favourites<a class="anchor" href="#favourites" aria-label="Link to this section"></a></h3>
+<p>The page opens on your favourite games, so the games you play are not lost among the hundreds a
+module for a console&#39;s may have; while you have none, it opens on every game. The heart at the top
+right of a card&#39;s picture makes the game one of your favourites, filled while it is one, and takes
+it out again. Under your favourites the page says how many more games there are, &quot;851 more games
+are here&quot;; choose a genre or type in the filter to find any of them.</p>
+<p>Favourites are your own, the same ones you give pictures on the Media page, kept as links in your
+home&#39;s <code>stars</code> folder (<code>star</code>, in EiN&#39;s terminal). A game keeps its heart when it is moved or
+renamed. The guest has no favourites, and sees no hearts.</p>
 <h2 id="play-a-game">Play a game<a class="anchor" href="#play-a-game" aria-label="Link to this section"></a></h2>
 <p>Choose a game&#39;s card. Its page has the game&#39;s picture and title in the header, at its foot, with
 <strong>Games ›</strong> above the title to go back, and its buttons at the bottom right. Under the title are what
@@ -290,32 +287,41 @@ game you have. While you drag files over the page it says &quot;Drop games and m
 drop of it would.</p>
 <p>How each game module wants its games put together, which files a game is, how its folder is laid
 out, where its music goes and in which format, is under <strong>?</strong> in the header (<strong>How to add games</strong>,
-also on the page while it has no games): a card for each installed game module, with the folder its
-games go into and examples of the folders it takes.</p>
+also on the page while it has no games): a card for each installed game module, with examples of
+the files and folders it takes.</p>
 <p>Each game module says which files are its own: by their names, such as a name ending in <code>.rvr</code>; for
 a folder, by a file at its top; and for a file, by the bytes it starts with. The page tries every
 thing you drop, a file or a folder, against each module&#39;s rules, without uploading anything first:</p>
 <ul>
-<li>When exactly one place takes it, it is uploaded there: a game&#39;s files into the game module&#39;s
-folder, a map into the <code>maps/</code> folder of the game it is for.</li>
+<li>When exactly one place takes it, it is uploaded there: a game is a new game of its game module,
+named after what you dropped, and a map goes into the <code>maps/</code> folder of the game it is for. A
+folder of games, such as a console&#39;s folder of ROMs, is a new game for each of them.</li>
 <li>When more than one place could take it, such as a map that two of your games can play, or when no
 game module recognises it, a dialog, <strong>Where do they go?</strong>, asks for each such thing where it goes.
-A recognised thing has the first place chosen already; one nobody recognised can go into any game
-module&#39;s folder or into any installed game. <strong>Leave it out</strong> uploads it nowhere. <strong>Upload</strong> sends
+A recognised thing has the first place chosen already; one nobody recognised can be a new game of
+any game module or go into any installed game. <strong>Leave it out</strong> uploads it nowhere. <strong>Upload</strong> sends
 the rest.</li>
 </ul>
 <p>What is uploaded goes through EiN&#39;s uploads, as any upload does, and once it has landed, a notice
 says what went where, such as &quot;Uploaded level9.map, a Star Rover map, into Star Rover › maps&quot;, and
 the cards are read again. Nothing starts by itself: a new game is a new card, and a new map is
 played from its game&#39;s page, with <strong>Play on a map</strong> or as the map to host a game on.</p>
+<p>A game that is here already is not added twice. As the upload lands, each game it brought is
+compared with its module&#39;s games by its files&#39; contents, whatever it is called: a game that is one
+file by that file, a folder by the files in it. A copy is removed again, and a notice says so,
+&quot;Sonic The Hedgehog was here already&quot;. A game whose name a game here has already, such as a second
+<code>ID1</code>, is made under a name of its own, <code>ID1 (2)</code>, rather than added to that game.</p>
+<p>Every game is kept in the archive, in <code>/archive/games</code>, one game each, whatever module plays it, with
+what is known of it: its title, genre, year, who made it. Search and the finder (<kbd>Ctrl</kbd>+<kbd>K</kbd>)
+find a game by them, and open its page.</p>
 <h3 id="game-pictures-are-not-photos">Game pictures are not photos<a class="anchor" href="#game-pictures-are-not-photos" aria-label="Link to this section"></a></h3>
-<p>A game module&#39;s folder, and every picture in it, such as a game&#39;s cover or a scraper&#39;s box art, is
-kept out of EiN&#39;s media work: the pictures are not given sizes, their faces are not looked for,
-their text is not read and they are not found by search, as the family&#39;s photos are. Games does it
-as the folder is made, by giving it an empty <code>processing</code> attribute
-(<a href="../concepts/pipelines.html#which-processing-a-folder-wants">Which processing a folder wants</a>). A folder
-that was there before its game module was installed is kept out by running <code>games-folders</code> once, as
-the administrator.</p>
+<p>The games in <code>/archive/games</code>, and every picture in them, such as a game&#39;s cover, are kept out of
+EiN&#39;s media work and the library&#39;s views: their faces are not looked for, their text is not read,
+and they are not among the photos, the timeline or the pictures search finds, as the family&#39;s photos
+are. They are given sizes all the same, so that a game found by search shows its cover. Games gives
+the folder the <code>processing</code> attribute <code>[&quot;renditions&quot;]</code>
+(<a href="../concepts/pipelines.html#which-processing-a-folder-wants">Which processing a folder wants</a>) and
+marks it unlisted as it is set up.</p>
 <h2 id="share-a-game-by-a-link">Share a game by a link<a class="anchor" href="#share-a-game-by-a-link" aria-label="Link to this section"></a></h2>
 <p>You can send a game to someone who has no account here, as you send an album: they open the link in
 their browser and play it, alone or on a server of it that runs here.</p>
@@ -382,8 +388,8 @@ there, such as <code>10.66.1.1</code>, which the game&#39;s console also connect
 the game with the play button or with <strong>Join</strong>, and for someone who opened a link to the game too.</p>
 <h3 id="the-services-that-run-them">The services that run them<a class="anchor" href="#the-services-that-run-them" aria-label="Link to this section"></a></h3>
 <p>A hosted game is run by a service, which runs while its module is installed. It keeps what it runs
-in a hidden folder in the game, <code>.servers</code>, a game that is one file too, so whoever the game is
-shared with sees its servers too.</p>
+in <code>/var/lib/games/servers</code>, a folder for each game, which the game reaches by a hidden link in it,
+<code>.servers</code>, so whoever the game is shared with sees its servers too.</p>
 <ul>
 <li>A game module whose games play against a server brings that server as a service of its own, with a
 name of its own.</li>
@@ -408,13 +414,13 @@ games-host rover classic arena3 --max 4 --mode deathmatch
 <span class="hljs-comment"># k3x9</span>
 games-host rover classic arena3 --max 8 --bots hard --fill 4   <span class="hljs-comment"># bots until four play</span>
 games-servers                             <span class="hljs-comment"># the games hosted, and who plays in each</span>
-games-servers --game /groups/users/rover/classic   <span class="hljs-comment"># the games hosted of one game</span>
+games-servers --game /archive/games/classic   <span class="hljs-comment"># the games hosted of one game</span>
 games-stop k3x9
-share-link create /groups/users/rover/classic --page /games/rover/classic --sockets   <span class="hljs-comment"># a game&#x27;s link</span>
-games-folders                             <span class="hljs-comment"># keep the game modules&#x27; folders out of the media work</span>
-games-shelf /groups/users/rover/classic   <span class="hljs-comment"># on your own shelf; -d takes it off</span>
-games-shelf --everyone /groups/users/rover/classic   <span class="hljs-comment"># on the module&#x27;s shelf, as the administrator</span>
-games-shelf                               <span class="hljs-comment"># what is on both</span></code></pre></div>
+share-link create /archive/games/classic --page /games/rover/classic --sockets   <span class="hljs-comment"># a game&#x27;s link</span>
+games-new rover <span class="hljs-string">&#x27;Star Rover&#x27;</span>              <span class="hljs-comment"># a new game of rover&#x27;s, for an upload to fill</span>
+games-describe /archive/games/classic     <span class="hljs-comment"># keep on the game what its module says of it</span>
+search-game rover                         <span class="hljs-comment"># find games by title, genre or maker</span>
+star /archive/games/classic               <span class="hljs-comment"># one of your favourites; -d takes it out</span></code></pre></div>
 <p><code>games-host</code> answers the hosted game&#39;s id once it runs, and <code>games-servers</code> lists each with its
 module, game, map, mode, players and state. <code>share-link create</code> makes the same link <strong>Share</strong> does
 (<a href="../admin/permissions.html#visitors-and-share-links">Visitors and share links</a>): <code>--page</code> is the game&#39;s
@@ -434,7 +440,7 @@ commands, are the game module&#39;s.</p>
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/games/index.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#install-it">Install it</a></li><li><a href="#the-games-page">The Games page</a></li><li class="nested"><a href="#shelves">Shelves</a></li><li><a href="#play-a-game">Play a game</a></li><li class="nested"><a href="#play-on-a-phone-or-a-tablet">Play on a phone or a tablet</a></li><li class="nested"><a href="#start-on-a-map">Start on a map</a></li><li class="nested"><a href="#saved-games-and-settings">Saved games and settings</a></li><li class="nested"><a href="#use-a-frame-as-the-games-picture">Use a frame as the game's picture</a></li><li class="nested"><a href="#delete-a-game">Delete a game</a></li><li><a href="#add-games-and-maps-by-dropping-them">Add games and maps by dropping them</a></li><li class="nested"><a href="#game-pictures-are-not-photos">Game pictures are not photos</a></li><li><a href="#share-a-game-by-a-link">Share a game by a link</a></li><li><a href="#play-together">Play together</a></li><li class="nested"><a href="#start-a-server-here">Start a server here</a></li><li class="nested"><a href="#find-a-server-in-the-game">Find a server in the game</a></li><li class="nested"><a href="#the-services-that-run-them">The services that run them</a></li><li><a href="#on-a-dashboard">On a dashboard</a></li><li><a href="#from-the-terminal">From the terminal</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#install-it">Install it</a></li><li><a href="#the-games-page">The Games page</a></li><li class="nested"><a href="#favourites">Favourites</a></li><li><a href="#play-a-game">Play a game</a></li><li class="nested"><a href="#play-on-a-phone-or-a-tablet">Play on a phone or a tablet</a></li><li class="nested"><a href="#start-on-a-map">Start on a map</a></li><li class="nested"><a href="#saved-games-and-settings">Saved games and settings</a></li><li class="nested"><a href="#use-a-frame-as-the-games-picture">Use a frame as the game's picture</a></li><li class="nested"><a href="#delete-a-game">Delete a game</a></li><li><a href="#add-games-and-maps-by-dropping-them">Add games and maps by dropping them</a></li><li class="nested"><a href="#game-pictures-are-not-photos">Game pictures are not photos</a></li><li><a href="#share-a-game-by-a-link">Share a game by a link</a></li><li><a href="#play-together">Play together</a></li><li class="nested"><a href="#start-a-server-here">Start a server here</a></li><li class="nested"><a href="#find-a-server-in-the-game">Find a server in the game</a></li><li class="nested"><a href="#the-services-that-run-them">The services that run them</a></li><li><a href="#on-a-dashboard">On a dashboard</a></li><li><a href="#from-the-terminal">From the terminal</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
     </div>
   </body>
 </html>

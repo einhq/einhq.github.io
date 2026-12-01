@@ -2,15 +2,82 @@
 
 # Games commands
 
-The commands the games module adds. They are there once the module is installed. 10 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
+The commands the games module adds. They are there once the module is installed. 13 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
 
-[games-fetch](#games-fetch) · [games-folders](#games-folders) · [games-host](#games-host) · [games-join](#games-join) · [games-list](#games-list) · [games-of](#games-of) · [games-relay](#games-relay) · [games-servers](#games-servers) · [games-shelf](#games-shelf) · [games-stop](#games-stop)
+[games-added](#games-added) · [games-adopt](#games-adopt) · [games-describe](#games-describe) · [games-fetch](#games-fetch) · [games-host](#games-host) · [games-join](#games-join) · [games-list](#games-list) · [games-new](#games-new) · [games-of](#games-of) · [games-relay](#games-relay) · [games-servers](#games-servers) · [games-stop](#games-stop) · [search-game](#search-game)
 
 ## G
 
+### `games-added`
+
+Sort the games an upload added into new ones and copies of a game of their module already here, and remove the copies: a game of one file is the same as another whose file's SHA-256 is its, one of more files as another holding the same files. What the module says of each new game is kept on its node (games-describe). The Games page runs it as an upload lands, and says which games were here already.
+
+<small>changes things</small>
+
+```text
+games-added <path>...
+```
+
+| Argument    | What it is                                                            |
+| ----------- | --------------------------------------------------------------------- |
+| `<path>...` | the games the upload added, where they are, as games-list lists them. |
+
+```bash
+games-added '/archive/games/Star Rover (2)'
+```
+
+With `JSON_OUTPUT=1`: The games that are new, by their paths, and the copies removed, each with the path it had and the path of the game already here it copied.
+
+### `games-adopt`
+
+Make a game from where a game module kept it before games were nodes, a file or a folder, a game of the module in /archive/games: the file, or the folder's files, moved into it and the folder removed; the links that led to the game, players' favourites, led to it; each player's saves of it named as the game, from its old id; and what the module says of it kept on it. A game module's setup runs it once over its old folder.
+
+<small>administrators only · changes things</small>
+
+```text
+games-adopt [--id=<string>] <module> <path> <name>
+```
+
+| Argument   | What it is                                             |
+| ---------- | ------------------------------------------------------ |
+| `<module>` | the game module that plays it.                         |
+| `<path>`   | where the game was, its file or its folder.            |
+| `<name>`   | the game's name in /archive/games, its id from now on. |
+
+| Option          | What it does                                                                                 |
+| --------------- | -------------------------------------------------------------------------------------------- |
+| `--id=<string>` | the game's id before, which its players' saves folders are named by; its name when left out. |
+
+```bash
+games-adopt rover /groups/users/rover/star.rvr star
+games-adopt rover /groups/users/rover/STAR star --id star-rover
+```
+
+With `JSON_OUTPUT=1`: Where the game is now, and how many files, links and players' saves folders moved.
+
+### `games-describe`
+
+Keep on each game's node, as its attributes, what its game module's list command says of it: its title as name, genre, description, year, developer, publisher, players, platform, and the game it needs. Search finds a game by them. An upload, a download and the move of the games run it.
+
+<small>changes things</small>
+
+```text
+games-describe <path>...
+```
+
+| Argument    | What it is                    |
+| ----------- | ----------------------------- |
+| `<path>...` | the games, in /archive/games. |
+
+```bash
+games-describe '/archive/games/Star Rover'
+```
+
+With `JSON_OUTPUT=1`: One entry per game: its path and the attributes written, or why none were.
+
 ### `games-fetch`
 
-Fetch a free game a game module offers into the module's folder, as Download on the Games page does: its release is fetched, checked against its SHA-256 and, a zip, unpacked, and what the module keeps of it moved into place, where nothing is already, readable by everyone when the offer is public; a game whose module fetches it itself is fetched with the module's own command.
+Fetch a free game a game module offers, as Download on the Games page does: its release is fetched, checked against its SHA-256 and, a zip, unpacked, and what the module keeps of it moved into a new game named as the offer in /archive/games, whose module's description is kept on it, or, for what is no game but what the module's games play on, into the module's data folder in /var/lib/games; readable by everyone when the offer is public. A game whose module fetches it itself is fetched with the module's own command.
 
 <small>administrators only · changes things</small>
 
@@ -26,27 +93,6 @@ games-fetch <module> <game>
 ```bash
 games-fetch rover demo
 ```
-
-### `games-folders`
-
-Keep each game module's folder out of the media work, so the pictures in it are not taken for the family's photos: give it an empty processing attribute. The games-folders pipeline does it for a game module's folder as it is made.
-
-<small>administrators only · changes things</small>
-
-```text
-games-folders <folder>
-```
-
-| Argument   | What it is                                               |
-| ---------- | -------------------------------------------------------- |
-| `<folder>` | one game module's folder; every module's when not given. |
-
-```bash
-games-folders
-games-folders /groups/users/rover
-```
-
-With `JSON_OUTPUT=1`: One entry per game module: its name, its folder and what was done: kept (given the attribute now), already (it had it) or missing (the folder is not there yet).
 
 ### `games-host`
 
@@ -102,7 +148,7 @@ games-join [--game=<path>] <id>
 
 ```bash
 games-join k3x9
-games-join k3x9 --game /groups/users/arcade/demo
+games-join k3x9 --game '/archive/games/Star Rover'
 ```
 
 With `JSON_OUTPUT=1`: The hosted game's id, its module, the game's id, title and family, its map, the path of its socket, and the address the game connects to.
@@ -121,11 +167,32 @@ games-list
 games-list
 ```
 
-With `JSON_OUTPUT=1`: The game modules (title, icon, the route a game is played at, its list and fetch commands, its folder, the rules it takes dropped files by, how it plays together, how to add its games in Markdown), every game each lists (id, module, title, installed or offered, size or download, cover, path, when it was added, family, maps), installed games first, and what could not be read: a drop-in that is wrong, a list command that failed.
+With `JSON_OUTPUT=1`: The game modules (title, icon, the route a game is played at, its list and fetch commands, the rules it takes dropped files by, how it plays together, how to add its games in Markdown), every game each lists (id, module, title, installed or offered, size or download, cover, path, when it was added, family, genre, maps), installed games first, and what could not be read: a drop-in that is wrong, a list command that failed.
+
+### `games-new`
+
+Make a new game of a game module in /archive/games, empty, for an upload to fill: the Games page makes one for each game dropped on it. It takes the name given, or the first free one after it, 'name (2)' and on.
+
+<small>changes things</small>
+
+```text
+games-new <module> <name>
+```
+
+| Argument   | What it is                                                              |
+| ---------- | ----------------------------------------------------------------------- |
+| `<module>` | the game module that plays it, as games-list lists it.                  |
+| `<name>`   | the game's name: what was dropped, a file's name without its extension. |
+
+```bash
+games-new rover 'Star Rover'
+```
+
+With `JSON_OUTPUT=1`: Where the game is, its path.
 
 ### `games-of`
 
-List one game module's games as its list command answers them, run as the caller, all it says of each kept: what its page plays them with. With a path, only the game there, as someone who opened a share link to it reads it, once the path is a game's in the module's folder.
+List one game module's games as its list command answers them, run as the caller, all it says of each kept: what its page plays them with. With a path, only the game there, as someone who opened a share link to it reads it, once the path is a game of the module's.
 
 <small>reads only</small>
 
@@ -133,17 +200,17 @@ List one game module's games as its list command answers them, run as the caller
 games-of <module> [<path>]
 ```
 
-| Argument   | What it is                                                                 |
-| ---------- | -------------------------------------------------------------------------- |
-| `<module>` | the game module, as games-list lists it.                                   |
-| `[<path>]` | only the game at this path in the module's folder: its folder or its file. |
+| Argument   | What it is                                                          |
+| ---------- | ------------------------------------------------------------------- |
+| `<module>` | the game module, as games-list lists it.                            |
+| `[<path>]` | only the game at this path, a game of the module in /archive/games. |
 
 ```bash
 games-of rover
-games-of rover /groups/users/rover/demo
+games-of rover '/archive/games/Star Rover'
 ```
 
-With `JSON_OUTPUT=1`: One entry per game, as the module's list command answers it: id, title, state, and whatever else the module says of it; with a path, the game there, or none when the path is no game's in the module's folder.
+With `JSON_OUTPUT=1`: One entry per game, as the module's list command answers it: id, title, state, and whatever else the module says of it; with a path, the game there, or none when the path is no game of the module's.
 
 ### `games-relay`
 
@@ -179,38 +246,10 @@ games-servers [--module=<string>] [--game=<path>] [--relay] [--count]
 ```bash
 games-servers
 games-servers --module arcade --count
-games-servers --game /groups/users/arcade/demo
+games-servers --game '/archive/games/Star Rover'
 ```
 
 With `JSON_OUTPUT=1`: One entry per hosted game: its id, its module, the game's id, where it is (path), the folder its hosted games are in (servers), its title and family, the map, the mode, how many may play, who hosted it and when, its state (starting, running or failed, with the error), and its players with their frags, pings and seats.
-
-### `games-shelf`
-
-Put games of a module with a shelf on your own shelf, which the Games page shows you, or with --everyone, as the administrator, on the module's, which it shows everyone; -d takes them off. Without a path, list what is on both.
-
-<small>changes things</small>
-
-```text
-games-shelf [--everyone] [-d] <path>...
-```
-
-| Argument    | What it is                                           |
-| ----------- | ---------------------------------------------------- |
-| `<path>...` | the games, where they are, as games-list lists them. |
-
-| Option       | What it does                                                                                     |
-| ------------ | ------------------------------------------------------------------------------------------------ |
-| `--everyone` | the module's shelf, which shows the games to everyone who reads its folder; the administrator's. |
-| `-d`         | take the games off the shelf.                                                                    |
-
-```bash
-games-shelf
-games-shelf /groups/users/rover/star-rover
-games-shelf --everyone /groups/users/rover/star-rover
-games-shelf -d /groups/users/rover/star-rover
-```
-
-With `JSON_OUTPUT=1`: Without a path, the games on a shelf (the shelf, everyone or own; the module; where the game is). With paths, { ok: true } in JSON mode.
 
 ### `games-stop`
 
@@ -231,3 +270,31 @@ games-stop k3x9
 ```
 
 With `JSON_OUTPUT=1`: Nothing; the game is stopped and its folder gone.
+
+## S
+
+### `search-game`
+
+Search the games in /archive/games by their title, or by their genre, developer, publisher, platform or description.
+
+<small>reads only</small>
+
+```text
+search-game [--kinds] [-l <number>] <query>
+```
+
+| Argument  | What it is         |
+| --------- | ------------------ |
+| `<query>` | Search query text. |
+
+| Option        | What it does                                                |
+| ------------- | ----------------------------------------------------------- |
+| `--kinds`     | print the content kinds this provider can return, and exit. |
+| `-l <number>` | Max results per channel (default 10)                        |
+
+```bash
+search-game 'star rover'
+search-game platform
+```
+
+With `JSON_OUTPUT=1`: matching games, one row per channel that found them (name, description), best first within each.

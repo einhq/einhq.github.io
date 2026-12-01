@@ -2,7 +2,7 @@
 
 # Commands
 
-Every command an EiN with all its modules has: 508 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
+Every command an EiN with all its modules has: 511 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
 
 ## Reading an entry
 
@@ -530,20 +530,23 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Games
 
-[All 10 in full](../games/commands.md).
+[All 13 in full](../games/commands.md).
 
 | Command | What it does |
 | --- | --- |
-| [games-fetch](../games/commands.md#games-fetch) | Fetch a free game a game module offers into the module's folder, as Download on the Games page does: its release is fetched, checked against its SHA-256 and, a zip, unpacked, and what the module keeps of it moved into place, where nothing is already, readable by everyone when the offer is public; a game whose module fetches it itself is fetched with the module's own command. |
-| [games-folders](../games/commands.md#games-folders) | Keep each game module's folder out of the media work, so the pictures in it are not taken for the family's photos: give it an empty processing attribute. The games-folders pipeline does it for a game module's folder as it is made. |
+| [games-added](../games/commands.md#games-added) | Sort the games an upload added into new ones and copies of a game of their module already here, and remove the copies: a game of one file is the same as another whose file's SHA-256 is its, one of more files as another holding the same files. What the module says of each new game is kept on its node (games-describe). The Games page runs it as an upload lands, and says which games were here already. |
+| [games-adopt](../games/commands.md#games-adopt) | Make a game from where a game module kept it before games were nodes, a file or a folder, a game of the module in /archive/games: the file, or the folder's files, moved into it and the folder removed; the links that led to the game, players' favourites, led to it; each player's saves of it named as the game, from its old id; and what the module says of it kept on it. A game module's setup runs it once over its old folder. |
+| [games-describe](../games/commands.md#games-describe) | Keep on each game's node, as its attributes, what its game module's list command says of it: its title as name, genre, description, year, developer, publisher, players, platform, and the game it needs. Search finds a game by them. An upload, a download and the move of the games run it. |
+| [games-fetch](../games/commands.md#games-fetch) | Fetch a free game a game module offers, as Download on the Games page does: its release is fetched, checked against its SHA-256 and, a zip, unpacked, and what the module keeps of it moved into a new game named as the offer in /archive/games, whose module's description is kept on it, or, for what is no game but what the module's games play on, into the module's data folder in /var/lib/games; readable by everyone when the offer is public. A game whose module fetches it itself is fetched with the module's own command. |
 | [games-host](../games/commands.md#games-host) | Host a game that others here join, and whoever holds a share link to the game made with --sockets: its module's service runs it until you stop it with games-stop or nobody has played for five minutes. |
 | [games-join](../games/commands.md#games-join) | The way into a hosted game: its socket node, which a player's page connects to and carries the game's datagrams both ways over, and the address the game connects to. |
 | [games-list](../games/commands.md#games-list) | List the game modules installed and their games: each module's drop-in in /etc/games.d, and the games its list command answers, run as the caller. |
-| [games-of](../games/commands.md#games-of) | List one game module's games as its list command answers them, run as the caller, all it says of each kept: what its page plays them with. With a path, only the game there, as someone who opened a share link to it reads it, once the path is a game's in the module's folder. |
+| [games-new](../games/commands.md#games-new) | Make a new game of a game module in /archive/games, empty, for an upload to fill: the Games page makes one for each game dropped on it. It takes the name given, or the first free one after it, 'name (2)' and on. |
+| [games-of](../games/commands.md#games-of) | List one game module's games as its list command answers them, run as the caller, all it says of each kept: what its page plays them with. With a path, only the game there, as someone who opened a share link to it reads it, once the path is a game of the module's. |
 | [games-relay](../games/commands.md#games-relay) | Run the games hosted of every game module whose players play peer to peer, passing each player's datagrams to the others; no game runs on the server (the games-relay service) |
 | [games-servers](../games/commands.md#games-servers) | List the games people host, of every game module or of one, with who plays in each. |
-| [games-shelf](../games/commands.md#games-shelf) | Put games of a module with a shelf on your own shelf, which the Games page shows you, or with --everyone, as the administrator, on the module's, which it shows everyone; -d takes them off. Without a path, list what is on both. |
 | [games-stop](../games/commands.md#games-stop) | Stop a hosted game, which drops everyone in it; the one who hosted it or an administrator may. |
+| [search-game](../games/commands.md#search-game) | Search the games in /archive/games by their title, or by their genre, developer, publisher, platform or description. |
 
 ## Media
 

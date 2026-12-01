@@ -473,7 +473,11 @@ Two things a link can be made with, for something other than an album:
 - `--sockets`: whoever holds it may also connect to the socket nodes under what it opens, to take
   part in something live there, such as a game's server. That is the one thing a link's visitor does
   that writes. The connection is made as the link's creator, as that account may now, so it never
-  reaches more than they do. A socket made under the node after the link counts too. Turning the link off, or its expiry, closes the connections.
+  reaches more than they do. A socket made under the node after the link counts too, and so does
+  one elsewhere that a softlink under the node leads to, when the link's creator or the
+  administrator made that softlink: a game keeps its hosted servers apart from itself that way.
+  A softlink someone else put there leads nowhere for the link. Turning the link off, or its expiry,
+  closes the connections.
 
 ```bash
 # in EiN's terminal

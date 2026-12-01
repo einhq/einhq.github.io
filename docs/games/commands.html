@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Games commands – EiN documentation</title>
-    <meta name="description" content="The commands the games module adds. They are there once the module is installed. 10 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
+    <meta name="description" content="The commands the games module adds. They are there once the module is installed. 13 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
     <meta name="theme-color" content="#12151c">
     <meta name="color-scheme" content="dark">
     <link rel="canonical" href="https://einhq.eu/docs/games/commands.html">
     <meta property="og:title" content="Games commands – EiN documentation">
-    <meta property="og:description" content="The commands the games module adds. They are there once the module is installed. 10 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
+    <meta property="og:description" content="The commands the games module adds. They are there once the module is installed. 13 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
     <meta property="og:image" content="https://einhq.eu/assets/og.jpg">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="EiN">
@@ -96,11 +96,90 @@
           <h1>Games commands</h1>
         </header>
         <article class="prose">
-<!-- Written by tools/reference.ts from `docs commands` on a running EiN: make reference, never by hand. --><p>The commands the games module adds. They are there once the module is installed. 10 of them, by name. Every command also says this with <code>--help</code>; <a href="../reference/commands.html">Commands</a> explains how to read an entry.</p>
-<p><a href="#games-fetch">games-fetch</a> · <a href="#games-folders">games-folders</a> · <a href="#games-host">games-host</a> · <a href="#games-join">games-join</a> · <a href="#games-list">games-list</a> · <a href="#games-of">games-of</a> · <a href="#games-relay">games-relay</a> · <a href="#games-servers">games-servers</a> · <a href="#games-shelf">games-shelf</a> · <a href="#games-stop">games-stop</a></p>
+<!-- Written by tools/reference.ts from `docs commands` on a running EiN: make reference, never by hand. --><p>The commands the games module adds. They are there once the module is installed. 13 of them, by name. Every command also says this with <code>--help</code>; <a href="../reference/commands.html">Commands</a> explains how to read an entry.</p>
+<p><a href="#games-added">games-added</a> · <a href="#games-adopt">games-adopt</a> · <a href="#games-describe">games-describe</a> · <a href="#games-fetch">games-fetch</a> · <a href="#games-host">games-host</a> · <a href="#games-join">games-join</a> · <a href="#games-list">games-list</a> · <a href="#games-new">games-new</a> · <a href="#games-of">games-of</a> · <a href="#games-relay">games-relay</a> · <a href="#games-servers">games-servers</a> · <a href="#games-stop">games-stop</a> · <a href="#search-game">search-game</a></p>
 <h2 id="g">G<a class="anchor" href="#g" aria-label="Link to this section"></a></h2>
+<h3 id="games-added"><code>games-added</code><a class="anchor" href="#games-added" aria-label="Link to this section"></a></h3>
+<p>Sort the games an upload added into new ones and copies of a game of their module already here, and remove the copies: a game of one file is the same as another whose file&#39;s SHA-256 is its, one of more files as another holding the same files. What the module says of each new game is kept on its node (games-describe). The Games page runs it as an upload lands, and says which games were here already.</p>
+<p><small>changes things</small></p>
+<div class="code"><pre tabindex="0"><code>games-added &lt;path&gt;...</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&lt;path&gt;...</code></td>
+<td>the games the upload added, where they are, as games-list lists them.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>games-added <span class="hljs-string">&#x27;/archive/games/Star Rover (2)&#x27;</span></code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: The games that are new, by their paths, and the copies removed, each with the path it had and the path of the game already here it copied.</p>
+<h3 id="games-adopt"><code>games-adopt</code><a class="anchor" href="#games-adopt" aria-label="Link to this section"></a></h3>
+<p>Make a game from where a game module kept it before games were nodes, a file or a folder, a game of the module in /archive/games: the file, or the folder&#39;s files, moved into it and the folder removed; the links that led to the game, players&#39; favourites, led to it; each player&#39;s saves of it named as the game, from its old id; and what the module says of it kept on it. A game module&#39;s setup runs it once over its old folder.</p>
+<p><small>administrators only · changes things</small></p>
+<div class="code"><pre tabindex="0"><code>games-adopt [--id=&lt;string&gt;] &lt;module&gt; &lt;path&gt; &lt;name&gt;</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&lt;module&gt;</code></td>
+<td>the game module that plays it.</td>
+</tr>
+<tr>
+<td><code>&lt;path&gt;</code></td>
+<td>where the game was, its file or its folder.</td>
+</tr>
+<tr>
+<td><code>&lt;name&gt;</code></td>
+<td>the game&#39;s name in /archive/games, its id from now on.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--id=&lt;string&gt;</code></td>
+<td>the game&#39;s id before, which its players&#39; saves folders are named by; its name when left out.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>games-adopt rover /groups/users/rover/star.rvr star
+games-adopt rover /groups/users/rover/STAR star --<span class="hljs-built_in">id</span> star-rover</code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: Where the game is now, and how many files, links and players&#39; saves folders moved.</p>
+<h3 id="games-describe"><code>games-describe</code><a class="anchor" href="#games-describe" aria-label="Link to this section"></a></h3>
+<p>Keep on each game&#39;s node, as its attributes, what its game module&#39;s list command says of it: its title as name, genre, description, year, developer, publisher, players, platform, and the game it needs. Search finds a game by them. An upload, a download and the move of the games run it.</p>
+<p><small>changes things</small></p>
+<div class="code"><pre tabindex="0"><code>games-describe &lt;path&gt;...</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&lt;path&gt;...</code></td>
+<td>the games, in /archive/games.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>games-describe <span class="hljs-string">&#x27;/archive/games/Star Rover&#x27;</span></code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: One entry per game: its path and the attributes written, or why none were.</p>
 <h3 id="games-fetch"><code>games-fetch</code><a class="anchor" href="#games-fetch" aria-label="Link to this section"></a></h3>
-<p>Fetch a free game a game module offers into the module&#39;s folder, as Download on the Games page does: its release is fetched, checked against its SHA-256 and, a zip, unpacked, and what the module keeps of it moved into place, where nothing is already, readable by everyone when the offer is public; a game whose module fetches it itself is fetched with the module&#39;s own command.</p>
+<p>Fetch a free game a game module offers, as Download on the Games page does: its release is fetched, checked against its SHA-256 and, a zip, unpacked, and what the module keeps of it moved into a new game named as the offer in /archive/games, whose module&#39;s description is kept on it, or, for what is no game but what the module&#39;s games play on, into the module&#39;s data folder in /var/lib/games; readable by everyone when the offer is public. A game whose module fetches it itself is fetched with the module&#39;s own command.</p>
 <p><small>administrators only · changes things</small></p>
 <div class="code"><pre tabindex="0"><code>games-fetch &lt;module&gt; &lt;game&gt;</code></pre></div>
 <div class="table-scroll" role="region" tabindex="0"><table>
@@ -121,26 +200,6 @@
 </tbody></table>
 </div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>games-fetch rover demo</code></pre></div>
-<h3 id="games-folders"><code>games-folders</code><a class="anchor" href="#games-folders" aria-label="Link to this section"></a></h3>
-<p>Keep each game module&#39;s folder out of the media work, so the pictures in it are not taken for the family&#39;s photos: give it an empty processing attribute. The games-folders pipeline does it for a game module&#39;s folder as it is made.</p>
-<p><small>administrators only · changes things</small></p>
-<div class="code"><pre tabindex="0"><code>games-folders &lt;folder&gt;</code></pre></div>
-<div class="table-scroll" role="region" tabindex="0"><table>
-<thead>
-<tr>
-<th>Argument</th>
-<th>What it is</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>&lt;folder&gt;</code></td>
-<td>one game module&#39;s folder; every module&#39;s when not given.</td>
-</tr>
-</tbody></table>
-</div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>games-folders
-games-folders /groups/users/rover</code></pre></div>
-<p>With <code>JSON_OUTPUT=1</code>: One entry per game module: its name, its folder and what was done: kept (given the attribute now), already (it had it) or missing (the folder is not there yet).</p>
 <h3 id="games-host"><code>games-host</code><a class="anchor" href="#games-host" aria-label="Link to this section"></a></h3>
 <p>Host a game that others here join, and whoever holds a share link to the game made with --sockets: its module&#39;s service runs it until you stop it with games-stop or nobody has played for five minutes.</p>
 <p><small>changes things</small></p>
@@ -235,16 +294,39 @@ games-host arcade full arena2 --frags 30 --minutes 15</code></pre></div>
 </tbody></table>
 </div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>games-join k3x9
-games-join k3x9 --game /groups/users/arcade/demo</code></pre></div>
+games-join k3x9 --game <span class="hljs-string">&#x27;/archive/games/Star Rover&#x27;</span></code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: The hosted game&#39;s id, its module, the game&#39;s id, title and family, its map, the path of its socket, and the address the game connects to.</p>
 <h3 id="games-list"><code>games-list</code><a class="anchor" href="#games-list" aria-label="Link to this section"></a></h3>
 <p>List the game modules installed and their games: each module&#39;s drop-in in /etc/games.d, and the games its list command answers, run as the caller.</p>
 <p><small>reads only</small></p>
 <div class="code"><pre tabindex="0"><code>games-list</code></pre></div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>games-list</code></pre></div>
-<p>With <code>JSON_OUTPUT=1</code>: The game modules (title, icon, the route a game is played at, its list and fetch commands, its folder, the rules it takes dropped files by, how it plays together, how to add its games in Markdown), every game each lists (id, module, title, installed or offered, size or download, cover, path, when it was added, family, maps), installed games first, and what could not be read: a drop-in that is wrong, a list command that failed.</p>
+<p>With <code>JSON_OUTPUT=1</code>: The game modules (title, icon, the route a game is played at, its list and fetch commands, the rules it takes dropped files by, how it plays together, how to add its games in Markdown), every game each lists (id, module, title, installed or offered, size or download, cover, path, when it was added, family, genre, maps), installed games first, and what could not be read: a drop-in that is wrong, a list command that failed.</p>
+<h3 id="games-new"><code>games-new</code><a class="anchor" href="#games-new" aria-label="Link to this section"></a></h3>
+<p>Make a new game of a game module in /archive/games, empty, for an upload to fill: the Games page makes one for each game dropped on it. It takes the name given, or the first free one after it, &#39;name (2)&#39; and on.</p>
+<p><small>changes things</small></p>
+<div class="code"><pre tabindex="0"><code>games-new &lt;module&gt; &lt;name&gt;</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&lt;module&gt;</code></td>
+<td>the game module that plays it, as games-list lists it.</td>
+</tr>
+<tr>
+<td><code>&lt;name&gt;</code></td>
+<td>the game&#39;s name: what was dropped, a file&#39;s name without its extension.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>games-new rover <span class="hljs-string">&#x27;Star Rover&#x27;</span></code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: Where the game is, its path.</p>
 <h3 id="games-of"><code>games-of</code><a class="anchor" href="#games-of" aria-label="Link to this section"></a></h3>
-<p>List one game module&#39;s games as its list command answers them, run as the caller, all it says of each kept: what its page plays them with. With a path, only the game there, as someone who opened a share link to it reads it, once the path is a game&#39;s in the module&#39;s folder.</p>
+<p>List one game module&#39;s games as its list command answers them, run as the caller, all it says of each kept: what its page plays them with. With a path, only the game there, as someone who opened a share link to it reads it, once the path is a game of the module&#39;s.</p>
 <p><small>reads only</small></p>
 <div class="code"><pre tabindex="0"><code>games-of &lt;module&gt; [&lt;path&gt;]</code></pre></div>
 <div class="table-scroll" role="region" tabindex="0"><table>
@@ -260,13 +342,13 @@ games-join k3x9 --game /groups/users/arcade/demo</code></pre></div>
 </tr>
 <tr>
 <td><code>[&lt;path&gt;]</code></td>
-<td>only the game at this path in the module&#39;s folder: its folder or its file.</td>
+<td>only the game at this path, a game of the module in /archive/games.</td>
 </tr>
 </tbody></table>
 </div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>games-of rover
-games-of rover /groups/users/rover/demo</code></pre></div>
-<p>With <code>JSON_OUTPUT=1</code>: One entry per game, as the module&#39;s list command answers it: id, title, state, and whatever else the module says of it; with a path, the game there, or none when the path is no game&#39;s in the module&#39;s folder.</p>
+games-of rover <span class="hljs-string">&#x27;/archive/games/Star Rover&#x27;</span></code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: One entry per game, as the module&#39;s list command answers it: id, title, state, and whatever else the module says of it; with a path, the game there, or none when the path is no game of the module&#39;s.</p>
 <h3 id="games-relay"><code>games-relay</code><a class="anchor" href="#games-relay" aria-label="Link to this section"></a></h3>
 <p>Run the games hosted of every game module whose players play peer to peer, passing each player&#39;s datagrams to the others; no game runs on the server (the games-relay service)</p>
 <p><small>administrators only · changes things</small></p>
@@ -303,47 +385,8 @@ games-of rover /groups/users/rover/demo</code></pre></div>
 </div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>games-servers
 games-servers --module arcade --count
-games-servers --game /groups/users/arcade/demo</code></pre></div>
+games-servers --game <span class="hljs-string">&#x27;/archive/games/Star Rover&#x27;</span></code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: One entry per hosted game: its id, its module, the game&#39;s id, where it is (path), the folder its hosted games are in (servers), its title and family, the map, the mode, how many may play, who hosted it and when, its state (starting, running or failed, with the error), and its players with their frags, pings and seats.</p>
-<h3 id="games-shelf"><code>games-shelf</code><a class="anchor" href="#games-shelf" aria-label="Link to this section"></a></h3>
-<p>Put games of a module with a shelf on your own shelf, which the Games page shows you, or with --everyone, as the administrator, on the module&#39;s, which it shows everyone; -d takes them off. Without a path, list what is on both.</p>
-<p><small>changes things</small></p>
-<div class="code"><pre tabindex="0"><code>games-shelf [--everyone] [-d] &lt;path&gt;...</code></pre></div>
-<div class="table-scroll" role="region" tabindex="0"><table>
-<thead>
-<tr>
-<th>Argument</th>
-<th>What it is</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>&lt;path&gt;...</code></td>
-<td>the games, where they are, as games-list lists them.</td>
-</tr>
-</tbody></table>
-</div>
-<div class="table-scroll" role="region" tabindex="0"><table>
-<thead>
-<tr>
-<th>Option</th>
-<th>What it does</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>--everyone</code></td>
-<td>the module&#39;s shelf, which shows the games to everyone who reads its folder; the administrator&#39;s.</td>
-</tr>
-<tr>
-<td><code>-d</code></td>
-<td>take the games off the shelf.</td>
-</tr>
-</tbody></table>
-</div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>games-shelf
-games-shelf /groups/users/rover/star-rover
-games-shelf --everyone /groups/users/rover/star-rover
-games-shelf -d /groups/users/rover/star-rover</code></pre></div>
-<p>With <code>JSON_OUTPUT=1</code>: Without a path, the games on a shelf (the shelf, everyone or own; the module; where the game is). With paths, { ok: true } in JSON mode.</p>
 <h3 id="games-stop"><code>games-stop</code><a class="anchor" href="#games-stop" aria-label="Link to this section"></a></h3>
 <p>Stop a hosted game, which drops everyone in it; the one who hosted it or an administrator may.</p>
 <p><small>changes things</small></p>
@@ -363,6 +406,44 @@ games-shelf -d /groups/users/rover/star-rover</code></pre></div>
 </div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>games-stop k3x9</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: Nothing; the game is stopped and its folder gone.</p>
+<h2 id="s">S<a class="anchor" href="#s" aria-label="Link to this section"></a></h2>
+<h3 id="search-game"><code>search-game</code><a class="anchor" href="#search-game" aria-label="Link to this section"></a></h3>
+<p>Search the games in /archive/games by their title, or by their genre, developer, publisher, platform or description.</p>
+<p><small>reads only</small></p>
+<div class="code"><pre tabindex="0"><code>search-game [--kinds] [-l &lt;number&gt;] &lt;query&gt;</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&lt;query&gt;</code></td>
+<td>Search query text.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--kinds</code></td>
+<td>print the content kinds this provider can return, and exit.</td>
+</tr>
+<tr>
+<td><code>-l &lt;number&gt;</code></td>
+<td>Max results per channel (default 10)</td>
+</tr>
+</tbody></table>
+</div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>search-game <span class="hljs-string">&#x27;star rover&#x27;</span>
+search-game platform</code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: matching games, one row per channel that found them (name, description), best first within each.</p>
 
         </article>
         <footer class="docs-foot">
@@ -370,7 +451,7 @@ games-shelf -d /groups/users/rover/star-rover</code></pre></div>
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/games/commands.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#g">G</a></li><li class="nested"><a href="#games-fetch">games-fetch</a></li><li class="nested"><a href="#games-folders">games-folders</a></li><li class="nested"><a href="#games-host">games-host</a></li><li class="nested"><a href="#games-join">games-join</a></li><li class="nested"><a href="#games-list">games-list</a></li><li class="nested"><a href="#games-of">games-of</a></li><li class="nested"><a href="#games-relay">games-relay</a></li><li class="nested"><a href="#games-servers">games-servers</a></li><li class="nested"><a href="#games-shelf">games-shelf</a></li><li class="nested"><a href="#games-stop">games-stop</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#g">G</a></li><li class="nested"><a href="#games-added">games-added</a></li><li class="nested"><a href="#games-adopt">games-adopt</a></li><li class="nested"><a href="#games-describe">games-describe</a></li><li class="nested"><a href="#games-fetch">games-fetch</a></li><li class="nested"><a href="#games-host">games-host</a></li><li class="nested"><a href="#games-join">games-join</a></li><li class="nested"><a href="#games-list">games-list</a></li><li class="nested"><a href="#games-new">games-new</a></li><li class="nested"><a href="#games-of">games-of</a></li><li class="nested"><a href="#games-relay">games-relay</a></li><li class="nested"><a href="#games-servers">games-servers</a></li><li class="nested"><a href="#games-stop">games-stop</a></li><li><a href="#s">S</a></li><li class="nested"><a href="#search-game">search-game</a></li></ul></aside>
     </div>
   </body>
 </html>

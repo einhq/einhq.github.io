@@ -721,7 +721,11 @@ folder, say, opens at the game&#39;s page. The visitor is held to that page as t
 <li><code>--sockets</code>: whoever holds it may also connect to the socket nodes under what it opens, to take
 part in something live there, such as a game&#39;s server. That is the one thing a link&#39;s visitor does
 that writes. The connection is made as the link&#39;s creator, as that account may now, so it never
-reaches more than they do. A socket made under the node after the link counts too. Turning the link off, or its expiry, closes the connections.</li>
+reaches more than they do. A socket made under the node after the link counts too, and so does
+one elsewhere that a softlink under the node leads to, when the link&#39;s creator or the
+administrator made that softlink: a game keeps its hosted servers apart from itself that way.
+A softlink someone else put there leads nowhere for the link. Turning the link off, or its expiry,
+closes the connections.</li>
 </ul>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
 share-link create /groups/family/game --page /games --sockets

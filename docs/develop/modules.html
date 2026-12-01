@@ -157,6 +157,10 @@ machinery core already has. Nothing in the manifest is code.</p>
 <td>Nothing; ordinary source, reached through the manifest&#39;s <code>imports</code> and <code>exports</code></td>
 </tr>
 <tr>
+<td><code>setup.sh</code></td>
+<td>Runs it, as the administrator, at the end of each setup: as the module is installed, updated and at every start of EiN; for what the module fetches once, which the script fetches only when it is not there. Its failure is said, not a failed setup</td>
+</tr>
+<tr>
 <td><code>uninstall.sh</code></td>
 <td>Runs it when the module is removed</td>
 </tr>
@@ -319,6 +323,10 @@ aliases (<code>@recipes/…</code>).</p>
 <tr>
 <td><code>description</code></td>
 <td>One sentence for <code>mod list</code>, <strong>Settings → Modules</strong> and the documentation</td>
+</tr>
+<tr>
+<td><code>genre</code></td>
+<td>Its genre, named as libretro&#39;s database names genres (<code>Shooter</code>, <code>Strategy</code>, <code>Platform</code>, <code>Role-playing (RPG)</code>), so that <strong>Genre</strong> on the Games page puts one genre&#39;s games of every module together</td>
 </tr>
 <tr>
 <td><code>coreApi</code></td>
@@ -1251,8 +1259,25 @@ of the game module&#39;s is in EiN: it depends on Games, as any module depends o
 (<code>GameAdapter</code>); <code>@games/page</code> and <code>@games/card</code>, the play page and the dashboard&#39;s card;
 <code>@games/worker</code> and <code>@games/engine</code>, the two ends of the worker the engine runs in;
 <code>@games/net</code> and <code>@games/host</code>, playing together; <code>@games/layout</code>, where a touch screen&#39;s sides
-are; and <code>@games/png</code>, for covers. The examples below
+are; and <code>@games/cover</code> and <code>@games/png</code>, for covers. The examples below
 are of <code>rover</code>, a module whose games are called Star Rover.</p>
+<h3 id="where-games-are">Where games are<a class="anchor" href="#where-games-are" aria-label="Link to this section"></a></h3>
+<p>Every game is a node of type <code>game</code> in the archive, <code>/archive/games/&lt;name&gt;</code>, whatever module plays
+it. It holds the module&#39;s files of the game, a ROM, a WAD, a game&#39;s data files, as a folder does,
+and beside them its cover, <code>coverPhoto</code>, and <code>.servers</code>, where its hosted games are reached. The
+name of the node is the game&#39;s id everywhere: its page&#39;s route, <code>&lt;route&gt;/&lt;name&gt;</code>, its players&#39; saves,
+<code>~/.games/&lt;module&gt;/&lt;name&gt;</code>, and its hosted games. Its attribute <code>module</code> names the module that plays
+it, and what is known of it is kept beside, the same for every module, which search and the finder
+find it by: <code>name</code>, its title as it is shown, <code>genre</code>, <code>description</code>, <code>year</code>, <code>developer</code>,
+<code>publisher</code>, <code>players</code>, the most who play at once, <code>platform</code>, what it was made for, such as <code>snes</code>,
+and <code>needs</code>, the name of another game it is played with, as an expansion needs its game.
+<code>games-describe &lt;path&gt;</code> writes them from what the module&#39;s list command answers for the game; an
+upload, a download and the move of the games run it, and a module may write them itself.</p>
+<p><code>@games/nodes</code> reads and makes them: <code>gameNodes(cmd, module, path?)</code> answers the module&#39;s game
+nodes, <code>{ name, path, attrs }</code>, or with a path the one there when it is the module&#39;s; <code>newGame(cmd, module, name)</code> makes one. A dropped game is made a node by <code>games-new &lt;module&gt; &lt;name&gt;</code>, which takes
+the first free name after the one given, <code>Star Rover (2)</code>. What a module keeps that is no game, a
+download every game plays on or a cache, goes in its data folder, <code>dataFolder(module)</code> from
+<code>@games/api</code>, <code>/var/lib/games/&lt;module&gt;</code>, which only the administrator writes and everyone reads.</p>
 <h3 id="the-drop-in">The drop-in<a class="anchor" href="#the-drop-in" aria-label="Link to this section"></a></h3>
 <p>A game module says what it is in <code>etc/games.d/games.json</code>, which <code>mod setup</code> links as
 <code>/etc/games.d/rover/games.json</code>. Games reads every module&#39;s drop-in there, without running the
@@ -1263,7 +1288,6 @@ module:</p>
   <span class="hljs-attr">&quot;route&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/rover&quot;</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;list&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;rover-list&quot;</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;fetch&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;rover-fetch&quot;</span><span class="hljs-punctuation">,</span>
-  <span class="hljs-attr">&quot;folder&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/groups/users/rover&quot;</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;offers&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
     <span class="hljs-punctuation">{</span>
       <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;demo&quot;</span><span class="hljs-punctuation">,</span>
@@ -1272,13 +1296,13 @@ module:</p>
       <span class="hljs-attr">&quot;download&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">8990046</span><span class="hljs-punctuation">,</span>
       <span class="hljs-attr">&quot;url&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;https://example.com/rover/rover-demo.zip&quot;</span><span class="hljs-punctuation">,</span>
       <span class="hljs-attr">&quot;sha256&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;f6db68de2a4b7dd8b250e2d8ab1c9a83ea321fabd2bb63c4c0dd5fed6f69e61a&quot;</span><span class="hljs-punctuation">,</span>
-      <span class="hljs-attr">&quot;keep&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;from&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ROVER/DATA0.PAK&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;to&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;demo/data0.pak&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;from&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ROVER/LICENSE.TXT&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;to&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;demo/license.txt&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span>
+      <span class="hljs-attr">&quot;keep&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;from&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ROVER/DATA0.PAK&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;to&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;data0.pak&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;from&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ROVER/LICENSE.TXT&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;to&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;license.txt&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span>
     <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
-    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;classic&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Star Rover (classic)&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;about&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;The 1996 release.&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;download&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2898794</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;keep&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;to&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;classic/data0.pak&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;classic&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Star Rover (classic)&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;about&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;The 1996 release.&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;download&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2898794</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;keep&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;to&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;data0.pak&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span>
   <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;drops&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
-    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;place&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;own-folder&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;label&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;a Star Rover game&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;\\.rvr$&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;magic&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;at&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;text&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;RVR1&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
-    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;place&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;module&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;label&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Star Rover&#x27;s game data&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;contains&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;rover.dat&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;place&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;new&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;label&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;a Star Rover game&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;\\.rvr$&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;magic&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;at&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;text&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;RVR1&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;place&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;new&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;label&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Star Rover&#x27;s game data&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;contains&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;rover.dat&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
     <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;place&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;game&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;label&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;a Star Rover map&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;\\.map$&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;into&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;maps&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;families&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;rover2&quot;</span><span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span>
   <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;multiplayer&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
@@ -1321,10 +1345,6 @@ module:</p>
 <td>The free games it offers, which <strong>Download</strong> fetches with <code>games-fetch</code> (<a href="#free-games">Free games</a>)</td>
 </tr>
 <tr>
-<td><code>folder</code></td>
-<td>Where its games are, an absolute path, such as a folder in the household&#39;s shared home; a dropped thing placed <code>module</code> or <code>own-folder</code> goes into it. Games keeps it out of the media work as it is made in <code>/groups/users</code> (<code>games-folders</code>)</td>
-</tr>
-<tr>
 <td><code>drops</code></td>
 <td>The rules it recognises dropped files by (<a href="#dropped-files">Dropped files</a>)</td>
 </tr>
@@ -1332,36 +1352,35 @@ module:</p>
 <td><code>multiplayer</code></td>
 <td>How its games are played together, when they are (<a href="#playing-together">Playing together</a>)</td>
 </tr>
-<tr>
-<td><code>shelf</code></td>
-<td><code>true</code> for a module with many games: the Games page shows those on a shelf alone while its filter is empty, and the filter finds the rest (<a href="../games/index.html#shelves">Shelves</a>)</td>
-</tr>
 </tbody></table>
 </div>
 <h4 id="free-games">Free games<a class="anchor" href="#free-games" aria-label="Link to this section"></a></h4>
 <p>An offer says what the Games page shows of a game not there yet, <code>title</code>, <code>about</code> and the bytes it
-downloads (<code>download</code>), with <code>family</code> when the module has several engines; and, for <code>games-fetch</code>
+downloads (<code>download</code>), with <code>family</code> when the module has several engines and <code>genre</code> as its
+game&#39;s entry says it (<a href="#the-list-command">The list command</a>); and, for <code>games-fetch</code>
 to fetch it, the release&#39;s <code>url</code> (https) and its <code>sha256</code>, and what of it is kept (<code>keep</code>): each a
-file or a folder by its path in the module&#39;s folder (<code>to</code>) and, from a zip, its path in the zip
-(<code>from</code>), or, with one <code>to</code> alone, the release itself, whole. <strong>Download</strong>, an administrator&#39;s,
-runs <code>games-fetch &lt;module&gt; &lt;id&gt;</code>: it fetches the release into a hidden folder of the module&#39;s
-folder, checks its SHA-256, unpacks a zip there, and moves each kept path into place, unless one is
-there already, someone&#39;s upload say; then it removes the hidden folder. With <code>&quot;public&quot;: true</code> what
-is kept is readable by everyone, and the folders it is in, for something every game plays on that a
+file or a folder by its path in the game made of it (<code>to</code>) and, from a zip, its path in the zip
+(<code>from</code>), or, with one <code>to</code> alone, the release itself, whole. The game is a new game node named as
+the offer&#39;s <code>id</code>. <strong>Download</strong>, an administrator&#39;s, runs <code>games-fetch &lt;module&gt; &lt;id&gt;</code>: it fetches
+the release into a hidden folder in <code>/var/lib/games</code>, checks its SHA-256, unpacks a zip there, makes
+the game and moves each kept path into it, then removes the hidden folder and keeps on the game
+what the module says of it. An offer with <code>&quot;data&quot;: true</code> is no game but what the module&#39;s games
+play on: it is kept by the same paths in the module&#39;s data folder. With <code>&quot;public&quot;: true</code> what is
+kept is readable by everyone, and the folders it is in, for something every game plays on that a
 share link&#39;s visitor reads beside the game. An offer without <code>url</code> is fetched by the module&#39;s own
-<code>fetch</code> command, given its id, for a release that is no zip.</p>
-<p>The module&#39;s list command answers its offers too, each while the first of its <code>keep</code> is not in its
-folder: <code>offeredGames(cmd, module)</code> from <code>@games/offers</code> reads them from the drop-in and answers
-those not there yet as offered entries.</p>
+<code>fetch</code> command, given its id, for a release that is no zip; that command makes the game itself,
+with <code>games-new</code>.</p>
+<p>The module&#39;s list command answers its offers too, each while there is no game by its name, or for
+data, while the first of its <code>keep</code> is not in the data folder: <code>offeredGames(cmd, module)</code> from
+<code>@games/offers</code> reads them from the drop-in and answers those not there yet as offered entries.</p>
 <p>A drop-in with one wrong part is wrong as a whole: <code>games-list</code> leaves the module out and says why
 among its problems, which the Games page shows its administrator.</p>
 <p>Beside it, <code>etc/games.d/help.md</code> shows how to put the module&#39;s games together before they are
 dropped, by example more than in words: a game&#39;s folder as it is dropped, with its data files, its
 music and its maps, and a line on anything that is not played. It is Markdown without a title of
 its own, its headings from <code>####</code> on: the Games page&#39;s <strong>How to add games</strong> shows it in a card under
-the drop-in&#39;s <code>icon</code>, <code>title</code> and <code>folder</code>, and <code>games-list</code> answers it as the module&#39;s <code>help</code>. A
-module without one shows its folder alone. A fence marked <code>text</code> keeps a folder&#39;s tree as it is
-written:</p>
+the drop-in&#39;s <code>icon</code> and <code>title</code>, and <code>games-list</code> answers it as the module&#39;s <code>help</code>. A fence marked
+<code>text</code> keeps a folder&#39;s tree as it is written:</p>
 <div class="code" data-lang="markdown"><pre tabindex="0"><code>Drop the game's folder.
 
 #### Star Rover
@@ -1379,10 +1398,11 @@ rover/
 reads its answer as a list of <code>GameEntry</code>, one for each game, installed or offered. The answer may
 hold more of a game, what the module&#39;s own page needs to start it: the game&#39;s page and the card
 read the module&#39;s games with <code>games-of &lt;module&gt;</code>, which answers them whole, each the adapter&#39;s
-game. Given a path, <code>games-of</code> runs the list command with it, for someone who opened a share link
-to the game, who reads that game and nothing else of the module&#39;s folder: the list command answers
-only the game there. <code>games-of</code> gives it only a path below the module&#39;s <code>folder</code> with no hidden
-part, and answers none for any other. Every game with a <code>path</code> can be shared. Games reads only these:</p>
+game. The list command lists the module&#39;s game nodes (<code>gameNodes</code>) and answers each from its files
+and its attributes. Given a path, <code>games-of</code> runs the list command with it, for someone who opened
+a share link to the game, who reads that game and nothing else: the list command answers only the
+game there. <code>games-of</code> gives it only a path that is a game node of the module, and answers none for
+any other. Every game with a <code>path</code> can be shared. Games reads only these:</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -1392,7 +1412,7 @@ part, and answers none for any other. Every game with a <code>path</code> can be
 </thead>
 <tbody><tr>
 <td><code>id</code></td>
-<td>Which game it is in the module, the last part of its page&#39;s route; unique in the module. Required</td>
+<td>Which game it is: an installed game&#39;s node&#39;s name, the last part of its page&#39;s route; an offered game&#39;s offer&#39;s id. Required</td>
 </tr>
 <tr>
 <td><code>title</code></td>
@@ -1411,6 +1431,14 @@ part, and answers none for any other. Every game with a <code>path</code> can be
 <td>What the game is, a sentence or two, shown under its title on its page; for the games the module knows</td>
 </tr>
 <tr>
+<td><code>year</code>, <code>developer</code>, <code>publisher</code>, <code>players</code>, <code>platform</code></td>
+<td>When it came out, who made and published it, the most who play it at once, what it was made for, when the module knows; kept on its node</td>
+</tr>
+<tr>
+<td><code>needs</code></td>
+<td>The name of another game of the module it is played with, as a Doom PWAD needs its IWAD; kept on its node</td>
+</tr>
+<tr>
 <td><code>about</code></td>
 <td>What an offered game is</td>
 </tr>
@@ -1424,15 +1452,15 @@ part, and answers none for any other. Every game with a <code>path</code> can be
 </tr>
 <tr>
 <td><code>cover</code></td>
-<td>Its picture, at the game&#39;s own shape: a path in EiN&#39;s tree, or a <code>data:</code> URL</td>
+<td>Its picture, at the game&#39;s own shape: a path in EiN&#39;s tree, its <code>coverPhoto</code> as <code>keepCover</code> keeps it, which the browser caches</td>
 </tr>
 <tr>
 <td><code>coverPath</code></td>
-<td>An installed game: where a picture of it taken on its page goes, a PNG in EiN&#39;s tree that the module reads <code>cover</code> from from then on; without it the page does not offer <strong>Use this frame as cover</strong></td>
+<td>An installed game: where a picture of it taken on its page goes, a PNG in EiN&#39;s tree that the module reads <code>cover</code> from from then on, its <code>coverPhoto</code>; without it the page does not offer <strong>Use this frame as cover</strong></td>
 </tr>
 <tr>
 <td><code>path</code></td>
-<td>An installed game&#39;s folder or file. <strong>Delete game</strong> removes it, and a dropped file placed <code>game</code> goes into it, and when it was made is when the game was added, for <strong>Newest added</strong>; without it none of these</td>
+<td>An installed game&#39;s node, <code>/archive/games/&lt;id&gt;</code>. <strong>Delete game</strong> removes it, and a dropped file placed <code>game</code> goes into it, and when it was made is when the game was added, for <strong>Newest added</strong>; without it none of these</td>
 </tr>
 <tr>
 <td><code>family</code></td>
@@ -1475,8 +1503,9 @@ part, and answers none for any other. Every game with a <code>path</code> can be
     <span class="hljs-attr">&quot;state&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;installed&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;detail&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;The first episode, 12 MB&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;size&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">12582912</span><span class="hljs-punctuation">,</span>
-    <span class="hljs-attr">&quot;cover&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;data:image/png;base64,iVBORw0…&quot;</span><span class="hljs-punctuation">,</span>
-    <span class="hljs-attr">&quot;path&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/groups/users/rover/classic&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;cover&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/archive/games/classic/coverPhoto&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;coverPath&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/archive/games/classic/coverPhoto&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;path&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/archive/games/classic&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;family&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;rover&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;maps&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;level1&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;level2&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;arena3&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;hostable&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
@@ -1484,10 +1513,14 @@ part, and answers none for any other. Every game with a <code>path</code> can be
   <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;return&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Star Rover: The Return&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;state&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;offered&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;about&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;The free demo of the second game&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;download&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">48234496</span> <span class="hljs-punctuation">}</span>
 <span class="hljs-punctuation">]</span></code></pre></div>
 <p>An entry without an <code>id</code>, a <code>title</code> or a <code>state</code>, or with an <code>id</code> listed before, is left out and
-named among the problems. A module that decodes a game&#39;s picture from the game&#39;s own files encodes
-it with <code>@games/png</code>, which uses nothing but web standards and so runs in a command:
-<code>pngDataUrl(width, height, rgba)</code> answers a <code>data:</code> URL from RGBA pixels a row after another, and
-<code>encodePng</code> the PNG file&#39;s bytes.</p>
+named among the problems. A game&#39;s cover is a file in it, <code>coverPhoto</code>, as an album&#39;s or a person&#39;s
+cover is the <code>coverPhoto</code> beneath them. A module that decodes a
+game&#39;s picture from the game&#39;s own files keeps it there with <code>@games/cover</code>:
+<code>keepCover(cmd, path, make)</code> answers the cover&#39;s path, and the first time the game has none it calls
+<code>make</code> for the picture (<code>{ bytes, mimetype }</code>) and writes it, so the game&#39;s files are read for it
+once; <code>coverPathOf(path)</code> is where it is, the entry&#39;s <code>coverPath</code>. <code>@games/png</code> encodes the picture:
+<code>encodePng(width, height, rgba)</code> answers a PNG file&#39;s bytes from RGBA pixels a row after another,
+and uses nothing but web standards, so it runs in a command.</p>
 <h3 id="the-page-and-the-card">The page and the card<a class="anchor" href="#the-page-and-the-card" aria-label="Link to this section"></a></h3>
 <p>A game&#39;s page is a route of the module&#39;s own, since a route cannot load another module&#39;s engine:</p>
 <div class="code" data-lang="json"><pre tabindex="0"><code><span class="hljs-attr">&quot;ui&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
@@ -1769,7 +1802,7 @@ own, which an entry of the game page&#39;s <strong>⋮</strong> opens. <code>dia
 </tr>
 <tr>
 <td><code>Dialog</code></td>
-<td>A component, <code>{ game, opened, onClose }</code>: the dialog the entry opens, which shows and does what the module&#39;s</td>
+<td>A component, <code>{ game, opened, onClose, onChanged }</code>: the dialog the entry opens, which shows and does what the module&#39;s; it calls <code>onChanged</code> when it changed what the module lists of the game, its title or its picture, and the page reads the module&#39;s games again</td>
 </tr>
 </tbody></table>
 </div>
@@ -2214,7 +2247,7 @@ one of <code>name</code>, <code>contains</code> and <code>magic</code>:</p>
 </thead>
 <tbody><tr>
 <td><code>place</code></td>
-<td>Where a match goes: <code>module</code>, into the module&#39;s <code>folder</code> as it was dropped, a folder by its name; <code>own-folder</code>, a file into a folder of its own in <code>folder</code>, named after the file without its extension (a game that is one file); <code>game</code>, into an installed game&#39;s <code>path</code></td>
+<td>Where a match goes: <code>new</code>, a new game of the module, named after it, a file&#39;s name without its extension, a dropped file into it and a dropped folder&#39;s files below the folder; <code>each</code>, a dropped folder whose files at its top that one of the module&#39;s <code>new</code> rules with a <code>name</code> takes are each a new game (a console&#39;s folder of games); <code>game</code>, into an installed game&#39;s <code>path</code></td>
 </tr>
 <tr>
 <td><code>label</code></td>
@@ -2244,27 +2277,26 @@ one of <code>name</code>, <code>contains</code> and <code>magic</code>:</p>
 </div>
 <p>A <code>game</code> rule is a place for each installed game it fits, and none when no game fits. When exactly
 one place holds for a thing, it is uploaded there; when several do, across rules, games and modules,
-or none, the person chooses: among those that hold, or, when none does, any module&#39;s folder and any
-installed game. Nothing starts by itself.</p>
+or none, the person chooses: among those that hold, or, when none does, a new game of any module
+and any installed game. Nothing starts by itself.</p>
 <h3 id="playing-together">Playing together<a class="anchor" href="#playing-together" aria-label="Link to this section"></a></h3>
 <p>A game is hosted, joined and stopped by Games&#39; commands, the same for every module:
 <code>games-host &lt;module&gt; &lt;game&gt; [map] --max N --mode M [--bots &lt;skill&gt; --fill F] [--frags N --minutes T]</code>,
-<code>games-servers [--game &lt;folder&gt;]</code>, <code>games-join &lt;id&gt; [--game &lt;folder&gt;]</code> and <code>games-stop &lt;id&gt;</code>. A hosted game is a folder in its game&#39;s
-servers folder, in the game, <code>&lt;game&gt;/.servers/&lt;id&gt;</code>, a game that is one file as one that is a folder,
-since any node holds children. It has its <code>server.json</code> (<code>ServerInfo</code>:
+<code>games-servers [--game &lt;path&gt;]</code>, <code>games-join &lt;id&gt; [--game &lt;path&gt;]</code> and <code>games-stop &lt;id&gt;</code>. A hosted game is a folder in its game&#39;s
+servers folder, <code>&lt;game&gt;/.servers/&lt;id&gt;</code>: a softlink in the game the service makes, as the
+administrator, to the game&#39;s folder in <code>/var/lib/games/servers</code>, so hosted games are kept apart from
+the archive and still reached from the game. It has its <code>server.json</code> (<code>ServerInfo</code>:
 its game, where the game is, <code>path</code>, its servers folder, <code>servers</code>, map, mode, its bots
 when it has them, <code>bots</code>, <code>{ skill, fill }</code>, what ends a match, <code>limits</code>, <code>{ frags, minutes }</code>, 0 for
 none, those its module has for the game and mode, who hosted it, its state and players) and one socket node, <code>socket</code>, which each player&#39;s page connects to with <code>rw</code>
-(<a href="#talk-live-with-a-page">Talk live with a page</a>). Being in the game, it is shared as the game is:
-a share link to the game made with <code>--sockets</code>, as <strong>Share</strong> makes it, lets whoever holds it join
-it, and <code>--game</code> looks in that game alone, which is all they may read. A hosted game&#39;s
-<code>server.json</code> is made its writer&#39;s, since what is made under a file is otherwise the file&#39;s
-owner&#39;s. A game hosted needs a place of its own, its entry&#39;s <code>path</code>, a folder or a file. The service
-that runs the module&#39;s games makes the servers folder of each game its list command answers
-installed and <code>hostable</code>, wherever in the module&#39;s folder it is (a console&#39;s folder of game files,
-say), open to every account, and lists the games again when anything in the folder but a hosted game
-changes. It also makes a folder for the module in <code>/groups/users/games/services</code>, which is how
-<code>games-host</code> knows the service runs.</p>
+(<a href="#talk-live-with-a-page">Talk live with a page</a>). Reached from the game, it is shared as the game
+is: a share link to the game made with <code>--sockets</code>, as <strong>Share</strong> makes it, lets whoever holds it join
+it, since a softlink the administrator made in what a link opens leads its sockets on, and <code>--game</code>
+looks in that game alone, which is all they may read. A hosted game&#39;s <code>server.json</code> is made its
+writer&#39;s. A game hosted needs a place of its own, its entry&#39;s <code>path</code>. The service that runs the
+module&#39;s games makes the servers folder of each game its list command answers installed and
+<code>hostable</code>, open to every account, and lists the games again when a game changes. It also makes a
+folder for the module in <code>/var/lib/games/services</code>, which is how <code>games-host</code> knows the service runs.</p>
 <p>The drop-in&#39;s <code>multiplayer</code> says how:</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
@@ -2617,7 +2649,7 @@ show them afterwards.</p>
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/develop/modules.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#what-a-module-is">What a module is</a></li><li><a href="#before-you-start">Before you start</a></li><li><a href="#lay-out-the-module">Lay out the module</a></li><li><a href="#write-the-manifest">Write the manifest</a></li><li><a href="#add-a-command-in-bash">Add a command in bash</a></li><li><a href="#add-a-command-in-typescript">Add a command in TypeScript</a></li><li><a href="#try-the-module-on-your-ein">Try the module on your EiN</a></li><li><a href="#change-it-and-see-the-change">Change it and see the change</a></li><li><a href="#add-a-page-and-a-sidebar-entry">Add a page and a sidebar entry</a></li><li class="nested"><a href="#where-an-entry-opens-a-route">Where an entry opens a route</a></li><li class="nested"><a href="#a-web-worker-for-a-page">A Web Worker for a page</a></li><li><a href="#add-a-setting">Add a setting</a></li><li class="nested"><a href="#give-a-settings-view">Give a settings view</a></li><li><a href="#run-something-in-the-background">Run something in the background</a></li><li><a href="#talk-live-with-a-page">Talk live with a page</a></li><li class="nested"><a href="#a-conversation-a-socket">A conversation: a socket</a></li><li class="nested"><a href="#one-writer-many-readers-a-stream">One writer, many readers: a stream</a></li><li class="nested"><a href="#who-may-open-them-and-how-they-end">Who may open them, and how they end</a></li><li class="nested"><a href="#someone-with-no-account-here">Someone with no account here</a></li><li><a href="#react-to-changes-with-pipelines">React to changes with pipelines</a></li><li><a href="#plug-into-search-the-home-page-and-other-places">Plug into search, the home page and other places</a></li><li><a href="#offer-cards-to-dashboards">Offer cards to dashboards</a></li><li><a href="#offer-games">Offer games</a></li><li class="nested"><a href="#the-drop-in">The drop-in</a></li><li class="nested"><a href="#the-list-command">The list command</a></li><li class="nested"><a href="#the-page-and-the-card">The page and the card</a></li><li class="nested"><a href="#the-adapter">The adapter</a></li><li class="nested"><a href="#the-engine-in-a-worker">The engine in a worker</a></li><li class="nested"><a href="#saves">Saves</a></li><li class="nested"><a href="#dropped-files">Dropped files</a></li><li class="nested"><a href="#playing-together">Playing together</a></li><li><a href="#write-documentation-for-it">Write documentation for it</a></li><li><a href="#use-another-module">Use another module</a></li><li><a href="#test-it">Test it</a></li><li><a href="#publish-it">Publish it</a></li><li><a href="#remove-it">Remove it</a></li><li><a href="#if-something-goes-differently">If something goes differently</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#what-a-module-is">What a module is</a></li><li><a href="#before-you-start">Before you start</a></li><li><a href="#lay-out-the-module">Lay out the module</a></li><li><a href="#write-the-manifest">Write the manifest</a></li><li><a href="#add-a-command-in-bash">Add a command in bash</a></li><li><a href="#add-a-command-in-typescript">Add a command in TypeScript</a></li><li><a href="#try-the-module-on-your-ein">Try the module on your EiN</a></li><li><a href="#change-it-and-see-the-change">Change it and see the change</a></li><li><a href="#add-a-page-and-a-sidebar-entry">Add a page and a sidebar entry</a></li><li class="nested"><a href="#where-an-entry-opens-a-route">Where an entry opens a route</a></li><li class="nested"><a href="#a-web-worker-for-a-page">A Web Worker for a page</a></li><li><a href="#add-a-setting">Add a setting</a></li><li class="nested"><a href="#give-a-settings-view">Give a settings view</a></li><li><a href="#run-something-in-the-background">Run something in the background</a></li><li><a href="#talk-live-with-a-page">Talk live with a page</a></li><li class="nested"><a href="#a-conversation-a-socket">A conversation: a socket</a></li><li class="nested"><a href="#one-writer-many-readers-a-stream">One writer, many readers: a stream</a></li><li class="nested"><a href="#who-may-open-them-and-how-they-end">Who may open them, and how they end</a></li><li class="nested"><a href="#someone-with-no-account-here">Someone with no account here</a></li><li><a href="#react-to-changes-with-pipelines">React to changes with pipelines</a></li><li><a href="#plug-into-search-the-home-page-and-other-places">Plug into search, the home page and other places</a></li><li><a href="#offer-cards-to-dashboards">Offer cards to dashboards</a></li><li><a href="#offer-games">Offer games</a></li><li class="nested"><a href="#where-games-are">Where games are</a></li><li class="nested"><a href="#the-drop-in">The drop-in</a></li><li class="nested"><a href="#the-list-command">The list command</a></li><li class="nested"><a href="#the-page-and-the-card">The page and the card</a></li><li class="nested"><a href="#the-adapter">The adapter</a></li><li class="nested"><a href="#the-engine-in-a-worker">The engine in a worker</a></li><li class="nested"><a href="#saves">Saves</a></li><li class="nested"><a href="#dropped-files">Dropped files</a></li><li class="nested"><a href="#playing-together">Playing together</a></li><li><a href="#write-documentation-for-it">Write documentation for it</a></li><li><a href="#use-another-module">Use another module</a></li><li><a href="#test-it">Test it</a></li><li><a href="#publish-it">Publish it</a></li><li><a href="#remove-it">Remove it</a></li><li><a href="#if-something-goes-differently">If something goes differently</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
     </div>
   </body>
 </html>

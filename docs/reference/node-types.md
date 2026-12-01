@@ -2,7 +2,7 @@
 
 # Node types
 
-Every node has a type, which decides what it holds and how it behaves. These are the 34 types of an EiN with all its modules. [Nodes and node types](../concepts/nodes.md) explains what a node is.
+Every node has a type, which decides what it holds and how it behaves. These are the 35 types of an EiN with all its modules. [Nodes and node types](../concepts/nodes.md) explains what a node is.
 
 ## Content
 
@@ -15,6 +15,7 @@ What the archive is made of: what people add, and what EiN works out about it.
 | `camera` Camera | A camera or phone, matched by make, model and serial number. Knows its time zone, so photos without one get their capture time right. One that is part of a device that records where it was, a phone, links the device as its child device, and its track is the device's. | `/archive/cameras` | Archive |
 | `exif` EXIF | The metadata read from a media file — camera, picture, exposure, its clock readings and GPS fix — kept as a child of the file. |  | Media |
 | `file` File | Stored bytes with a name, a mimetype, a size and a checksum: a photo, a video, a document, an event text. Media files carry what was read from them (capture time, orientation, faces) and hold their derived pieces — thumbnails, captions, EXIF — as children. |  | Core |
+| `game` Game | A game in /archive/games, played on the Games page by the game module its module attribute names: inside, the module's files of it (a ROM, a WAD, paks, a disc's files), its coverPhoto and its .servers, a softlink to its hosted games in /var/lib/games/servers. Its name attribute is its title; genre, description, year, developer, publisher, players, platform and needs (the game it is played with) say the rest. | `/archive/games` | Games |
 | `location` Location | A location under /archive/locations: its name, the address it was written down with and how that was geocoded, the people who lived there and the photos linked to it. Where it is on the map is its child named position, a point, circle or outline. | `/archive/locations` | Archive |
 | `media-region` Region | A box on a photo, kept under the photo's regions/ directory: a face the detector found, a box someone drew, or a tag imported from the old archive. It carries who is in it. A region that shows a usable face has the face's vector as a child named embedding, and only those take part in face recognition. |  | Archive |
 | `person` Person | Someone in the archive, with names, dates of birth and death, and contact details. Parents, children and partners are links between people; the photos they appear in are found by their faces. | `/archive/people` | Archive |
