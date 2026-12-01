@@ -43,6 +43,7 @@
         <a class="ch-screenshots" href="../../#screenshots">Screenshots</a>
         <a class="ch-start" href="../../#start">Getting started</a>
         <a class="ch-docs" href="../../docs/" aria-current="true">Docs</a>
+        <a class="ch-blog" href="../../blog/">Blog</a>
       </nav>
       <a class="bar-source" href="https://github.com/einhq">
         <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false">
@@ -79,7 +80,6 @@
 <section><h2>Recipes</h2><ul><li><a href="../recipes/index.html">Recipes</a></li><li><a href="../recipes/commands.html">Recipes commands</a></li></ul></section>
 <section><h2>Documents</h2><ul><li><a href="../documents/index.html">Documents</a></li><li><a href="../documents/commands.html">Documents commands</a></li></ul></section>
 <section><h2>Dashboards</h2><ul><li><a href="../dashboard/index.html">Dashboards</a></li><li><a href="../dashboard/screens.html">Show a dashboard on a screen</a></li><li><a href="../dashboard/commands.html">Dashboards commands</a></li></ul></section>
-<section><h2>Västtrafik</h2><ul><li><a href="../vasttrafik/index.html">Västtrafik</a></li><li><a href="../vasttrafik/commands.html">Västtrafik commands</a></li></ul></section>
 <section><h2>Games</h2><ul><li><a href="../games/index.html">Games</a></li><li><a href="../games/commands.html">Games commands</a></li></ul></section>
 <section><h2>Devices</h2><ul><li><a href="../devices/index.html">Devices</a></li><li><a href="../devices/commands.html">Devices commands</a></li></ul></section>
 <section><h2>Automation</h2><ul><li><a href="../automation/index.html">Automation</a></li><li><a href="../automation/automations.html">Automations</a></li><li><a href="../automation/virtual-devices.html">Virtual devices</a></li><li><a href="../automation/commands.html">Automation commands</a></li></ul></section>
@@ -277,10 +277,6 @@ starts playing.</li>
 <code>__IMG:</code> instead.</p>
 <p>To a file or a pipe, <code>cat</code> writes the picture&#39;s, video&#39;s or recording&#39;s own bytes, as it does a
 text file&#39;s: <code>cat clip.mp4 &gt; copy.mp4</code> makes a copy, and <code>cat clip.mp4 | wc -c</code> counts its bytes.</p>
-<aside class="callout callout-note"><p class="callout-title">Note</p>
-<p>A picture whose path holds a space or a colon, such as one in <code>/archive/albums/Summer 2020</code>, is
-not drawn: the terminal shows its <code>__IMG:</code> lines instead. Open it in the Web UI.</p>
-</aside>
 <h2 id="edit-the-command-line">Edit the command line<a class="anchor" href="#edit-the-command-line" aria-label="Link to this section"></a></h2>
 <p>The line you type is edited with the keys of bash on Linux, in its default (emacs) mode. The ones
 used most:</p>
@@ -725,8 +721,8 @@ exist only where their module is installed.</p>
 administrators. Through every interface it is refused the same way; ask your administrator.</p>
 <p><strong><code>du -h</code> shows help instead of sizes.</strong> <code>-h</code> straight after a command&#39;s name always asks for help.
 Write <code>du -sh</code> or <code>du -ch</code>.</p>
-<p><strong><code>cat</code> prints lines starting <code>__IMG:</code> instead of the picture.</strong> You are connected over SSH, or the
-picture&#39;s path holds a space or a colon. Open the picture in the Web UI.</p>
+<p><strong><code>cat</code> prints lines starting <code>__IMG:</code> instead of the picture.</strong> You are connected over SSH, where
+only those lines get through. Open the picture in the Web UI.</p>
 <p><strong>Dropped files landed in the wrong folder.</strong> They go into the folder the tab is in, the path on the
 tab. <code>cd</code> to where they belong and drop them again, or move them with <code>mv</code>.</p>
 <p><strong>The browser tab closed when I pressed Ctrl+W.</strong> The browser keeps that key for itself. Open EiN

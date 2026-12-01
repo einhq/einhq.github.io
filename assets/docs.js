@@ -2,7 +2,8 @@
  * The documentation's pages: the top bar and the band of hats over each page (page.js), and beside
  * them the search, the pages' drawer on a narrow screen, the code blocks' copy buttons and the
  * heading in view marked in the page's outline. Everything works without it: the search falls back
- * to a web search of the site, and the pages' list stays under the page.
+ * to a web search of the site, and the pages' list stays under the page. The blog's pages load it
+ * through blog.js.
  */
 import { bands, bar, barStrip } from './page.js';
 

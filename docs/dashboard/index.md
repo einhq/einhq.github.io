@@ -65,7 +65,7 @@ The cards that come with Dashboards:
 Other modules add their own: the Archive the **Picture of the day**, **Birthdays** and
 [**Weather**](../archive/home.md#on-a-dashboard), Todo a
 **Todo list**, [Devices](../devices/index.md#on-a-dashboard) a **Camera** and a
-**Button**, [Västtrafik](../vasttrafik/index.md#on-a-dashboard) **Departures** and **Disruptions**, [Documents](../documents/index.md#saved-views) a saved view of **Documents**, and a game module may offer a card that plays its [games](../games/index.md#on-a-dashboard)' demos. A card whose module is removed later says so on the dashboard until you take it off.
+**Button**, [Documents](../documents/index.md#saved-views) a saved view of **Documents**, and a game module may offer a card that plays its [games](../games/index.md#on-a-dashboard)' demos. A card whose module is removed later says so on the dashboard until you take it off.
 
 A card holding more than its tile has room for, such as a long **Coming up** list or a device with
 many readings, shows it all in turn rather than scrolling: after a few seconds the next row glides
@@ -84,13 +84,11 @@ a style, and the layers the installed modules offer drawn on it. Its settings:
 
 - **Map style**: **Map**, **Dark map**, **Satellite** or another style a module adds. Left empty,
   each viewer sees their own **Map style**.
-- **Layers**: what it draws, such as **Photos and videos**, **Tracks**, **Sea marks** or
-  [Västtrafik's vehicles](../vasttrafik/index.md#on-a-map). A layer that takes settings of its own
-  has them under its name as soon as it is chosen: the photos a search and a range of years,
-  Västtrafik's vehicles their stops, lines and trails.
+- **Layers**: what it draws, such as **Photos and videos**, **Tracks**, **Sea marks** or a layer
+  another module adds. A layer that takes settings of its own has them under its name as soon as
+  it is chosen, such as the photos' search and range of years.
 - **Where it looks**: drag the small map and zoom it until it shows what the card should, or click
-  the place. Left empty, the card shows what its layers draw, such as the area around Västtrafik's
-  stops, or else where maps open.
+  the place. Left empty, the card shows what its layers draw, or else where maps open.
 - **Buttons**: what a viewer may do with it: **Map style** and **Layers** open the same pickers as
   on the Map page, for as long as the card is on screen, and **Enlarge** opens the map over the
   dashboard with both. None unless chosen, which suits a screen on a wall.

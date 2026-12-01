@@ -43,6 +43,7 @@
         <a class="ch-screenshots" href="../../#screenshots">Screenshots</a>
         <a class="ch-start" href="../../#start">Getting started</a>
         <a class="ch-docs" href="../../docs/" aria-current="true">Docs</a>
+        <a class="ch-blog" href="../../blog/">Blog</a>
       </nav>
       <a class="bar-source" href="https://github.com/einhq">
         <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false">
@@ -79,7 +80,6 @@
 <section><h2>Recipes</h2><ul><li><a href="../recipes/index.html">Recipes</a></li><li><a href="../recipes/commands.html">Recipes commands</a></li></ul></section>
 <section><h2>Documents</h2><ul><li><a href="../documents/index.html">Documents</a></li><li><a href="../documents/commands.html">Documents commands</a></li></ul></section>
 <section><h2>Dashboards</h2><ul><li><a href="../dashboard/index.html">Dashboards</a></li><li><a href="../dashboard/screens.html">Show a dashboard on a screen</a></li><li><a href="../dashboard/commands.html">Dashboards commands</a></li></ul></section>
-<section><h2>Västtrafik</h2><ul><li><a href="../vasttrafik/index.html">Västtrafik</a></li><li><a href="../vasttrafik/commands.html">Västtrafik commands</a></li></ul></section>
 <section class="here"><h2>Games</h2><ul><li><a href="index.html" aria-current="page">Games</a></li><li><a href="commands.html">Games commands</a></li></ul></section>
 <section><h2>Devices</h2><ul><li><a href="../devices/index.html">Devices</a></li><li><a href="../devices/commands.html">Devices commands</a></li></ul></section>
 <section><h2>Automation</h2><ul><li><a href="../automation/index.html">Automation</a></li><li><a href="../automation/automations.html">Automations</a></li><li><a href="../automation/virtual-devices.html">Virtual devices</a></li><li><a href="../automation/commands.html">Automation commands</a></li></ul></section>
@@ -131,6 +131,10 @@ the sort puts the installed games in order: <strong>Name (A-Z)</strong>, as they
 the games put on EiN last first. On a phone, both are in the menu of the button beside the filter
 box. The free downloads are always in order of their names. <strong>Games</strong> at the top
 of a game&#39;s page goes back to the cards as you left them, filtered and in the order you chose.</p>
+<p>Above the cards, <strong>Playing now</strong> lists the servers of games that run here, of every game module,
+while there are any: a row each with the game&#39;s picture and title, whose server it is and how it is
+played, such as &quot;anna&#39;s server · arena3 · deathmatch · 1/4 playing&quot;. A row opens the game&#39;s page with
+that server&#39;s <strong>Join</strong> first at the foot of its frame (see <a href="#play-together">Play together</a>).</p>
 <p>Under <strong>Free downloads</strong> are the games a game module offers but that are not here yet, such as a
 free demo or a game whose makers gave it away, each with what it is. Only an administrator downloads
 one, since it comes from the internet: <strong>Download</strong> on its card, where an installed game&#39;s picture
@@ -150,8 +154,9 @@ renamed. The guest has no favourites, and sees no hearts.</p>
 <h2 id="play-a-game">Play a game<a class="anchor" href="#play-a-game" aria-label="Link to this section"></a></h2>
 <p>Choose a game&#39;s card. Its page has the game&#39;s picture and title in the header, at its foot, with
 <strong>Games ›</strong> above the title to go back, and its buttons at the bottom right. Under the title are what
-the game is, for a game its module knows, and how it is played: its keys, what a click does now, and
-that <kbd>F11</kbd> toggles fullscreen. Below
+the game is, for a game its module knows, and how it is played: its keys, what a click does now,
+that <kbd>F8</kbd> takes a screenshot when you are signed in, and that <kbd>F11</kbd> toggles
+fullscreen. Below
 is the game&#39;s frame, its cover whole and dimmed behind the play button, at the game&#39;s shape,
 until the game runs and again after it ends. Choose the play button to start it: a spinner stands
 over the cover until the game draws its first picture, with what the game says it is doing under
@@ -172,7 +177,8 @@ which is the case.</li>
 computer with a mouse, a wide enough header then shows it on a dark panel at its top right, above the
 buttons, with your
 key on each of its buttons, and beside it a row for each of the game&#39;s other keys, ending with
-<kbd>F11</kbd> <strong>Fullscreen</strong>, which you can click as the fullscreen button. The line under the title then
+<kbd>F8</kbd> <strong>Screenshot</strong>, when you are signed in, and <kbd>F11</kbd> <strong>Fullscreen</strong>, which
+you can click as the screenshot and fullscreen buttons. The line under the title then
 leaves the keys to the panel. <strong>Keys</strong> under <strong>⋮</strong> in the header shows the controller in a dialog,
 also where the header is too narrow for the panel: click a button on it, then press the key you
 want for it, or <kbd>Escape</kbd> to keep the one it has. A button that had that key takes the old
@@ -269,6 +275,15 @@ own menus list your saved games. Nobody else sees them, and each game has its ow
 ever loaded into the game it was made in, or into an expansion of that game, which shares its
 folder. A game module may keep your settings once for all its games, in <code>~/.games/rover</code> itself, so your key bindings are the same whichever of its games you play.
 Without an account nothing is kept beyond the page.</p>
+<h3 id="screenshots">Screenshots<a class="anchor" href="#screenshots" aria-label="Link to this section"></a></h3>
+<p>When you are signed in, <kbd>F8</kbd> while the game has the keyboard, or <strong>Take screenshot</strong>
+under <strong>⋮</strong> in the header, saves what is on the screen as a picture in your home, in a folder of
+each game&#39;s: <code>~/.games/.screenshots/rover/classic</code> for the game <code>classic</code> of a game module named
+<code>rover</code>. The file is named by when you took it, such as <code>2026-12-01_14-03-22.png</code>, with <code>_2</code> and
+so on added for more taken in the same second, and the game goes on running. The picture is the frame as the game draws it, at its own size, without the page
+around it.</p>
+<p><kbd>F8</kbd> is the page&#39;s then, not the game&#39;s: in Doom and Duke Nukem 3D, where it turns the
+game&#39;s messages on and off, it takes a screenshot instead.</p>
 <h3 id="use-a-frame-as-the-games-picture">Use a frame as the game&#39;s picture<a class="anchor" href="#use-a-frame-as-the-games-picture" aria-label="Link to this section"></a></h3>
 <p>While a game runs, <strong>Use this frame as cover</strong> under <strong>⋮</strong> in the header takes what is on the screen
 at that moment as the game&#39;s picture: its title screen, say, or a moment you like. The game goes on
@@ -347,14 +362,28 @@ address you opened EiN at; without it, open EiN at the address they reach before
 that does not has no <strong>Share</strong> in the menu.</li>
 </ul>
 <h2 id="play-together">Play together<a class="anchor" href="#play-together" aria-label="Link to this section"></a></h2>
-<p>A game that can be played together, one whose module plays together and that has maps, has a button
-in its header for those signed in: <strong>Start server</strong>.</p>
+<p>A game that can be played together, one whose module plays together and that has maps, has
+<strong>Multiplayer</strong> in its header, with the number of its servers that run beside it. Its menu has:</p>
+<ul>
+<li><strong>Start a server…</strong>, for those signed in.</li>
+<li>Each server of the game that runs: &quot;Join anna&#39;s server&quot;, with its map, how it is played and who
+plays under it. Choosing one starts the game on it, or moves you to it from the game you play; the
+one you play on is marked <strong>Playing on anna&#39;s server</strong>. A server still starting says so.</li>
+<li><strong>Stop your server on arena3</strong>, for each server you started, and for an administrator every one
+(see below).</li>
+</ul>
+<p>A game can have several servers at once, of different maps or modes or for different people, and
+each is a game of its own.</p>
 <h3 id="start-a-server-here">Start a server here<a class="anchor" href="#start-a-server-here" aria-label="Link to this section"></a></h3>
-<p><strong>Start server</strong> has EiN run the game on the server for others to join. Choose the <strong>Map</strong>, how it
+<p><strong>Start a server…</strong> has EiN run the game on the server for others to join, beside any servers of it
+that run already. Choose the <strong>Map</strong>, how it
 is played, such as <strong>Deathmatch</strong> or <strong>Cooperative</strong>, and how many <strong>Players</strong> it has room for, each
 asked only when there is a choice: a game with one map, or for two players, asks none of them.
 Then <strong>Start server</strong>. It takes a moment to start; you need to be
 signed in.</p>
+<p>You may run three servers at once, of one game or of several, and EiN runs eight at once in all, for
+everyone: <strong>Start a server…</strong> says so when you have three, and a server past eight is refused with
+why. Stop one to start another.</p>
 <p>A game whose module has bots for it also has <strong>Bots</strong>, players the computer plays, off at first, in a
 mode they play: a module may have them for some of its games and modes only. Turned on, it asks their
 <strong>Skill</strong> and how many to <strong>Fill up to</strong>: bots take the seats nobody has until that many
@@ -366,17 +395,19 @@ limit</strong>, the minutes a match lasts, none at first; 0 is no limit for eith
 of them only, or have them for some of its games only. When a match ends, the game shows its
 scores and goes on to the next, as the game itself does.</p>
 <p>While it runs, a button at the foot of the game&#39;s frame says whose server it is and who plays:
-&quot;Join anna&#39;s server&quot;, with &quot;arena3 · deathmatch to 20 frags · 1/4 playing&quot; under it. It starts the game on that
+&quot;Join anna&#39;s server&quot;, with &quot;arena3 · deathmatch to 20 frags · 1/4 playing&quot; under it, one under the
+other for each server that runs, as many as fit the frame and three at most; a line under them says
+how many more there are and opens <strong>Multiplayer</strong>. Each starts the game on its
 server at once, for you, for everyone else here who opens the game&#39;s page, and for anyone who
 opened a link to the game. A game that others may watch says how many do: &quot;2/2 playing · 1
 watching&quot;, and one with bots says &quot;with bots&quot;, who are not counted. Once you are
-in, the game may say more of itself in the line under its title, such as who plays which controller. The play button above it starts the game alone, as at any time; the
-game&#39;s own menus find the server from there too (below). A player who reloads the page comes back
+in, the game may say more of itself in the line under its title, such as who plays which controller. The play button above them starts the game alone, as at any time; the
+game&#39;s own menus find every server from there too (below). A player who reloads the page comes back
 as the same player.</p>
 <p>The server runs until it is stopped:</p>
 <ul>
-<li><strong>Stop server</strong> in the header stops it, for the one who started it and for an administrator, after
-asking: everyone in it is dropped.</li>
+<li><strong>Stop your server on …</strong> under <strong>Multiplayer</strong> stops it, for the one who started it and for an
+administrator, after asking: everyone in it is dropped.</li>
 <li>When nobody has played on it for five minutes, it stops by itself.</li>
 <li>It stops when the service that runs it stops.</li>
 </ul>
@@ -397,7 +428,7 @@ name of its own.</li>
 <code>games-relay</code>, runs the game: it runs none of the game itself, and passes each player&#39;s moves to
 the others.</li>
 </ul>
-<p>When the service is not running, <strong>Start server</strong> says so, and nobody can host its games until an
+<p>When the service is not running, starting a server says so, and nobody can host its games until an
 administrator starts it, on the <strong>Status</strong> page&#39;s <strong>Services</strong> tab or in the terminal:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal, as the administrator</span>
 service start games-relay</code></pre></div>
@@ -421,7 +452,8 @@ games-new rover <span class="hljs-string">&#x27;Star Rover&#x27;</span>         
 games-describe /archive/games/classic     <span class="hljs-comment"># keep on the game what its module says of it</span>
 search-game rover                         <span class="hljs-comment"># find games by title, genre or maker</span>
 star /archive/games/classic               <span class="hljs-comment"># one of your favourites; -d takes it out</span></code></pre></div>
-<p><code>games-host</code> answers the hosted game&#39;s id once it runs, and <code>games-servers</code> lists each with its
+<p><code>games-host</code> answers the hosted game&#39;s id once it runs, and refuses one past the three a person may
+run at once or the eight EiN runs in all. <code>games-servers</code> lists each with its
 module, game, map, mode, players and state. <code>share-link create</code> makes the same link <strong>Share</strong> does
 (<a href="../admin/permissions.html#visitors-and-share-links">Visitors and share links</a>): <code>--page</code> is the game&#39;s
 page and <code>--sockets</code> lets its visitors join its servers. Downloading a game, and its game module&#39;s own
@@ -436,11 +468,11 @@ commands, are the game module&#39;s.</p>
 
         </article>
         <footer class="docs-foot">
-          <nav class="pager" aria-label="Previous and next page"><a class="prev" href="../vasttrafik/commands.html" rel="prev"><span>Previous</span>Västtrafik commands</a><a class="next" href="commands.html" rel="next"><span>Next</span>Games commands</a></nav>
+          <nav class="pager" aria-label="Previous and next page"><a class="prev" href="../dashboard/commands.html" rel="prev"><span>Previous</span>Dashboards commands</a><a class="next" href="commands.html" rel="next"><span>Next</span>Games commands</a></nav>
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/games/index.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#install-it">Install it</a></li><li><a href="#the-games-page">The Games page</a></li><li class="nested"><a href="#favourites">Favourites</a></li><li><a href="#play-a-game">Play a game</a></li><li class="nested"><a href="#play-on-a-phone-or-a-tablet">Play on a phone or a tablet</a></li><li class="nested"><a href="#start-on-a-map">Start on a map</a></li><li class="nested"><a href="#saved-games-and-settings">Saved games and settings</a></li><li class="nested"><a href="#use-a-frame-as-the-games-picture">Use a frame as the game's picture</a></li><li class="nested"><a href="#delete-a-game">Delete a game</a></li><li><a href="#add-games-and-maps-by-dropping-them">Add games and maps by dropping them</a></li><li class="nested"><a href="#game-pictures-are-not-photos">Game pictures are not photos</a></li><li><a href="#share-a-game-by-a-link">Share a game by a link</a></li><li><a href="#play-together">Play together</a></li><li class="nested"><a href="#start-a-server-here">Start a server here</a></li><li class="nested"><a href="#find-a-server-in-the-game">Find a server in the game</a></li><li class="nested"><a href="#the-services-that-run-them">The services that run them</a></li><li><a href="#on-a-dashboard">On a dashboard</a></li><li><a href="#from-the-terminal">From the terminal</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#install-it">Install it</a></li><li><a href="#the-games-page">The Games page</a></li><li class="nested"><a href="#favourites">Favourites</a></li><li><a href="#play-a-game">Play a game</a></li><li class="nested"><a href="#play-on-a-phone-or-a-tablet">Play on a phone or a tablet</a></li><li class="nested"><a href="#start-on-a-map">Start on a map</a></li><li class="nested"><a href="#saved-games-and-settings">Saved games and settings</a></li><li class="nested"><a href="#screenshots">Screenshots</a></li><li class="nested"><a href="#use-a-frame-as-the-games-picture">Use a frame as the game's picture</a></li><li class="nested"><a href="#delete-a-game">Delete a game</a></li><li><a href="#add-games-and-maps-by-dropping-them">Add games and maps by dropping them</a></li><li class="nested"><a href="#game-pictures-are-not-photos">Game pictures are not photos</a></li><li><a href="#share-a-game-by-a-link">Share a game by a link</a></li><li><a href="#play-together">Play together</a></li><li class="nested"><a href="#start-a-server-here">Start a server here</a></li><li class="nested"><a href="#find-a-server-in-the-game">Find a server in the game</a></li><li class="nested"><a href="#the-services-that-run-them">The services that run them</a></li><li><a href="#on-a-dashboard">On a dashboard</a></li><li><a href="#from-the-terminal">From the terminal</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
     </div>
   </body>
 </html>

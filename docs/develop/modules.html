@@ -43,6 +43,7 @@
         <a class="ch-screenshots" href="../../#screenshots">Screenshots</a>
         <a class="ch-start" href="../../#start">Getting started</a>
         <a class="ch-docs" href="../../docs/" aria-current="true">Docs</a>
+        <a class="ch-blog" href="../../blog/">Blog</a>
       </nav>
       <a class="bar-source" href="https://github.com/einhq">
         <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false">
@@ -79,7 +80,6 @@
 <section><h2>Recipes</h2><ul><li><a href="../recipes/index.html">Recipes</a></li><li><a href="../recipes/commands.html">Recipes commands</a></li></ul></section>
 <section><h2>Documents</h2><ul><li><a href="../documents/index.html">Documents</a></li><li><a href="../documents/commands.html">Documents commands</a></li></ul></section>
 <section><h2>Dashboards</h2><ul><li><a href="../dashboard/index.html">Dashboards</a></li><li><a href="../dashboard/screens.html">Show a dashboard on a screen</a></li><li><a href="../dashboard/commands.html">Dashboards commands</a></li></ul></section>
-<section><h2>Västtrafik</h2><ul><li><a href="../vasttrafik/index.html">Västtrafik</a></li><li><a href="../vasttrafik/commands.html">Västtrafik commands</a></li></ul></section>
 <section><h2>Games</h2><ul><li><a href="../games/index.html">Games</a></li><li><a href="../games/commands.html">Games commands</a></li></ul></section>
 <section><h2>Devices</h2><ul><li><a href="../devices/index.html">Devices</a></li><li><a href="../devices/commands.html">Devices commands</a></li></ul></section>
 <section><h2>Automation</h2><ul><li><a href="../automation/index.html">Automation</a></li><li><a href="../automation/automations.html">Automations</a></li><li><a href="../automation/virtual-devices.html">Virtual devices</a></li><li><a href="../automation/commands.html">Automation commands</a></li></ul></section>
@@ -1231,7 +1231,7 @@ from each entry of its answer, or of the list at the key path <code>items</code>
 <code>{other}</code> in <code>command</code> is another parameter&#39;s value, so <code>&quot;command&quot;: &quot;device-show {device}&quot;, &quot;items&quot;: &quot;endpointList&quot;</code> lists a chosen device&#39;s endpoints. <code>where</code> keeps the entries whose fields
 have one of the given values: <code>&quot;where&quot;: { &quot;type&quot;: &quot;control&quot; }</code> lists only its controls. The
 form shows a hundred choices at a time and narrows them as the person types, so a command may list
-thousands, as the Västtrafik module&#39;s <code>vt-stops</code> does. <code>dashboard-card-add</code> checks a card&#39;s
+thousands. <code>dashboard-card-add</code> checks a card&#39;s
 values against its <code>params</code> before it puts it on.</p>
 <p>The route is drawn with the values in its query, <code>/cards/todo/list?list=%2Fgroups%2F…&amp;who=true</code>,
 a list as the key repeated. Keep card routes under <code>/cards/&lt;module&gt;/</code>, a first segment none of your
@@ -1670,8 +1670,9 @@ under it with <strong>Reset</strong>. <code>PadNote</code> is the line for keys 
 tooltip (<code>keyName</code>: <code>up arrow</code>, <code>right Shift</code>), and <code>typedCharacter(code, shift)</code> is the character
 it types on a US keyboard, for a game whose fields are typed into.</p>
 <p>On a computer with a mouse, a header at least 1100 pixels wide shows the controller at its top right, above its buttons,
-on a dark panel, then the <code>shortcuts</code> and the page&#39;s own <kbd>F11</kbd> <strong>Fullscreen</strong>, whose row
-is the fullscreen button; the header&#39;s fullscreen button and the help line&#39;s sentence on
+on a dark panel, then the <code>shortcuts</code> and the page&#39;s own <kbd>F8</kbd> <strong>Screenshot</strong>, for a
+signed-in player, and <kbd>F11</kbd> <strong>Fullscreen</strong>, whose rows are the screenshot and fullscreen
+buttons; the header&#39;s fullscreen button and the help line&#39;s sentence on
 <kbd>F11</kbd> are left out then. <strong>Keys</strong> under <strong>⋮</strong> opens the dialog wherever the module draws a
 controller and a keyboard plays. The player&#39;s keys are in a file the game keeps (<a href="#saves">Saves</a>),
 its settings say: <code>kept</code> is the files the page has of the game now, read as the page shows the
@@ -1974,7 +1975,10 @@ own, which an entry of the game page&#39;s <strong>⋮</strong> opens. <code>dia
 menu does; the page then shows <strong>Play</strong> again. Every key and button a game took down is let go of
 for it when the frame loses the focus or the game the mouse. Fullscreen, <strong>Escape</strong> and <strong>F11</strong>
 are the game&#39;s (the keyboard lock of Chrome and Edge, over HTTPS), and a game played with the mouse keeps it
-until fullscreen is turned off or the game ends.</p>
+until fullscreen is turned off or the game ends. <strong>F8</strong> is never the game&#39;s while a
+signed-in player plays: the page takes a screenshot of the frame with it, as with <strong>Take
+screenshot</strong> under <strong>⋮</strong>, into <code>~/.games/.screenshots/&lt;module&gt;/&lt;game id&gt;</code>, whichever of <code>draw</code>,
+<code>paint</code> and <code>element</code> the game shows its frames by, so a game module does nothing for it.</p>
 <h3 id="the-engine-in-a-worker">The engine in a worker<a class="anchor" href="#the-engine-in-a-worker" aria-label="Link to this section"></a></h3>
 <p>A game&#39;s engine runs in a Web Worker of its module, not on the page: there it may read the game&#39;s
 files a piece at a time as it asks for them, with synchronous range requests, and a slow frame does

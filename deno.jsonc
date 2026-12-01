@@ -5,11 +5,13 @@
     "indentWidth": 2,
     "singleQuote": true,
     "proseWrap": "preserve",
-    // What make docs writes from the Markdown, which make check compares with what the Markdown makes, and
+    // What make docs writes from the Markdown (the documentation's pages and the blog's), which make check compares with what the Markdown makes, and
     // the reference pages make reference writes from a running EiN.
     "exclude": [
       "docs/**/*.html",
       "docs/search.json",
+      "blog/**/*.html",
+      "blog/feed.xml",
       "docs/reference/commands*.md",
       "docs/reference/settings.md",
       "docs/reference/environment.md",
@@ -23,6 +25,8 @@
   "imports": {
     "@std/cli": "jsr:@std/cli@^1.0.24",
     "@std/path": "jsr:@std/path@^1.1.2",
+    "@std/encoding": "jsr:@std/encoding@^1",
+    "@std/http": "jsr:@std/http@^1",
     // The documentation's Markdown, and its code blocks coloured as the page is built.
     "marked": "npm:marked@^18.2.1",
     "highlight.js/": "npm:/highlight.js@^11.11.1/",
@@ -33,6 +37,8 @@
   "tasks": {
     "capture": "deno run -A --node-modules-dir=auto tools/capture.ts",
     "docs": "deno run --allow-read=. --allow-write=docs tools/docs.ts",
+    "blog": "deno run --allow-read=. --allow-write=blog tools/blog.ts",
+    "cards": "deno run -A --node-modules-dir=auto tools/cards.ts",
     "reference": "deno run --allow-read=. --allow-write=docs tools/reference.ts",
     "serve": "deno run --allow-net --allow-read jsr:@std/http@^1/file-server --port 4507 ."
   }

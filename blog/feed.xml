@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>The EiN blog</title>
+  <subtitle>Guides to setting up and using EiN, and notes on how it is made, from the people making it.</subtitle>
+  <link href="https://einhq.eu/blog/"/>
+  <link rel="self" href="https://einhq.eu/blog/feed.xml"/>
+  <id>https://einhq.eu/blog/</id>
+  <updated>2026-12-01T00:00:00Z</updated>
+  <author><name>The EiN team</name></author>
+  <entry>
+    <title>EiN&apos;s core: nodes, the VFS, the shell and pipelines</title>
+    <link href="https://einhq.eu/blog/meet-ein/"/>
+    <id>https://einhq.eu/blog/meet-ein/</id>
+    <published>2026-12-01T00:00:00Z</published>
+    <updated>2026-12-01T00:00:00Z</updated>
+    <summary>EiN is a self-hosted platform for a household. It is one process, written in TypeScript on Deno, with PostgreSQL beside it. It is loosely modelled on a Unix system.</summary>
+  </entry>
+</feed>

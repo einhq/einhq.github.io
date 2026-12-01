@@ -535,13 +535,13 @@ way in principle, but it is a module's work; see [Writing a module](../develop/m
 The same files hold what the maps offer: their **styles** under `"styles"` and their **layers**
 under `"layers"`, the ones listed under **Map style and layers** on the
 [Map page](../archive/places.md#choose-the-style-and-the-layers). They change by id like any entry.
-This starts [Västtrafik's vehicles](../vasttrafik/index.md#on-a-map) on and the sea marks off on
-your Map page until you choose otherwise, and hides the dark map:
+This starts the tracks and the sea marks off on your Map page until you choose otherwise, and hides
+the dark map:
 
 ```json
 {
   "layers": [
-    { "id": "vasttrafik.vehicles", "on": true },
+    { "id": "archive.tracks", "on": false },
     { "id": "ui.seamarks", "on": false }
   ],
   "hide": ["ui.dark-map"]

@@ -43,6 +43,7 @@
         <a class="ch-screenshots" href="../../#screenshots">Screenshots</a>
         <a class="ch-start" href="../../#start">Getting started</a>
         <a class="ch-docs" href="../../docs/" aria-current="true">Docs</a>
+        <a class="ch-blog" href="../../blog/">Blog</a>
       </nav>
       <a class="bar-source" href="https://github.com/einhq">
         <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false">
@@ -79,7 +80,6 @@
 <section><h2>Recipes</h2><ul><li><a href="../recipes/index.html">Recipes</a></li><li><a href="../recipes/commands.html">Recipes commands</a></li></ul></section>
 <section><h2>Documents</h2><ul><li><a href="../documents/index.html">Documents</a></li><li><a href="../documents/commands.html">Documents commands</a></li></ul></section>
 <section><h2>Dashboards</h2><ul><li><a href="../dashboard/index.html">Dashboards</a></li><li><a href="../dashboard/screens.html">Show a dashboard on a screen</a></li><li><a href="../dashboard/commands.html">Dashboards commands</a></li></ul></section>
-<section><h2>Västtrafik</h2><ul><li><a href="../vasttrafik/index.html">Västtrafik</a></li><li><a href="../vasttrafik/commands.html">Västtrafik commands</a></li></ul></section>
 <section><h2>Games</h2><ul><li><a href="../games/index.html">Games</a></li><li><a href="../games/commands.html">Games commands</a></li></ul></section>
 <section><h2>Devices</h2><ul><li><a href="../devices/index.html">Devices</a></li><li><a href="../devices/commands.html">Devices commands</a></li></ul></section>
 <section><h2>Automation</h2><ul><li><a href="../automation/index.html">Automation</a></li><li><a href="../automation/automations.html">Automations</a></li><li><a href="../automation/virtual-devices.html">Virtual devices</a></li><li><a href="../automation/commands.html">Automation commands</a></li></ul></section>
@@ -585,8 +585,8 @@ are left out until they are filed.</li>
 <li><strong>Locations</strong> that have a place, as pins.</li>
 <li><strong>Tracks</strong>, the routes of the devices&#39; <a href="tracks.html">tracks</a>.</li>
 </ul>
-<p><strong>Sea marks</strong>, OpenSeaMap&#39;s buoys, lights and beacons, are on too. Other modules add layers of
-their own, such as <a href="../vasttrafik/index.html#on-a-map">Västtrafik&#39;s vehicles</a>, which start off.</p>
+<p><strong>Sea marks</strong>, OpenSeaMap&#39;s buoys, lights and beacons, are on too. Other modules can add layers of
+their own, which may start off.</p>
 <p>Opened from the sidebar, the map starts where <strong>Where maps open</strong> says, whatever your pictures show:
 over London unless an administrator chose another place under <strong>Settings → System → Maps</strong>, or you
 chose your own under <strong>Preferences</strong> (see <a href="../guide/profile.html#where-maps-open">Your profile</a>).
@@ -691,8 +691,8 @@ the map:</p>
 </tr>
 </tbody></table>
 </div>
-<p>A module can add layers, such as <a href="../vasttrafik/index.html#on-a-map">Västtrafik&#39;s vehicles</a>. A layer
-that draws nothing at the moment says why under its switch, such as &quot;Zoom in to see the vehicles.&quot;</p>
+<p>A module can add layers of its own. A layer that draws nothing at the moment says why under its
+switch, such as that the map must be zoomed in further.</p>
 <p>EiN keeps what you choose as your own: the Map page opens with the same style and layers the next
 time, in any browser you sign in on. The style is also what every other map opens in for you, such
 as the one in the viewer&#39;s details, unless that map has a style of its own. Both are the settings
@@ -758,7 +758,7 @@ reload keeps it. These parts of the address are the map&#39;s:</p>
 </tbody></table>
 </div>
 <p>The layers&#39; ids are <code>archive.media</code>, <code>archive.locations</code>, <code>archive.tracks</code> and <code>ui.seamarks</code>, and a
-module&#39;s own, such as <code>vasttrafik.vehicles</code>. For example,
+module&#39;s own start with the module&#39;s name. For example,
 <code>/map?c=50.244,-5.027&amp;z=14&amp;layers=archive.media&amp;from=1968&amp;to=1975</code> shows the pictures taken around
 the cottage at Malpas from 1968 to 1975, and nothing else. Every address of the Web UI is listed on
 <a href="../reference/routes.html">Addresses in the Web UI</a>.</p>

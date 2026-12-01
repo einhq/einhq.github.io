@@ -3,6 +3,7 @@
   "specifiers": {
     "jsr:@std/cli@^1.0.24": "1.0.32",
     "jsr:@std/cli@^1.0.32": "1.0.32",
+    "jsr:@std/encoding@1": "1.0.11",
     "jsr:@std/encoding@^1.0.11": "1.0.11",
     "jsr:@std/fmt@^1.0.10": "1.0.10",
     "jsr:@std/fs@^1.0.24": "1.0.24",
@@ -42,7 +43,7 @@
       "integrity": "4f1575226ca7c0df1df38b26d50265fed30869b2a63ab867edc5b92492150c8c",
       "dependencies": [
         "jsr:@std/cli@^1.0.32",
-        "jsr:@std/encoding",
+        "jsr:@std/encoding@^1.0.11",
         "jsr:@std/fmt",
         "jsr:@std/fs",
         "jsr:@std/html",
@@ -94,6 +95,8 @@
   "workspace": {
     "dependencies": [
       "jsr:@std/cli@^1.0.24",
+      "jsr:@std/encoding@1",
+      "jsr:@std/http@1",
       "jsr:@std/path@^1.1.2",
       "npm:highlight.js@^11.11.1",
       "npm:marked@^18.2.1",

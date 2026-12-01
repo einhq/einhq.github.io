@@ -2,7 +2,7 @@
 
 # Commands
 
-Every command an EiN with all its modules has: 511 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
+Every command an EiN with all its modules has: 504 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
 
 ## Reading an entry
 
@@ -613,17 +613,3 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [todo-mine](../todo/commands.md#todo-mine) | List what is left for you to do: items not done given to you on any list, and your own lists' items not done given to nobody, soonest due first, each with its column; with --done the done ones too. |
 | [todo-move](../todo/commands.md#todo-move) | Move a todo item to another column of its list's board, at its end, or put it just before or just after another item, numbering that column's items in their new order. Into done/ it is marked done, out of it not done. |
 | [todo-set](../todo/commands.md#todo-set) | Change a todo item's title, its description, the day it is due, or who is to do it. |
-
-## Västtrafik
-
-[All 7 in full](../vasttrafik/commands.md).
-
-| Command | What it does |
-| --- | --- |
-| [vt-departures](../vasttrafik/commands.md#vt-departures) | Show the next departures from Västtrafik stops, at the time Västtrafik now expects each, asked of Västtrafik anew once the copy is as old as its setting says, 20 seconds unless set. |
-| [vt-disruptions](../vasttrafik/commands.md#vt-disruptions) | List Västtrafik's disruptions in effect at stops or on lines — moved platforms, diversions, lines not running — the worst first, from a copy asked of Västtrafik anew once it is as old as its setting says, five minutes unless set. |
-| [vt-lines](../vasttrafik/commands.md#vt-lines) | List the lines that leave Västtrafik stops within twelve hours, with their directions, and the platforms they leave from. |
-| [vt-positions](../vasttrafik/commands.md#vt-positions) | Show where Västtrafik's vehicles are now, around stops or in a box, asked of Västtrafik anew once the copy is as old as its setting says, 5 seconds unless set. |
-| [vt-status](../vasttrafik/commands.md#vt-status) | Check that Västtrafik takes the key and that the application subscribes to each API the Västtrafik commands use, asking each anew. |
-| [vt-stops](../vasttrafik/commands.md#vt-stops) | List Västtrafik's stop areas, every one or those whose name has the words given, from a copy refreshed each day. |
-| [vt-tracks](../vasttrafik/commands.md#vt-tracks) | Show where the lines through a box, around stops or given, run, each line and direction as one of its journeys runs, clipped to the box: the lines with a vehicle in it now, and those whose path crosses it with a vehicle seen within the day; each path kept a day. |

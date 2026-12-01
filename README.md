@@ -13,8 +13,9 @@ It is the GitHub Pages site of the [einhq](https://github.com/einhq) organisatio
 <https://einhq.eu> (`CNAME`).
 
 It is static: what is in the repository is what is served. The documentation under `docs/`, at
-<https://einhq.eu/docs/>, is written in Markdown and its HTML is made from it with `make docs` and
-committed beside it ([The documentation](#the-documentation)).
+<https://einhq.eu/docs/>, and the blog under `blog/`, at <https://einhq.eu/blog/>, are written in
+Markdown and their HTML is made from it with `make docs` and committed beside it
+([The documentation](#the-documentation), [The blog](#the-blog)).
 
 ```
 index.html          the page
@@ -24,18 +25,24 @@ assets/page.js      what every page has: the top bar, its links and a phone's me
 assets/hat-tiling.js  the einstein hat and a patch of its tiling, as EiN's Web UI lays them
 assets/docs.css     the documentation's pages, over site.css
 assets/docs.js      the documentation's search, its pages' drawer on a phone, the code blocks' copy buttons
+assets/blog.css     the blog's pages, over site.css and docs.css, light unless the reader turns them dark
+assets/blog.js      the blog's pages: docs.js, the hats behind a page's header, and the bar's light and dark button
 docs/               the documentation: Markdown, and the HTML and search.json made from it
 docs/diagrams/      the documentation's diagrams, SVG
 docs/SUMMARY.md     the documentation's pages, in the order of its sidebar
+blog/<slug>/        a post: its Markdown in index.md, its pictures and clips, and the HTML made from it
 assets/shots/       screenshots of the demo instance, 1x and 2x WebP, and thumbs/ for the gallery
 assets/nodes/       the faces and the album and camera covers the hero's tiles show, and their names (manifest.json)
-assets/fonts/       Familjen Grotesk, Fragment Mono and Mochiy Pop One (the wordmark's and the headings'), served from here
+assets/fonts/       Familjen Grotesk, Fragment Mono, Mochiy Pop One (the wordmark's and the headings') and Source Serif 4 (running text), served from here
 assets/og.jpg       the link preview: the page's own hero at 1200 × 630, screenshotted from `make serve`
 assets/icon-180.png the home-screen icon, the mark rendered from assets/favicon.svg
 install.sh          what the page's install command fetches: it checks the machine, then fetches ein/deploy into ~/ein and runs its setup.sh
 ATTRIBUTION.md      who took each real photo in the demo, and under which licence: the demo archive's own, copied
 tools/capture.ts    takes the screenshots and the node pictures from a running demo instance
+tools/markdown.ts   the Markdown the documentation and the blog are written in, to HTML, and the top bar of their pages
 tools/docs.ts       makes the documentation's HTML pages and search index from its Markdown, and checks its links
+tools/blog.ts       makes the blog's posts, its page and its feed (blog/feed.xml) from the posts' Markdown, and checks them
+tools/cards.ts      draws each post's link card from tools/card.html, in a browser (tools/card.ts: what both share)
 tools/reference.ts  writes the reference pages (commands, settings, environment, node types) from a running EiN
 ```
 
@@ -85,7 +92,71 @@ It keeps what describes EiN (a setting's default, never its value there), and fo
 pre-commit hook checks them, so a changed command changes only its own lines. Run it when a command,
 a setting, a variable or a node type changes, and commit what it writes; never edit those pages by hand.
 
-## Taking the screenshots again
+## The blog
+
+The blog, at <https://einhq.eu/blog/>, holds guides to setting up and using EiN, with screenshots and
+clips, and notes on how it is made. Every post is signed **The EiN team**, never by a person.
+
+A post is a folder `blog/<slug>/`, its slug lowercase words joined by `-`, which is its address
+(`einhq.eu/blog/<slug>/`). Its Markdown is in `index.md`, written as the documentation's is
+(links to the `.md` files, callouts, `<kbd>`), and opens on front matter:
+
+```markdown
+---
+date: 2026-12-01
+summary: 'What a link to it says, in 200 characters or fewer.'
+cover: cover.webp
+---
+
+# The post's title
+
+The first paragraph.
+```
+
+`summary`, optional, is what a link to the post says in a chat or a feed, and its card on the blog's
+page; quote it when it holds a colon. Without it, the opening sentences of the first paragraph stand
+in. `cover`, optional, is the picture of its card on the blog's page.
+
+A link to a post shows its **link card**, `card.jpg` beside its Markdown: 1200 × 630, its title over the
+site's hats, drawn from `tools/card.html` by `make docs` in Playwright's chromium
+(`npx playwright install chromium`) whenever it is missing or the title, the date or the template has
+changed. The page names it for Open Graph, which Facebook, WhatsApp, LinkedIn, Slack, Signal and the
+rest read, and for X's large card, with its size, its date and the summary. `make check` fails on a
+card drawn for another title or date. Once a post is live, Facebook's Sharing Debugger and LinkedIn's
+Post Inspector show what they read, and fetch it again after a change. Pictures, animations (an
+animated WebP or GIF) and clips go in the post's folder beside `index.md`, and the Markdown shows them
+as images: `![What it shows](upload.webp "Caption")`. A picture with a `@2x` file beside it is shown
+sharp on a dense screen, as a screenshot is. An `.mp4` or `.webm` plays in place with its controls,
+and one named `*.loop.mp4` plays by itself, silent and over and over, as an animation does, at a
+fraction of a GIF's size. The site's own screenshots can be shown too, as `../../assets/shots/<id>.webp`.
+Pictures follow the documentation's rule: the demo archive's invented family, never real people.
+
+A post can draw and animate figures of its own, as an interactive diagram: its Markdown holds their
+HTML (`<figure class="demo" id="tree"></figure>`), and a `post.js` beside `index.md` is loaded by its
+page as a module, with what it imports from beside it (`import … from './x.js'`), and a `post.css`
+as styles. A figure takes its colours from the page's variables
+(`--text`, `--muted`, `--line`, `--accent`, the node types' `--album` and the rest), so it reads on
+the blog's light page and its dark one, and it shows something useful before its script runs or
+where it does not. On a forge the Markdown shows such a figure as nothing; the preview of drafts
+shows it as einhq.eu will.
+
+The blog's pages are light, with a button in the bar that turns them dark, as the rest of the site
+is; the reader's choice is kept for every post.
+
+`make docs` writes each post's `index.html`, the blog's page `blog/index.html`, listing the posts
+newest first, and `blog/feed.xml`; commit them with the Markdown. It fails on a broken link or a
+missing picture, and on a file in a post's folder that the post never shows, so nothing leaves
+with a post but what it shows. The top bar links the blog once there is a post: `make docs` puts the
+link in the documentation's pages, and `index.html`'s own (`<a class="ch-blog" href="blog/">Blog</a>`)
+is checked to be there then, and only then.
+
+### Nothing is published before it is approved
+
+A post is drafted on a branch, never on `main`: `blog/<slug>`, with a pull request into `main` on
+Forgejo. The person who approves posts reads it there, or as einhq.eu will show it in the preview of
+drafts, asks for changes in the pull request, and approves it by merging it. A change under `blog/`
+that reaches `main` any other way holds the site's next publish to GitHub until a person approves
+it; the way of working (`wow`) has the preview and that check.
 
 The screenshots come from an EiN instance holding the demo archive: an invented family, so nothing
 on the page is a real person's. With Playwright's chromium installed (`npx playwright install chromium`):
@@ -121,7 +192,7 @@ also type-checks the capture tool.
 
 - The page, its scripts and styles: MIT (`LICENSE`).
 - The hat tiling comes from ein/core, whose author gives it to this site under MIT; core builds it as isohedral/hatviz (BSD-3-Clause) does.
-- Familjen Grotesk, Fragment Mono and Mochiy Pop One (the wordmark, as EiN's Web UI draws it, and the headings): SIL Open Font License 1.1 (`assets/fonts/OFL-*.txt`).
+- Familjen Grotesk, Fragment Mono, Mochiy Pop One (the wordmark, as EiN's Web UI draws it, and the headings) and Source Serif 4 (running text): SIL Open Font License 1.1 (`assets/fonts/OFL-*.txt`).
 - The screenshots and node pictures show the demo archive. Its story and generated media are CC0;
   the real photos in it keep their own licences, credited one by one in `ATTRIBUTION.md`. Map data
   © OpenStreetMap contributors.

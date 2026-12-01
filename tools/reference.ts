@@ -84,7 +84,6 @@ const MODULES: Record<string, string> = {
   media: 'Media',
   recipes: 'Recipes',
   todo: 'Todo',
-  vasttrafik: 'Västtrafik',
 };
 
 const leftOut = new Set<string>();

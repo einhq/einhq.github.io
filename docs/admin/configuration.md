@@ -31,7 +31,6 @@ The **System** tab of Settings starts with **Set up**: pages that each set up on
 | **Media service**     | The [media service](../ems/index.md)   | Where the media service answers, its key, and how much of the graphics card its models may hold                                                                         |
 | **Transcription**     | The [media service](../ems/index.md)   | The language spoken in recordings or that it is detected, the pause that ends a line, word or line timings, and whether recordings are transcribed again after a change |
 | **Processing**        | [Media](../media/index.md)             | How much media work runs at once, as a level: **Standard**, **More** or **Full** for the machine's cores                                                                |
-| **Västtrafik**        | [Västtrafik](../vasttrafik/index.md)   | The key to Västtrafik's open API, and how often it is asked for departures, vehicles and disruptions                                                                    |
 | **Module sources**    | EiN                                    | Where published modules are looked for, one organisation to a row, and the tokens for private ones                                                                      |
 
 A module that is installed adds its own pages there, and they are also on its **Set up** tab under **Settings → Modules**.

@@ -1,0 +1,94 @@
+<!doctype html>
+<!--
+  A blog post's link card, the picture a link to it shows in a chat or a feed: 1200 × 630, the
+  post's title over the site's hats. tools/cards.ts opens it as card.html?title=…&date=… from the
+  site's root and saves what it draws as the post's card.jpg.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="../assets/site.css">
+    <style>
+    html,
+    body {
+      width: 1200px;
+      height: 630px;
+      margin: 0;
+      overflow: hidden;
+      background: #12151c;
+    }
+    .c-band {
+      position: absolute;
+      inset: 0;
+      -webkit-mask-image: linear-gradient(to bottom, #000 30%, rgb(0 0 0 / 0.35));
+      mask-image: linear-gradient(to bottom, #000 30%, rgb(0 0 0 / 0.35));
+    }
+    .c-band svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .c-card {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 64px 80px 60px;
+      color: #eceff4;
+    }
+    .c-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--display);
+      font-size: 34px;
+    }
+    .c-brand img {
+      width: 44px;
+      height: 44px;
+    }
+    .c-brand span {
+      color: var(--track);
+      font-family: var(--sans);
+      font-size: 26px;
+      font-weight: 600;
+    }
+    h1 {
+      margin: auto 0 0;
+      font-size: 68px;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      text-shadow: 0 2px 18px rgb(0 0 0 / 0.6);
+    }
+    .c-foot {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+      color: #a2abbb;
+      font-family: var(--sans);
+      font-size: 24px;
+    }
+    </style>
+  </head>
+  <body>
+    <div class="c-band" data-band="mixed" aria-hidden="true"></div>
+    <div class="c-card">
+      <p class="c-brand"><img src="../assets/favicon.svg" alt="">EiN <span>Blog</span></p>
+      <h1 id="title"></h1>
+      <p class="c-foot"><span id="byline"></span><span>einhq.eu/blog</span></p>
+    </div>
+    <script type="module">
+    import { layBand } from '../assets/page.js';
+
+    const params = new URLSearchParams(location.search);
+    const date = params.get('date') ?? '';
+    document.getElementById('title').textContent = params.get('title') ?? '';
+    document.getElementById('byline').textContent = `The EiN team · ${
+      new Date(`${date}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+    }`;
+    await document.fonts.ready;
+    layBand(document.querySelector('.c-band'), 4);
+    document.body.dataset.ready = '';
+    </script>
+  </body>
+</html>

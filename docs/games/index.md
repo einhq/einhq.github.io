@@ -47,6 +47,11 @@ the games put on EiN last first. On a phone, both are in the menu of the button 
 box. The free downloads are always in order of their names. **Games** at the top
 of a game's page goes back to the cards as you left them, filtered and in the order you chose.
 
+Above the cards, **Playing now** lists the servers of games that run here, of every game module,
+while there are any: a row each with the game's picture and title, whose server it is and how it is
+played, such as "anna's server · arena3 · deathmatch · 1/4 playing". A row opens the game's page with
+that server's **Join** first at the foot of its frame (see [Play together](#play-together)).
+
 Under **Free downloads** are the games a game module offers but that are not here yet, such as a
 free demo or a game whose makers gave it away, each with what it is. Only an administrator downloads
 one, since it comes from the internet: **Download** on its card, where an installed game's picture
@@ -72,8 +77,9 @@ renamed. The guest has no favourites, and sees no hearts.
 
 Choose a game's card. Its page has the game's picture and title in the header, at its foot, with
 **Games ›** above the title to go back, and its buttons at the bottom right. Under the title are what
-the game is, for a game its module knows, and how it is played: its keys, what a click does now, and
-that <kbd>F11</kbd> toggles fullscreen. Below
+the game is, for a game its module knows, and how it is played: its keys, what a click does now,
+that <kbd>F8</kbd> takes a screenshot when you are signed in, and that <kbd>F11</kbd> toggles
+fullscreen. Below
 is the game's frame, its cover whole and dimmed behind the play button, at the game's shape,
 until the game runs and again after it ends. Choose the play button to start it: a spinner stands
 over the cover until the game draws its first picture, with what the game says it is doing under
@@ -94,7 +100,8 @@ takes longest, as the browser keeps what the game read for the next.
   computer with a mouse, a wide enough header then shows it on a dark panel at its top right, above the
   buttons, with your
   key on each of its buttons, and beside it a row for each of the game's other keys, ending with
-  <kbd>F11</kbd> **Fullscreen**, which you can click as the fullscreen button. The line under the title then
+  <kbd>F8</kbd> **Screenshot**, when you are signed in, and <kbd>F11</kbd> **Fullscreen**, which
+  you can click as the screenshot and fullscreen buttons. The line under the title then
   leaves the keys to the panel. **Keys** under **⋮** in the header shows the controller in a dialog,
   also where the header is too narrow for the panel: click a button on it, then press the key you
   want for it, or <kbd>Escape</kbd> to keep the one it has. A button that had that key takes the old
@@ -200,6 +207,18 @@ ever loaded into the game it was made in, or into an expansion of that game, whi
 folder. A game module may keep your settings once for all its games, in `~/.games/rover` itself, so your key bindings are the same whichever of its games you play.
 Without an account nothing is kept beyond the page.
 
+### Screenshots
+
+When you are signed in, <kbd>F8</kbd> while the game has the keyboard, or **Take screenshot**
+under **⋮** in the header, saves what is on the screen as a picture in your home, in a folder of
+each game's: `~/.games/.screenshots/rover/classic` for the game `classic` of a game module named
+`rover`. The file is named by when you took it, such as `2026-12-01_14-03-22.png`, with `_2` and
+so on added for more taken in the same second, and the game goes on running. The picture is the frame as the game draws it, at its own size, without the page
+around it.
+
+<kbd>F8</kbd> is the page's then, not the game's: in Doom and Duke Nukem 3D, where it turns the
+game's messages on and off, it takes a screenshot instead.
+
 ### Use a frame as the game's picture
 
 While a game runs, **Use this frame as cover** under **⋮** in the header takes what is on the screen
@@ -294,16 +313,31 @@ Two things make a link work for someone outside your home:
 
 ## Play together
 
-A game that can be played together, one whose module plays together and that has maps, has a button
-in its header for those signed in: **Start server**.
+A game that can be played together, one whose module plays together and that has maps, has
+**Multiplayer** in its header, with the number of its servers that run beside it. Its menu has:
+
+- **Start a server…**, for those signed in.
+- Each server of the game that runs: "Join anna's server", with its map, how it is played and who
+  plays under it. Choosing one starts the game on it, or moves you to it from the game you play; the
+  one you play on is marked **Playing on anna's server**. A server still starting says so.
+- **Stop your server on arena3**, for each server you started, and for an administrator every one
+  (see below).
+
+A game can have several servers at once, of different maps or modes or for different people, and
+each is a game of its own.
 
 ### Start a server here
 
-**Start server** has EiN run the game on the server for others to join. Choose the **Map**, how it
+**Start a server…** has EiN run the game on the server for others to join, beside any servers of it
+that run already. Choose the **Map**, how it
 is played, such as **Deathmatch** or **Cooperative**, and how many **Players** it has room for, each
 asked only when there is a choice: a game with one map, or for two players, asks none of them.
 Then **Start server**. It takes a moment to start; you need to be
 signed in.
+
+You may run three servers at once, of one game or of several, and EiN runs eight at once in all, for
+everyone: **Start a server…** says so when you have three, and a server past eight is refused with
+why. Stop one to start another.
 
 A game whose module has bots for it also has **Bots**, players the computer plays, off at first, in a
 mode they play: a module may have them for some of its games and modes only. Turned on, it asks their
@@ -318,18 +352,20 @@ of them only, or have them for some of its games only. When a match ends, the ga
 scores and goes on to the next, as the game itself does.
 
 While it runs, a button at the foot of the game's frame says whose server it is and who plays:
-"Join anna's server", with "arena3 · deathmatch to 20 frags · 1/4 playing" under it. It starts the game on that
+"Join anna's server", with "arena3 · deathmatch to 20 frags · 1/4 playing" under it, one under the
+other for each server that runs, as many as fit the frame and three at most; a line under them says
+how many more there are and opens **Multiplayer**. Each starts the game on its
 server at once, for you, for everyone else here who opens the game's page, and for anyone who
 opened a link to the game. A game that others may watch says how many do: "2/2 playing · 1
 watching", and one with bots says "with bots", who are not counted. Once you are
-in, the game may say more of itself in the line under its title, such as who plays which controller. The play button above it starts the game alone, as at any time; the
-game's own menus find the server from there too (below). A player who reloads the page comes back
+in, the game may say more of itself in the line under its title, such as who plays which controller. The play button above them starts the game alone, as at any time; the
+game's own menus find every server from there too (below). A player who reloads the page comes back
 as the same player.
 
 The server runs until it is stopped:
 
-- **Stop server** in the header stops it, for the one who started it and for an administrator, after
-  asking: everyone in it is dropped.
+- **Stop your server on …** under **Multiplayer** stops it, for the one who started it and for an
+  administrator, after asking: everyone in it is dropped.
 - When nobody has played on it for five minutes, it stops by itself.
 - It stops when the service that runs it stops.
 
@@ -353,7 +389,7 @@ in `/var/lib/games/servers`, a folder for each game, which the game reaches by a
   `games-relay`, runs the game: it runs none of the game itself, and passes each player's moves to
   the others.
 
-When the service is not running, **Start server** says so, and nobody can host its games until an
+When the service is not running, starting a server says so, and nobody can host its games until an
 administrator starts it, on the **Status** page's **Services** tab or in the terminal:
 
 ```bash
@@ -389,7 +425,8 @@ search-game rover                         # find games by title, genre or maker
 star /archive/games/classic               # one of your favourites; -d takes it out
 ```
 
-`games-host` answers the hosted game's id once it runs, and `games-servers` lists each with its
+`games-host` answers the hosted game's id once it runs, and refuses one past the three a person may
+run at once or the eight EiN runs in all. `games-servers` lists each with its
 module, game, map, mode, players and state. `share-link create` makes the same link **Share** does
 ([Visitors and share links](../admin/permissions.md#visitors-and-share-links)): `--page` is the game's
 page and `--sockets` lets its visitors join its servers. Downloading a game, and its game module's own

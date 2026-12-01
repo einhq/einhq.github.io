@@ -1,0 +1,309 @@
+/*
+ * The blog's pages, over site.css and docs.css, whose text, code, callouts and figures they share:
+ * one column, opening on a band of hats in the mixed colours under the bar, with the tracks' cyan
+ * (`--track`) as the accent. Its own page lists the posts as cards, newest first. A post's text is a
+ * little larger than the documentation's.
+ */
+
+.blog {
+  --accent: var(--track);
+  /* The ground the page's header stands on, dark in either page. */
+  --head-ground: #12151c;
+  --top: calc(var(--notice-h) + 60px);
+  padding-top: var(--top);
+}
+.blog .bar {
+  border-bottom-color: var(--line);
+}
+
+/* The hats behind the page's header (blog.js), from the window's top edge, behind the bar, to the
+ * header's foot, whose last `--fade` pixels they fade out in, before the text begins. Before they are
+ * laid, and without script, the dark ground ends in a straight line there. */
+.blog-band {
+  position: absolute;
+  top: calc(-1 * var(--top));
+  bottom: 0;
+  left: 50%;
+  z-index: -1;
+  width: 100vw;
+  margin-left: -50vw;
+  pointer-events: none;
+}
+.blog-band:not([data-laid]) {
+  background: linear-gradient(to bottom, var(--head-ground) calc(100% - var(--fade)), transparent 0);
+}
+.blog-band svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.blog-main {
+  width: min(100% - 2 * var(--gutter), 760px);
+  margin-inline: auto;
+  padding-bottom: 80px;
+}
+.blog-list {
+  width: min(100% - 2 * var(--gutter), 960px);
+}
+.blog-head {
+  --fade: 150px;
+  position: relative;
+  isolation: isolate;
+  padding: clamp(40px, 6vw, 72px) 0 calc(36px + var(--fade));
+}
+.blog-head h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(2rem, 1.3rem + 2.2vw, 2.9rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.blog .crumb a {
+  color: var(--track);
+  text-decoration: none;
+}
+.blog .crumb a:hover {
+  text-decoration: underline;
+}
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: var(--t-small);
+}
+.byline > * + *::before {
+  content: '·';
+  margin-inline: 10px;
+  color: var(--faint);
+}
+.blog .lede {
+  max-width: 60ch;
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+/* A clip plays where it stands, framed as a screenshot is. */
+.clip video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--ink-deep);
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.35);
+}
+
+/* --- the posts, on the blog's own page --- */
+
+.cards {
+  display: grid;
+  gap: 18px;
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.card a {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  gap: 22px;
+  padding: 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--raised);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+.card a:hover {
+  border-color: var(--track);
+}
+.card-cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--ink-deep);
+}
+.card-cover img,
+.card-hats,
+.card-hats svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.card-cover img {
+  object-fit: cover;
+}
+.card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-block: 4px;
+}
+.card time {
+  color: var(--faint);
+  font-size: 0.85rem;
+}
+.card strong {
+  font-family: var(--display);
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.card-summary {
+  color: var(--muted);
+  line-height: 1.55;
+}
+@media (max-width: 640px) {
+  .card a {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
+/* --- reading: a little larger, the links in the blog's accent --- */
+
+.blog .prose {
+  font-size: 1.14rem;
+  line-height: 1.7;
+}
+.blog .prose .demo {
+  font-family: var(--sans);
+}
+.blog .prose a:not(.anchor) {
+  color: var(--accent);
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.blog .prose a:not(.anchor):hover {
+  text-decoration-color: var(--accent);
+}
+
+/* A post's own figures, which its post.js draws and animates: framed as a screenshot is. */
+.blog .demo {
+  margin: 2em 0;
+  padding: 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--raised);
+}
+
+/* --- light and dark ---
+ *
+ * The blog reads dark on dark like the rest of the site only when its reader chooses it with the
+ * bar's button (blog.js), which the page's head sets as `data-theme` on <html> before it is drawn.
+ * Light is the default: a page read without script is light too. Then only the text is light: the
+ * bar, the page's header with its hats and the code blocks keep the site's dark colours, and the
+ * header's dark ground ends under the title along the outlines of its hats (blog.js), which fade out
+ * over the light page. The colours of node types are
+ * darkened where they stand as text on the light ground.
+ */
+
+html:not([data-theme='dark']):has(body.blog) {
+  color-scheme: light;
+}
+html:not([data-theme='dark']) body.blog {
+  --ink: #fbfaf7;
+  --ink-deep: #f2f0eb;
+  --raised: #ffffff;
+  --line: rgb(22 26 34 / 0.1);
+  --line-strong: rgb(22 26 34 / 0.18);
+  --text: #191d25;
+  --muted: #4b5262;
+  --faint: #6d7484;
+  --person: #ae3ec9;
+  --album: #1971c2;
+  --place: #099268;
+  --track: #0b7a8c;
+  --camera: #2b8a3e;
+  --device: #d9480f;
+  --label: #c2255c;
+  --media: #4263eb;
+  --system: #5c940d;
+  --docs: #6741d9;
+}
+/* What stays dark: the site's own colours again. */
+html:not([data-theme='dark']) .blog :is(.bar, .blog-head, .code) {
+  --ink: #12151c;
+  --ink-deep: #0d1015;
+  --raised: #1a1e27;
+  --line: rgb(255 255 255 / 0.09);
+  --line-strong: rgb(255 255 255 / 0.16);
+  --text: #eceff4;
+  --muted: #a2abbb;
+  --faint: #7d8697;
+  --person: #da77f2;
+  --album: #339af0;
+  --place: #38d9a9;
+  --track: #22b8cf;
+  --camera: #51cf66;
+  --device: #ffa94d;
+  --label: #f06595;
+  --media: #748ffc;
+  --system: #a9e34b;
+  --docs: #b197fc;
+  color: var(--text);
+}
+/* The bar lies over the light page once it is scrolled: a little more of its dark ground. */
+html:not([data-theme='dark']) .blog .bar {
+  background-color: rgb(18 21 28 / 0.96);
+}
+html:not([data-theme='dark']) .blog .prose {
+  color: #262b34;
+}
+html:not([data-theme='dark']) .blog .notice {
+  background: #ffa94d;
+  color: #12151c;
+}
+html:not([data-theme='dark']) .blog .notice strong {
+  background: #12151c;
+  color: #ffa94d;
+}
+html:not([data-theme='dark']) .blog .prose :not(pre) > code {
+  background: rgb(22 26 34 / 0.05);
+  color: #191d25;
+}
+html:not([data-theme='dark']) .blog :is(.shot img, .clip video) {
+  box-shadow: 0 14px 32px rgb(22 26 34 / 0.16);
+}
+
+/* The bar's button that turns the blog light or dark: a moon on the light page, a sun on the dark. */
+.bar-theme {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-inline-start: -14px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+.bar-theme:hover {
+  border-color: var(--accent);
+}
+.bar-theme svg {
+  width: 18px;
+  height: 18px;
+}
+html:not([data-theme='dark']) .bar-theme .sun,
+html[data-theme='dark'] .bar-theme .moon {
+  display: none;
+}
+@media (max-width: 780px) {
+  .bar-theme {
+    margin-inline-start: auto;
+  }
+  .bar-theme + .bar-source {
+    margin-inline-start: 0;
+  }
+}

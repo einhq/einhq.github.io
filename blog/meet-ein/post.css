@@ -1,0 +1,335 @@
+/* The post's figures (post.js), in the page's colours, light or dark. */
+
+.demo-fallback {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.demo-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.demo-body button,
+.demo-body input,
+.demo-body textarea {
+  font: inherit;
+}
+.demo-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.demo-row > span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.demo-body input,
+.demo-body textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.92rem;
+  resize: vertical;
+}
+.demo-body :is(input, textarea):focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.chips,
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chips button,
+.tabs button {
+  max-width: 100%;
+  overflow: hidden;
+  padding: 4px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.chips button:hover,
+.tabs button:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.tabs button {
+  padding: 6px 14px;
+  font-size: 0.85rem;
+}
+.tabs button[aria-selected='true'] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--text);
+}
+
+/* On a narrow screen a drawing keeps a size its labels read at, and scrolls sideways. */
+.figure-scroll {
+  overflow-x: auto;
+}
+@media (max-width: 640px) {
+  .figure-scroll svg {
+    width: 560px;
+  }
+}
+
+/* --- #mounts and #types: the stores and node types, each in its colour --- */
+
+.store-tag {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--c) 16%, transparent);
+  color: var(--c);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+.store-says {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* --- #types --- */
+
+.types-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.types-svg .actor {
+  fill: var(--raised);
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+}
+.types-svg .node {
+  fill: color-mix(in srgb, var(--text) 3%, transparent);
+  stroke-width: 2;
+}
+.types-svg .wire {
+  stroke: var(--line-strong);
+  stroke-dasharray: 3 5;
+}
+.types-svg .label {
+  fill: var(--muted);
+  font-family: var(--mono);
+  font-size: 13px;
+  text-anchor: middle;
+}
+.types-svg .label.strong {
+  fill: var(--text);
+  font-size: 15px;
+}
+.types-svg .label.start {
+  text-anchor: start;
+}
+/* On a narrow screen the drawing is scaled down whole, so that the writer and the readers stay in
+ * view, and its labels are drawn larger to stay readable. */
+@media (max-width: 640px) {
+  .types-svg .label {
+    font-size: 22px;
+  }
+  .types-svg .label.strong {
+    font-size: 24px;
+  }
+}
+
+/* --- #parse --- */
+
+.ast {
+  max-height: 420px;
+  overflow: auto;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+.ast summary,
+.ast-leaf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+.ast summary {
+  cursor: pointer;
+}
+.ast-kids {
+  margin-left: 7px;
+  padding-left: 14px;
+  border-left: 1px solid var(--line-strong);
+}
+.ast-key {
+  color: var(--faint);
+}
+.ast-type {
+  color: var(--album);
+  font-weight: 600;
+}
+.ast code {
+  color: var(--place);
+}
+.ast-error {
+  margin: 0;
+  color: var(--label);
+}
+
+/* --- #change --- */
+
+.change-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.change-svg .part {
+  cursor: pointer;
+}
+.change-svg .part:hover .box {
+  stroke: var(--c);
+}
+.change-svg .part:focus-visible {
+  outline: none;
+}
+.change-svg .part:focus-visible .box {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+.change-svg .box {
+  fill: var(--raised);
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+  transition: stroke 0.2s, fill 0.2s;
+}
+.change-svg .on .box {
+  fill: color-mix(in srgb, var(--c) 14%, var(--raised));
+  stroke: var(--c);
+}
+.change-svg .done .box {
+  stroke: color-mix(in srgb, var(--c) 55%, var(--line-strong));
+}
+.change-svg text {
+  fill: var(--text);
+  font-family: var(--sans);
+  font-size: 14px;
+  text-anchor: middle;
+}
+.change-svg text.sub {
+  fill: var(--muted);
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+.change-svg .arrow {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+}
+.change-svg .arrow.lit {
+  stroke: var(--accent);
+}
+.change-step {
+  min-height: 3.4em;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.change-step strong {
+  color: var(--text);
+}
+
+/* --- #mounts: the walk --- */
+
+.walk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--mono);
+  font-size: 0.95rem;
+}
+.walk .seg {
+  max-width: 100%;
+  padding: 3px 8px;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  color: var(--faint);
+  transition: background-color 0.25s, border-color 0.25s, color 0.25s;
+}
+.walk .seg.lit,
+.walk .seg.root {
+  border-color: var(--c, var(--line-strong));
+  background: color-mix(in srgb, var(--c, transparent) 15%, transparent);
+  color: var(--text);
+}
+.walk .sep {
+  color: var(--faint);
+}
+.walk-steps {
+  min-height: 9em;
+  margin: 0;
+  padding-left: 1.4em;
+  color: var(--muted);
+  font-size: 0.93rem;
+  line-height: 1.7;
+}
+.walk-steps code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+}
+.walk-steps li {
+  animation: walk-in 0.3s ease-out;
+}
+@keyframes walk-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .walk-steps li {
+    animation: none;
+  }
+}
+.change-step code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+}
+
+.chips button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.step-numbers {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-left: 6px;
+}
+.chips .step-number {
+  min-width: 30px;
+  padding: 4px 0;
+  text-align: center;
+}
+.chips .step-number[aria-current] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--text);
+}

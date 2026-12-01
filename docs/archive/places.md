@@ -436,8 +436,8 @@ until you turn them off (see [Choose the style and the layers](#choose-the-style
 - **Locations** that have a place, as pins.
 - **Tracks**, the routes of the devices' [tracks](tracks.md).
 
-**Sea marks**, OpenSeaMap's buoys, lights and beacons, are on too. Other modules add layers of
-their own, such as [Västtrafik's vehicles](../vasttrafik/index.md#on-a-map), which start off.
+**Sea marks**, OpenSeaMap's buoys, lights and beacons, are on too. Other modules can add layers of
+their own, which may start off.
 
 Opened from the sidebar, the map starts where **Where maps open** says, whatever your pictures show:
 over London unless an administrator chose another place under **Settings → System → Maps**, or you
@@ -518,8 +518,8 @@ Under them each layer has a switch, with a line saying what it draws:
 | **Tracks**            | Tracks, and the live ones with their list                                   | on     |
 | **Sea marks**         | OpenSeaMap's buoys, lights and beacons over the style                       | on     |
 
-A module can add layers, such as [Västtrafik's vehicles](../vasttrafik/index.md#on-a-map). A layer
-that draws nothing at the moment says why under its switch, such as "Zoom in to see the vehicles."
+A module can add layers of its own. A layer that draws nothing at the moment says why under its
+switch, such as that the map must be zoomed in further.
 
 EiN keeps what you choose as your own: the Map page opens with the same style and layers the next
 time, in any browser you sign in on. The style is also what every other map opens in for you, such
@@ -571,7 +571,7 @@ reload keeps it. These parts of the address are the map's:
 | `q`, `person`, `location`, `tag` | What the search box holds                                                                               |
 
 The layers' ids are `archive.media`, `archive.locations`, `archive.tracks` and `ui.seamarks`, and a
-module's own, such as `vasttrafik.vehicles`. For example,
+module's own start with the module's name. For example,
 `/map?c=50.244,-5.027&z=14&layers=archive.media&from=1968&to=1975` shows the pictures taken around
 the cottage at Malpas from 1968 to 1975, and nothing else. Every address of the Web UI is listed on
 [Addresses in the Web UI](../reference/routes.md).

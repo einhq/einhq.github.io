@@ -833,7 +833,7 @@ from each entry of its answer, or of the list at the key path `items` when the a
 "items": "endpointList"` lists a chosen device's endpoints. `where` keeps the entries whose fields
 have one of the given values: `"where": { "type": "control" }` lists only its controls. The
 form shows a hundred choices at a time and narrows them as the person types, so a command may list
-thousands, as the Västtrafik module's `vt-stops` does. `dashboard-card-add` checks a card's
+thousands. `dashboard-card-add` checks a card's
 values against its `params` before it puts it on.
 
 The route is drawn with the values in its query, `/cards/todo/list?list=%2Fgroups%2F…&who=true`,
@@ -1178,8 +1178,9 @@ tooltip (`keyName`: `up arrow`, `right Shift`), and `typedCharacter(code, shift)
 it types on a US keyboard, for a game whose fields are typed into.
 
 On a computer with a mouse, a header at least 1100 pixels wide shows the controller at its top right, above its buttons,
-on a dark panel, then the `shortcuts` and the page's own <kbd>F11</kbd> **Fullscreen**, whose row
-is the fullscreen button; the header's fullscreen button and the help line's sentence on
+on a dark panel, then the `shortcuts` and the page's own <kbd>F8</kbd> **Screenshot**, for a
+signed-in player, and <kbd>F11</kbd> **Fullscreen**, whose rows are the screenshot and fullscreen
+buttons; the header's fullscreen button and the help line's sentence on
 <kbd>F11</kbd> are left out then. **Keys** under **⋮** opens the dialog wherever the module draws a
 controller and a keyboard plays. The player's keys are in a file the game keeps ([Saves](#saves)),
 its settings say: `kept` is the files the page has of the game now, read as the page shows the
@@ -1325,7 +1326,10 @@ The page runs the `RunningGame` it answers:
 menu does; the page then shows **Play** again. Every key and button a game took down is let go of
 for it when the frame loses the focus or the game the mouse. Fullscreen, **Escape** and **F11**
 are the game's (the keyboard lock of Chrome and Edge, over HTTPS), and a game played with the mouse keeps it
-until fullscreen is turned off or the game ends.
+until fullscreen is turned off or the game ends. **F8** is never the game's while a
+signed-in player plays: the page takes a screenshot of the frame with it, as with **Take
+screenshot** under **⋮**, into `~/.games/.screenshots/<module>/<game id>`, whichever of `draw`,
+`paint` and `element` the game shows its frames by, so a game module does nothing for it.
 
 ### The engine in a worker
 

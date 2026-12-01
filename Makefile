@@ -2,7 +2,7 @@
 #
 #   make capture URL=http://demo.example:8080   screenshots and node pictures from a demo instance, into build/
 #   make images                                  build/ into the WebP files the page loads, under assets/
-#   make docs                                    the documentation's pages under docs/, from its Markdown
+#   make docs                                    the documentation's pages under docs/ and the blog's under blog/, from their Markdown
 #   make reference SSH='ssh -p 2222 admin@ein'   its reference pages, from a running EiN
 #   make serve                                   the site on http://localhost:4507
 #   make fmt                                     format with deno fmt, as the pre-commit hook checks
@@ -54,7 +54,11 @@ thumbs: ## The gallery's thumbnails under assets/shots/thumbs/, from the shots' 
 	done
 	@du -sh assets/shots/thumbs
 
-docs: ## The documentation's HTML pages and search index under docs/, from its Markdown (docs/SUMMARY.md lists the pages)
+# The blog first: the documentation's top bar links it once it has a post. Its posts' link cards are
+# drawn first, in a browser, when one is missing or stale.
+docs: ## The documentation's HTML pages and search index under docs/, and the blog's pages, feed and link cards under blog/, from their Markdown
+	deno task cards
+	deno task blog
 	deno task docs
 
 # What a running EiN says about itself, over SSH as its administrator, then the pages made from it,
@@ -76,9 +80,10 @@ serve: ## Serve the site on http://localhost:4507
 	deno task serve
 
 fmt: ## Format every file deno fmt knows
-	deno fmt index.html assets/*.css assets/*.js tools/*.ts docs/ README.md deno.jsonc
+	deno fmt index.html assets/*.css assets/*.js tools/*.ts docs/ $(wildcard blog) README.md deno.jsonc
 
-check: ## Check formatting, the tools' types, and that the documentation's pages are what its Markdown makes
-	deno fmt --check index.html assets/*.css assets/*.js tools/*.ts docs/ README.md deno.jsonc
+check: ## Check formatting, the tools' types, and that the documentation's and the blog's pages are what their Markdown makes
+	deno fmt --check index.html assets/*.css assets/*.js tools/*.ts docs/ $(wildcard blog) README.md deno.jsonc
 	deno check tools/*.ts
+	deno task blog --check
 	deno task docs --check
