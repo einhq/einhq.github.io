@@ -180,6 +180,8 @@ Only the terminal in the browser draws pictures. Over SSH, `cat` prints marker l
 
 To a file or a pipe, `cat` writes the picture's, video's or recording's own bytes, as it does a
 text file's: `cat clip.mp4 > copy.mp4` makes a copy, and `cat clip.mp4 | wc -c` counts its bytes.
+A script can tell the same way: `[ -t 1 ]` is true when its output goes to the terminal, and false
+into a file, a pipe or `$(…)`; `[ -t 0 ]` asks it of the input.
 
 ## Edit the command line
 

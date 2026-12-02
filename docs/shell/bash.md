@@ -100,7 +100,7 @@ because the tree is not a disk and the commands are not Linux programs.
 **Every node can hold others.** A file can have children of its own, as a photo in the Archive has
 its EXIF data and the regions of its faces, so `[ -d "$path" ]` is true for every node that exists.
 Test with `[ -e "$path" ]` whether a node is there, and `[ -f "$path" ]` whether it is a file.
-`[ -s "$path" ]` is true only for a file with content. `[ -t 1 ]` is always false.
+`[ -s "$path" ]` is true only for a file with content.
 
 **Plain variables reach commands.** A command or script started from the shell sees all of the
 shell's variables, not only the exported ones. `JSON_OUTPUT=1` on a line of its own therefore
@@ -111,10 +111,6 @@ change only that one.
 `shopt -s globstar`. Aliases work in scripts too, not only where you type (`expand_aliases`). Job
 control is on in scripts as well, so `fg` works there (`set -m`). `shopt -u globstar`,
 `shopt -u expand_aliases` and `set +m` turn them off.
-
-**`ls` in the terminal writes columns into a pipe too.** In the terminal panel and an SSH login,
-`ls` lays names out in columns even when its output goes to another command. Give `-1` when you
-count or loop over names: `ls -1 /archive/albums | wc -l`. `find` always writes one path per line.
 
 **`-h` right after a command's name asks for help.** `du -h` prints `du`'s help instead of sizes;
 write `du -sh`. A value that starts with a minus goes after an equals sign, `--lng=-3.7`; on its
@@ -464,8 +460,6 @@ its path, `~/bin/album-sizes`, or add `export PATH="$HOME/bin:$PATH"` to `~/.bas
 
 **`error: <name>: a #!ts command runs only from a module in /usr/modules`.** A `#!ts` file runs
 only from an installed module. Write the script in bash, or make it part of a module.
-
-**A count from `ls | wc -l` is too small.** `ls` wrote its names in columns. Use `ls -1`.
 
 **Every command answers in JSON.** `JSON_OUTPUT=1` was set on its own line, or in `~/.bashrc`. Run
 `unset JSON_OUTPUT`.

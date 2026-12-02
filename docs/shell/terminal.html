@@ -276,7 +276,9 @@ starts playing.</li>
 <p>Only the terminal in the browser draws pictures. Over SSH, <code>cat</code> prints marker lines starting
 <code>__IMG:</code> instead.</p>
 <p>To a file or a pipe, <code>cat</code> writes the picture&#39;s, video&#39;s or recording&#39;s own bytes, as it does a
-text file&#39;s: <code>cat clip.mp4 &gt; copy.mp4</code> makes a copy, and <code>cat clip.mp4 | wc -c</code> counts its bytes.</p>
+text file&#39;s: <code>cat clip.mp4 &gt; copy.mp4</code> makes a copy, and <code>cat clip.mp4 | wc -c</code> counts its bytes.
+A script can tell the same way: <code>[ -t 1 ]</code> is true when its output goes to the terminal, and false
+into a file, a pipe or <code>$(…)</code>; <code>[ -t 0 ]</code> asks it of the input.</p>
 <h2 id="edit-the-command-line">Edit the command line<a class="anchor" href="#edit-the-command-line" aria-label="Link to this section"></a></h2>
 <p>The line you type is edited with the keys of bash on Linux, in its default (emacs) mode. The ones
 used most:</p>

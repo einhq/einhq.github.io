@@ -224,7 +224,7 @@ because the tree is not a disk and the commands are not Linux programs.</p>
 <p><strong>Every node can hold others.</strong> A file can have children of its own, as a photo in the Archive has
 its EXIF data and the regions of its faces, so <code>[ -d &quot;$path&quot; ]</code> is true for every node that exists.
 Test with <code>[ -e &quot;$path&quot; ]</code> whether a node is there, and <code>[ -f &quot;$path&quot; ]</code> whether it is a file.
-<code>[ -s &quot;$path&quot; ]</code> is true only for a file with content. <code>[ -t 1 ]</code> is always false.</p>
+<code>[ -s &quot;$path&quot; ]</code> is true only for a file with content.</p>
 <p><strong>Plain variables reach commands.</strong> A command or script started from the shell sees all of the
 shell&#39;s variables, not only the exported ones. <code>JSON_OUTPUT=1</code> on a line of its own therefore
 changes every command after it until you <code>unset JSON_OUTPUT</code>. Put it in front of one command to
@@ -233,9 +233,6 @@ change only that one.</p>
 <code>shopt -s globstar</code>. Aliases work in scripts too, not only where you type (<code>expand_aliases</code>). Job
 control is on in scripts as well, so <code>fg</code> works there (<code>set -m</code>). <code>shopt -u globstar</code>,
 <code>shopt -u expand_aliases</code> and <code>set +m</code> turn them off.</p>
-<p><strong><code>ls</code> in the terminal writes columns into a pipe too.</strong> In the terminal panel and an SSH login,
-<code>ls</code> lays names out in columns even when its output goes to another command. Give <code>-1</code> when you
-count or loop over names: <code>ls -1 /archive/albums | wc -l</code>. <code>find</code> always writes one path per line.</p>
 <p><strong><code>-h</code> right after a command&#39;s name asks for help.</strong> <code>du -h</code> prints <code>du</code>&#39;s help instead of sizes;
 write <code>du -sh</code>. A value that starts with a minus goes after an equals sign, <code>--lng=-3.7</code>; on its
 own <code>-3.7</code> would be read as another option.</p>
@@ -622,7 +619,6 @@ its path, <code>~/bin/album-sizes</code>, or add <code>export PATH=&quot;$HOME/b
 <code>chmod 755 &lt;script&gt;</code>, or read it in with <code>source &lt;script&gt;</code>.</p>
 <p><strong><code>error: &lt;name&gt;: a #!ts command runs only from a module in /usr/modules</code>.</strong> A <code>#!ts</code> file runs
 only from an installed module. Write the script in bash, or make it part of a module.</p>
-<p><strong>A count from <code>ls | wc -l</code> is too small.</strong> <code>ls</code> wrote its names in columns. Use <code>ls -1</code>.</p>
 <p><strong>Every command answers in JSON.</strong> <code>JSON_OUTPUT=1</code> was set on its own line, or in <code>~/.bashrc</code>. Run
 <code>unset JSON_OUTPUT</code>.</p>
 <p><strong>An alias or function from <code>~/.bashrc</code> is missing.</strong> It is read when a tab opens: run
