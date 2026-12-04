@@ -120,8 +120,12 @@ The old one is in the desk drawer.</code></pre></div>
 <ul>
 <li>The first heading is the item&#39;s <strong>title</strong>, and what follows it is its <strong>description</strong>.</li>
 <li>The front matter between the <code>---</code> lines says the day it is <strong>due</strong>, who is to do it
-(<code>assignee</code>) and its place on the list (<code>order</code>). All are optional, and an item with none needs
-no front matter at all.</li>
+(<code>assignee</code>) and its place on the list (<code>order</code>); on a list that uses them, also its <code>number</code>,
+its <code>kind</code> and the item it sits under (<code>parent</code>), as
+<a href="#what-a-list-can-turn-on">What a list can turn on</a> explains. All are optional, and an item with
+none needs no front matter at all. Lines the module does not know are kept as they are when it
+changes the file, and handed on in its commands&#39; JSON answers as the item&#39;s <code>fields</code>, for
+another module that keeps something of its own on an item.</li>
 <li>A new item&#39;s file is named for when it was added, such as <code>2026-11-05-140322.md</code>, so the files
 sort in the order they came. Any other name works as well: rename a file, or write a text file of
 your own into the list, and it is an item.</li>
@@ -145,9 +149,80 @@ by its folder&#39;s name, unless the folder has a <code>name</code> attribute, w
 attributes, which moving a column on the page writes, and those without one after them in the
 order the folders were made.</li>
 <li><strong>Done</strong> is the list&#39;s <code>done/</code> folder, always the last column. A new list has one from the start.</li>
+<li>Any other column is under way unless its folder&#39;s <code>stage</code> attribute says otherwise: <code>todo</code> for
+one whose items are not started yet, such as <em>Planned</em>, or <code>done</code> for one whose items are done,
+such as <em>Won&#39;t do</em>. An item moved into a column that is done is marked done, as in Done, and its
+checkbox and the counts say so. The pencil in a column&#39;s heading sets it too.</li>
+<li>A column&#39;s folder keeps whatever other attributes it has; the module reads only <code>name</code>, <code>order</code>
+and <code>stage</code>.</li>
 <li><code>archived/</code> is where done items are put away. It is no column, so they are off the board and out
 of the counts, but they are still files in the list.</li>
 </ul>
+<h2 id="what-a-list-can-turn-on">What a list can turn on<a class="anchor" href="#what-a-list-can-turn-on" aria-label="Link to this section"></a></h2>
+<p>A list can do more than hold things to do, for a project or anything with parts: number its items,
+sort them into kinds, put items under other items, and hold comments. Each is off until someone
+turns it on, so a list that uses none of them, such as the shopping list, looks and works as
+described above. Open the list&#39;s tab, choose <strong>⋮</strong> in the page&#39;s bar and <strong>List settings</strong>.</p>
+<h3 id="numbers">Numbers<a class="anchor" href="#numbers" aria-label="Link to this section"></a></h3>
+<p>Give the list a <strong>Key</strong>, a letter and then up to nine letters or digits, such as <code>GDN</code>. Each item
+added from then on gets the next number, shown as <code>GDN-1</code>, <code>GDN-2</code> on its card and in its dialog,
+and its file is named for it: <code>GDN-12.md</code>, with <code>number: 12</code> in its front matter. Items already on
+the list keep their names and have no number. A number is never given twice, not even when two
+people add at the same moment or an item is deleted: the list keeps one hidden folder for each
+number given out, in <code>.numbers/</code>.</p>
+<p>An item can also be given a number of your choosing, to bring in things that have numbers already,
+such as another tracker&#39;s issues: <code>todo-add &lt;list&gt; &#39;Prune the apple tree&#39; --number 120</code> makes
+<code>GDN-120</code>, unless an item has that number or it was given out before. The numbers given out next
+come after the highest taken so: after <code>GDN-120</code>, the next item added is <code>GDN-121</code>.</p>
+<p>Wherever a command takes an item, its number works as well as its path: <code>todo-item GDN-12</code>, and
+<code>todo-move GDN-12 --before GDN-9</code>. A number alone is looked up among all your lists, so two of your
+lists with the same key need the list&#39;s path in front of it: <code>/groups/garden/todos/Beds/GDN-12</code>. In
+a list&#39;s own folder, <code>todo-item 12</code> does.</p>
+<h3 id="kinds-of-item">Kinds of item<a class="anchor" href="#kinds-of-item" aria-label="Link to this section"></a></h3>
+<p>Under <strong>Kinds of item</strong>, choose <strong>Turn kinds on</strong>. The list starts with two kinds, <strong>Group</strong> and
+<strong>Item</strong>: a Group stands on its own, and an Item sits under a Group or on its own. Change them,
+remove them or add others, and choose <strong>Save</strong>. Each kind has:</p>
+<ul>
+<li>a <strong>Name</strong>, and a <strong>Colour</strong> and an <strong>Icon</strong> (the name of a <a href="https://tabler.io/icons">Tabler icon</a>,
+such as <code>folder</code> or <code>bug</code>) for its label on the cards;</li>
+<li>where it may sit: <strong>Under any item, or none</strong>, <strong>Under no item</strong>, or <strong>Under items of these
+kinds</strong>, picked, with <strong>or on its own</strong> when it may also sit under nothing.</li>
+</ul>
+<p>An item&#39;s kind is its front matter&#39;s <code>kind:</code>. Pick it before the text when you add an item at the
+foot of Todo, or under <strong>Kind</strong> in the item&#39;s dialog. Its label, in its colour, shows on its card.
+The rules are checked when an item is given a kind or put under another item, and a change they do
+not allow is refused with the reason. Changing the kinds afterwards leaves the items as they are,
+even those it no longer allows; renaming a kind leaves the items that say the old name, whose label
+turns grey.</p>
+<h3 id="items-under-items">Items under items<a class="anchor" href="#items-under-items" aria-label="Link to this section"></a></h3>
+<p>An item can sit under another item of the same list: its front matter&#39;s <code>parent:</code> names that item
+by its number, or by its file&#39;s name on a list without numbers. In the item&#39;s dialog, <strong>Under</strong>
+picks it among the items its kind may sit under; on a list without kinds, <strong>Put it under another
+item</strong> shows the choice.</p>
+<ul>
+<li>A card says how many items sit under it and how many of them are done, such as <strong>2/5</strong>, green
+once all are. The item&#39;s dialog lists them under <strong>Under it</strong>: tick one off there, or choose its
+title to open it, and the line under them adds another, of the first kind that may sit there.</li>
+<li>Moving an item to another column moves nothing under it.</li>
+<li>A done item with others under it is archived only together with them, so that nothing on the
+board sits under an item that is not.</li>
+<li>Deleting an item leaves the items under it on the list. They still name it, but sit under
+nothing until they are given another.</li>
+</ul>
+<h3 id="comments">Comments<a class="anchor" href="#comments" aria-label="Link to this section"></a></h3>
+<p><strong>Add a comment</strong> in an item&#39;s dialog opens a box for one, in Markdown with a <strong>Preview</strong>; choose
+<strong>Comment</strong>. The comments are listed oldest first, each with who wrote it, when, and as it reads.
+Only whoever wrote a comment changes it, with its pencil, or deletes it, with its bin. A card counts
+the comments on its item.</p>
+<p>A comment is a Markdown file of its writer under the item&#39;s file, in <code>comments/</code>, named for when it
+was written: <code>GDN-12.md/comments/2026-11-05-140322.md</code>. It goes wherever the item goes.</p>
+<h3 id="an-items-description-and-history">An item&#39;s description and history<a class="anchor" href="#an-items-description-and-history" aria-label="Link to this section"></a></h3>
+<p>The item&#39;s dialog shows its description as it reads; <strong>Edit</strong> opens it in the editor, with
+<strong>Write</strong> and <strong>Preview</strong>.</p>
+<p><strong>History</strong>, folded at the dialog&#39;s foot, says who added the item, changed it, and moved it from
+column to column, and when, as EiN&#39;s audit trail recorded it (the <a href="../admin/monitoring.html#the-activity-tab">Activity tab</a> lists the same records). A change to its
+text is recorded as a change alone: the history does not say whether it was the title, the due day
+or who is to do it.</p>
 <h2 id="your-own-lists-and-a-groups">Your own lists and a group&#39;s<a class="anchor" href="#your-own-lists-and-a-groups" aria-label="Link to this section"></a></h2>
 <p>A list is either yours or a group&#39;s, and that is decided when you make it:</p>
 <ul>
@@ -215,9 +290,11 @@ is more. Choose it to read the whole of it, as formatted Markdown, and again to 
 </li>
 <li><p><strong>Change an item</strong>: the pencil at a card&#39;s top right, or on a phone a long press on its row, opens
 the item in a dialog: its <strong>Title</strong>, its
-<strong>Description</strong>, written in Markdown (lists, links, <strong>bold</strong>; <strong>Preview</strong> shows how it will look),
-the day it is <strong>Due</strong>, and <strong>Assign to</strong>, where typing a name narrows the members to choose from.
-<strong>Save</strong> keeps the change.</p>
+<strong>Description</strong>, written in Markdown (lists, links, <strong>bold</strong>): an item that has one shows it as it
+reads, and <strong>Edit</strong> opens it in the editor, where <strong>Preview</strong> shows how it will look; the day it is
+<strong>Due</strong>, and <strong>Assign to</strong>, where typing a name narrows the members to choose from.
+<strong>Save</strong> keeps the change. Its comments and its history are there too
+(<a href="#what-a-list-can-turn-on">What a list can turn on</a>).</p>
 </li>
 <li><p><strong>Link an item</strong>: in the same dialog, type in <strong>Link to</strong> to find a person, a place, an album or
 the other things the top bar&#39;s search finds by name, and choose one; or type a whole path, such as
@@ -323,7 +400,16 @@ todo-link ~/todos/Fix/2026-11-05-150210.md /albums/Summer   <span class="hljs-co
 todo-mine                                           <span class="hljs-comment"># what is left for you</span>
 todo-mine --<span class="hljs-keyword">done</span>                                    <span class="hljs-comment"># and what you have done, as Overview shows it</span>
 todo-about /albums/Summer/beach.jpg                 <span class="hljs-comment"># what is left to do about a picture</span>
-todo-about                                          <span class="hljs-comment"># every open item that links to anything</span></code></pre></div>
+todo-about                                          <span class="hljs-comment"># every open item that links to anything</span>
+todo-list-set /groups/users/todos/Garden --key GDN --default-kinds   <span class="hljs-comment"># numbers, and the kinds Group and Item</span>
+todo-list-set /groups/users/todos/Garden --kinds <span class="hljs-string">&#x27;[{name: Bed, icon: plant, under: []}, {name: Job, under: [Bed]}]&#x27;</span>
+todo-add /groups/users/todos/Garden <span class="hljs-string">&#x27;The herb bed&#x27;</span> --kind Bed
+todo-add /groups/users/todos/Garden <span class="hljs-string">&#x27;Plant basil&#x27;</span> --kind Job --parent GDN-1
+todo-set GDN-2 --no-parent                          <span class="hljs-comment"># an item&#x27;s number works as well as its path</span>
+todo-items /groups/users/todos/Garden --parent GDN-1   <span class="hljs-comment"># what sits under it</span>
+todo-comment GDN-2 --text <span class="hljs-string">&#x27;The seeds came today.&#x27;</span>   <span class="hljs-comment"># or todo-comment GDN-2 &lt; note.md</span>
+todo-comments GDN-2
+todo-history GDN-2                                  <span class="hljs-comment"># who added, changed and moved it, and when</span></code></pre></div>
 <p>An item&#39;s path is its list&#39;s, then its column&#39;s folder unless it is in Todo, and then its file&#39;s
 name, which <code>todo-items</code> shows; a done item&#39;s is in the list&#39;s <code>done/</code>, an archived one&#39;s in
 <code>archived/</code>. <code>todo-move --column</code> or <code>todo-done --undo</code> takes an archived item out again. An item&#39;s links are under its file, <code>…/2026-11-05-150210.md/beach.jpg</code>, and
@@ -356,6 +442,11 @@ option.</p>
 <td>Make the list a group&#39;s to share it</td>
 </tr>
 <tr>
+<td><code>todo-add: GDN-12 is taken: an item has it</code></td>
+<td><code>--number</code> names a number the list has given out</td>
+<td>Leave <code>--number</code> out for the next free one, or pick another</td>
+</tr>
+<tr>
 <td>A list someone made has no tab</td>
 <td>It is someone else&#39;s own, or of a group you are not in</td>
 <td>Group changes apply the next time you sign in</td>
@@ -380,6 +471,26 @@ option.</p>
 <td>Its name starts with a dot, or it is <code>archived</code></td>
 <td>Rename the folder</td>
 </tr>
+<tr>
+<td><code>todo-set: an item of kind &#39;Job&#39; sits only under …</code></td>
+<td>The list&#39;s kinds do not let it sit there</td>
+<td>Put it under another item, give it another kind, or change the kinds</td>
+</tr>
+<tr>
+<td><code>todo-archive: … sits under it, still on the board</code></td>
+<td>Items under a done item are not archived with it</td>
+<td>Archive them together, or move them under another item first</td>
+</tr>
+<tr>
+<td><code>todo-item: GDN-3: more than one of your lists …</code></td>
+<td>Two of your lists have the key GDN</td>
+<td>Give the list&#39;s path in front of the number, or change one list&#39;s key</td>
+</tr>
+<tr>
+<td><code>todo-comment: … only whoever wrote a comment …</code></td>
+<td>A comment is its writer&#39;s</td>
+<td>Add a comment of your own</td>
+</tr>
 </tbody></table>
 </div>
 
@@ -389,7 +500,7 @@ option.</p>
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/todo/index.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#install-it">Install it</a></li><li><a href="#lists-are-folders-items-are-files">Lists are folders, items are files</a></li><li><a href="#columns-are-folders-too">Columns are folders too</a></li><li><a href="#your-own-lists-and-a-groups">Your own lists and a group's</a></li><li><a href="#use-the-todo-page">Use the Todo page</a></li><li><a href="#the-todo-widget">The todo widget</a></li><li><a href="#on-home">On Home</a></li><li><a href="#on-a-dashboard">On a dashboard</a></li><li><a href="#ask-the-assistant">Ask the assistant</a></li><li><a href="#from-the-terminal">From the terminal</a></li><li><a href="#when-something-goes-differently">When something goes differently</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#install-it">Install it</a></li><li><a href="#lists-are-folders-items-are-files">Lists are folders, items are files</a></li><li><a href="#columns-are-folders-too">Columns are folders too</a></li><li><a href="#what-a-list-can-turn-on">What a list can turn on</a></li><li class="nested"><a href="#numbers">Numbers</a></li><li class="nested"><a href="#kinds-of-item">Kinds of item</a></li><li class="nested"><a href="#items-under-items">Items under items</a></li><li class="nested"><a href="#comments">Comments</a></li><li class="nested"><a href="#an-items-description-and-history">An item's description and history</a></li><li><a href="#your-own-lists-and-a-groups">Your own lists and a group's</a></li><li><a href="#use-the-todo-page">Use the Todo page</a></li><li><a href="#the-todo-widget">The todo widget</a></li><li><a href="#on-home">On Home</a></li><li><a href="#on-a-dashboard">On a dashboard</a></li><li><a href="#ask-the-assistant">Ask the assistant</a></li><li><a href="#from-the-terminal">From the terminal</a></li><li><a href="#when-something-goes-differently">When something goes differently</a></li></ul></aside>
     </div>
   </body>
 </html>

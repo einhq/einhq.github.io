@@ -35,8 +35,12 @@ The old one is in the desk drawer.
 
 - The first heading is the item's **title**, and what follows it is its **description**.
 - The front matter between the `---` lines says the day it is **due**, who is to do it
-  (`assignee`) and its place on the list (`order`). All are optional, and an item with none needs
-  no front matter at all.
+  (`assignee`) and its place on the list (`order`); on a list that uses them, also its `number`,
+  its `kind` and the item it sits under (`parent`), as
+  [What a list can turn on](#what-a-list-can-turn-on) explains. All are optional, and an item with
+  none needs no front matter at all. Lines the module does not know are kept as they are when it
+  changes the file, and handed on in its commands' JSON answers as the item's `fields`, for
+  another module that keeps something of its own on an item.
 - A new item's file is named for when it was added, such as `2026-11-05-140322.md`, so the files
   sort in the order they came. Any other name works as well: rename a file, or write a text file of
   your own into the list, and it is an item.
@@ -61,8 +65,94 @@ A list is a board of columns, and an item is in one of them:
   attributes, which moving a column on the page writes, and those without one after them in the
   order the folders were made.
 - **Done** is the list's `done/` folder, always the last column. A new list has one from the start.
+- Any other column is under way unless its folder's `stage` attribute says otherwise: `todo` for
+  one whose items are not started yet, such as _Planned_, or `done` for one whose items are done,
+  such as _Won't do_. An item moved into a column that is done is marked done, as in Done, and its
+  checkbox and the counts say so. The pencil in a column's heading sets it too.
+- A column's folder keeps whatever other attributes it has; the module reads only `name`, `order`
+  and `stage`.
 - `archived/` is where done items are put away. It is no column, so they are off the board and out
   of the counts, but they are still files in the list.
+
+## What a list can turn on
+
+A list can do more than hold things to do, for a project or anything with parts: number its items,
+sort them into kinds, put items under other items, and hold comments. Each is off until someone
+turns it on, so a list that uses none of them, such as the shopping list, looks and works as
+described above. Open the list's tab, choose **⋮** in the page's bar and **List settings**.
+
+### Numbers
+
+Give the list a **Key**, a letter and then up to nine letters or digits, such as `GDN`. Each item
+added from then on gets the next number, shown as `GDN-1`, `GDN-2` on its card and in its dialog,
+and its file is named for it: `GDN-12.md`, with `number: 12` in its front matter. Items already on
+the list keep their names and have no number. A number is never given twice, not even when two
+people add at the same moment or an item is deleted: the list keeps one hidden folder for each
+number given out, in `.numbers/`.
+
+An item can also be given a number of your choosing, to bring in things that have numbers already,
+such as another tracker's issues: `todo-add <list> 'Prune the apple tree' --number 120` makes
+`GDN-120`, unless an item has that number or it was given out before. The numbers given out next
+come after the highest taken so: after `GDN-120`, the next item added is `GDN-121`.
+
+Wherever a command takes an item, its number works as well as its path: `todo-item GDN-12`, and
+`todo-move GDN-12 --before GDN-9`. A number alone is looked up among all your lists, so two of your
+lists with the same key need the list's path in front of it: `/groups/garden/todos/Beds/GDN-12`. In
+a list's own folder, `todo-item 12` does.
+
+### Kinds of item
+
+Under **Kinds of item**, choose **Turn kinds on**. The list starts with two kinds, **Group** and
+**Item**: a Group stands on its own, and an Item sits under a Group or on its own. Change them,
+remove them or add others, and choose **Save**. Each kind has:
+
+- a **Name**, and a **Colour** and an **Icon** (the name of a [Tabler icon](https://tabler.io/icons),
+  such as `folder` or `bug`) for its label on the cards;
+- where it may sit: **Under any item, or none**, **Under no item**, or **Under items of these
+  kinds**, picked, with **or on its own** when it may also sit under nothing.
+
+An item's kind is its front matter's `kind:`. Pick it before the text when you add an item at the
+foot of Todo, or under **Kind** in the item's dialog. Its label, in its colour, shows on its card.
+The rules are checked when an item is given a kind or put under another item, and a change they do
+not allow is refused with the reason. Changing the kinds afterwards leaves the items as they are,
+even those it no longer allows; renaming a kind leaves the items that say the old name, whose label
+turns grey.
+
+### Items under items
+
+An item can sit under another item of the same list: its front matter's `parent:` names that item
+by its number, or by its file's name on a list without numbers. In the item's dialog, **Under**
+picks it among the items its kind may sit under; on a list without kinds, **Put it under another
+item** shows the choice.
+
+- A card says how many items sit under it and how many of them are done, such as **2/5**, green
+  once all are. The item's dialog lists them under **Under it**: tick one off there, or choose its
+  title to open it, and the line under them adds another, of the first kind that may sit there.
+- Moving an item to another column moves nothing under it.
+- A done item with others under it is archived only together with them, so that nothing on the
+  board sits under an item that is not.
+- Deleting an item leaves the items under it on the list. They still name it, but sit under
+  nothing until they are given another.
+
+### Comments
+
+**Add a comment** in an item's dialog opens a box for one, in Markdown with a **Preview**; choose
+**Comment**. The comments are listed oldest first, each with who wrote it, when, and as it reads.
+Only whoever wrote a comment changes it, with its pencil, or deletes it, with its bin. A card counts
+the comments on its item.
+
+A comment is a Markdown file of its writer under the item's file, in `comments/`, named for when it
+was written: `GDN-12.md/comments/2026-11-05-140322.md`. It goes wherever the item goes.
+
+### An item's description and history
+
+The item's dialog shows its description as it reads; **Edit** opens it in the editor, with
+**Write** and **Preview**.
+
+**History**, folded at the dialog's foot, says who added the item, changed it, and moved it from
+column to column, and when, as EiN's audit trail recorded it (the [Activity tab](../admin/monitoring.md#the-activity-tab) lists the same records). A change to its
+text is recorded as a change alone: the history does not say whether it was the title, the due day
+or who is to do it.
 
 ## Your own lists and a group's
 
@@ -123,9 +213,11 @@ headings, Todo first and Done last.
   is more. Choose it to read the whole of it, as formatted Markdown, and again to fold it.
 - **Change an item**: the pencil at a card's top right, or on a phone a long press on its row, opens
   the item in a dialog: its **Title**, its
-  **Description**, written in Markdown (lists, links, **bold**; **Preview** shows how it will look),
-  the day it is **Due**, and **Assign to**, where typing a name narrows the members to choose from.
-  **Save** keeps the change.
+  **Description**, written in Markdown (lists, links, **bold**): an item that has one shows it as it
+  reads, and **Edit** opens it in the editor, where **Preview** shows how it will look; the day it is
+  **Due**, and **Assign to**, where typing a name narrows the members to choose from.
+  **Save** keeps the change. Its comments and its history are there too
+  ([What a list can turn on](#what-a-list-can-turn-on)).
 - **Link an item**: in the same dialog, type in **Link to** to find a person, a place, an album or
   the other things the top bar's search finds by name, and choose one; or type a whole path, such as
   `/albums/Summer/beach.jpg`, to link a picture or a folder. A link is made as soon as you choose
@@ -242,6 +334,15 @@ todo-mine                                           # what is left for you
 todo-mine --done                                    # and what you have done, as Overview shows it
 todo-about /albums/Summer/beach.jpg                 # what is left to do about a picture
 todo-about                                          # every open item that links to anything
+todo-list-set /groups/users/todos/Garden --key GDN --default-kinds   # numbers, and the kinds Group and Item
+todo-list-set /groups/users/todos/Garden --kinds '[{name: Bed, icon: plant, under: []}, {name: Job, under: [Bed]}]'
+todo-add /groups/users/todos/Garden 'The herb bed' --kind Bed
+todo-add /groups/users/todos/Garden 'Plant basil' --kind Job --parent GDN-1
+todo-set GDN-2 --no-parent                          # an item's number works as well as its path
+todo-items /groups/users/todos/Garden --parent GDN-1   # what sits under it
+todo-comment GDN-2 --text 'The seeds came today.'   # or todo-comment GDN-2 < note.md
+todo-comments GDN-2
+todo-history GDN-2                                  # who added, changed and moved it, and when
 ```
 
 An item's path is its list's, then its column's folder unless it is in Todo, and then its file's
@@ -259,8 +360,13 @@ option.
 | **Shared with** offers no group                        | None of your groups has a shared home                  | Ask the administrator to give your group one, or share it with `users` |
 | `todo-add: 'peggy' is not in the group 'family'`       | An item goes only to a member of the list's group      | Pick a member, or ask the administrator to add them to the group       |
 | `todo-add: an item on your own list can only be yours` | A list of your own is nobody else's                    | Make the list a group's to share it                                    |
+| `todo-add: GDN-12 is taken: an item has it`            | `--number` names a number the list has given out       | Leave `--number` out for the next free one, or pick another            |
 | A list someone made has no tab                         | It is someone else's own, or of a group you are not in | Group changes apply the next time you sign in                          |
 | `todo-list-create: there is already a list called …`   | A list's name is its title, and that one is taken      | Pick another title, or add to the list that is there                   |
 | An item's due day or person is not shown               | Its front matter is not YAML the module can read       | Open the file and correct the lines between the `---` lines            |
 | An item due long ago is not on Home                    | Home shows a week back                                 | **Overview** lists every item of yours, overdue or not                 |
 | A folder in the list is not a column                   | Its name starts with a dot, or it is `archived`        | Rename the folder                                                      |
+| `todo-set: an item of kind 'Job' sits only under …`    | The list's kinds do not let it sit there               | Put it under another item, give it another kind, or change the kinds   |
+| `todo-archive: … sits under it, still on the board`    | Items under a done item are not archived with it       | Archive them together, or move them under another item first           |
+| `todo-item: GDN-3: more than one of your lists …`      | Two of your lists have the key GDN                     | Give the list's path in front of the number, or change one list's key  |
+| `todo-comment: … only whoever wrote a comment …`       | A comment is its writer's                              | Add a comment of your own                                              |

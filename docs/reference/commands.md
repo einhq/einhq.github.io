@@ -2,7 +2,7 @@
 
 # Commands
 
-Every command an EiN with all its modules has: 504 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
+Every command an EiN with all its modules has: 508 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
 
 ## Reading an entry
 
@@ -595,21 +595,25 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Todo
 
-[All 14 in full](../todo/commands.md).
+[All 18 in full](../todo/commands.md).
 
 | Command | What it does |
 | --- | --- |
 | [events-todo](../todo/commands.md#events-todo) | Home's events from the todo lists: open items due around a day that are yours, given to you or to nobody. |
 | [todo-about](../todo/commands.md#todo-about) | List the items not done, on every list you can see, that are about a path: that link to it, such as a picture, an album or a person. With no path, every item that links to anything; with --done the done ones too. |
-| [todo-add](../todo/commands.md#todo-add) | Add an item to a todo list, a markdown file named for when it was added, with the day it is due and who is to do it if you like. |
+| [todo-add](../todo/commands.md#todo-add) | Add an item to a todo list, a markdown file named for when it was added, with the day it is due, who is to do it, its kind and the item it sits under if you like. On a list with a key it gets the next number, such as ABC-42, or the one --number gives when that is free, and is named for it. |
 | [todo-archive](../todo/commands.md#todo-archive) | Put done todo items away in their list's archived/, which is no column of the board. todo-move or todo-done --undo takes one out again. |
+| [todo-comment](../todo/commands.md#todo-comment) | Comment on a todo item: the text, in markdown, from --text or stdin, in a file of yours under the item's comments/, named for when. With --edit or --delete, change or delete a comment of your own instead. |
+| [todo-comments](../todo/commands.md#todo-comments) | Show the comments on a todo item, oldest first, each with who wrote it and when. |
 | [todo-done](../todo/commands.md#todo-done) | Mark a todo item done, with who did it and when, moving it to the list's done/; with --undo, not done again and back in the list's Todo. |
-| [todo-item](../todo/commands.md#todo-item) | Show one todo item: its title, description, due day, who is to do it, its column and its links. |
+| [todo-history](../todo/commands.md#todo-history) | Show what has happened to a todo item, oldest first, as the audit trail recorded it: who added it, changed its text, moved it between columns or renamed it, and when. What changed in its text is not recorded; its comments say when they were written themselves. |
+| [todo-item](../todo/commands.md#todo-item) | Show one todo item: its title, description, due day, who is to do it, its kind, number and parent, how far the items under it are done, its column and its links. |
 | [todo-items](../todo/commands.md#todo-items) | Show a todo list's board: its columns, Todo (the list itself), each folder in it, then Done (its done/), and the items of each in their order. archived/ is left out. |
 | [todo-link](../todo/commands.md#todo-link) | Link a todo item to what it is about, such as a picture or an album: a softlink under the item's file, named as what it points at. rm takes one away. |
 | [todo-list-create](../todo/commands.md#todo-list-create) | Make a todo list, a folder named by its title: your own, in ~/todos, or with --group one every member of the group shares, in the group's shared home. |
+| [todo-list-set](../todo/commands.md#todo-list-set) | Change a todo list's settings: the key that numbers each item added from then on (ABC-1, ABC-2, …), and the kinds of item it has, each with a colour, an icon and the kinds it may sit under. Items already there are left as they are. |
 | [todo-lists](../todo/commands.md#todo-lists) | List the todo lists you can see: your own, then those in the shared homes of your groups. |
 | [todo-members](../todo/commands.md#todo-members) | List who an item of a todo list may be given to: the members of the list's group, or you for a list of your own. |
 | [todo-mine](../todo/commands.md#todo-mine) | List what is left for you to do: items not done given to you on any list, and your own lists' items not done given to nobody, soonest due first, each with its column; with --done the done ones too. |
-| [todo-move](../todo/commands.md#todo-move) | Move a todo item to another column of its list's board, at its end, or put it just before or just after another item, numbering that column's items in their new order. Into done/ it is marked done, out of it not done. |
-| [todo-set](../todo/commands.md#todo-set) | Change a todo item's title, its description, the day it is due, or who is to do it. |
+| [todo-move](../todo/commands.md#todo-move) | Move a todo item to another column of its list's board, at its end, or put it just before or just after another item, numbering that column's items in their new order. Into done/, or another column that is done, it is marked done, and out of one not done. What sits under it stays where it is. |
+| [todo-set](../todo/commands.md#todo-set) | Change a todo item's title, its description, the day it is due, who is to do it, its kind or the item it sits under. A kind or parent is checked against the list's kinds. |

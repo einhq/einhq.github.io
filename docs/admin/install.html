@@ -320,6 +320,10 @@ Install? [Y/n]</code></pre></div>
 <td>The first run only: the container engine, instead of podman when it is installed, else Docker. Sets <code>EIN_ENGINE</code>, and later runs use that engine; given later with the other one, it stops <code>setup.sh</code>. See <a href="#podman-or-docker">Podman or Docker</a>.</td>
 </tr>
 <tr>
+<td><code>--name &lt;name&gt;</code></td>
+<td>The installation&#39;s name, instead of <code>ein</code>: lower-case letters, digits, <code>-</code> and <code>_</code>. It names the installation&#39;s containers, networks and volumes, so a second installation on the same machine, in a folder of its own (the installer&#39;s <code>--home</code>), takes a name of its own and is never confused with the first. Given to an installation, it renames it: its containers stop and start again under the new name. An installation whose database is the engine&#39;s volume (<code>EIN_DB_DIR</code> empty) moves it to a folder with <code>--db-dir</code> first. Sets <code>COMPOSE_PROJECT_NAME</code>.</td>
+</tr>
+<tr>
 <td><code>--only &lt;service&gt;</code></td>
 <td>Updates one service, <code>core</code>, <code>ems</code>, <code>db</code>, <code>llm</code>, <code>devices</code> or <code>supervisor</code>, or several separated by commas, such as <code>core,db</code>, one after another: downloads its newest image, or builds it from another source, and restarts it alone, leaving the others running (<code>db</code> restarts EiN with it). A service whose new image does not come up is put back on the image it ran, and <code>setup.sh</code> fails, saying so. It updates an installation, so it needs <code>.env</code>, and takes no other option.</td>
 </tr>
@@ -857,7 +861,7 @@ podman compose down
 </thead>
 <tbody><tr>
 <td><code>COMPOSE_PROJECT_NAME</code></td>
-<td><code>ein</code>, the compose project&#39;s name, which names its containers, network and volumes</td>
+<td><code>ein</code> unless <code>--name</code> gave another, the compose project&#39;s name, which names its containers, network and volumes</td>
 </tr>
 <tr>
 <td><code>EIN_HOSTNAME</code></td>

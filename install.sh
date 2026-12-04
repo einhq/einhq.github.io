@@ -33,7 +33,7 @@
 #                       alone, behind an HTTPS proxy of your own
 #
 # Every other option is setup.sh's, passed on as it is (`--help` there lists them): --ems, --llm,
-# --devices, --module NAME, --db-dir DIR, --engine, --source URL, --insecure-source. The checks follow them: the media
+# --devices, --module NAME, --db-dir DIR, --engine, --name NAME, --source URL, --insecure-source. The checks follow them: the media
 # service needs the most of the machine, the card only matters with it or the model. The secrets
 # come in the environment, kept off the command line:
 #
@@ -264,7 +264,7 @@ options() {
       --insecure-source) insecure=1 ;;
       --module | --source | --data | --http-port | --ssh-port | --bind | --engine) next=${arg#--} ;;
       --restore) next=restore ;;
-      --db-dir | --only) next=value ;;
+      --db-dir | --only | --name) next=value ;;
     esac
   done
   # setup.sh would take a folder as given, relative to ~/ein: it gets it whole.
