@@ -145,9 +145,12 @@ the module.
 
 EiN fetches the module, checks it, installs any module it needs that is missing, sets them all up
 and starts their services. Its entries in the sidebar and its pages appear without reloading the
-page. Every page open in a browser, this one included, then says **EiN has been updated. This page
-reloads in 60 s.** and reloads, so it runs the module's pages as installed; each install, update or
-removal in a row starts the 60 seconds again, so updating several modules reloads the page once.
+page. Every page open in a browser, this one included, takes the new pages in place, without
+reloading: at once when it shows none of the module's pages, as it is shown again when it is in a
+tab out of view, and otherwise after saying **archive has been updated. This page updates in 60 s.**
+(**Update now** does it sooner), redrawing the module's pages where they are. Each install or update
+in a row starts the 60 seconds again, so updating several modules does it once. Removing a module
+whose page is open, or an update that adds or moves its pages, reloads the page instead.
 
 The install runs on its own: closing the page, or signing out, does not stop it. While it runs, a
 notice at the foot of the screen says so to everyone who has **Settings → Modules** open, with how
@@ -623,8 +626,8 @@ place without setup. `mod setup <name>` sets it up.
 **Active, but something is missing.** Check its **Services** tab: a service that shows
 `failed` or `disabled` can be started again on the **Status**'s services tab, and
 [Services and logs](services-logs.md) explains how to read its log. A module installed from the
-terminal shows its pages in a browser tab that was already open once that page has reloaded, which
-it does by itself a minute after the install.
+terminal shows its pages in a browser tab that was already open once that page has taken them in,
+which it does by itself, at the latest a minute after the install.
 
 **Install or update refused.** The message says why, in words like these:
 

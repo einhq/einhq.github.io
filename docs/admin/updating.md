@@ -146,7 +146,8 @@ port.
 Pages left open in a browser reconnect once EiN answers. When the update changed the interface, each
 says **EiN has been updated. This page reloads in 60 s.** and reloads by itself, so nobody goes on
 with the old pages against the new EiN; a tab that is not in view reloads when it is next shown.
-Installing, updating or removing a module does the same.
+Installing or updating a module changes only that module's pages, and an open page takes them in
+place, without reloading; see [Modules](modules.md).
 
 ### Update with `setup.sh` alone
 

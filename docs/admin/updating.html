@@ -263,7 +263,8 @@ port.</p>
 <p>Pages left open in a browser reconnect once EiN answers. When the update changed the interface, each
 says <strong>EiN has been updated. This page reloads in 60 s.</strong> and reloads by itself, so nobody goes on
 with the old pages against the new EiN; a tab that is not in view reloads when it is next shown.
-Installing, updating or removing a module does the same.</p>
+Installing or updating a module changes only that module&#39;s pages, and an open page takes them in
+place, without reloading; see <a href="modules.html">Modules</a>.</p>
 <h3 id="update-with-setupsh-alone">Update with <code>setup.sh</code> alone<a class="anchor" href="#update-with-setupsh-alone" aria-label="Link to this section"></a></h3>
 <p><code>~/ein/setup.sh</code> without the installer downloads and restarts in the same way, and skips the
 machine checks. It brings <code>~/ein</code> itself up to date first, with <code>git pull --ff-only</code>, and when that

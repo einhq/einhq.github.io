@@ -300,9 +300,12 @@ the module&#39;s name.</li>
 <figure class="shot"><a href="../../assets/shots/modules-published@2x.webp"><img src="../../assets/shots/modules-published.webp" srcset="../../assets/shots/modules-published.webp 1x, ../../assets/shots/modules-published@2x.webp 2x" alt="The Install a module panel on Settings → Modules: its Refresh button, the line that every published module is installed and none has a newer release this EiN can run, then the group Installed, 11, with album-folders, archive, assistant and the rest, each with its version and description and marked The deployment's" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>The published modules and what is installed of each; these came with the deployment, so none offers Install.</figcaption></figure>
 <p>EiN fetches the module, checks it, installs any module it needs that is missing, sets them all up
 and starts their services. Its entries in the sidebar and its pages appear without reloading the
-page. Every page open in a browser, this one included, then says <strong>EiN has been updated. This page
-reloads in 60 s.</strong> and reloads, so it runs the module&#39;s pages as installed; each install, update or
-removal in a row starts the 60 seconds again, so updating several modules reloads the page once.</p>
+page. Every page open in a browser, this one included, takes the new pages in place, without
+reloading: at once when it shows none of the module&#39;s pages, as it is shown again when it is in a
+tab out of view, and otherwise after saying <strong>archive has been updated. This page updates in 60 s.</strong>
+(<strong>Update now</strong> does it sooner), redrawing the module&#39;s pages where they are. Each install or update
+in a row starts the 60 seconds again, so updating several modules does it once. Removing a module
+whose page is open, or an update that adds or moves its pages, reloads the page instead.</p>
 <p>The install runs on its own: closing the page, or signing out, does not stop it. While it runs, a
 notice at the foot of the screen says so to everyone who has <strong>Settings → Modules</strong> open, with how
 many of the module&#39;s files are in place, and <strong>Install</strong> and <strong>Update</strong> wait for it, since EiN
@@ -716,8 +719,8 @@ place without setup. <code>mod setup &lt;name&gt;</code> sets it up.</p>
 <p><strong>Active, but something is missing.</strong> Check its <strong>Services</strong> tab: a service that shows
 <code>failed</code> or <code>disabled</code> can be started again on the <strong>Status</strong>&#39;s services tab, and
 <a href="services-logs.html">Services and logs</a> explains how to read its log. A module installed from the
-terminal shows its pages in a browser tab that was already open once that page has reloaded, which
-it does by itself a minute after the install.</p>
+terminal shows its pages in a browser tab that was already open once that page has taken them in,
+which it does by itself, at the latest a minute after the install.</p>
 <p><strong>Install or update refused.</strong> The message says why, in words like these:</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>

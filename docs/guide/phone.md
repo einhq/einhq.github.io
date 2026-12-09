@@ -441,6 +441,10 @@ EiN does not keep it for you meanwhile.
 - **Getting back.** EiN tries to reach your EiN every couple of seconds by itself. Once it answers,
   the page you are on offers **Reload** to show what it holds now; other pages come fresh as you
   open them.
+- **Coming back to a tab.** A tab the phone's browser kept in the background often comes back with
+  its connection gone. EiN checks it as the tab is shown, connects again within a few seconds and
+  asks again for what the page wanted meanwhile, so the page updates in place. It shows what was
+  saved on the device only when EiN still has not answered after about five seconds.
 - **Signing out** removes what was saved on the device, and so does someone else signing in on it:
   nobody finds another account's pages there. In the EiN app, **Unpair** removes it.
 
