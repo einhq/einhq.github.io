@@ -276,7 +276,8 @@ sidecar alike, and **Set location** refuses it.
 service, which turns coordinates into a street address. Only the coordinates are sent, never the
 picture. The address shows in the place section of the details panel, and in the viewer's bar when
 the picture is linked to no location. It can arrive a while after the picture: Nominatim answers
-one question a second, and a lookup that fails is asked again later.
+one question a second, and a lookup that fails is asked again later. Pictures taken within about
+ten metres of each other share one lookup, so an album shot in one place costs one question.
 
 **Locations.** When a picture gets a position, EiN links it to the location whose shape contains the
 point, the nearest one when several do. A shape is a circle or a polygon drawn for the location, or
@@ -377,6 +378,10 @@ Set location 50.153,-5.066 on /archive/albums/Peggy's Falmouth/P1000413.JPG
   it up again in the terminal with `geocode-position -f '<file>/position'`.
 - **A picture is on the map but has no street address.** The lookup has not run yet, or the machine
   EiN runs on cannot reach `nominatim.openstreetmap.org`. It is asked again later.
+- **Many pictures fail their street address with "nominatim has blocked this installation".**
+  Nominatim refused EiN with 403 "Access blocked", which it does to an address that has asked it
+  too much, and lifts after some hours without requests. EiN stops asking for six hours at the first
+  403, and the failed lookups are run again with `pipeline heal --apply --now` once it is over.
 - **The picture is not linked to the location you picked.** That location is a single point, which
   contains nothing. Draw a circle or a polygon for it, as
   [Locations and the map](places.md) describes, and the pictures inside join it.
