@@ -501,7 +501,8 @@ the name. Click a name to open the person&#39;s page.</p>
 their full name, the years of their life, where they live now and the start of their description,
 as on their page; for a face nobody has named yet, the face itself. Under that is what you can do
 with the face: <strong>Show at 0:42</strong> on a video (see <a href="#faces-in-a-video">Faces in a video</a>), and <strong>This
-is wrong</strong> when you may change the picture. Moving the pointer onto the card keeps it open;
+is wrong</strong> when you may change the picture. For somebody heard in a video or a recording it also says
+for how long, such as <strong>Heard for 1:38</strong>. Moving the pointer onto the card keeps it open;
 moving away closes it. On a phone there is nothing to point with, so the actions are small buttons
 at the end of the row instead.</p>
 <p>If a face is not the person named, or you are not sure it is, press <strong>This is wrong</strong> (the question
@@ -532,6 +533,27 @@ the name and press <strong>Is this them?</strong> in the card. It asks <strong>I
 </ul>
 <p>Readers who may not change the picture see the orange question mark and who marked the face, but
 cannot answer.</p>
+<h4 id="a-person-who-is-heard">A person who is heard<a class="anchor" href="#a-person-who-is-heard" aria-label="Link to this section"></a></h4>
+<p>Somebody can be listed because of their voice alone, without being seen. Their card has <strong>This voice
+is wrong</strong> instead (the question mark on a phone), and asks <strong>Whose voice is this, if not
+&lt;name&gt;&#39;s?</strong>:</p>
+<ul>
+<li>say who it is: pick someone, or type a name and choose <strong>New person: &lt;name&gt;</strong>, and press
+<strong>Move</strong>.</li>
+<li>press <strong>Mark as unknown</strong> when you do not know who it is. The voice becomes an unidentified person
+of its own, to be named later.</li>
+<li>press <strong>Not this person</strong> to only take it off them. The voice is locked without a name, so
+recognition does not put it on anyone again. Nothing asks first.</li>
+</ul>
+<p>The person leaves the list unless they are also seen or tagged, or another voice in the recording is
+theirs, and the voice is called <strong>Speaker 1</strong>, <strong>Speaker 2</strong> and so on in the transcript until you
+<a href="#read-along-with-a-transcript">say who it is</a>.</p>
+<p>For somebody both seen and heard, <strong>This is wrong</strong> starts with a choice of what is wrong: <strong>Face</strong>,
+with the answers for a face above; <strong>Voice</strong>, with those here; or <strong>Both</strong>, which moves the face and
+the voice together to who you pick, or with <strong>Mark as unknown</strong> to one new unidentified person.</p>
+<p>When two voices in the recording have the person&#39;s name, the card corrects them together. To correct
+one alone, click its chip above the transcript.</p>
+<h4 id="faces-nobody-has-named">Faces nobody has named<a class="anchor" href="#faces-nobody-has-named" aria-label="Link to this section"></a></h4>
 <p>Faces that recognition has grouped as one person but nobody has named yet are listed with a crop of
 the face and a placeholder name, such as <strong>Unknown 8F3C81</strong>. Click one, or <strong>Name this person</strong> in
 its card, to open the review over the viewer, where you name them or say they are someone you
@@ -1018,7 +1040,9 @@ speak in the file. A voice heard for only a few seconds, such as a child answeri
 camera, gets a chip of its own too.</p>
 <ul>
 <li>The small play button on a chip (<strong>Hear Speaker 1</strong>) jumps to the start of that voice&#39;s longest turn.</li>
-<li>Click a chip to say who it is. A named voice opens the person&#39;s page. An unnamed one opens the
+<li>Click a chip to say who it is. On a named voice it opens <strong>Open this person</strong> and <strong>This voice is
+wrong</strong>, which asks whose voice it is, as in <a href="#a-person-who-is-heard">A person who is heard</a>; if you
+may not change the file, it opens the person&#39;s page. An unnamed one opens the
 review, where you name them or say they are someone already in the archive. A voice that belongs
 to nobody yet becomes an unidentified person of its own first; this needs permission to change
 the file.</li>
@@ -1040,6 +1064,8 @@ it reads now, with your changes, and tinted in the list.</li>
 (<code>1:23.4</code>, or seconds such as <code>83.4</code>), and a play button that plays just that line and stops.</li>
 <li>The line you are in has buttons to start or end it at the playhead, split it at the cursor, join
 it with the next line, and delete it. <strong>Add line</strong> puts a new line at the playhead.</li>
+<li>Say who speaks a line with the name beside its times; see
+<a href="#who-says-a-line">Who says a line</a>.</li>
 <li>Press <strong>Save</strong>, or <kbd>Ctrl</kbd>+<kbd>Enter</kbd>. An empty line is left out. A line that ends
 before it starts is marked in red and must be fixed first.</li>
 </ol>
@@ -1076,6 +1102,10 @@ before it starts is marked in red and must be fixed first.</li>
 <td>Split the line at the cursor.</td>
 </tr>
 <tr>
+<td><kbd>Alt</kbd>+<kbd>W</kbd></td>
+<td>Who says the line.</td>
+</tr>
+<tr>
 <td><kbd>Alt</kbd>+<kbd>↑</kbd> / <kbd>Alt</kbd>+<kbd>↓</kbd></td>
 <td>The line before, or after.</td>
 </tr>
@@ -1083,11 +1113,32 @@ before it starts is marked in red and must be fixed first.</li>
 </div>
 <p>Closing with changes not saved asks first. What you save is what the subtitles, the transcript in
 the details panel and search show from then on, and EiN keeps it: the file is not transcribed
-again, not even when the media service&#39;s transcription improves. The speakers stay as they were.
+again, not even when the media service&#39;s transcription improves.
 Saving does not wait for the media service: when it is away, the lines are saved at once and search
 finds the new words once the service is back.</p>
 <p>For a recording or video you reach from a search for words that are said in it, the viewer opens at
 the moment they are said.</p>
+<h3 id="who-says-a-line">Who says a line<a class="anchor" href="#who-says-a-line" aria-label="Link to this section"></a></h3>
+<p>EiN hears who speaks when, and gives each line the voice heard most during it. When that is the wrong
+one, or nobody, say who it is in the <strong>Subtitles</strong> dialog. The name shows where the speaker changes,
+and always on the line you are in, where one nobody is heard in has <strong>Add speaker</strong>.</p>
+<ol>
+<li>Click the name, or press <kbd>Alt</kbd>+<kbd>W</kbd>. The list shows the voices <strong>In this
+recording</strong>, then the other <strong>People</strong> who have a name.</li>
+<li>Pick one, or type to find them and press <kbd>Enter</kbd>. A name nobody has is offered under
+<strong>Someone new</strong>, and becomes a person when you save. <strong>No speaker</strong> takes the name off the line.</li>
+<li>Press <strong>Save</strong>.</li>
+</ol>
+<p>The line is theirs from then on: in the subtitles, in the transcript, and in how long each voice
+speaks. It stays that way when EiN finds the voices anew or decides again who they are. Someone who
+was not among the voices gets a chip of their own above the transcript, and the recording is in
+<strong>Heard in</strong> on their page. A voice that has lost all its lines is gone from the recording.</p>
+<p>To leave a line to EiN again, open the list and choose <strong>As heard</strong>. It shows who that is once you have
+saved.</p>
+<aside class="callout callout-tip"><p class="callout-title">Tip</p>
+<p>When a voice is the wrong person all through the recording, correct the voice instead: click its chip
+above the transcript and choose <a href="#a-person-who-is-heard"><strong>This voice is wrong</strong></a>.</p>
+</aside>
 <h2 id="read-a-document">Read a document<a class="anchor" href="#read-a-document" aria-label="Link to this section"></a></h2>
 <p>A document opens in the viewer to be read:</p>
 <ul>
@@ -1263,6 +1314,10 @@ See <a href="dates-places.html">Dates and places of pictures</a>.</p>
 <td>Writes what is said in a video or recording, as WebVTT, by hand.</td>
 </tr>
 <tr>
+<td><a href="commands.html#file-set-speaker"><code>file-set-speaker</code></a> <code>&lt;file&gt; 12.3-15.2=&lt;person&gt;</code></td>
+<td>Says who speaks from one second to another.</td>
+</tr>
+<tr>
 <td><a href="commands.html#file-set-orientation"><code>file-set-orientation</code></a> <code>--rotate cw &lt;file&gt;</code></td>
 <td>Turns a file; <code>ccw</code> and <code>180</code> too, and <code>--toggle-mirror</code> flips it.</td>
 </tr>
@@ -1282,7 +1337,7 @@ file-set-text-language /archive/albums/cornwall-1968/img20120303_133900582.jpg e
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/archive/viewer.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#open-the-viewer">Open the viewer</a></li><li><a href="#what-the-viewer-shows">What the viewer shows</a></li><li class="nested"><a href="#the-date-under-the-picture">The date under the picture</a></li><li class="nested"><a href="#the-more-menu">The More menu</a></li><li class="nested"><a href="#the-toolbar">The toolbar</a></li><li><a href="#move-between-files-and-close-the-viewer">Move between files and close the viewer</a></li><li><a href="#zoom-in-on-a-photo">Zoom in on a photo</a></li><li><a href="#keyboard-shortcuts-in-the-viewer">Keyboard shortcuts in the viewer</a></li><li><a href="#on-a-phone-or-tablet">On a phone or tablet</a></li><li><a href="#the-details-panel">The details panel</a></li><li class="nested"><a href="#people-in-the-picture">People in the picture</a></li><li class="nested"><a href="#the-details-section">The Details section</a></li><li><a href="#change-a-file-from-the-toolbar">Change a file from the toolbar</a></li><li class="nested"><a href="#change-the-description-labels-or-location">Change the description, labels or location</a></li><li><a href="#faces-in-the-viewer">Faces in the viewer</a></li><li class="nested"><a href="#draw-or-correct-a-face-box">Draw or correct a face box</a></li><li><a href="#restore-a-faded-or-damaged-photo">Restore a faded or damaged photo</a></li><li class="nested"><a href="#show-the-restored-copy">Show the restored copy</a></li><li class="nested"><a href="#find-the-scans-worth-restoring">Find the scans worth restoring</a></li><li class="nested"><a href="#restore-many-photos-at-once">Restore many photos at once</a></li><li><a href="#remove-a-blemish">Remove a blemish</a></li><li><a href="#read-the-text-in-a-picture">Read the text in a picture</a></li><li class="nested"><a href="#correct-the-text-or-add-it-by-hand">Correct the text, or add it by hand</a></li><li class="nested"><a href="#read-the-text-again-in-another-language">Read the text again in another language</a></li><li><a href="#play-a-video">Play a video</a></li><li class="nested"><a href="#the-timeline-and-chapters">The timeline and chapters</a></li><li class="nested"><a href="#subtitles">Subtitles</a></li><li class="nested"><a href="#faces-in-a-video">Faces in a video</a></li><li><a href="#listen-to-a-recording">Listen to a recording</a></li><li><a href="#read-along-with-a-transcript">Read along with a transcript</a></li><li class="nested"><a href="#correct-the-subtitles">Correct the subtitles</a></li><li><a href="#read-a-document">Read a document</a></li><li><a href="#watch-a-slideshow">Watch a slideshow</a></li><li class="nested"><a href="#start-a-slideshow-from-a-link">Start a slideshow from a link</a></li><li><a href="#mark-a-favourite">Mark a favourite</a></li><li><a href="#what-you-see-depends-on-who-you-are">What you see depends on who you are</a></li><li><a href="#when-something-is-not-as-expected">When something is not as expected</a></li><li><a href="#from-the-shell">From the shell</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#open-the-viewer">Open the viewer</a></li><li><a href="#what-the-viewer-shows">What the viewer shows</a></li><li class="nested"><a href="#the-date-under-the-picture">The date under the picture</a></li><li class="nested"><a href="#the-more-menu">The More menu</a></li><li class="nested"><a href="#the-toolbar">The toolbar</a></li><li><a href="#move-between-files-and-close-the-viewer">Move between files and close the viewer</a></li><li><a href="#zoom-in-on-a-photo">Zoom in on a photo</a></li><li><a href="#keyboard-shortcuts-in-the-viewer">Keyboard shortcuts in the viewer</a></li><li><a href="#on-a-phone-or-tablet">On a phone or tablet</a></li><li><a href="#the-details-panel">The details panel</a></li><li class="nested"><a href="#people-in-the-picture">People in the picture</a></li><li class="nested"><a href="#the-details-section">The Details section</a></li><li><a href="#change-a-file-from-the-toolbar">Change a file from the toolbar</a></li><li class="nested"><a href="#change-the-description-labels-or-location">Change the description, labels or location</a></li><li><a href="#faces-in-the-viewer">Faces in the viewer</a></li><li class="nested"><a href="#draw-or-correct-a-face-box">Draw or correct a face box</a></li><li><a href="#restore-a-faded-or-damaged-photo">Restore a faded or damaged photo</a></li><li class="nested"><a href="#show-the-restored-copy">Show the restored copy</a></li><li class="nested"><a href="#find-the-scans-worth-restoring">Find the scans worth restoring</a></li><li class="nested"><a href="#restore-many-photos-at-once">Restore many photos at once</a></li><li><a href="#remove-a-blemish">Remove a blemish</a></li><li><a href="#read-the-text-in-a-picture">Read the text in a picture</a></li><li class="nested"><a href="#correct-the-text-or-add-it-by-hand">Correct the text, or add it by hand</a></li><li class="nested"><a href="#read-the-text-again-in-another-language">Read the text again in another language</a></li><li><a href="#play-a-video">Play a video</a></li><li class="nested"><a href="#the-timeline-and-chapters">The timeline and chapters</a></li><li class="nested"><a href="#subtitles">Subtitles</a></li><li class="nested"><a href="#faces-in-a-video">Faces in a video</a></li><li><a href="#listen-to-a-recording">Listen to a recording</a></li><li><a href="#read-along-with-a-transcript">Read along with a transcript</a></li><li class="nested"><a href="#correct-the-subtitles">Correct the subtitles</a></li><li class="nested"><a href="#who-says-a-line">Who says a line</a></li><li><a href="#read-a-document">Read a document</a></li><li><a href="#watch-a-slideshow">Watch a slideshow</a></li><li class="nested"><a href="#start-a-slideshow-from-a-link">Start a slideshow from a link</a></li><li><a href="#mark-a-favourite">Mark a favourite</a></li><li><a href="#what-you-see-depends-on-who-you-are">What you see depends on who you are</a></li><li><a href="#when-something-is-not-as-expected">When something is not as expected</a></li><li><a href="#from-the-shell">From the shell</a></li></ul></aside>
     </div>
   </body>
 </html>

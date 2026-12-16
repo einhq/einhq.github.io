@@ -153,16 +153,16 @@ document-set [--title=<string>] [--correspondent=<string>] [--type=<string>] [--
 | ------------ | ---------------------------- |
 | `<document>` | the document file, anywhere. |
 
-| Option                     | What it does                                                                                                                           |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `--title=<string>`         | what it is called; empty for its file name.                                                                                            |
-| `--correspondent=<string>` | who sent it, or whom it was sent to: a correspondent by name, other name or slug; a new name makes one.                                |
-| `--type=<string>`          | what kind of document it is, as a correspondent is given: Invoice, Receipt.                                                            |
-| `--date=<string>`          | its own date, YYYY-MM-DD, or YYYY-MM when only the month is known.                                                                     |
-| `--tags=<string>`          | its tags, separated by commas; they replace the ones it has.                                                                           |
-| `--asn=<string>`           | its archive serial number, the one on the paper copy, or next for the next free one.                                                   |
-| `--note=<string>`          | a note about it.                                                                                                                       |
-| `--field=<string>`         | a field's value, as <field>=<value> by its name or slug, again for each field: amount=1250.00, due=2026-12-31; <field>= takes it away. |
+| Option                     | What it does                                                                                                                              |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `--title=<string>`         | what it is called; empty for its file name.                                                                                               |
+| `--correspondent=<string>` | who sent it, or whom it was sent to: a correspondent by name, other name or slug; a new name makes one.                                   |
+| `--type=<string>`          | what kind of document it is, as a correspondent is given: Invoice, Receipt.                                                               |
+| `--date=<string>`          | its own date, YYYY-MM-DD, or YYYY-MM when only the month is known.                                                                        |
+| `--tags=<string>`          | its tags, separated by commas; they replace the ones it has.                                                                              |
+| `--asn=<string>`           | its archive serial number, the one on the paper copy, or next for the next free one.                                                      |
+| `--note=<string>`          | a note about it.                                                                                                                          |
+| `--field=<string>`         | a field's value, as \<field>=\<value> by its name or slug, again for each field: amount=1250.00, due=2026-12-31; \<field>= takes it away. |
 
 ```bash
 document-set inbox/scan.pdf --correspondent 'Thamesway Energy' --type Invoice --date 2025-09-05

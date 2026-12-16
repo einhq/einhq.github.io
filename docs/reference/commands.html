@@ -274,7 +274,7 @@
 </tr>
 <tr>
 <td><a href="commands-core.html#device-key">device-key</a></td>
-<td>The key that lets a device write to /file/dev/<device> and its endpoints without signing in, and the URL a phone or tracker is given (its track&#39;s, /file/dev/<device>/position): shown, made new (--new) or taken away (--off)</td>
+<td>The key that lets a device write to /file/dev/&lt;device&gt; and its endpoints without signing in, and the URL a phone or tracker is given (its track&#39;s, /file/dev/&lt;device&gt;/position): shown, made new (--new) or taken away (--off)</td>
 </tr>
 <tr>
 <td><a href="commands-core.html#device-label">device-label</a></td>
@@ -350,7 +350,7 @@
 </tr>
 <tr>
 <td><a href="commands-core.html#find">find</a></td>
-<td>Search for nodes under a path, as GNU find does: starting points, then an expression of tests (-name -iname -path -ipath GLOB, -regex -iregex RE on the whole path, -type f|d|l|<node type>, -empty, -size [+-]N[cwbkMG], -user -group NAME, -uid -gid N, -newer PATH, -mmin and -mtime [+-]N), operators (! -not -a -o and parentheses), options (-maxdepth -mindepth N, -depth) and actions (-print -print0 -printf FORMAT -prune -quit -delete, -exec CMD {} &#39;;&#39; and -exec CMD {} +); -printf knows %p %f %h %P %d %s %y %m %u %g %U %G %t %c and %Tk %Ck %Bk for k in @YymdHMSFTDab+; the flags below are the same tests.</td>
+<td>Search for nodes under a path, as GNU find does: starting points, then an expression of tests (-name -iname -path -ipath GLOB, -regex -iregex RE on the whole path, -type f|d|l|&lt;node type&gt;, -empty, -size [+-]N[cwbkMG], -user -group NAME, -uid -gid N, -newer PATH, -mmin and -mtime [+-]N), operators (! -not -a -o and parentheses), options (-maxdepth -mindepth N, -depth) and actions (-print -print0 -printf FORMAT -prune -quit -delete, -exec CMD {} &#39;;&#39; and -exec CMD {} +); -printf knows %p %f %h %P %d %s %y %m %u %g %U %G %t %c and %Tk %Ck %Bk for k in @YymdHMSFTDab+; the flags below are the same tests.</td>
 </tr>
 <tr>
 <td><a href="commands-core.html#find-containing">find-containing</a></td>
@@ -466,7 +466,7 @@
 </tr>
 <tr>
 <td><a href="commands-core.html#labels">labels</a></td>
-<td>List labels (all, or of a node); search --tag <label> finds what carries one.</td>
+<td>List labels (all, or of a node); search --tag &lt;label&gt; finds what carries one.</td>
 </tr>
 <tr>
 <td><a href="commands-core.html#ln">ln</a></td>
@@ -498,7 +498,7 @@
 </tr>
 <tr>
 <td><a href="commands-core.html#metrics-sampler">metrics-sampler</a></td>
-<td>Sample EiN&#39;s own resources, storage and workload into /var/logs/metrics, and the machine&#39;s readings into its device /dev/<hostname> (long-running)</td>
+<td>Sample EiN&#39;s own resources, storage and workload into /var/logs/metrics, and the machine&#39;s readings into its device /dev/&lt;hostname&gt; (long-running)</td>
 </tr>
 <tr>
 <td><a href="commands-core.html#mime">mime</a></td>
@@ -886,7 +886,7 @@
 </tr>
 <tr>
 <td><a href="commands-core.html#star">star</a></td>
-<td>Bookmark nodes as softlinks in $HOME/stars (star <path>..., star -d <path>..., star [list])</td>
+<td>Bookmark nodes as softlinks in $HOME/stars (star &lt;path&gt;..., star -d &lt;path&gt;..., star [list])</td>
 </tr>
 <tr>
 <td><a href="commands-core.html#stat">stat</a></td>
@@ -1022,7 +1022,7 @@
 </tr>
 <tr>
 <td><a href="commands-core.html#user-invite">user-invite</a></td>
-<td>An account&#39;s sign-in link, with which its person chooses their own password at /invite/<token>: shown, made new (--new) or taken away (--off); for an administrator.</td>
+<td>An account&#39;s sign-in link, with which its person chooses their own password at /invite/&lt;token&gt;: shown, made new (--new) or taken away (--off); for an administrator.</td>
 </tr>
 <tr>
 <td><a href="commands-core.html#user-invite-accept">user-invite-accept</a></td>
@@ -1090,7 +1090,7 @@
 </tbody></table>
 </div>
 <h2 id="archive">Archive<a class="anchor" href="#archive" aria-label="Link to this section"></a></h2>
-<p><a href="../archive/commands.html">All 146 in full</a>.</p>
+<p><a href="../archive/commands.html">All 147 in full</a>.</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -1299,6 +1299,10 @@
 <td>Set a manual location override (positionManual + child position node) on a file, or clear its location.</td>
 </tr>
 <tr>
+<td><a href="../archive/commands.html#file-set-speaker">file-set-speaker</a></td>
+<td>Say who speaks from one second to another of a video or a recording, over what was heard.</td>
+</tr>
+<tr>
 <td><a href="../archive/commands.html#file-set-time">file-set-time</a></td>
 <td>Set, annotate or clear a hand-typed capture time (whenManual) on one or more files.</td>
 </tr>
@@ -1340,7 +1344,7 @@
 </tr>
 <tr>
 <td><a href="../archive/commands.html#label-model">label-model</a></td>
-<td>Learn labels from their pictures, so search --like /archive/tags/<label> can suggest where else they belong.</td>
+<td>Learn labels from their pictures, so search --like /archive/tags/&lt;label&gt; can suggest where else they belong.</td>
 </tr>
 <tr>
 <td><a href="../archive/commands.html#latest">latest</a></td>
@@ -1348,7 +1352,7 @@
 </tr>
 <tr>
 <td><a href="../archive/commands.html#location-link-media">location-link-media</a></td>
-<td>Link geotagged media files to the location whose shape contains them (<file>/location softlink)</td>
+<td>Link geotagged media files to the location whose shape contains them (&lt;file&gt;/location softlink)</td>
 </tr>
 <tr>
 <td><a href="../archive/commands.html#location-list">location-list</a></td>
@@ -1388,7 +1392,7 @@
 </tr>
 <tr>
 <td><a href="../archive/commands.html#media-sidecars">media-sidecars</a></td>
-<td>Pair the Google Photos Takeout JSON and XMP sidecars in a folder with their files, as <file>/sidecar, carry over their dates, places, captions and favourites, and file the files an XMP names as made from under <file>/versions.</td>
+<td>Pair the Google Photos Takeout JSON and XMP sidecars in a folder with their files, as &lt;file&gt;/sidecar, carry over their dates, places, captions and favourites, and file the files an XMP names as made from under &lt;file&gt;/versions.</td>
 </tr>
 <tr>
 <td><a href="../archive/commands.html#members-album">members-album</a></td>
@@ -1644,7 +1648,7 @@
 </tr>
 <tr>
 <td><a href="../archive/commands.html#track-trips">track-trips</a></td>
-<td>Derive a track&#39;s trips and stays, into <track>/.trips.</td>
+<td>Derive a track&#39;s trips and stays, into &lt;track&gt;/.trips.</td>
 </tr>
 <tr>
 <td><a href="../archive/commands.html#track-update">track-update</a></td>
@@ -1899,7 +1903,7 @@
 </tr>
 <tr>
 <td><a href="../documents/commands.html#document-split">document-split</a></td>
-<td>Cut a batch scan into the documents it holds, each a PDF beside it, the scan kept until they are all filed. Its pages are read for separator sheets, as Separator sheets (CFG_DOCUMENTS_SEPARATOR) says, and blank pages are left out; or it is cut at the pages --at names. A barcode ASN<number> on a document gives it its archive serial number.</td>
+<td>Cut a batch scan into the documents it holds, each a PDF beside it, the scan kept until they are all filed. Its pages are read for separator sheets, as Separator sheets (CFG_DOCUMENTS_SEPARATOR) says, and blank pages are left out; or it is cut at the pages --at names. A barcode ASN&lt;number&gt; on a document gives it its archive serial number.</td>
 </tr>
 <tr>
 <td><a href="../documents/commands.html#document-suggest">document-suggest</a></td>

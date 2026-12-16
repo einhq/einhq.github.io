@@ -37,7 +37,7 @@ looked for. The pictures stay on your machine, as everything the media service d
 
 When an update of the media service brings other face models, EiN looks for the faces in every picture and video again by itself, after the new pictures waiting for theirs. Each face it finds again keeps the person it had, and a face a person named that the new models no longer find stays as a box with its name. Until a picture has had its turn, its faces keep their names but are not compared with any others, since two models' fingerprints of a face cannot be compared.
 
-Voices are the same: when an update of the media service brings other models for who speaks when, EiN finds the voices in every recording again by itself, after the new recordings waiting for theirs. A voice someone named, or took off a person, passes that on to the new voice it shares the most speech with, and recognition decides the others again. One the new models hear nobody in, or hear together with a voice named for someone else, stays as a voice of its own with its name and the times it spoke, as a face does.
+Voices are the same: when an update of the media service brings other models for who speaks when, EiN finds the voices in every recording again by itself, after the new recordings waiting for theirs. A voice someone named, or took off a person, passes that on to the new voice it shares the most speech with, and recognition decides the others again. One the new models hear nobody in, or hear together with a voice named for someone else, stays as a voice of its own with its name and the times it spoke, as a face does. A line of a transcript you [gave somebody](viewer.md#who-says-a-line) stays theirs.
 
 ## The People page
 
@@ -261,7 +261,7 @@ When none are left, the tab says "No doubtful faces of &lt;name&gt; left."
 
 The **Heard in** tab lists, under "Heard in N recordings", a tile for each recording the person speaks in, those they speak most in first. The round button on a tile plays their longest turn in that recording; for a video it shows the video's frames of that turn. Hovering the name shows the recording's date and how long they speak in it ("speaks 1:42 in it"), and **Open in the lightbox** opens the recording at their turn.
 
-To take a recording off the person, tick its tile and press **Not this person (N)**. Their voice in it loses its identity and is locked, so recognition does not give it back. Nothing asks first.
+To take a recording off the person, tick its tile and press **Not this person (N)**. Their voice in it loses its identity and is locked, so recognition does not give it back. Nothing asks first. To say whose voice it is instead, open the recording and correct it in [the viewer](viewer.md#a-person-who-is-heard).
 
 If the person speaks in no recording, the tab says "Not heard in any recording yet." Naming a voice in a transcript, and seeing who speaks when, is in [the viewer](viewer.md).
 

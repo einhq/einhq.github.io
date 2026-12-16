@@ -2,9 +2,9 @@
 
 # Archive commands
 
-The commands the archive module adds. They are there once the module is installed. 146 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
+The commands the archive module adds. They are there once the module is installed. 147 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
 
-[album](#album) · [album-cover](#album-cover) · [album-device-add](#album-device-add) · [album-device-list](#album-device-list) · [album-device-rm](#album-device-rm) · [album-profile](#album-profile) · [album-random](#album-random) · [album-span](#album-span) · [album-stack](#album-stack) · [anniversaries](#anniversaries) · [archive-bridge](#archive-bridge) · [archive-parse](#archive-parse) · [assign-faces](#assign-faces) · [assign-speakers](#assign-speakers) · [auto-album-assign](#auto-album-assign) · [auto-album-cluster](#auto-album-cluster) · [camera](#camera) · [camera-clip](#camera-clip) · [camera-cover](#camera-cover) · [camera-create](#camera-create) · [camera-device](#camera-device) · [camera-faces](#camera-faces) · [camera-info](#camera-info) · [camera-link](#camera-link) · [camera-list](#camera-list) · [camera-match](#camera-match) · [camera-relink](#camera-relink) · [camera-remove-owner](#camera-remove-owner) · [camera-scan](#camera-scan) · [camera-set-owner](#camera-set-owner) · [camera-timeline](#camera-timeline) · [camera-update](#camera-update) · [camera-usage](#camera-usage) · [cluster-faces](#cluster-faces) · [cluster-voices](#cluster-voices) · [dayinhistory](#dayinhistory) · [detect-faces](#detect-faces) · [duplicates](#duplicates) · [events-anniversaries](#events-anniversaries) · [exif-interpret](#exif-interpret) · [face-add](#face-add) · [face-confirm](#face-confirm) · [face-doubt](#face-doubt) · [face-remove](#face-remove) · [face-reset](#face-reset) · [face-set-box](#face-set-box) · [file-set-description](#file-set-description) · [file-set-orientation](#file-set-orientation) · [file-set-photographer](#file-set-photographer) · [file-set-position](#file-set-position) · [file-set-time](#file-set-time) · [find-within](#find-within) · [gedcom-import](#gedcom-import) · [gedcom-read](#gedcom-read) · [gedcom-stage](#gedcom-stage) · [geocode-files](#geocode-files) · [geocode-location](#geocode-location) · [geocode-position](#geocode-position) · [gpx-info](#gpx-info) · [hello](#hello) · [label-model](#label-model) · [latest](#latest) · [location-link-media](#location-link-media) · [location-list](#location-list) · [location-locate](#location-locate) · [location-region](#location-region) · [location-timeline](#location-timeline) · [location-update](#location-update) · [media-details](#media-details) · [media-heal](#media-heal) · [media-resolve-time](#media-resolve-time) · [media-scan](#media-scan) · [media-sidecars](#media-sidecars) · [members-album](#members-album) · [merge-duplicates](#merge-duplicates) · [news-albums](#news-albums) · [onthisday-media](#onthisday-media) · [parse-eval](#parse-eval) · [person](#person) · [person-add-event](#person-add-event) · [person-check](#person-check) · [person-children](#person-children) · [person-cover](#person-cover) · [person-create](#person-create) · [person-detach](#person-detach) · [person-discard](#person-discard) · [person-faces](#person-faces) · [person-family-tree](#person-family-tree) · [person-fixup](#person-fixup) · [person-graph](#person-graph) · [person-how-related](#person-how-related) · [person-info](#person-info) · [person-list](#person-list) · [person-merge](#person-merge) · [person-name](#person-name) · [person-relatives](#person-relatives) · [person-remove](#person-remove) · [person-remove-home](#person-remove-home) · [person-set-home](#person-set-home) · [person-set-parent](#person-set-parent) · [person-set-partner](#person-set-partner) · [person-stats](#person-stats) · [person-timeline](#person-timeline) · [person-unknown](#person-unknown) · [person-update](#person-update) · [person-voices](#person-voices) · [raw](#raw) · [regenerate-face-crops](#regenerate-face-crops) · [search-album](#search-album) · [search-camera](#search-camera) · [search-document](#search-document) · [search-location](#search-location) · [search-media](#search-media) · [search-people](#search-people) · [search-track](#search-track) · [see-speakers](#see-speakers) · [source-list](#source-list) · [staging](#staging) · [staging-hold](#staging-hold) · [subcluster-faces](#subcluster-faces) · [subcluster-voices](#subcluster-voices) · [subject-camera](#subject-camera) · [subject-location](#subject-location) · [subject-person](#subject-person) · [subjects-in](#subjects-in) · [timeline](#timeline) · [timeline-facets](#timeline-facets) · [track-append](#track-append) · [track-home](#track-home) · [track-import](#track-import) · [track-list](#track-list) · [track-mark](#track-mark) · [track-move](#track-move) · [track-places](#track-places) · [track-read](#track-read) · [track-stage](#track-stage) · [track-trips](#track-trips) · [track-update](#track-update) · [track-weather](#track-weather) · [trip-album](#trip-album) · [trip-edit](#trip-edit) · [trip-list](#trip-list) · [voiceprint-file](#voiceprint-file) · [weather](#weather) · [weather-forecast](#weather-forecast) · [weather-photo](#weather-photo)
+[album](#album) · [album-cover](#album-cover) · [album-device-add](#album-device-add) · [album-device-list](#album-device-list) · [album-device-rm](#album-device-rm) · [album-profile](#album-profile) · [album-random](#album-random) · [album-span](#album-span) · [album-stack](#album-stack) · [anniversaries](#anniversaries) · [archive-bridge](#archive-bridge) · [archive-parse](#archive-parse) · [assign-faces](#assign-faces) · [assign-speakers](#assign-speakers) · [auto-album-assign](#auto-album-assign) · [auto-album-cluster](#auto-album-cluster) · [camera](#camera) · [camera-clip](#camera-clip) · [camera-cover](#camera-cover) · [camera-create](#camera-create) · [camera-device](#camera-device) · [camera-faces](#camera-faces) · [camera-info](#camera-info) · [camera-link](#camera-link) · [camera-list](#camera-list) · [camera-match](#camera-match) · [camera-relink](#camera-relink) · [camera-remove-owner](#camera-remove-owner) · [camera-scan](#camera-scan) · [camera-set-owner](#camera-set-owner) · [camera-timeline](#camera-timeline) · [camera-update](#camera-update) · [camera-usage](#camera-usage) · [cluster-faces](#cluster-faces) · [cluster-voices](#cluster-voices) · [dayinhistory](#dayinhistory) · [detect-faces](#detect-faces) · [duplicates](#duplicates) · [events-anniversaries](#events-anniversaries) · [exif-interpret](#exif-interpret) · [face-add](#face-add) · [face-confirm](#face-confirm) · [face-doubt](#face-doubt) · [face-remove](#face-remove) · [face-reset](#face-reset) · [face-set-box](#face-set-box) · [file-set-description](#file-set-description) · [file-set-orientation](#file-set-orientation) · [file-set-photographer](#file-set-photographer) · [file-set-position](#file-set-position) · [file-set-speaker](#file-set-speaker) · [file-set-time](#file-set-time) · [find-within](#find-within) · [gedcom-import](#gedcom-import) · [gedcom-read](#gedcom-read) · [gedcom-stage](#gedcom-stage) · [geocode-files](#geocode-files) · [geocode-location](#geocode-location) · [geocode-position](#geocode-position) · [gpx-info](#gpx-info) · [hello](#hello) · [label-model](#label-model) · [latest](#latest) · [location-link-media](#location-link-media) · [location-list](#location-list) · [location-locate](#location-locate) · [location-region](#location-region) · [location-timeline](#location-timeline) · [location-update](#location-update) · [media-details](#media-details) · [media-heal](#media-heal) · [media-resolve-time](#media-resolve-time) · [media-scan](#media-scan) · [media-sidecars](#media-sidecars) · [members-album](#members-album) · [merge-duplicates](#merge-duplicates) · [news-albums](#news-albums) · [onthisday-media](#onthisday-media) · [parse-eval](#parse-eval) · [person](#person) · [person-add-event](#person-add-event) · [person-check](#person-check) · [person-children](#person-children) · [person-cover](#person-cover) · [person-create](#person-create) · [person-detach](#person-detach) · [person-discard](#person-discard) · [person-faces](#person-faces) · [person-family-tree](#person-family-tree) · [person-fixup](#person-fixup) · [person-graph](#person-graph) · [person-how-related](#person-how-related) · [person-info](#person-info) · [person-list](#person-list) · [person-merge](#person-merge) · [person-name](#person-name) · [person-relatives](#person-relatives) · [person-remove](#person-remove) · [person-remove-home](#person-remove-home) · [person-set-home](#person-set-home) · [person-set-parent](#person-set-parent) · [person-set-partner](#person-set-partner) · [person-stats](#person-stats) · [person-timeline](#person-timeline) · [person-unknown](#person-unknown) · [person-update](#person-update) · [person-voices](#person-voices) · [raw](#raw) · [regenerate-face-crops](#regenerate-face-crops) · [search-album](#search-album) · [search-camera](#search-camera) · [search-document](#search-document) · [search-location](#search-location) · [search-media](#search-media) · [search-people](#search-people) · [search-track](#search-track) · [see-speakers](#see-speakers) · [source-list](#source-list) · [staging](#staging) · [staging-hold](#staging-hold) · [subcluster-faces](#subcluster-faces) · [subcluster-voices](#subcluster-voices) · [subject-camera](#subject-camera) · [subject-location](#subject-location) · [subject-person](#subject-person) · [subjects-in](#subjects-in) · [timeline](#timeline) · [timeline-facets](#timeline-facets) · [track-append](#track-append) · [track-home](#track-home) · [track-import](#track-import) · [track-list](#track-list) · [track-mark](#track-mark) · [track-move](#track-move) · [track-places](#track-places) · [track-read](#track-read) · [track-stage](#track-stage) · [track-trips](#track-trips) · [track-update](#track-update) · [track-weather](#track-weather) · [trip-album](#trip-album) · [trip-edit](#trip-edit) · [trip-list](#trip-list) · [voiceprint-file](#voiceprint-file) · [weather](#weather) · [weather-forecast](#weather-forecast) · [weather-photo](#weather-photo)
 
 ## A
 
@@ -507,9 +507,9 @@ Create a camera node and link the media already carrying its fingerprint.
 camera-create [--name=<string>] [--make=<string>] [--model=<string>] [--serial=<string>] [--timezone=<string>] [--digitizer] [--quicktime-utc] [--description=<string>] <target>
 ```
 
-| Argument   | What it is                                                      |
-| ---------- | --------------------------------------------------------------- |
-| `<target>` | VFS path for the camera node (default: /archive/cameras/<name>) |
+| Argument   | What it is                                                       |
+| ---------- | ---------------------------------------------------------------- |
+| `<target>` | VFS path for the camera node (default: /archive/cameras/\<name>) |
 
 | Option                   | What it does                                                                               |
 | ------------------------ | ------------------------------------------------------------------------------------------ |
@@ -1016,9 +1016,9 @@ Confirm that regions show the person they are assigned to.
 face-confirm [--dry-run] <region>...
 ```
 
-| Argument      | What it is                            |
-| ------------- | ------------------------------------- |
-| `<region>...` | region paths, <image>/regions/<name>. |
+| Argument      | What it is                              |
+| ------------- | --------------------------------------- |
+| `<region>...` | region paths, \<image>/regions/\<name>. |
 
 | Option      | What it does                             |
 | ----------- | ---------------------------------------- |
@@ -1040,9 +1040,9 @@ Question whether regions show the person they are assigned to.
 face-doubt [--clear] [--dry-run] <region>...
 ```
 
-| Argument      | What it is                            |
-| ------------- | ------------------------------------- |
-| `<region>...` | region paths, <image>/regions/<name>. |
+| Argument      | What it is                              |
+| ------------- | --------------------------------------- |
+| `<region>...` | region paths, \<image>/regions/\<name>. |
 
 | Option      | What it does                                             |
 | ----------- | -------------------------------------------------------- |
@@ -1217,8 +1217,8 @@ file-set-position [--lat=<string>] [--lng=<string>] [--clear] <file>... <lat> <l
 
 | Option           | What it does                                                         |
 | ---------------- | -------------------------------------------------------------------- |
-| `--lat=<string>` | latitude, as --lat=<n> — required form for a negative coordinate.    |
-| `--lng=<string>` | longitude, as --lng=<n> — required form for a negative coordinate.   |
+| `--lat=<string>` | latitude, as --lat=\<n> — required form for a negative coordinate.   |
+| `--lng=<string>` | longitude, as --lng=\<n> — required form for a negative coordinate.  |
 | `--clear`        | take away the position and the location link instead of setting one. |
 
 ```bash
@@ -1226,6 +1226,28 @@ file-set-position /archive/albums/Exempelalbum_2019/files/IMG_0007.jpg 59.0000 1
 ```
 
 With `JSON_OUTPUT=1`: nothing; a manual location is written onto the file, or its location is taken away.
+
+### `file-set-speaker`
+
+Say who speaks from one second to another of a video or a recording, over what was heard.
+
+<small>changes things</small>
+
+```text
+file-set-speaker <file> <lines>...
+```
+
+| Argument     | What it is                                                                                                                                   |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `<file>`     | VFS path to a video or a recording with a transcript.                                                                                        |
+| `<lines>...` | \<start>-\<end>=\<who>, in seconds; who is a voice of the recording (s1), a person's path, new:\<name>, none, or auto for whoever was heard. |
+
+```bash
+file-set-speaker /archive/albums/Exempelalbum_2019/files/MVI_0042.MOV 12.3-15.2=/archive/people/anna-exempel 15.2-17=s1
+file-set-speaker /archive/albums/Exempelalbum_2019/files/MVI_0042.MOV '20-22.5=new:Disa Exempel' 30-31=none
+```
+
+With `JSON_OUTPUT=1`: nothing; the voices speak as said from then on, through later voiceprints and recognition.
 
 ### `file-set-time`
 
@@ -1301,12 +1323,12 @@ gedcom-import [--match=<string>] [--new=<string>] [--skip=<string>] [--dry-run] 
 | -------- | ----------------------- |
 | `<file>` | the GEDCOM (.ged) file. |
 
-| Option             | What it does                                                                                            |
-| ------------------ | ------------------------------------------------------------------------------------------------------- |
-| `--match=<string>` | who an individual is: '<xref>=<person>', the person a path or a name under /archive/people (repeatable) |
-| `--new=<string>`   | make the individual with this xref a new person, whoever they fit (repeatable)                          |
-| `--skip=<string>`  | leave the individual with this xref, and their relations, out (repeatable)                              |
-| `--dry-run`        | say who would be matched, made and related, and what would be added, and write nothing.                 |
+| Option             | What it does                                                                                              |
+| ------------------ | --------------------------------------------------------------------------------------------------------- |
+| `--match=<string>` | who an individual is: '\<xref>=\<person>', the person a path or a name under /archive/people (repeatable) |
+| `--new=<string>`   | make the individual with this xref a new person, whoever they fit (repeatable)                            |
+| `--skip=<string>`  | leave the individual with this xref, and their relations, out (repeatable)                                |
+| `--dry-run`        | say who would be matched, made and related, and what would be added, and write nothing.                   |
 
 ```bash
 gedcom-import /home/ruby/wrenfield.ged --dry-run
@@ -1330,11 +1352,11 @@ gedcom-read [--match=<string>] [--new=<string>] [--skip=<string>] <file>
 | -------- | ----------------------- |
 | `<file>` | the GEDCOM (.ged) file. |
 
-| Option             | What it does                                                                    |
-| ------------------ | ------------------------------------------------------------------------------- |
-| `--match=<string>` | who an individual is: '<xref>=<person>', as gedcom-import takes it (repeatable) |
-| `--new=<string>`   | make the individual with this xref a new person (repeatable)                    |
-| `--skip=<string>`  | leave the individual with this xref out (repeatable)                            |
+| Option             | What it does                                                                      |
+| ------------------ | --------------------------------------------------------------------------------- |
+| `--match=<string>` | who an individual is: '\<xref>=\<person>', as gedcom-import takes it (repeatable) |
+| `--new=<string>`   | make the individual with this xref a new person (repeatable)                      |
+| `--skip=<string>`  | leave the individual with this xref out (repeatable)                              |
 
 ```bash
 gedcom-read /home/ruby/staging/genealogy/wrenfield.ged
@@ -1399,9 +1421,9 @@ Resolve a location's written address to coordinates (Nominatim forward geocoding
 geocode-location [--force] [--dry-run] [--radius=<string>] [--countrycodes=<string>] [--query=<string>] [--verbose] [--accept=<number>] [--drawn] <path>
 ```
 
-| Argument | What it is                                              |
-| -------- | ------------------------------------------------------- |
-| `<path>` | VFS path to a location (e.g. /archive/locations/<slug>) |
+| Argument | What it is                                               |
+| -------- | -------------------------------------------------------- |
+| `<path>` | VFS path to a location (e.g. /archive/locations/\<slug>) |
 
 | Option                    | What it does                                                                                                                     |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
@@ -1431,9 +1453,9 @@ Reverse geocode a file's position node using Nominatim (OSM)
 geocode-position [-f] [-v] <path>
 ```
 
-| Argument | What it is                                    |
-| -------- | --------------------------------------------- |
-| `<path>` | VFS path to a position node, <file>/position. |
+| Argument | What it is                                     |
+| -------- | ---------------------------------------------- |
+| `<path>` | VFS path to a position node, \<file>/position. |
 
 | Option | What it does                     |
 | ------ | -------------------------------- |
@@ -1550,7 +1572,7 @@ location-link-media [--location=<path>] [--point=<path>] [--root=<string>] [--dr
 | Option              | What it does                                                                |
 | ------------------- | --------------------------------------------------------------------------- |
 | `--location=<path>` | only the files inside this location's shape, and those it no longer covers. |
-| `--point=<path>`    | only the file owning this <file>/position node.                             |
+| `--point=<path>`    | only the file owning this \<file>/position node.                            |
 | `--root=<string>`   | media root to scan (default: /archive/albums)                               |
 | `--dry-run`         | report without creating or removing links.                                  |
 | `--force`           | replace links made by hand or by the import too.                            |
@@ -1591,9 +1613,9 @@ Give a location coordinates from its linked media, falling back to geocoding its
 location-locate [--all] [--root=<string>] [--limit=<string>] [--min-points=<string>] [--max-spread=<string>] [--radius=<string>] [--no-geocode] [--force] [--refresh] [--dry-run] [--verbose] <path>
 ```
 
-| Argument | What it is                                                                |
-| -------- | ------------------------------------------------------------------------- |
-| `<path>` | VFS path to a location (e.g. /archive/locations/<slug>); omit with --all. |
+| Argument | What it is                                                                 |
+| -------- | -------------------------------------------------------------------------- |
+| `<path>` | VFS path to a location (e.g. /archive/locations/\<slug>); omit with --all. |
 
 | Option                  | What it does                                                                                     |
 | ----------------------- | ------------------------------------------------------------------------------------------------ |
@@ -2954,9 +2976,9 @@ List the files a node was read from: the links in its sources/, such as a track'
 source-list <node>
 ```
 
-| Argument | What it is                                                                 |
-| -------- | -------------------------------------------------------------------------- |
-| `<node>` | the node, such as /archive/cameras/<slug>/track or /archive/people/<slug>. |
+| Argument | What it is                                                                   |
+| -------- | ---------------------------------------------------------------------------- |
+| `<node>` | the node, such as /archive/cameras/\<slug>/track or /archive/people/\<slug>. |
 
 ```bash
 source-list /archive/cameras/ruby-iphone/track
@@ -2975,10 +2997,10 @@ Manage a user's private staging area: its categories and where a newly arrived f
 staging [--user=<string>] [--all] [--stale] [--since=<string>] [--full] [--queue] [--if-pending] [--at=<path>] [--new] [--to=<string>] [--name=<string>] [--into=<path>] [--share=<string>] [--except=<path>] [--expect=<string>] [--confidence=<string>] [--action=<string>] [--limit=<string>] [--cursor=<string>] [--refresh] [--force] [--repair] [--counts] [--where=<string>] [--keep=<string>] [--apply] [--off] [--exact] [--near] [--loose-batch=<string>] [--layout-only] [--idle-minutes=<string>] [--dry-run] [--create] [--remove] [--label=<string>] <subcommand> <path>...
 ```
 
-| Argument       | What it is                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `<subcommand>` | One of `init`, `status`, `check`, `detect`, `category`, `organize`, `promote`, `discard`, `accept`, `undo`, `journal`, `move`, `split`, `regroup`, `merge`, `delete`, `rename`, `pin`, `reject`, `match`, `dedupe`, `duplicates`, `separate`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `<path>...`    | a category's name, or suggested groups by path or slug in the default category of --user, as required; detect takes at most 20 folders, of staging or not (by default the folders newly arrived in the default category); organize takes the categories to organize (every one by default); discard also takes staged files and folders; accept takes at most 20 groups (50 with --dry-run); undo takes at most 20 journal entries; move takes what to move, then the folder; regroup takes the group, then the staged files to move into it (at most 2000), or with --new the files alone; merge takes the group to keep, then the groups to fold into it; rename takes the new name after it; reject takes the group, then the library album it does not go into; match takes groups (every group of the user's by default); duplicates takes a category, a folder of staged files (all of them by default), a suggested group, or staged files (at most 200) for the sets they belong to; dedupe takes the sets to resolve (exact:<id> or near:<id>), with a category, a folder in one or a suggested group to drop their files from (the default category by default); separate takes a staged file, then the files it is no duplicate of. |
+| Argument       | What it is                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `<subcommand>` | One of `init`, `status`, `check`, `detect`, `category`, `organize`, `promote`, `discard`, `accept`, `undo`, `journal`, `move`, `split`, `regroup`, `merge`, `delete`, `rename`, `pin`, `reject`, `match`, `dedupe`, `duplicates`, `separate`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `<path>...`    | a category's name, or suggested groups by path or slug in the default category of --user, as required; detect takes at most 20 folders, of staging or not (by default the folders newly arrived in the default category); organize takes the categories to organize (every one by default); discard also takes staged files and folders; accept takes at most 20 groups (50 with --dry-run); undo takes at most 20 journal entries; move takes what to move, then the folder; regroup takes the group, then the staged files to move into it (at most 2000), or with --new the files alone; merge takes the group to keep, then the groups to fold into it; rename takes the new name after it; reject takes the group, then the library album it does not go into; match takes groups (every group of the user's by default); duplicates takes a category, a folder of staged files (all of them by default), a suggested group, or staged files (at most 200) for the sets they belong to; dedupe takes the sets to resolve (exact:\<id> or near:\<id>), with a category, a folder in one or a suggested group to drop their files from (the default category by default); separate takes a staged file, then the files it is no duplicate of. |
 
 | Option                    | What it does                                                                                                                                                                                                            |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -3308,8 +3330,8 @@ track-append [--lat=<string>] [--lng=<string>] [--ts=<string>] [--alt=<string>] 
 
 | Option              | What it does                                                         |
 | ------------------- | -------------------------------------------------------------------- |
-| `--lat=<string>`    | latitude, as --lat=<n> — required form for a negative coordinate.    |
-| `--lng=<string>`    | longitude, as --lng=<n> — required form for a negative coordinate.   |
+| `--lat=<string>`    | latitude, as --lat=\<n> — required form for a negative coordinate.   |
+| `--lng=<string>`    | longitude, as --lng=\<n> — required form for a negative coordinate.  |
 | `--ts=<string>`     | ISO timestamp of the fix (default: now)                              |
 | `--alt=<string>`    | altitude in meters.                                                  |
 | `--speed=<string>`  | speed in m/s.                                                        |
@@ -3705,14 +3727,14 @@ weather [--lat=<string>] [--lng=<string>] [--place=<string>] [--from=<string>] [
 | `<lng>`  | longitude (positional; use --lng= if negative) |
 | `<time>` | when, ISO 8601; UTC unless it gives an offset. |
 
-| Option             | What it does                                                                                                        |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------- |
-| `--lat=<string>`   | latitude, as --lat=<n>, the form a negative one needs.                                                              |
-| `--lng=<string>`   | longitude, as --lng=<n>, the form a negative one needs.                                                             |
-| `--place=<string>` | the place by name instead of coordinates, as --place=Göteborg: the first hit of a Nominatim search.                 |
-| `--from=<string>`  | <time> as a flag: the first hour of a span with --to.                                                               |
-| `--days=<string>`  | every hour of the last <n> days, up to now, instead of <time> and --to.                                             |
-| `--to=<string>`    | every hour from <time> to this one, at most 744: a line each, <hour> TAB {"temperature":…}, as cat -t prints a log. |
+| Option             | What it does                                                                                                          |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| `--lat=<string>`   | latitude, as --lat=\<n>, the form a negative one needs.                                                               |
+| `--lng=<string>`   | longitude, as --lng=\<n>, the form a negative one needs.                                                              |
+| `--place=<string>` | the place by name instead of coordinates, as --place=Göteborg: the first hit of a Nominatim search.                   |
+| `--from=<string>`  | \<time> as a flag: the first hour of a span with --to.                                                                |
+| `--days=<string>`  | every hour of the last \<n> days, up to now, instead of \<time> and --to.                                             |
+| `--to=<string>`    | every hour from \<time> to this one, at most 744: a line each, \<hour> TAB {"temperature":…}, as cat -t prints a log. |
 
 ```bash
 weather 59.33 18.07 2024-07-14T15:00
@@ -3740,8 +3762,8 @@ weather-forecast [--lat=<string>] [--lng=<string>] [--place=<string>] [--days=<s
 
 | Option             | What it does                                                                                        |
 | ------------------ | --------------------------------------------------------------------------------------------------- |
-| `--lat=<string>`   | latitude, as --lat=<n>, the form a negative one needs.                                              |
-| `--lng=<string>`   | longitude, as --lng=<n>, the form a negative one needs.                                             |
+| `--lat=<string>`   | latitude, as --lat=\<n>, the form a negative one needs.                                             |
+| `--lng=<string>`   | longitude, as --lng=\<n>, the form a negative one needs.                                            |
 | `--place=<string>` | the place by name instead of coordinates, as --place=Göteborg: the first hit of a Nominatim search. |
 | `--days=<string>`  | the days ahead from today, 1 to 16 (default 7)                                                      |
 | `--hours=<string>` | the hours ahead from the one under way (default 24)                                                 |
@@ -3764,9 +3786,9 @@ Look up the weather a photo was taken in, at its point and capture time, and wri
 weather-photo [-f] <position>
 ```
 
-| Argument     | What it is                                    |
-| ------------ | --------------------------------------------- |
-| `<position>` | the position node of a file, <file>/position. |
+| Argument     | What it is                                     |
+| ------------ | ---------------------------------------------- |
+| `<position>` | the position node of a file, \<file>/position. |
 
 | Option | What it does                                                                |
 | ------ | --------------------------------------------------------------------------- |

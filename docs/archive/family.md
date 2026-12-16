@@ -231,6 +231,11 @@ An event is a dated note on a person: a wedding, a move abroad, a graduation, a 
 
 Things to know:
 
+- **To change or delete an event**, point at it on the person's **Timeline** tab and click the pen
+  that appears beside it (on a phone it is always there). **Edit event** changes its **Date**,
+  **Description** and **Written by**, and a title taken from the description's first line follows
+  it; **Delete** puts it in your trash. The same pen is on a location's and a camera's timeline,
+  for whoever may change the event.
 - **An event without a date is kept but placed on no timeline**, since there is nothing to place it
   by. Give it a date to see it.
 - **Without a description**, the timeline shows a name made from the type and the date, such as

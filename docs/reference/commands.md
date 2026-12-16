@@ -64,7 +64,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [device-create](commands-core.md#device-create) | Make a device by hand, which no driver announces: a phone or GPS logger (--driver tracker), something that posts its readings to a webhook (--driver webhook) |
 | [device-forget](commands-core.md#device-forget) | Remove a device and everything under it, its history included; for members of the devices group. |
 | [device-history](commands-core.md#device-history) | An endpoint's history, oldest first: a log's or control's values, or with --bucket summed up per interval; a track's fixes. |
-| [device-key](commands-core.md#device-key) | The key that lets a device write to /file/dev/<device> and its endpoints without signing in, and the URL a phone or tracker is given (its track's, /file/dev/<device>/position): shown, made new (--new) or taken away (--off) |
+| [device-key](commands-core.md#device-key) | The key that lets a device write to /file/dev/\<device> and its endpoints without signing in, and the URL a phone or tracker is given (its track's, /file/dev/\<device>/position): shown, made new (--new) or taken away (--off) |
 | [device-label](commands-core.md#device-label) | Name a device or one of its endpoints, as its page and cards show it; for members of the devices group. |
 | [device-show](commands-core.md#device-show) | A device and each of its endpoints: a log's or control's latest value, a track's fixes, a stream's size and codec, and whether you may write a control. |
 | [devices](commands-core.md#devices) | Every device under /dev you may see, or those a word names: its name, label, whether it answers and its main value; or the drivers. |
@@ -83,7 +83,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [facets](commands-core.md#facets) | Bucket counts (per year, per kind) for sizing search filters. |
 | [file-stat](commands-core.md#file-stat) | Stat for on disk file. |
 | [file-sync](commands-core.md#file-sync) | Sync for on disk file. |
-| [find](commands-core.md#find) | Search for nodes under a path, as GNU find does: starting points, then an expression of tests (-name -iname -path -ipath GLOB, -regex -iregex RE on the whole path, -type f\|d\|l\|<node type>, -empty, -size [+-]N[cwbkMG], -user -group NAME, -uid -gid N, -newer PATH, -mmin and -mtime [+-]N), operators (! -not -a -o and parentheses), options (-maxdepth -mindepth N, -depth) and actions (-print -print0 -printf FORMAT -prune -quit -delete, -exec CMD {} ';' and -exec CMD {} +); -printf knows %p %f %h %P %d %s %y %m %u %g %U %G %t %c and %Tk %Ck %Bk for k in @YymdHMSFTDab+; the flags below are the same tests. |
+| [find](commands-core.md#find) | Search for nodes under a path, as GNU find does: starting points, then an expression of tests (-name -iname -path -ipath GLOB, -regex -iregex RE on the whole path, -type f\|d\|l\|\<node type>, -empty, -size [+-]N[cwbkMG], -user -group NAME, -uid -gid N, -newer PATH, -mmin and -mtime [+-]N), operators (! -not -a -o and parentheses), options (-maxdepth -mindepth N, -depth) and actions (-print -print0 -printf FORMAT -prune -quit -delete, -exec CMD {} ';' and -exec CMD {} +); -printf knows %p %f %h %P %d %s %y %m %u %g %U %G %t %c and %Tk %Ck %Bk for k in @YymdHMSFTDab+; the flags below are the same tests. |
 | [find-containing](commands-core.md#find-containing) | Find positions whose shape contains a point. |
 | [find-nearby](commands-core.md#find-nearby) | Find positions near a position node, by distance. |
 | [find-similar](commands-core.md#find-similar) | Find similar nodes by embedding. |
@@ -112,7 +112,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [info](commands-core.md#info) | Display node ID and type. |
 | [jq](commands-core.md#jq) | Lightweight JSON processor. |
 | [label](commands-core.md#label) | Manage labels/tags (add, remove, list, prune) |
-| [labels](commands-core.md#labels) | List labels (all, or of a node); search --tag <label> finds what carries one. |
+| [labels](commands-core.md#labels) | List labels (all, or of a node); search --tag \<label> finds what carries one. |
 | [ln](commands-core.md#ln) | Create links between files. |
 | [log-append](commands-core.md#log-append) | Append a JSON entry to a log, optionally at an explicit (backdated) timestamp. |
 | [log-read](commands-core.md#log-read) | Read a log by time: the entries written in a range, or with --bucket the range summed up per interval (an average an hour, a maximum a day), as a chart wants it. |
@@ -120,7 +120,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [logout](commands-core.md#logout) | Log out of the current session. |
 | [ls](commands-core.md#ls) | List directory contents. |
 | [members](commands-core.md#members) | Who is in a container: an album's members by its rules, or a directory's media. |
-| [metrics-sampler](commands-core.md#metrics-sampler) | Sample EiN's own resources, storage and workload into /var/logs/metrics, and the machine's readings into its device /dev/<hostname> (long-running) |
+| [metrics-sampler](commands-core.md#metrics-sampler) | Sample EiN's own resources, storage and workload into /var/logs/metrics, and the machine's readings into its device /dev/\<hostname> (long-running) |
 | [mime](commands-core.md#mime) | Show stored, extension-based and content-sniffed mimetype of a node. |
 | [mkbuf](commands-core.md#mkbuf) | Create a buffer node. |
 | [mkdir](commands-core.md#mkdir) | Create a directory node (-p to create parents) |
@@ -217,7 +217,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [ssh-copy-id](commands-core.md#ssh-copy-id) | Install your public key in another machine's authorized_keys (members of group ssh) |
 | [ssh-keygen](commands-core.md#ssh-keygen) | Make an SSH key pair in ~/.ssh, show a fingerprint (-l) or forget a host key (-R) |
 | [ssh-server](commands-core.md#ssh-server) | Start an SSH server. |
-| [star](commands-core.md#star) | Bookmark nodes as softlinks in $HOME/stars (star <path>..., star -d <path>..., star [list]) |
+| [star](commands-core.md#star) | Bookmark nodes as softlinks in $HOME/stars (star \<path>..., star -d \<path>..., star [list]) |
 | [stat](commands-core.md#stat) | Display file or node status. |
 | [stats-overview](commands-core.md#stats-overview) | Per-type archive growth: nodes and bytes added by year and month. |
 | [stream-file](commands-core.md#stream-file) | A recording, video or picture for a screen near the browser to fetch, as the caller: by the command CFG_FILE_STREAMER names; renew it to keep it. |
@@ -251,7 +251,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [user-groups](commands-core.md#user-groups) | List groups a user belongs to. |
 | [user-id](commands-core.md#user-id) | Print user and group IDs. |
 | [user-info](commands-core.md#user-info) | Display user account information. |
-| [user-invite](commands-core.md#user-invite) | An account's sign-in link, with which its person chooses their own password at /invite/<token>: shown, made new (--new) or taken away (--off); for an administrator. |
+| [user-invite](commands-core.md#user-invite) | An account's sign-in link, with which its person chooses their own password at /invite/\<token>: shown, made new (--new) or taken away (--off); for an administrator. |
 | [user-invite-accept](commands-core.md#user-invite-accept) | Which account a sign-in link is for, and with --password, choose its password with it, which spends the link, ends the account's other sign-ins and signs in. |
 | [user-list](commands-core.md#user-list) | List the user accounts; as JSON with each one's primary group, e-mail address, description, person and built-in role, and for an administrator whether a password is set. |
 | [user-passwd](commands-core.md#user-passwd) | Change user password; the account's other sign-ins end. |
@@ -275,7 +275,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Archive
 
-[All 146 in full](../archive/commands.md).
+[All 147 in full](../archive/commands.md).
 
 | Command | What it does |
 | --- | --- |
@@ -329,6 +329,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [file-set-orientation](../archive/commands.md#file-set-orientation) | Rotate or mirror a file for good: writes angle/angleManual/mirror, remaps face boxes and regenerates renditions (a video re-encodes on the media pool) |
 | [file-set-photographer](../archive/commands.md#file-set-photographer) | Link the person who took a file (photographer softlink) |
 | [file-set-position](../archive/commands.md#file-set-position) | Set a manual location override (positionManual + child position node) on a file, or clear its location. |
+| [file-set-speaker](../archive/commands.md#file-set-speaker) | Say who speaks from one second to another of a video or a recording, over what was heard. |
 | [file-set-time](../archive/commands.md#file-set-time) | Set, annotate or clear a hand-typed capture time (whenManual) on one or more files. |
 | [find-within](../archive/commands.md#find-within) | Find positions inside a geographic bounding box: media points and locations. |
 | [gedcom-import](../archive/commands.md#gedcom-import) | Import a GEDCOM file's people and relations: match each individual to a person of the archive or make one, add missing parents, partners, events, homes and descriptions, and keep the file in /archive/sources/genealogy, linked from every person it describes. |
@@ -339,9 +340,9 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [geocode-position](../archive/commands.md#geocode-position) | Reverse geocode a file's position node using Nominatim (OSM) |
 | [gpx-info](../archive/commands.md#gpx-info) | Say what GPX files hold without importing them: size, name, description, time, creator, tracks, points and their time span, and the tracks of the devices each names. |
 | [hello](../archive/commands.md#hello) | Say hello (example TypeScript module command) |
-| [label-model](../archive/commands.md#label-model) | Learn labels from their pictures, so search --like /archive/tags/<label> can suggest where else they belong. |
+| [label-model](../archive/commands.md#label-model) | Learn labels from their pictures, so search --like /archive/tags/\<label> can suggest where else they belong. |
 | [latest](../archive/commands.md#latest) | List the most recently captured media, newest first. |
-| [location-link-media](../archive/commands.md#location-link-media) | Link geotagged media files to the location whose shape contains them (<file>/location softlink) |
+| [location-link-media](../archive/commands.md#location-link-media) | Link geotagged media files to the location whose shape contains them (\<file>/location softlink) |
 | [location-list](../archive/commands.md#location-list) | List locations with their saved coordinates. |
 | [location-locate](../archive/commands.md#location-locate) | Give a location coordinates from its linked media, falling back to geocoding its address. |
 | [location-region](../archive/commands.md#location-region) | Turn a location name (a city, a country, an area) into the region search --bbox filters on. |
@@ -351,7 +352,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [media-heal](../archive/commands.md#media-heal) | Start a pass of media-scan over the albums or a staging area when one is due, and none while a pass runs. |
 | [media-resolve-time](../archive/commands.md#media-resolve-time) | Re-resolve media originals' capture times from their stored exif and manual sources. |
 | [media-scan](../archive/commands.md#media-scan) | Emit media events for files the bridge never saw (backfill / gap recovery) |
-| [media-sidecars](../archive/commands.md#media-sidecars) | Pair the Google Photos Takeout JSON and XMP sidecars in a folder with their files, as <file>/sidecar, carry over their dates, places, captions and favourites, and file the files an XMP names as made from under <file>/versions. |
+| [media-sidecars](../archive/commands.md#media-sidecars) | Pair the Google Photos Takeout JSON and XMP sidecars in a folder with their files, as \<file>/sidecar, carry over their dates, places, captions and favourites, and file the files an XMP names as made from under \<file>/versions. |
 | [members-album](../archive/commands.md#members-album) | List an album's media by the album's own rules: an imported album's files/ folder, links followed, the cover left out, stacks of similar photos folded. |
 | [merge-duplicates](../archive/commands.md#merge-duplicates) | Keep one file of a set of duplicates, fill it in from the others, and move them to the trash as one batch. |
 | [news-albums](../archive/commands.md#news-albums) | Recently created albums, newest first, with who made them, as news entries (core news gathers them) |
@@ -415,7 +416,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [track-places](../archive/commands.md#track-places) | Put each of a track's stays at a location, naming the ones it makes after the harbour, island, bay or town there. |
 | [track-read](../archive/commands.md#track-read) | Read a track as drawable segments ({segments, points, truncated}) |
 | [track-stage](../archive/commands.md#track-stage) | Import a staged GPX file into the device it names, and move the file to its track's routes/; mark it pending when no single device matches, and keep it in its staging area's routes/. |
-| [track-trips](../archive/commands.md#track-trips) | Derive a track's trips and stays, into <track>/.trips. |
+| [track-trips](../archive/commands.md#track-trips) | Derive a track's trips and stays, into \<track>/.trips. |
 | [track-update](../archive/commands.md#track-update) | Change how a track travels: its kind, the timezone its trips are cut in, its description. |
 | [track-weather](../archive/commands.md#track-weather) | Give a track's trips and their days the weather along it: wind, temperature and cloud cover. |
 | [trip-album](../archive/commands.md#trip-album) | Make a trip of a track an album, a new one or one that is there, or take it from its album. |
@@ -500,7 +501,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [document-searchable](../documents/commands.md#document-searchable) | Make scanned documents' searchable PDFs: a scanned PDF's or a photographed page's text read and laid invisibly over the words, kept beside the original as searchable.pdf. |
 | [document-set](../documents/commands.md#document-set) | Say what a document is: its title, correspondent, type, date, tags, archive serial number, note and its fields' values; one given empty is taken away. |
 | [document-show](../documents/commands.md#document-show) | Say what is known about a document: its title, correspondent, type, date, tags, archive serial number and note. |
-| [document-split](../documents/commands.md#document-split) | Cut a batch scan into the documents it holds, each a PDF beside it, the scan kept until they are all filed. Its pages are read for separator sheets, as Separator sheets (CFG_DOCUMENTS_SEPARATOR) says, and blank pages are left out; or it is cut at the pages --at names. A barcode ASN<number> on a document gives it its archive serial number. |
+| [document-split](../documents/commands.md#document-split) | Cut a batch scan into the documents it holds, each a PDF beside it, the scan kept until they are all filed. Its pages are read for separator sheets, as Separator sheets (CFG_DOCUMENTS_SEPARATOR) says, and blank pages are left out; or it is cut at the pages --at names. A barcode ASN\<number> on a document gives it its archive serial number. |
 | [document-suggest](../documents/commands.md#document-suggest) | Say what documents' texts suggest they are: the correspondent and type by the rules and names in the labels' files and by the filed documents most like them, and the date the text gives as its own. |
 | [document-tags](../documents/commands.md#document-tags) | List the tags the documents in /archive/documents carry, the most used first. |
 | [document-types](../documents/commands.md#document-types) | List the kinds of document there are: the files in /archive/documents/types, a name and other names each. |

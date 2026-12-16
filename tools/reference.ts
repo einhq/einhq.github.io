@@ -58,7 +58,10 @@ const read = <T>(name: string): T => JSON.parse(Deno.readTextFileSync(join(IN, n
 const GENERATED = (from: string) => `<!-- Written by tools/reference.ts from \`${from}\` on a running EiN: make reference, never by hand. -->\n`;
 
 /** Text from a spec for a Markdown line: no line breaks, and nothing read as a table's column. */
-const inline = (text = '') => text.replace(/\s*\n\s*/g, ' ').replace(/\|/g, '\\|').trim();
+const inline = (text = '') =>
+  text.replace(/\s*\n\s*/g, ' ').replace(/\|/g, '\\|')
+    // A placeholder such as <name> is text, not an HTML tag; in code it is text already.
+    .replace(/`[^`]*`|<(?=[a-z/])/gi, (found) => found === '<' ? '\\<' : found).trim();
 const sentence = (text = '') => {
   const t = inline(text);
   return t && !/[.!?:)]$/.test(t) ? `${t}.` : t;

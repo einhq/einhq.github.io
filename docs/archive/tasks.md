@@ -57,6 +57,7 @@ EiN runs most of the analysis by itself after an upload; the commands here are f
 | Correct the text read from it                 | `file-set-text <file> --text 'Dear Peggy'`                          | [file-set-text](../media/commands.md#file-set-text)                   |
 | Read its text again in another language       | `file-set-text-language <file> en`                                  | [file-set-text-language](../media/commands.md#file-set-text-language) |
 | Correct what is said in a video or recording  | `cat corrected.vtt \| file-set-transcript <file>`                   | [file-set-transcript](../media/commands.md#file-set-transcript)       |
+| Say who speaks a line of it                   | `file-set-speaker <file> 12.3-15.2=/archive/people/ruby-wrenfield`  | [file-set-speaker](commands.md#file-set-speaker)                      |
 | Say who took it                               | `file-set-photographer <file> /archive/people/helen-okafor`         | [file-set-photographer](commands.md#file-set-photographer)            |
 | The latest pictures taken                     | `latest 20`                                                         | [latest](commands.md#latest)                                          |
 

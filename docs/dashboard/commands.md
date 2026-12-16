@@ -18,14 +18,14 @@ Put a card on a dashboard.
 dashboard-card-add [--size=<string>] [--title=<string>] [--no-title] [--with=<string>] [--at=<string>] <dashboard> <card>
 ```
 
-| Argument      | What it is                                                |
-| ------------- | --------------------------------------------------------- |
-| `<dashboard>` | its title, or its path under /archive/dashboards.         |
-| `<card>`      | the card, as <module>.<name>; dashboard-cards lists them. |
+| Argument      | What it is                                                  |
+| ------------- | ----------------------------------------------------------- |
+| `<dashboard>` | its title, or its path under /archive/dashboards.           |
+| `<card>`      | the card, as \<module>.\<name>; dashboard-cards lists them. |
 
 | Option             | What it does                                                    |
 | ------------------ | --------------------------------------------------------------- |
-| `--size=<string>`  | <columns>x<rows>, such as 4x3 (default the card's own)          |
+| `--size=<string>`  | \<columns>x\<rows>, such as 4x3 (default the card's own)        |
 | `--title=<string>` | its header's title in place of the card's name.                 |
 | `--no-title`       | no header at all.                                               |
 | `--with=<string>`  | key=value: what it shows, as the card takes it; again for each. |
@@ -76,7 +76,7 @@ dashboard-card-set [--size=<string>] [--title=<string>] [--no-title] [--card-tit
 
 | Option               | What it does                                                    |
 | -------------------- | --------------------------------------------------------------- |
-| `--size=<string>`    | <columns>x<rows>, such as 4x3.                                  |
+| `--size=<string>`    | \<columns>x\<rows>, such as 4x3.                                |
 | `--title=<string>`   | its header's title in place of the card's name.                 |
 | `--no-title`         | no header at all.                                               |
 | `--card-title`       | the card's own name in its header again.                        |
@@ -102,9 +102,9 @@ List the cards the installed modules offer for dashboards.
 dashboard-cards [--brief] <card>...
 ```
 
-| Argument    | What it is                                               |
-| ----------- | -------------------------------------------------------- |
-| `<card>...` | only these cards, as <module>.<name> (default every one) |
+| Argument    | What it is                                                 |
+| ----------- | ---------------------------------------------------------- |
+| `<card>...` | only these cards, as \<module>.\<name> (default every one) |
 
 | Option    | What it does                                                                        |
 | --------- | ----------------------------------------------------------------------------------- |
@@ -148,9 +148,9 @@ Make a new, empty dashboard.
 dashboard-create [--color=<string>] [--description=<string>] [--columns=<string>] [--share=<string>] <title>...
 ```
 
-| Argument     | What it is                                                          |
-| ------------ | ------------------------------------------------------------------- |
-| `<title>...` | what it is called; its file is <title>.yaml in /archive/dashboards. |
+| Argument     | What it is                                                           |
+| ------------ | -------------------------------------------------------------------- |
+| `<title>...` | what it is called; its file is \<title>.yaml in /archive/dashboards. |
 
 | Option                   | What it does                                                                                                                                    |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |

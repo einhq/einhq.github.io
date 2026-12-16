@@ -264,7 +264,8 @@ Point at a name for a moment and a card opens above it. It shows the person's pi
 their full name, the years of their life, where they live now and the start of their description,
 as on their page; for a face nobody has named yet, the face itself. Under that is what you can do
 with the face: **Show at 0:42** on a video (see [Faces in a video](#faces-in-a-video)), and **This
-is wrong** when you may change the picture. Moving the pointer onto the card keeps it open;
+is wrong** when you may change the picture. For somebody heard in a video or a recording it also says
+for how long, such as **Heard for 1:38**. Moving the pointer onto the card keeps it open;
 moving away closes it. On a phone there is nothing to point with, so the actions are small buttons
 at the end of the row instead.
 
@@ -296,6 +297,32 @@ the name and press **Is this them?** in the card. It asks **Is this &lt;name&gt;
 
 Readers who may not change the picture see the orange question mark and who marked the face, but
 cannot answer.
+
+#### A person who is heard
+
+Somebody can be listed because of their voice alone, without being seen. Their card has **This voice
+is wrong** instead (the question mark on a phone), and asks **Whose voice is this, if not
+&lt;name&gt;'s?**:
+
+- say who it is: pick someone, or type a name and choose **New person: &lt;name&gt;**, and press
+  **Move**.
+- press **Mark as unknown** when you do not know who it is. The voice becomes an unidentified person
+  of its own, to be named later.
+- press **Not this person** to only take it off them. The voice is locked without a name, so
+  recognition does not put it on anyone again. Nothing asks first.
+
+The person leaves the list unless they are also seen or tagged, or another voice in the recording is
+theirs, and the voice is called **Speaker 1**, **Speaker 2** and so on in the transcript until you
+[say who it is](#read-along-with-a-transcript).
+
+For somebody both seen and heard, **This is wrong** starts with a choice of what is wrong: **Face**,
+with the answers for a face above; **Voice**, with those here; or **Both**, which moves the face and
+the voice together to who you pick, or with **Mark as unknown** to one new unidentified person.
+
+When two voices in the recording have the person's name, the card corrects them together. To correct
+one alone, click its chip above the transcript.
+
+#### Faces nobody has named
 
 Faces that recognition has grouped as one person but nobody has named yet are listed with a crop of
 the face and a placeholder name, such as **Unknown 8F3C81**. Click one, or **Name this person** in
@@ -700,7 +727,9 @@ speak in the file. A voice heard for only a few seconds, such as a child answeri
 camera, gets a chip of its own too.
 
 - The small play button on a chip (**Hear Speaker 1**) jumps to the start of that voice's longest turn.
-- Click a chip to say who it is. A named voice opens the person's page. An unnamed one opens the
+- Click a chip to say who it is. On a named voice it opens **Open this person** and **This voice is
+  wrong**, which asks whose voice it is, as in [A person who is heard](#a-person-who-is-heard); if you
+  may not change the file, it opens the person's page. An unnamed one opens the
   review, where you name them or say they are someone already in the archive. A voice that belongs
   to nobody yet becomes an unidentified person of its own first; this needs permission to change
   the file.
@@ -724,7 +753,9 @@ you may change.
    (`1:23.4`, or seconds such as `83.4`), and a play button that plays just that line and stops.
 4. The line you are in has buttons to start or end it at the playhead, split it at the cursor, join
    it with the next line, and delete it. **Add line** puts a new line at the playhead.
-5. Press **Save**, or <kbd>Ctrl</kbd>+<kbd>Enter</kbd>. An empty line is left out. A line that ends
+5. Say who speaks a line with the name beside its times; see
+   [Who says a line](#who-says-a-line).
+6. Press **Save**, or <kbd>Ctrl</kbd>+<kbd>Enter</kbd>. An empty line is left out. A line that ends
    before it starts is marked in red and must be fixed first.
 
 The keys work while you type in a line, so you can listen and write at once:
@@ -737,16 +768,41 @@ The keys work while you type in a line, so you can listen and write at once:
 | <kbd>Alt</kbd>+<kbd>I</kbd> / <kbd>Alt</kbd>+<kbd>O</kbd>     | The line starts, or ends, at the playhead.                                  |
 | <kbd>Alt</kbd>+<kbd>N</kbd>                                   | A new line at the playhead.                                                 |
 | <kbd>Alt</kbd>+<kbd>S</kbd>                                   | Split the line at the cursor.                                               |
+| <kbd>Alt</kbd>+<kbd>W</kbd>                                   | Who says the line.                                                          |
 | <kbd>Alt</kbd>+<kbd>↑</kbd> / <kbd>Alt</kbd>+<kbd>↓</kbd>     | The line before, or after.                                                  |
 
 Closing with changes not saved asks first. What you save is what the subtitles, the transcript in
 the details panel and search show from then on, and EiN keeps it: the file is not transcribed
-again, not even when the media service's transcription improves. The speakers stay as they were.
+again, not even when the media service's transcription improves.
 Saving does not wait for the media service: when it is away, the lines are saved at once and search
 finds the new words once the service is back.
 
 For a recording or video you reach from a search for words that are said in it, the viewer opens at
 the moment they are said.
+
+### Who says a line
+
+EiN hears who speaks when, and gives each line the voice heard most during it. When that is the wrong
+one, or nobody, say who it is in the **Subtitles** dialog. The name shows where the speaker changes,
+and always on the line you are in, where one nobody is heard in has **Add speaker**.
+
+1. Click the name, or press <kbd>Alt</kbd>+<kbd>W</kbd>. The list shows the voices **In this
+   recording**, then the other **People** who have a name.
+2. Pick one, or type to find them and press <kbd>Enter</kbd>. A name nobody has is offered under
+   **Someone new**, and becomes a person when you save. **No speaker** takes the name off the line.
+3. Press **Save**.
+
+The line is theirs from then on: in the subtitles, in the transcript, and in how long each voice
+speaks. It stays that way when EiN finds the voices anew or decides again who they are. Someone who
+was not among the voices gets a chip of their own above the transcript, and the recording is in
+**Heard in** on their page. A voice that has lost all its lines is gone from the recording.
+
+To leave a line to EiN again, open the list and choose **As heard**. It shows who that is once you have
+saved.
+
+> [!TIP]
+> When a voice is the wrong person all through the recording, correct the voice instead: click its chip
+> above the transcript and choose [**This voice is wrong**](#a-person-who-is-heard).
 
 ## Read a document
 
@@ -897,6 +953,7 @@ What the viewer shows and changes can also be done in [EiN's terminal](../shell/
 | [`file-set-text`](../media/commands.md#file-set-text) `--text '…' <file>`                     | Writes the text in a picture by hand.                              |
 | [`file-set-text-language`](../media/commands.md#file-set-text-language) `<file> <code\|auto>` | Reads the text again in a language.                                |
 | [`file-set-transcript`](../media/commands.md#file-set-transcript) `<file> < subtitles.vtt`    | Writes what is said in a video or recording, as WebVTT, by hand.   |
+| [`file-set-speaker`](commands.md#file-set-speaker) `<file> 12.3-15.2=<person>`                | Says who speaks from one second to another.                        |
 | [`file-set-orientation`](commands.md#file-set-orientation) `--rotate cw <file>`               | Turns a file; `ccw` and `180` too, and `--toggle-mirror` flips it. |
 | [`star`](../reference/commands-core.md#star) `<path>`, `star -d <path>`                       | Marks a favourite, or takes it away.                               |
 

@@ -18,9 +18,9 @@ What is wrong with an automation, and what each of its nodes would say now, from
 automation-check [--yaml=<string>] <automation>
 ```
 
-| Argument       | What it is                            |
-| -------------- | ------------------------------------- |
-| `<automation>` | <name>, <module>/<name>, or its file. |
+| Argument       | What it is                               |
+| -------------- | ---------------------------------------- |
+| `<automation>` | \<name>, \<module>/\<name>, or its file. |
 
 | Option            | What it does                                      |
 | ----------------- | ------------------------------------------------- |
@@ -42,9 +42,9 @@ Turn an automation off: a person's by whoever may change its file, a module's by
 automation-disable <automation>
 ```
 
-| Argument       | What it is                            |
-| -------------- | ------------------------------------- |
-| `<automation>` | <name>, <module>/<name>, or its file. |
+| Argument       | What it is                               |
+| -------------- | ---------------------------------------- |
+| `<automation>` | \<name>, \<module>/\<name>, or its file. |
 
 ```bash
 automation-disable hall-light
@@ -60,9 +60,9 @@ Turn an automation on: a person's by whoever may change its file, a module's by 
 automation-enable <automation>
 ```
 
-| Argument       | What it is                            |
-| -------------- | ------------------------------------- |
-| `<automation>` | <name>, <module>/<name>, or its file. |
+| Argument       | What it is                               |
+| -------------- | ---------------------------------------- |
+| `<automation>` | \<name>, \<module>/\<name>, or its file. |
 
 ```bash
 automation-enable hall-light
@@ -96,13 +96,13 @@ automation-new [--from=<string>] [--set=<string>] [--description=<string>] [--dr
 | -------- | -------------------------------------- |
 | `<name>` | its name: letters, digits, ., - and _. |
 
-| Option                   | What it does                                                                                                                                |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--from=<string>`        | a starting point: empty, motion-light, button-toggle, heater, morning, inbox, dusk-to-dawn, tour.                                           |
-| `--set=<string>`         | a slot of the starting point, <slot>=<value>: an endpoint as <device>/<endpoint>, none to leave an optional one out; --examples lists them. |
-| `--description=<string>` | what it does, a sentence (the starting point says it when not given)                                                                        |
-| `--dry-run`              | write nothing: say what is wrong with it, and in text the YAML it would write.                                                              |
-| `--examples`             | list the starting points and their slots.                                                                                                   |
+| Option                   | What it does                                                                                                                                    |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--from=<string>`        | a starting point: empty, motion-light, button-toggle, heater, morning, inbox, dusk-to-dawn, tour.                                               |
+| `--set=<string>`         | a slot of the starting point, \<slot>=\<value>: an endpoint as \<device>/\<endpoint>, none to leave an optional one out; --examples lists them. |
+| `--description=<string>` | what it does, a sentence (the starting point says it when not given)                                                                            |
+| `--dry-run`              | write nothing: say what is wrong with it, and in text the YAML it would write.                                                                  |
+| `--examples`             | list the starting points and their slots.                                                                                                       |
 
 ```bash
 automation-new hall-light --from motion-light
@@ -122,9 +122,9 @@ Write an automation's YAML, made when it is new; one with problems is refused un
 automation-set [--yaml=<string>] [--json=<string>] [--draft] [--dry-run] <automation>
 ```
 
-| Argument       | What it is          |
-| -------------- | ------------------- |
-| `<automation>` | <name> or its file. |
+| Argument       | What it is           |
+| -------------- | -------------------- |
+| `<automation>` | \<name> or its file. |
 
 | Option            | What it does                                                                                                    |
 | ----------------- | --------------------------------------------------------------------------------------------------------------- |
@@ -150,9 +150,9 @@ An automation's YAML, whose it is, whether it runs and what is wrong with it; in
 automation-show <automation>
 ```
 
-| Argument       | What it is                            |
-| -------------- | ------------------------------------- |
-| `<automation>` | <name>, <module>/<name>, or its file. |
+| Argument       | What it is                               |
+| -------------- | ---------------------------------------- |
+| `<automation>` | \<name>, \<module>/\<name>, or its file. |
 
 ```bash
 automation-show hall-light
@@ -196,10 +196,10 @@ Press a button node of a running automation: what it is wired to runs now, as it
 automation-trigger <automation> <node>
 ```
 
-| Argument       | What it is                            |
-| -------------- | ------------------------------------- |
-| `<automation>` | <name>, <module>/<name>, or its file. |
-| `<node>`       | the button node.                      |
+| Argument       | What it is                               |
+| -------------- | ---------------------------------------- |
+| `<automation>` | \<name>, \<module>/\<name>, or its file. |
+| `<node>`       | the button node.                         |
 
 ```bash
 automation-trigger hall-light try-it
