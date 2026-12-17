@@ -385,7 +385,7 @@ With `JSON_OUTPUT=1`: One entry per item, as todo-items gives them, with listTit
 
 ### `todo-move`
 
-Move a todo item to another column of its list's board, at its end, or put it just before or just after another item, numbering that column's items in their new order. Into done/, or another column that is done, it is marked done, and out of one not done. What sits under it stays where it is.
+Move a todo item to another column of its list's board, at its end, or put it just before or just after another item, with an order between its new neighbours'. Into done/, or another column that is done, it is marked done, and out of one not done. What sits under it stays where it is.
 
 <small>changes things</small>
 

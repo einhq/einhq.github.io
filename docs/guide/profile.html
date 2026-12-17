@@ -153,13 +153,18 @@ linked to her page among the <strong>People</strong>, and then:</p>
 </ul>
 <p>Without a link, your picture is the initials of your name in a colour of your account&#39;s own, drawn
 by EiN itself.</p>
-<p>There is no button to link an account to a person. An administrator makes the link in the terminal:
-it is a softlink named <code>person</code> in the account&#39;s folder under <code>/etc/users</code>. For the account <code>helen</code>
-and the person whose page is at <code>/people/helen-okafor</code>:</p>
+<p>There is no button to link an account to a person. An administrator makes the link in the terminal
+with <code>user set-person</code>, giving the account and the person. For the account <code>helen</code> and the person
+whose page is at <code>/people/helen-okafor</code>:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal, as the administrator</span>
-<span class="hljs-built_in">ln</span> -s /archive/people/helen-okafor /etc/users/helen/person</code></pre></div>
-<p>Helen sees her picture and <strong>Me</strong> the next time her page loads. <code>rm /etc/users/helen/person</code> takes
-the link away again; removing a link never removes the person it points at.</p>
+user set-person helen /archive/people/helen-okafor</code></pre></div>
+<p>Helen sees her picture and <strong>Me</strong> the next time her page loads. Running it again with another
+person moves the link; a person can be linked to one account only, and the command refuses one that
+another account already has. <code>user set-person helen --none</code> takes the link away again; removing a
+link never removes the person it points at.</p>
+<p>The link is a softlink named <code>person</code> in the account&#39;s folder under <code>/etc/users</code>, so
+<code>ls -l /etc/users/helen/person</code> shows it, and <code>user-list --json</code> gives each account&#39;s as
+<code>personPath</code>.</p>
 <h2 id="set-your-preferences">Set your preferences<a class="anchor" href="#set-your-preferences" aria-label="Link to this section"></a></h2>
 <p>Choose your picture, then <strong>Profile</strong>, then the <strong>Preferences</strong> tab. It says: &quot;These apply to you
 alone. They are stored in your home directory and follow you to the terminal as well.&quot; Your

@@ -45,8 +45,9 @@ The old one is in the desk drawer.
   sort in the order they came. Any other name works as well: rename a file, or write a text file of
   your own into the list, and it is an item.
 - Items are in the order their `order` numbers say, in each column of the list. Dragging an item
-  on the page, or `todo-move`, numbers the items of the column it lands in from 1 in their new
-  order; an item with no number comes after those that have one, in the order it was added.
+  on the page, or `todo-move`, gives it a number between those of its new neighbours and writes
+  that item's file alone; where there is no such number, the column is numbered from 1. An item with
+  no number comes after those that have one, in the order it was added.
 - An item can be about something else in EiN, such as a picture to fix or an album to sort: a
   [softlink](../concepts/links.md) under the item's own file points at it, and goes with the item
   when it is done. When the picture is moved or renamed, the link follows it.

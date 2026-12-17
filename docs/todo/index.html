@@ -130,8 +130,9 @@ another module that keeps something of its own on an item.</li>
 sort in the order they came. Any other name works as well: rename a file, or write a text file of
 your own into the list, and it is an item.</li>
 <li>Items are in the order their <code>order</code> numbers say, in each column of the list. Dragging an item
-on the page, or <code>todo-move</code>, numbers the items of the column it lands in from 1 in their new
-order; an item with no number comes after those that have one, in the order it was added.</li>
+on the page, or <code>todo-move</code>, gives it a number between those of its new neighbours and writes
+that item&#39;s file alone; where there is no such number, the column is numbered from 1. An item with
+no number comes after those that have one, in the order it was added.</li>
 <li>An item can be about something else in EiN, such as a picture to fix or an album to sort: a
 <a href="../concepts/links.html">softlink</a> under the item&#39;s own file points at it, and goes with the item
 when it is done. When the picture is moved or renamed, the link follows it.</li>

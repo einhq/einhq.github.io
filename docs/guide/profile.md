@@ -67,17 +67,23 @@ linked to her page among the **People**, and then:
 Without a link, your picture is the initials of your name in a colour of your account's own, drawn
 by EiN itself.
 
-There is no button to link an account to a person. An administrator makes the link in the terminal:
-it is a softlink named `person` in the account's folder under `/etc/users`. For the account `helen`
-and the person whose page is at `/people/helen-okafor`:
+There is no button to link an account to a person. An administrator makes the link in the terminal
+with `user set-person`, giving the account and the person. For the account `helen` and the person
+whose page is at `/people/helen-okafor`:
 
 ```bash
 # in EiN's terminal, as the administrator
-ln -s /archive/people/helen-okafor /etc/users/helen/person
+user set-person helen /archive/people/helen-okafor
 ```
 
-Helen sees her picture and **Me** the next time her page loads. `rm /etc/users/helen/person` takes
-the link away again; removing a link never removes the person it points at.
+Helen sees her picture and **Me** the next time her page loads. Running it again with another
+person moves the link; a person can be linked to one account only, and the command refuses one that
+another account already has. `user set-person helen --none` takes the link away again; removing a
+link never removes the person it points at.
+
+The link is a softlink named `person` in the account's folder under `/etc/users`, so
+`ls -l /etc/users/helen/person` shows it, and `user-list --json` gives each account's as
+`personPath`.
 
 ## Set your preferences
 

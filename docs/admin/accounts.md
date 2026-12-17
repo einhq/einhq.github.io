@@ -358,6 +358,7 @@ user-invite helen --new              # a sign-in link, /invite/<code>, for 7 day
 user-invite helen                    # show it again; --off takes it away
 user-update helen --name='Helen Okafor' --description='Scans the family letters'
 user-set-primary-group helen family
+user-set-person helen /archive/people/helen-okafor   # with the Archive: her picture and Me; --none unlinks
 user-rename peggy peggy.wren         # signs her out; her home becomes /home/peggy.wren
 user-disable helen                   # signs her out everywhere and keeps her out
 user-enable helen
