@@ -56,8 +56,8 @@ personal group.
 3. **E-mail** is optional. With one, the person can sign in with it instead of the username. No
    two accounts can have the same address, and EiN sends no e-mail to it.
 4. Check **Username**. It is suggested from the name (`helen`) until you type one. It is lower
-   case, holds only letters, digits and `.` `_` `-`, starts with a letter or `_`, and cannot be
-   changed later. It cannot be the name of an existing account or group.
+   case, holds only letters, digits and `.` `_` `-`, starts with a letter or `_`. It cannot be
+   the name of an existing account or group. You can [change it later](#username).
 5. Type a **Password** and **Repeat** it, or leave both empty to set the password later. An
    account without a password cannot sign in.
 6. Under **Groups**, **Users** is ticked and greyed: everyone who signs in is in it. The groups
@@ -80,7 +80,7 @@ password there.
 
 Pick the account in the list. Its panel shows its picture, display name, username and uid, and
 badges for its state: **Administrator**, **Guest**, **Disabled**, **Needs a password** or
-**Signed in now**. Below are five sections, each saved on its own.
+**Signed in now**. Below are its sections, each saved on its own.
 
 ### Profile
 
@@ -93,6 +93,21 @@ greyed out while **Display name** is empty: every account has a name.
 The account's picture is not set here: with the [Archive](../archive/index.md) installed, it is the
 cover photo of the person in the archive that the account is linked to. [Your picture and the person you are](../guide/profile.md#your-picture-and-the-person-you-are)
 shows how to make that link in the terminal.
+
+### Username
+
+Type a new username and choose **Rename**. It follows the same rules as a new account's, and no
+account or group may have it. From then on the person signs in with it; their password, SSH keys and e-mail address
+are as before. Everything they own and made stays theirs, what is shared with them stays shared,
+and these take the new name with them:
+
+- their home folder, such as `/home/helen`, with every link in EiN to something in it;
+- their personal group, and their place in other groups;
+- the settings that name them, such as the default owner.
+
+Renaming signs them out everywhere, so tell them the new name. Addresses kept outside EiN that go
+through their home folder, such as an SFTP program's bookmark, need the new name too. The built-in
+`admin` and `guest` keep theirs.
 
 ### Groups
 
@@ -187,6 +202,11 @@ The `admin` account has neither button: "The administrator can't be disabled or 
 EiN ends the person's sessions, says how many items passed to whom, and returns to the list. Their
 personal group goes too, unless someone else is in it; then it stays, and EiN says so.
 
+Their name stays on what they made: their comments and the albums and pictures they added still say
+who it was, though there is no account any more and the username is free for someone else. EiN keeps these names in
+`/etc/former-users.yaml`, which the administrator can edit; take an entry out to forget a name, and
+its number is shown instead.
+
 > [!WARNING]
 > There is no undo, and deleted home folders do not go to the trash. If you only want to keep
 > someone out, use **Disable sign-in** instead. Only a [backup](data.md#back-up-ein) of the whole
@@ -202,7 +222,7 @@ something, such as a `family` group when friends also have accounts.
 
 1. Open **Settings → Groups** and choose the **New group** button beside the filter.
 2. Type a **Name**, such as `family`. It is how commands and settings name the group, follows the
-   same rules as a username, and cannot be changed later.
+   same rules as a username. You can change it later in the group's panel.
 3. Type a **Title**, such as Family, and a **Description** if you like. The title is what people
    see where things are shared with the group.
 4. Tick the **Members**. This is optional; you can add anyone later, here or on their own page.
@@ -215,6 +235,9 @@ count of the rest. `users` reads **Everyone**. Personal groups are hidden until 
 In a group's panel:
 
 - **Profile** changes its **Title** and **Description**, saved with **Save profile**.
+- **Name** changes what commands and settings call the group: type the new one and choose **Rename**.
+  Its shared home moves with it, its members stay, and what is shared with it stays shared.
+  Built-in groups keep their names, and a personal group is renamed with its account.
 - **Members** has a box per account: tick to add, untick to remove. Someone whose primary group it
   is stays ticked and greyed; the panel links to their page, where their primary group is changed.
   An account that no longer exists but is still linked shows as **no longer an account**, ready to
@@ -335,9 +358,10 @@ user-invite helen --new              # a sign-in link, /invite/<code>, for 7 day
 user-invite helen                    # show it again; --off takes it away
 user-update helen --name='Helen Okafor' --description='Scans the family letters'
 user-set-primary-group helen family
+user-rename peggy peggy.wren         # signs her out; her home becomes /home/peggy.wren
 user-disable helen                   # signs her out everywhere and keeps her out
 user-enable helen
-user-delete helen --to=peggy         # what she owned passes to peggy
+user-delete helen --to=admin         # what she owned passes to admin
 user-delete helen --unused           # only when nothing but her account names her; says what does
 
 group-create family --title=Family --home   # --home: with a shared home, /groups/family
@@ -348,6 +372,7 @@ group-remove-member family helen
 group-remove-member users kitchen    # out of what is shared with every account, the accounts, logs and
                                      # System page included; add-member puts it back
 group-update family --description='The Wrenfield household'
+group-rename friends neighbours      # its home, if it has one, becomes /groups/neighbours
 group-delete family --to=users       # --force when it is someone's primary group,
                                      # --remove-home when it has a shared home
 ```
@@ -363,6 +388,7 @@ To see who there is and who is signed in:
 ```bash
 # in EiN's terminal
 user-list                # every account, with uid and title; --inactive for the disabled ones
+user-list --former       # deleted accounts whose names are kept for what they made
 user-info helen
 user-groups helen
 group-list --members     # every group, and who is linked into it

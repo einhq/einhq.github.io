@@ -108,7 +108,7 @@
 </ul>
 <p>A command of a family, such as <code>mod-install</code> or <code>user-passwd</code>, can be typed as two words where the family has a command of its own: <code>mod install archive</code>. In the shell, <code>&lt;command&gt; --help</code> says the same as these pages, for what is installed there; the documentation page in the Web UI has them too.</p>
 <h2 id="core">Core<a class="anchor" href="#core" aria-label="Link to this section"></a></h2>
-<p><a href="commands-core.html">All 239 in full</a>.</p>
+<p><a href="commands-core.html">All 241 in full</a>.</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -419,6 +419,10 @@
 <tr>
 <td><a href="commands-core.html#group-remove-member">group-remove-member</a></td>
 <td>Remove a user from a group; from users (everyone), take the account out of what is shared with every account.</td>
+</tr>
+<tr>
+<td><a href="commands-core.html#group-rename">group-rename</a></td>
+<td>Change a group&#39;s name: its home, its members, the links into them, the settings that name it and the modules kept to it follow, and what is shared with it stays shared with it.</td>
 </tr>
 <tr>
 <td><a href="commands-core.html#group-resolve">group-resolve</a></td>
@@ -990,7 +994,7 @@
 </tr>
 <tr>
 <td><a href="commands-core.html#user-delete">user-delete</a></td>
-<td>Delete a user account, its home, its own group, and its open sessions; what it owned goes to another user, or with --unused it goes only when nothing outside it names it.</td>
+<td>Delete a user account, its home, its own group, and its open sessions; what it owned goes to another user and its name is kept for what it made, or with --unused it goes only when nothing outside it names it.</td>
 </tr>
 <tr>
 <td><a href="commands-core.html#user-disable">user-disable</a></td>
@@ -1035,6 +1039,10 @@
 <tr>
 <td><a href="commands-core.html#user-passwd">user-passwd</a></td>
 <td>Change user password; the account&#39;s other sign-ins end.</td>
+</tr>
+<tr>
+<td><a href="commands-core.html#user-rename">user-rename</a></td>
+<td>Change an account&#39;s username: its home, its own group, its memberships, the links to them and the settings that name it follow, what it owns and made stays its own, and its open sessions end.</td>
 </tr>
 <tr>
 <td><a href="commands-core.html#user-resolve">user-resolve</a></td>

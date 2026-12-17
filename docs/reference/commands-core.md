@@ -2,9 +2,9 @@
 
 # Core commands
 
-The commands every EiN has, whatever modules it runs. 239 of them, by name. Every command also says this with `--help`; [Commands](commands.md) explains how to read an entry.
+The commands every EiN has, whatever modules it runs. 241 of them, by name. Every command also says this with `--help`; [Commands](commands.md) explains how to read an entry.
 
-[abspath](#abspath) · [access-log](#access-log) · [access-log-purge](#access-log-purge) · [acl](#acl) · [admin](#admin) · [attrs](#attrs) · [audit](#audit) · [awk](#awk) · [base64](#base64) · [basename](#basename) · [cat](#cat) · [chmod](#chmod) · [chown](#chown) · [clear](#clear) · [comment](#comment) · [completion](#completion) · [completion-arg](#completion-arg) · [completion-commands](#completion-commands) · [completion-entity](#completion-entity) · [completion-group](#completion-group) · [completion-path](#completion-path) · [completion-subcommand](#completion-subcommand) · [completion-user](#completion-user) · [config](#config) · [config-get](#config-get) · [config-list](#config-list) · [config-publish](#config-publish) · [config-set](#config-set) · [config-unset](#config-unset) · [cp](#cp) · [curl](#curl) · [cut](#cut) · [date](#date) · [detach](#detach) · [device-app](#device-app) · [device-config](#device-config) · [device-create](#device-create) · [device-forget](#device-forget) · [device-history](#device-history) · [device-key](#device-key) · [device-label](#device-label) · [device-show](#device-show) · [devices](#devices) · [df](#df) · [dirname](#dirname) · [dmesg](#dmesg) · [docs](#docs) · [docs-commands](#docs-commands) · [docs-env](#docs-env) · [docs-find](#docs-find) · [docs-node-types](#docs-node-types) · [du](#du) · [edit](#edit) · [env](#env) · [events](#events) · [facets](#facets) · [file-stat](#file-stat) · [file-sync](#file-sync) · [find](#find) · [find-containing](#find-containing) · [find-nearby](#find-nearby) · [find-similar](#find-similar) · [fold](#fold) · [gauges](#gauges) · [grep](#grep) · [group](#group) · [group-add-member](#group-add-member) · [group-create](#group-create) · [group-delete](#group-delete) · [group-exists](#group-exists) · [group-home](#group-home) · [group-info](#group-info) · [group-is-member](#group-is-member) · [group-list](#group-list) · [group-members](#group-members) · [group-remove-member](#group-remove-member) · [group-resolve](#group-resolve) · [group-update](#group-update) · [gunzip](#gunzip) · [gzip](#gzip) · [head](#head) · [health](#health) · [host-metrics](#host-metrics) · [http-server](#http-server) · [info](#info) · [jq](#jq) · [label](#label) · [labels](#labels) · [ln](#ln) · [log-append](#log-append) · [log-read](#log-read) · [login](#login) · [logout](#logout) · [ls](#ls) · [members](#members) · [metrics-sampler](#metrics-sampler) · [mime](#mime) · [mkbuf](#mkbuf) · [mkdir](#mkdir) · [mkfile](#mkfile) · [mklog](#mklog) · [mknode](#mknode) · [mkpool](#mkpool) · [mkqueue](#mkqueue) · [mkrouter](#mkrouter) · [mod](#mod) · [mod-cache](#mod-cache) · [mod-changelog](#mod-changelog) · [mod-groups](#mod-groups) · [mod-info](#mod-info) · [mod-install](#mod-install) · [mod-list](#mod-list) · [mod-outdated](#mod-outdated) · [mod-remove](#mod-remove) · [mod-search](#mod-search) · [mod-setup](#mod-setup) · [mod-status](#mod-status) · [mount](#mount) · [mv](#mv) · [news](#news) · [nohup](#nohup) · [onthisday](#onthisday) · [parse-search](#parse-search) · [pipeline](#pipeline) · [pipeline-cancel](#pipeline-cancel) · [pipeline-define](#pipeline-define) · [pipeline-engine](#pipeline-engine) · [pipeline-heal](#pipeline-heal) · [pipeline-instances](#pipeline-instances) · [pipeline-list](#pipeline-list) · [pipeline-overview](#pipeline-overview) · [pipeline-prune](#pipeline-prune) · [pipeline-remove](#pipeline-remove) · [pipeline-repair](#pipeline-repair) · [pipeline-rerun](#pipeline-rerun) · [pipeline-restart](#pipeline-restart) · [pipeline-start](#pipeline-start) · [pipeline-status](#pipeline-status) · [pipeline-step-restart](#pipeline-step-restart) · [pipeline-undefine](#pipeline-undefine) · [pipeline-worker](#pipeline-worker) · [pool](#pool) · [pool-add](#pool-add) · [pool-cancel](#pool-cancel) · [pool-claim](#pool-claim) · [pool-list](#pool-list) · [pool-purge](#pool-purge) · [pool-retry](#pool-retry) · [pool-stat](#pool-stat) · [pool-wake](#pool-wake) · [position-get](#position-get) · [position-set](#position-set) · [props](#props) · [ps](#ps) · [queue-dead](#queue-dead) · [queue-peek](#queue-peek) · [reach-check](#reach-check) · [relate](#relate) · [relations-guard](#relations-guard) · [renditions](#renditions) · [resolve-id](#resolve-id) · [rev](#rev) · [rm](#rm) · [rmdir](#rmdir) · [runas](#runas) · [scp](#scp) · [search](#search) · [sed](#sed) · [seq](#seq) · [service](#service) · [service-add](#service-add) · [service-disable](#service-disable) · [service-enable](#service-enable) · [service-list](#service-list) · [service-remove](#service-remove) · [service-restart](#service-restart) · [service-start](#service-start) · [service-start-all](#service-start-all) · [service-status](#service-status) · [service-stop](#service-stop) · [service-stop-all](#service-stop-all) · [session-reap](#session-reap) · [share](#share) · [share-info](#share-info) · [share-link](#share-link) · [share-set](#share-set) · [sleep](#sleep) · [sort](#sort) · [ssh](#ssh) · [ssh-copy-id](#ssh-copy-id) · [ssh-keygen](#ssh-keygen) · [ssh-server](#ssh-server) · [star](#star) · [stat](#stat) · [stats-overview](#stats-overview) · [stream-file](#stream-file) · [stream-page](#stream-page) · [supervisor](#supervisor) · [supervisor-install](#supervisor-install) · [supervisor-status](#supervisor-status) · [supervisor-update](#supervisor-update) · [system-info](#system-info) · [tail](#tail) · [tar](#tar) · [top](#top) · [tr](#tr) · [trash](#trash) · [truncate](#truncate) · [ui-build](#ui-build) · [ui-icons](#ui-icons) · [ui-nav](#ui-nav) · [ui-notice](#ui-notice) · [uniq](#uniq) · [unmount](#unmount) · [unrelate](#unrelate) · [unzip](#unzip) · [user](#user) · [user-create](#user-create) · [user-delete](#user-delete) · [user-disable](#user-disable) · [user-elevate](#user-elevate) · [user-enable](#user-enable) · [user-exists](#user-exists) · [user-groups](#user-groups) · [user-id](#user-id) · [user-info](#user-info) · [user-invite](#user-invite) · [user-invite-accept](#user-invite-accept) · [user-list](#user-list) · [user-passwd](#user-passwd) · [user-resolve](#user-resolve) · [user-set-primary-group](#user-set-primary-group) · [user-update](#user-update) · [user-whoami](#user-whoami) · [uuid](#uuid) · [wc](#wc) · [who](#who) · [www](#www) · [xargs](#xargs)
+[abspath](#abspath) · [access-log](#access-log) · [access-log-purge](#access-log-purge) · [acl](#acl) · [admin](#admin) · [attrs](#attrs) · [audit](#audit) · [awk](#awk) · [base64](#base64) · [basename](#basename) · [cat](#cat) · [chmod](#chmod) · [chown](#chown) · [clear](#clear) · [comment](#comment) · [completion](#completion) · [completion-arg](#completion-arg) · [completion-commands](#completion-commands) · [completion-entity](#completion-entity) · [completion-group](#completion-group) · [completion-path](#completion-path) · [completion-subcommand](#completion-subcommand) · [completion-user](#completion-user) · [config](#config) · [config-get](#config-get) · [config-list](#config-list) · [config-publish](#config-publish) · [config-set](#config-set) · [config-unset](#config-unset) · [cp](#cp) · [curl](#curl) · [cut](#cut) · [date](#date) · [detach](#detach) · [device-app](#device-app) · [device-config](#device-config) · [device-create](#device-create) · [device-forget](#device-forget) · [device-history](#device-history) · [device-key](#device-key) · [device-label](#device-label) · [device-show](#device-show) · [devices](#devices) · [df](#df) · [dirname](#dirname) · [dmesg](#dmesg) · [docs](#docs) · [docs-commands](#docs-commands) · [docs-env](#docs-env) · [docs-find](#docs-find) · [docs-node-types](#docs-node-types) · [du](#du) · [edit](#edit) · [env](#env) · [events](#events) · [facets](#facets) · [file-stat](#file-stat) · [file-sync](#file-sync) · [find](#find) · [find-containing](#find-containing) · [find-nearby](#find-nearby) · [find-similar](#find-similar) · [fold](#fold) · [gauges](#gauges) · [grep](#grep) · [group](#group) · [group-add-member](#group-add-member) · [group-create](#group-create) · [group-delete](#group-delete) · [group-exists](#group-exists) · [group-home](#group-home) · [group-info](#group-info) · [group-is-member](#group-is-member) · [group-list](#group-list) · [group-members](#group-members) · [group-remove-member](#group-remove-member) · [group-rename](#group-rename) · [group-resolve](#group-resolve) · [group-update](#group-update) · [gunzip](#gunzip) · [gzip](#gzip) · [head](#head) · [health](#health) · [host-metrics](#host-metrics) · [http-server](#http-server) · [info](#info) · [jq](#jq) · [label](#label) · [labels](#labels) · [ln](#ln) · [log-append](#log-append) · [log-read](#log-read) · [login](#login) · [logout](#logout) · [ls](#ls) · [members](#members) · [metrics-sampler](#metrics-sampler) · [mime](#mime) · [mkbuf](#mkbuf) · [mkdir](#mkdir) · [mkfile](#mkfile) · [mklog](#mklog) · [mknode](#mknode) · [mkpool](#mkpool) · [mkqueue](#mkqueue) · [mkrouter](#mkrouter) · [mod](#mod) · [mod-cache](#mod-cache) · [mod-changelog](#mod-changelog) · [mod-groups](#mod-groups) · [mod-info](#mod-info) · [mod-install](#mod-install) · [mod-list](#mod-list) · [mod-outdated](#mod-outdated) · [mod-remove](#mod-remove) · [mod-search](#mod-search) · [mod-setup](#mod-setup) · [mod-status](#mod-status) · [mount](#mount) · [mv](#mv) · [news](#news) · [nohup](#nohup) · [onthisday](#onthisday) · [parse-search](#parse-search) · [pipeline](#pipeline) · [pipeline-cancel](#pipeline-cancel) · [pipeline-define](#pipeline-define) · [pipeline-engine](#pipeline-engine) · [pipeline-heal](#pipeline-heal) · [pipeline-instances](#pipeline-instances) · [pipeline-list](#pipeline-list) · [pipeline-overview](#pipeline-overview) · [pipeline-prune](#pipeline-prune) · [pipeline-remove](#pipeline-remove) · [pipeline-repair](#pipeline-repair) · [pipeline-rerun](#pipeline-rerun) · [pipeline-restart](#pipeline-restart) · [pipeline-start](#pipeline-start) · [pipeline-status](#pipeline-status) · [pipeline-step-restart](#pipeline-step-restart) · [pipeline-undefine](#pipeline-undefine) · [pipeline-worker](#pipeline-worker) · [pool](#pool) · [pool-add](#pool-add) · [pool-cancel](#pool-cancel) · [pool-claim](#pool-claim) · [pool-list](#pool-list) · [pool-purge](#pool-purge) · [pool-retry](#pool-retry) · [pool-stat](#pool-stat) · [pool-wake](#pool-wake) · [position-get](#position-get) · [position-set](#position-set) · [props](#props) · [ps](#ps) · [queue-dead](#queue-dead) · [queue-peek](#queue-peek) · [reach-check](#reach-check) · [relate](#relate) · [relations-guard](#relations-guard) · [renditions](#renditions) · [resolve-id](#resolve-id) · [rev](#rev) · [rm](#rm) · [rmdir](#rmdir) · [runas](#runas) · [scp](#scp) · [search](#search) · [sed](#sed) · [seq](#seq) · [service](#service) · [service-add](#service-add) · [service-disable](#service-disable) · [service-enable](#service-enable) · [service-list](#service-list) · [service-remove](#service-remove) · [service-restart](#service-restart) · [service-start](#service-start) · [service-start-all](#service-start-all) · [service-status](#service-status) · [service-stop](#service-stop) · [service-stop-all](#service-stop-all) · [session-reap](#session-reap) · [share](#share) · [share-info](#share-info) · [share-link](#share-link) · [share-set](#share-set) · [sleep](#sleep) · [sort](#sort) · [ssh](#ssh) · [ssh-copy-id](#ssh-copy-id) · [ssh-keygen](#ssh-keygen) · [ssh-server](#ssh-server) · [star](#star) · [stat](#stat) · [stats-overview](#stats-overview) · [stream-file](#stream-file) · [stream-page](#stream-page) · [supervisor](#supervisor) · [supervisor-install](#supervisor-install) · [supervisor-status](#supervisor-status) · [supervisor-update](#supervisor-update) · [system-info](#system-info) · [tail](#tail) · [tar](#tar) · [top](#top) · [tr](#tr) · [trash](#trash) · [truncate](#truncate) · [ui-build](#ui-build) · [ui-icons](#ui-icons) · [ui-nav](#ui-nav) · [ui-notice](#ui-notice) · [uniq](#uniq) · [unmount](#unmount) · [unrelate](#unrelate) · [unzip](#unzip) · [user](#user) · [user-create](#user-create) · [user-delete](#user-delete) · [user-disable](#user-disable) · [user-elevate](#user-elevate) · [user-enable](#user-enable) · [user-exists](#user-exists) · [user-groups](#user-groups) · [user-id](#user-id) · [user-info](#user-info) · [user-invite](#user-invite) · [user-invite-accept](#user-invite-accept) · [user-list](#user-list) · [user-passwd](#user-passwd) · [user-rename](#user-rename) · [user-resolve](#user-resolve) · [user-set-primary-group](#user-set-primary-group) · [user-update](#user-update) · [user-whoami](#user-whoami) · [uuid](#uuid) · [wc](#wc) · [who](#who) · [www](#www) · [xargs](#xargs)
 
 ## A
 
@@ -89,8 +89,8 @@ acl [-m <string>] [-x <string>] [-b] [-r] [-L] <path>
 
 | Option | What it does |
 | --- | --- |
-| `-m <string>` | add or modify an entry (u:<user>:<perms> or g:<group>:<perms>) |
-| `-x <string>` | remove an entry (u:<user> or g:<group>) |
+| `-m <string>` | add or modify an entry (u:\<user>:\<perms> or g:\<group>:\<perms>) |
+| `-x <string>` | remove an entry (u:\<user> or g:\<group>) |
 | `-b` | remove the user and group entries (share links stay: share-link removes them) |
 | `-r` | apply to the whole subtree, skipping nodes that hold their own access. |
 | `-L` | do not follow symbolic links. |
@@ -270,7 +270,7 @@ cat /archive/albums/Exempelalbum_2019/files/notes.txt
 cat -t /archive/people/Anna_Exempel/measurements/weight
 ```
 
-With `JSON_OUTPUT=1`: the node's contents; with -t on a log, lines like 2016-09-04T16:13:27.739Z<TAB>{"value":83.4}.
+With `JSON_OUTPUT=1`: the node's contents; with -t on a log, lines like 2016-09-04T16:13:27.739Z\<TAB>{"value":83.4}.
 
 ### `chmod`
 
@@ -790,7 +790,7 @@ device-history [-n <string>] [--since=<string>] [--until=<string>] [--bucket=<st
 
 | Argument | What it is |
 | --- | --- |
-| `<endpoint>` | <device>/<endpoint>, or its path under /dev. |
+| `<endpoint>` | \<device>/\<endpoint>, or its path under /dev. |
 
 | Option | What it does |
 | --- | --- |
@@ -810,7 +810,7 @@ With `JSON_OUTPUT=1`: DeviceHistory.
 
 ### `device-key`
 
-The key that lets a device write to /file/dev/<device> and its endpoints without signing in, and the URL a phone or tracker is given (its track's, /file/dev/<device>/position): shown, made new (--new) or taken away (--off)
+The key that lets a device write to /file/dev/\<device> and its endpoints without signing in, and the URL a phone or tracker is given (its track's, /file/dev/\<device>/position): shown, made new (--new) or taken away (--off)
 
 <small>changes things</small>
 
@@ -848,7 +848,7 @@ device-label <target> <label>...
 
 | Argument | What it is |
 | --- | --- |
-| `<target>` | <device> or <device>/<endpoint>. |
+| `<target>` | \<device> or \<device>/\<endpoint>. |
 | `<label>...` | the name to show. |
 
 ```bash
@@ -1186,7 +1186,7 @@ With `JSON_OUTPUT=1`: nothing; the node's size and checksum are brought in line 
 
 ### `find`
 
-Search for nodes under a path, as GNU find does: starting points, then an expression of tests (-name -iname -path -ipath GLOB, -regex -iregex RE on the whole path, -type f\|d\|l\|<node type>, -empty, -size [+-]N[cwbkMG], -user -group NAME, -uid -gid N, -newer PATH, -mmin and -mtime [+-]N), operators (! -not -a -o and parentheses), options (-maxdepth -mindepth N, -depth) and actions (-print -print0 -printf FORMAT -prune -quit -delete, -exec CMD {} ';' and -exec CMD {} +); -printf knows %p %f %h %P %d %s %y %m %u %g %U %G %t %c and %Tk %Ck %Bk for k in @YymdHMSFTDab+; the flags below are the same tests.
+Search for nodes under a path, as GNU find does: starting points, then an expression of tests (-name -iname -path -ipath GLOB, -regex -iregex RE on the whole path, -type f\|d\|l\|\<node type>, -empty, -size [+-]N[cwbkMG], -user -group NAME, -uid -gid N, -newer PATH, -mmin and -mtime [+-]N), operators (! -not -a -o and parentheses), options (-maxdepth -mindepth N, -depth) and actions (-print -print0 -printf FORMAT -prune -quit -delete, -exec CMD {} ';' and -exec CMD {} +); -printf knows %p %f %h %P %d %s %y %m %u %g %U %G %t %c and %Tk %Ck %Bk for k in @YymdHMSFTDab+; the flags below are the same tests.
 
 <small>reads only</small>
 
@@ -1233,8 +1233,8 @@ find-containing [--lat=<string>] [--lng=<string>] [--limit=<string>] <lat> <lng>
 
 | Option | What it does |
 | --- | --- |
-| `--lat=<string>` | latitude, as --lat=<n> — required form for a negative coordinate. |
-| `--lng=<string>` | longitude, as --lng=<n> — required form for a negative coordinate. |
+| `--lat=<string>` | latitude, as --lat=\<n> — required form for a negative coordinate. |
+| `--lng=<string>` | longitude, as --lng=\<n> — required form for a negative coordinate. |
 | `--limit=<string>` | max results (default: 10) |
 
 ### `find-nearby`
@@ -1516,6 +1516,25 @@ group-remove-member <group> <user>
 | `<group>` | group to remove the user from. |
 | `<user>` | user to remove from the group. |
 
+### `group-rename`
+
+Change a group's name: its home, its members, the links into them, the settings that name it and the modules kept to it follow, and what is shared with it stays shared with it.
+
+<small>administrators only · changes things</small>
+
+```text
+group-rename <groupname> <new-name>
+```
+
+| Argument | What it is |
+| --- | --- |
+| `<groupname>` | the group. |
+| `<new-name>` | its new name, which no group or account has. |
+
+```bash
+group-rename family wrenfields
+```
+
 ### `group-resolve`
 
 Resolve group name to GID or vice versa.
@@ -1743,7 +1762,7 @@ With `JSON_OUTPUT=1`: for `list`, the labels on the node; for `add` and `remove`
 
 ### `labels`
 
-List labels (all, or of a node); search --tag <label> finds what carries one.
+List labels (all, or of a node); search --tag \<label> finds what carries one.
 
 <small>reads only</small>
 
@@ -1930,11 +1949,11 @@ members /archive/albums/Exempelalbum_2019
 members /archive/tags/segling
 ```
 
-With `JSON_OUTPUT=1`: every member's path, node id and, for a member held by a link, the link; with a type's own command (members-<type>), also which member stands for a folded group.
+With `JSON_OUTPUT=1`: every member's path, node id and, for a member held by a link, the link; with a type's own command (members-\<type>), also which member stands for a folded group.
 
 ### `metrics-sampler`
 
-Sample EiN's own resources, storage and workload into /var/logs/metrics, and the machine's readings into its device /dev/<hostname> (long-running)
+Sample EiN's own resources, storage and workload into /var/logs/metrics, and the machine's readings into its device /dev/\<hostname> (long-running)
 
 <small>administrators only · changes things</small>
 
@@ -2214,7 +2233,7 @@ mod-install [--force] [--missing] [--groups=<string>] [--no-setup] [--background
 
 | Argument | What it is |
 | --- | --- |
-| `<module>...` | A published module by name (archive), or its repository (https://github.com/einhq/module-archive), either with @branch, @tag or @commit (its id whole, or its first seven characters or more); without one, its newest release (v<version> tag) that this core can run, or its default branch when it has none. Several are one change: the ranges between them are judged as they will be once all are installed. |
+| `<module>...` | A published module by name (archive), or its repository (https://github.com/einhq/module-archive), either with @branch, @tag or @commit (its id whole, or its first seven characters or more); without one, its newest release (v\<version> tag) that this core can run, or its default branch when it has none. Several are one change: the ranges between them are judged as they will be once all are installed. |
 
 | Option | What it does |
 | --- | --- |
@@ -2536,7 +2555,7 @@ pipeline-instances [-s <string>] [--limit=<string>] [--after=<string>] [<name>]
 | --- | --- |
 | `-s <string>` | Filter by status. |
 | `--limit=<string>` | Page size (default 100) |
-| `--after=<string>` | Keyset cursor from a previous page (<startedAt>:<id>) |
+| `--after=<string>` | Keyset cursor from a previous page (\<startedAt>:\<id>) |
 
 ### `pipeline-list`
 
@@ -2930,7 +2949,7 @@ position-set [--lat=<string>] [--lng=<string>] [--radius=<string>] [--polygon=<s
 
 | Argument | What it is |
 | --- | --- |
-| `<path>` | path of the position node, such as <location>/position. |
+| `<path>` | path of the position node, such as \<location>/position. |
 
 | Option | What it does |
 | --- | --- |
@@ -3261,16 +3280,16 @@ search [-l <number>] [--limit=<number>] [--kind=<string>] [--tag=<string>] [--fr
 | `--after=<string>` | alias for --from. |
 | `--before=<string>` | alias for --to. |
 | `--creator=<string>` | media created (uploaded or imported) by a user, by name or uid. |
-| `--subject=<string>` | media a subject has, as <kind>:<slug or path> (person:anna-exempel, location:…, camera:…) or a path; any kind a subject-<kind> command answers for (repeatable, intersected). For a town or country use --bbox from location-region. |
-| `--subject-name=<string>` | media of any subject of a kind whose name matches, as <kind>:<words> (person:anna); repeatable groups intersect. |
+| `--subject=<string>` | media a subject has, as \<kind>:\<slug or path> (person:anna-exempel, location:…, camera:…) or a path; any kind a subject-\<kind> command answers for (repeatable, intersected). For a town or country use --bbox from location-region. |
+| `--subject-name=<string>` | media of any subject of a kind whose name matches, as \<kind>:\<words> (person:anna); repeatable groups intersect. |
 | `--under=<path>` | media held by one album or directory (its own level; softlink members followed) |
 | `--include-stacked` | with --under, include hidden stack members (internal aggregate mode) |
 | `--within=<path>` | media anywhere in the tree under this directory, at any depth; by time, with the undated after the dated when there is no date window. Inside an unlisted tree (staging) it lists what the library's searches leave out. |
 | `--include-unlisted=<path>` | a directory in an unlisted tree (staging) to list as well, the rest of the tree still left out (repeatable) |
 | `--undated` | only media with no capture time, in the order it arrived. |
 | `--missing=<string>` | only what lacks this attr, dotted for a nested one (duplicate.deferred); repeatable, each must be missing. Quick on an attr core or a module keeps statistics on (labels, damage); on another one it may read the whole library. |
-| `--has=<string>` | only what holds this value in an attr, as <attr>=<value>: the attr is the value, or a list holding it (labels=sea); repeatable, each must hold. Quick on an attr core or a module indexes (labels, damage); on another one it may read the whole library. |
-| `--like=<path>` | rank by how much each picture looks like this photo or video (more like this), or like a label's tag directory (/archive/tags/<label>, by its model), instead of by words; the other filters still narrow it. |
+| `--has=<string>` | only what holds this value in an attr, as \<attr>=\<value>: the attr is the value, or a list holding it (labels=sea); repeatable, each must hold. Quick on an attr core or a module indexes (labels, damage); on another one it may read the whole library. |
+| `--like=<path>` | rank by how much each picture looks like this photo or video (more like this), or like a label's tag directory (/archive/tags/\<label>, by its model), instead of by words; the other filters still narrow it. |
 | `--bbox=<string>` | region as north,south,east,west. |
 | `--circle=<string>` | region as lat,lng,radiusMeters. |
 | `--polygon=<string>` | region as "lat,lng;lat,lng;lat,lng". |
@@ -3570,7 +3589,7 @@ share-link [--expires=<string>] [--never] [--as=<user>] [--page=<string>] [--soc
 | `--expires=<string>` | create and set: when the link stops working, a date or epoch ms (default: 30 days) |
 | `--never` | create and set: the link does not expire. |
 | `--as=<user>` | create: the link shows things as this account sees them, read-only, for a screen that never signs in (yours, or for an administrator one that is not an administrator's) |
-| `--page=<string>` | create: the page of the Web UI the link opens, in place of the one the node's type or folder has (/games/<module>/<game>) |
+| `--page=<string>` | create: the page of the Web UI the link opens, in place of the one the node's type or folder has (/games/\<module>/\<game>) |
 | `--sockets` | create: whoever holds the link may also connect to the socket nodes under what it opens, as you, to take part in something live there (a game's servers) |
 | `--session` | open: act as the link in the whole session, not just this shell. |
 
@@ -3605,8 +3624,8 @@ share-set [--mode=<string>] [--owner=<string>] [--group=<string>] [--default-own
 | `--group=<string>` | group for the node, by name or gid (one the caller is in, unless administrator) |
 | `--default-owner` | give the node the configured default owner and group (CFG_DEFAULT_SHARE_OWNER, CFG_DEFAULT_SHARE_GROUP) |
 | `--reference=<path>` | share the node as this one is: its group, mode and acl (the owner stays) |
-| `-m <string>` | add or modify an entry (u:<user>:<perms> or g:<group>:<perms>) |
-| `-x <string>` | remove an entry (u:<user> or g:<group>) |
+| `-m <string>` | add or modify an entry (u:\<user>:\<perms> or g:\<group>:\<perms>) |
+| `-x <string>` | remove an entry (u:\<user> or g:\<group>) |
 | `-b` | remove the user and group entries before applying -m (share links stay) |
 | `--drop-links` | remove the share links' entries too, so no link opens the nodes. |
 | `--pin` | hold this node against access changes made further up. |
@@ -3730,8 +3749,8 @@ ssh-keygen [-t <string>] [-b <number>] [-f <path>] [-C <string>] [-N <string>] [
 | --- | --- |
 | `-t <string>` | key type: ed25519 (default), ecdsa, rsa. |
 | `-b <number>` | bits: RSA 3072 (default) or more, ECDSA 256/384/521. |
-| `-f <path>` | key file (default ~/.ssh/id_<type>) |
-| `-C <string>` | comment (default <user>@ein) |
+| `-f <path>` | key file (default ~/.ssh/id_\<type>) |
+| `-C <string>` | comment (default \<user>@ein) |
 | `-N <string>` | passphrase; asked for when omitted at a terminal. |
 | `-q` | quiet. |
 | `-l` | show the key file's fingerprint instead. |
@@ -3763,7 +3782,7 @@ ssh-server [--port=<string>]
 
 ### `star`
 
-Bookmark nodes as softlinks in $HOME/stars (star <path>..., star -d <path>..., star [list])
+Bookmark nodes as softlinks in $HOME/stars (star \<path>..., star -d \<path>..., star [list])
 
 <small>reads only</small>
 
@@ -3855,9 +3874,9 @@ stream-page [--press] [--state] [--message] <route>
 
 | Option | What it does |
 | --- | --- |
-| `--press` | press keys in a page streamed so: --press <id> <key>..., by the command CFG_PAGE_CONTROL names. |
-| `--state` | what a page streamed so says it shows: --state <id>. |
-| `--message` | hand a page streamed so a message: --message <id> '{"seek":80}'. |
+| `--press` | press keys in a page streamed so: --press \<id> \<key>..., by the command CFG_PAGE_CONTROL names. |
+| `--state` | what a page streamed so says it shows: --state \<id>. |
+| `--message` | hand a page streamed so a message: --message \<id> '{"seek":80}'. |
 
 ```bash
 stream-page /dashboard-wall/Kitchen
@@ -3867,7 +3886,7 @@ stream-page --state page-3f2a9c41d07b5e18
 stream-page --message page-3f2a9c41d07b5e18 '{"seek":80}'
 ```
 
-With `JSON_OUTPUT=1`: id: the stream's, for --press, --state and --message; path: its stream nodes <path>.mp4 and <path>.ts, the caller's; remote: the MP4 for a screen near a browser; hls: the live HLS playlist; those two without signing in, until nobody has read it for a while. --press, --message: ok. --state: what the page says it shows (title, path, kind, position, media with time, duration and paused), or null.
+With `JSON_OUTPUT=1`: id: the stream's, for --press, --state and --message; path: its stream nodes \<path>.mp4 and \<path>.ts, the caller's; remote: the MP4 for a screen near a browser; hls: the live HLS playlist; those two without signing in, until nobody has read it for a while. --press, --message: ok. --state: what the page says it shows (title, path, kind, position, media with time, duration and paused), or null.
 
 ### `supervisor`
 
@@ -4048,7 +4067,7 @@ trash [--batch=<string>] [--label=<string>] [--limit=<number>] [--older-than=<nu
 | Argument | What it is |
 | --- | --- |
 | `<subcommand>` | put \| list \| restore \| empty. |
-| `<items>...` | put: paths to trash, at most 2000; restore and empty: entry ids, batch ids, or <batch>/<entry> for one entry of a batch. |
+| `<items>...` | put: paths to trash, at most 2000; restore and empty: entry ids, batch ids, or \<batch>/\<entry> for one entry of a batch. |
 
 | Option | What it does |
 | --- | --- |
@@ -4259,7 +4278,7 @@ user-create [--uid=<string>] [--title=<string>] [--email=<string>] [--descriptio
 
 ### `user-delete`
 
-Delete a user account, its home, its own group, and its open sessions; what it owned goes to another user, or with --unused it goes only when nothing outside it names it.
+Delete a user account, its home, its own group, and its open sessions; what it owned goes to another user and its name is kept for what it made, or with --unused it goes only when nothing outside it names it.
 
 <small>administrators only · changes things</small>
 
@@ -4379,7 +4398,7 @@ user-info <username>
 
 ### `user-invite`
 
-An account's sign-in link, with which its person chooses their own password at /invite/<token>: shown, made new (--new) or taken away (--off); for an administrator.
+An account's sign-in link, with which its person chooses their own password at /invite/\<token>: shown, made new (--new) or taken away (--off); for an administrator.
 
 <small>reads only</small>
 
@@ -4421,7 +4440,7 @@ user-invite-accept [--password=<string>] [--session] <token>
 
 | Option | What it does |
 | --- | --- |
-| `--password=<string>` | the account's new password, as --password=<p>, or --password=- to read it from stdin. |
+| `--password=<string>` | the account's new password, as --password=\<p>, or --password=- to read it from stdin. |
 | `--session` | sign in the whole session, not just this shell. |
 
 ```bash
@@ -4438,13 +4457,14 @@ List the user accounts; as JSON with each one's primary group, e-mail address, d
 <small>reads only</small>
 
 ```text
-user-list [--inactive] [--active]
+user-list [--inactive] [--active] [--former]
 ```
 
 | Option | What it does |
 | --- | --- |
 | `--inactive` | show only inactive users. |
 | `--active` | show only active users. |
+| `--former` | list the deleted accounts whose names are kept for what they made, instead of the accounts. |
 
 ### `user-passwd`
 
@@ -4465,6 +4485,25 @@ user-passwd [--username=<user>] [--old-password=<string>] [--new-password=<strin
 | `--username=<user>` | username (alternative to positional) |
 | `--old-password=<string>` | current password, or - to read it from stdin's first line: required but for an administrator, and checked whenever given. |
 | `--new-password=<string>` | new password to set, or - to read it from stdin's next line. |
+
+### `user-rename`
+
+Change an account's username: its home, its own group, its memberships, the links to them and the settings that name it follow, what it owns and made stays its own, and its open sessions end.
+
+<small>administrators only · changes things</small>
+
+```text
+user-rename <username> <new-username>
+```
+
+| Argument | What it is |
+| --- | --- |
+| `<username>` | the account. |
+| `<new-username>` | its new username, which no account or group has. |
+
+```bash
+user-rename helen helen.okafor
+```
 
 ### `user-resolve`
 

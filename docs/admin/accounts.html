@@ -184,8 +184,8 @@ personal group.</p>
 <li><strong>E-mail</strong> is optional. With one, the person can sign in with it instead of the username. No
 two accounts can have the same address, and EiN sends no e-mail to it.</li>
 <li>Check <strong>Username</strong>. It is suggested from the name (<code>helen</code>) until you type one. It is lower
-case, holds only letters, digits and <code>.</code> <code>_</code> <code>-</code>, starts with a letter or <code>_</code>, and cannot be
-changed later. It cannot be the name of an existing account or group.</li>
+case, holds only letters, digits and <code>.</code> <code>_</code> <code>-</code>, starts with a letter or <code>_</code>. It cannot be
+the name of an existing account or group. You can <a href="#username">change it later</a>.</li>
 <li>Type a <strong>Password</strong> and <strong>Repeat</strong> it, or leave both empty to set the password later. An
 account without a password cannot sign in.</li>
 <li>Under <strong>Groups</strong>, <strong>Users</strong> is ticked and greyed: everyone who signs in is in it. The groups
@@ -204,7 +204,7 @@ password there.</p>
 <h2 id="change-an-account">Change an account<a class="anchor" href="#change-an-account" aria-label="Link to this section"></a></h2>
 <p>Pick the account in the list. Its panel shows its picture, display name, username and uid, and
 badges for its state: <strong>Administrator</strong>, <strong>Guest</strong>, <strong>Disabled</strong>, <strong>Needs a password</strong> or
-<strong>Signed in now</strong>. Below are five sections, each saved on its own.</p>
+<strong>Signed in now</strong>. Below are its sections, each saved on its own.</p>
 <h3 id="profile">Profile<a class="anchor" href="#profile" aria-label="Link to this section"></a></h3>
 <p><strong>Display name</strong>, <strong>E-mail</strong> and <strong>Description</strong>, saved with <strong>Save profile</strong>. The display name is
 how the account is named to others; the person can change their own name and description too, on
@@ -214,6 +214,19 @@ greyed out while <strong>Display name</strong> is empty: every account has a nam
 <p>The account&#39;s picture is not set here: with the <a href="../archive/index.html">Archive</a> installed, it is the
 cover photo of the person in the archive that the account is linked to. <a href="../guide/profile.html#your-picture-and-the-person-you-are">Your picture and the person you are</a>
 shows how to make that link in the terminal.</p>
+<h3 id="username">Username<a class="anchor" href="#username" aria-label="Link to this section"></a></h3>
+<p>Type a new username and choose <strong>Rename</strong>. It follows the same rules as a new account&#39;s, and no
+account or group may have it. From then on the person signs in with it; their password, SSH keys and e-mail address
+are as before. Everything they own and made stays theirs, what is shared with them stays shared,
+and these take the new name with them:</p>
+<ul>
+<li>their home folder, such as <code>/home/helen</code>, with every link in EiN to something in it;</li>
+<li>their personal group, and their place in other groups;</li>
+<li>the settings that name them, such as the default owner.</li>
+</ul>
+<p>Renaming signs them out everywhere, so tell them the new name. Addresses kept outside EiN that go
+through their home folder, such as an SFTP program&#39;s bookmark, need the new name too. The built-in
+<code>admin</code> and <code>guest</code> keep theirs.</p>
 <h3 id="groups">Groups<a class="anchor" href="#groups" aria-label="Link to this section"></a></h3>
 <p>A box per group: tick to put the person in, untick to take them out. Each box saves as you click
 it. <strong>Users</strong> is ticked for everyone who signs in; unticking it takes the account out of what is
@@ -293,6 +306,10 @@ The administrator is picked to start with.</li>
 </ol>
 <p>EiN ends the person&#39;s sessions, says how many items passed to whom, and returns to the list. Their
 personal group goes too, unless someone else is in it; then it stays, and EiN says so.</p>
+<p>Their name stays on what they made: their comments and the albums and pictures they added still say
+who it was, though there is no account any more and the username is free for someone else. EiN keeps these names in
+<code>/etc/former-users.yaml</code>, which the administrator can edit; take an entry out to forget a name, and
+its number is shown instead.</p>
 <aside class="callout callout-warning"><p class="callout-title">Warning</p>
 <p>There is no undo, and deleted home folders do not go to the trash. If you only want to keep
 someone out, use <strong>Disable sign-in</strong> instead. Only a <a href="data.html#back-up-ein">backup</a> of the whole
@@ -307,7 +324,7 @@ something, such as a <code>family</code> group when friends also have accounts.<
 <ol>
 <li>Open <strong>Settings → Groups</strong> and choose the <strong>New group</strong> button beside the filter.</li>
 <li>Type a <strong>Name</strong>, such as <code>family</code>. It is how commands and settings name the group, follows the
-same rules as a username, and cannot be changed later.</li>
+same rules as a username. You can change it later in the group&#39;s panel.</li>
 <li>Type a <strong>Title</strong>, such as Family, and a <strong>Description</strong> if you like. The title is what people
 see where things are shared with the group.</li>
 <li>Tick the <strong>Members</strong>. This is optional; you can add anyone later, here or on their own page.</li>
@@ -319,6 +336,9 @@ count of the rest. <code>users</code> reads <strong>Everyone</strong>. Personal 
 <p>In a group&#39;s panel:</p>
 <ul>
 <li><strong>Profile</strong> changes its <strong>Title</strong> and <strong>Description</strong>, saved with <strong>Save profile</strong>.</li>
+<li><strong>Name</strong> changes what commands and settings call the group: type the new one and choose <strong>Rename</strong>.
+Its shared home moves with it, its members stay, and what is shared with it stays shared.
+Built-in groups keep their names, and a personal group is renamed with its account.</li>
 <li><strong>Members</strong> has a box per account: tick to add, untick to remove. Someone whose primary group it
 is stays ticked and greyed; the panel links to their page, where their primary group is changed.
 An account that no longer exists but is still linked shows as <strong>no longer an account</strong>, ready to
@@ -443,9 +463,10 @@ user-invite helen --new              <span class="hljs-comment"># a sign-in link
 user-invite helen                    <span class="hljs-comment"># show it again; --off takes it away</span>
 user-update helen --name=<span class="hljs-string">&#x27;Helen Okafor&#x27;</span> --description=<span class="hljs-string">&#x27;Scans the family letters&#x27;</span>
 user-set-primary-group helen family
+user-rename peggy peggy.wren         <span class="hljs-comment"># signs her out; her home becomes /home/peggy.wren</span>
 user-disable helen                   <span class="hljs-comment"># signs her out everywhere and keeps her out</span>
 user-enable helen
-user-delete helen --to=peggy         <span class="hljs-comment"># what she owned passes to peggy</span>
+user-delete helen --to=admin         <span class="hljs-comment"># what she owned passes to admin</span>
 user-delete helen --unused           <span class="hljs-comment"># only when nothing but her account names her; says what does</span>
 
 group-create family --title=Family --home   <span class="hljs-comment"># --home: with a shared home, /groups/family</span>
@@ -456,6 +477,7 @@ group-remove-member family helen
 group-remove-member <span class="hljs-built_in">users</span> kitchen    <span class="hljs-comment"># out of what is shared with every account, the accounts, logs and</span>
                                      <span class="hljs-comment"># System page included; add-member puts it back</span>
 group-update family --description=<span class="hljs-string">&#x27;The Wrenfield household&#x27;</span>
+group-rename friends neighbours      <span class="hljs-comment"># its home, if it has one, becomes /groups/neighbours</span>
 group-delete family --to=<span class="hljs-built_in">users</span>       <span class="hljs-comment"># --force when it is someone&#x27;s primary group,</span>
                                      <span class="hljs-comment"># --remove-home when it has a shared home</span></code></pre></div>
 <p>A password on the command line shows in <code>ps</code> while the command runs, to you and to the
@@ -466,6 +488,7 @@ from stdin instead, a line for each: <code>login helen -</code>, <code>user-elev
 <p>To see who there is and who is signed in:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
 user-list                <span class="hljs-comment"># every account, with uid and title; --inactive for the disabled ones</span>
+user-list --former       <span class="hljs-comment"># deleted accounts whose names are kept for what they made</span>
 user-info helen
 user-groups helen
 group-list --members     <span class="hljs-comment"># every group, and who is linked into it</span>
@@ -558,7 +581,7 @@ list every option.</p>
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/admin/accounts.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#where-accounts-are-managed">Where accounts are managed</a></li><li><a href="#the-accounts-and-groups-ein-starts-with">The accounts and groups EiN starts with</a></li><li><a href="#create-an-account">Create an account</a></li><li><a href="#change-an-account">Change an account</a></li><li class="nested"><a href="#profile">Profile</a></li><li class="nested"><a href="#groups">Groups</a></li><li class="nested"><a href="#password">Password</a></li><li class="nested"><a href="#sign-in-link">Sign-in link</a></li><li class="nested"><a href="#sign-in-and-removal">Sign-in and removal</a></li><li><a href="#delete-an-account">Delete an account</a></li><li><a href="#create-and-change-groups">Create and change groups</a></li><li class="nested"><a href="#a-groups-shared-home">A group's shared home</a></li><li class="nested"><a href="#delete-a-group">Delete a group</a></li><li><a href="#what-new-accounts-start-with">What new accounts start with</a></li><li><a href="#let-a-second-person-administer">Let a second person administer</a></li><li><a href="#signing-in-and-why-it-fails">Signing in and why it fails</a></li><li><a href="#from-the-terminal">From the terminal</a></li><li><a href="#when-something-goes-differently">When something goes differently</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#where-accounts-are-managed">Where accounts are managed</a></li><li><a href="#the-accounts-and-groups-ein-starts-with">The accounts and groups EiN starts with</a></li><li><a href="#create-an-account">Create an account</a></li><li><a href="#change-an-account">Change an account</a></li><li class="nested"><a href="#profile">Profile</a></li><li class="nested"><a href="#username">Username</a></li><li class="nested"><a href="#groups">Groups</a></li><li class="nested"><a href="#password">Password</a></li><li class="nested"><a href="#sign-in-link">Sign-in link</a></li><li class="nested"><a href="#sign-in-and-removal">Sign-in and removal</a></li><li><a href="#delete-an-account">Delete an account</a></li><li><a href="#create-and-change-groups">Create and change groups</a></li><li class="nested"><a href="#a-groups-shared-home">A group's shared home</a></li><li class="nested"><a href="#delete-a-group">Delete a group</a></li><li><a href="#what-new-accounts-start-with">What new accounts start with</a></li><li><a href="#let-a-second-person-administer">Let a second person administer</a></li><li><a href="#signing-in-and-why-it-fails">Signing in and why it fails</a></li><li><a href="#from-the-terminal">From the terminal</a></li><li><a href="#when-something-goes-differently">When something goes differently</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
     </div>
   </body>
 </html>

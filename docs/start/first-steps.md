@@ -221,7 +221,7 @@ If everyone with an account is family, the **Users** group already covers them, 
 other group. If some accounts are not family, make a group for the family:
 
 1. Open **Settings → Groups** and choose the **New group** button beside the filter.
-2. Type a **Name**, such as `family` (it cannot be changed later), a **Title**, such as Family, and
+2. Type a **Name**, such as `family`, a **Title**, such as Family, and
    tick the **Members**.
 3. Choose **Create group**.
 4. On **Settings → Permissions**, choose the group as **Group** on the **Sharing** card, and add it

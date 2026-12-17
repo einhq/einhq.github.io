@@ -21,7 +21,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Core
 
-[All 239 in full](commands-core.md).
+[All 241 in full](commands-core.md).
 
 | Command | What it does |
 | --- | --- |
@@ -101,6 +101,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [group-list](commands-core.md#group-list) | List the groups; as JSON with each one's description, built-in role and whether it has a home. |
 | [group-members](commands-core.md#group-members) | List members of a group. |
 | [group-remove-member](commands-core.md#group-remove-member) | Remove a user from a group; from users (everyone), take the account out of what is shared with every account. |
+| [group-rename](commands-core.md#group-rename) | Change a group's name: its home, its members, the links into them, the settings that name it and the modules kept to it follow, and what is shared with it stays shared with it. |
 | [group-resolve](commands-core.md#group-resolve) | Resolve group name to GID or vice versa. |
 | [group-update](commands-core.md#group-update) | Update a group's title or description; its gid is fixed when it is created. |
 | [gunzip](commands-core.md#gunzip) | Decompress each FILE.gz into FILE (FILE.tgz into FILE.tar), removing it unless -k; with no file, or -, stdin to stdout. Reads several gzip members one after another, and zeros after the last, as one stream. |
@@ -243,7 +244,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [unzip](commands-core.md#unzip) | Expand a zip archive into a directory, streaming each entry. Refuses an archive with an entry that would land outside the directory, or whose files would not leave a tenth of their size free. A softlink below the directory is not followed: the entries through it fail. A file already there at its entry’s size is left as it is, so a run that stopped can be run again. |
 | [user](commands-core.md#user) | Manage users. |
 | [user-create](commands-core.md#user-create) | Create a user account and its home with its own group (an existing group of its name when that group's gid is free as a uid) and link it into its own and its other groups. |
-| [user-delete](commands-core.md#user-delete) | Delete a user account, its home, its own group, and its open sessions; what it owned goes to another user, or with --unused it goes only when nothing outside it names it. |
+| [user-delete](commands-core.md#user-delete) | Delete a user account, its home, its own group, and its open sessions; what it owned goes to another user and its name is kept for what it made, or with --unused it goes only when nothing outside it names it. |
 | [user-disable](commands-core.md#user-disable) | Disable a user account and end its open sessions; a home that holds nothing but directories is removed. |
 | [user-elevate](commands-core.md#user-elevate) | Make this shell an administrator's, or with --session the whole sign-in, for a member of the sudo group, after entering the password again. |
 | [user-enable](commands-core.md#user-enable) | Enable a disabled user account, making its home again when disabling removed it. |
@@ -255,6 +256,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [user-invite-accept](commands-core.md#user-invite-accept) | Which account a sign-in link is for, and with --password, choose its password with it, which spends the link, ends the account's other sign-ins and signs in. |
 | [user-list](commands-core.md#user-list) | List the user accounts; as JSON with each one's primary group, e-mail address, description, person and built-in role, and for an administrator whether a password is set. |
 | [user-passwd](commands-core.md#user-passwd) | Change user password; the account's other sign-ins end. |
+| [user-rename](commands-core.md#user-rename) | Change an account's username: its home, its own group, its memberships, the links to them and the settings that name it follow, what it owns and made stays its own, and its open sessions end. |
 | [user-resolve](commands-core.md#user-resolve) | Resolve username to UID or vice versa. |
 | [user-set-primary-group](commands-core.md#user-set-primary-group) | Set a user's primary group. |
 | [user-update](commands-core.md#user-update) | Update an account's display name, description and (an administrator only) e-mail address; anyone may update their own name and description. |
