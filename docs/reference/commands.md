@@ -2,7 +2,7 @@
 
 # Commands
 
-Every command an EiN with all its modules has: 508 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
+Every command an EiN with all its modules has: 509 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
 
 ## Reading an entry
 
@@ -21,7 +21,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Core
 
-[All 241 in full](commands-core.md).
+[All 242 in full](commands-core.md).
 
 | Command | What it does |
 | --- | --- |
@@ -91,16 +91,17 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [gauges](commands-core.md#gauges) | List the gauges running services draw beside the host's (a card's memory, say) |
 | [grep](commands-core.md#grep) | Search for patterns in input. |
 | [group](commands-core.md#group) | Manage groups. |
-| [group-add-member](commands-core.md#group-add-member) | Add a user to a group; to users (everyone), put back an account taken out of it. |
+| [group-add-member](commands-core.md#group-add-member) | Add a user to a group, or with --admin as an admin of it; to users (everyone), put back an account taken out of it. The administrator's, and a group's admins' where its membership is not the administrator's alone. |
 | [group-create](commands-core.md#group-create) | Create a new group. |
 | [group-delete](commands-core.md#group-delete) | Delete a group: what it owned goes to another group, and ACL entries naming it are dropped. |
 | [group-exists](commands-core.md#group-exists) | Check if a group exists. |
 | [group-home](commands-core.md#group-home) | Give a group a home, a directory its members share and nobody else sees, or with --off move it to the administrator's trash. |
-| [group-info](commands-core.md#group-info) | Display group information. |
+| [group-info](commands-core.md#group-info) | Display group information: how many members it has, its admins, and whether you may change who is in it. |
 | [group-is-member](commands-core.md#group-is-member) | Check if a user is a member of a group. |
 | [group-list](commands-core.md#group-list) | List the groups; as JSON with each one's description, built-in role and whether it has a home. |
-| [group-members](commands-core.md#group-members) | List members of a group. |
-| [group-remove-member](commands-core.md#group-remove-member) | Remove a user from a group; from users (everyone), take the account out of what is shared with every account. |
+| [group-members](commands-core.md#group-members) | List members of a group, each a member or an admin: the administrator's, and the group's members'. |
+| [group-remove-member](commands-core.md#group-remove-member) | Remove a user from a group, and its admin role there; from users (everyone), take the account out of what is shared with every account. The administrator's, and a group's admins' where its membership is not the administrator's alone, who never remove its last admin. |
+| [group-set-role](commands-core.md#group-set-role) | Make a member of a group an admin of it, or a member only. The administrator's, and a group's admins' where its membership is not the administrator's alone, who never take the role from its last admin. |
 | [group-rename](commands-core.md#group-rename) | Change a group's name: its home, its members, the links into them, the settings that name it and the modules kept to it follow, and what is shared with it stays shared with it. |
 | [group-resolve](commands-core.md#group-resolve) | Resolve group name to GID or vice versa. |
 | [group-update](commands-core.md#group-update) | Update a group's title or description; its gid is fixed when it is created. |
@@ -249,7 +250,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [user-elevate](commands-core.md#user-elevate) | Make this shell an administrator's, or with --session the whole sign-in, for a member of the sudo group, after entering the password again. |
 | [user-enable](commands-core.md#user-enable) | Enable a disabled user account, making its home again when disabling removed it. |
 | [user-exists](commands-core.md#user-exists) | Check if a user account exists. |
-| [user-groups](commands-core.md#user-groups) | List groups a user belongs to. |
+| [user-groups](commands-core.md#user-groups) | List groups a user belongs to, as a member or an admin of each. |
 | [user-id](commands-core.md#user-id) | Print user and group IDs. |
 | [user-info](commands-core.md#user-info) | Display user account information. |
 | [user-invite](commands-core.md#user-invite) | An account's sign-in link, with which its person chooses their own password at /invite/\<token>: shown, made new (--new) or taken away (--off); for an administrator. |

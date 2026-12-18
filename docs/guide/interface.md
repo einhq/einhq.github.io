@@ -237,7 +237,8 @@ The sidebar lists the pages, in four sections. The first has no heading.
 An entry added by a module is there once that module is installed; [The Archive](../archive/index.md)
 and [The Assistant](../assistant/index.md) describe what each brings. "Administrators" means the
 `admin` account, or someone in admin mode. For anyone else **Settings** opens on its **Modules**
-tab, the only one they get. A section left with no entries is not shown.
+tab; a group's admin also has **Groups**, to change who is in their groups. A section left with no
+entries is not shown.
 
 - **Where you are.** The entry of the page you are on is lit, with a bar in the accent colour at
   its left.

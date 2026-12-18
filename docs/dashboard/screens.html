@@ -159,7 +159,8 @@ turn off the screen&#39;s own sleep, or reach EiN over HTTPS; see
 <p>A TV that plays video but runs no browser of its own — a Google Cast TV or Chromecast, a TV that
 plays from the network (DLNA) — can still show a dashboard: the
 <a href="../ems/index.html">media service</a> opens it in a browser of its own, as you see it and changing
-nothing, and makes live video of it. In EiN&#39;s terminal:</p>
+nothing, and makes live video of it. It sees it with your private groups off, even while you have
+one on, since whoever is in the room sees the screen: no private media shows there. In EiN&#39;s terminal:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>page-stream start /dashboard-wall/Kitchen</code></pre></div>
 <p>It answers the stream&#39;s id and where to play it. The media service writes the video into two
 streams in EiN&#39;s tree, yours alone: <code>/tmp/page-streams/&lt;id&gt;.mp4</code>, for a Cast device, and the same
@@ -209,41 +210,39 @@ on a phone from the viewer&#39;s top right corner. EiN cannot see the TV in the 
 your browser can: EiN makes something the TV can fetch, and the browser hands its address to the TV
 you choose in its own list of screens. The TV then fetches it from EiN, over the internet.</p>
 <ul>
-<li><p>A page goes as live video of it, with its sound: the media service makes it as above. An album&#39;s
+<li>A page goes as live video of it, with its sound: the media service makes it as above. An album&#39;s
 slideshow, or the <strong>Media</strong> page&#39;s, goes as the slideshow page, which starts at the first
 picture with nothing of the album&#39;s page before it. The TV plays it as live, with no length,
 for as long as it is left on, a few seconds behind the page: Chrome gives it the video as a live
 stream, and Safari the HLS playlist. Chrome without Google&#39;s Cast script cannot hand a TV a live
-stream, and gives it the video saying it lasts a day instead.</p>
-</li>
-<li><p>A recording or a video from the viewer goes as itself, as a Cast screen in the house is given it
+stream, and gives it the video saying it lasts a day instead.</li>
+<li>A recording or a video from the viewer goes as itself, as a Cast screen in the house is given it
 (<a href="../devices/index.html#from-the-app">Play on a speaker or a screen</a>): a video that is not H.264
 within 1080p is made into H.264 by the media service while the TV plays it, and one whose length
 is not known cannot go. Its transcript goes with it, and the TV shows it as subtitles while the
 viewer&#39;s subtitles are on. EiN keeps the addresses working while your browser keeps the page
-open, and a few minutes after.</p>
-</li>
-<li><p>A picture from the viewer goes as itself in Chrome; in Safari as the viewer showing it, as live
-video of that page.</p>
-</li>
-<li><p>Chrome offers the Google Cast screens on the network you are on, and Safari the AirPlay ones.
-Firefox offers none, and the icon is not there.</p>
-</li>
-<li><p>In Chrome, a tap on the icon opens Chrome&#39;s list of screens at once, and what you sent plays on
+open, and a few minutes after.</li>
+<li>A picture from the viewer goes as itself in Chrome; in Safari as the viewer showing it, as live
+video of that page.</li>
+</ul>
+<p>What goes is what you may see, or what one of your groups may when one is chosen under <strong>Show as</strong>
+in the <strong>Casting</strong> dialog or the <strong>Show on</strong> dialog (<a href="../guide/sharing.html#show-pictures-only-as-a-group-sees-them">Show pictures only as a group sees them</a>).</p>
+<ul>
+<li>Chrome offers the Google Cast screens on the network you are on, and Safari the AirPlay ones.
+Firefox offers none, and the icon is not there.</li>
+<li>In Chrome, a tap on the icon opens Chrome&#39;s list of screens at once, and what you sent plays on
 the TV you choose a few seconds later. For this Chrome loads Google&#39;s Cast script, from Google,
 the first time you tap the icon, and then each time EiN opens in that browser, so that a page
 opened again finds the TV that plays and its controls. The TV stays connected until you stop it:
 whatever you send next goes to it without the list again. Chrome casts only from an address
-reached over HTTPS; elsewhere it works as Safari does.</p>
-</li>
-<li><p>In Safari, a tap on the icon makes the video, the icon spinning meanwhile, and opens the browser&#39;s
+reached over HTTPS; elsewhere it works as Safari does.</li>
+<li>In Safari, a tap on the icon makes the video, the icon spinning meanwhile, and opens the browser&#39;s
 own list of screens as soon as the browser has found the TVs that can play it, which takes a few
 seconds at most; the list cannot open sooner, since before then the browser offers no TV. When
 that has not happened within five seconds of the tap, after which the browser no longer counts
 it, a dialog opens instead: <strong>Choose the screen</strong> there opens the list, saying <strong>Looking for
-screens near you…</strong> while the browser looks. If no TV takes it, the dialog says why.</p>
-</li>
-<li><p>While a TV plays something, or Chrome is connected to one, a blue cast icon stands in the top bar,
+screens near you…</strong> while the browser looks. If no TV takes it, the dialog says why.</li>
+<li>While a TV plays something, or Chrome is connected to one, a blue cast icon stands in the top bar,
 also after the page is opened again. It opens <strong>Casting</strong>, headed by what you sent and its name,
 such as <strong>Album:</strong> and the album&#39;s name, which takes you back to it. Below are the controls: for
 a recording or a video play and pause, <strong>Back 10 seconds</strong>, <strong>Forward 30 seconds</strong> and how far it
@@ -254,9 +253,8 @@ plays a video or a recording, a slider of its length with where it is, and <stro
 and <strong>Forward 10 seconds</strong>, which a picture has not. <strong>Stop casting</strong>, at the bottom, stops the TV.
 Close them and the TV plays on. Opened from something else, such as the next picture in the
 viewer, they offer to show that instead. While Chrome holds a TV that plays nothing from here,
-they offer <strong>Disconnect</strong>.</p>
-</li>
-<li><p>In the <a href="../archive/viewer.html">viewer</a>, the cast icon is blue while a TV plays or is connected. A
+they offer <strong>Disconnect</strong>.</li>
+<li>In the <a href="../archive/viewer.html">viewer</a>, the cast icon is blue while a TV plays or is connected. A
 recording or a video the TV plays plays on the phone too, in step with the TV and without sound, with the
 faces and subtitles over it as you have them; its controls play, pause and move the TV&#39;s, and it shows the TV loading while the TV loads after a move. In
 Chrome, while it is connected to a TV, the recording, video or picture the viewer opens on or
@@ -264,22 +262,17 @@ moves to goes to the TV and starts at once, unless the TV shows a page, such as 
 wall. In Safari, nothing in the viewer
 starts by itself while the TV plays anything, and play on another recording or video gives the
 TV that one instead; where the browser lets the TV go with the old one, its list of screens
-opens to choose it again.</p>
-</li>
-<li><p>A video no TV has taken is let go a minute after you close the dialog.</p>
-</li>
-<li><p>The TV reaches EiN at the address you opened it at, so EiN must be reachable from the internet
+opens to choose it again.</li>
+<li>A video no TV has taken is let go a minute after you close the dialog.</li>
+<li>The TV reaches EiN at the address you opened it at, so EiN must be reachable from the internet
 over HTTPS (<a href="../admin/network.html#reach-ein-from-outside-your-home">Reach EiN from outside your home</a>),
-and the video takes some of the upload of EiN&#39;s own connection while the TV plays it.</p>
-</li>
-<li><p>Chrome without Google&#39;s Cast script, over plain HTTP or with the script blocked, offers a screen
+and the video takes some of the upload of EiN&#39;s own connection while the TV plays it.</li>
+<li>Chrome without Google&#39;s Cast script, over plain HTTP or with the script blocked, offers a screen
 nothing shorter than 15 seconds, for which the dialog says so, and on a phone pauses the TV when
 you leave the page or the screen locks; it plays on when you come back, and a page&#39;s stream waits
-five minutes for that. With the script the TV plays on whatever the phone does.</p>
-</li>
-<li><p><strong>Stop</strong> in the dialog, the TV&#39;s own remote or the browser&#39;s list of screens stops it and lets the
-TV go. A page&#39;s stream stops by itself five minutes after the TV stops reading it.</p>
-</li>
+five minutes for that. With the script the TV plays on whatever the phone does.</li>
+<li><strong>Stop</strong> in the dialog, the TV&#39;s own remote or the browser&#39;s list of screens stops it and lets the
+TV go. A page&#39;s stream stops by itself five minutes after the TV stops reading it.</li>
 </ul>
 <p>For a page it is there when the <a href="../ems/index.html">media service</a> is installed, which names
 <code>page-stream start</code> as the setting <code>CFG_PAGE_STREAMER</code>; <code>stream-page &lt;route&gt;</code> does the same from

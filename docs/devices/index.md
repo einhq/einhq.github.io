@@ -770,6 +770,18 @@ audio/flac`. It fetches a file with a link for that one file, made as you and go
 plays, and a video or page made for it at an address of its own, so only what you may read is
 played.
 
+A speaker or screen is heard and seen by whoever is near it, so it is given what you read with your
+[private groups](../admin/accounts.md#private-groups) off, even while one is on. A list naming
+private media is refused, as in `/archive/albums/Summer-2025/IMG_0042.jpg: private media is not
+played or shown on a device`, and a page shows what it shows with them off. Something made private
+while it plays is let go of at the next look at the device.
+
+A list written as one of your groups sees things gives the speaker or screen only what that group
+may see, its pages included: from the terminal with `show-as family 'find … | sort >
+/dev/living-room-tv/show'`, and over HTTP with `as=` added to the address, as in a `POST` to
+`/file/dev/living-room-tv/show?as=family`. The `show` is written as you, and the group need not
+reach the device. See [Show pictures only as a group sees them](../guide/sharing.md#show-pictures-only-as-a-group-sees-them).
+
 A TV that has both Cast and a DLNA renderer is one device. EiN plays on it over Cast, and over its
 renderer when Cast does not answer, and then asks and tells it over the one it played on until the
 list is done. A DLNA renderer plays one thing at a time, so EiN gives it the next as the one before
@@ -792,7 +804,9 @@ service is stopped (`devices --endpoint show` lists them in the terminal):
 It lists the speakers and screens. One that does not answer is greyed and marked **offline**, and
 cannot be chosen until it answers again. Choose one to give it what is open, and a note at the foot
 of the screen says what it answered, such as **Kitchen speaker: playing evening-song**, or why it
-refused. The square beside each stops what it plays.
+refused. The square beside each stops what it plays. **Show as**, above the list, gives them only
+what one of your groups may see, such as **Family**, and is kept in the browser for the next time:
+see [Show pictures only as a group sees them](../guide/sharing.md#show-pictures-only-as-a-group-sees-them).
 
 A TV where your phone is, which EiN does not reach itself, has a button of its own, the cast icon
 **Show on a screen near you**, beside **Share** and **Edit**, and in the viewer under the picture

@@ -66,7 +66,7 @@ The page is headed **Unidentified people**: "Faces and voices recognized as the 
 
 - **Sort** offers **Most found** (the default) and **Newest**.
 - **Found** shows only people found at least so many times: **Any count**, **2+ times**, **5+ times**, **10+ times** or **50+ times**. A face and a recording the voice is heard in count one time each.
-- Each card shows one large glimpse and up to three small ones: the best faces first, then round play buttons that play the voice's longest turn. A voice heard in a video shows the video in its button: the moment the person speaks, those moments one after another while the pointer rests on it, and what is on screen as you listen. The badges say **N faces** and **heard in N** (recordings). A face or recording on a file in a trash is left out of both, and of the glimpses, until the file is restored.
+- Each card shows one large glimpse and up to three small ones: the best faces first, then round play buttons that play the voice's longest turn. A voice heard in a video shows the video in its button: the moment the person speaks, those moments one after another while the pointer rests on it, and what is on screen as you listen. The badges say **N faces** and **heard in N** (recordings). A face or recording on a file in a trash is left out of both, and of the glimpses, until the file is restored, and so is one on a file you cannot see, such as [private media](../guide/sharing.md#hide-something-from-your-own-sign-in) while its group is off. A person with nothing left that you see has no card.
 - **Load more (N of M)** at the foot fetches the next cards.
 
 Both choices are kept in the address, so a link opens the same view.

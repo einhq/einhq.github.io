@@ -338,6 +338,7 @@ person-add-event --<span class="hljs-built_in">date</span>=2021-12 --body=<span 
 <h3 id="where-your-conversations-are-kept">Where your conversations are kept<a class="anchor" href="#where-your-conversations-are-kept" aria-label="Link to this section"></a></h3>
 <p>Each chat is a log in your home folder, under <code>~/.chats/</code>. The folder and its logs are yours alone: other users cannot open them. An administrator can, because an administrator&#39;s access passes every permission. Chats are kept until you delete them; EiN removes none on its own.</p>
 <p>A chat&#39;s log holds your questions, the answers, the commands that ran and what they printed, so it holds copies of what the assistant read to answer you.</p>
+<p>A question asked while you had a <a href="../admin/accounts.html#private-groups">private group</a> on, and its answer, may show what only the group shows, so each records the groups that were on. While one of them is off, they are left out of the chat, for you and for the assistant alike, and a chat that began with such a question is listed as <strong>New chat</strong>. Show the group again and they are back.</p>
 <p>From the <a href="../shell/terminal.html">terminal</a> you can list, read and delete your chats; see <a href="commands.html#assistant-chat"><code>assistant-chat</code></a>:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
 assistant-chat list

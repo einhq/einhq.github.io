@@ -11,7 +11,9 @@ What a group may see and change is decided by the sharing of each folder, and wi
 ## Where accounts are managed
 
 Choose **Settings** under **System** in the sidebar. The **Users**, **Groups** and **Permissions**
-tabs are there only while you act as the administrator; anyone else sees **Modules** alone.
+tabs are there only while you act as the administrator; anyone else sees **Modules**, and a
+group's admin also **Groups**, with the groups they are an admin of (see
+[A group's admins](#a-groups-admins)).
 
 On **Users** and **Groups**, nothing opens over the page. The list is on the left; pick an entry
 and its panel opens beside it, where each change is made as you make it. The button beside the
@@ -225,7 +227,8 @@ something, such as a `family` group when friends also have accounts.
    same rules as a username. You can change it later in the group's panel.
 3. Type a **Title**, such as Family, and a **Description** if you like. The title is what people
    see where things are shared with the group.
-4. Tick the **Members**. This is optional; you can add anyone later, here or on their own page.
+4. Tick the **Members**. Each sees everything shared with the group. This is optional; you can add
+   anyone later, here or on their own page.
 5. Choose **Create group**. EiN says "Created family." and opens it.
 
 The Groups list shows each group's title and name, and up to four of its members' faces with a
@@ -238,8 +241,11 @@ In a group's panel:
 - **Name** changes what commands and settings call the group: type the new one and choose **Rename**.
   Its shared home moves with it, its members stay, and what is shared with it stays shared.
   Built-in groups keep their names, and a personal group is renamed with its account.
-- **Members** has a box per account: tick to add, untick to remove. Someone whose primary group it
-  is stays ticked and greyed; the panel links to their page, where their primary group is changed.
+- **Members** has a box per account: tick to add, untick to remove. Whoever you tick sees everything
+  shared with the group, from their next sign-in. Beside each member is **Member** or **Admin**,
+  a menu that changes it (see [A group's admins](#a-groups-admins)); `admin` and `guest` have
+  neither. Someone whose primary group it is stays ticked and greyed, and cannot be an admin; the
+  panel links to their page, where their primary group is changed.
   An account that no longer exists but is still linked shows as **no longer an account**, ready to
   untick. In `users` every account is ticked without being added; unticking one takes it out of
   what is shared with everyone with an account.
@@ -275,6 +281,108 @@ A group with a shared home says so in the confirmation: its home goes to your tr
 Nobody loses their account. Accounts whose primary group it was go back to their own groups, and
 grants that named the group on folders, or on albums with the Archive, are dropped, so its members lose what they could
 see only through it.
+
+### A group's admins
+
+A member of a group is a **member** or an **admin**. Admins see what the group sees, like any
+member, and also:
+
+- **edit what is shared with the group**: wherever the group may view something, through the
+  folder's own group or an entry naming it, its admins may change it as if it were shared with
+  **Can edit**. Nothing is added to the albums: taking the role away takes the editing with it.
+- **add and remove the group's members and name its admins**, without being an administrator. A
+  group's admin never takes the role from the group's last admin, their own included, and never
+  puts `guest` in the group; you can.
+
+So one `family` group is enough where you would otherwise make a second group, such as
+`family-editors`, and add it to every album to let a few people edit.
+
+What the administrator owns is never edited through the role: the system's folders, a group's
+membership among them, and anything you keep as `admin`. To let a group's admins edit an album you
+own, give it to one of them (`chown`, or **Owner** on its permissions).
+
+Some groups' membership stays yours whoever their admins are: `admin`, `users`, `guest`, `ssh`,
+`sudo`, `devices`, and every group a module is [kept to](modules.md#keep-a-module-to-some-groups).
+Their admins edit what is shared with them, but only you change who is in them. Only you name an
+admin of `users`, who then edits everything shared with every account; nobody is an admin of
+`admin` or `guest`.
+
+Name an admin in **Settings → Groups**: open the group and choose **Admin** in the menu beside the
+member, or **Member** to take the role away. A user's own page marks the groups they are an admin of
+under **Groups**. The terminal does the same:
+
+```bash
+# in EiN's terminal, as the administrator or one of the group's admins
+group-add-member family helen --admin   # in the group, as an admin; on a member, makes them one
+group-set-role family helen member      # still in the group, no longer an admin
+group-set-role family peggy admin
+group-members family                    # each member, with member or admin
+group-info family                       # its admins, and whether you may change who is in it
+```
+
+Like the groups themselves, the editing the role gives applies the next time the person signs in.
+Changing who is in the group, and naming admins, stop at once when the role is taken away.
+
+A group's admin who is no administrator finds their groups under **Settings → Groups** too, once
+they sign in after being named: the tab lists only the groups they are an admin of, and a group's
+panel shows its members alone, with **You are its admin**. They tick and untick members and set
+**Member** or **Admin** as you do. The last admin is greyed, marked **the last admin**. In a group
+whose membership stays yours, the boxes are greyed and the panel says so.
+
+### Private groups
+
+A **private group** is off in every sign-in until one of its members turns it on with their
+password. What its members give to it stays out of sight while it is off, their own sight
+included: someone showing pictures to the family from their own account turns it off, or never
+turns it on, and what they made private does not show. [Sharing](../guide/sharing.md#hide-something-from-your-own-sign-in)
+shows how a member hides something in one.
+
+Make one for each person who wants it, named after them, such as `helen-private`, with that person
+as its only member. On their account in **Settings → Users**, under **Groups**, **Make a private
+group** does both in one click, for an account in no private group yet. **New group** in
+**Settings → Groups** has **Off at sign-in** for any other, and a group's page has a **Private**
+section whose switch turns it on or off. The list marks each private group **Off at sign-in**, and
+an account's **Groups** list says "off at sign-in" beside it.
+
+From the terminal:
+
+```bash
+# in EiN's terminal, as the administrator
+group-create helen-private --private
+group-add-member helen-private helen
+group-update family --private        # an existing group; --no-private makes it ordinary again
+```
+
+A group made private leaves its members' sign-ins at once, open ones included; made ordinary again,
+it is on in them at once. A share link that shows things as one of them, and a page shown on a
+screen, never have a private group on: a group made private leaves them too. A group made at boot, `devices`, a group a module is
+[kept to](modules.md#keep-a-module-to-some-groups) and anyone's primary group cannot be private:
+each would take something its members are given out of every sign-in. `group-info`,
+`group-list` and `user-groups` mark private groups.
+
+A member turns theirs on with **Show helen-private…** in the account menu under their picture, which
+asks for their password again, as [admin mode](#let-a-second-person-administer) does, and turns it
+off with **Hide helen-private**, which does not. In a terminal it is `group-use`:
+
+```bash
+# in EiN's terminal, as a member
+group-use                              # your private groups, each on or off
+group-use helen-private                # on in this terminal, after your password
+group-use --session helen-private      # on in this sign-in: every page and terminal of it
+group-use --off --session helen-private
+```
+
+It stays on until it is turned off, which needs no password, the person signs out, or they leave
+the group. Off is at once: every page and terminal of the sign-in stops seeing what the group
+holds, and live connections it opened to a stream or socket close. A group's admins who are its
+members keep their role in it while it is on. The [access log](monitoring.md#the-activity-tab) records each time a
+private group is turned on, and each failed try.
+
+What a private group cannot do:
+
+- An administrator, admin mode included, sees everything, private media too.
+- Work EiN does for someone in the background, such as sorting their inbox, sees what they see with
+  their private groups off.
 
 ## What new accounts start with
 
@@ -348,7 +456,8 @@ an hour after the last one.
 ## From the terminal
 
 Every change on these tabs is a command, and the tabs run the same commands. They are for the
-administrator, apart from reading lists and changing your own name and password.
+administrator, apart from reading lists, changing your own name and password, and what a group's
+admins do in their group.
 
 ```bash
 # in EiN's terminal, as the administrator
@@ -369,6 +478,8 @@ group-create family --title=Family --home   # --home: with a shared home, /group
 group-home family                    # give an existing group its shared home
 group-home family --off              # move it to your trash
 group-add-member family helen
+group-add-member family helen --admin  # as an admin: see A group's admins
+group-set-role family helen member     # or admin
 group-remove-member family helen
 group-remove-member users kitchen    # out of what is shared with every account, the accounts, logs and
                                      # System page included; add-member puts it back
@@ -391,7 +502,8 @@ To see who there is and who is signed in:
 user-list                # every account, with uid and title; --inactive for the disabled ones
 user-list --former       # deleted accounts whose names are kept for what they made
 user-info helen
-user-groups helen
+user-groups helen        # her groups, whether she is a member or an admin of each, and which are private
+group-members family     # who is in it, each a member or an admin; for its members too
 group-list --members     # every group, and who is linked into it
 who                      # who is signed in, from where, and what they run
 ```
@@ -410,18 +522,25 @@ list every option.
 
 ## When something goes differently
 
-| What you see                                                                    | What it means                                                                        | What to do                                                                         |
-| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
-| **Needs a password** on an account                                              | It has no password, or is marked `mustResetPassword` until it is given one.          | Send a **Sign-in link**, or set one under **Password**.                            |
-| Someone does not see a folder or album shared with a group you just put them in | Group changes apply at the next sign-in.                                             | Ask them to sign out and in, or choose **Disable sign-in** and **Enable sign-in**. |
-| **Create user** says "Already taken"                                            | An account or a group has that name. Each account's personal group is named like it. | Choose another username.                                                           |
-| "Another account has this address" under **E-mail**                             | Two accounts cannot share an address.                                                | Use another address, or remove it from the other account.                          |
-| `user create: '<name>' is the name of a built-in group`                         | The names `users`, `ssh` and `sudo` belong to built-in groups.                       | Choose another username.                                                           |
-| `user update: a display name cannot be empty`                                   | Every account has a name.                                                            | Give `--name` a name, or leave it out to keep the one it has.                      |
-| `group delete: cannot delete the built-in group '<name>'`                       | Built-in groups stay.                                                                | Nothing to do.                                                                     |
-| `user passwd: the guest account cannot have a password`                         | `guest` never signs in.                                                              | Turn **Visitors may browse** on or off instead.                                    |
-| `<name>: permission denied: only an administrator may run it`                   | The command is the administrator's.                                                  | Choose **Administer…**, or type `admin` in that terminal, if you are in `sudo`.    |
-| The `admin` password is lost                                                    | Nothing else keeps it.                                                               | A member of `sudo` sets a new one with `user-passwd admin`.                        |
+| What you see                                                                         | What it means                                                                                                     | What to do                                                                         |
+| ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| **Needs a password** on an account                                                   | It has no password, or is marked `mustResetPassword` until it is given one.                                       | Send a **Sign-in link**, or set one under **Password**.                            |
+| Someone does not see a folder or album shared with a group you just put them in      | Group changes apply at the next sign-in.                                                                          | Ask them to sign out and in, or choose **Disable sign-in** and **Enable sign-in**. |
+| **Create user** says "Already taken"                                                 | An account or a group has that name. Each account's personal group is named like it.                              | Choose another username.                                                           |
+| "Another account has this address" under **E-mail**                                  | Two accounts cannot share an address.                                                                             | Use another address, or remove it from the other account.                          |
+| `user create: '<name>' is the name of a built-in group`                              | The names `users`, `ssh` and `sudo` belong to built-in groups.                                                    | Choose another username.                                                           |
+| `user update: a display name cannot be empty`                                        | Every account has a name.                                                                                         | Give `--name` a name, or leave it out to keep the one it has.                      |
+| `group delete: cannot delete the built-in group '<name>'`                            | Built-in groups stay.                                                                                             | Nothing to do.                                                                     |
+| `user passwd: the guest account cannot have a password`                              | `guest` never signs in.                                                                                           | Turn **Visitors may browse** on or off instead.                                    |
+| `<name>: permission denied: only an administrator may run it`                        | The command is the administrator's.                                                                               | Choose **Administer…**, or type `admin` in that terminal, if you are in `sudo`.    |
+| The `admin` password is lost                                                         | Nothing else keeps it.                                                                                            | A member of `sudo` sets a new one with `user-passwd admin`.                        |
+| `only the administrator or an admin of '<group>' changes who is in it`               | You are not an admin of that group, or were until just now.                                                       | Ask one of its admins (`group-info <group>` names them) or the administrator.      |
+| `who is in '<group>' is the administrator's to change, its admins' too`              | The group is built in, `devices`, or one a module is kept to.                                                     | Ask the administrator.                                                             |
+| `'<name>' is the last admin of '<group>'`                                            | A group's admins never leave it without one.                                                                      | Name another admin first, or ask the administrator.                                |
+| `group use: <name> is not in the group '<group>'`                                    | Only a private group's members turn it on.                                                                        | Ask the administrator to add them.                                                 |
+| `group use: '<group>' is not a private group: it is on whenever its members sign in` | Ordinary groups are always on.                                                                                    | Nothing to do.                                                                     |
+| `'<group>' cannot be private: …`                                                     | It is built in, `devices`, a group a module is kept to, or someone's primary group.                               | Make a group of its own for what should be private.                                |
+| A group's admin cannot change an album shared with the group                         | The administrator owns it, or the group may not even view it, or they have not signed in again since being named. | Give the album to someone else, share it with the group, or sign in again.         |
 
 ## Related pages
 

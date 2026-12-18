@@ -2615,14 +2615,14 @@ List auto-created people nobody has named yet, with face counts and crops.
 person-unknown [--limit=<string>] [--offset=<string>] [--faces=<string>] [--sort=<string>] [--min-faces=<string>] [--person=<string>]
 ```
 
-| Option                 | What it does                                                       |
-| ---------------------- | ------------------------------------------------------------------ |
-| `--limit=<string>`     | max people to return (default 200)                                 |
-| `--offset=<string>`    | skip this many (default 0)                                         |
-| `--faces=<string>`     | crops per person (default 4)                                       |
-| `--sort=<string>`      | 'faces' (default) or 'created'.                                    |
-| `--min-faces=<string>` | only people with at least this many faces and recordings together. |
-| `--person=<string>`    | return one person by node id or path.                              |
+| Option                 | What it does                                                                                                      |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `--limit=<string>`     | max people to return (default 200)                                                                                |
+| `--offset=<string>`    | skip this many (default 0)                                                                                        |
+| `--faces=<string>`     | crops per person (default 4)                                                                                      |
+| `--sort=<string>`      | 'faces' (default) or 'created'.                                                                                   |
+| `--min-faces=<string>` | only people with at least this many faces and recordings together; one with none the reader sees is never listed. |
+| `--person=<string>`    | return one person by node id or path.                                                                             |
 
 ```bash
 person-unknown --limit 20 --sort faces

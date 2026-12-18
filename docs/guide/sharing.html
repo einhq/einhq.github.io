@@ -254,7 +254,16 @@ private. They cannot take it from you: what the owner may do with it stays the o
 <p>Groups are made by the administrator, under <strong>Settings → Groups</strong> (see
 <a href="../admin/accounts.html">Accounts and groups</a>). To share with part of the family only, ask for a
 group such as <code>family</code>, then share with the group rather than with each person. An administrator
-can rest the pointer on a group&#39;s row to see who is in it.</p>
+can rest the pointer on a group&#39;s row to see who is in it, its admins marked <strong>Admin</strong>.</p>
+<p>A group can have <strong>admins</strong>, members who edit whatever the group may view. Sharing an album with
+<strong>Family</strong> at <strong>Can view</strong> then lets everyone in the family see it and the family&#39;s admins change
+it too, without a second row for them; taking someone&#39;s admin role away takes that with it. The
+group&#39;s row says so under its name, such as &quot;Its admin Helen can edit&quot;, as soon as you add the group
+or set it to <strong>Can view</strong>, before you save; past three names it counts the rest. An
+album the administrator owns is the exception: a group&#39;s admins never edit it through the role. A
+group&#39;s admins also add and remove its members, under <strong>Settings → Groups</strong>. The administrator
+names them; see
+<a href="../admin/accounts.html#a-groups-admins">A group&#39;s admins</a>.</p>
 <h3 id="visitors-who-are-not-signed-in">Visitors who are not signed in<a class="anchor" href="#visitors-who-are-not-signed-in" aria-label="Link to this section"></a></h3>
 <p><strong>Visitors who are not signed in</strong> is a row of its own, under the others. It is there when the
 administrator lets visitors browse EiN without an account, and then says &quot;Anyone who opens EiN,
@@ -392,6 +401,11 @@ clicking it opens the Share dialog.</p>
 <td>Nobody but its owner.</td>
 <td>&quot;Only its owner can see it&quot;</td>
 </tr>
+<tr>
+<td><strong>Private, in helen-private</strong>, purple, with an eye struck through</td>
+<td>It is <a href="#hide-something-from-your-own-sign-in">private</a> in a private group of yours, which you have on.</td>
+<td>&quot;Only the people in helen-private can see it, each only while they have helen-private turned on&quot;</td>
+</tr>
 </tbody></table>
 </div>
 <p>Most albums have no chip, because most are seen by everyone with an account. Visitors and people
@@ -506,6 +520,114 @@ under it counts the others.</li>
 keeps its own sharing: changes to the album “Christmas at the cottage” do not reach it.&quot; Choose
 <strong>Like the album</strong>, then <strong>Save</strong>.</li>
 </ul>
+<h2 id="hide-something-from-your-own-sign-in">Hide something from your own sign-in<a class="anchor" href="#hide-something-from-your-own-sign-in" aria-label="Link to this section"></a></h2>
+<p>Everything above shares with more people; nothing takes away what you see of your own. To show
+pictures to the family from your own account and leave some out, give those to a
+<a href="../admin/accounts.html#private-groups">private group</a> of yours: a group that is off whenever you
+sign in, until you turn it on with your password. The administrator makes one for you, such as
+<code>helen-private</code>, with you as its only member (<strong>Make a private group</strong> on your account in
+<strong>Settings → Users</strong>).</p>
+<h3 id="make-photos-or-an-album-private">Make photos or an album private<a class="anchor" href="#make-photos-or-an-album-private" aria-label="Link to this section"></a></h3>
+<p>With the Archive installed:</p>
+<ul>
+<li><strong>Photos in an album:</strong> select them and choose <strong>Make private</strong> in the selection bar.</li>
+<li><strong>One photo:</strong> open it and choose <strong>Make private</strong> on the viewer&#39;s toolbar (the eye with a line
+through it).</li>
+<li><strong>A whole album:</strong> choose <strong>Make private…</strong> in the album&#39;s menu, beside <strong>Share</strong>.</li>
+</ul>
+<p>The dialog, headed <strong>Make 3 photos private</strong>, says what follows: &quot;Only the people in helen-private
+see them, each only while they have helen-private turned on, you too. No link opens them, and
+changes to how its album is shared do not reach them.&quot; If you are in more than one private group,
+choose which under <strong>Private in</strong>. With the group off it adds: &quot;They will be gone from here at once.
+To see them again, choose Show helen-private… in your account menu and enter your password.&quot; Choose
+<strong>Make private</strong>; EiN says &quot;3 items made private in helen-private&quot;.</p>
+<p>No password is needed, and you stay the owner. What you made private is gone at once from your
+sight, in search too, and from everyone else&#39;s. An album made private hides everything in it with
+it, and the album&#39;s own page closes.</p>
+<h3 id="see-it-again">See it again<a class="anchor" href="#see-it-again" aria-label="Link to this section"></a></h3>
+<p>Open the account menu under your picture and choose <strong>Show helen-private…</strong>. It asks for your
+password again (&quot;Enter your password again to see what is private in helen-private, in every tab of
+this sign-in, until you hide it again or sign out.&quot;), then loads the page again with what the group
+holds. While it is on:</p>
+<ul>
+<li>a photo that is private carries an eye with a line through it in its corner; resting the pointer on
+it says &quot;Private, in helen-private&quot;;</li>
+<li>its chip, under an album&#39;s title or in the viewer&#39;s details panel, says <strong>Private, in
+helen-private</strong> in purple;</li>
+<li>you see it, and change it, like anything of yours; so does anyone else in the group who has it on.</li>
+</ul>
+<p><strong>Hide helen-private</strong> in the same menu turns it off with one click, no password: every tab of this
+sign-in loads again at once, a viewer or a running slideshow in another tab included, and nothing on
+them is left to say that something is hidden. Signing out turns it off too.</p>
+<h3 id="make-it-not-private">Make it not private<a class="anchor" href="#make-it-not-private" aria-label="Link to this section"></a></h3>
+<p>With the group on, the same places offer <strong>Make not private</strong>: in the selection bar when every
+selected photo is private, on the viewer&#39;s toolbar, and in the album&#39;s menu. A photo is shared like
+its album again, and changes with it; an album gets the sharing new albums start with (see
+<a href="#how-new-albums-start-out">How new albums start out</a>), you keeping it. Either way you see it again
+as its owner, with the group off too.</p>
+<h3 id="private-media-in-the-share-dialog">Private media in the Share dialog<a class="anchor" href="#private-media-in-the-share-dialog" aria-label="Link to this section"></a></h3>
+<p>The Share dialog of something private says <strong>Private, in helen-private</strong> where the visibility is,
+and &quot;Only the people in helen-private can see it, each only while they have helen-private turned on.&quot;
+Saving keeps it so: a change to its rows does not give you, its owner, your rights back. Only
+<strong>Private</strong>, which leaves it to you alone, or <strong>Default</strong> does. The private group&#39;s row stays at
+<strong>Can edit</strong> (&quot;helen-private keeps Can edit: its members, you among them, make it not private again
+through it.&quot;): with less, nobody but the administrator could change it again. An album&#39;s <strong>With their own sharing</strong>
+list marks such a photo <strong>Private, in helen-private</strong>, and <strong>Share all like the album</strong> leaves it
+private; <strong>Share like the album</strong> on its row makes it not private.</p>
+<h3 id="from-the-terminal">From the terminal<a class="anchor" href="#from-the-terminal" aria-label="Link to this section"></a></h3>
+<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
+share-set <span class="hljs-string">&#x27;/archive/albums/Summer 1987/IMG_0042.jpg&#x27;</span> --group helen-private --mode 0070 -b --drop-links --pin
+group-use --session helen-private        <span class="hljs-comment"># asks for your password; every page and terminal of this sign-in</span>
+group-use --off --session helen-private  <span class="hljs-comment"># hides it again, at once; no password</span></code></pre></div>
+<p><code>--mode 0070</code> takes away what you see as its owner and what everyone else sees, <code>-b</code> the people and
+groups it was shared with, <code>--drop-links</code> its share links, and <code>--pin</code> keeps it so when the album&#39;s
+sharing changes. For a whole album, add <code>--no-recursive</code>: only the album changes, and what is in it
+is hidden because nobody but the group passes through it any more.</p>
+<p>Keep in mind:</p>
+<ul>
+<li><strong>An administrator sees it</strong>, as they see everything, and so does a member of <code>sudo</code> in admin mode.</li>
+<li><strong>An album made private hides what is in it</strong>, but nothing in it is changed. A photo in it that is
+also linked into another album is still seen there: make the photo itself private to hide it
+everywhere.</li>
+<li><strong>Sharing it again shows it again.</strong> Another group or person added to it, or a new link, shows it
+to them, whatever the private group says.</li>
+<li><code>share-info</code> on it names those who see it only while their private group is on, with
+<code>&quot;whileOn&quot;</code>.</li>
+<li><strong>Nothing derived from it gives it away.</strong> Album, label and place counts, album and person covers,
+the timeline, search suggestions and recent searches leave it out for whoever does not see it,
+you too while the group is off. What you see only through the group is not kept by the browser,
+in its cache or for reading offline, so once the group is off nothing of it comes back, by its
+address either. Recent searches are emptied each time you show or hide a group.</li>
+<li><strong>It is never shown on a screen.</strong> A TV, a speaker or a <a href="../devices/index.html#play-on-a-speaker-or-a-screen">browser display</a>,
+and a page shown on a TV, read what you see with your private groups off, even while one is on:
+whoever is in the room sees what a screen shows. A slideshow given to a screen leaves private
+media out.</li>
+<li><strong>Nobody removes or moves it unseen.</strong> An album or folder that holds private media you cannot
+see now, yours with the group off or someone else&#39;s, is neither deleted, put in the trash nor
+moved to another folder: EiN says &quot;&#39;/archive/albums/Summer 1987&#39; holds private media you cannot
+see&quot;, and nothing in it changes. Show the group first; someone outside the group asks someone in
+it, or the administrator. Renaming it in place is fine.</li>
+</ul>
+<h2 id="show-pictures-only-as-a-group-sees-them">Show pictures only as a group sees them<a class="anchor" href="#show-pictures-only-as-a-group-sees-them" aria-label="Link to this section"></a></h2>
+<p>Hiding works for what you remember to hide. To show pictures to others, the safer way round is to
+show only what they may see themselves. When you give an album&#39;s slideshow, a picture or a video to
+a screen, choose one of your groups, such as <strong>Family</strong>, under <strong>Show as</strong> in the
+<a href="../devices/index.html#from-the-app"><strong>Show on</strong></a> dialog, or in the <strong>Casting</strong> dialog of a
+<a href="../dashboard/screens.html#on-a-tv-where-your-phone-is">screen near you</a>. The screen is then given only
+what that group may see, and you too: a picture in the album that the family was never given stays
+out, private or only forgotten. What is shared with everyone with an account, <code>users</code>, stays out as
+well, unless that is the group you choose. Nothing is changed by it.</p>
+<p>Your own groups are offered, but not the administrators&#39;, a private group or your account&#39;s own
+group. The choice is kept in this browser for your account until you choose <strong>Me: all I may see</strong>
+again.</p>
+<p>In the terminal, <code>show-as</code> runs a command as one of your groups sees things:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
+show-as family <span class="hljs-built_in">ls</span> /archive/albums/Summer-2025      <span class="hljs-comment"># what the family sees of the album</span>
+show-as family <span class="hljs-string">&#x27;find /archive/albums/Summer-2025 -type f | sort &gt; /dev/living-room-tv/show&#x27;</span>
+show-as family stream-page <span class="hljs-string">&#x27;/slideshow?under=/archive/albums/Summer-2025&amp;slideshow=screen&#x27;</span></code></pre></div>
+<p>A command run so reads only what the group alone may read and you may too, and writes nothing but
+the <code>show</code> and other controls of a speaker or screen you may use, which is then given what the
+group may see. A group you are not in is refused, as in <code>show-as: you are not in the group &#39;friends&#39;</code>, and so are <code>admin</code> and a private group.</p>
 <h2 id="how-new-albums-start-out">How new albums start out<a class="anchor" href="#how-new-albums-start-out" aria-label="Link to this section"></a></h2>
 <p>Albums come with the Archive. <strong>Create → Album</strong> asks only for a name and a description. The new
 album gets the sharing your new albums start with, which comes from two places, both EiN&#39;s own
@@ -579,6 +701,12 @@ cannot see, as on a computer, where deleting needs only the right to change the 
 <h2 id="when-something-goes-differently">When something goes differently<a class="anchor" href="#when-something-goes-differently" aria-label="Link to this section"></a></h2>
 <p><strong>There is no Share button.</strong> You may not change the album, person or file. Ask its owner to give
 you <strong>Can edit</strong>, or to share it for you.</p>
+<p><strong>Someone you did not give Can edit changes the album.</strong> They are an admin of a group the album is
+shared with; for the administrator, <code>share-info</code> names them with <code>via: group-admin</code> and the group. Share it with a group
+they are no admin of, or ask the administrator to change the group&#39;s admins.</p>
+<p><strong>You cannot see a photo of your own, nor change it back.</strong> You made it private, and your private
+group is off. Choose <strong>Show helen-private…</strong> in the account menu: see
+<a href="#see-it-again">See it again</a>.</p>
 <p><strong>Someone you shared with cannot see the album.</strong> If you shared it with a group they joined
 recently, they sign out and in again: group changes apply at the next sign-in. If they see the
 album but miss some pictures, those keep their own sharing (the lock), or live in another album
@@ -607,10 +735,11 @@ someone without an account, send a link instead.</p>
 <p><strong>New albums start out private, or shared more widely, than you expected.</strong> Check <strong>How widely what
 you create is shared</strong> under <strong>Profile → Preferences</strong>, and ask the administrator what the default
 sharing is.</p>
-<h2 id="from-the-terminal">From the terminal<a class="anchor" href="#from-the-terminal" aria-label="Link to this section"></a></h2>
+<h2 id="from-the-terminal-1">From the terminal<a class="anchor" href="#from-the-terminal-1" aria-label="Link to this section"></a></h2>
 <p>The same can be done in EiN&#39;s terminal:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
-share-info <span class="hljs-string">&#x27;/archive/albums/Christmas at the cottage&#x27;</span>         <span class="hljs-comment"># who has access, and through what</span>
+share-info <span class="hljs-string">&#x27;/archive/albums/Christmas at the cottage&#x27;</span>         <span class="hljs-comment"># who has access, and through what:</span>
+                                                              <span class="hljs-comment"># owner, group, group-admin, …</span>
 share-link create <span class="hljs-string">&#x27;/archive/albums/Christmas at the cottage&#x27;</span>  <span class="hljs-comment"># a link for 30 days</span>
 share-link list                                               <span class="hljs-comment"># the links you made</span>
 share-link remove 3f9a0c1d2e4b5a69                            <span class="hljs-comment"># turn one off, by its id</span>
@@ -631,7 +760,7 @@ explains <code>chmod</code>, <code>chown</code> and <code>acl</code>, which the 
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/guide/sharing.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#who-can-see-an-album">Who can see an album</a></li><li><a href="#open-the-share-dialog">Open the Share dialog</a></li><li><a href="#share-an-album-with-people">Share an album with people</a></li><li class="nested"><a href="#who-can-see-it-and-the-two-presets">Who can see it, and the two presets</a></li><li class="nested"><a href="#people-with-access">People with access</a></li><li class="nested"><a href="#visitors-who-are-not-signed-in">Visitors who are not signed in</a></li><li class="nested"><a href="#what-save-does">What Save does</a></li><li><a href="#the-visibility-chip">The visibility chip</a></li><li><a href="#share-an-album-with-a-link">Share an album with a link</a></li><li class="nested"><a href="#what-the-person-you-send-it-to-sees">What the person you send it to sees</a></li><li class="nested"><a href="#when-a-link-expires">When a link expires</a></li><li><a href="#keep-some-photos-private-in-a-shared-album">Keep some photos private in a shared album</a></li><li class="nested"><a href="#put-photos-back-to-the-albums-sharing">Put photos back to the album's sharing</a></li><li><a href="#how-new-albums-start-out">How new albums start out</a></li><li><a href="#what-you-cannot-see">What you cannot see</a></li><li><a href="#when-something-goes-differently">When something goes differently</a></li><li><a href="#from-the-terminal">From the terminal</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#who-can-see-an-album">Who can see an album</a></li><li><a href="#open-the-share-dialog">Open the Share dialog</a></li><li><a href="#share-an-album-with-people">Share an album with people</a></li><li class="nested"><a href="#who-can-see-it-and-the-two-presets">Who can see it, and the two presets</a></li><li class="nested"><a href="#people-with-access">People with access</a></li><li class="nested"><a href="#visitors-who-are-not-signed-in">Visitors who are not signed in</a></li><li class="nested"><a href="#what-save-does">What Save does</a></li><li><a href="#the-visibility-chip">The visibility chip</a></li><li><a href="#share-an-album-with-a-link">Share an album with a link</a></li><li class="nested"><a href="#what-the-person-you-send-it-to-sees">What the person you send it to sees</a></li><li class="nested"><a href="#when-a-link-expires">When a link expires</a></li><li><a href="#keep-some-photos-private-in-a-shared-album">Keep some photos private in a shared album</a></li><li class="nested"><a href="#put-photos-back-to-the-albums-sharing">Put photos back to the album's sharing</a></li><li><a href="#hide-something-from-your-own-sign-in">Hide something from your own sign-in</a></li><li class="nested"><a href="#make-photos-or-an-album-private">Make photos or an album private</a></li><li class="nested"><a href="#see-it-again">See it again</a></li><li class="nested"><a href="#make-it-not-private">Make it not private</a></li><li class="nested"><a href="#private-media-in-the-share-dialog">Private media in the Share dialog</a></li><li class="nested"><a href="#from-the-terminal">From the terminal</a></li><li><a href="#show-pictures-only-as-a-group-sees-them">Show pictures only as a group sees them</a></li><li><a href="#how-new-albums-start-out">How new albums start out</a></li><li><a href="#what-you-cannot-see">What you cannot see</a></li><li><a href="#when-something-goes-differently">When something goes differently</a></li><li><a href="#from-the-terminal-1">From the terminal</a></li></ul></aside>
     </div>
   </body>
 </html>

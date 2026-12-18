@@ -45,10 +45,18 @@ EiN asks, in this order, and stops at the first yes:
 4. Is the node's group one of your groups, and do the group's bits allow it?
 5. Do everyone else's bits allow it?
 6. Does an entry in the access list name you or one of your groups, and allow it?
+7. Is this a write, does the administrator not own the node, and are you an admin of a group the
+   node's group bits or an access-list entry let read? Then yes.
 
 Every step can only grant. Unlike Linux, being the owner does not shut you out of what the other
 bits give: a node at `0074` still lets its owner read it. The access list adds people and never
 takes anyone away; there is no entry that denies.
+
+That is what [private groups](accounts.md#private-groups) build on. A node at `0070` in a private
+group gives its owner nothing by step 3, so the owner, like everyone else in the group, has it
+only by step 4, while the group is one of their groups: while they have it on. Changing the node
+takes write, which the group gives only while it is on, so the owner cannot undo it with the group
+off either.
 
 > [!NOTE]
 > Write on a node is enough to change its group's and everyone else's bits and its access list. That
@@ -58,13 +66,15 @@ takes anyone away; there is no entry that denies.
 
 ## Who you are to EiN
 
-| Who                                          | uid                                  | Groups                                                    | What is special                                                     |
-| -------------------------------------------- | ------------------------------------ | --------------------------------------------------------- | ------------------------------------------------------------------- |
-| The administrator, `admin`                   | `0`                                  | `admin` (`0`), `users`                                    | Passes every check.                                                 |
-| An account, such as `helen`                  | its own                              | its own group, `users`, and every group it is a member of | —                                                                   |
-| A member of `sudo` who chose **Administer…** | its own                              | as above                                                  | Passes every check until the sign-in ends or they leave admin mode. |
-| The guest, `guest`                           | `1001`                               | `guest` (`1001`)                                          | Never writes. Whoever opens EiN without signing in.                 |
-| A share link                                 | one of its own, from `1073741824` up | none                                                      | Never writes; its entries stop granting when the link expires.      |
+| Who                                          | uid                                  | Groups                                                    | What is special                                                                                                |
+| -------------------------------------------- | ------------------------------------ | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| The administrator, `admin`                   | `0`                                  | `admin` (`0`), `users`                                    | Passes every check.                                                                                            |
+| An account, such as `helen`                  | its own                              | its own group, `users`, and every group it is a member of | —                                                                                                              |
+| A member of `sudo` who chose **Administer…** | its own                              | as above                                                  | Passes every check until the sign-in ends or they leave admin mode.                                            |
+| A member of a private group                  | its own                              | as above, the private group only while it is turned on    | Turns it on with their password (`group-use`); off at sign-in.                                                 |
+| An account showing things as a group         | its own                              | as above, but only that group counts                      | Reads only what that group alone and the account both may (`show-as`); writes nothing but a device's controls. |
+| The guest, `guest`                           | `1001`                               | `guest` (`1001`)                                          | Never writes. Whoever opens EiN without signing in.                                                            |
+| A share link                                 | one of its own, from `1073741824` up | none                                                      | Never writes; its entries stop granting when the link expires.                                                 |
 
 A few rules follow from how groups are read:
 
@@ -73,9 +83,22 @@ A few rules follow from how groups are read:
 - **A member is someone with a membership link.** `group-add-member family jon` puts a link named
   `jon` to `/etc/users/jon` in `/etc/groups/family/users`. Anything else placed there makes nobody a
   member.
+- **An admin is a member with a second link.** `group-add-member family jon --admin` also puts a
+  link named `jon` in `/etc/groups/family/admins`. Both folders are the administrator's, `0750`
+  with the group's gid: its members read who is in it, and nobody but the administrator changes
+  them, its admins included, who go through `group-add-member`, `group-set-role` and
+  `group-remove-member`. See [A group's admins](accounts.md#a-groups-admins).
 - **Groups are read when someone signs in.** A person added to or taken out of a group keeps the
-  groups they signed in with until they sign in again. Membership of `sudo` is the exception: it
+  groups they signed in with until they sign in again, and so with being named or no longer an
+  admin; `user-whoami` shows both as `gids` and `adminGids`. Membership of `sudo` is the exception: it
   counts at once, and taking someone out of `sudo` ends their admin mode at once.
+- **A private group is off at sign-in.** It is left out of `gids`, and its admin role out of
+  `adminGids`, until its member turns it on with `group-use` and their password, for one terminal or
+  with `--session` for the whole sign-in; `user-whoami` names it under `privateGids` either way.
+  Leaving the group, the group being made private, and turning it off reach every open page,
+  terminal and connection of the sign-in at once. A member may give a node they may write to a
+  private group of theirs that is off (`chown`, `share-set --group`), so hiding something needs no
+  password. See [Private groups](accounts.md#private-groups).
 - **Being in the `admin` group makes nobody an administrator.** It is the administrator's own group,
   as root's is on Linux, and gives no write to the system's folders. To let someone act as the
   administrator when they need to, add them to `sudo`; see [Accounts and groups](accounts.md).
@@ -225,7 +248,8 @@ acl -r -m g:family:rx '/archive/albums/Christmas at the cottage' # the whole sub
 ```
 
 - An entry is `u:<user>:<bits>` or `g:<group>:<bits>` (`user:` and `group:` work too), by name or
-  number. `-m` replaces an entry for the same user or group rather than adding a second.
+  number. A list holds one entry per user or group: `-m` replaces an entry for the same user or
+  group rather than adding a second.
 - **Can view** in the **Share** dialog is `rx` and **Can edit** is `rwx`.
 - `-b` leaves share links' entries in place: `share-link` gives and takes those. `share-set
   --drop-links` removes them too.
@@ -551,6 +575,16 @@ folder they can reach.
 
 **`chown` says `Access denied for operation 'change gid'`.** You are not in the group you named.
 An administrator can make the change, or add you to the group.
+
+**The owner of a photo cannot see it, nor change it back.** It is at `0070` in a private group
+they have off. They turn it on with `group-use <group>`; see
+[Hide something from your own sign-in](../guide/sharing.md#hide-something-from-your-own-sign-in).
+
+**`rm -r`, the trash or `mv` says `'…' holds private media you cannot see`.** Something inside is
+at `0070` in a private group you are not in or have off, and nobody removes or moves that unseen,
+its owner included. Turn the group on first, or ask someone in it. A delete of a folder is checked
+whole before anything goes, so a folder holding something you may not remove, or a folder you may
+not change, is refused with nothing removed, rather than emptied part of the way.
 
 **`share-info` says `sign in to see who has access`.** You have not signed in, or you came in through
 a share link. Who has access

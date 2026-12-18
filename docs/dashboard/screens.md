@@ -71,7 +71,8 @@ How long a link's session lasts is the administrator's to change: **Share link s
 A TV that plays video but runs no browser of its own — a Google Cast TV or Chromecast, a TV that
 plays from the network (DLNA) — can still show a dashboard: the
 [media service](../ems/index.md) opens it in a browser of its own, as you see it and changing
-nothing, and makes live video of it. In EiN's terminal:
+nothing, and makes live video of it. It sees it with your private groups off, even while you have
+one on, since whoever is in the room sees the screen: no private media shows there. In EiN's terminal:
 
 ```bash
 page-stream start /dashboard-wall/Kitchen
@@ -143,6 +144,9 @@ you choose in its own list of screens. The TV then fetches it from EiN, over the
   open, and a few minutes after.
 - A picture from the viewer goes as itself in Chrome; in Safari as the viewer showing it, as live
   video of that page.
+
+What goes is what you may see, or what one of your groups may when one is chosen under **Show as**
+in the **Casting** dialog or the **Show on** dialog ([Show pictures only as a group sees them](../guide/sharing.md#show-pictures-only-as-a-group-sees-them)).
 
 - Chrome offers the Google Cast screens on the network you are on, and Safari the AirPlay ones.
   Firefox offers none, and the icon is not there.
