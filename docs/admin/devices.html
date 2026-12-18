@@ -67,7 +67,7 @@
         <nav class="docs-nav" aria-label="Pages">
 <ul class="top"><li><a href="../index.html">Welcome</a></li></ul>
 <p class="docs-part">Core</p><section><h2>Getting started</h2><ul><li><a href="../start/how-ein-works.html">How EiN works</a></li><li><a href="../start/demo.html">Try the demo</a></li><li><a href="../start/install.html">Install EiN</a></li><li><a href="../start/first-steps.html">First steps</a></li></ul></section>
-<section><h2>Using EiN</h2><ul><li><a href="../guide/interface.html">Finding your way around</a></li><li><a href="../guide/search.html">Search and the finder</a></li><li><a href="../guide/home.html">Home and statistics</a></li><li><a href="../guide/devices.html">Devices</a></li><li><a href="../guide/sharing.html">Sharing</a></li><li><a href="../guide/profile.html">Your profile, favourites and trash</a></li><li><a href="../guide/customizing.html">Your sidebar and top bar</a></li><li><a href="../guide/phone.html">EiN on a phone</a></li><li><a href="../guide/app-privacy.html">The EiN app's privacy policy</a></li><li><a href="../guide/webdav.html">WebDAV</a></li></ul></section>
+<section><h2>Using EiN</h2><ul><li><a href="../guide/interface.html">Finding your way around</a></li><li><a href="../guide/search.html">Search and the finder</a></li><li><a href="../guide/home.html">Home and statistics</a></li><li><a href="../guide/devices.html">Devices</a></li><li><a href="../guide/access.html">Access</a></li><li><a href="../guide/profile.html">Your profile, favourites and trash</a></li><li><a href="../guide/customizing.html">Your sidebar and top bar</a></li><li><a href="../guide/phone.html">EiN on a phone</a></li><li><a href="../guide/app-privacy.html">The EiN app's privacy policy</a></li><li><a href="../guide/webdav.html">WebDAV</a></li></ul></section>
 <section><h2>The shell and SSH</h2><ul><li><a href="../shell/terminal.html">The terminal</a></li><li><a href="../shell/bash.html">The shell language</a></li><li><a href="../shell/commands.html">Commands by task</a></li><li><a href="../shell/editor.html">The editor</a></li><li><a href="../shell/ssh-sftp.html">SSH and SFTP</a></li><li><a href="../shell/remote.html">Reaching other machines</a></li></ul></section>
 <section class="here"><h2>Administration</h2><ul><li><a href="install.html">Installing in detail</a></li><li><a href="network.html">Ports, HTTPS and remote access</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="modules.html">Modules</a></li><li><a href="accounts.html">Accounts and groups</a></li><li><a href="permissions.html">Permissions in depth</a></li><li><a href="devices.html" aria-current="page">Devices and their keys</a></li><li><a href="monitoring.html">Health and status</a></li><li><a href="processing.html">Processing and pipelines</a></li><li><a href="services-logs.html">Services and logs</a></li><li><a href="performance.html">Performance and sizing</a></li><li><a href="updating.html">Updating</a></li><li><a href="supervisor.html">The supervisor</a></li><li><a href="data.html">Your data: backup, moving and removing</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></section>
 <section><h2>Concepts</h2><ul><li><a href="../concepts/nodes.html">Nodes and node types</a></li><li><a href="../concepts/tree.html">The tree</a></li><li><a href="../concepts/links.html">Links</a></li><li><a href="../concepts/files.html">Files and storage</a></li><li><a href="../concepts/pipelines.html">Changes and pipelines</a></li><li><a href="../concepts/devices.html">Devices, endpoints and drivers</a></li></ul></section>
@@ -184,25 +184,25 @@ log to routing keys, so nobody else hears what a device publishes either
 <a href="../automation/automations.html">Automation</a> module hears and switches as the person whose
 automation it is, with that person&#39;s rights.</p>
 <h3 id="share-a-device">Share a device<a class="anchor" href="#share-a-device" aria-label="Link to this section"></a></h3>
-<p>A member shares a device on its page with <strong>Share</strong>, as anything else is shared
-(<a href="../guide/sharing.html">Sharing</a>): a person or a group to <strong>view</strong> sees the device, its readings and
+<p>A member shares a device on its page with <strong>Access</strong>, as anything else is shared
+(<a href="../guide/access.html">Access</a>): a person or a group to <strong>view</strong> sees the device, its readings and
 its history; to <strong>edit</strong> they also switch its controls, write to it and share it on. Sharing a device
 shares every endpoint in it, and an endpoint its driver adds later is shared the same way. In the
 terminal:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal, as a member of devices</span>
-share-set -m u:ruby:rwx /dev/ruby-phone      <span class="hljs-comment"># Ruby&#x27;s own phone: hers to see and change</span>
-share-set -m g:parents:rx /dev/front-door    <span class="hljs-comment"># the parents see when the door opens</span>
-share-set -x g:parents /dev/front-door       <span class="hljs-comment"># and no longer</span></code></pre></div>
+access-set -m u:ruby:rwx /dev/ruby-phone      <span class="hljs-comment"># Ruby&#x27;s own phone: hers to see and change</span>
+access-set -m g:parents:rx /dev/front-door    <span class="hljs-comment"># the parents see when the door opens</span>
+access-set -x g:parents /dev/front-door       <span class="hljs-comment"># and no longer</span></code></pre></div>
 <h3 id="keep-a-switch-to-some-people">Keep a switch to some people<a class="anchor" href="#keep-a-switch-to-some-people" aria-label="Link to this section"></a></h3>
 <p>Each control is a node of its own, and whoever may write it may switch it. To keep the heater to a
 group, such as <code>parents</code>, take the switch from the members and share it with the group:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal, as the administrator</span>
 <span class="hljs-built_in">chmod</span> 640 /dev/heater-plug/switch-0
-share-set -m g:parents:rwx /dev/heater-plug/switch-0</code></pre></div>
+access-set -m g:parents:rwx /dev/heater-plug/switch-0</code></pre></div>
 <p>Anyone else is then refused with <code>Access denied for operation &#39;w&#39; on node: …</code>, on the page, in the
 terminal and in their automations, while the members still see its state. A driver leaves the owner, group,
 mode and access list of an endpoint it already has as they are, so the change holds. One endpoint can
-be kept from someone a device is shared with the same way, with <code>share-set -x</code> on the endpoint: it is
+be kept from someone a device is shared with the same way, with <code>access-set -x</code> on the endpoint: it is
 left out of the device for them. <a href="permissions.html">Permissions in depth</a> explains owners, groups and
 modes.</p>
 <h2 id="device-keys">Device keys<a class="anchor" href="#device-keys" aria-label="Link to this section"></a></h2>

@@ -67,7 +67,7 @@
         <nav class="docs-nav" aria-label="Pages">
 <ul class="top"><li><a href="../index.html">Welcome</a></li></ul>
 <p class="docs-part">Core</p><section><h2>Getting started</h2><ul><li><a href="../start/how-ein-works.html">How EiN works</a></li><li><a href="../start/demo.html">Try the demo</a></li><li><a href="../start/install.html">Install EiN</a></li><li><a href="../start/first-steps.html">First steps</a></li></ul></section>
-<section class="here"><h2>Using EiN</h2><ul><li><a href="interface.html">Finding your way around</a></li><li><a href="search.html">Search and the finder</a></li><li><a href="home.html">Home and statistics</a></li><li><a href="devices.html" aria-current="page">Devices</a></li><li><a href="sharing.html">Sharing</a></li><li><a href="profile.html">Your profile, favourites and trash</a></li><li><a href="customizing.html">Your sidebar and top bar</a></li><li><a href="phone.html">EiN on a phone</a></li><li><a href="app-privacy.html">The EiN app's privacy policy</a></li><li><a href="webdav.html">WebDAV</a></li></ul></section>
+<section class="here"><h2>Using EiN</h2><ul><li><a href="interface.html">Finding your way around</a></li><li><a href="search.html">Search and the finder</a></li><li><a href="home.html">Home and statistics</a></li><li><a href="devices.html" aria-current="page">Devices</a></li><li><a href="access.html">Access</a></li><li><a href="profile.html">Your profile, favourites and trash</a></li><li><a href="customizing.html">Your sidebar and top bar</a></li><li><a href="phone.html">EiN on a phone</a></li><li><a href="app-privacy.html">The EiN app's privacy policy</a></li><li><a href="webdav.html">WebDAV</a></li></ul></section>
 <section><h2>The shell and SSH</h2><ul><li><a href="../shell/terminal.html">The terminal</a></li><li><a href="../shell/bash.html">The shell language</a></li><li><a href="../shell/commands.html">Commands by task</a></li><li><a href="../shell/editor.html">The editor</a></li><li><a href="../shell/ssh-sftp.html">SSH and SFTP</a></li><li><a href="../shell/remote.html">Reaching other machines</a></li></ul></section>
 <section><h2>Administration</h2><ul><li><a href="../admin/install.html">Installing in detail</a></li><li><a href="../admin/network.html">Ports, HTTPS and remote access</a></li><li><a href="../admin/configuration.html">Configuration</a></li><li><a href="../admin/modules.html">Modules</a></li><li><a href="../admin/accounts.html">Accounts and groups</a></li><li><a href="../admin/permissions.html">Permissions in depth</a></li><li><a href="../admin/devices.html">Devices and their keys</a></li><li><a href="../admin/monitoring.html">Health and status</a></li><li><a href="../admin/processing.html">Processing and pipelines</a></li><li><a href="../admin/services-logs.html">Services and logs</a></li><li><a href="../admin/performance.html">Performance and sizing</a></li><li><a href="../admin/updating.html">Updating</a></li><li><a href="../admin/supervisor.html">The supervisor</a></li><li><a href="../admin/data.html">Your data: backup, moving and removing</a></li><li><a href="../admin/troubleshooting.html">Troubleshooting</a></li></ul></section>
 <section><h2>Concepts</h2><ul><li><a href="../concepts/nodes.html">Nodes and node types</a></li><li><a href="../concepts/tree.html">The tree</a></li><li><a href="../concepts/links.html">Links</a></li><li><a href="../concepts/files.html">Files and storage</a></li><li><a href="../concepts/pipelines.html">Changes and pipelines</a></li><li><a href="../concepts/devices.html">Devices, endpoints and drivers</a></li></ul></section>
@@ -142,7 +142,7 @@ yet</strong>: &quot;Devices appear here when a driver finds them, or when someon
 <h2 id="a-devices-page">A device&#39;s page<a class="anchor" href="#a-devices-page" aria-label="Link to this section"></a></h2>
 <p>The header names the device, its manufacturer and model, whether it is online, what it is, and how
 long ago its last value came. Under it are three tabs, and any that modules add:</p>
-<figure class="shot"><a href="../../assets/shots/device@2x.webp"><img src="../../assets/shots/device.webp" srcset="../../assets/shots/device.webp 1x, ../../assets/shots/device@2x.webp 2x" alt="The device page of Erik's iPhone: the tracker badge and &quot;last value 460 d ago&quot; under the name, Share and Edit at the top right, and the tabs Overview, History, Info and Trips; on Overview a Position tile with a small map of the track up to its pin, the coordinates 59.28599° N, 18.69303° E, &quot;10 Aug 2025, 14:10, 460 d ago&quot; and Over time" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>A tracker&#39;s Overview is its last position, with the way it came that day.</figcaption></figure>
+<figure class="shot"><a href="../../assets/shots/device@2x.webp"><img src="../../assets/shots/device.webp" srcset="../../assets/shots/device.webp 1x, ../../assets/shots/device@2x.webp 2x" alt="The device page of Erik's iPhone: the tracker badge and &quot;last value 460 d ago&quot; under the name, Access and Edit at the top right, and the tabs Overview, History, Info and Trips; on Overview a Position tile with a small map of the track up to its pin, the coordinates 59.28599° N, 18.69303° E, &quot;10 Aug 2025, 14:10, 460 d ago&quot; and Over time" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>A tracker&#39;s Overview is its last position, with the way it came that day.</figcaption></figure>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -172,7 +172,7 @@ long ago its last value came. Under it are three tabs, and any that modules add:
 </tr>
 </tbody></table>
 </div>
-<p>The header&#39;s corner has <strong>Share</strong>, which decides who sees the device (<a href="sharing.html">Sharing</a>).
+<p>The header&#39;s corner has <strong>Access</strong>, which decides who sees the device (<a href="access.html">Access</a>).
 Members of the <code>devices</code> group also have <strong>Edit</strong> beside it, and <strong>Forget</strong> under ⋮ (see
 <a href="#rename-or-forget-a-device">Rename or forget a device</a>); on a phone they are all under ⋮.</p>
 <p>The address is <code>/devices/</code> and the device&#39;s name, such as <code>/devices/hall-plug</code>, and the tab is in
@@ -553,7 +553,7 @@ published.</li>
 
         </article>
         <footer class="docs-foot">
-          <nav class="pager" aria-label="Previous and next page"><a class="prev" href="home.html" rel="prev"><span>Previous</span>Home and statistics</a><a class="next" href="sharing.html" rel="next"><span>Next</span>Sharing</a></nav>
+          <nav class="pager" aria-label="Previous and next page"><a class="prev" href="home.html" rel="prev"><span>Previous</span>Home and statistics</a><a class="next" href="access.html" rel="next"><span>Next</span>Access</a></nav>
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/guide/devices.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>

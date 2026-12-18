@@ -289,7 +289,7 @@ marks it unlisted as it is set up.
 You can send a game to someone who has no account here, as you send an album: they open the link in
 their browser and play it, alone or on a server of it that runs here.
 
-1. On the game's page, choose **⋮ → Share**.
+1. On the game's page, choose **⋮ → Access**.
 2. Under **Share with a link**, choose **Create link**, and how long it works.
 3. Copy the address and send it to them.
 
@@ -300,8 +300,8 @@ time they start over. They cannot start a server, and they write nothing on EiN 
 the game's server.
 
 The link works until it expires, or until you choose **Delete link** in the same dialog, which also
-drops them from a server they play on. The **Share** dialog's other rows share the game with people
-and groups who have accounts, as for anything else ([Sharing](../guide/sharing.md)).
+drops them from a server they play on. The **Access** dialog's other rows share the game with people
+and groups who have accounts, as for anything else ([Access](../guide/access.md)).
 
 Two things make a link work for someone outside your home:
 
@@ -309,7 +309,7 @@ Two things make a link work for someone outside your home:
   ([`CFG_PUBLIC_URL`](../reference/settings.md#cfg_public_url)), links are made with it, whatever
   address you opened EiN at; without it, open EiN at the address they reach before you copy the link.
 - The game's module has to list a game by its folder, which is what the link opens. A game module
-  that does not has no **Share** in the menu.
+  that does not has no **Access** in the menu.
 
 ## Play together
 
@@ -427,7 +427,7 @@ star /archive/games/classic               # one of your favourites; -d takes it 
 
 `games-host` answers the hosted game's id once it runs, and refuses one past the three a person may
 run at once or the eight EiN runs in all. `games-servers` lists each with its
-module, game, map, mode, players and state. `share-link create` makes the same link **Share** does
+module, game, map, mode, players and state. `share-link create` makes the same link **Access** does
 ([Visitors and share links](../admin/permissions.md#visitors-and-share-links)): `--page` is the game's
 page and `--sockets` lets its visitors join its servers. Downloading a game, and its game module's own
 commands, are the game module's.

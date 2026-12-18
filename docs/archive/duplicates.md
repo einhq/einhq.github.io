@@ -55,6 +55,12 @@ While it stays a copy:
 Among identical files in your staging area, the one that arrived first is the original. When you
 file an original into the library, its copies still in staging become copies of the library photo.
 
+[Private](../guide/access.md#hide-something-from-your-own-sign-in) media is never the original of a
+file that is not private, nor a look-alike of one, since whoever reads the copy would see what it
+copies. When an original is made private, its copies take another original or become one, and the
+files that looked like it no longer list it, within moments; made not private again, it takes its
+place back.
+
 When a copy no longer has an original you can open, EiN processes it where it is, like any new
 file. If you discard the original in staging, this happens at once, and the copy is then grouped
 like any other file. If the original goes some other way, for example when someone deletes it from the

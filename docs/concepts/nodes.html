@@ -67,7 +67,7 @@
         <nav class="docs-nav" aria-label="Pages">
 <ul class="top"><li><a href="../index.html">Welcome</a></li></ul>
 <p class="docs-part">Core</p><section><h2>Getting started</h2><ul><li><a href="../start/how-ein-works.html">How EiN works</a></li><li><a href="../start/demo.html">Try the demo</a></li><li><a href="../start/install.html">Install EiN</a></li><li><a href="../start/first-steps.html">First steps</a></li></ul></section>
-<section><h2>Using EiN</h2><ul><li><a href="../guide/interface.html">Finding your way around</a></li><li><a href="../guide/search.html">Search and the finder</a></li><li><a href="../guide/home.html">Home and statistics</a></li><li><a href="../guide/devices.html">Devices</a></li><li><a href="../guide/sharing.html">Sharing</a></li><li><a href="../guide/profile.html">Your profile, favourites and trash</a></li><li><a href="../guide/customizing.html">Your sidebar and top bar</a></li><li><a href="../guide/phone.html">EiN on a phone</a></li><li><a href="../guide/app-privacy.html">The EiN app's privacy policy</a></li><li><a href="../guide/webdav.html">WebDAV</a></li></ul></section>
+<section><h2>Using EiN</h2><ul><li><a href="../guide/interface.html">Finding your way around</a></li><li><a href="../guide/search.html">Search and the finder</a></li><li><a href="../guide/home.html">Home and statistics</a></li><li><a href="../guide/devices.html">Devices</a></li><li><a href="../guide/access.html">Access</a></li><li><a href="../guide/profile.html">Your profile, favourites and trash</a></li><li><a href="../guide/customizing.html">Your sidebar and top bar</a></li><li><a href="../guide/phone.html">EiN on a phone</a></li><li><a href="../guide/app-privacy.html">The EiN app's privacy policy</a></li><li><a href="../guide/webdav.html">WebDAV</a></li></ul></section>
 <section><h2>The shell and SSH</h2><ul><li><a href="../shell/terminal.html">The terminal</a></li><li><a href="../shell/bash.html">The shell language</a></li><li><a href="../shell/commands.html">Commands by task</a></li><li><a href="../shell/editor.html">The editor</a></li><li><a href="../shell/ssh-sftp.html">SSH and SFTP</a></li><li><a href="../shell/remote.html">Reaching other machines</a></li></ul></section>
 <section><h2>Administration</h2><ul><li><a href="../admin/install.html">Installing in detail</a></li><li><a href="../admin/network.html">Ports, HTTPS and remote access</a></li><li><a href="../admin/configuration.html">Configuration</a></li><li><a href="../admin/modules.html">Modules</a></li><li><a href="../admin/accounts.html">Accounts and groups</a></li><li><a href="../admin/permissions.html">Permissions in depth</a></li><li><a href="../admin/devices.html">Devices and their keys</a></li><li><a href="../admin/monitoring.html">Health and status</a></li><li><a href="../admin/processing.html">Processing and pipelines</a></li><li><a href="../admin/services-logs.html">Services and logs</a></li><li><a href="../admin/performance.html">Performance and sizing</a></li><li><a href="../admin/updating.html">Updating</a></li><li><a href="../admin/supervisor.html">The supervisor</a></li><li><a href="../admin/data.html">Your data: backup, moving and removing</a></li><li><a href="../admin/troubleshooting.html">Troubleshooting</a></li></ul></section>
 <section class="here"><h2>Concepts</h2><ul><li><a href="nodes.html" aria-current="page">Nodes and node types</a></li><li><a href="tree.html">The tree</a></li><li><a href="links.html">Links</a></li><li><a href="files.html">Files and storage</a></li><li><a href="pipelines.html">Changes and pipelines</a></li><li><a href="devices.html">Devices, endpoints and drivers</a></li></ul></section>
@@ -261,7 +261,7 @@ node, you can edit a row, remove it or <strong>Add</strong> one, and save with <
 back to what is stored. The <strong>Attributes</strong> tab beside the listing shows them as JSON instead,
 saved with <strong>Save</strong>; when you may not change the node it says <em>You can read these attributes but
 not change them.</em></li>
-<li><strong>Sharing</strong> is the <strong>Share</strong> dialog&#39;s body; <a href="../admin/permissions.html">Permissions in depth</a>
+<li><strong>Access</strong> is the <strong>Access</strong> dialog&#39;s body; <a href="../admin/permissions.html">Permissions in depth</a>
 explains it.</li>
 </ul>
 <p>Everyone else meets nodes through the pages modules make for them: with the Archive, an album&#39;s page shows an <code>album</code> node
@@ -349,7 +349,7 @@ without it the node the link points to. That is the opposite of <code>stat -L</c
 </tr>
 <tr>
 <td><code>acl</code></td>
-<td>(the <strong>Sharing</strong> tab)</td>
+<td>(the <strong>Access</strong> tab)</td>
 <td>The access list: more users or groups, each with bits of their own. Absent when there is none.</td>
 </tr>
 <tr>
@@ -388,7 +388,7 @@ without it the node the link points to. That is the opposite of <code>stat -L</c
 shows the later of the changed and modified times, with owner and group by name.</p>
 <p>Owner, group, mode and access list decide who may read or change the node.
 <a href="../admin/permissions.html">Permissions in depth</a> explains them and the commands that change them:
-<code>chmod</code>, <code>chown</code>, <code>acl</code> and <code>share-set</code>. Links are explained in <a href="links.html">Links</a>, and the tiers
+<code>chmod</code>, <code>chown</code>, <code>acl</code> and <code>access-set</code>. Links are explained in <a href="links.html">Links</a>, and the tiers
 in <a href="files.html">Files and storage</a>.</p>
 <h2 id="attributes">Attributes<a class="anchor" href="#attributes" aria-label="Link to this section"></a></h2>
 <p>Attributes hold what a node&#39;s type needs, as JSON values: text, numbers, lists and objects. Each

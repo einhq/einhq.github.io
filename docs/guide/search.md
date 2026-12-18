@@ -113,7 +113,7 @@ Every search box behaves this way: on the Media page, in an album, on the Year p
 map. A box that filters a list as you type, such as **Filter albums…**, has only the **×**.
 
 Every search finds only what you are allowed to see; a visitor browsing without signing in finds
-only what is shared with everyone ([Sharing](sharing.md)).
+only what is shared with everyone ([Access](access.md)).
 
 ### Before you search
 

@@ -67,7 +67,7 @@
         <nav class="docs-nav" aria-label="Pages">
 <ul class="top"><li><a href="../index.html">Welcome</a></li></ul>
 <p class="docs-part">Core</p><section><h2>Getting started</h2><ul><li><a href="../start/how-ein-works.html">How EiN works</a></li><li><a href="../start/demo.html">Try the demo</a></li><li><a href="../start/install.html">Install EiN</a></li><li><a href="../start/first-steps.html">First steps</a></li></ul></section>
-<section><h2>Using EiN</h2><ul><li><a href="../guide/interface.html">Finding your way around</a></li><li><a href="../guide/search.html">Search and the finder</a></li><li><a href="../guide/home.html">Home and statistics</a></li><li><a href="../guide/devices.html">Devices</a></li><li><a href="../guide/sharing.html">Sharing</a></li><li><a href="../guide/profile.html">Your profile, favourites and trash</a></li><li><a href="../guide/customizing.html">Your sidebar and top bar</a></li><li><a href="../guide/phone.html">EiN on a phone</a></li><li><a href="../guide/app-privacy.html">The EiN app's privacy policy</a></li><li><a href="../guide/webdav.html">WebDAV</a></li></ul></section>
+<section><h2>Using EiN</h2><ul><li><a href="../guide/interface.html">Finding your way around</a></li><li><a href="../guide/search.html">Search and the finder</a></li><li><a href="../guide/home.html">Home and statistics</a></li><li><a href="../guide/devices.html">Devices</a></li><li><a href="../guide/access.html">Access</a></li><li><a href="../guide/profile.html">Your profile, favourites and trash</a></li><li><a href="../guide/customizing.html">Your sidebar and top bar</a></li><li><a href="../guide/phone.html">EiN on a phone</a></li><li><a href="../guide/app-privacy.html">The EiN app's privacy policy</a></li><li><a href="../guide/webdav.html">WebDAV</a></li></ul></section>
 <section><h2>The shell and SSH</h2><ul><li><a href="../shell/terminal.html">The terminal</a></li><li><a href="../shell/bash.html">The shell language</a></li><li><a href="../shell/commands.html">Commands by task</a></li><li><a href="../shell/editor.html">The editor</a></li><li><a href="../shell/ssh-sftp.html">SSH and SFTP</a></li><li><a href="../shell/remote.html">Reaching other machines</a></li></ul></section>
 <section class="here"><h2>Administration</h2><ul><li><a href="install.html">Installing in detail</a></li><li><a href="network.html" aria-current="page">Ports, HTTPS and remote access</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="modules.html">Modules</a></li><li><a href="accounts.html">Accounts and groups</a></li><li><a href="permissions.html">Permissions in depth</a></li><li><a href="devices.html">Devices and their keys</a></li><li><a href="monitoring.html">Health and status</a></li><li><a href="processing.html">Processing and pipelines</a></li><li><a href="services-logs.html">Services and logs</a></li><li><a href="performance.html">Performance and sizing</a></li><li><a href="updating.html">Updating</a></li><li><a href="supervisor.html">The supervisor</a></li><li><a href="data.html">Your data: backup, moving and removing</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></section>
 <section><h2>Concepts</h2><ul><li><a href="../concepts/nodes.html">Nodes and node types</a></li><li><a href="../concepts/tree.html">The tree</a></li><li><a href="../concepts/links.html">Links</a></li><li><a href="../concepts/files.html">Files and storage</a></li><li><a href="../concepts/pipelines.html">Changes and pipelines</a></li><li><a href="../concepts/devices.html">Devices, endpoints and drivers</a></li></ul></section>
@@ -371,7 +371,7 @@ in <code>TRUSTED_PROXIES</code>; see <a href="#how-ein-slows-down-password-guess
 </tbody></table>
 </div>
 <p>EiN&#39;s own SSH server does not forward ports, so the tunnel goes through the machine&#39;s SSH server, not through port 2222.</p>
-<p>Only the public proxy makes <a href="../guide/sharing.html#share-an-album-with-a-link">share links</a> work for people outside the family: a share link begins with the address the person who made it had open, so it reaches whoever can reach that address. Make links while EiN is open at its public address, not at <code>http://ein.local:8080</code>.</p>
+<p>Only the public proxy makes <a href="../guide/access.html#share-an-album-with-a-link">share links</a> work for people outside the family: a share link begins with the address the person who made it had open, so it reaches whoever can reach that address. Make links while EiN is open at its public address, not at <code>http://ein.local:8080</code>.</p>
 <h3 id="phones-and-trackers-posting">Phones and trackers posting<a class="anchor" href="#phones-and-trackers-posting" aria-label="Link to this section"></a></h3>
 <p>A phone or a GPS tracker that reports its position to its device (see
 <a href="../guide/devices.html#report-from-a-phone">Report from a phone</a>) posts to EiN from wherever it is,
@@ -457,7 +457,7 @@ sftp -P 2222 helen@ein.wrenfield.example</code></pre></div>
 </tr>
 <tr>
 <td>A share link does not open for the person you sent it to</td>
-<td>It begins with the address you had open. Open EiN at its public address and make the link again; see <a href="../guide/sharing.html">Sharing</a>.</td>
+<td>It begins with the address you had open. Open EiN at its public address and make the link again; see <a href="../guide/access.html">Access</a>.</td>
 </tr>
 <tr>
 <td><code>setup.sh</code> ends with &quot;EiN did not answer at <a href="http://127.0.0.1:…">http://127.0.0.1:…</a>&quot;</td>
@@ -471,7 +471,7 @@ sftp -P 2222 helen@ein.wrenfield.example</code></pre></div>
 <li><a href="configuration.html">Configuration</a>: settings, <code>.env</code> and where each is kept.</li>
 <li><a href="../shell/ssh-sftp.html">SSH and SFTP</a>: signing in with keys, file managers and <code>scp</code>.</li>
 <li><a href="../guide/phone.html">EiN on a phone</a>: what HTTPS gives a phone.</li>
-<li><a href="../guide/sharing.html">Sharing</a>: share links and who can open them.</li>
+<li><a href="../guide/access.html">Access</a>: share links and who can open them.</li>
 <li><a href="../reference/environment.html#set-by-the-system">Environment variables</a>: <code>CFG_HTTP_PORT</code> and <code>CFG_SSH_PORT</code>, the ports EiN listens on inside its container.</li>
 <li><a href="troubleshooting.html">Troubleshooting</a>: when EiN does not start or answer at all.</li>
 </ul>

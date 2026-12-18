@@ -67,7 +67,7 @@
         <nav class="docs-nav" aria-label="Pages">
 <ul class="top"><li><a href="../index.html">Welcome</a></li></ul>
 <p class="docs-part">Core</p><section><h2>Getting started</h2><ul><li><a href="../start/how-ein-works.html">How EiN works</a></li><li><a href="../start/demo.html">Try the demo</a></li><li><a href="../start/install.html">Install EiN</a></li><li><a href="../start/first-steps.html">First steps</a></li></ul></section>
-<section><h2>Using EiN</h2><ul><li><a href="../guide/interface.html">Finding your way around</a></li><li><a href="../guide/search.html">Search and the finder</a></li><li><a href="../guide/home.html">Home and statistics</a></li><li><a href="../guide/devices.html">Devices</a></li><li><a href="../guide/sharing.html">Sharing</a></li><li><a href="../guide/profile.html">Your profile, favourites and trash</a></li><li><a href="../guide/customizing.html">Your sidebar and top bar</a></li><li><a href="../guide/phone.html">EiN on a phone</a></li><li><a href="../guide/app-privacy.html">The EiN app's privacy policy</a></li><li><a href="../guide/webdav.html">WebDAV</a></li></ul></section>
+<section><h2>Using EiN</h2><ul><li><a href="../guide/interface.html">Finding your way around</a></li><li><a href="../guide/search.html">Search and the finder</a></li><li><a href="../guide/home.html">Home and statistics</a></li><li><a href="../guide/devices.html">Devices</a></li><li><a href="../guide/access.html">Access</a></li><li><a href="../guide/profile.html">Your profile, favourites and trash</a></li><li><a href="../guide/customizing.html">Your sidebar and top bar</a></li><li><a href="../guide/phone.html">EiN on a phone</a></li><li><a href="../guide/app-privacy.html">The EiN app's privacy policy</a></li><li><a href="../guide/webdav.html">WebDAV</a></li></ul></section>
 <section><h2>The shell and SSH</h2><ul><li><a href="../shell/terminal.html">The terminal</a></li><li><a href="../shell/bash.html">The shell language</a></li><li><a href="../shell/commands.html">Commands by task</a></li><li><a href="../shell/editor.html">The editor</a></li><li><a href="../shell/ssh-sftp.html">SSH and SFTP</a></li><li><a href="../shell/remote.html">Reaching other machines</a></li></ul></section>
 <section><h2>Administration</h2><ul><li><a href="../admin/install.html">Installing in detail</a></li><li><a href="../admin/network.html">Ports, HTTPS and remote access</a></li><li><a href="../admin/configuration.html">Configuration</a></li><li><a href="../admin/modules.html">Modules</a></li><li><a href="../admin/accounts.html">Accounts and groups</a></li><li><a href="../admin/permissions.html">Permissions in depth</a></li><li><a href="../admin/devices.html">Devices and their keys</a></li><li><a href="../admin/monitoring.html">Health and status</a></li><li><a href="../admin/processing.html">Processing and pipelines</a></li><li><a href="../admin/services-logs.html">Services and logs</a></li><li><a href="../admin/performance.html">Performance and sizing</a></li><li><a href="../admin/updating.html">Updating</a></li><li><a href="../admin/supervisor.html">The supervisor</a></li><li><a href="../admin/data.html">Your data: backup, moving and removing</a></li><li><a href="../admin/troubleshooting.html">Troubleshooting</a></li></ul></section>
 <section><h2>Concepts</h2><ul><li><a href="../concepts/nodes.html">Nodes and node types</a></li><li><a href="../concepts/tree.html">The tree</a></li><li><a href="../concepts/links.html">Links</a></li><li><a href="../concepts/files.html">Files and storage</a></li><li><a href="../concepts/pipelines.html">Changes and pipelines</a></li><li><a href="../concepts/devices.html">Devices, endpoints and drivers</a></li></ul></section>
@@ -269,7 +269,7 @@ dashboard-card-set Kitchen k7q2 --with days=7</code></pre></div>
 </div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>dashboard-cards --brief
 dashboard-cards dashboard.coming-up</code></pre></div>
-<p>With <code>JSON_OUTPUT=1</code>: One entry per card: id (<module>.<name>), module, name, label, description, icon, color, route, frame, size, min, and params, a JSON Schema of what it takes. With --brief: id, label, description, settings (the names in params) and required.</p>
+<p>With <code>JSON_OUTPUT=1</code>: One entry per card: id (&lt;module&gt;.&lt;name&gt;), module, name, label, description, icon, color, route, frame, size, min, and params, a JSON Schema of what it takes. With --brief: id, label, description, settings (the names in params) and required.</p>
 <h3 id="dashboard-copy"><code>dashboard-copy</code><a class="anchor" href="#dashboard-copy" aria-label="Link to this section"></a></h3>
 <p>Make a new dashboard laid out as another one.</p>
 <p><small>changes things</small></p>
@@ -296,7 +296,7 @@ dashboard-cards dashboard.coming-up</code></pre></div>
 <h3 id="dashboard-create"><code>dashboard-create</code><a class="anchor" href="#dashboard-create" aria-label="Link to this section"></a></h3>
 <p>Make a new, empty dashboard.</p>
 <p><small>changes things</small></p>
-<div class="code"><pre tabindex="0"><code>dashboard-create [--color=&lt;string&gt;] [--description=&lt;string&gt;] [--columns=&lt;string&gt;] [--share=&lt;string&gt;] &lt;title&gt;...</code></pre></div>
+<div class="code"><pre tabindex="0"><code>dashboard-create [--color=&lt;string&gt;] [--description=&lt;string&gt;] [--columns=&lt;string&gt;] [--access=&lt;string&gt;] &lt;title&gt;...</code></pre></div>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -330,13 +330,13 @@ dashboard-cards dashboard.coming-up</code></pre></div>
 <td>cells across: 6, 8, 12 (default 12)</td>
 </tr>
 <tr>
-<td><code>--share=&lt;string&gt;</code></td>
-<td>default (as you share new things), private, shared or everyone.</td>
+<td><code>--access=&lt;string&gt;</code></td>
+<td>who has access to it: default (as you share new things), private, shared or everyone.</td>
 </tr>
 </tbody></table>
 </div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>dashboard-create Kitchen
-dashboard-create <span class="hljs-string">&#x27;Living room&#x27;</span> --color device --share private</code></pre></div>
+dashboard-create <span class="hljs-string">&#x27;Living room&#x27;</span> --color device --access private</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: The new dashboard, as dashboards lists it.</p>
 <h3 id="dashboard-set"><code>dashboard-set</code><a class="anchor" href="#dashboard-set" aria-label="Link to this section"></a></h3>
 <p>Change a dashboard&#39;s title, colour, description, columns, look or wall.</p>

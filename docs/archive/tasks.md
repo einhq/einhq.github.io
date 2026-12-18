@@ -29,7 +29,7 @@ EiN runs most of the analysis by itself after an upload; the commands here are f
 | List the albums                                   | `album list /archive/albums`                                                                 | [album](commands.md#album)                 |
 | An album's name, description, cover and size      | `album info /archive/albums/christmas-2019`                                                  | [album](commands.md#album)                 |
 | Make an album                                     | `album create /archive/albums/malpas-summer --name 'Summer at Malpas'`                       | [album](commands.md#album)                 |
-| Make a private album                              | `album create /archive/albums/malpas-summer --name 'Summer at Malpas' --share private`       | [album](commands.md#album)                 |
+| Make a private album                              | `album create /archive/albums/malpas-summer --name 'Summer at Malpas' --access private`      | [album](commands.md#album)                 |
 | Put pictures in an album                          | `album add /archive/albums/malpas-summer <file>...`                                          | [album](commands.md#album)                 |
 | Rename an album, describe it                      | `album set /archive/albums/christmas-2019 name 'Christmas 2019'`, `... description '<text>'` | [album](commands.md#album)                 |
 | Choose an album's cover                           | `album set /archive/albums/christmas-2019 cover <file>`                                      | [album](commands.md#album)                 |

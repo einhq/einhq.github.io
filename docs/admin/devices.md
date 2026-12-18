@@ -54,17 +54,17 @@ automation it is, with that person's rights.
 
 ### Share a device
 
-A member shares a device on its page with **Share**, as anything else is shared
-([Sharing](../guide/sharing.md)): a person or a group to **view** sees the device, its readings and
+A member shares a device on its page with **Access**, as anything else is shared
+([Access](../guide/access.md)): a person or a group to **view** sees the device, its readings and
 its history; to **edit** they also switch its controls, write to it and share it on. Sharing a device
 shares every endpoint in it, and an endpoint its driver adds later is shared the same way. In the
 terminal:
 
 ```bash
 # in EiN's terminal, as a member of devices
-share-set -m u:ruby:rwx /dev/ruby-phone      # Ruby's own phone: hers to see and change
-share-set -m g:parents:rx /dev/front-door    # the parents see when the door opens
-share-set -x g:parents /dev/front-door       # and no longer
+access-set -m u:ruby:rwx /dev/ruby-phone      # Ruby's own phone: hers to see and change
+access-set -m g:parents:rx /dev/front-door    # the parents see when the door opens
+access-set -x g:parents /dev/front-door       # and no longer
 ```
 
 ### Keep a switch to some people
@@ -75,13 +75,13 @@ group, such as `parents`, take the switch from the members and share it with the
 ```bash
 # in EiN's terminal, as the administrator
 chmod 640 /dev/heater-plug/switch-0
-share-set -m g:parents:rwx /dev/heater-plug/switch-0
+access-set -m g:parents:rwx /dev/heater-plug/switch-0
 ```
 
 Anyone else is then refused with `Access denied for operation 'w' on node: …`, on the page, in the
 terminal and in their automations, while the members still see its state. A driver leaves the owner, group,
 mode and access list of an endpoint it already has as they are, so the change holds. One endpoint can
-be kept from someone a device is shared with the same way, with `share-set -x` on the endpoint: it is
+be kept from someone a device is shared with the same way, with `access-set -x` on the endpoint: it is
 left out of the device for them. [Permissions in depth](permissions.md) explains owners, groups and
 modes.
 

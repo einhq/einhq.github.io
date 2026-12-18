@@ -2,9 +2,9 @@
 
 # Archive commands
 
-The commands the archive module adds. They are there once the module is installed. 147 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
+The commands the archive module adds. They are there once the module is installed. 148 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
 
-[album](#album) · [album-cover](#album-cover) · [album-device-add](#album-device-add) · [album-device-list](#album-device-list) · [album-device-rm](#album-device-rm) · [album-profile](#album-profile) · [album-random](#album-random) · [album-span](#album-span) · [album-stack](#album-stack) · [anniversaries](#anniversaries) · [archive-bridge](#archive-bridge) · [archive-parse](#archive-parse) · [assign-faces](#assign-faces) · [assign-speakers](#assign-speakers) · [auto-album-assign](#auto-album-assign) · [auto-album-cluster](#auto-album-cluster) · [camera](#camera) · [camera-clip](#camera-clip) · [camera-cover](#camera-cover) · [camera-create](#camera-create) · [camera-device](#camera-device) · [camera-faces](#camera-faces) · [camera-info](#camera-info) · [camera-link](#camera-link) · [camera-list](#camera-list) · [camera-match](#camera-match) · [camera-relink](#camera-relink) · [camera-remove-owner](#camera-remove-owner) · [camera-scan](#camera-scan) · [camera-set-owner](#camera-set-owner) · [camera-timeline](#camera-timeline) · [camera-update](#camera-update) · [camera-usage](#camera-usage) · [cluster-faces](#cluster-faces) · [cluster-voices](#cluster-voices) · [dayinhistory](#dayinhistory) · [detect-faces](#detect-faces) · [duplicates](#duplicates) · [events-anniversaries](#events-anniversaries) · [exif-interpret](#exif-interpret) · [face-add](#face-add) · [face-confirm](#face-confirm) · [face-doubt](#face-doubt) · [face-remove](#face-remove) · [face-reset](#face-reset) · [face-set-box](#face-set-box) · [file-set-description](#file-set-description) · [file-set-orientation](#file-set-orientation) · [file-set-photographer](#file-set-photographer) · [file-set-position](#file-set-position) · [file-set-speaker](#file-set-speaker) · [file-set-time](#file-set-time) · [find-within](#find-within) · [gedcom-import](#gedcom-import) · [gedcom-read](#gedcom-read) · [gedcom-stage](#gedcom-stage) · [geocode-files](#geocode-files) · [geocode-location](#geocode-location) · [geocode-position](#geocode-position) · [gpx-info](#gpx-info) · [hello](#hello) · [label-model](#label-model) · [latest](#latest) · [location-link-media](#location-link-media) · [location-list](#location-list) · [location-locate](#location-locate) · [location-region](#location-region) · [location-timeline](#location-timeline) · [location-update](#location-update) · [media-details](#media-details) · [media-heal](#media-heal) · [media-resolve-time](#media-resolve-time) · [media-scan](#media-scan) · [media-sidecars](#media-sidecars) · [members-album](#members-album) · [merge-duplicates](#merge-duplicates) · [news-albums](#news-albums) · [onthisday-media](#onthisday-media) · [parse-eval](#parse-eval) · [person](#person) · [person-add-event](#person-add-event) · [person-check](#person-check) · [person-children](#person-children) · [person-cover](#person-cover) · [person-create](#person-create) · [person-detach](#person-detach) · [person-discard](#person-discard) · [person-faces](#person-faces) · [person-family-tree](#person-family-tree) · [person-fixup](#person-fixup) · [person-graph](#person-graph) · [person-how-related](#person-how-related) · [person-info](#person-info) · [person-list](#person-list) · [person-merge](#person-merge) · [person-name](#person-name) · [person-relatives](#person-relatives) · [person-remove](#person-remove) · [person-remove-home](#person-remove-home) · [person-set-home](#person-set-home) · [person-set-parent](#person-set-parent) · [person-set-partner](#person-set-partner) · [person-stats](#person-stats) · [person-timeline](#person-timeline) · [person-unknown](#person-unknown) · [person-update](#person-update) · [person-voices](#person-voices) · [raw](#raw) · [regenerate-face-crops](#regenerate-face-crops) · [search-album](#search-album) · [search-camera](#search-camera) · [search-document](#search-document) · [search-location](#search-location) · [search-media](#search-media) · [search-people](#search-people) · [search-track](#search-track) · [see-speakers](#see-speakers) · [source-list](#source-list) · [staging](#staging) · [staging-hold](#staging-hold) · [subcluster-faces](#subcluster-faces) · [subcluster-voices](#subcluster-voices) · [subject-camera](#subject-camera) · [subject-location](#subject-location) · [subject-person](#subject-person) · [subjects-in](#subjects-in) · [timeline](#timeline) · [timeline-facets](#timeline-facets) · [track-append](#track-append) · [track-home](#track-home) · [track-import](#track-import) · [track-list](#track-list) · [track-mark](#track-mark) · [track-move](#track-move) · [track-places](#track-places) · [track-read](#track-read) · [track-stage](#track-stage) · [track-trips](#track-trips) · [track-update](#track-update) · [track-weather](#track-weather) · [trip-album](#trip-album) · [trip-edit](#trip-edit) · [trip-list](#trip-list) · [voiceprint-file](#voiceprint-file) · [weather](#weather) · [weather-forecast](#weather-forecast) · [weather-photo](#weather-photo)
+[album](#album) · [album-cover](#album-cover) · [album-device-add](#album-device-add) · [album-device-list](#album-device-list) · [album-device-rm](#album-device-rm) · [album-profile](#album-profile) · [album-random](#album-random) · [album-span](#album-span) · [album-stack](#album-stack) · [anniversaries](#anniversaries) · [archive-bridge](#archive-bridge) · [archive-parse](#archive-parse) · [assign-faces](#assign-faces) · [assign-speakers](#assign-speakers) · [auto-album-assign](#auto-album-assign) · [auto-album-cluster](#auto-album-cluster) · [camera](#camera) · [camera-clip](#camera-clip) · [camera-cover](#camera-cover) · [camera-create](#camera-create) · [camera-device](#camera-device) · [camera-faces](#camera-faces) · [camera-info](#camera-info) · [camera-link](#camera-link) · [camera-list](#camera-list) · [camera-match](#camera-match) · [camera-relink](#camera-relink) · [camera-remove-owner](#camera-remove-owner) · [camera-scan](#camera-scan) · [camera-set-owner](#camera-set-owner) · [camera-timeline](#camera-timeline) · [camera-update](#camera-update) · [camera-usage](#camera-usage) · [cluster-faces](#cluster-faces) · [cluster-voices](#cluster-voices) · [dayinhistory](#dayinhistory) · [detect-faces](#detect-faces) · [duplicates](#duplicates) · [events-anniversaries](#events-anniversaries) · [exif-interpret](#exif-interpret) · [face-add](#face-add) · [face-confirm](#face-confirm) · [face-doubt](#face-doubt) · [face-remove](#face-remove) · [face-reset](#face-reset) · [face-set-box](#face-set-box) · [file-set-description](#file-set-description) · [file-set-orientation](#file-set-orientation) · [file-set-photographer](#file-set-photographer) · [file-set-position](#file-set-position) · [file-set-speaker](#file-set-speaker) · [file-set-time](#file-set-time) · [find-within](#find-within) · [gedcom-import](#gedcom-import) · [gedcom-read](#gedcom-read) · [gedcom-stage](#gedcom-stage) · [geocode-files](#geocode-files) · [geocode-location](#geocode-location) · [geocode-position](#geocode-position) · [gpx-info](#gpx-info) · [hello](#hello) · [label-model](#label-model) · [latest](#latest) · [location-link-media](#location-link-media) · [location-list](#location-list) · [location-locate](#location-locate) · [location-region](#location-region) · [location-timeline](#location-timeline) · [location-update](#location-update) · [media-details](#media-details) · [media-heal](#media-heal) · [media-resolve-time](#media-resolve-time) · [media-scan](#media-scan) · [media-sidecars](#media-sidecars) · [members-album](#members-album) · [merge-duplicates](#merge-duplicates) · [news-albums](#news-albums) · [onthisday-media](#onthisday-media) · [parse-eval](#parse-eval) · [person](#person) · [person-add-event](#person-add-event) · [person-check](#person-check) · [person-children](#person-children) · [person-cover](#person-cover) · [person-create](#person-create) · [person-detach](#person-detach) · [person-discard](#person-discard) · [person-faces](#person-faces) · [person-family-tree](#person-family-tree) · [person-fixup](#person-fixup) · [person-graph](#person-graph) · [person-how-related](#person-how-related) · [person-info](#person-info) · [person-list](#person-list) · [person-merge](#person-merge) · [person-name](#person-name) · [person-relatives](#person-relatives) · [person-remove](#person-remove) · [person-remove-home](#person-remove-home) · [person-set-home](#person-set-home) · [person-set-parent](#person-set-parent) · [person-set-partner](#person-set-partner) · [person-stats](#person-stats) · [person-timeline](#person-timeline) · [person-unknown](#person-unknown) · [person-update](#person-update) · [person-voices](#person-voices) · [raw](#raw) · [regenerate-face-crops](#regenerate-face-crops) · [search-album](#search-album) · [search-camera](#search-camera) · [search-document](#search-document) · [search-location](#search-location) · [search-media](#search-media) · [search-people](#search-people) · [search-track](#search-track) · [see-speakers](#see-speakers) · [source-list](#source-list) · [staging](#staging) · [staging-hold](#staging-hold) · [subcluster-faces](#subcluster-faces) · [subcluster-voices](#subcluster-voices) · [subject-camera](#subject-camera) · [subject-location](#subject-location) · [subject-person](#subject-person) · [subjects-in](#subjects-in) · [timeline](#timeline) · [timeline-facets](#timeline-facets) · [track-append](#track-append) · [track-home](#track-home) · [track-import](#track-import) · [track-list](#track-list) · [track-mark](#track-mark) · [track-move](#track-move) · [track-places](#track-places) · [track-read](#track-read) · [track-stage](#track-stage) · [track-trips](#track-trips) · [track-update](#track-update) · [track-weather](#track-weather) · [trip-album](#trip-album) · [trip-edit](#trip-edit) · [trip-list](#trip-list) · [user-set-person](#user-set-person) · [voiceprint-file](#voiceprint-file) · [weather](#weather) · [weather-forecast](#weather-forecast) · [weather-photo](#weather-photo)
 
 ## A
 
@@ -15,7 +15,7 @@ Manage albums (create, info, list, set, add or move files)
 <small>reads only</small>
 
 ```text
-album [--name=<string>] [--share=<string>] [--create] [--description=<string>] [--cover=<string>] [--limit=<string>] [--cursor=<string>] <subcommand> <path> <files>...
+album [--name=<string>] [--access=<string>] [--create] [--description=<string>] [--cover=<string>] [--limit=<string>] [--cursor=<string>] <subcommand> <path> <files>...
 ```
 
 | Argument       | What it is                                                                                                                                                      |
@@ -24,15 +24,15 @@ album [--name=<string>] [--share=<string>] [--create] [--description=<string>] [
 | `<path>`       | album path.                                                                                                                                                     |
 | `<files>...`   | add: the files to put in the album: linked, or moved there out of staging; move: the files or links to move into the album; info: more albums, up to 50 in all. |
 
-| Option                   | What it does                                                                                                    |
-| ------------------------ | --------------------------------------------------------------------------------------------------------------- |
-| `--name=<string>`        | create, add or move --create: the album display name (defaults to the slug)                                     |
-| `--share=<string>`       | create, add or move --create: who sees it (default, private, shared, everyone; default: as your new albums are) |
-| `--create`               | add, move: make the album first when it is not there.                                                           |
-| `--description=<string>` | album description (create)                                                                                      |
-| `--cover=<string>`       | cover media path (create)                                                                                       |
-| `--limit=<string>`       | albums per list page (max 1000)                                                                                 |
-| `--cursor=<string>`      | list: the last name of the page before (pages are in the store's name order)                                    |
+| Option                   | What it does                                                                                                             |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `--name=<string>`        | create, add or move --create: the album display name (defaults to the slug)                                              |
+| `--access=<string>`      | create, add or move --create: who has access to it (default, private, shared, everyone; default: as your new albums are) |
+| `--create`               | add, move: make the album first when it is not there.                                                                    |
+| `--description=<string>` | album description (create)                                                                                               |
+| `--cover=<string>`       | cover media path (create)                                                                                                |
+| `--limit=<string>`       | albums per list page (max 1000)                                                                                          |
+| `--cursor=<string>`      | list: the last name of the page before (pages are in the store's name order)                                             |
 
 ```bash
 album info /archive/albums/Exempelalbum_2019
@@ -40,7 +40,7 @@ album info /archive/albums/Exempelalbum_2019 /archive/albums/Sommar_2020
 album create /archive/albums/Nytt_Exempelalbum --name 'Nytt exempelalbum'
 album set /archive/albums/Exempelalbum_2019 spanStart 2019-05-30
 album set /archive/albums/Exempelalbum_2019 next /archive/albums/Exempelalbum_2020
-album create /archive/albums/Stugan --name 'Stugan' --share private
+album create /archive/albums/Stugan --name 'Stugan' --access private
 album add /archive/albums/Sommar_2020 /home/anna/staging/files/inbox/upload-2026-10-01/IMG_0001.jpg --create --name 'Sommar 2020'
 album move /archive/albums/Sommar_2020 /archive/albums/Exempelalbum_2019/IMG_0412.jpg /archive/albums/Exempelalbum_2019/IMG_0413.jpg
 ```
@@ -1509,7 +1509,7 @@ hello <name>
 
 ### `label-model`
 
-Learn labels from their pictures, so search --like /archive/tags/<label> can suggest where else they belong.
+Learn labels from their pictures, so search --like /archive/tags/\<label> can suggest where else they belong.
 
 <small>reads only</small>
 
@@ -1561,7 +1561,7 @@ With `JSON_OUTPUT=1`: the most recently captured media, newest first, with captu
 
 ### `location-link-media`
 
-Link geotagged media files to the location whose shape contains them (<file>/location softlink)
+Link geotagged media files to the location whose shape contains them (\<file>/location softlink)
 
 <small>changes things</small>
 
@@ -1822,7 +1822,7 @@ With `JSON_OUTPUT=1`: how many files were announced to the media pipeline.
 
 ### `media-sidecars`
 
-Pair the Google Photos Takeout JSON and XMP sidecars in a folder with their files, as <file>/sidecar, carry over their dates, places, captions and favourites, and file the files an XMP names as made from under <file>/versions.
+Pair the Google Photos Takeout JSON and XMP sidecars in a folder with their files, as \<file>/sidecar, carry over their dates, places, captions and favourites, and file the files an XMP names as made from under \<file>/versions.
 
 <small>changes things</small>
 
@@ -2994,7 +2994,7 @@ Manage a user's private staging area: its categories and where a newly arrived f
 <small>reads only</small>
 
 ```text
-staging [--user=<string>] [--all] [--stale] [--since=<string>] [--full] [--queue] [--if-pending] [--at=<path>] [--new] [--to=<string>] [--name=<string>] [--into=<path>] [--share=<string>] [--except=<path>] [--expect=<string>] [--confidence=<string>] [--action=<string>] [--limit=<string>] [--cursor=<string>] [--refresh] [--force] [--repair] [--counts] [--where=<string>] [--keep=<string>] [--apply] [--off] [--exact] [--near] [--loose-batch=<string>] [--layout-only] [--idle-minutes=<string>] [--dry-run] [--create] [--remove] [--label=<string>] <subcommand> <path>...
+staging [--user=<string>] [--all] [--stale] [--since=<string>] [--full] [--queue] [--if-pending] [--at=<path>] [--new] [--to=<string>] [--name=<string>] [--into=<path>] [--access=<string>] [--except=<path>] [--expect=<string>] [--confidence=<string>] [--action=<string>] [--limit=<string>] [--cursor=<string>] [--refresh] [--force] [--repair] [--counts] [--where=<string>] [--keep=<string>] [--apply] [--off] [--exact] [--near] [--loose-batch=<string>] [--layout-only] [--idle-minutes=<string>] [--dry-run] [--create] [--remove] [--label=<string>] <subcommand> <path>...
 ```
 
 | Argument       | What it is                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
@@ -3016,7 +3016,7 @@ staging [--user=<string>] [--all] [--stale] [--since=<string>] [--full] [--queue
 | `--to=<string>`           | promote: the directory a new album is made in (default /archive/albums)                                                                                                                                                 |
 | `--name=<string>`         | promote: the new album's title, its path made from it (default the first group's name); split, regroup --new: the new group's name; merge: the kept group's new name.                                                   |
 | `--into=<path>`           | promote: file into this library album instead of a new one.                                                                                                                                                             |
-| `--share=<string>`        | promote: 'private' makes the new album yours alone; 'default' shares it as your new albums are.                                                                                                                         |
+| `--access=<string>`       | promote: 'private' makes the new album yours alone; 'default' gives it the access your new albums get.                                                                                                                  |
 | `--except=<path>`         | promote, discard: leave this member in its group, which is then pinned (repeatable)                                                                                                                                     |
 | `--expect=<string>`       | promote, discard, accept, split, regroup, merge, delete: the member key each group must still have, in group order (repeatable)                                                                                         |
 | `--confidence=<string>`   | accept: the least sure proposal to apply (high, medium, low; default medium)                                                                                                                                            |
@@ -3067,7 +3067,7 @@ staging match --all --stale
 staging match --since 2026-10-18T10:00:00Z
 staging promote 2019-06-14 --name 'Lake weekend' --expect 0f3a9c2b4d5e6f70
 staging promote 2019-06-16 --into /archive/albums/lake-trip-2019
-staging promote 2019-06-20 --name 'Cottage notes' --share private
+staging promote 2019-06-20 --name 'Cottage notes' --access private
 staging discard 2019-06-21
 staging discard /home/anna/staging/files/inbox/upload-2026-10-01/blurry
 staging accept 2019-06-14 2019-06-16 --dry-run
@@ -3534,7 +3534,7 @@ With `JSON_OUTPUT=1`: imported, with the track, the number of new fixes and wher
 
 ### `track-trips`
 
-Derive a track's trips and stays, into <track>/.trips.
+Derive a track's trips and stays, into \<track>/.trips.
 
 <small>changes things</small>
 
@@ -3680,6 +3680,34 @@ trip-list <track>
 ```bash
 trip-list sailboat
 ```
+
+## U
+
+### `user-set-person`
+
+Link an account to the person in the archive it is, or take the link away.
+
+<small>changes things</small>
+
+```text
+user-set-person [--none] <user> [<person>]
+```
+
+| Argument     | What it is                                         |
+| ------------ | -------------------------------------------------- |
+| `<user>`     | username of the account.                           |
+| `[<person>]` | VFS path to the person node; left out with --none. |
+
+| Option   | What it does                                      |
+| -------- | ------------------------------------------------- |
+| `--none` | take the account's link away; the person is kept. |
+
+```bash
+user set-person helen /archive/people/helen-okafor
+user set-person helen --none
+```
+
+With `JSON_OUTPUT=1`: nothing; the account's `person` softlink is written, replaced or removed. --json: {user, person?, previous?}.
 
 ## V
 

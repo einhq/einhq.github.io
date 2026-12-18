@@ -248,4 +248,4 @@ The full options are in the reference for [`timeline`](commands.md#timeline),
 - [Media, Year and labels](media.md): the Media feed with the same rings, and the Year page.
 - [Viewing photos, videos and recordings](viewer.md): the viewer and its slideshow.
 - [Albums](albums.md): making the albums that fill News.
-- [Sharing](../guide/sharing.md): who sees which albums and people.
+- [Access](../guide/access.md): who sees which albums and people.

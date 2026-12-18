@@ -27,8 +27,8 @@ menu. [Modules](../admin/modules.md) covers installing and removing modules.
    EiN's colours across it; the others are the colours of what EiN holds, such as **People violet**
    or **Devices orange**.
 4. Choose **Who sees it**: as you share new things, only you, or everyone with an account. The
-   **Share** button on its page changes that later, as for an album; see
-   [Sharing](../guide/sharing.md).
+   **Access** button on its page changes that later, as for an album; see
+   [Access](../guide/access.md).
 5. Choose **Create dashboard**. It opens, empty, ready to arrange.
 
 The **Dashboards** page shows every dashboard you can see as a tile. Its picture is the dashboard's
@@ -75,7 +75,7 @@ the pointer over a card holds it still for a few seconds, and where the computer
 reduced motion, the rows fade from one to the next instead of gliding. A **Note** too long for its
 tile scrolls; make it larger.
 
-![The Kitchen dashboard's page, By the fridge, with Share, Full screen, Arrange and the ⋮ menu at the top right, and its cards: a clock, the weather at Home, a picture of an older couple with coffee on a boat, Birthdays, a Todo list, Coming up with a todo and the birthdays ahead, and a Device card with Erik's iPhone's position on a map](../../assets/shots/dashboard.webp "Cards from Dashboards, the Archive and Todo side by side on one page.")
+![The Kitchen dashboard's page, By the fridge, with Access, Full screen, Arrange and the ⋮ menu at the top right, and its cards: a clock, the weather at Home, a picture of an older couple with coffee on a boat, Birthdays, a Todo list, Coming up with a todo and the birthdays ahead, and a Device card with Erik's iPhone's position on a map](../../assets/shots/dashboard.webp "Cards from Dashboards, the Archive and Todo side by side on one page.")
 
 ### The Map card
 

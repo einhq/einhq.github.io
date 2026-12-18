@@ -71,7 +71,7 @@ Two things work differently from a computer's files:
 
 Someone who has not signed in is the guest. The guest can sign in or open a share link and nothing
 more, unless an administrator turns on **Visitors may browse**, and the guest never changes
-anything. [Sharing](../guide/sharing.md) shows the dialog, and [Permissions in depth](../admin/permissions.md)
+anything. [Access](../guide/access.md) shows the dialog, and [Permissions in depth](../admin/permissions.md)
 has the exact rules.
 
 ## Links put one thing in many places

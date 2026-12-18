@@ -67,7 +67,7 @@
         <nav class="docs-nav" aria-label="Pages">
 <ul class="top"><li><a href="../index.html">Welcome</a></li></ul>
 <p class="docs-part">Core</p><section><h2>Getting started</h2><ul><li><a href="../start/how-ein-works.html">How EiN works</a></li><li><a href="../start/demo.html">Try the demo</a></li><li><a href="../start/install.html">Install EiN</a></li><li><a href="../start/first-steps.html">First steps</a></li></ul></section>
-<section><h2>Using EiN</h2><ul><li><a href="../guide/interface.html">Finding your way around</a></li><li><a href="../guide/search.html">Search and the finder</a></li><li><a href="../guide/home.html">Home and statistics</a></li><li><a href="../guide/devices.html">Devices</a></li><li><a href="../guide/sharing.html">Sharing</a></li><li><a href="../guide/profile.html">Your profile, favourites and trash</a></li><li><a href="../guide/customizing.html">Your sidebar and top bar</a></li><li><a href="../guide/phone.html">EiN on a phone</a></li><li><a href="../guide/app-privacy.html">The EiN app's privacy policy</a></li><li><a href="../guide/webdav.html">WebDAV</a></li></ul></section>
+<section><h2>Using EiN</h2><ul><li><a href="../guide/interface.html">Finding your way around</a></li><li><a href="../guide/search.html">Search and the finder</a></li><li><a href="../guide/home.html">Home and statistics</a></li><li><a href="../guide/devices.html">Devices</a></li><li><a href="../guide/access.html">Access</a></li><li><a href="../guide/profile.html">Your profile, favourites and trash</a></li><li><a href="../guide/customizing.html">Your sidebar and top bar</a></li><li><a href="../guide/phone.html">EiN on a phone</a></li><li><a href="../guide/app-privacy.html">The EiN app's privacy policy</a></li><li><a href="../guide/webdav.html">WebDAV</a></li></ul></section>
 <section><h2>The shell and SSH</h2><ul><li><a href="../shell/terminal.html">The terminal</a></li><li><a href="../shell/bash.html">The shell language</a></li><li><a href="../shell/commands.html">Commands by task</a></li><li><a href="../shell/editor.html">The editor</a></li><li><a href="../shell/ssh-sftp.html">SSH and SFTP</a></li><li><a href="../shell/remote.html">Reaching other machines</a></li></ul></section>
 <section class="here"><h2>Administration</h2><ul><li><a href="install.html">Installing in detail</a></li><li><a href="network.html">Ports, HTTPS and remote access</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="modules.html">Modules</a></li><li><a href="accounts.html" aria-current="page">Accounts and groups</a></li><li><a href="permissions.html">Permissions in depth</a></li><li><a href="devices.html">Devices and their keys</a></li><li><a href="monitoring.html">Health and status</a></li><li><a href="processing.html">Processing and pipelines</a></li><li><a href="services-logs.html">Services and logs</a></li><li><a href="performance.html">Performance and sizing</a></li><li><a href="updating.html">Updating</a></li><li><a href="supervisor.html">The supervisor</a></li><li><a href="data.html">Your data: backup, moving and removing</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></section>
 <section><h2>Concepts</h2><ul><li><a href="../concepts/nodes.html">Nodes and node types</a></li><li><a href="../concepts/tree.html">The tree</a></li><li><a href="../concepts/links.html">Links</a></li><li><a href="../concepts/files.html">Files and storage</a></li><li><a href="../concepts/pipelines.html">Changes and pipelines</a></li><li><a href="../concepts/devices.html">Devices, endpoints and drivers</a></li></ul></section>
@@ -100,7 +100,7 @@
 covers the <strong>Users</strong>, <strong>Groups</strong> and <strong>Permissions</strong> tabs of <strong>Settings</strong>, the built-in accounts
 and groups, how to let a second person administer, and the same work in the terminal.</p>
 <p>What a group may see and change is decided by the sharing of each folder, and with the Archive of each album, not here.
-<a href="../guide/sharing.html">Sharing</a> shows how to share with a group, and
+<a href="../guide/access.html">Access</a> shows how to share with a group, and
 <a href="permissions.html">Permissions in depth</a> explains owners, groups and modes.</p>
 <h2 id="where-accounts-are-managed">Where accounts are managed<a class="anchor" href="#where-accounts-are-managed" aria-label="Link to this section"></a></h2>
 <p>Choose <strong>Settings</strong> under <strong>System</strong> in the sidebar. The <strong>Users</strong>, <strong>Groups</strong> and <strong>Permissions</strong>
@@ -243,7 +243,7 @@ leaves only when its primary group is changed.</li>
 <p><strong>Primary group</strong> is a group the person is always in. It does not decide the group of what they
 create: a new file or folder takes the group of the folder it is created in, whoever creates it. It
 is used where nothing else names a group, such as what they create as shared when
-<a href="../reference/settings.html#cfg_default_share_group"><code>CFG_DEFAULT_SHARE_GROUP</code></a> is empty. It starts as
+<a href="../reference/settings.html#cfg_default_access_group"><code>CFG_DEFAULT_ACCESS_GROUP</code></a> is empty. It starts as
 the personal group. You can pick any shared group instead.</p>
 <aside class="callout callout-note"><p class="callout-title">Note</p>
 <p>Group changes apply the next time the person signs in. Until then they keep the groups they
@@ -417,7 +417,7 @@ whose membership stays yours, the boxes are greyed and the panel says so.</p>
 <p>A <strong>private group</strong> is off in every sign-in until one of its members turns it on with their
 password. What its members give to it stays out of sight while it is off, their own sight
 included: someone showing pictures to the family from their own account turns it off, or never
-turns it on, and what they made private does not show. <a href="../guide/sharing.html#hide-something-from-your-own-sign-in">Sharing</a>
+turns it on, and what they made private does not show. <a href="../guide/access.html#hide-something-from-your-own-sign-in">Access</a>
 shows how a member hides something in one.</p>
 <p>Make one for each person who wants it, named after them, such as <code>helen-private</code>, with that person
 as its only member. On their account in <strong>Settings → Users</strong>, under <strong>Groups</strong>, <strong>Make a private
@@ -444,9 +444,14 @@ group-use                              <span class="hljs-comment"># your private
 group-use helen-private                <span class="hljs-comment"># on in this terminal, after your password</span>
 group-use --session helen-private      <span class="hljs-comment"># on in this sign-in: every page and terminal of it</span>
 group-use --off --session helen-private</code></pre></div>
+<p>Run in a page&#39;s terminal, <code>--session</code> loads that page again once it is done, as the account menu
+does, and turning a group off loads the browser&#39;s other tabs again too.</p>
 <p>It stays on until it is turned off, which needs no password, the person signs out, or they leave
-the group. Off is at once: every page and terminal of the sign-in stops seeing what the group
-holds, and live connections it opened to a stream or socket close. A group&#39;s admins who are its
+the group. Off is at once, and ends what was started with it on: off in one terminal, the commands
+running there with it are stopped, jobs in the background included; off for the sign-in, every
+page and terminal of it stops seeing what the group holds, the commands its terminals run with the
+group are stopped, and a download, a video playing or a live connection to a stream or socket that
+only the group let it read is cut off. Signing the browser out cuts those off too. A group&#39;s admins who are its
 members keep their role in it while it is on. The <a href="monitoring.html#the-activity-tab">access log</a> records each time a
 private group is turned on, and each failed try.</p>
 <p>What a private group cannot do:</p>
@@ -487,7 +492,7 @@ changed here is marked <strong>Set here</strong>, and <strong>Restore inherited 
 <td>the address EiN is opened at</td>
 </tr>
 <tr>
-<td><strong>Sharing</strong></td>
+<td><strong>Access</strong></td>
 <td><strong>Owner</strong>, <strong>Group</strong>, <strong>Permissions</strong></td>
 <td>Who owns anything created as shared, such as a new album with the Archive, which group it is shared with, and what the owner, the group and everyone else may do with it.</td>
 <td>creator, <code>users</code>, <code>0750</code></td>
@@ -497,16 +502,16 @@ changed here is marked <strong>Set here</strong>, and <strong>Restore inherited 
 <p>How long a sign-in lasts is set on <strong>Settings → System → Sign-in</strong>, under <strong>Set up</strong>:
 <a href="configuration.html#set-up-one-thing-at-a-time">Configuration</a> lists it.</p>
 <p>Leave <strong>Visitors may browse</strong> off for a family&#39;s own archive. With it off, someone who is not
-signed in can only sign in or open a share link. <a href="../guide/sharing.html#visitors-who-are-not-signed-in">Sharing</a>
+signed in can only sign in or open a share link. <a href="../guide/access.html#visitors-who-are-not-signed-in">Access</a>
 explains what visitors see when it is on.</p>
-<p>The <strong>Sharing</strong> card&#39;s settings are
-<a href="../reference/settings.html#cfg_default_share_owner"><code>CFG_DEFAULT_SHARE_OWNER</code></a>,
-<a href="../reference/settings.html#cfg_default_share_group"><code>CFG_DEFAULT_SHARE_GROUP</code></a> and
-<a href="../reference/settings.html#cfg_default_share_mode"><code>CFG_DEFAULT_SHARE_MODE</code></a>. They apply to what is
+<p>The <strong>Access</strong> card&#39;s settings are
+<a href="../reference/settings.html#cfg_default_access_owner"><code>CFG_DEFAULT_ACCESS_OWNER</code></a>,
+<a href="../reference/settings.html#cfg_default_access_group"><code>CFG_DEFAULT_ACCESS_GROUP</code></a> and
+<a href="../reference/settings.html#cfg_default_access_mode"><code>CFG_DEFAULT_ACCESS_MODE</code></a>. They apply to what is
 created after you change them; <a href="../start/first-steps.html#decide-who-sees-what">First steps</a> suggests
-values for common households, and <a href="../guide/sharing.html#how-new-albums-start-out">How new albums start out</a>
+values for common households, and <a href="../guide/access.html#how-new-albums-start-out">How new albums start out</a>
 shows how each person can narrow them.</p>
-<figure class="shot"><a href="../../assets/shots/settings-permissions@2x.webp"><img src="../../assets/shots/settings-permissions.webp" srcset="../../assets/shots/settings-permissions.webp 1x, ../../assets/shots/settings-permissions@2x.webp 2x" alt="The Permissions tab: the New users, Visitors and Sharing cards, each with a sentence saying what its values come to" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>Each card says in plain words what new accounts, visitors and new albums get</figcaption></figure>
+<figure class="shot"><a href="../../assets/shots/settings-permissions@2x.webp"><img src="../../assets/shots/settings-permissions.webp" srcset="../../assets/shots/settings-permissions.webp 1x, ../../assets/shots/settings-permissions@2x.webp 2x" alt="The Permissions tab: the New users, Visitors and Access cards, each with a sentence saying what its values come to" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>Each card says in plain words what new accounts, visitors and new albums get</figcaption></figure>
 <h2 id="let-a-second-person-administer">Let a second person administer<a class="anchor" href="#let-a-second-person-administer" aria-label="Link to this section"></a></h2>
 <p>Being in the <code>admin</code> group does not make anyone an administrator. To let someone you trust act as
 the administrator, or to keep an everyday account for yourself, put that account in <strong>Administrators
@@ -522,7 +527,8 @@ admin mode.&quot; After <strong>Administer</strong>, the page reloads with the a
 orange ring and a shield on their picture, and <strong>Leave admin mode</strong> in the account menu in place of
 <strong>Administer…</strong>. A wrong password answers &quot;That is not your password.&quot;</p>
 <p>In a terminal, <code>admin</code> does the same for that terminal alone, and <code>admin --off</code> ends it.
-<code>user-elevate --session</code> acts for the whole sign-in, every page and terminal of it.</p>
+<code>user-elevate --session</code> acts for the whole sign-in, every page and terminal of it; run in a page&#39;s
+terminal, it loads that page again, as <strong>Administer</strong> does.</p>
 <p>Taking someone out of <code>sudo</code> ends their admin mode at once, in every page and terminal. Such a
 person can also set a new password for <code>admin</code> if it is lost, so keep at least one account you
 trust in <code>sudo</code>.</p>
@@ -693,7 +699,7 @@ list every option.</p>
 <h2 id="related-pages">Related pages<a class="anchor" href="#related-pages" aria-label="Link to this section"></a></h2>
 <ul>
 <li><a href="../start/first-steps.html">First steps</a>: accounts for a family, in order</li>
-<li><a href="../guide/sharing.html">Sharing</a>: sharing albums with groups, people and links</li>
+<li><a href="../guide/access.html">Access</a>: sharing albums with groups, people and links</li>
 <li><a href="permissions.html">Permissions in depth</a>: owners, groups, modes and grants</li>
 <li><a href="../guide/profile.html">Your profile, favourites and trash</a>: what each person changes themselves</li>
 <li><a href="../shell/ssh-sftp.html">SSH and SFTP</a>: signing in from other machines with a password or key</li>

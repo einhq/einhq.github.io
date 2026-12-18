@@ -60,6 +60,9 @@ sidebar's sections. `make docs` writes an HTML file beside each, in the page's f
 a page, file or heading that is not there, and on a page `SUMMARY.md` leaves out. `make check` fails
 when the HTML is not what the Markdown makes.
 
+A page that moves keeps its former address: `MOVED` in `tools/docs.ts` maps its old `.md` file to
+the new one, and `make docs` writes the old `.html` as a page that sends the browser on.
+
 The Markdown reads the same on a forge: link a page by its `.md` file (`[Modules](../admin/modules.md#updating)`),
 put a diagram in `docs/diagrams/` as an SVG (`![What a node is made of](../diagrams/node.svg "Caption")`),
 which the HTML draws inline so it takes the page's fonts, and write a callout as GitHub does (`> [!NOTE]`, `TIP`,

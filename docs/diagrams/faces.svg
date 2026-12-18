@@ -42,7 +42,7 @@
     <tspan x="556" y="220">too small or too unsure</tspan>
     <tspan x="556" y="238">to start anyone</tspan>
   </text>
-  <text x="556" y="258" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#7d8697">its box reads Unassigned</text>
+  <text x="556" y="258" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#7d8697">its box reads Unidentified</text>
 
   <!-- a person -->
   <text x="24" y="318" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#7d8697">Then a person can</text>

@@ -1,11 +1,11 @@
-# Sharing
+# Access
 
 Whoever may change something in EiN decides who else sees it. This page is for everyone who shares
-what they keep in EiN: the **Share** dialog, the chip that says how visible something is, links for
+what they keep in EiN: the **Access** dialog, the chip that says how visible something is, links for
 people without an account, keeping a few photos private in a shared album, how new albums start
 out, and why you may not see everything that is there.
 
-The **Share** dialog is EiN's own and works on any node. Most of what people share are albums,
+The **Access** dialog is EiN's own and works on any node. Most of what people share are albums,
 which come with the [Archive](../archive/index.md), so the examples here are albums, and the parts
 that only albums have say so.
 
@@ -27,25 +27,25 @@ by you. [How new albums start out](#how-new-albums-start-out) has the details.
 > The administrator sees and can change everything, private albums included. "Private" keeps an
 > album from the rest of the family, not from the administrator.
 
-You do not need to know how this is stored. The **Share** dialog says it in words, and
+You do not need to know how this is stored. The **Access** dialog says it in words, and
 [Permissions in depth](../admin/permissions.md) has the exact rules underneath.
 
-## Open the Share dialog
+## Open the Access dialog
 
-**Share** is offered only on things you may change:
+**Access** is offered only on things you may change:
 
-- **Anything in the tree**: open **Nodes**, pick the node and choose the **Sharing** tab. **Nodes**
+- **Anything in the tree**: open **Nodes**, pick the node and choose the **Access** tab. **Nodes**
   is under **System** in an administrator's sidebar; anyone signed in can open it at
   `/system/nodes`.
 
-With the Archive installed, its pages offer **Share** as well:
+With the Archive installed, its pages offer **Access** as well:
 
-- **An album**: **Share** in the album's header. On a phone the header's buttons are under **⋮**.
-- **A person, a location or a camera**: **Share** in its header. Sharing a person shares their page,
+- **An album**: **Access** in the album's header. On a phone the header's buttons are under **⋮**.
+- **A person, a location or a camera**: **Access** in its header. Sharing a person shares their page,
   not the photos they are in.
-- **One photo, video or recording**: open it in the viewer and choose **Share** on its toolbar
+- **One photo, video or recording**: open it in the viewer and choose **Access** on its toolbar
   (see [Viewing photos, videos and recordings](../archive/viewer.md#change-a-file-from-the-toolbar)).
-- **Several photos of an album**: select them and choose **Share** in the selection bar; see
+- **Several photos of an album**: select them and choose **Access** in the selection bar; see
   [Keep some photos private in a shared album](#keep-some-photos-private-in-a-shared-album).
 
 The chip under an album's title, and the one in the viewer's details panel, both the Archive's,
@@ -53,15 +53,15 @@ open the same dialog; see [The visibility chip](#the-visibility-chip). Opened by
 only look, the dialog shows who has access without letting them change it, and says "Only Helen
 Okafor and people who can edit it can change who it is shared with."
 
-![The Share dialog of the album "Sailing in the archipelago": Who can see it with the Default and Private buttons; People with access with the Add people or groups box over the owner, Everyone with an account at Can view and Visitors who are not signed in at No access; Share with a link with a Create link button; Close and Save at the foot](../../assets/shots/share.webp "One dialog decides who sees an album and who may change it, and makes the link for someone without an account.")
+![The Access dialog of the album "Sailing in the archipelago": Who can see it with the Default and Private buttons; People with access with the Add people or groups box over the owner, Everyone with an account at Can view and Visitors who are not signed in at No access; Share with a link with a Create link button; Close and Save at the foot](../../assets/shots/share.webp "One dialog decides who sees an album and who may change it, and makes the link for someone without an account.")
 
-The dialog is headed with what it shares, such as **Share “Christmas at the cottage”**, and has
+The dialog is headed with what it is about, such as **Access to “Christmas at the cottage”**, and has
 up to four parts: **Who can see it**, **People with access**, **Share with a link** (albums only)
-and **With their own sharing** (when some photos keep sharing of their own).
+and **With their own access** (when some photos have access of their own).
 
 ## Share an album with people
 
-1. Open the album and choose **Share**.
+1. Open the album and choose **Access**.
 2. Under **People with access**, click **Add people or groups** and type a name. The list offers
    **Everyone with an account** first, then groups, such as **Family (group)**, then people, such as
    **Jon Wrenfield (jon)**. Choose one. The new row starts at **Can view**.
@@ -90,7 +90,7 @@ The button that matches the list is highlighted. A preset only fills the list; *
 it.
 
 **Default** is the sharing your administrator chose for what is created as shared, under
-**Settings → Permissions → Sharing**; resting the pointer on it says whom it shares with. On a
+**Settings → Permissions → Access**; resting the pointer on it says whom it shares with. On a
 standard installation that is everyone with an account, who can view it. Where the administrator
 also named an owner, **Default** gives the album to that person, and the dialog shows them as its
 owner before you save; you then keep only the access the default sharing gives you. It is not
@@ -99,9 +99,9 @@ owner before you save; you then keep only the access the default sharing gives y
 **Private** does not touch a share link. An album with a link stays **Public** to anyone holding
 the link until you choose **Delete link** under **Share with a link**.
 
-On a photo that keeps its own sharing there is a third button, **Like the album**. It shares the
-photo as the album is, and lets the album's later changes reach it again. See
-[Put photos back to the album's sharing](#put-photos-back-to-the-albums-sharing).
+On a photo that has its own access there is a third button, **Same access as the album**. It gives the
+photo the album's access, and lets the album's later changes reach it again. See
+[Give photos the album's access again](#give-photos-the-albums-access-again).
 
 ### People with access
 
@@ -158,12 +158,12 @@ person without an account see an album, send them a link instead.
 **Save** applies the list to the album and to everything in it, in one go. Two kinds of things
 inside are left as they are:
 
-- photos that keep their own sharing (see
+- photos that have their own access (see
   [Keep some photos private in a shared album](#keep-some-photos-private-in-a-shared-album));
 - what you may not change, or may not even see.
 
-The dialog says what happened under the list: "Saved.", followed by "2 items inside keep their own
-sharing." or "3 items inside were left as they were: you cannot change them." where that applies.
+The dialog says what happened under the list: "Saved.", followed by "2 items inside have their own
+access." or "3 items inside were left as they were: you cannot change them." where that applies.
 
 Pictures uploaded into the album later get the album's sharing, its link included. A picture
 added to the album from another album keeps the sharing of the album it lives in: sharing this
@@ -174,21 +174,24 @@ it.
 
 With the Archive installed, under an album's title, and in the viewer's details panel for a single
 file, a small coloured chip
-says how widely it is shared. Resting the pointer on it shows the sentence from the table, and
-clicking it opens the Share dialog.
+says who can see it. Resting the pointer on it shows the sentence from the table, and
+clicking it opens a list of who, and what each may do, with a link to the Access dialog.
 
-![A decision flow for the chip: if a share link opens it, or visitors may see it and visitors may browse, the chip is Public in green; otherwise, if everyone with an account can see it, there is no chip; otherwise, if some people or groups can, it is Restricted in orange; otherwise it is Private in red, seen only by its owner](../diagrams/visibility.svg "The chip answers one question at a glance: who besides you can see this.")
+![A decision flow for the chip: if a share link opens it, or visitors may see it and visitors may browse, the chip is Public in green; otherwise, if everyone with an account can see it, the chip is All logged-in users in grey; otherwise, if some people or groups can, the chip names them in orange; otherwise it is Private in red, seen only by its owner](../diagrams/visibility.svg "The chip answers one question at a glance: who besides you can see this.")
 
 | Chip                                                              | When                                                                                                   | What it says                                                                                     |
 | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
 | **Public**, green, with a globe                                   | A share link opens it, or it is shared with visitors and visitors may browse.                          | "Anyone with its link, or any visitor, can see it without signing in"                            |
-| No chip                                                           | Everyone with an account can see it.                                                                   | "Everyone with an account can see it" (in the dialog)                                            |
-| **Restricted**, orange, with a lock in a frame                    | Some people or groups besides the owner can see it, but not everyone with an account.                  | "Only some of the people with an account can see it"                                             |
+| **All logged-in users**, grey, with people                        | Everyone with an account can see it.                                                                   | "Every account can see it, and nobody who is not signed in"                                      |
+| **The groups' names**, orange, with people                        | Some groups or people besides the owner can see it, but not everyone with an account.                  | "Only some of the people with an account can see it"                                             |
 | **Private**, red, with a lock                                     | Nobody but its owner.                                                                                  | "Only its owner can see it"                                                                      |
 | **Private, in helen-private**, purple, with an eye struck through | It is [private](#hide-something-from-your-own-sign-in) in a private group of yours, which you have on. | "Only the people in helen-private can see it, each only while they have helen-private turned on" |
 
-Most albums have no chip, because most are seen by everyone with an account. Visitors and people
-who opened a link never see the chip: they are not told who else can see something.
+The orange chip says the first two names, a group or a person, and how many more there are, for
+example _Wrenfield family, Cousins +1_; beside a photo it says one name and the count. The
+list it opens has them all. A group is named only when it is not the group its owner's new things
+start in, so an album shared only within the owner's own group has no chip. Only the groups you belong to are named to you: the others are counted in the number after the names, or, when none is yours, as _2 other groups_. Administrators see every name. Visitors and people who
+opened a link never see the chip: they are not told who else can see something.
 
 ## Share an album with a link
 
@@ -197,7 +200,7 @@ for what a module offers them for: albums, which come with the Archive, and dash
 **display links** show them on a screen that never signs in; see
 [Show a dashboard on a screen](../dashboard/screens.md).
 
-1. Open the album and choose **Share**.
+1. Open the album and choose **Access**.
 2. Under **Share with a link**, next to "Send a link to someone without an account", choose
    **Create link**. The link is made at once; it does not wait for **Save**.
 3. Click the address, your EiN's address followed by `/s/` and a code, or the copy button at its
@@ -225,8 +228,8 @@ Under the address, the link's row says when it stops working and how often it ha
 The album gets one link in the dialog, so everyone you send it to uses the same address. While the
 album has a link its chip says **Public**.
 
-The link opens the album and everything in it that you may change, except photos that keep their
-own sharing: then the dialog adds "The link does not open what keeps its own sharing, listed below."
+The link opens the album and everything in it that you may change, except photos that have their
+own access: then the dialog adds "The link does not open what has its own access, listed below."
 Pictures uploaded into the album later are opened by the link too.
 
 Someone who may only look at the album sees that it has a link, when it expires and how often it
@@ -271,51 +274,51 @@ links, which it does every hour by default. While it is still listed, choose a n
 With the Archive installed, you can keep a few photos of a shared album to yourself, or show them
 to fewer people, without moving them out of the album.
 
-![An album with a day's photos selected and the selection bar at the bottom: 24 selected, then Favourite, Download, Add to album, Set time, Stack, Set as cover, Share, Set location, Label and Delete](../../assets/shots/selection.webp "Share in the selection bar gives the chosen photos sharing of their own, apart from the album's.")
+![An album with a day's photos selected and the selection bar at the bottom: 24 selected, then Favourite, Download, Add to album, Set time, Stack, Set as cover, Access, Set location, Label and Delete](../../assets/shots/selection.webp "Share in the selection bar gives the chosen photos sharing of their own, apart from the album's.")
 
 1. In the album, select the photos: tick the round box in a picture's top-left corner,
    <kbd>Ctrl</kbd>-click (<kbd>⌘</kbd>-click on a Mac) to add more, or <kbd>Shift</kbd>-click to add
    a range. On a phone, press and hold a picture. [Albums](../archive/albums.md) has every way to select.
-2. Choose **Share** in the selection bar at the bottom. The dialog is headed **Share 3 photos**,
+2. Choose **Access** in the selection bar at the bottom. The dialog is headed **Access to 3 photos**,
    with "In “Christmas at the cottage”" under it.
-3. Choose **Their own sharing**: "Only those you choose below. They keep this when the album's
-   sharing changes, and the album's link does not open them."
+3. Choose **Their own access**: "Only those you choose below. They keep this when the album's
+   access changes, and the album's link does not open them."
 4. Under **People with access**, the photos start with nobody but their owner ("Each keeps its
    owner, who can always see and change it."). Leave it so to keep them to yourself, or add the
    people or groups who should still see them.
-5. Choose **Save**. EiN says "3 photos now keep their own sharing".
+5. Choose **Save**. EiN says "3 photos now have their own access".
 
 Everyone else no longer sees those photos in the album at all, and the album's link does not open
 them. When the album's sharing changes later, they keep theirs.
 
-If you may change the album, a lock in the corner of a picture marks one that keeps its own
-sharing; resting the pointer on it says "Keeps its own sharing". A folder inside an album can carry
-the lock too. People who may only look at the album do not see it.
+If you may change the album, a pin in the corner of a picture marks one that has its own
+access; resting the pointer on it says "Has its own access". A folder inside an album can carry
+the pin too. People who may only look at the album do not see it.
 
-**Share** in the selection bar is greyed out when the selection includes a picture that is only
+**Access** in the selection bar is greyed out when the selection includes a picture that is only
 linked into this album from another album. Such a picture has the sharing of the album it lives
 in; change it there.
 
-Selecting only photos that already keep their own sharing opens the dialog on
-**Their own sharing**, with the first photo's people, so you can change who sees them.
+Selecting only photos that already have their own access opens the dialog on
+**Their own access**, with the first photo's people, so you can change who sees them.
 
-### Put photos back to the album's sharing
+### Give photos the album's access again
 
 There are three ways:
 
-- **From the selection bar.** Select the photos, choose **Share**, then **Like the album**:
-  "Whoever can see “Christmas at the cottage” can see them. When the album's sharing changes, they
-  change with it." Choose **Save**. EiN says "3 photos shared like the album".
-- **From the album's Share dialog.** **With their own sharing**, with a count beside it, lists the
-  photos that keep their own sharing: "These keep their own sharing: changes to the album's sharing,
+- **From the selection bar.** Select the photos, choose **Access**, then **Same access as the album**:
+  "Whoever can see “Christmas at the cottage” can see them. When the album's access changes, they
+  change with it." Choose **Save**. EiN says "3 photos now have the same access as the album".
+- **From the album's Access dialog.** **With their own access**, with a count beside it, lists the
+  photos that have their own access: "These have their own access: changes to the album's access,
   and its link, do not reach them." Each row shows the photo, its name and **Private**,
-  **Shared differently** or **Open to visitors**. **Share like the album** on a row puts that photo
-  back at once, and **Share all like the album** puts every one of them back, listed or not. The
+  **Different access** or **Open to visitors**. **Same access as the album** on a row puts that photo
+  back at once, and **All with the album's access** puts every one of them back, listed or not. The
   first five are listed; **Show all 12** lists the rest. The list stops at 50, and "And 7 more."
   under it counts the others.
-- **From the viewer.** Open the photo, choose **Share** on its toolbar, and the dialog says "It
-  keeps its own sharing: changes to the album “Christmas at the cottage” do not reach it." Choose
-  **Like the album**, then **Save**.
+- **From the viewer.** Open the photo, choose **Access** on its toolbar, and the dialog says "It
+  has its own access: changes to that of the album “Christmas at the cottage” do not reach it." Choose
+  **Same access as the album**, then **Save**.
 
 ## Hide something from your own sign-in
 
@@ -333,7 +336,7 @@ With the Archive installed:
 - **Photos in an album:** select them and choose **Make private** in the selection bar.
 - **One photo:** open it and choose **Make private** on the viewer's toolbar (the eye with a line
   through it).
-- **A whole album:** choose **Make private…** in the album's menu, beside **Share**.
+- **A whole album:** choose **Make private…** in the album's menu, beside **Access**.
 
 The dialog, headed **Make 3 photos private**, says what follows: "Only the people in helen-private
 see them, each only while they have helen-private turned on, you too. No link opens them, and
@@ -345,6 +348,16 @@ To see them again, choose Show helen-private… in your account menu and enter y
 No password is needed, and you stay the owner. What you made private is gone at once from your
 sight, in search too, and from everyone else's. An album made private hides everything in it with
 it, and the album's own page closes.
+
+Links to it go with it. Where it is linked rather than kept, under a tag, in another album, as an
+album's or a person's cover, or among someone's stars, it is left out of the list and the count for
+everyone but the group's members while they have the group on. A link made to it later is hidden in
+the same way, and making it not private brings every link back.
+
+What EiN works out for everyone leaves it out as well: an album's stacks, time span, count and cover,
+and a duplicate in a staging area, which no longer names it as its original. A
+speaker or screen plays none of it, and a screen's `show` keeps only the line it is on, not what it
+showed before.
 
 ### See it again
 
@@ -371,25 +384,28 @@ its album again, and changes with it; an album gets the sharing new albums start
 [How new albums start out](#how-new-albums-start-out)), you keeping it. Either way you see it again
 as its owner, with the group off too.
 
-### Private media in the Share dialog
+### Private media in the Access dialog
 
-The Share dialog of something private says **Private, in helen-private** where the visibility is,
+The Access dialog of something private says **Private, in helen-private** where the visibility is,
 and "Only the people in helen-private can see it, each only while they have helen-private turned on."
 Saving keeps it so: a change to its rows does not give you, its owner, your rights back. Only
 **Private**, which leaves it to you alone, or **Default** does. The private group's row stays at
 **Can edit** ("helen-private keeps Can edit: its members, you among them, make it not private again
-through it."): with less, nobody but the administrator could change it again. An album's **With their own sharing**
-list marks such a photo **Private, in helen-private**, and **Share all like the album** leaves it
-private; **Share like the album** on its row makes it not private.
+through it."): with less, nobody but the administrator could change it again. An album's **With their own access**
+list marks such a photo **Private, in helen-private**, and **All with the album's access** leaves it
+private; **Same access as the album** on its row makes it not private.
 
 ### From the terminal
 
 ```bash
 # in EiN's terminal
-share-set '/archive/albums/Summer 1987/IMG_0042.jpg' --group helen-private --mode 0070 -b --drop-links --pin
+access-set '/archive/albums/Summer 1987/IMG_0042.jpg' --group helen-private --mode 0070 -b --drop-links --pin
 group-use --session helen-private        # asks for your password; every page and terminal of this sign-in
 group-use --off --session helen-private  # hides it again, at once; no password
 ```
+
+After `group-use --session`, the page the terminal is in loads again, as after **Show** and **Hide**
+in the account menu.
 
 `--mode 0070` takes away what you see as its owner and what everyone else sees, `-b` the people and
 groups it was shared with, `--drop-links` its share links, and `--pin` keeps it so when the album's
@@ -404,7 +420,7 @@ Keep in mind:
   everywhere.
 - **Sharing it again shows it again.** Another group or person added to it, or a new link, shows it
   to them, whatever the private group says.
-- `share-info` on it names those who see it only while their private group is on, with
+- `access-info` on it names those who see it only while their private group is on, with
   `"whileOn"`.
 - **Nothing derived from it gives it away.** Album, label and place counts, album and person covers,
   the timeline, search suggestions and recent searches leave it out for whoever does not see it,
@@ -432,7 +448,8 @@ what that group may see, and you too: a picture in the album that the family was
 out, private or only forgotten. What is shared with everyone with an account, `users`, stays out as
 well, unless that is the group you choose. Nothing is changed by it.
 
-Your own groups are offered, but not the administrators', a private group or your account's own
+Your own groups are offered, but not the administrators', a private group, a group that opens a
+feature rather than naming people (`ssh`, `sudo`, one a module is kept to) or your account's own
 group. The choice is kept in this browser for your account until you choose **Me: all I may see**
 again.
 
@@ -450,13 +467,38 @@ the `show` and other controls of a speaker or screen you may use, which is then 
 group may see. A group you are not in is refused, as in `show-as: you are not in the group
 'friends'`, and so are `admin` and a private group.
 
+### Show your own screen as a group sees it
+
+To hold up a laptop or a tablet for others to see, make the whole sign-in show things as one of
+your groups: **Show as Family…** in the account menu (**Show as a group…** when you have more than
+one), then **Show as**. Every tab of the sign-in loads again and shows only what the group may see,
+and you too: the albums, the search, the map, a slideshow and the terminal alike. The header says
+**Showing as Family** while it lasts.
+
+To see everything again, choose **Showing as Family** in the header, or **Stop showing as Family…**
+in the account menu, and enter your password: whoever the screen was handed to does not get the
+rest by stopping it.
+
+While it lasts the sign-in changes nothing: uploads, edits, the chat and your settings are refused,
+though your settings still apply (your language, map and navigation). It writes only to a screen or
+speaker you may use. A private group cannot be shown, nor admin mode chosen, until you stop; admin
+mode that was on ends, and **Administer…** turns it on again afterwards. Pages kept on this device to read without a
+connection are kept apart, so nothing you saw before shows. From the terminal:
+
+```bash
+# in EiN's terminal
+show-as --session family               # every page and terminal of this sign-in
+show-as --session                      # which group it shows things as, if any
+show-as --off --session                # asks for your password; shows everything again
+```
+
 ## How new albums start out
 
 Albums come with the Archive. **Create → Album** asks only for a name and a description. The new
 album gets the sharing your new albums start with, which comes from two places, both EiN's own
 settings.
 
-**The administrator's default sharing**, under **Settings → Permissions → Sharing**, sets who may
+**The administrator's default access**, under **Settings → Permissions → Access**, sets who may
 see and change anything created as shared, which group it is shared with, and, if they choose, an
 account that owns it instead of its creator. On a standard installation the group is `users`, so
 a new album is seen by everyone with an account and changed only by you. See
@@ -480,7 +522,7 @@ existing album take that album's sharing; see
 [Sorting in staging](../archive/staging.md#file-a-group). Anything else you create, such as a person or a
 location, or a picture you upload into an album, takes the sharing of where it is created.
 
-Changing the preference changes no album you already have. To change one, use its **Share**
+Changing the preference changes no album you already have. To change one, use its **Access**
 dialog.
 
 ## What you cannot see
@@ -496,8 +538,8 @@ What is hidden is still there, and that explains some surprises:
 
 - **Counts are your own.** The number on an album's card counts only the pictures you can see, so
   it can differ from person to person.
-- **Changing an album's sharing leaves what you cannot see as it is.** The Share dialog says
-  "3 items inside were left as they were: you cannot change them."; in the terminal, `share-set`
+- **Changing an album's access leaves what you cannot see as it is.** The Access dialog says
+  "3 items inside were left as they were: you cannot change them."; in the terminal, `access-set`
   and `chmod -r` say "1 child the caller may not read left unchanged".
 - **Moving or renaming an album or folder takes everything in it along**, including what you
   cannot see. So does moving it to the trash.
@@ -514,11 +556,11 @@ If something behaves as though it holds more than you see, ask its owner or the 
 
 ## When something goes differently
 
-**There is no Share button.** You may not change the album, person or file. Ask its owner to give
+**There is no Access button.** You may not change the album, person or file. Ask its owner to give
 you **Can edit**, or to share it for you.
 
 **Someone you did not give Can edit changes the album.** They are an admin of a group the album is
-shared with; for the administrator, `share-info` names them with `via: group-admin` and the group. Share it with a group
+shared with; for the administrator, `access-info` names them with `via: group-admin` and the group. Share it with a group
 they are no admin of, or ask the administrator to change the group's admins.
 
 **You cannot see a photo of your own, nor change it back.** You made it private, and your private
@@ -527,17 +569,17 @@ group is off. Choose **Show helen-private…** in the account menu: see
 
 **Someone you shared with cannot see the album.** If you shared it with a group they joined
 recently, they sign out and in again: group changes apply at the next sign-in. If they see the
-album but miss some pictures, those keep their own sharing (the lock), or live in another album
+album but miss some pictures, those have their own access (the pin), or live in another album
 that is not shared with them.
 
-**Share in the selection bar is greyed out.** The selection includes a picture linked in from
+**Access in the selection bar is greyed out.** The selection includes a picture linked in from
 another album. Select only pictures that live in this album, or change the other album's sharing.
 
 **There is no Share with a link part.** Links are made for albums only, not for a person, a
 location, a camera, a device or a single photo.
 
 **The person you sent a link to sees "This link no longer works".** The link expired or was
-deleted, or the address was cut short when it was pasted. Look in the album's Share dialog: create
+deleted, or the address was cut short when it was pasted. Look in the album's Access dialog: create
 a link, or give the expired one a new time, and send it again.
 
 **The link does not load for them at all.** The address points somewhere they cannot reach, such
@@ -569,12 +611,12 @@ The same can be done in EiN's terminal:
 
 ```bash
 # in EiN's terminal
-share-info '/archive/albums/Christmas at the cottage'         # who has access, and through what:
+access-info '/archive/albums/Christmas at the cottage'         # who has access, and through what:
                                                               # owner, group, group-admin, …
 share-link create '/archive/albums/Christmas at the cottage'  # a link for 30 days
 share-link list                                               # the links you made
 share-link remove 3f9a0c1d2e4b5a69                            # turn one off, by its id
-album create '/archive/albums/Christmas 1998' --name 'Christmas 1998' --share private
+album create '/archive/albums/Christmas 1998' --name 'Christmas 1998' --access private
 ```
 
 `share-link create` prints the end of the address, what it opens and until when; put your EiN's
@@ -585,8 +627,8 @@ address in front of it:
 ```
 
 The `share-` commands are EiN's own and work on any node; `album` comes with the Archive. The
-reference has every option: [`share-info`](../reference/commands-core.md#share-info),
+reference has every option: [`access-info`](../reference/commands-core.md#access-info),
 [`share-link`](../reference/commands-core.md#share-link),
-[`share-set`](../reference/commands-core.md#share-set) and
+[`access-set`](../reference/commands-core.md#access-set) and
 [`album`](../archive/commands.md#album). [Permissions in depth](../admin/permissions.md)
 explains `chmod`, `chown` and `acl`, which the dialog sets for you.

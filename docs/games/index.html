@@ -67,7 +67,7 @@
         <nav class="docs-nav" aria-label="Pages">
 <ul class="top"><li><a href="../index.html">Welcome</a></li></ul>
 <p class="docs-part">Core</p><section><h2>Getting started</h2><ul><li><a href="../start/how-ein-works.html">How EiN works</a></li><li><a href="../start/demo.html">Try the demo</a></li><li><a href="../start/install.html">Install EiN</a></li><li><a href="../start/first-steps.html">First steps</a></li></ul></section>
-<section><h2>Using EiN</h2><ul><li><a href="../guide/interface.html">Finding your way around</a></li><li><a href="../guide/search.html">Search and the finder</a></li><li><a href="../guide/home.html">Home and statistics</a></li><li><a href="../guide/devices.html">Devices</a></li><li><a href="../guide/sharing.html">Sharing</a></li><li><a href="../guide/profile.html">Your profile, favourites and trash</a></li><li><a href="../guide/customizing.html">Your sidebar and top bar</a></li><li><a href="../guide/phone.html">EiN on a phone</a></li><li><a href="../guide/app-privacy.html">The EiN app's privacy policy</a></li><li><a href="../guide/webdav.html">WebDAV</a></li></ul></section>
+<section><h2>Using EiN</h2><ul><li><a href="../guide/interface.html">Finding your way around</a></li><li><a href="../guide/search.html">Search and the finder</a></li><li><a href="../guide/home.html">Home and statistics</a></li><li><a href="../guide/devices.html">Devices</a></li><li><a href="../guide/access.html">Access</a></li><li><a href="../guide/profile.html">Your profile, favourites and trash</a></li><li><a href="../guide/customizing.html">Your sidebar and top bar</a></li><li><a href="../guide/phone.html">EiN on a phone</a></li><li><a href="../guide/app-privacy.html">The EiN app's privacy policy</a></li><li><a href="../guide/webdav.html">WebDAV</a></li></ul></section>
 <section><h2>The shell and SSH</h2><ul><li><a href="../shell/terminal.html">The terminal</a></li><li><a href="../shell/bash.html">The shell language</a></li><li><a href="../shell/commands.html">Commands by task</a></li><li><a href="../shell/editor.html">The editor</a></li><li><a href="../shell/ssh-sftp.html">SSH and SFTP</a></li><li><a href="../shell/remote.html">Reaching other machines</a></li></ul></section>
 <section><h2>Administration</h2><ul><li><a href="../admin/install.html">Installing in detail</a></li><li><a href="../admin/network.html">Ports, HTTPS and remote access</a></li><li><a href="../admin/configuration.html">Configuration</a></li><li><a href="../admin/modules.html">Modules</a></li><li><a href="../admin/accounts.html">Accounts and groups</a></li><li><a href="../admin/permissions.html">Permissions in depth</a></li><li><a href="../admin/devices.html">Devices and their keys</a></li><li><a href="../admin/monitoring.html">Health and status</a></li><li><a href="../admin/processing.html">Processing and pipelines</a></li><li><a href="../admin/services-logs.html">Services and logs</a></li><li><a href="../admin/performance.html">Performance and sizing</a></li><li><a href="../admin/updating.html">Updating</a></li><li><a href="../admin/supervisor.html">The supervisor</a></li><li><a href="../admin/data.html">Your data: backup, moving and removing</a></li><li><a href="../admin/troubleshooting.html">Troubleshooting</a></li></ul></section>
 <section><h2>Concepts</h2><ul><li><a href="../concepts/nodes.html">Nodes and node types</a></li><li><a href="../concepts/tree.html">The tree</a></li><li><a href="../concepts/links.html">Links</a></li><li><a href="../concepts/files.html">Files and storage</a></li><li><a href="../concepts/pipelines.html">Changes and pipelines</a></li><li><a href="../concepts/devices.html">Devices, endpoints and drivers</a></li></ul></section>
@@ -341,7 +341,7 @@ marks it unlisted as it is set up.</p>
 <p>You can send a game to someone who has no account here, as you send an album: they open the link in
 their browser and play it, alone or on a server of it that runs here.</p>
 <ol>
-<li>On the game&#39;s page, choose <strong>⋮ → Share</strong>.</li>
+<li>On the game&#39;s page, choose <strong>⋮ → Access</strong>.</li>
 <li>Under <strong>Share with a link</strong>, choose <strong>Create link</strong>, and how long it works.</li>
 <li>Copy the address and send it to them.</li>
 </ol>
@@ -351,15 +351,15 @@ in the game&#39;s own settings. Nothing of theirs is kept: no saved games and no
 time they start over. They cannot start a server, and they write nothing on EiN but what they send
 the game&#39;s server.</p>
 <p>The link works until it expires, or until you choose <strong>Delete link</strong> in the same dialog, which also
-drops them from a server they play on. The <strong>Share</strong> dialog&#39;s other rows share the game with people
-and groups who have accounts, as for anything else (<a href="../guide/sharing.html">Sharing</a>).</p>
+drops them from a server they play on. The <strong>Access</strong> dialog&#39;s other rows share the game with people
+and groups who have accounts, as for anything else (<a href="../guide/access.html">Access</a>).</p>
 <p>Two things make a link work for someone outside your home:</p>
 <ul>
 <li>EiN has to be reachable from outside. When the administrator sets EiN&#39;s <strong>Public address</strong>
 (<a href="../reference/settings.html#cfg_public_url"><code>CFG_PUBLIC_URL</code></a>), links are made with it, whatever
 address you opened EiN at; without it, open EiN at the address they reach before you copy the link.</li>
 <li>The game&#39;s module has to list a game by its folder, which is what the link opens. A game module
-that does not has no <strong>Share</strong> in the menu.</li>
+that does not has no <strong>Access</strong> in the menu.</li>
 </ul>
 <h2 id="play-together">Play together<a class="anchor" href="#play-together" aria-label="Link to this section"></a></h2>
 <p>A game that can be played together, one whose module plays together and that has maps, has
@@ -454,7 +454,7 @@ search-game rover                         <span class="hljs-comment"># find game
 star /archive/games/classic               <span class="hljs-comment"># one of your favourites; -d takes it out</span></code></pre></div>
 <p><code>games-host</code> answers the hosted game&#39;s id once it runs, and refuses one past the three a person may
 run at once or the eight EiN runs in all. <code>games-servers</code> lists each with its
-module, game, map, mode, players and state. <code>share-link create</code> makes the same link <strong>Share</strong> does
+module, game, map, mode, players and state. <code>share-link create</code> makes the same link <strong>Access</strong> does
 (<a href="../admin/permissions.html#visitors-and-share-links">Visitors and share links</a>): <code>--page</code> is the game&#39;s
 page and <code>--sockets</code> lets its visitors join its servers. Downloading a game, and its game module&#39;s own
 commands, are the game module&#39;s.</p>

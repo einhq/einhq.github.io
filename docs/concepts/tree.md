@@ -66,7 +66,7 @@ every account belongs to, may list it. The folders a module makes are `1771` too
 with the group `users`, so everyone with an account may add content there. Both have
 [the sticky bit](../admin/permissions.md#the-sticky-bit): what someone keeps private there, nobody
 else can delete. What each album, person or
-location then shows to whom is its own sharing; see [Sharing](../guide/sharing.md).
+location then shows to whom is its own access; see [Access](../guide/access.md).
 
 With the Archive, a photo is a node with children of its own: what EiN works out about it, such as its EXIF, its
 thumbnails and the faces found on it, is kept beneath the photo and goes with it when it is moved
@@ -328,7 +328,7 @@ opens it at a given folder.
    **Copy**, **Paste**, **Rename**, **Delete**, **New directory**, **Properties** and **Open
    terminal here**.
 5. **Tools** at the top right opens a pane with the selected node's **Preview**, **Attributes** and
-   **Sharing**; **Split** opens a second list beside the first.
+   **Access**; **Split** opens a second list beside the first.
 
 **Properties** (<kbd>Alt</kbd>+<kbd>Enter</kbd>) shows and changes a node's owner, group and mode;
 [Permissions in depth](../admin/permissions.md#see-a-nodes-permissions) describes it.
@@ -355,7 +355,7 @@ file left directly in it is removed after a day. Keep what you need in your home
 **`mount: permission denied, only admin is allowed to mount`.** Mounting is for the administrator.
 
 **A folder holds more than I see, or will not be deleted.** Something in it is hidden from you. Ask its
-owner or an administrator; [Sharing](../guide/sharing.md) explains why.
+owner or an administrator; [Access](../guide/access.md) explains why.
 
 **I cannot find something I deleted.** If you moved it to the trash, it is under **Trash** in your
 account menu and in `~/.trash`, and no list or search shows it until you restore it; see

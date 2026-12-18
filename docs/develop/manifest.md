@@ -60,7 +60,7 @@ A module that adds a few commands, one setting and one page needs little more th
 | `indexes`           | database indexes on node attrs its queries need                 | `mod setup`                 |
 | `ui.routes`         | its pages, by route                                             | `ui-build`                  |
 | `ui.open`           | which route opens a node of a type                              | `ui-build`, browser         |
-| `ui.shareLinks`     | which nodes the Share dialog offers a link for                  | browser                     |
+| `ui.shareLinks`     | which nodes the Access dialog offers a link for                 | browser                     |
 | `ui.workers`        | Web Workers its pages start, by name                            | `ui-build`                  |
 
 EiN runs `mod setup --all` at every start, for every installed module in dependency order, so a field read by `mod setup` takes effect the next time EiN starts or the next time you run `mod setup <name>`. "Loading, type checks" means the field is read when the module's TypeScript is loaded, and by `deno task check` through the module's generated `deno.jsonc`. `ui-build` bundles the modules' pages; `mod setup` runs it after it has set modules up.
@@ -380,7 +380,7 @@ A key that is a folder, starting and ending with `/`, opens whatever is under it
 
 ### `ui.shareLinks`
 
-Which nodes the **Share** dialog offers a link for, and how the link opens them. Keys are as `ui.open`'s: a node type, or a folder ending with `/`.
+Which nodes the **Access** dialog offers a link for, and how the link opens them. Keys are as `ui.open`'s: a node type, or a folder ending with `/`.
 
 ```json
 "shareLinks": {
@@ -394,7 +394,7 @@ Which nodes the **Share** dialog offers a link for, and how the link opens them.
 | `shows` | `node`: the link shows the node and what it holds, as an album's does. `account`: the link signs in read-only as an account the person sharing picks, a display link, as a dashboard's does on a wall screen |
 | `noun`  | What the dialog calls the node: "Anyone with the link can see this album"                                                                                                                                    |
 
-A node no installed module names here is shared with people and groups only. [Sharing](../guide/sharing.md) describes both kinds of link, and [Show a dashboard on a screen](../dashboard/screens.md) a display link. The field needs core's module contract 0.14.18 or later.
+A node no installed module names here is shared with people and groups only. [Access](../guide/access.md) describes both kinds of link, and [Show a dashboard on a screen](../dashboard/screens.md) a display link. The field needs core's module contract 0.14.18 or later.
 
 ## What `mod setup` finds without a field
 

@@ -79,7 +79,7 @@ attrs -J 'config={"read": "temperature=avg hall-sensor/temperature kitchen-senso
 ## Who sees what
 
 A virtual device is the devices group's, as every device is, and is shared on its page or with
-`share-set` ([Share a device](../admin/devices.md#share-a-device)).
+`access-set` ([Share a device](../admin/devices.md#share-a-device)).
 
 Its readings are worked out with the rights of the devices group and nobody's more. A source the
 group may not read, such as a motion sensor someone has narrowed to the parents, is refused, so a

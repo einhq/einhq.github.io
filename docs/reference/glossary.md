@@ -19,11 +19,18 @@ installed.
 
 ## A
 
+### Access
+
+Who can see and change a node, such as a folder or, with the Archive, an album, a person, a location
+or a camera, set in words with **Access**:
+**Can view** or **Can edit** for people and groups, and links for people without an account. It
+sets the same mode and access list as `chmod` and `acl`. See [Access](../guide/access.md).
+
 ### Access list
 
 Further users and groups that a node grants access to, beyond its owner and group, each with its
-own read, write and execute, such as `group:family:rwx`. It is optional. The **Share** dialog
-fills it in for you; `acl` and `share-set` set it in the terminal. See
+own read, write and execute, such as `group:family:rwx`. It is optional. The **Access** dialog
+fills it in for you; `acl` and `access-set` set it in the terminal. See
 [Permissions in depth](../admin/permissions.md#grant-more-people-with-an-access-list).
 
 ### Account
@@ -478,7 +485,7 @@ engine takes its work from `/var/queues/pipeline-engine`. See
 ### Region
 
 _Archive._ A box on a photo, kept under the photo's `regions/`: a face the detector found or a box someone
-drew. It says who is in it. In the viewer a face box no person is assigned to reads **Unassigned**.
+drew. It says who is in it. In the viewer a face box no person is assigned to reads **Unidentified**.
 See [People and faces](../archive/people.md).
 
 ### Rendition
@@ -519,14 +526,7 @@ An address that opens one node, such as an album, and what it holds, to anyone w
 an account. It
 expires after 30 days unless you choose another time, and **Delete link** stops it at once. Share
 links are kept under `/var/links`. See
-[Sharing](../guide/sharing.md#share-an-album-with-a-link).
-
-### Sharing
-
-Who can see and change a node, such as a folder or, with the Archive, an album, a person, a location
-or a camera, set in words with **Share**:
-**Can view** or **Can edit** for people and groups, and links for people without an account. It
-sets the same mode and access list as `chmod` and `acl`. See [Sharing](../guide/sharing.md).
+[Access](../guide/access.md#share-an-album-with-a-link).
 
 ### Shell
 
@@ -623,9 +623,10 @@ _Archive._ The full-screen view of one photo, video or recording, with the detai
 
 ### Visibility chip
 
-_Archive._ The coloured word under an album's title that says how visible it is: _Public_, _Restricted_ or
-_Private_. An album everyone with an account can see has none. See
-[Sharing](../guide/sharing.md#the-visibility-chip).
+_Archive._ The coloured chip under an album's title that says who can see it: _Public_, _Private_,
+_All logged-in users_, or the names of the groups and people it is shared with. An album seen only by
+its owner's own group has none. See
+[Access](../guide/access.md#the-visibility-chip).
 
 ### Visitors may browse
 

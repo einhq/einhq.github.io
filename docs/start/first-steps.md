@@ -160,14 +160,14 @@ in the terminal. Start with who sees what.
 
 Open **Settings → Permissions**. Its cards each say in a sentence what their settings come to.
 
-![Settings → Permissions with the New users, Visitors and Sharing cards](../../assets/shots/settings-permissions.webp "The demo shown here lets visitors browse; a family's own EiN keeps that off")
+![Settings → Permissions with the New users, Visitors and Access cards](../../assets/shots/settings-permissions.webp "The demo shown here lets visitors browse; a family's own EiN keeps that off")
 
 **Visitors.** **Visitors may browse** is **Off** on a new install, and the setting itself advises
 keeping it off for a family's own archive. Off, anyone who has not signed in is asked to sign in.
-A share link still opens what it was made for (see [Sharing](../guide/sharing.md)). Turn it on only
+A share link still opens what it was made for (see [Access](../guide/access.md)). Turn it on only
 for an archive meant to be public. The setting is [`CFG_GUEST_BROWSING`](../reference/settings.md#cfg_guest_browsing).
 
-**Sharing** sets what anything created as shared starts with. With the Archive installed, that is
+**Access** sets what anything created as shared starts with. With the Archive installed, that is
 an album made with **Create → Album**, and a group filed from staging into a new album; the rest of
 this step speaks of albums for that reason. Its rows:
 
@@ -187,8 +187,8 @@ it, anyone else can't see it." Some common choices:
 | Some accounts are not family, such as friends you share a single album with | a family group as **Group** (see step 5), with **Everyone else** at **None** |
 
 Each row is saved on its own with **Save change**. A change applies to what is created afterwards;
-albums that exist keep their sharing, which you change with **Share**, as
-[Sharing](../guide/sharing.md) shows. Each person can
+albums that exist keep their sharing, which you change with **Access**, as
+[Access](../guide/access.md) shows. Each person can
 also narrow what they create, under **Profile → Preferences → How widely what you create is
 shared**.
 
@@ -196,7 +196,7 @@ shared**.
 (**Browser sign-in**), and a session unused for **12 hours** ends (**Idle session**). Lengthen both
 on **Settings → System → Sign-in** if the family should stay signed in longer on their own devices.
 
-[Sharing](../guide/sharing.md) and [Permissions in depth](../admin/permissions.md) explain what each
+[Access](../guide/access.md) and [Permissions in depth](../admin/permissions.md) explain what each
 choice does.
 
 ## Create accounts for the family
@@ -224,7 +224,7 @@ other group. If some accounts are not family, make a group for the family:
 2. Type a **Name**, such as `family`, a **Title**, such as Family, and
    tick the **Members**.
 3. Choose **Create group**.
-4. On **Settings → Permissions**, choose the group as **Group** on the **Sharing** card, and add it
+4. On **Settings → Permissions**, choose the group as **Group** on the **Access** card, and add it
    under **Groups** on the **New users** card, so the New user form ticks it for each new account.
 
 Group changes reach a person the next time they sign in.

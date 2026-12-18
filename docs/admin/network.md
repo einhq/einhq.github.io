@@ -231,7 +231,7 @@ There are three ways, from the least exposed to the most:
 
 EiN's own SSH server does not forward ports, so the tunnel goes through the machine's SSH server, not through port 2222.
 
-Only the public proxy makes [share links](../guide/sharing.md#share-an-album-with-a-link) work for people outside the family: a share link begins with the address the person who made it had open, so it reaches whoever can reach that address. Make links while EiN is open at its public address, not at `http://ein.local:8080`.
+Only the public proxy makes [share links](../guide/access.md#share-an-album-with-a-link) work for people outside the family: a share link begins with the address the person who made it had open, so it reaches whoever can reach that address. Make links while EiN is open at its public address, not at `http://ein.local:8080`.
 
 ### Phones and trackers posting
 
@@ -307,7 +307,7 @@ The server's host key is made at EiN's first start and kept in the tree as `/etc
 | A device on the network cannot reach the MQTT broker                                      | Open port 1883 in the machine's firewall, to your home network, and check that `EIN_BIND` is not `127.0.0.1`. `podman compose ps` in `~/ein` shows whether `devices` runs; [Devices](../devices/index.md#check-that-ein-hears-them) has more.               |
 | Signing in works, but the next page asks you to sign in again                             | The browser uses plain `http://` while something in front of EiN sends `X-Forwarded-Proto: https`, so the cookie is marked `Secure` and the browser does not send it back. Open the `https://` address, or have the proxy send the scheme the browser used. |
 | Signing in says "too many failed sign-ins"                                                | Wait the seconds it names. When it keeps happening to everyone behind your proxy, EiN sees all of them as one address: see [How EiN slows down password guessing](#how-ein-slows-down-password-guessing).                                                   |
-| A share link does not open for the person you sent it to                                  | It begins with the address you had open. Open EiN at its public address and make the link again; see [Sharing](../guide/sharing.md).                                                                                                                        |
+| A share link does not open for the person you sent it to                                  | It begins with the address you had open. Open EiN at its public address and make the link again; see [Access](../guide/access.md).                                                                                                                          |
 | `setup.sh` ends with "EiN did not answer at http://127.0.0.1:…"                           | When `EIN_BIND` is an address other than `0.0.0.0` or `127.0.0.1`, this is expected and EiN is running: open it at that address. Otherwise read `podman compose logs core`; see [Troubleshooting](troubleshooting.md).                                      |
 
 ## Related pages
@@ -316,6 +316,6 @@ The server's host key is made at EiN's first start and kept in the tree as `/etc
 - [Configuration](configuration.md): settings, `.env` and where each is kept.
 - [SSH and SFTP](../shell/ssh-sftp.md): signing in with keys, file managers and `scp`.
 - [EiN on a phone](../guide/phone.md): what HTTPS gives a phone.
-- [Sharing](../guide/sharing.md): share links and who can open them.
+- [Access](../guide/access.md): share links and who can open them.
 - [Environment variables](../reference/environment.md#set-by-the-system): `CFG_HTTP_PORT` and `CFG_SSH_PORT`, the ports EiN listens on inside its container.
 - [Troubleshooting](troubleshooting.md): when EiN does not start or answer at all.

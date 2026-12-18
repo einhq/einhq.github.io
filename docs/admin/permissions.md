@@ -1,11 +1,11 @@
 # Permissions in depth
 
 Every node in EiN has an owner, a group, mode bits and, when it needs one, an access list. This
-page is for administrators, and for anyone who wants to see what the **Share** dialog writes: how
+page is for administrators, and for anyone who wants to see what the **Access** dialog writes: how
 EiN decides who may read, change and pass through a node, what a new node starts with, and how to
 read and change it all from the terminal.
 
-The **Share** dialog sets all of this without numbers, and [Sharing](../guide/sharing.md) explains
+The **Access** dialog sets all of this without numbers, and [Access](../guide/access.md) explains
 it for everyone in the family. Accounts and groups themselves are made on
 [Accounts and groups](accounts.md).
 
@@ -60,21 +60,21 @@ off either.
 
 > [!NOTE]
 > Write on a node is enough to change its group's and everyone else's bits and its access list. That
-> is why **Can edit** in the **Share** dialog also lets someone change who a node is shared with. The
+> is why **Can edit** in the **Access** dialog also lets someone change who a node is shared with. The
 > owner's own bits and [the sticky bit](#the-sticky-bit) stay the owner's, and changing the owner is
 > the administrator's; see [Change the owner and the group](#change-the-owner-and-the-group).
 
 ## Who you are to EiN
 
-| Who                                          | uid                                  | Groups                                                    | What is special                                                                                                |
-| -------------------------------------------- | ------------------------------------ | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| The administrator, `admin`                   | `0`                                  | `admin` (`0`), `users`                                    | Passes every check.                                                                                            |
-| An account, such as `helen`                  | its own                              | its own group, `users`, and every group it is a member of | —                                                                                                              |
-| A member of `sudo` who chose **Administer…** | its own                              | as above                                                  | Passes every check until the sign-in ends or they leave admin mode.                                            |
-| A member of a private group                  | its own                              | as above, the private group only while it is turned on    | Turns it on with their password (`group-use`); off at sign-in.                                                 |
-| An account showing things as a group         | its own                              | as above, but only that group counts                      | Reads only what that group alone and the account both may (`show-as`); writes nothing but a device's controls. |
-| The guest, `guest`                           | `1001`                               | `guest` (`1001`)                                          | Never writes. Whoever opens EiN without signing in.                                                            |
-| A share link                                 | one of its own, from `1073741824` up | none                                                      | Never writes; its entries stop granting when the link expires.                                                 |
+| Who                                          | uid                                  | Groups                                                    | What is special                                                                                                                                                              |
+| -------------------------------------------- | ------------------------------------ | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The administrator, `admin`                   | `0`                                  | `admin` (`0`), `users`                                    | Passes every check.                                                                                                                                                          |
+| An account, such as `helen`                  | its own                              | its own group, `users`, and every group it is a member of | —                                                                                                                                                                            |
+| A member of `sudo` who chose **Administer…** | its own                              | as above                                                  | Passes every check until the sign-in ends or they leave admin mode.                                                                                                          |
+| A member of a private group                  | its own                              | as above, the private group only while it is turned on    | Turns it on with their password (`group-use`); off at sign-in.                                                                                                               |
+| An account showing things as a group         | its own                              | as above, but only that group counts                      | Reads only what that group alone and the account both may (`show-as`, or `--session` for the sign-in, which only the password ends); writes nothing but a device's controls. |
+| The guest, `guest`                           | `1001`                               | `guest` (`1001`)                                          | Never writes. Whoever opens EiN without signing in.                                                                                                                          |
+| A share link                                 | one of its own, from `1073741824` up | none                                                      | Never writes; its entries stop granting when the link expires.                                                                                                               |
 
 A few rules follow from how groups are read:
 
@@ -96,8 +96,8 @@ A few rules follow from how groups are read:
   `adminGids`, until its member turns it on with `group-use` and their password, for one terminal or
   with `--session` for the whole sign-in; `user-whoami` names it under `privateGids` either way.
   Leaving the group, the group being made private, and turning it off reach every open page,
-  terminal and connection of the sign-in at once. A member may give a node they may write to a
-  private group of theirs that is off (`chown`, `share-set --group`), so hiding something needs no
+  terminal, running command, download and connection of the sign-in at once. A member may give a node they may write to a
+  private group of theirs that is off (`chown`, `access-set --group`), so hiding something needs no
   password. See [Private groups](accounts.md#private-groups).
 - **Being in the `admin` group makes nobody an administrator.** It is the administrator's own group,
   as root's is on Linux, and gives no write to the system's folders. To let someone act as the
@@ -128,7 +128,7 @@ The properties dialog has three tabs:
   **Other** against `r`, `w` and `x`, with **Owner** and **Group** pickers. **Apply** saves them,
   and stays off when you may not change the node.
 - **Attributes** lists the node's attributes.
-- **Sharing** is the **Share** dialog's own body: owner, grants, visitors and links in words.
+- **Access** is the **Access** dialog's own body: owner, grants, visitors and links in words.
 
 ### In the terminal
 
@@ -137,7 +137,7 @@ The properties dialog has three tabs:
 ls -l '/archive/albums/Christmas at the cottage'     # mode, owner and group of what it holds
 stat '/archive/albums/Christmas at the cottage'      # the node itself: type, mode, owner, times
 acl '/archive/albums/Christmas at the cottage'       # owner, group, bits and access list
-share-info '/archive/albums/Christmas at the cottage' # the Share dialog's view, as YAML
+access-info '/archive/albums/Christmas at the cottage' # the Access dialog's view, as YAML
 ```
 
 In `ls -l` a `+` after the mode, as in `rwxr-x---+`, says the node has an access list. `acl` prints
@@ -156,7 +156,7 @@ link:1073741825:r-x
 ```
 
 A `link:` line is a share link's entry, by its uid; `share-link list <path>` says which link it is.
-`share-info` also lists the photos below a folder that keep their own sharing, its links, and, for
+`access-info` also lists the photos below a folder that have their own access, its links, and, for
 an administrator, everyone who has access and through what.
 
 ## Change the mode
@@ -250,25 +250,25 @@ acl -r -m g:family:rx '/archive/albums/Christmas at the cottage' # the whole sub
 - An entry is `u:<user>:<bits>` or `g:<group>:<bits>` (`user:` and `group:` work too), by name or
   number. A list holds one entry per user or group: `-m` replaces an entry for the same user or
   group rather than adding a second.
-- **Can view** in the **Share** dialog is `rx` and **Can edit** is `rwx`.
-- `-b` leaves share links' entries in place: `share-link` gives and takes those. `share-set
+- **Can view** in the **Access** dialog is `rx` and **Can edit** is `rwx`.
+- `-b` leaves share links' entries in place: `share-link` gives and takes those. `access-set
   --drop-links` removes them too.
 - Each node in a recursive change edits its own list, as `setfacl -R` does, so an entry a folder
   inside already has beyond the edit stays.
 
-## Set it all at once with share-set
+## Set it all at once with access-set
 
-`share-set` changes the mode, the owner, the group and the access list together, in one walk of the
-subtree, and is what the **Share** dialog runs when you click **Save**. Unlike `chmod -r`, it is
+`access-set` changes the mode, the owner, the group and the access list together, in one walk of the
+subtree, and is what the **Access** dialog runs when you click **Save**. Unlike `chmod -r`, it is
 recursive unless you say otherwise:
 
 ```bash
 # in EiN's terminal
-share-set '/archive/albums/Christmas at the cottage' --mode 0750 -b -m g:family:rwx -m u:jon:rx
-share-set '/archive/albums/Summer 1987' --group family --mode g+rx
-share-set '/archive/albums/Summer 1987' --default-owner          # the configured default owner and group
-share-set '/archive/albums/Summer 1987/IMG_0042.jpg' --reference '/archive/albums/Summer 1987'
-share-set '/archive/albums/Summer 1987/IMG_0042.jpg' --mode 0700 -b --drop-links --pin
+access-set '/archive/albums/Christmas at the cottage' --mode 0750 -b -m g:family:rwx -m u:jon:rx
+access-set '/archive/albums/Summer 1987' --group family --mode g+rx
+access-set '/archive/albums/Summer 1987' --default-owner          # the configured default owner and group
+access-set '/archive/albums/Summer 1987/IMG_0042.jpg' --reference '/archive/albums/Summer 1987'
+access-set '/archive/albums/Summer 1987/IMG_0042.jpg' --mode 0700 -b --drop-links --pin
 ```
 
 ```text
@@ -281,7 +281,7 @@ updated 214, kept own access 3, skipped 0, failed 0
 | `--owner`            | The owner, by name or uid. Administrators only.                                                                                              |
 | `--group`            | The group, by name or gid: one you are in, unless you are an administrator.                                                                  |
 | `--default-owner`    | The configured default owner and group (see [The default sharing](#the-default-sharing)), applied by the server to every node you may write. |
-| `--reference <path>` | Share the node as another one is: its group, mode and access list. The owner stays.                                                          |
+| `--reference <path>` | Give the node the access another one has: its group, mode and access list. The owner stays.                                                  |
 | `-m`, `-x`, `-b`     | Edit the access list, as `acl` does.                                                                                                         |
 | `--drop-links`       | Remove share links' entries too, so no link opens the nodes.                                                                                 |
 | `--pin`, `--unpin`   | Hold the node against changes from further up, or let them reach it again.                                                                   |
@@ -289,36 +289,36 @@ updated 214, kept own access 3, skipped 0, failed 0
 | `--no-recursive`     | Change only the node named.                                                                                                                  |
 | `--strict`           | Exit non-zero when any node below could not be changed.                                                                                      |
 
-`share-set` exits 0 when only some nodes below refused, and reports them in its counts and on
+`access-set` exits 0 when only some nodes below refused, and reports them in its counts and on
 standard error; it fails only when every path it was given refused. Every option is in the
-[reference](../reference/commands-core.md#share-set).
+[reference](../reference/commands-core.md#access-set).
 
-### Keep one photo's own sharing
+### Give one photo its own access
 
 A pinned node keeps its access when a change comes from further up. A recursive change always
 writes the node it was aimed at, but passes over a pinned node and everything below it. With the
-Archive, this is what **Share** in an album's selection bar does when you give chosen photos sharing of their own, and how
+Archive, this is what **Access** in an album's selection bar does when you give chosen photos access of their own, and how
 one photo stays private in a shared album; see
-[Keep some photos private in a shared album](../guide/sharing.md#keep-some-photos-private-in-a-shared-album).
+[Keep some photos private in a shared album](../guide/access.md#keep-some-photos-private-in-a-shared-album).
 
 ```bash
 # in EiN's terminal
-share-set '/archive/albums/Summer 1987/IMG_0042.jpg' --pin
-share-set '/archive/albums/Summer 1987/IMG_0042.jpg' --reference '/archive/albums/Summer 1987' --unpin
-share-set '/archive/albums/Summer 1987' --pinned-below --reference '/archive/albums/Summer 1987' --unpin
+access-set '/archive/albums/Summer 1987/IMG_0042.jpg' --pin
+access-set '/archive/albums/Summer 1987/IMG_0042.jpg' --reference '/archive/albums/Summer 1987' --unpin
+access-set '/archive/albums/Summer 1987' --pinned-below --reference '/archive/albums/Summer 1987' --unpin
 ```
 
-The pin is written on that node only. `share-info` on the album lists the pinned nodes below it,
+The pin is written on that node only. `access-info` on the album lists the pinned nodes below it,
 and a share link made on the album does not open them. The last line shares every pinned node in
-the album as the album is, which is what **Share all like the album** in the **Share** dialog runs.
+the album as the album is, which is what **All with the album's access** in the **Access** dialog runs.
 
 ## What a recursive change does
 
-`chmod -r`, `chown -r`, `acl -r` and `share-set` walk the subtree the same way:
+`chmod -r`, `chown -r`, `acl -r` and `access-set` walk the subtree the same way:
 
 - **It reads the whole subtree first and writes the folder you named last.** A change can take away
   the access the walk needs to get through, so nothing is written until everything has been
-  found, and the folder's own access, which `share-info` reports, is never ahead of what is below
+  found, and the folder's own access, which `access-info` reports, is never ahead of what is below
   it.
 - **Pinned nodes and everything below them are passed over**, and counted as "kept own access".
 - **Softlinks are changed as links**, never followed to their targets, so a link in an album to a
@@ -360,32 +360,32 @@ where the new parent gives none and less everyone else's write.
 ### The default sharing
 
 The **default sharing** is an owner, a group and a mode for what is created as shared, which an
-administrator sets under **Settings → Permissions**, on the **Sharing** card. **Default** in the
-**Share** dialog and `share-set --default-owner` apply it to a node. With the Archive installed, a
+administrator sets under **Settings → Permissions**, on the **Access** card. **Default** in the
+**Access** dialog and `access-set --default-owner` apply it to a node. With the Archive installed, a
 new album, made in the Web UI or with `album create`, and what staging publishes start with
 it.
 
-![The Permissions tab of Settings: the New users card with Users (users) chosen under Groups, the Visitors card with Visitors may browse on, the Sharing card saying "Shared with Users: the owner can change it, members can see it, anyone else can't see it", with Owner empty (the person who creates it), Group Users and Permissions Owner Edit, Group "users" View, Everyone else None, as 0750](../../assets/shots/settings-permissions.webp "The Sharing card sets what every new album starts with, and says in a sentence what that comes to.")
+![The Permissions tab of Settings: the New users card with Users (users) chosen under Groups, the Visitors card with Visitors may browse on, the Access card saying "Shared with Users: the owner can change it, members can see it, anyone else can't see it", with Owner empty (the person who creates it), Group Users and Permissions Owner Edit, Group "users" View, Everyone else None, as 0750](../../assets/shots/settings-permissions.webp "The Sharing card sets what every new album starts with, and says in a sentence what that comes to.")
 
-| Setting                                                                       | On the card                                                                        | Default                   |
-| ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------- |
-| [`CFG_DEFAULT_SHARE_OWNER`](../reference/settings.md#cfg_default_share_owner) | **Owner**                                                                          | empty: whoever creates it |
-| [`CFG_DEFAULT_SHARE_GROUP`](../reference/settings.md#cfg_default_share_group) | **Group**                                                                          | `users`                   |
-| [`CFG_DEFAULT_SHARE_MODE`](../reference/settings.md#cfg_default_share_mode)   | **Permissions**: **None**, **View** or **Edit** for owner, group and everyone else | `0750`                    |
+| Setting                                                                         | On the card                                                                        | Default                   |
+| ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------- |
+| [`CFG_DEFAULT_ACCESS_OWNER`](../reference/settings.md#cfg_default_access_owner) | **Owner**                                                                          | empty: whoever creates it |
+| [`CFG_DEFAULT_ACCESS_GROUP`](../reference/settings.md#cfg_default_access_group) | **Group**                                                                          | `users`                   |
+| [`CFG_DEFAULT_ACCESS_MODE`](../reference/settings.md#cfg_default_access_mode)   | **Permissions**: **None**, **View** or **Edit** for owner, group and everyone else | `0750`                    |
 
 With the defaults, a new album is therefore owned by its creator, seen by everyone with an
 account and changed only by its owner. Each person narrows or widens that for what they create with
 **How widely what you create is shared** on their profile
-([`CFG_USER_DEFAULT_SHARE`](../reference/settings.md#cfg_user_default_share)); see
+([`CFG_USER_DEFAULT_ACCESS`](../reference/settings.md#cfg_user_default_access)); see
 [Your profile](../guide/profile.md#how-widely-what-you-create-is-shared). With the defaults,
-**Default** in the **Share** dialog lets everyone with an account see a node.
+**Default** in the **Access** dialog lets everyone with an account see a node.
 
 The same settings in the terminal, in the octal form:
 
 ```bash
 # in EiN's terminal, as the administrator
-config set CFG_DEFAULT_SHARE_GROUP family
-config set CFG_DEFAULT_SHARE_MODE 0750
+config set CFG_DEFAULT_ACCESS_GROUP family
+config set CFG_DEFAULT_ACCESS_MODE 0750
 ```
 
 [Configuration](configuration.md) explains where settings are kept.
@@ -404,6 +404,15 @@ out of everyone else's search and map, whatever their own modes say.
   an open folder makes it visible there even when its other path is closed.
 - **A softlink is not a path.** It points somewhere; whoever follows it still needs the access along
   the target's own path.
+- **A softlink to private media is as private as it.** A link is made at `0777`, anyone's to list,
+  but its name and target say what it points at. When a node on the way to its target is private
+  media (`0070`, its owner without bits), the link takes that node's group, mode and access list, so
+  listing and counting a tag, an album or a folder leaves it out for everyone that node hides from.
+  `chmod`, `chown`, `acl` and `access-set` give the links their access as they change a node; `ln -s`,
+  `label add`, `star` and a cover give a new link its access as they make it. A relative link is
+  judged by where it leads. Once nothing on the way is private, the link is back at `0777`. A
+  recursive change from above passes such a link over, as it does a pinned node, and whoever may
+  write its folder still removes or moves it with the folder: it holds none of the media.
 - **What is in someone's trash is never offered by a search**, to anyone, the administrator
   included, though counts may still include it until the trash is emptied.
 
@@ -451,8 +460,8 @@ those on every start, whatever they were changed to.
 | `/var/pipelines`              | `admin`, `users`           | `0750` | The pipelines; the runs, under `instances`, are the `admin` group's alone.                                                                                                                                                                                              |
 
 Content reaches every account through the `users` group, and visitors who are not signed in through
-an access-list entry for the `guest` group, `g:guest:rx`, which the **Share** dialog shows as
-**Visitors who are not signed in**. When you open the **Share** dialog on something whose
+an access-list entry for the `guest` group, `g:guest:rx`, which the **Access** dialog shows as
+**Visitors who are not signed in**. When you open the **Access** dialog on something whose
 everyone-else bits still read it, the dialog shows them as **Everyone with an account**, and
 **Save** moves them there and clears the bits.
 
@@ -488,7 +497,7 @@ may not change such a folder cannot make the link. Whoever opens the link reads 
 writes, and loses the access when the link expires. Turning a link off takes its entry off every
 node, wherever the node has moved since. Someone already signed in who opens a link stays themselves.
 Every opening is recorded, with the address it came from, on the Status page's
-[Activity tab](monitoring.md#the-activity-tab). How to make and send one is on [Sharing](../guide/sharing.md#share-an-album-with-a-link).
+[Activity tab](monitoring.md#the-activity-tab). How to make and send one is on [Access](../guide/access.md#share-an-album-with-a-link).
 
 Two things a link can be made with, for something other than an album:
 
@@ -565,8 +574,8 @@ takes `w` on the node itself. Check with `acl` on the node and on its folder.
 sign out and in again.
 
 **A folder's mode changed but a file inside did not.** The file is pinned, or you may not write
-it. The counts after `share-set` (`kept own access`, `failed`) and the lines on standard error say
-which. `share-info` on the folder lists the pinned nodes; `share-set <path> --unpin` lets changes
+it. The counts after `access-set` (`kept own access`, `failed`) and the lines on standard error say
+which. `access-info` on the folder lists the pinned nodes; `access-set <path> --unpin` lets changes
 reach a node again.
 
 **A file is open to someone but they cannot find it in search, or on the Archive's map.** A folder
@@ -578,7 +587,7 @@ An administrator can make the change, or add you to the group.
 
 **The owner of a photo cannot see it, nor change it back.** It is at `0070` in a private group
 they have off. They turn it on with `group-use <group>`; see
-[Hide something from your own sign-in](../guide/sharing.md#hide-something-from-your-own-sign-in).
+[Hide something from your own sign-in](../guide/access.md#hide-something-from-your-own-sign-in).
 
 **`rm -r`, the trash or `mv` says `'…' holds private media you cannot see`.** Something inside is
 at `0070` in a private group you are not in or have off, and nobody removes or moves that unseen,
@@ -586,23 +595,23 @@ its owner included. Turn the group on first, or ask someone in it. A delete of a
 whole before anything goes, so a folder holding something you may not remove, or a folder you may
 not change, is refused with nothing removed, rather than emptied part of the way.
 
-**`share-info` says `sign in to see who has access`.** You have not signed in, or you came in through
+**`access-info` says `sign in to see who has access`.** You have not signed in, or you came in through
 a share link. Who has access
 names people and groups, so it is shown only to someone signed in.
 
 **A visitor sees the sign-in page instead of what was shared with visitors.** **Visitors may browse** is off. Turn
-it on under **Settings → Permissions**, or send them a [share link](../guide/sharing.md#share-an-album-with-a-link),
+it on under **Settings → Permissions**, or send them a [share link](../guide/access.md#share-an-album-with-a-link),
 which works either way.
 
 ## Related pages
 
-- [Sharing](../guide/sharing.md): the **Share** dialog, the visibility chip and share links.
+- [Access](../guide/access.md): the **Access** dialog, the visibility chip and share links.
 - [Accounts and groups](accounts.md): making accounts and groups, membership, `sudo`.
 - [Configuration](configuration.md): where the default sharing and other settings are kept.
 - [The tree](../concepts/tree.md) and [Links](../concepts/links.md): where nodes live, and hard and
   soft links.
 - [Core commands](../reference/commands-core.md): every option of
   [`chmod`](../reference/commands-core.md#chmod), [`chown`](../reference/commands-core.md#chown),
-  [`acl`](../reference/commands-core.md#acl), [`share-set`](../reference/commands-core.md#share-set),
-  [`share-info`](../reference/commands-core.md#share-info) and
+  [`acl`](../reference/commands-core.md#acl), [`access-set`](../reference/commands-core.md#access-set),
+  [`access-info`](../reference/commands-core.md#access-info) and
   [`reach-check`](../reference/commands-core.md#reach-check).

@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Permissions in depth – EiN documentation</title>
-    <meta name="description" content="Every node in EiN has an owner, a group, mode bits and, when it needs one, an access list. This page is for administrators, and for anyone who wants to see what the Share dialog writes: how EiN decides who may read, change and pass through a node, what a new node starts with, and how to read and change it all from the terminal.">
+    <meta name="description" content="Every node in EiN has an owner, a group, mode bits and, when it needs one, an access list. This page is for administrators, and for anyone who wants to see what the Access dialog writes: how EiN decides who may read, change and pass through a node, what a new node starts with, and how to read and change it all from the terminal.">
     <meta name="theme-color" content="#12151c">
     <meta name="color-scheme" content="dark">
     <link rel="canonical" href="https://einhq.eu/docs/admin/permissions.html">
     <meta property="og:title" content="Permissions in depth – EiN documentation">
-    <meta property="og:description" content="Every node in EiN has an owner, a group, mode bits and, when it needs one, an access list. This page is for administrators, and for anyone who wants to see what the Share dialog writes: how EiN decides who may read, change and pass through a node, what a new node starts with, and how to read and change it all from the terminal.">
+    <meta property="og:description" content="Every node in EiN has an owner, a group, mode bits and, when it needs one, an access list. This page is for administrators, and for anyone who wants to see what the Access dialog writes: how EiN decides who may read, change and pass through a node, what a new node starts with, and how to read and change it all from the terminal.">
     <meta property="og:image" content="https://einhq.eu/assets/og.jpg">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="EiN">
@@ -67,7 +67,7 @@
         <nav class="docs-nav" aria-label="Pages">
 <ul class="top"><li><a href="../index.html">Welcome</a></li></ul>
 <p class="docs-part">Core</p><section><h2>Getting started</h2><ul><li><a href="../start/how-ein-works.html">How EiN works</a></li><li><a href="../start/demo.html">Try the demo</a></li><li><a href="../start/install.html">Install EiN</a></li><li><a href="../start/first-steps.html">First steps</a></li></ul></section>
-<section><h2>Using EiN</h2><ul><li><a href="../guide/interface.html">Finding your way around</a></li><li><a href="../guide/search.html">Search and the finder</a></li><li><a href="../guide/home.html">Home and statistics</a></li><li><a href="../guide/devices.html">Devices</a></li><li><a href="../guide/sharing.html">Sharing</a></li><li><a href="../guide/profile.html">Your profile, favourites and trash</a></li><li><a href="../guide/customizing.html">Your sidebar and top bar</a></li><li><a href="../guide/phone.html">EiN on a phone</a></li><li><a href="../guide/app-privacy.html">The EiN app's privacy policy</a></li><li><a href="../guide/webdav.html">WebDAV</a></li></ul></section>
+<section><h2>Using EiN</h2><ul><li><a href="../guide/interface.html">Finding your way around</a></li><li><a href="../guide/search.html">Search and the finder</a></li><li><a href="../guide/home.html">Home and statistics</a></li><li><a href="../guide/devices.html">Devices</a></li><li><a href="../guide/access.html">Access</a></li><li><a href="../guide/profile.html">Your profile, favourites and trash</a></li><li><a href="../guide/customizing.html">Your sidebar and top bar</a></li><li><a href="../guide/phone.html">EiN on a phone</a></li><li><a href="../guide/app-privacy.html">The EiN app's privacy policy</a></li><li><a href="../guide/webdav.html">WebDAV</a></li></ul></section>
 <section><h2>The shell and SSH</h2><ul><li><a href="../shell/terminal.html">The terminal</a></li><li><a href="../shell/bash.html">The shell language</a></li><li><a href="../shell/commands.html">Commands by task</a></li><li><a href="../shell/editor.html">The editor</a></li><li><a href="../shell/ssh-sftp.html">SSH and SFTP</a></li><li><a href="../shell/remote.html">Reaching other machines</a></li></ul></section>
 <section class="here"><h2>Administration</h2><ul><li><a href="install.html">Installing in detail</a></li><li><a href="network.html">Ports, HTTPS and remote access</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="modules.html">Modules</a></li><li><a href="accounts.html">Accounts and groups</a></li><li><a href="permissions.html" aria-current="page">Permissions in depth</a></li><li><a href="devices.html">Devices and their keys</a></li><li><a href="monitoring.html">Health and status</a></li><li><a href="processing.html">Processing and pipelines</a></li><li><a href="services-logs.html">Services and logs</a></li><li><a href="performance.html">Performance and sizing</a></li><li><a href="updating.html">Updating</a></li><li><a href="supervisor.html">The supervisor</a></li><li><a href="data.html">Your data: backup, moving and removing</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></section>
 <section><h2>Concepts</h2><ul><li><a href="../concepts/nodes.html">Nodes and node types</a></li><li><a href="../concepts/tree.html">The tree</a></li><li><a href="../concepts/links.html">Links</a></li><li><a href="../concepts/files.html">Files and storage</a></li><li><a href="../concepts/pipelines.html">Changes and pipelines</a></li><li><a href="../concepts/devices.html">Devices, endpoints and drivers</a></li></ul></section>
@@ -97,10 +97,10 @@
         </header>
         <article class="prose">
 <p>Every node in EiN has an owner, a group, mode bits and, when it needs one, an access list. This
-page is for administrators, and for anyone who wants to see what the <strong>Share</strong> dialog writes: how
+page is for administrators, and for anyone who wants to see what the <strong>Access</strong> dialog writes: how
 EiN decides who may read, change and pass through a node, what a new node starts with, and how to
 read and change it all from the terminal.</p>
-<p>The <strong>Share</strong> dialog sets all of this without numbers, and <a href="../guide/sharing.html">Sharing</a> explains
+<p>The <strong>Access</strong> dialog sets all of this without numbers, and <a href="../guide/access.html">Access</a> explains
 it for everyone in the family. Accounts and groups themselves are made on
 <a href="accounts.html">Accounts and groups</a>.</p>
 <p>The examples use albums such as <code>/archive/albums/Summer 1987</code>, which exist with the
@@ -188,7 +188,7 @@ takes write, which the group gives only while it is on, so the owner cannot undo
 off either.</p>
 <aside class="callout callout-note"><p class="callout-title">Note</p>
 <p>Write on a node is enough to change its group&#39;s and everyone else&#39;s bits and its access list. That
-is why <strong>Can edit</strong> in the <strong>Share</strong> dialog also lets someone change who a node is shared with. The
+is why <strong>Can edit</strong> in the <strong>Access</strong> dialog also lets someone change who a node is shared with. The
 owner&#39;s own bits and <a href="#the-sticky-bit">the sticky bit</a> stay the owner&#39;s, and changing the owner is
 the administrator&#39;s; see <a href="#change-the-owner-and-the-group">Change the owner and the group</a>.</p>
 </aside>
@@ -230,7 +230,7 @@ the administrator&#39;s; see <a href="#change-the-owner-and-the-group">Change th
 <td>An account showing things as a group</td>
 <td>its own</td>
 <td>as above, but only that group counts</td>
-<td>Reads only what that group alone and the account both may (<code>show-as</code>); writes nothing but a device&#39;s controls.</td>
+<td>Reads only what that group alone and the account both may (<code>show-as</code>, or <code>--session</code> for the sign-in, which only the password ends); writes nothing but a device&#39;s controls.</td>
 </tr>
 <tr>
 <td>The guest, <code>guest</code></td>
@@ -266,8 +266,8 @@ counts at once, and taking someone out of <code>sudo</code> ends their admin mod
 <code>adminGids</code>, until its member turns it on with <code>group-use</code> and their password, for one terminal or
 with <code>--session</code> for the whole sign-in; <code>user-whoami</code> names it under <code>privateGids</code> either way.
 Leaving the group, the group being made private, and turning it off reach every open page,
-terminal and connection of the sign-in at once. A member may give a node they may write to a
-private group of theirs that is off (<code>chown</code>, <code>share-set --group</code>), so hiding something needs no
+terminal, running command, download and connection of the sign-in at once. A member may give a node they may write to a
+private group of theirs that is off (<code>chown</code>, <code>access-set --group</code>), so hiding something needs no
 password. See <a href="accounts.html#private-groups">Private groups</a>.</li>
 <li><strong>Being in the <code>admin</code> group makes nobody an administrator.</strong> It is the administrator&#39;s own group,
 as root&#39;s is on Linux, and gives no write to the system&#39;s folders. To let someone act as the
@@ -292,14 +292,14 @@ the arrow means you may not list what it holds.</li>
 <strong>Other</strong> against <code>r</code>, <code>w</code> and <code>x</code>, with <strong>Owner</strong> and <strong>Group</strong> pickers. <strong>Apply</strong> saves them,
 and stays off when you may not change the node.</li>
 <li><strong>Attributes</strong> lists the node&#39;s attributes.</li>
-<li><strong>Sharing</strong> is the <strong>Share</strong> dialog&#39;s own body: owner, grants, visitors and links in words.</li>
+<li><strong>Access</strong> is the <strong>Access</strong> dialog&#39;s own body: owner, grants, visitors and links in words.</li>
 </ul>
 <h3 id="in-the-terminal">In the terminal<a class="anchor" href="#in-the-terminal" aria-label="Link to this section"></a></h3>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
 <span class="hljs-built_in">ls</span> -l <span class="hljs-string">&#x27;/archive/albums/Christmas at the cottage&#x27;</span>     <span class="hljs-comment"># mode, owner and group of what it holds</span>
 <span class="hljs-built_in">stat</span> <span class="hljs-string">&#x27;/archive/albums/Christmas at the cottage&#x27;</span>      <span class="hljs-comment"># the node itself: type, mode, owner, times</span>
 acl <span class="hljs-string">&#x27;/archive/albums/Christmas at the cottage&#x27;</span>       <span class="hljs-comment"># owner, group, bits and access list</span>
-share-info <span class="hljs-string">&#x27;/archive/albums/Christmas at the cottage&#x27;</span> <span class="hljs-comment"># the Share dialog&#x27;s view, as YAML</span></code></pre></div>
+access-info <span class="hljs-string">&#x27;/archive/albums/Christmas at the cottage&#x27;</span> <span class="hljs-comment"># the Access dialog&#x27;s view, as YAML</span></code></pre></div>
 <p>In <code>ls -l</code> a <code>+</code> after the mode, as in <code>rwxr-x---+</code>, says the node has an access list. <code>acl</code> prints
 the bits and the list in the shape <code>getfacl</code> uses:</p>
 <div class="code"><pre tabindex="0"><code># node: /archive/albums/Christmas at the cottage
@@ -312,7 +312,7 @@ group:family:rwx
 user:jon:r-x
 link:1073741825:r-x</code></pre></div>
 <p>A <code>link:</code> line is a share link&#39;s entry, by its uid; <code>share-link list &lt;path&gt;</code> says which link it is.
-<code>share-info</code> also lists the photos below a folder that keep their own sharing, its links, and, for
+<code>access-info</code> also lists the photos below a folder that have their own access, its links, and, for
 an administrator, everyone who has access and through what.</p>
 <h2 id="change-the-mode">Change the mode<a class="anchor" href="#change-the-mode" aria-label="Link to this section"></a></h2>
 <p><code>chmod</code> takes a mode as four octal digits or as symbolic clauses:</p>
@@ -406,21 +406,21 @@ acl -r -m g:family:rx <span class="hljs-string">&#x27;/archive/albums/Christmas 
 <li>An entry is <code>u:&lt;user&gt;:&lt;bits&gt;</code> or <code>g:&lt;group&gt;:&lt;bits&gt;</code> (<code>user:</code> and <code>group:</code> work too), by name or
 number. A list holds one entry per user or group: <code>-m</code> replaces an entry for the same user or
 group rather than adding a second.</li>
-<li><strong>Can view</strong> in the <strong>Share</strong> dialog is <code>rx</code> and <strong>Can edit</strong> is <code>rwx</code>.</li>
-<li><code>-b</code> leaves share links&#39; entries in place: <code>share-link</code> gives and takes those. <code>share-set --drop-links</code> removes them too.</li>
+<li><strong>Can view</strong> in the <strong>Access</strong> dialog is <code>rx</code> and <strong>Can edit</strong> is <code>rwx</code>.</li>
+<li><code>-b</code> leaves share links&#39; entries in place: <code>share-link</code> gives and takes those. <code>access-set --drop-links</code> removes them too.</li>
 <li>Each node in a recursive change edits its own list, as <code>setfacl -R</code> does, so an entry a folder
 inside already has beyond the edit stays.</li>
 </ul>
-<h2 id="set-it-all-at-once-with-share-set">Set it all at once with share-set<a class="anchor" href="#set-it-all-at-once-with-share-set" aria-label="Link to this section"></a></h2>
-<p><code>share-set</code> changes the mode, the owner, the group and the access list together, in one walk of the
-subtree, and is what the <strong>Share</strong> dialog runs when you click <strong>Save</strong>. Unlike <code>chmod -r</code>, it is
+<h2 id="set-it-all-at-once-with-access-set">Set it all at once with access-set<a class="anchor" href="#set-it-all-at-once-with-access-set" aria-label="Link to this section"></a></h2>
+<p><code>access-set</code> changes the mode, the owner, the group and the access list together, in one walk of the
+subtree, and is what the <strong>Access</strong> dialog runs when you click <strong>Save</strong>. Unlike <code>chmod -r</code>, it is
 recursive unless you say otherwise:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
-share-set <span class="hljs-string">&#x27;/archive/albums/Christmas at the cottage&#x27;</span> --mode 0750 -b -m g:family:rwx -m u:jon:rx
-share-set <span class="hljs-string">&#x27;/archive/albums/Summer 1987&#x27;</span> --group family --mode g+rx
-share-set <span class="hljs-string">&#x27;/archive/albums/Summer 1987&#x27;</span> --default-owner          <span class="hljs-comment"># the configured default owner and group</span>
-share-set <span class="hljs-string">&#x27;/archive/albums/Summer 1987/IMG_0042.jpg&#x27;</span> --reference <span class="hljs-string">&#x27;/archive/albums/Summer 1987&#x27;</span>
-share-set <span class="hljs-string">&#x27;/archive/albums/Summer 1987/IMG_0042.jpg&#x27;</span> --mode 0700 -b --drop-links --pin</code></pre></div>
+access-set <span class="hljs-string">&#x27;/archive/albums/Christmas at the cottage&#x27;</span> --mode 0750 -b -m g:family:rwx -m u:jon:rx
+access-set <span class="hljs-string">&#x27;/archive/albums/Summer 1987&#x27;</span> --group family --mode g+rx
+access-set <span class="hljs-string">&#x27;/archive/albums/Summer 1987&#x27;</span> --default-owner          <span class="hljs-comment"># the configured default owner and group</span>
+access-set <span class="hljs-string">&#x27;/archive/albums/Summer 1987/IMG_0042.jpg&#x27;</span> --reference <span class="hljs-string">&#x27;/archive/albums/Summer 1987&#x27;</span>
+access-set <span class="hljs-string">&#x27;/archive/albums/Summer 1987/IMG_0042.jpg&#x27;</span> --mode 0700 -b --drop-links --pin</code></pre></div>
 <div class="code"><pre tabindex="0"><code>updated 214, kept own access 3, skipped 0, failed 0</code></pre></div>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
@@ -447,7 +447,7 @@ share-set <span class="hljs-string">&#x27;/archive/albums/Summer 1987/IMG_0042.j
 </tr>
 <tr>
 <td><code>--reference &lt;path&gt;</code></td>
-<td>Share the node as another one is: its group, mode and access list. The owner stays.</td>
+<td>Give the node the access another one has: its group, mode and access list. The owner stays.</td>
 </tr>
 <tr>
 <td><code>-m</code>, <code>-x</code>, <code>-b</code></td>
@@ -475,28 +475,28 @@ share-set <span class="hljs-string">&#x27;/archive/albums/Summer 1987/IMG_0042.j
 </tr>
 </tbody></table>
 </div>
-<p><code>share-set</code> exits 0 when only some nodes below refused, and reports them in its counts and on
+<p><code>access-set</code> exits 0 when only some nodes below refused, and reports them in its counts and on
 standard error; it fails only when every path it was given refused. Every option is in the
-<a href="../reference/commands-core.html#share-set">reference</a>.</p>
-<h3 id="keep-one-photos-own-sharing">Keep one photo&#39;s own sharing<a class="anchor" href="#keep-one-photos-own-sharing" aria-label="Link to this section"></a></h3>
+<a href="../reference/commands-core.html#access-set">reference</a>.</p>
+<h3 id="give-one-photo-its-own-access">Give one photo its own access<a class="anchor" href="#give-one-photo-its-own-access" aria-label="Link to this section"></a></h3>
 <p>A pinned node keeps its access when a change comes from further up. A recursive change always
 writes the node it was aimed at, but passes over a pinned node and everything below it. With the
-Archive, this is what <strong>Share</strong> in an album&#39;s selection bar does when you give chosen photos sharing of their own, and how
+Archive, this is what <strong>Access</strong> in an album&#39;s selection bar does when you give chosen photos access of their own, and how
 one photo stays private in a shared album; see
-<a href="../guide/sharing.html#keep-some-photos-private-in-a-shared-album">Keep some photos private in a shared album</a>.</p>
+<a href="../guide/access.html#keep-some-photos-private-in-a-shared-album">Keep some photos private in a shared album</a>.</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
-share-set <span class="hljs-string">&#x27;/archive/albums/Summer 1987/IMG_0042.jpg&#x27;</span> --pin
-share-set <span class="hljs-string">&#x27;/archive/albums/Summer 1987/IMG_0042.jpg&#x27;</span> --reference <span class="hljs-string">&#x27;/archive/albums/Summer 1987&#x27;</span> --unpin
-share-set <span class="hljs-string">&#x27;/archive/albums/Summer 1987&#x27;</span> --pinned-below --reference <span class="hljs-string">&#x27;/archive/albums/Summer 1987&#x27;</span> --unpin</code></pre></div>
-<p>The pin is written on that node only. <code>share-info</code> on the album lists the pinned nodes below it,
+access-set <span class="hljs-string">&#x27;/archive/albums/Summer 1987/IMG_0042.jpg&#x27;</span> --pin
+access-set <span class="hljs-string">&#x27;/archive/albums/Summer 1987/IMG_0042.jpg&#x27;</span> --reference <span class="hljs-string">&#x27;/archive/albums/Summer 1987&#x27;</span> --unpin
+access-set <span class="hljs-string">&#x27;/archive/albums/Summer 1987&#x27;</span> --pinned-below --reference <span class="hljs-string">&#x27;/archive/albums/Summer 1987&#x27;</span> --unpin</code></pre></div>
+<p>The pin is written on that node only. <code>access-info</code> on the album lists the pinned nodes below it,
 and a share link made on the album does not open them. The last line shares every pinned node in
-the album as the album is, which is what <strong>Share all like the album</strong> in the <strong>Share</strong> dialog runs.</p>
+the album as the album is, which is what <strong>All with the album&#39;s access</strong> in the <strong>Access</strong> dialog runs.</p>
 <h2 id="what-a-recursive-change-does">What a recursive change does<a class="anchor" href="#what-a-recursive-change-does" aria-label="Link to this section"></a></h2>
-<p><code>chmod -r</code>, <code>chown -r</code>, <code>acl -r</code> and <code>share-set</code> walk the subtree the same way:</p>
+<p><code>chmod -r</code>, <code>chown -r</code>, <code>acl -r</code> and <code>access-set</code> walk the subtree the same way:</p>
 <ul>
 <li><strong>It reads the whole subtree first and writes the folder you named last.</strong> A change can take away
 the access the walk needs to get through, so nothing is written until everything has been
-found, and the folder&#39;s own access, which <code>share-info</code> reports, is never ahead of what is below
+found, and the folder&#39;s own access, which <code>access-info</code> reports, is never ahead of what is below
 it.</li>
 <li><strong>Pinned nodes and everything below them are passed over</strong>, and counted as &quot;kept own access&quot;.</li>
 <li><strong>Softlinks are changed as links</strong>, never followed to their targets, so a link in an album to a
@@ -549,11 +549,11 @@ destination: the copy takes the destination&#39;s group and keeps its source&#39
 where the new parent gives none and less everyone else&#39;s write.</p>
 <h3 id="the-default-sharing">The default sharing<a class="anchor" href="#the-default-sharing" aria-label="Link to this section"></a></h3>
 <p>The <strong>default sharing</strong> is an owner, a group and a mode for what is created as shared, which an
-administrator sets under <strong>Settings → Permissions</strong>, on the <strong>Sharing</strong> card. <strong>Default</strong> in the
-<strong>Share</strong> dialog and <code>share-set --default-owner</code> apply it to a node. With the Archive installed, a
+administrator sets under <strong>Settings → Permissions</strong>, on the <strong>Access</strong> card. <strong>Default</strong> in the
+<strong>Access</strong> dialog and <code>access-set --default-owner</code> apply it to a node. With the Archive installed, a
 new album, made in the Web UI or with <code>album create</code>, and what staging publishes start with
 it.</p>
-<figure class="shot"><a href="../../assets/shots/settings-permissions@2x.webp"><img src="../../assets/shots/settings-permissions.webp" srcset="../../assets/shots/settings-permissions.webp 1x, ../../assets/shots/settings-permissions@2x.webp 2x" alt="The Permissions tab of Settings: the New users card with Users (users) chosen under Groups, the Visitors card with Visitors may browse on, the Sharing card saying &quot;Shared with Users: the owner can change it, members can see it, anyone else can't see it&quot;, with Owner empty (the person who creates it), Group Users and Permissions Owner Edit, Group &quot;users&quot; View, Everyone else None, as 0750" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>The Sharing card sets what every new album starts with, and says in a sentence what that comes to.</figcaption></figure>
+<figure class="shot"><a href="../../assets/shots/settings-permissions@2x.webp"><img src="../../assets/shots/settings-permissions.webp" srcset="../../assets/shots/settings-permissions.webp 1x, ../../assets/shots/settings-permissions@2x.webp 2x" alt="The Permissions tab of Settings: the New users card with Users (users) chosen under Groups, the Visitors card with Visitors may browse on, the Access card saying &quot;Shared with Users: the owner can change it, members can see it, anyone else can't see it&quot;, with Owner empty (the person who creates it), Group Users and Permissions Owner Edit, Group &quot;users&quot; View, Everyone else None, as 0750" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>The Sharing card sets what every new album starts with, and says in a sentence what that comes to.</figcaption></figure>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -563,17 +563,17 @@ it.</p>
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="../reference/settings.html#cfg_default_share_owner"><code>CFG_DEFAULT_SHARE_OWNER</code></a></td>
+<td><a href="../reference/settings.html#cfg_default_access_owner"><code>CFG_DEFAULT_ACCESS_OWNER</code></a></td>
 <td><strong>Owner</strong></td>
 <td>empty: whoever creates it</td>
 </tr>
 <tr>
-<td><a href="../reference/settings.html#cfg_default_share_group"><code>CFG_DEFAULT_SHARE_GROUP</code></a></td>
+<td><a href="../reference/settings.html#cfg_default_access_group"><code>CFG_DEFAULT_ACCESS_GROUP</code></a></td>
 <td><strong>Group</strong></td>
 <td><code>users</code></td>
 </tr>
 <tr>
-<td><a href="../reference/settings.html#cfg_default_share_mode"><code>CFG_DEFAULT_SHARE_MODE</code></a></td>
+<td><a href="../reference/settings.html#cfg_default_access_mode"><code>CFG_DEFAULT_ACCESS_MODE</code></a></td>
 <td><strong>Permissions</strong>: <strong>None</strong>, <strong>View</strong> or <strong>Edit</strong> for owner, group and everyone else</td>
 <td><code>0750</code></td>
 </tr>
@@ -582,13 +582,13 @@ it.</p>
 <p>With the defaults, a new album is therefore owned by its creator, seen by everyone with an
 account and changed only by its owner. Each person narrows or widens that for what they create with
 <strong>How widely what you create is shared</strong> on their profile
-(<a href="../reference/settings.html#cfg_user_default_share"><code>CFG_USER_DEFAULT_SHARE</code></a>); see
+(<a href="../reference/settings.html#cfg_user_default_access"><code>CFG_USER_DEFAULT_ACCESS</code></a>); see
 <a href="../guide/profile.html#how-widely-what-you-create-is-shared">Your profile</a>. With the defaults,
-<strong>Default</strong> in the <strong>Share</strong> dialog lets everyone with an account see a node.</p>
+<strong>Default</strong> in the <strong>Access</strong> dialog lets everyone with an account see a node.</p>
 <p>The same settings in the terminal, in the octal form:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal, as the administrator</span>
-config <span class="hljs-built_in">set</span> CFG_DEFAULT_SHARE_GROUP family
-config <span class="hljs-built_in">set</span> CFG_DEFAULT_SHARE_MODE 0750</code></pre></div>
+config <span class="hljs-built_in">set</span> CFG_DEFAULT_ACCESS_GROUP family
+config <span class="hljs-built_in">set</span> CFG_DEFAULT_ACCESS_MODE 0750</code></pre></div>
 <p><a href="configuration.html">Configuration</a> explains where settings are kept.</p>
 <h2 id="a-folder-governs-what-is-under-it">A folder governs what is under it<a class="anchor" href="#a-folder-governs-what-is-under-it" aria-label="Link to this section"></a></h2>
 <p>Reaching a node by its path takes execute on every folder along the way, from <code>/</code> down. EiN applies
@@ -602,6 +602,15 @@ out of everyone else&#39;s search and map, whatever their own modes say.</p>
 an open folder makes it visible there even when its other path is closed.</li>
 <li><strong>A softlink is not a path.</strong> It points somewhere; whoever follows it still needs the access along
 the target&#39;s own path.</li>
+<li><strong>A softlink to private media is as private as it.</strong> A link is made at <code>0777</code>, anyone&#39;s to list,
+but its name and target say what it points at. When a node on the way to its target is private
+media (<code>0070</code>, its owner without bits), the link takes that node&#39;s group, mode and access list, so
+listing and counting a tag, an album or a folder leaves it out for everyone that node hides from.
+<code>chmod</code>, <code>chown</code>, <code>acl</code> and <code>access-set</code> give the links their access as they change a node; <code>ln -s</code>,
+<code>label add</code>, <code>star</code> and a cover give a new link its access as they make it. A relative link is
+judged by where it leads. Once nothing on the way is private, the link is back at <code>0777</code>. A
+recursive change from above passes such a link over, as it does a pinned node, and whoever may
+write its folder still removes or moves it with the folder: it holds none of the media.</li>
 <li><strong>What is in someone&#39;s trash is never offered by a search</strong>, to anyone, the administrator
 included, though counts may still include it until the trash is emptied.</li>
 </ul>
@@ -717,8 +726,8 @@ those on every start, whatever they were changed to.</p>
 </tbody></table>
 </div>
 <p>Content reaches every account through the <code>users</code> group, and visitors who are not signed in through
-an access-list entry for the <code>guest</code> group, <code>g:guest:rx</code>, which the <strong>Share</strong> dialog shows as
-<strong>Visitors who are not signed in</strong>. When you open the <strong>Share</strong> dialog on something whose
+an access-list entry for the <code>guest</code> group, <code>g:guest:rx</code>, which the <strong>Access</strong> dialog shows as
+<strong>Visitors who are not signed in</strong>. When you open the <strong>Access</strong> dialog on something whose
 everyone-else bits still read it, the dialog shows them as <strong>Everyone with an account</strong>, and
 <strong>Save</strong> moves them there and clears the bits.</p>
 <p>To clear what older content still gives everyone else:</p>
@@ -746,7 +755,7 @@ may not change such a folder cannot make the link. Whoever opens the link reads 
 writes, and loses the access when the link expires. Turning a link off takes its entry off every
 node, wherever the node has moved since. Someone already signed in who opens a link stays themselves.
 Every opening is recorded, with the address it came from, on the Status page&#39;s
-<a href="monitoring.html#the-activity-tab">Activity tab</a>. How to make and send one is on <a href="../guide/sharing.html#share-an-album-with-a-link">Sharing</a>.</p>
+<a href="monitoring.html#the-activity-tab">Activity tab</a>. How to make and send one is on <a href="../guide/access.html#share-an-album-with-a-link">Access</a>.</p>
 <p>Two things a link can be made with, for something other than an album:</p>
 <ul>
 <li><code>--page &lt;route&gt;</code>: the page it opens, in place of the one the node&#39;s type or folder has. A game&#39;s
@@ -804,8 +813,8 @@ takes <code>w</code> on the node itself. Check with <code>acl</code> on the node
 <p><strong>Someone added to a group still cannot see what is shared with it.</strong> Groups are read at sign-in. Ask them to
 sign out and in again.</p>
 <p><strong>A folder&#39;s mode changed but a file inside did not.</strong> The file is pinned, or you may not write
-it. The counts after <code>share-set</code> (<code>kept own access</code>, <code>failed</code>) and the lines on standard error say
-which. <code>share-info</code> on the folder lists the pinned nodes; <code>share-set &lt;path&gt; --unpin</code> lets changes
+it. The counts after <code>access-set</code> (<code>kept own access</code>, <code>failed</code>) and the lines on standard error say
+which. <code>access-info</code> on the folder lists the pinned nodes; <code>access-set &lt;path&gt; --unpin</code> lets changes
 reach a node again.</p>
 <p><strong>A file is open to someone but they cannot find it in search, or on the Archive&#39;s map.</strong> A folder
 on every path to it is closed to them. Give them pass-through on that folder, or link the file into a
@@ -814,29 +823,29 @@ folder they can reach.</p>
 An administrator can make the change, or add you to the group.</p>
 <p><strong>The owner of a photo cannot see it, nor change it back.</strong> It is at <code>0070</code> in a private group
 they have off. They turn it on with <code>group-use &lt;group&gt;</code>; see
-<a href="../guide/sharing.html#hide-something-from-your-own-sign-in">Hide something from your own sign-in</a>.</p>
+<a href="../guide/access.html#hide-something-from-your-own-sign-in">Hide something from your own sign-in</a>.</p>
 <p><strong><code>rm -r</code>, the trash or <code>mv</code> says <code>&#39;…&#39; holds private media you cannot see</code>.</strong> Something inside is
 at <code>0070</code> in a private group you are not in or have off, and nobody removes or moves that unseen,
 its owner included. Turn the group on first, or ask someone in it. A delete of a folder is checked
 whole before anything goes, so a folder holding something you may not remove, or a folder you may
 not change, is refused with nothing removed, rather than emptied part of the way.</p>
-<p><strong><code>share-info</code> says <code>sign in to see who has access</code>.</strong> You have not signed in, or you came in through
+<p><strong><code>access-info</code> says <code>sign in to see who has access</code>.</strong> You have not signed in, or you came in through
 a share link. Who has access
 names people and groups, so it is shown only to someone signed in.</p>
 <p><strong>A visitor sees the sign-in page instead of what was shared with visitors.</strong> <strong>Visitors may browse</strong> is off. Turn
-it on under <strong>Settings → Permissions</strong>, or send them a <a href="../guide/sharing.html#share-an-album-with-a-link">share link</a>,
+it on under <strong>Settings → Permissions</strong>, or send them a <a href="../guide/access.html#share-an-album-with-a-link">share link</a>,
 which works either way.</p>
 <h2 id="related-pages">Related pages<a class="anchor" href="#related-pages" aria-label="Link to this section"></a></h2>
 <ul>
-<li><a href="../guide/sharing.html">Sharing</a>: the <strong>Share</strong> dialog, the visibility chip and share links.</li>
+<li><a href="../guide/access.html">Access</a>: the <strong>Access</strong> dialog, the visibility chip and share links.</li>
 <li><a href="accounts.html">Accounts and groups</a>: making accounts and groups, membership, <code>sudo</code>.</li>
 <li><a href="configuration.html">Configuration</a>: where the default sharing and other settings are kept.</li>
 <li><a href="../concepts/tree.html">The tree</a> and <a href="../concepts/links.html">Links</a>: where nodes live, and hard and
 soft links.</li>
 <li><a href="../reference/commands-core.html">Core commands</a>: every option of
 <a href="../reference/commands-core.html#chmod"><code>chmod</code></a>, <a href="../reference/commands-core.html#chown"><code>chown</code></a>,
-<a href="../reference/commands-core.html#acl"><code>acl</code></a>, <a href="../reference/commands-core.html#share-set"><code>share-set</code></a>,
-<a href="../reference/commands-core.html#share-info"><code>share-info</code></a> and
+<a href="../reference/commands-core.html#acl"><code>acl</code></a>, <a href="../reference/commands-core.html#access-set"><code>access-set</code></a>,
+<a href="../reference/commands-core.html#access-info"><code>access-info</code></a> and
 <a href="../reference/commands-core.html#reach-check"><code>reach-check</code></a>.</li>
 </ul>
 
@@ -846,7 +855,7 @@ soft links.</li>
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/admin/permissions.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#the-four-parts-of-a-nodes-access">The four parts of a node's access</a></li><li class="nested"><a href="#how-ein-decides">How EiN decides</a></li><li><a href="#who-you-are-to-ein">Who you are to EiN</a></li><li><a href="#see-a-nodes-permissions">See a node's permissions</a></li><li class="nested"><a href="#in-the-web-ui">In the Web UI</a></li><li class="nested"><a href="#in-the-terminal">In the terminal</a></li><li><a href="#change-the-mode">Change the mode</a></li><li class="nested"><a href="#the-sticky-bit">The sticky bit</a></li><li><a href="#change-the-owner-and-the-group">Change the owner and the group</a></li><li><a href="#grant-more-people-with-an-access-list">Grant more people with an access list</a></li><li><a href="#set-it-all-at-once-with-share-set">Set it all at once with share-set</a></li><li class="nested"><a href="#keep-one-photos-own-sharing">Keep one photo's own sharing</a></li><li><a href="#what-a-recursive-change-does">What a recursive change does</a></li><li><a href="#what-a-new-node-starts-with">What a new node starts with</a></li><li class="nested"><a href="#the-default-sharing">The default sharing</a></li><li><a href="#a-folder-governs-what-is-under-it">A folder governs what is under it</a></li><li><a href="#the-other-bits-are-the-systems">The other bits are the system's</a></li><li><a href="#visitors-and-share-links">Visitors and share links</a></li><li><a href="#administrators">Administrators</a></li><li><a href="#over-ssh-sftp-and-the-web">Over SSH, SFTP and the web</a></li><li><a href="#when-something-goes-differently">When something goes differently</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#the-four-parts-of-a-nodes-access">The four parts of a node's access</a></li><li class="nested"><a href="#how-ein-decides">How EiN decides</a></li><li><a href="#who-you-are-to-ein">Who you are to EiN</a></li><li><a href="#see-a-nodes-permissions">See a node's permissions</a></li><li class="nested"><a href="#in-the-web-ui">In the Web UI</a></li><li class="nested"><a href="#in-the-terminal">In the terminal</a></li><li><a href="#change-the-mode">Change the mode</a></li><li class="nested"><a href="#the-sticky-bit">The sticky bit</a></li><li><a href="#change-the-owner-and-the-group">Change the owner and the group</a></li><li><a href="#grant-more-people-with-an-access-list">Grant more people with an access list</a></li><li><a href="#set-it-all-at-once-with-access-set">Set it all at once with access-set</a></li><li class="nested"><a href="#give-one-photo-its-own-access">Give one photo its own access</a></li><li><a href="#what-a-recursive-change-does">What a recursive change does</a></li><li><a href="#what-a-new-node-starts-with">What a new node starts with</a></li><li class="nested"><a href="#the-default-sharing">The default sharing</a></li><li><a href="#a-folder-governs-what-is-under-it">A folder governs what is under it</a></li><li><a href="#the-other-bits-are-the-systems">The other bits are the system's</a></li><li><a href="#visitors-and-share-links">Visitors and share links</a></li><li><a href="#administrators">Administrators</a></li><li><a href="#over-ssh-sftp-and-the-web">Over SSH, SFTP and the web</a></li><li><a href="#when-something-goes-differently">When something goes differently</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
     </div>
   </body>
 </html>

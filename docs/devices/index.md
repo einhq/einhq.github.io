@@ -776,11 +776,15 @@ private media is refused, as in `/archive/albums/Summer-2025/IMG_0042.jpg: priva
 played or shown on a device`, and a page shows what it shows with them off. Something made private
 while it plays is let go of at the next look at the device.
 
+`show` keeps no history, as the paths written to it name media that may be made private later: its
+history holds only the line it is on, and what was last written to it is kept while the speaker or
+screen plays or shows something, or for a minute after it was written.
+
 A list written as one of your groups sees things gives the speaker or screen only what that group
 may see, its pages included: from the terminal with `show-as family 'find … | sort >
 /dev/living-room-tv/show'`, and over HTTP with `as=` added to the address, as in a `POST` to
 `/file/dev/living-room-tv/show?as=family`. The `show` is written as you, and the group need not
-reach the device. See [Show pictures only as a group sees them](../guide/sharing.md#show-pictures-only-as-a-group-sees-them).
+reach the device. See [Show pictures only as a group sees them](../guide/access.md#show-pictures-only-as-a-group-sees-them).
 
 A TV that has both Cast and a DLNA renderer is one device. EiN plays on it over Cast, and over its
 renderer when Cast does not answer, and then asks and tells it over the one it played on until the
@@ -806,10 +810,10 @@ cannot be chosen until it answers again. Choose one to give it what is open, and
 of the screen says what it answered, such as **Kitchen speaker: playing evening-song**, or why it
 refused. The square beside each stops what it plays. **Show as**, above the list, gives them only
 what one of your groups may see, such as **Family**, and is kept in the browser for the next time:
-see [Show pictures only as a group sees them](../guide/sharing.md#show-pictures-only-as-a-group-sees-them).
+see [Show pictures only as a group sees them](../guide/access.md#show-pictures-only-as-a-group-sees-them).
 
 A TV where your phone is, which EiN does not reach itself, has a button of its own, the cast icon
-**Show on a screen near you**, beside **Share** and **Edit**, and in the viewer under the picture
+**Show on a screen near you**, beside **Access** and **Edit**, and in the viewer under the picture
 or, on a phone, in its top right corner ([On a TV where your phone is](../dashboard/screens.md#on-a-tv-where-your-phone-is)).
 
 `player` and `playing` say what it plays, `pause`, `play` and `stop` act on it, and a number of
@@ -955,18 +959,18 @@ devices-snmp 192.0.2.40            # what a NAS answers over SNMP
 The module's settings are in the **Devices** group of **Settings → System**, and each restarts
 `devices-bridge` when saved:
 
-| Setting                        | On the Settings page                 | Default                           | What it does                                                                                                                                                                                                  |
-| ------------------------------ | ------------------------------------ | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `CFG_DEVICES_MQTT_URL`         | **MQTT broker**                      | empty; `--devices` sets it        | The broker, as `mqtt://host:1883` or `mqtts://host:8883`. Empty, only the devices EiN asks over the network are read                                                                                          |
-| `CFG_DEVICES_MQTT_USER`        | **MQTT user**                        | empty; `--devices` sets `ein`     | The account EiN signs in to the broker with. Empty, it signs in without one                                                                                                                                   |
-| `CFG_DEVICES_MQTT_KEY`         | **MQTT password**                    | none; `--devices` sets it         | That account's password, a key nobody can read back                                                                                                                                                           |
-| `CFG_DEVICES_STREAMS_URL`      | **Restreamer**                       | empty; `--devices` sets it        | The restreamer cameras are given to, go2rtc's API as `http://host:1984`. Empty, a camera has no live view, and its picture is asked of the camera itself                                                      |
-| `CFG_DEVICES_STREAMS_KEY`      | **Restreamer password**              | none; `--devices` sets it         | The password of the restreamer's account `ein`, a key nobody can read back                                                                                                                                    |
-| `CFG_DEVICES_STREAMS_RTSP`     | **Restreamer for the media service** | empty; `--devices` sets it        | The restreamer's RTSP as the media service reaches it, `rtsp://host:8554`. Empty, no camera is watched for faces                                                                                              |
-| `CFG_DEVICES_SOURCES`          | **Device sources**                   | `ha-discovery shelly shelly-gen1` | Which drivers the bridge runs, separated by spaces: `ha-discovery` for ESPHome and whatever announces itself as it does, `shelly` for Shelly's second generation and later, and `shelly-gen1` for the first   |
-| `CFG_DEVICES_DISCOVERY_PREFIX` | **Discovery prefix**                 | `homeassistant`                   | The topic `ha-discovery` devices announce themselves under                                                                                                                                                    |
-| `CFG_DEVICES_HISTORY`          | **Reading history**                  | `365 day`                         | How long an endpoint's values are kept: `30 day`, `90 day`, `365 day` or `forever`. It applies to endpoints found from then on; one found before keeps its own, which `attrs` on the endpoint changes (below) |
-| `CFG_DEVICES_MIN_INTERVAL`     | **Seconds between readings**         | `10`                              | The shortest time between two kept readings of one number, given to endpoints found from then on as their `minInterval`, which may be changed on each                                                         |
+| Setting                        | On the Settings page                 | Default                           | What it does                                                                                                                                                                                                                                                        |
+| ------------------------------ | ------------------------------------ | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CFG_DEVICES_MQTT_URL`         | **MQTT broker**                      | empty; `--devices` sets it        | The broker, as `mqtt://host:1883` or `mqtts://host:8883`. Empty, only the devices EiN asks over the network are read                                                                                                                                                |
+| `CFG_DEVICES_MQTT_USER`        | **MQTT user**                        | empty; `--devices` sets `ein`     | The account EiN signs in to the broker with. Empty, it signs in without one                                                                                                                                                                                         |
+| `CFG_DEVICES_MQTT_KEY`         | **MQTT password**                    | none; `--devices` sets it         | That account's password, a key nobody can read back                                                                                                                                                                                                                 |
+| `CFG_DEVICES_STREAMS_URL`      | **Restreamer**                       | empty; `--devices` sets it        | The restreamer cameras are given to, go2rtc's API as `http://host:1984`. Empty, a camera has no live view, and its picture is asked of the camera itself                                                                                                            |
+| `CFG_DEVICES_STREAMS_KEY`      | **Restreamer password**              | none; `--devices` sets it         | The password of the restreamer's account `ein`, a key nobody can read back                                                                                                                                                                                          |
+| `CFG_DEVICES_STREAMS_RTSP`     | **Restreamer for the media service** | empty; `--devices` sets it        | The restreamer's RTSP as the media service reaches it, `rtsp://host:8554`. Empty, no camera is watched for faces                                                                                                                                                    |
+| `CFG_DEVICES_SOURCES`          | **Device sources**                   | `ha-discovery shelly shelly-gen1` | Which drivers the bridge runs, separated by spaces: `ha-discovery` for ESPHome and whatever announces itself as it does, `shelly` for Shelly's second generation and later, and `shelly-gen1` for the first                                                         |
+| `CFG_DEVICES_DISCOVERY_PREFIX` | **Discovery prefix**                 | `homeassistant`                   | The topic `ha-discovery` devices announce themselves under                                                                                                                                                                                                          |
+| `CFG_DEVICES_HISTORY`          | **Reading history**                  | `365 day`                         | How long an endpoint's values are kept: `30 day`, `90 day`, `365 day` or `forever`. It applies to endpoints found from then on; one found before keeps its own, which `attrs` on the endpoint changes (below). A speaker's or screen's `show` keeps only its latest |
+| `CFG_DEVICES_MIN_INTERVAL`     | **Seconds between readings**         | `10`                              | The shortest time between two kept readings of one number, given to endpoints found from then on as their `minInterval`, which may be changed on each                                                                                                               |
 
 An endpoint found before keeps its retention, and each endpoint can take its own interval, which
 counts within a minute:

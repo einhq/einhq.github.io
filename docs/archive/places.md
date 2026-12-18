@@ -240,11 +240,11 @@ weather-forecast --lat=48.85 --lng=-3.01
 ## A location's page
 
 The header shows the location's name and address, the people who live there, and its labels. If
-you may change the location, it also has **Share**, **Edit** and a ⋮ menu with **Add event** and
-**Move to trash**. On a phone all of these are in the ⋮ menu. Sharing a location works as for
-anything else; see [Sharing](../guide/sharing.md).
+you may change the location, it also has **Access**, **Edit** and a ⋮ menu with **Add event** and
+**Move to trash**. On a phone all of these are in the ⋮ menu. Access to a location works as for
+anything else; see [Access](../guide/access.md).
 
-![The location page of The cottage at Malpas: its map across the header, Freya Wrenfield under the name, Share and Edit at the top right, and the tabs Info, Map and Media; on the Info tab its timeline of Arthur, Peggy and Freya Wrenfield moving in and out from 1999 to 2021 on the left, and on the right Place with the position 50.24400, -5.02700, "Set by hand" and "Circle, radius 300 m", and Residents listing Freya Wrenfield since 2021 as current, Arthur Wrenfield 1999 – 2014 and Peggy Wrenfield 1999 – 2021](../../assets/shots/place.webp "The Info tab puts who lived here, and when, beside where the place lies and the shape that decides which pictures belong to it.")
+![The location page of The cottage at Malpas: its map across the header, Freya Wrenfield under the name, Access and Edit at the top right, and the tabs Info, Map and Media; on the Info tab its timeline of Arthur, Peggy and Freya Wrenfield moving in and out from 1999 to 2021 on the left, and on the right Place with the position 50.24400, -5.02700, "Set by hand" and "Circle, radius 300 m", and Residents listing Freya Wrenfield since 2021 as current, Arthur Wrenfield 1999 – 2014 and Peggy Wrenfield 1999 – 2021](../../assets/shots/place.webp "The Info tab puts who lived here, and when, beside where the place lies and the shape that decides which pictures belong to it.")
 
 | Tab       | What it shows                                                                                                            |
 | --------- | ------------------------------------------------------------------------------------------------------------------------ |
@@ -658,8 +658,8 @@ link one picture to a location by hand is in [Dates and places of pictures](date
 - **The page shows the old position after you changed the address.** The lookup runs in the
   background. Reload the page after a few seconds. A location set by hand does not move for an
   address.
-- **Edit, Share and the ⋮ menu are missing.** You may not change this location. Ask whoever owns it
-  to share it with you; see [Sharing](../guide/sharing.md).
+- **Edit, Access and the ⋮ menu are missing.** You may not change this location. Ask whoever owns it
+  to share it with you; see [Access](../guide/access.md).
 - **The map is grey, with thumbnails and pins but no streets.** Your browser cannot reach the tile
   servers: you are offline, or a network filter blocks `tile.openstreetmap.org` or
   `server.arcgisonline.com`.

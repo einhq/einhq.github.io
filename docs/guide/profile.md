@@ -130,11 +130,11 @@ the default. If a save fails, the reason shows in a red box under the setting.
 | Maps       | **Map layers**                           | empty     | What the Map page draws for you; the Map page sets it. Empty is the layers that start on.                                                                                                                                                                                       |
 | Playback   | **Seconds per slide**                    | `3`       | How long each photo is shown in a slideshow.                                                                                                                                                                                                                                    |
 | Playback   | **Ken Burns effect**                     | **On**    | Slowly pan and zoom each photo during a slideshow.                                                                                                                                                                                                                              |
-| Sharing    | **How widely what you create is shared** | `default` | Where an album you create starts out; see below.                                                                                                                                                                                                                                |
+| Access     | **How widely what you create is shared** | `default` | Where an album you create starts out; see below.                                                                                                                                                                                                                                |
 | Shell      | **Shell history length**                 | `1000`    | How many commands the terminal remembers between sessions, in `~/.bash_history`.                                                                                                                                                                                                |
 | Todo       | **Todo widget**                          | **Off**   | A button floating over every page, which you can drag anywhere, counting and listing the todos about what is on screen; see [The todo widget](../todo/index.md#the-todo-widget).                                                                                                |
 
-EiN itself gives the settings under Appearance, Language, Maps, Sharing and Shell. The two under Playback come with
+EiN itself gives the settings under Access, Appearance, Language, Maps and Shell. The two under Playback come with
 the archive module, and only an EiN with the archive has them; the one under Todo comes with the
 todo module. [Viewing photos, videos and recordings](../archive/viewer.md) shows a slideshow, and [the settings reference](../reference/settings.md)
 lists each with its key, such as
@@ -216,7 +216,7 @@ export CFG_USER_MAP_STYLE='ui.dark-map'
 
 This preference decides how an album you create starts out: one made with **Create → Album**, with
 **New album “…”** in **Add to an album**, or with **Create album** in staging. It does not change albums
-that exist already; to change who sees one of those, use its **Share** button. Albums come with the
+that exist already; to change who sees one of those, use its **Access** button. Albums come with the
 Archive; without it, nothing you create follows this preference.
 
 | Choice     | A new album starts out                                                                                                                                              |
@@ -228,8 +228,8 @@ Archive; without it, nothing you create follows this preference.
 
 None of them shows an album to visitors who are not signed in, unless you keep `default` and the
 administrator's default sharing lets everyone else view; otherwise you grant that yourself in the
-**Share** dialog. An administrator can see every album, whatever you choose.
-[Sharing](sharing.md) explains the default sharing and the **Share** dialog.
+**Access** dialog. An administrator can see every album, whatever you choose.
+[Access](access.md) explains the default sharing and the **Access** dialog.
 
 ### When a change takes effect
 
@@ -279,7 +279,7 @@ CFG_USER_HEADER_COVER	split
 CFG_USER_TIME_LOCALE	
 CFG_USER_KEN_BURNS	true
 CFG_USER_SLIDESHOW_SECONDS	5 (user)
-CFG_USER_DEFAULT_SHARE	default
+CFG_USER_DEFAULT_ACCESS	default
 HISTSIZE	1000
 ```
 
@@ -540,7 +540,7 @@ Starred /archive/albums/Sailing in the archipelago/IMG_0412.jpg
 ## Related pages
 
 - [Finding your way around](interface.md): the account menu, signing in and out, and admin mode.
-- [Sharing](sharing.md): who sees what you create, the **Share** dialog and share links.
+- [Access](access.md): who sees what you create, the **Access** dialog and share links.
 - [Viewing photos, videos and recordings](../archive/viewer.md): the heart and slideshows in the viewer.
 - [Albums](../archive/albums.md): **Delete** and **Remove**, and moving an album to the trash.
 - [Configuration](../admin/configuration.md): how settings work for the whole installation.

@@ -67,7 +67,7 @@
         <nav class="docs-nav" aria-label="Pages">
 <ul class="top"><li><a href="../index.html">Welcome</a></li></ul>
 <p class="docs-part">Core</p><section><h2>Getting started</h2><ul><li><a href="../start/how-ein-works.html">How EiN works</a></li><li><a href="../start/demo.html">Try the demo</a></li><li><a href="../start/install.html">Install EiN</a></li><li><a href="../start/first-steps.html">First steps</a></li></ul></section>
-<section class="here"><h2>Using EiN</h2><ul><li><a href="interface.html" aria-current="page">Finding your way around</a></li><li><a href="search.html">Search and the finder</a></li><li><a href="home.html">Home and statistics</a></li><li><a href="devices.html">Devices</a></li><li><a href="sharing.html">Sharing</a></li><li><a href="profile.html">Your profile, favourites and trash</a></li><li><a href="customizing.html">Your sidebar and top bar</a></li><li><a href="phone.html">EiN on a phone</a></li><li><a href="app-privacy.html">The EiN app's privacy policy</a></li><li><a href="webdav.html">WebDAV</a></li></ul></section>
+<section class="here"><h2>Using EiN</h2><ul><li><a href="interface.html" aria-current="page">Finding your way around</a></li><li><a href="search.html">Search and the finder</a></li><li><a href="home.html">Home and statistics</a></li><li><a href="devices.html">Devices</a></li><li><a href="access.html">Access</a></li><li><a href="profile.html">Your profile, favourites and trash</a></li><li><a href="customizing.html">Your sidebar and top bar</a></li><li><a href="phone.html">EiN on a phone</a></li><li><a href="app-privacy.html">The EiN app's privacy policy</a></li><li><a href="webdav.html">WebDAV</a></li></ul></section>
 <section><h2>The shell and SSH</h2><ul><li><a href="../shell/terminal.html">The terminal</a></li><li><a href="../shell/bash.html">The shell language</a></li><li><a href="../shell/commands.html">Commands by task</a></li><li><a href="../shell/editor.html">The editor</a></li><li><a href="../shell/ssh-sftp.html">SSH and SFTP</a></li><li><a href="../shell/remote.html">Reaching other machines</a></li></ul></section>
 <section><h2>Administration</h2><ul><li><a href="../admin/install.html">Installing in detail</a></li><li><a href="../admin/network.html">Ports, HTTPS and remote access</a></li><li><a href="../admin/configuration.html">Configuration</a></li><li><a href="../admin/modules.html">Modules</a></li><li><a href="../admin/accounts.html">Accounts and groups</a></li><li><a href="../admin/permissions.html">Permissions in depth</a></li><li><a href="../admin/devices.html">Devices and their keys</a></li><li><a href="../admin/monitoring.html">Health and status</a></li><li><a href="../admin/processing.html">Processing and pipelines</a></li><li><a href="../admin/services-logs.html">Services and logs</a></li><li><a href="../admin/performance.html">Performance and sizing</a></li><li><a href="../admin/updating.html">Updating</a></li><li><a href="../admin/supervisor.html">The supervisor</a></li><li><a href="../admin/data.html">Your data: backup, moving and removing</a></li><li><a href="../admin/troubleshooting.html">Troubleshooting</a></li></ul></section>
 <section><h2>Concepts</h2><ul><li><a href="../concepts/nodes.html">Nodes and node types</a></li><li><a href="../concepts/tree.html">The tree</a></li><li><a href="../concepts/links.html">Links</a></li><li><a href="../concepts/files.html">Files and storage</a></li><li><a href="../concepts/pipelines.html">Changes and pipelines</a></li><li><a href="../concepts/devices.html">Devices, endpoints and drivers</a></li></ul></section>
@@ -195,7 +195,7 @@ or a form that creates something, sends you to sign in, and back to that page af
 <p>Someone can also send you a share link, an address with <code>/s/</code> in it. It opens what was shared
 without an account, even where visitors may not browse. There, you see only the pages of what the
 link opens: no sidebar and no search box, and the EiN mark leads back to what was shared.
-<a href="sharing.html">Sharing</a> covers share links, including the page that says <strong>This link no longer
+<a href="access.html">Access</a> covers share links, including the page that says <strong>This link no longer
 works</strong>.</p>
 <h2 id="sign-out">Sign out<a class="anchor" href="#sign-out" aria-label="Link to this section"></a></h2>
 <p>Choose your picture at the right end of the top bar, then <strong>Logout</strong>. EiN signs this browser out,
@@ -499,6 +499,16 @@ Dashboards installed, the menu has these rows:</p>
 <td>A dialog with EiN&#39;s version, how long it has been running, the installed modules with their versions, the services it uses (the language model, the media service) and the versions of PostgreSQL and Deno it runs on.</td>
 </tr>
 <tr>
+<td><strong>Show as Family…</strong></td>
+<td>When you are in a group to show things as</td>
+<td>The whole sign-in shows only what that group may see, for a screen others look at: <a href="access.html#show-your-own-screen-as-a-group-sees-it">Show your own screen as a group sees it</a>.</td>
+</tr>
+<tr>
+<td><strong>Stop showing as Family…</strong></td>
+<td>While the sign-in shows things as a group</td>
+<td>Asks for your password, then shows everything you may see again.</td>
+</tr>
+<tr>
 <td><strong>Administer…</strong></td>
 <td>For members of the <code>sudo</code> group, outside admin mode</td>
 <td>Admin mode, below.</td>
@@ -705,7 +715,7 @@ choose the EiN mark or swipe right: see <a href="phone.html">EiN on a phone</a>.
 <p>Most pages open with a header: a band in EiN&#39;s coloured pattern with the page&#39;s title, a line
 under it, and often counts.</p>
 <ul>
-<li><strong>Actions</strong> stand at the header&#39;s right: <strong>Upload</strong>, <strong>Share</strong> and <strong>Edit</strong> as buttons, in that
+<li><strong>Actions</strong> stand at the header&#39;s right: <strong>Upload</strong>, <strong>Access</strong> and <strong>Edit</strong> as buttons, in that
 order, on the pages that offer them, then <kbd>⋮</kbd> (<strong>More actions</strong>) with the page&#39;s other
 actions and <strong>Move to trash</strong> last. Where the header is narrow the buttons fold into
 <kbd>⋮</kbd> too. Actions that change something are offered only on what you may change.</li>

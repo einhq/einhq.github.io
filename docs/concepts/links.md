@@ -12,7 +12,7 @@ meet.
 
 > [!NOTE]
 > A _share link_, the address you send to someone without an account, is a different thing.
-> [Sharing](../guide/sharing.md#share-an-album-with-a-link) covers it.
+> [Access](../guide/access.md#share-an-album-with-a-link) covers it.
 
 ## Two kinds of link
 
@@ -235,7 +235,7 @@ reachable by its other name.
 | `ln: failed to access '<target>': No such file or directory`       | A hard link needs an existing target                                                                       | Check the path, or make a softlink with `-s`                                                             |
 | `Access denied for operation 'link'` from `ln`                     | You may hard-link only a node you own or may read and write                                                | Make a softlink with `-s`                                                                                |
 | `write through a softlink owned by uid` and a number               | The administrator writes through no softlink someone else made                                             | Write to the target by its own path, or remove the link with `rm` and make it again as the administrator |
-| `Access denied for operation` when you follow a link               | A softlink is not a way in: you need access along the target's own path                                    | Ask the target's owner to [share](../guide/sharing.md) it                                                |
+| `Access denied for operation` when you follow a link               | A softlink is not a way in: you need access along the target's own path                                    | Ask the target's owner to [share](../guide/access.md) it                                                 |
 
 ## Related pages
 

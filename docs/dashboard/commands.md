@@ -115,7 +115,7 @@ dashboard-cards --brief
 dashboard-cards dashboard.coming-up
 ```
 
-With `JSON_OUTPUT=1`: One entry per card: id (<module>.<name>), module, name, label, description, icon, color, route, frame, size, min, and params, a JSON Schema of what it takes. With --brief: id, label, description, settings (the names in params) and required.
+With `JSON_OUTPUT=1`: One entry per card: id (\<module>.\<name>), module, name, label, description, icon, color, route, frame, size, min, and params, a JSON Schema of what it takes. With --brief: id, label, description, settings (the names in params) and required.
 
 ### `dashboard-copy`
 
@@ -145,7 +145,7 @@ Make a new, empty dashboard.
 <small>changes things</small>
 
 ```text
-dashboard-create [--color=<string>] [--description=<string>] [--columns=<string>] [--share=<string>] <title>...
+dashboard-create [--color=<string>] [--description=<string>] [--columns=<string>] [--access=<string>] <title>...
 ```
 
 | Argument     | What it is                                                           |
@@ -157,11 +157,11 @@ dashboard-create [--color=<string>] [--description=<string>] [--columns=<string>
 | `--color=<string>`       | the colour its page and wall are drawn in: mixed, album, person, location, track, camera, device, label, media, staging, system (default mixed) |
 | `--description=<string>` | a line about it, under its title.                                                                                                               |
 | `--columns=<string>`     | cells across: 6, 8, 12 (default 12)                                                                                                             |
-| `--share=<string>`       | default (as you share new things), private, shared or everyone.                                                                                 |
+| `--access=<string>`      | who has access to it: default (as you share new things), private, shared or everyone.                                                           |
 
 ```bash
 dashboard-create Kitchen
-dashboard-create 'Living room' --color device --share private
+dashboard-create 'Living room' --color device --access private
 ```
 
 With `JSON_OUTPUT=1`: The new dashboard, as dashboards lists it.

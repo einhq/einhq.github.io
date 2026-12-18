@@ -67,7 +67,7 @@
         <nav class="docs-nav" aria-label="Pages">
 <ul class="top"><li><a href="../index.html">Welcome</a></li></ul>
 <p class="docs-part">Core</p><section><h2>Getting started</h2><ul><li><a href="../start/how-ein-works.html">How EiN works</a></li><li><a href="../start/demo.html">Try the demo</a></li><li><a href="../start/install.html">Install EiN</a></li><li><a href="../start/first-steps.html">First steps</a></li></ul></section>
-<section><h2>Using EiN</h2><ul><li><a href="../guide/interface.html">Finding your way around</a></li><li><a href="../guide/search.html">Search and the finder</a></li><li><a href="../guide/home.html">Home and statistics</a></li><li><a href="../guide/devices.html">Devices</a></li><li><a href="../guide/sharing.html">Sharing</a></li><li><a href="../guide/profile.html">Your profile, favourites and trash</a></li><li><a href="../guide/customizing.html">Your sidebar and top bar</a></li><li><a href="../guide/phone.html">EiN on a phone</a></li><li><a href="../guide/app-privacy.html">The EiN app's privacy policy</a></li><li><a href="../guide/webdav.html">WebDAV</a></li></ul></section>
+<section><h2>Using EiN</h2><ul><li><a href="../guide/interface.html">Finding your way around</a></li><li><a href="../guide/search.html">Search and the finder</a></li><li><a href="../guide/home.html">Home and statistics</a></li><li><a href="../guide/devices.html">Devices</a></li><li><a href="../guide/access.html">Access</a></li><li><a href="../guide/profile.html">Your profile, favourites and trash</a></li><li><a href="../guide/customizing.html">Your sidebar and top bar</a></li><li><a href="../guide/phone.html">EiN on a phone</a></li><li><a href="../guide/app-privacy.html">The EiN app's privacy policy</a></li><li><a href="../guide/webdav.html">WebDAV</a></li></ul></section>
 <section><h2>The shell and SSH</h2><ul><li><a href="../shell/terminal.html">The terminal</a></li><li><a href="../shell/bash.html">The shell language</a></li><li><a href="../shell/commands.html">Commands by task</a></li><li><a href="../shell/editor.html">The editor</a></li><li><a href="../shell/ssh-sftp.html">SSH and SFTP</a></li><li><a href="../shell/remote.html">Reaching other machines</a></li></ul></section>
 <section><h2>Administration</h2><ul><li><a href="../admin/install.html">Installing in detail</a></li><li><a href="../admin/network.html">Ports, HTTPS and remote access</a></li><li><a href="../admin/configuration.html">Configuration</a></li><li><a href="../admin/modules.html">Modules</a></li><li><a href="../admin/accounts.html">Accounts and groups</a></li><li><a href="../admin/permissions.html">Permissions in depth</a></li><li><a href="../admin/devices.html">Devices and their keys</a></li><li><a href="../admin/monitoring.html">Health and status</a></li><li><a href="../admin/processing.html">Processing and pipelines</a></li><li><a href="../admin/services-logs.html">Services and logs</a></li><li><a href="../admin/performance.html">Performance and sizing</a></li><li><a href="../admin/updating.html">Updating</a></li><li><a href="../admin/supervisor.html">The supervisor</a></li><li><a href="../admin/data.html">Your data: backup, moving and removing</a></li><li><a href="../admin/troubleshooting.html">Troubleshooting</a></li></ul></section>
 <section><h2>Concepts</h2><ul><li><a href="../concepts/nodes.html">Nodes and node types</a></li><li><a href="../concepts/tree.html">The tree</a></li><li><a href="../concepts/links.html">Links</a></li><li><a href="../concepts/files.html">Files and storage</a></li><li><a href="../concepts/pipelines.html">Changes and pipelines</a></li><li><a href="../concepts/devices.html">Devices, endpoints and drivers</a></li></ul></section>
@@ -221,7 +221,7 @@ picture to picture and the next time you open it.</p>
 <h3 id="the-toolbar">The toolbar<a class="anchor" href="#the-toolbar" aria-label="Link to this section"></a></h3>
 <p><strong>Show toolbar</strong> in ⋮ (on a computer <strong>More</strong> at the right end of the bar) floats the
 <a href="#change-a-file-from-the-toolbar">file&#39;s actions</a> as icons on a dark, rounded strip at the top of the viewer, where it stays from picture to picture (on a phone
-under the date, with larger icons): <strong>Edit</strong>, <strong>Share</strong>, <strong>Add to album</strong>,
+under the date, with larger icons): <strong>Edit</strong>, <strong>Access</strong>, <strong>Add to album</strong>,
 <strong>Edit faces</strong>, <strong>Edit text</strong>, <strong>Restore…</strong>, <strong>Rotate left</strong>, <strong>Rotate right</strong> and the others, as
 the file allows. Point at an icon to see its name. An action that is on, such as drawing faces or a
 mirrored picture, has its icon coloured. Past a divider at its right end, × (<strong>Hide toolbar</strong>)
@@ -317,6 +317,10 @@ text laid on the picture, the mouse wheel scrolls the text; hold <kbd>Ctrl</kbd>
 <tr>
 <td><kbd>f</kbd></td>
 <td>Show or hide the faces</td>
+</tr>
+<tr>
+<td><kbd>e</kbd></td>
+<td>Edit the faces shown, or stop</td>
 </tr>
 <tr>
 <td><kbd>t</kbd></td>
@@ -429,7 +433,7 @@ folded is remembered in this browser, for the next picture and the next visit. F
 </thead>
 <tbody><tr>
 <td>The file</td>
-<td>The file name, which downloads the original, and its size. Under it a line of facts: <code>3200 × 2400 · 7.7 MP · ISO 100 · 1/250 s</code>; a video adds its length and frame rate, and a recording its length, kbps, kHz and <code>mono</code> or <code>stereo</code>; a document shows its first page&#39;s size in millimetres, such as <code>210 × 297 mm</code>. Then the sharing chip, which says who can see the file (<a href="../guide/sharing.html">Sharing</a>), and the file&#39;s labels; a label opens a search for it (<a href="media.html">Media, Year and labels</a>). On a computer close sits at the right.</td>
+<td>The file name, which downloads the original, and its size. Under it a line of facts: <code>3200 × 2400 · 7.7 MP · ISO 100 · 1/250 s</code>; a video adds its length and frame rate, and a recording its length, kbps, kHz and <code>mono</code> or <code>stereo</code>; a document shows its first page&#39;s size in millimetres, such as <code>210 × 297 mm</code>. Then the sharing chip, which says who can see the file (<a href="../guide/access.html">Access</a>), and the file&#39;s labels; a label opens a search for it (<a href="media.html">Media, Year and labels</a>). On a computer close sits at the right.</td>
 </tr>
 <tr>
 <td>Description</td>
@@ -559,6 +563,12 @@ the face and a placeholder name, such as <strong>Unknown 8F3C81</strong>. Click 
 its card, to open the review over the viewer, where you name them or say they are someone you
 already have. When you may change the picture, the card also has <strong>Not a person</strong> (<strong>Remove tag</strong>
 for a tag), as above. <a href="people.html">People and faces</a> describes the review and how recognition works.</p>
+<p>A face that belongs to nobody, one too small or turned away for recognition to start a person for,
+is listed the same way under the name <strong>Unidentified</strong>, and its box on the picture reads the same.
+Click the row, the box&#39;s name or <strong>Name this person</strong> in its card, when you may change the picture,
+to open <strong>Who is this?</strong> (see <a href="#draw-or-correct-a-face-box">Draw or correct a face box</a>). Its
+<strong>Not a person</strong> hides the face and keeps recognition from putting it on anyone; on a tag the
+choice reads <strong>Remove the tag</strong>.</p>
 <figure class="shot"><a href="../../assets/shots/scan@2x.webp"><img src="../../assets/shots/scan.webp" srcset="../../assets/shots/scan.webp 1x, ../../assets/shots/scan@2x.webp 2x" alt="The viewer on a black-and-white scanned print of a bride and groom on church steps, dated Saturday, 16 June 1956; the details panel names Helen's scanner as the camera, the album Arthur and Peggy's wedding, and two faces listed as Unknown RVVY0G and Unknown JCJY21" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>A scanned print. The camera row names the scanner it was digitized on, and the two faces nobody has named yet wait under placeholder names; clicking one opens the review where you say who it is.</figcaption></figure>
 <h3 id="the-details-section">The Details section<a class="anchor" href="#the-details-section" aria-label="Link to this section"></a></h3>
 <p><strong>Details</strong>, near the bottom of the panel, holds the facts a reader seldom needs. It is folded until
@@ -634,9 +644,9 @@ you may only see to an album, select it in a grid and use <strong>Add to album</
 <td>Opens <strong>Edit file</strong>: description, labels and location. See below.</td>
 </tr>
 <tr>
-<td><strong>Share</strong></td>
+<td><strong>Access</strong></td>
 <td>Readers who may change the file</td>
-<td>Opens the Share dialog for this file. See <a href="../guide/sharing.html">Sharing</a>.</td>
+<td>Opens the Access dialog for this file. See <a href="../guide/access.html">Access</a>.</td>
 </tr>
 <tr>
 <td><strong>Add to album</strong></td>
@@ -714,7 +724,9 @@ see the boxes.</li>
 <li>With the faces pinned, click a box as you would its name. Unpinned, a box is part of the picture:
 a click or a double-click on a face does what it does anywhere else on the picture, so zooming in
 on a face never opens the person by accident.</li>
-<li>A face that belongs to nobody reads <strong>Unassigned</strong>.</li>
+<li>A name shows under its box, or above it for a face along the bottom of the picture, and never
+runs off its left or right edge.</li>
+<li>A face that belongs to nobody reads <strong>Unidentified</strong>, and is listed with the faces nobody has named.</li>
 <li>A dashed box is a tag: &quot;Tag: a box with a name, not used to recognise faces&quot;. It says who is
 there without helping to recognise them in other pictures. A box drawn by hand is a tag, and so
 is a found face whose box someone has moved or resized.</li>
@@ -727,35 +739,46 @@ picture while you draw, and the one on the bar still plays. A box you draw on a 
 that moment and shows from half a second before it to half a second after. A box already there can
 be chosen and removed or given to someone else, but not moved or resized.</p>
 <ol>
-<li>On the toolbar, choose <strong>Edit faces</strong>. The bar under the picture reads <strong>Draw a new box or
-select a face</strong>, and every box shows.</li>
+<li>On the toolbar, choose <strong>Edit faces</strong>, or press <kbd>e</kbd> while the faces are shown. The bar
+under the picture reads <strong>Draw a new box or select a face</strong>, and every box shows.</li>
 <li>To add a face, drag a box over it. To change a face, click its box.</li>
 <li>Drag the box to move it, or drag one of the round handles on its edges and corners to resize it.
 The bar reads <strong>Adjust the box, change who it is, or remove it</strong>.</li>
-<li>Under the box, choose:<ul>
-<li><strong>Done</strong> to save the box;</li>
-<li><strong>Cancel</strong> to drop your changes to it;</li>
+<li>Under the box, or above it for a box along the bottom of the picture, choose:<ul>
+<li><strong>Done</strong> (<kbd>Enter</kbd>) to save the box;</li>
+<li><strong>Cancel</strong> (<kbd>Esc</kbd>) to drop your changes to it;</li>
 <li>the person&#39;s name (tooltip <strong>Change who this is</strong>) to say who the face is, in the dialog
 described below;</li>
-<li><strong>Remove</strong>, then <strong>Confirm remove</strong>, to take the face away.</li>
+<li><strong>Remove</strong>, then <strong>Confirm remove</strong>, to take the face away. On the keyboard, <kbd>Delete</kbd>,
+then <kbd>Delete</kbd> or <kbd>Enter</kbd>.</li>
 </ul>
 </li>
 </ol>
 <p>A box you drew is given an unidentified person of its own, and the review opens so you can name
 them or say they are someone already in the archive. A found face whose box you move or resize
-keeps its person, but becomes a tag and no longer helps recognition. To leave <strong>Edit faces</strong>, choose
-it again on the toolbar, press × in the bar under the picture, or press <kbd>Esc</kbd>.</p>
+keeps its person, but becomes a tag and no longer helps recognition.</p>
+<p><strong>Edit faces</strong> stays on as you step to the next or previous photo with the arrows or <kbd>←</kbd> and
+<kbd>→</kbd>, so you can go through an album fixing faces; the keys wait while a box is selected,
+until you press <strong>Done</strong> or <strong>Cancel</strong>. It ends on a video, and on a photo you may not change. To
+leave <strong>Edit faces</strong>, choose it again on the toolbar, press × in the bar under the picture, press
+<kbd>e</kbd>, or press <kbd>Esc</kbd> (with a box selected, the first <kbd>Esc</kbd> cancels the box).</p>
 <p>The dialog for a face&#39;s name is <strong>Who is this?</strong>, with <strong>Now marked as Helen Okafor</strong> or
-<strong>Not marked as anyone</strong> under the title:</p>
+<strong>Not marked as anyone</strong> under the title, and the face beside a <strong>Their name</strong> box that works as
+the one in an <a href="people.html#look-at-everything-before-you-decide">unidentified person&#39;s review</a>:</p>
 <ul>
-<li><strong>Someone I know</strong>: pick the person in <strong>Who it is</strong>, then press <strong>Move</strong>.</li>
-<li><strong>Someone new</strong>: &quot;the face becomes a new unidentified person, for you to name now or later&quot;.
-Press <strong>Move</strong>.</li>
-<li><strong>Let recognition decide</strong>: the face is matched again against everyone else. Press
-<strong>Match again</strong>. The bar then says what happened, such as <strong>Recognition matched the face to Ruby
+<li>Type a name. As you type, the box lists the people who already have a name, each with their
+picture, and with their full name in brackets when it says more, such as <strong>Ruby Wrenfield (Ruby
+Anne Wrenfield)</strong>; two people of the same name are told apart that way. Pick one, or press
+<kbd>Enter</kbd> or <strong>Add to &lt;name&gt;</strong> on a name someone already has, and the face moves to
+them. A name nobody has yet makes the face a new person of that name; the button reads <strong>Name</strong>.</li>
+<li><strong>Someone new</strong>: the face becomes a new unidentified person, and its review opens for you to name
+it now or later.</li>
+<li><strong>Let recognition decide</strong>: the face is matched again against everyone else. The bar then says what happened, such as <strong>Recognition matched the face to Ruby
 Wrenfield.</strong>, <strong>Recognition made the face a new unidentified person.</strong> or <strong>Recognition left the
-face unassigned: too small or unclear to start a new person.</strong> This choice is not there for a
-tag, which recognition cannot match.</li>
+face unidentified: too small or unclear to start a new person. It stays in the list to be
+identified.</strong> This choice is not there for a tag, which recognition cannot match.</li>
+<li><strong>Not a person</strong>: the face is hidden and recognition never puts it on anyone. For a tag the
+button reads <strong>Remove the tag</strong>, and the box is deleted.</li>
 </ul>
 <p>Changes you make to faces are decisions by a person, and later recognition runs leave them alone;
 see <a href="people.html">People and faces</a>.</p>
@@ -1256,7 +1279,7 @@ the selection bar. Visitors who are not signed in have no favourites and see no 
 </tr>
 </tbody></table>
 </div>
-<p><a href="../guide/sharing.html">Sharing</a> explains who can see what.</p>
+<p><a href="../guide/access.html">Access</a> explains who can see what.</p>
 <h2 id="when-something-is-not-as-expected">When something is not as expected<a class="anchor" href="#when-something-is-not-as-expected" aria-label="Link to this section"></a></h2>
 <p><strong>A picture you added a moment ago has no thumbnail, faces, text or transcript yet.</strong>
 The media service works through added files in the background, and the viewer fills in as each step

@@ -100,17 +100,17 @@ Make photos of a paper a document: each page found in its photo, flattened, stoo
 <small>changes things</small>
 
 ```text
-document-scan [--to=<string>] [--inbox=<boolean>] <photos>...
+document-scan [--to=<string>] [--inbox] <photos>...
 ```
 
 | Argument      | What it is                         |
 | ------------- | ---------------------------------- |
 | `<photos>...` | the photos, a page each, in order. |
 
-| Option              | What it does                                                                                          |
-| ------------------- | ----------------------------------------------------------------------------------------------------- |
-| `--to=<string>`     | the PDF to make; beside the first photo, named after it, by default.                                  |
-| `--inbox=<boolean>` | make the document the inbox makes of this photo: itself alone, or its inbox folder's photos together. |
+| Option          | What it does                                                                                          |
+| --------------- | ----------------------------------------------------------------------------------------------------- |
+| `--to=<string>` | the PDF to make; beside the first photo, named after it, by default.                                  |
+| `--inbox`       | make the document the inbox makes of this photo: itself alone, or its inbox folder's photos together. |
 
 ```bash
 document-scan /archive/documents/inbox/IMG_4003.HEIC
@@ -165,7 +165,7 @@ document-set [--title=<string>] [--correspondent=<string>] [--type=<string>] [--
 | `--field=<string>`         | a field's value, as \<field>=\<value> by its name or slug, again for each field: amount=1250.00, due=2026-12-31; \<field>= takes it away. |
 
 ```bash
-document-set inbox/scan.pdf --correspondent 'Thamesway Energy' --type Invoice --date 2025-09-05
+document-set inbox/scan.pdf --correspondent 'Kowhai Energy' --type Invoice --date 2025-09-05
 document-set inbox/scan.pdf --asn next --tags home,electricity
 document-set inbox/bill.pdf --field amount=713,00 --field due=2025-09-30
 ```
@@ -194,7 +194,7 @@ With `JSON_OUTPUT=1`: The document: path, name, title, mimetype, inbox, correspo
 
 ### `document-split`
 
-Cut a batch scan into the documents it holds, each a PDF beside it, the scan kept until they are all filed. Its pages are read for separator sheets, as Separator sheets (CFG_DOCUMENTS_SEPARATOR) says, and blank pages are left out; or it is cut at the pages --at names. A barcode ASN<number> on a document gives it its archive serial number.
+Cut a batch scan into the documents it holds, each a PDF beside it, the scan kept until they are all filed. Its pages are read for separator sheets, as Separator sheets (CFG_DOCUMENTS_SEPARATOR) says, and blank pages are left out; or it is cut at the pages --at names. A barcode ASN\<number> on a document gives it its archive serial number.
 
 <small>changes things</small>
 
@@ -221,7 +221,7 @@ With `JSON_OUTPUT=1`: The PDF (path), its page count (pages), the separator page
 
 Say what documents' texts suggest they are: the correspondent and type by the rules and names in the labels' files and by the filed documents most like them, and the date the text gives as its own.
 
-<small>changes things</small>
+<small>reads only</small>
 
 ```text
 document-suggest [--keep] <documents>...
@@ -359,7 +359,7 @@ documents [--inbox] [--correspondent=<string>] [--type=<string>] [--tag=<string>
 
 ```bash
 documents --inbox
-documents --correspondent "Thamesway Energy" --from 2025
+documents --correspondent "Kowhai Energy" --from 2025
 documents electricity bill --type Invoice
 documents --field 'due>=today' --field 'due<=today+30' --sort due:asc
 documents --view "Due this month"

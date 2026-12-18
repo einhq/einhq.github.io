@@ -31,6 +31,14 @@ type Page = Entry & {
   links: Link[];
 };
 
+/**
+ * Pages that have moved, from their former Markdown file to the one that has them now. Each former
+ * address keeps a small HTML page that sends the browser on, with the heading it asked for.
+ */
+const MOVED: Record<string, string> = {
+  'guide/sharing.md': 'guide/access.md',
+};
+
 const flags = parseArgs(Deno.args, { boolean: ['check'] });
 const problems: string[] = [];
 
@@ -243,6 +251,17 @@ for (const page of pages) {
 const blog = postSlugs().length > 0;
 const outputs = new Map<string, string>();
 for (const page of pages) outputs.set(join(DOCS, page.path.replace(/\.md$/, '.html')), document(page, pages, sections));
+for (const [from, to] of Object.entries(MOVED)) {
+  if (!byFile.has(join(DOCS, to))) problems.push(`${from} has moved to ${to}, which is no page`);
+  const target = relative(dirname(from), to).replace(/\.md$/, '.html');
+  outputs.set(
+    join(DOCS, from.replace(/\.md$/, '.html')),
+    `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>Moved</title>\n<meta name="robots" content="noindex">\n` +
+      `<link rel="canonical" href="${escape(target)}">\n<meta http-equiv="refresh" content="0; url=${escape(target)}">\n` +
+      `<script>location.replace(${JSON.stringify(target)} + location.hash);</script>\n</head>\n` +
+      `<body><p>This page has moved to <a href="${escape(target)}">${escape(target)}</a>.</p></body>\n</html>\n`,
+  );
+}
 outputs.set(join(DOCS, 'search.json'), JSON.stringify(pages.map(searchEntry)) + '\n');
 
 const stale: string[] = [];

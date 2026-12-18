@@ -67,7 +67,7 @@
         <nav class="docs-nav" aria-label="Pages">
 <ul class="top"><li><a href="../index.html">Welcome</a></li></ul>
 <p class="docs-part">Core</p><section><h2>Getting started</h2><ul><li><a href="../start/how-ein-works.html">How EiN works</a></li><li><a href="../start/demo.html">Try the demo</a></li><li><a href="../start/install.html">Install EiN</a></li><li><a href="../start/first-steps.html">First steps</a></li></ul></section>
-<section><h2>Using EiN</h2><ul><li><a href="../guide/interface.html">Finding your way around</a></li><li><a href="../guide/search.html">Search and the finder</a></li><li><a href="../guide/home.html">Home and statistics</a></li><li><a href="../guide/devices.html">Devices</a></li><li><a href="../guide/sharing.html">Sharing</a></li><li><a href="../guide/profile.html">Your profile, favourites and trash</a></li><li><a href="../guide/customizing.html">Your sidebar and top bar</a></li><li><a href="../guide/phone.html">EiN on a phone</a></li><li><a href="../guide/app-privacy.html">The EiN app's privacy policy</a></li><li><a href="../guide/webdav.html">WebDAV</a></li></ul></section>
+<section><h2>Using EiN</h2><ul><li><a href="../guide/interface.html">Finding your way around</a></li><li><a href="../guide/search.html">Search and the finder</a></li><li><a href="../guide/home.html">Home and statistics</a></li><li><a href="../guide/devices.html">Devices</a></li><li><a href="../guide/access.html">Access</a></li><li><a href="../guide/profile.html">Your profile, favourites and trash</a></li><li><a href="../guide/customizing.html">Your sidebar and top bar</a></li><li><a href="../guide/phone.html">EiN on a phone</a></li><li><a href="../guide/app-privacy.html">The EiN app's privacy policy</a></li><li><a href="../guide/webdav.html">WebDAV</a></li></ul></section>
 <section><h2>The shell and SSH</h2><ul><li><a href="../shell/terminal.html">The terminal</a></li><li><a href="../shell/bash.html">The shell language</a></li><li><a href="../shell/commands.html">Commands by task</a></li><li><a href="../shell/editor.html">The editor</a></li><li><a href="../shell/ssh-sftp.html">SSH and SFTP</a></li><li><a href="../shell/remote.html">Reaching other machines</a></li></ul></section>
 <section><h2>Administration</h2><ul><li><a href="../admin/install.html">Installing in detail</a></li><li><a href="../admin/network.html">Ports, HTTPS and remote access</a></li><li><a href="../admin/configuration.html">Configuration</a></li><li><a href="../admin/modules.html">Modules</a></li><li><a href="../admin/accounts.html">Accounts and groups</a></li><li><a href="../admin/permissions.html">Permissions in depth</a></li><li><a href="../admin/devices.html">Devices and their keys</a></li><li><a href="../admin/monitoring.html">Health and status</a></li><li><a href="../admin/processing.html">Processing and pipelines</a></li><li><a href="../admin/services-logs.html">Services and logs</a></li><li><a href="../admin/performance.html">Performance and sizing</a></li><li><a href="../admin/updating.html">Updating</a></li><li><a href="../admin/supervisor.html">The supervisor</a></li><li><a href="../admin/data.html">Your data: backup, moving and removing</a></li><li><a href="../admin/troubleshooting.html">Troubleshooting</a></li></ul></section>
 <section><h2>Concepts</h2><ul><li><a href="../concepts/nodes.html">Nodes and node types</a></li><li><a href="../concepts/tree.html">The tree</a></li><li><a href="../concepts/links.html">Links</a></li><li><a href="../concepts/files.html">Files and storage</a></li><li><a href="../concepts/pipelines.html">Changes and pipelines</a></li><li><a href="../concepts/devices.html">Devices, endpoints and drivers</a></li></ul></section>
@@ -110,10 +110,15 @@ installed.</p>
 <a href="#j">J</a> · <a href="#l">L</a> · <a href="#m">M</a> · <a href="#n">N</a> · <a href="#o">O</a> · <a href="#p">P</a> · <a href="#q">Q</a> · <a href="#r">R</a> · <a href="#s">S</a> ·
 <a href="#t">T</a> · <a href="#u">U</a> · <a href="#v">V</a> · <a href="#w">W</a></p>
 <h2 id="a">A<a class="anchor" href="#a" aria-label="Link to this section"></a></h2>
+<h3 id="access">Access<a class="anchor" href="#access" aria-label="Link to this section"></a></h3>
+<p>Who can see and change a node, such as a folder or, with the Archive, an album, a person, a location
+or a camera, set in words with <strong>Access</strong>:
+<strong>Can view</strong> or <strong>Can edit</strong> for people and groups, and links for people without an account. It
+sets the same mode and access list as <code>chmod</code> and <code>acl</code>. See <a href="../guide/access.html">Access</a>.</p>
 <h3 id="access-list">Access list<a class="anchor" href="#access-list" aria-label="Link to this section"></a></h3>
 <p>Further users and groups that a node grants access to, beyond its owner and group, each with its
-own read, write and execute, such as <code>group:family:rwx</code>. It is optional. The <strong>Share</strong> dialog
-fills it in for you; <code>acl</code> and <code>share-set</code> set it in the terminal. See
+own read, write and execute, such as <code>group:family:rwx</code>. It is optional. The <strong>Access</strong> dialog
+fills it in for you; <code>acl</code> and <code>access-set</code> set it in the terminal. See
 <a href="../admin/permissions.html#grant-more-people-with-an-access-list">Permissions in depth</a>.</p>
 <h3 id="account">Account<a class="anchor" href="#account" aria-label="Link to this section"></a></h3>
 <p>A person who can sign in, with a username, a password and a home folder. Each account is a <code>user</code>
@@ -412,7 +417,7 @@ engine takes its work from <code>/var/queues/pipeline-engine</code>. See
 <h2 id="r">R<a class="anchor" href="#r" aria-label="Link to this section"></a></h2>
 <h3 id="region">Region<a class="anchor" href="#region" aria-label="Link to this section"></a></h3>
 <p><em>Archive.</em> A box on a photo, kept under the photo&#39;s <code>regions/</code>: a face the detector found or a box someone
-drew. It says who is in it. In the viewer a face box no person is assigned to reads <strong>Unassigned</strong>.
+drew. It says who is in it. In the viewer a face box no person is assigned to reads <strong>Unidentified</strong>.
 See <a href="../archive/people.html">People and faces</a>.</p>
 <h3 id="rendition">Rendition<a class="anchor" href="#rendition" aria-label="Link to this section"></a></h3>
 <p><em>Archive.</em> A version of a file that EiN makes for showing it: a thumbnail, a display size, or a video or
@@ -440,12 +445,7 @@ See <a href="../admin/configuration.html#two-kinds-of-settings">Configuration</a
 an account. It
 expires after 30 days unless you choose another time, and <strong>Delete link</strong> stops it at once. Share
 links are kept under <code>/var/links</code>. See
-<a href="../guide/sharing.html#share-an-album-with-a-link">Sharing</a>.</p>
-<h3 id="sharing">Sharing<a class="anchor" href="#sharing" aria-label="Link to this section"></a></h3>
-<p>Who can see and change a node, such as a folder or, with the Archive, an album, a person, a location
-or a camera, set in words with <strong>Share</strong>:
-<strong>Can view</strong> or <strong>Can edit</strong> for people and groups, and links for people without an account. It
-sets the same mode and access list as <code>chmod</code> and <code>acl</code>. See <a href="../guide/sharing.html">Sharing</a>.</p>
+<a href="../guide/access.html#share-an-album-with-a-link">Access</a>.</p>
 <h3 id="shell">Shell<a class="anchor" href="#shell" aria-label="Link to this section"></a></h3>
 <p>EiN&#39;s command language: bash syntax, run inside EiN, where the files and folders are the nodes of the
 tree. The terminal, SSH and the assistant all run it. See <a href="../shell/bash.html">The shell language</a>.</p>
@@ -507,9 +507,10 @@ album. See <a href="../archive/tracks.html#trips">Trips</a>.</p>
 <p><em>Archive.</em> The full-screen view of one photo, video or recording, with the details panel beside it. See
 <a href="../archive/viewer.html">Viewing photos, videos and recordings</a>.</p>
 <h3 id="visibility-chip">Visibility chip<a class="anchor" href="#visibility-chip" aria-label="Link to this section"></a></h3>
-<p><em>Archive.</em> The coloured word under an album&#39;s title that says how visible it is: <em>Public</em>, <em>Restricted</em> or
-<em>Private</em>. An album everyone with an account can see has none. See
-<a href="../guide/sharing.html#the-visibility-chip">Sharing</a>.</p>
+<p><em>Archive.</em> The coloured chip under an album&#39;s title that says who can see it: <em>Public</em>, <em>Private</em>,
+<em>All logged-in users</em>, or the names of the groups and people it is shared with. An album seen only by
+its owner&#39;s own group has none. See
+<a href="../guide/access.html#the-visibility-chip">Access</a>.</p>
 <h3 id="visitors-may-browse">Visitors may browse<a class="anchor" href="#visitors-may-browse" aria-label="Link to this section"></a></h3>
 <p>The setting under <strong>Settings → Permissions</strong>,
 <a href="settings.html#cfg_guest_browsing"><code>CFG_GUEST_BROWSING</code></a>, that lets people who have not signed in

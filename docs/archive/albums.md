@@ -80,12 +80,12 @@ into an album of its own makes one.
 
 An album you create starts out shared the way your albums are by default. An administrator sets
 that for everyone, and you can change it for yourself with **How widely what you create is shared**
-under **Profile → Preferences**. [Sharing](../guide/sharing.md) explains both, and how to share one album
-differently with **Share**.
+under **Profile → Preferences**. [Access](../guide/access.md) explains both, and how to share one album
+differently with **Access**.
 
 ## What an album page shows
 
-![An album page, Sailing in the archipelago: dates and title over the cover, the Upload, Share and Edit buttons, the Search the album box with All, Images, Video and Oldest first at its right, the Media, Map and Info tabs under it, and the pictures of 4 August 2025](../../assets/shots/album.webp "An album opens on its pictures, one section for each day they were taken.")
+![An album page, Sailing in the archipelago: dates and title over the cover, the Upload, Access and Edit buttons, the Search the album box with All, Images, Video and Oldest first at its right, the Media, Map and Info tabs under it, and the pictures of 4 August 2025](../../assets/shots/album.webp "An album opens on its pictures, one section for each day they were taken.")
 
 The header holds, from the top:
 
@@ -93,11 +93,11 @@ The header holds, from the top:
 - the album's dates;
 - its name, over its cover;
 - its description;
-- a chip that says how widely it is shared (visitors do not see it; [Sharing](../guide/sharing.md) explains
+- a chip that says how widely it is shared (visitors do not see it; [Access](../guide/access.md) explains
   the colours);
 - its labels. Choosing one searches for everything that carries it.
 
-If you may change the album, the header also has **Upload**, **Share** and **Edit**, and under
+If you may change the album, the header also has **Upload**, **Access** and **Edit**, and under
 **⋮** the items **Add event** and **Move to trash**, and **Hide RAW files** while the album has
 camera RAW files that a picture of the same name can take ([Hide RAW files](#hide-raw-files)). On a phone they are all under **⋮**, but for the cast icon, which stays beside it. If you may
 only look at the album, none of them is there. Anyone may give the album's slideshow to a TV where
@@ -160,7 +160,7 @@ What the tiles show:
 - a stack of similar photos shows how many it holds (see
   [Stacks of similar photos](#stacks-of-similar-photos));
 - a heart marks a picture in your favourites;
-- a lock marks a picture that keeps its own sharing; you see it if you may change the album.
+- a pin marks a picture that has its own access; you see it if you may change the album.
 
 Notes added with **Add event** appear among the days (see [Add a note to a day](#add-a-note-to-a-day)).
 Once the album holds more than 120 pictures and notes, a **Scroll through time** rail at the right
@@ -409,11 +409,18 @@ bar. If one of them is already in a stack, the others join it and its front stay
 Selecting a stack's tile selects its front photo only, so **Download**, **Delete** and the other
 actions of the bar act on that one photo.
 
+A [private](../guide/access.md#hide-something-from-your-own-sign-in) photo is in no stack, since an
+album's stacks are kept for everyone who sees it: it is never a stack's front, never folded under one,
+and **Make front** and **Stack** refuse it (`private media is not stacked`). A photo made private
+leaves its stack, and when it was the front, the next photo in the stack takes its place. Made not
+private, it is stacked again as similar photos are; a stack you made yourself keeps the photos it
+had meanwhile.
+
 ## Folders inside an album
 
 An album can hold folders, for example one for each day of a long trip. They show as square cards
 above the pictures, with the folder's name and how many entries it holds. If you may change the
-album, a lock on a card marks a folder that keeps its own sharing.
+album, a pin on a card marks a folder that has its own access.
 
 Choose a card to open the folder. It opens like an album page of its own, with the same tabs. The
 album's grid shows only the pictures at the album's own level: open a folder to see what is in it.
@@ -423,7 +430,7 @@ The Web UI shows folders but has no button that makes one. They come from an imp
 copying folders over [SFTP](../shell/ssh-sftp.md), or from `mkdir` in the
 [terminal](../shell/terminal.md). Once a folder is there, open it and choose **Upload** to upload
 into it, or move pictures into it with `mv` in the terminal: **Move to album** moves pictures into
-an album itself, not into one of its folders. The selection bar's **Stack**, **Set as cover** and **Share** are offered in the album
+an album itself, not into one of its folders. The selection bar's **Stack**, **Set as cover** and **Access** are offered in the album
 itself, not in its folders.
 
 ## Add a note to a day
@@ -482,13 +489,13 @@ Which buttons you see depends on the page and on what you may change. On an albu
 | **Rotate left**, **Rotate right**, **Mirror horizontally** | Turns or mirrors the photos and videos, for good, as the viewer's buttons do for one. They are icons in the bar, and a message counts them as they are done, with **Cancel**. The pictures stay selected, so you can turn them again. Other files in the selection are left out. A video plays the old way round until it has been converted again. | When you may change every selected photo and video                 |
 | **Stack**                                                  | Stacks the pictures, as [above](#stacks-of-similar-photos). Needs two or more.                                                                                                                                                                                                                                                                      | On an album you may change                                         |
 | **Set as cover**                                           | Makes the picture the album's cover. Needs exactly one.                                                                                                                                                                                                                                                                                             | On an album you may change                                         |
-| **Share**                                                  | Shares the pictures **Like the album**, or gives them **Their own sharing**, for example to keep a few private in a shared album. [Sharing](../guide/sharing.md) covers the dialog. Greyed out when the selection holds a picture only added here from elsewhere: that picture has the sharing of the place it lives.                               | On an album you may change                                         |
+| **Access**                                                 | Shares the pictures **Same access as the album**, or gives them **Their own access**, for example to keep a few private in a shared album. [Access](../guide/access.md) covers the dialog. Greyed out when the selection holds a picture only added here from elsewhere: that picture has the sharing of the place it lives.                        | On an album you may change                                         |
 | **Set location**                                           | Says where the pictures were taken. [Dates and places of pictures](dates-places.md) covers it.                                                                                                                                                                                                                                                      | When you may change every selected picture                         |
 | **Label**                                                  | Adds labels to the pictures, in **Add labels**. [Media, Year and labels](media.md) covers labels.                                                                                                                                                                                                                                                   | When you may change every selected picture                         |
 | **Delete** (red) or **Remove** (orange)                    | Takes the pictures out of this album, as the next section explains.                                                                                                                                                                                                                                                                                 | When you may change every selected picture that lives in the album |
 
 Other pages have most of the same buttons. The rotate and mirror buttons, **Stack**,
-**Set as cover** and **Share** are the album's own; a person's page has **Set as cover** too.
+**Set as cover** and **Access** are the album's own; a person's page has **Set as cover** too.
 
 ## Delete or remove pictures
 
@@ -546,7 +553,7 @@ whose pictures you file in the [Sort stream](staging.md). The album you move the
 be one you may change as well.
 
 A moved picture keeps the sharing it had. To give it the sharing of the album it moved into, select
-it there, choose **Share**, then **Like the album** and **Save**.
+it there, choose **Access**, then **Same access as the album** and **Save**.
 
 In the [terminal](../shell/terminal.md), `album move` does the same:
 
@@ -616,11 +623,11 @@ covers all of it.
 
 | What you see                                                                                         | Why                                                                                                        | What to do                                                                                                                                                                                                                                                  |
 | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| No **Upload**, **Share** or **Edit** on an album                                                     | You may look at the album but not change it.                                                               | Ask its owner, or an administrator, to share it with you so that you can edit it. See [Sharing](../guide/sharing.md).                                                                                                                                       |
+| No **Upload**, **Access** or **Edit** on an album                                                    | You may look at the album but not change it.                                                               | Ask its owner, or an administrator, to share it with you so that you can edit it. See [Access](../guide/access.md).                                                                                                                                         |
 | A placeholder where a picture should be, after an upload                                             | Its thumbnail is not made yet. The media service makes it, after the pictures uploaded before it.          | Wait. [Getting your photos in](importing.md) explains why it takes time.                                                                                                                                                                                    |
 | Uploaded pictures are not on their day yet                                                           | Their dates have not been read yet.                                                                        | Reload the page a little later.                                                                                                                                                                                                                             |
 | An album has no dates on its card                                                                    | None of its pictures has a date, no span is set, and it is not a trip's.                                   | Set **Starts** and **Ends** in **Edit album**, or give the pictures a time with **Set time**.                                                                                                                                                               |
-| **Share** in the selection bar is greyed out                                                         | The selection holds a picture that was only added to this album; it has the sharing of the place it lives. | Select only pictures that live here. Share the others where they live.                                                                                                                                                                                      |
+| **Access** in the selection bar is greyed out                                                        | The selection holds a picture that was only added to this album; it has the sharing of the place it lives. | Select only pictures that live here. Share the others where they live.                                                                                                                                                                                      |
 | **Set as cover** is greyed out                                                                       | It needs exactly one picture selected.                                                                     | Select one.                                                                                                                                                                                                                                                 |
 | **Stack** is greyed out                                                                              | It needs two or more.                                                                                      | Select more.                                                                                                                                                                                                                                                |
 | The last button reads **Remove**, not **Delete**                                                     | Every selected picture was only added to this album.                                                       | **Remove** takes them out of this album only. To delete a picture, go to the album where it lives.                                                                                                                                                          |
@@ -658,7 +665,7 @@ and [`album-random`](commands.md#album-random) have every option in the
 ## Related pages
 
 - [Viewing photos, videos and recordings](viewer.md): the viewer an album's pictures open in.
-- [Sharing](../guide/sharing.md): who sees an album, share links, and keeping some pictures private.
+- [Access](../guide/access.md): who sees an album, share links, and keeping some pictures private.
 - [Getting your photos in](importing.md): every way files get in, and what happens to them.
 - [Sorting in staging](staging.md): your private inbox and the albums it suggests.
 - [Dates and places of pictures](dates-places.md): **Set time** and **Set location**.

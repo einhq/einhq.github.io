@@ -1567,7 +1567,7 @@ its game, where the game is, `path`, its servers folder, `servers`, map, mode, i
 when it has them, `bots`, `{ skill, fill }`, what ends a match, `limits`, `{ frags, minutes }`, 0 for
 none, those its module has for the game and mode, who hosted it, its state and players) and one socket node, `socket`, which each player's page connects to with `rw`
 ([Talk live with a page](#talk-live-with-a-page)). Reached from the game, it is shared as the game
-is: a share link to the game made with `--sockets`, as **Share** makes it, lets whoever holds it join
+is: a share link to the game made with `--sockets`, as **Access** makes it, lets whoever holds it join
 it, since a softlink the administrator made in what a link opens leads its sockets on, and `--game`
 looks in that game alone, which is all they may read. A hosted game's `server.json` is made its
 writer's. A game hosted needs a place of its own, its entry's `path`. The service that runs the

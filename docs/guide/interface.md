@@ -84,7 +84,7 @@ without signing in**. As a visitor:
 Someone can also send you a share link, an address with `/s/` in it. It opens what was shared
 without an account, even where visitors may not browse. There, you see only the pages of what the
 link opens: no sidebar and no search box, and the EiN mark leads back to what was shared.
-[Sharing](sharing.md) covers share links, including the page that says **This link no longer
+[Access](access.md) covers share links, including the page that says **This link no longer
 works**.
 
 ## Sign out
@@ -170,19 +170,21 @@ Choose your picture at the right end of the top bar. The menu is headed **Accoun
 
 ![The account menu open under the picture: Favourites, Profile, Trash, Arrange navigation, Shortcuts with the ? key, About EiN and Logout](../../assets/shots/account-menu.webp "The account menu holds your own pages and signing out.")
 
-| Row                        | Shown                                                     | What it does                                                                                                                                                                                                           |
-| -------------------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Me**                     | With the Archive, when your account is linked to a person | Opens that person's page.                                                                                                                                                                                              |
-| **Favourites**             | With the Archive                                          | The pictures you have marked with a heart.                                                                                                                                                                             |
-| **Profile**                | Always                                                    | Your name, description, preferences and password.                                                                                                                                                                      |
-| **Trash**                  | Always                                                    | What you have deleted, to restore or remove for good.                                                                                                                                                                  |
-| **App**                    | In the EiN app                                            | The phone the app is paired with, its version and **Unpair**, its photo backup and position reports: [The EiN app](phone.md#the-ein-app).                                                                              |
-| **Arrange navigation**     | Always                                                    | Lets you drag the entries of the sidebar, the top bar and this menu where you want them; see [Arrange by dragging](customizing.md#arrange-by-dragging).                                                                |
-| **Shortcuts** <kbd>?</kbd> | Not on a phone                                            | Opens the list of keyboard shortcuts.                                                                                                                                                                                  |
-| **About EiN**              | Always                                                    | A dialog with EiN's version, how long it has been running, the installed modules with their versions, the services it uses (the language model, the media service) and the versions of PostgreSQL and Deno it runs on. |
-| **Administer…**            | For members of the `sudo` group, outside admin mode       | Admin mode, below.                                                                                                                                                                                                     |
-| **Leave admin mode**       | In admin mode                                             | Back to your own rights.                                                                                                                                                                                               |
-| **Logout**                 | Always, but in the EiN app                                | Signs you out.                                                                                                                                                                                                         |
+| Row                         | Shown                                                     | What it does                                                                                                                                                                                                           |
+| --------------------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Me**                      | With the Archive, when your account is linked to a person | Opens that person's page.                                                                                                                                                                                              |
+| **Favourites**              | With the Archive                                          | The pictures you have marked with a heart.                                                                                                                                                                             |
+| **Profile**                 | Always                                                    | Your name, description, preferences and password.                                                                                                                                                                      |
+| **Trash**                   | Always                                                    | What you have deleted, to restore or remove for good.                                                                                                                                                                  |
+| **App**                     | In the EiN app                                            | The phone the app is paired with, its version and **Unpair**, its photo backup and position reports: [The EiN app](phone.md#the-ein-app).                                                                              |
+| **Arrange navigation**      | Always                                                    | Lets you drag the entries of the sidebar, the top bar and this menu where you want them; see [Arrange by dragging](customizing.md#arrange-by-dragging).                                                                |
+| **Shortcuts** <kbd>?</kbd>  | Not on a phone                                            | Opens the list of keyboard shortcuts.                                                                                                                                                                                  |
+| **About EiN**               | Always                                                    | A dialog with EiN's version, how long it has been running, the installed modules with their versions, the services it uses (the language model, the media service) and the versions of PostgreSQL and Deno it runs on. |
+| **Show as Family…**         | When you are in a group to show things as                 | The whole sign-in shows only what that group may see, for a screen others look at: [Show your own screen as a group sees it](access.md#show-your-own-screen-as-a-group-sees-it).                                       |
+| **Stop showing as Family…** | While the sign-in shows things as a group                 | Asks for your password, then shows everything you may see again.                                                                                                                                                       |
+| **Administer…**             | For members of the `sudo` group, outside admin mode       | Admin mode, below.                                                                                                                                                                                                     |
+| **Leave admin mode**        | In admin mode                                             | Back to your own rights.                                                                                                                                                                                               |
+| **Logout**                  | Always, but in the EiN app                                | Signs you out.                                                                                                                                                                                                         |
 
 [Your profile, favourites and trash](profile.md) covers **Me**, **Favourites**, **Profile** and
 **Trash**.
@@ -266,7 +268,7 @@ choose the EiN mark or swipe right: see [EiN on a phone](phone.md).
 Most pages open with a header: a band in EiN's coloured pattern with the page's title, a line
 under it, and often counts.
 
-- **Actions** stand at the header's right: **Upload**, **Share** and **Edit** as buttons, in that
+- **Actions** stand at the header's right: **Upload**, **Access** and **Edit** as buttons, in that
   order, on the pages that offer them, then <kbd>⋮</kbd> (**More actions**) with the page's other
   actions and **Move to trash** last. Where the header is narrow the buttons fold into
   <kbd>⋮</kbd> too. Actions that change something are offered only on what you may change.

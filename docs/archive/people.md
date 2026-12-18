@@ -8,13 +8,13 @@ You do not have to tag anyone for recognition to start. Every photo, and frames 
 
 1. **It joins a person** when it looks enough like faces of that person in other photos, and the comparison clearly favours that one person over everyone else. That person may be named or still unidentified.
 2. **It starts an unidentified person** when it matches nobody, but is clear and large enough to be worth treating as someone new. That person gets a placeholder name such as `Unknown 4XK9QM` and waits on the [Unidentified people](#name-the-people-recognition-found) page for someone to say who it is.
-3. **It stays unknown** when it is too small or too unsure to start anyone. In the viewer its box reads **Unassigned**.
+3. **It stays unknown** when it is too small or too unsure to start anyone. In the viewer its box reads **Unidentified**, and it is listed with the faces nobody has named, where you can say who it is or that it is not a person.
 
 The next photo of the same stranger finds the first one, sees that it already belongs to an unidentified person, and joins that person instead of starting another. So when you name an unidentified person you name every face in the group at once, and new pictures of them join the named person by themselves from then on.
 
 Two faces in the same photo are never made the same person automatically, and nobody is recognised in a photo taken before they were born: once a person has a birth date, a look-alike in an older photo, such as an older brother or sister, is somebody else. Voices work the same way across recordings and the sound of videos: a voice that matches nobody starts an unidentified person when it speaks for at least 10 seconds in all in one recording, and two voices in one recording are never made the same person. In a video, a face seen speaking in step with a voice counts as evidence of who is speaking.
 
-![A detected face with three outcomes: it joins a person it clearly matches, named or not; it starts an unidentified person when it matches nobody but is clear and at least 48 px across; or it stays unknown, marked Unassigned; below them the actions a person can take: Name or Add to someone, Split off as someone new or Move to…, and Not a person or Not a face](../diagrams/faces.svg "Recognition decides on its own, and anything a person decides afterwards is kept.")
+![A detected face with three outcomes: it joins a person it clearly matches, named or not; it starts an unidentified person when it matches nobody but is clear and at least 48 px across; or it stays unknown, marked Unidentified; below them the actions a person can take: Name or Add to someone, Split off as someone new or Move to…, and Not a person or Not a face](../diagrams/faces.svg "Recognition decides on its own, and anything a person decides afterwards is kept.")
 
 The work is done by the [media service](../ems/index.md) on your own machine; no photo, face or voice is sent anywhere to be analysed. Without the media service no faces are found, and they are found once it runs again. After a large import it takes a while for every picture to be looked at; the **Status** reads **Catching up** until it is done (see [Health and status](../admin/monitoring.md)).
 
@@ -66,14 +66,14 @@ The page is headed **Unidentified people**: "Faces and voices recognized as the 
 
 - **Sort** offers **Most found** (the default) and **Newest**.
 - **Found** shows only people found at least so many times: **Any count**, **2+ times**, **5+ times**, **10+ times** or **50+ times**. A face and a recording the voice is heard in count one time each.
-- Each card shows one large glimpse and up to three small ones: the best faces first, then round play buttons that play the voice's longest turn. A voice heard in a video shows the video in its button: the moment the person speaks, those moments one after another while the pointer rests on it, and what is on screen as you listen. The badges say **N faces** and **heard in N** (recordings). A face or recording on a file in a trash is left out of both, and of the glimpses, until the file is restored, and so is one on a file you cannot see, such as [private media](../guide/sharing.md#hide-something-from-your-own-sign-in) while its group is off. A person with nothing left that you see has no card.
+- Each card shows one large glimpse and up to three small ones: the best faces first, then round play buttons that play the voice's longest turn. A voice heard in a video shows the video in its button: the moment the person speaks, those moments one after another while the pointer rests on it, and what is on screen as you listen. The badges say **N faces** and **heard in N** (recordings). A face or recording on a file in a trash is left out of both, and of the glimpses, until the file is restored, and so is one on a file you cannot see, such as [private media](../guide/access.md#hide-something-from-your-own-sign-in) while its group is off. A person with nothing left that you see has no card.
 - **Load more (N of M)** at the foot fetches the next cards.
 
 Both choices are kept in the address, so a link opens the same view.
 
 To name someone from their card:
 
-1. Click in the card's **Who is this?** box and type the name, for example `Ruby Wrenfield`. Once you type, the box lists the matching people who already have a name, the best match first: the name exactly as typed, then names holding every typed word whole, then names where a typed word only starts or is inside a word (`Johan` in `Johansson`). A match in someone's full or birth name comes after the same match in the name they go by.
+1. Click in the card's **Who is this?** box and type the name, for example `Ruby Wrenfield`. Once you type, the box lists the matching people who already have a name, the best match first: the name exactly as typed, then names holding every typed word whole, then names where a typed word only starts or is inside a word (`Johan` in `Johansson`). A match in someone's full or birth name comes after the same match in the name they go by. Each is listed with their picture, and with their full name in brackets when it says more, such as **Ruby Wrenfield (Ruby Anne Wrenfield)**, so two people of the same name are told apart.
 2. Press <kbd>Enter</kbd>, or click one of the listed people, which adds this person to them at
    once. While it is saved, the box shows a spinner and the card fades in and out until it leaves
    the page.
@@ -83,7 +83,7 @@ What happens depends on the name:
 - **A new name** names the person. They move to the People page with every face and voice they hold, and a message says **Named Ruby Wrenfield**.
 - **The name of someone who already exists** adds the faces and voices to that person instead of making a second one, and the message says **Added to Ruby Wrenfield**. The name must match exactly, apart from capital letters, so pick it from the list rather than typing it differently.
 
-Faces in photos taken before the person you add them to was born stay where they were, since they must be somebody else. A yellow message says so, for example **2 faces stayed: their photos were taken before Ruby Wrenfield was born (2018-04-18)**, and the card stays on the page with those faces. When the birth date or the photos' dates are wrong, press **Move anyway** in the message, or correct the date and add them again. The same goes for **Move to…**, **Someone I know**, and naming a face in the viewer.
+Faces in photos taken before the person you add them to was born stay where they were, since they must be somebody else. A yellow message says so, for example **2 faces stayed: their photos were taken before Ruby Wrenfield was born (2018-04-18)**, and the card stays on the page with those faces. When the birth date or the photos' dates are wrong, press **Move anyway** in the message, or correct the date and add them again. The same goes for **Move to…**, **Someone I know**, and giving a face in the viewer to someone.
 
 > [!TIP]
 > Before you name a card you are unsure of, open it. A card shows at most four glimpses; the [review](#look-at-everything-before-you-decide) shows every face and recording, which is where you notice that two people were put together.
@@ -165,7 +165,7 @@ You can also name people while you look at a picture. The [viewer](viewer.md) de
 - Press <kbd>f</kbd>, or choose **Pin faces** in the **More** (⋮) menu, to show every face box with its name. Hovering a box, or a name in the details panel, lights up the other.
 - With the faces pinned, click a named box to open that person's page. Click the box of an unidentified person to get a **Who is this?** box: type the name and press <kbd>Enter</kbd> or the check mark. This always makes a new person, even when someone of that name exists; to add the faces to someone who already exists, use the review instead.
 - In the details panel, under the people in the picture, an unidentified person is listed by a crop of their face and their placeholder name. Click it to open their review over the viewer.
-- On a computer, **Edit faces** on the toolbar lets you select a box and press its name ("Change who this is"). The **Who is this?** dialog offers **Someone I know** (pick them under **Who it is**), **Someone new** (a new unidentified person, for you to name now or later) and, for a face recognition found, **Let recognition decide** (matched again against everyone except the person it is on now). Confirm with **Move** or **Match again**. This is also how you give a name to a face marked **Unassigned**.
+- On a computer, **Edit faces** on the toolbar, or <kbd>e</kbd> with the faces shown, lets you select a box and press its name ("Change who this is"). The **Who is this?** dialog has the same name box as the review: type someone who already has a name to move the face to them, or a new name to make the face a new person of that name. Beside it are **Someone new** (a new unidentified person, for you to name now or later), for a face recognition found **Let recognition decide** (matched again against everyone except the person it is on now), and **Not a person**. This is also how you give a name to a face marked **Unidentified**.
 - In **Edit faces** you can also drag a new box around a face recognition missed. It becomes a new unidentified person, and its review opens for you to name it. A box drawn by hand names the person in that picture, but is not used to recognise them in others.
 
 **Edit faces** is offered on a computer, on photos you may change.
@@ -180,7 +180,7 @@ Someone who is in no picture yet, a great-grandparent for the family tree for ex
 
 Look on the People page first, so that you do not add someone who is already there: the dialog does not look for someone of the same name. The address of the new page is made from the name, and if a person already has that address the dialog shows an error instead; give the new person a name that tells the two apart.
 
-Later faces only join a person through faces that already belong to them, so a person made by hand gets pictures once you give them a face: add an unidentified person to them by typing their name, or move faces to them with **Move to…** or **Someone I know**.
+Later faces only join a person through faces that already belong to them, so a person made by hand gets pictures once you give them a face: add an unidentified person to them by typing their name, or move faces to them with **Move to…**, **Someone I know**, or by typing their name for a face in the viewer.
 
 ## A person's page
 
@@ -195,7 +195,7 @@ The header shows:
 - where they live now, linking to the location, their contact details (not on a phone; the Info tab lists them), and how many photos they are in, over which years ("34 photos · 1968–2025");
 - allergies, marked with a warning sign, their labels, and the description.
 
-If you may change the person, the header has **Share** and **Edit**, and under ⋮ **Add event**, **Split faces…** (administrators only) and **Move to trash**. **Share** shares the person's page and what hangs off it, not the photos they are in; see [Sharing](../guide/sharing.md). **Move to trash** returns you to the People page with "&lt;name&gt; moved to the trash" and **Undo**.
+If you may change the person, the header has **Access** and **Edit**, and under ⋮ **Add event**, **Split faces…** (administrators only) and **Move to trash**. **Access** shares the person's page and what hangs off it, not the photos they are in; see [Access](../guide/access.md). **Move to trash** returns you to the People page with "&lt;name&gt; moved to the trash" and **Undo**.
 
 | Tab          | What it shows                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

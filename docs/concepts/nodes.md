@@ -69,7 +69,7 @@ The properties dialog has three tabs:
   back to what is stored. The **Attributes** tab beside the listing shows them as JSON instead,
   saved with **Save**; when you may not change the node it says _You can read these attributes but
   not change them._
-- **Sharing** is the **Share** dialog's body; [Permissions in depth](../admin/permissions.md)
+- **Access** is the **Access** dialog's body; [Permissions in depth](../admin/permissions.md)
   explains it.
 
 Everyone else meets nodes through the pages modules make for them: with the Archive, an album's page shows an `album` node
@@ -137,7 +137,7 @@ Properties are the same for every type. `props` prints them under these names:
 | `uid`        | **Owner**               | The account that owns the node, by number.                                                                                          |
 | `gid`        | **Group**               | The node's group, by number.                                                                                                        |
 | `mode`       | **Mode**                | The permission bits, as `chmod` writes them: `0750` or `rwxr-x---`. `props` prints the number in decimal, so `0755` shows as `493`. |
-| `acl`        | (the **Sharing** tab)   | The access list: more users or groups, each with bits of their own. Absent when there is none.                                      |
+| `acl`        | (the **Access** tab)    | The access list: more users or groups, each with bits of their own. Absent when there is none.                                      |
 | `birthtime`  | **Created**             | When the node was made, and by whom.                                                                                                |
 | `changetime` | **Changed**             | When its properties last changed, and by whom.                                                                                      |
 | `modtime`    | **Modified**            | When its attributes last changed, and by whom.                                                                                      |
@@ -150,7 +150,7 @@ shows the later of the changed and modified times, with owner and group by name.
 
 Owner, group, mode and access list decide who may read or change the node.
 [Permissions in depth](../admin/permissions.md) explains them and the commands that change them:
-`chmod`, `chown`, `acl` and `share-set`. Links are explained in [Links](links.md), and the tiers
+`chmod`, `chown`, `acl` and `access-set`. Links are explained in [Links](links.md), and the tiers
 in [Files and storage](files.md).
 
 ## Attributes

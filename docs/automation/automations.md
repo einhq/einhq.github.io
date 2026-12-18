@@ -234,7 +234,7 @@ automation into a file of your own makes it yours.
 
 A file that others than its owner may change, by its mode or by an entry on its access list, is not
 run, since whoever could change it could act as its owner. `automation-new` makes the file yours
-alone; after a `chmod` or a `share-set` that let others write it, `chmod 755` and removing the entry
+alone; after a `chmod` or a `access-set` that let others write it, `chmod 755` and removing the entry
 are the way out. The same goes for its scripts and their folder: each must be the owner's, and no
 one else's to change.
 
@@ -627,7 +627,7 @@ and the `automation-engine` service's line on the Status page's **Services** tab
 | `others than its owner may change the script check.sh`                    | The script or its folder is someone else's, or others may write it                                                                | `chmod 755` both, `chown` them to the owner, take others off        |
 | `<node>: AWAY is wired in, but $AWAY would be the environment's`          | A node wired into a shell or script has a name a variable cannot have                                                             | Rename that node with small letters, beginning with a letter        |
 | `its owner may not read hall-sensor/motion, or there is no such endpoint` | The endpoint is misspelt, gone, or not the owner's to read                                                                        | Correct it with `device-show`, or ask whoever shares the device     |
-| `its owner may not read the folder /home/helen/inbox, or there is none`   | The folder is misspelt, gone, or not the owner's to read                                                                          | Correct the path, or have its owner share it (`share-set`)          |
+| `its owner may not read the folder /home/helen/inbox, or there is none`   | The folder is misspelt, gone, or not the owner's to read                                                                          | Correct the path, or have its owner share it (`access-set`)         |
 | `its owner may not write hall-lamp/switch-0, or there is no such control` | The control is misspelt, or narrowed to others ([Keep a switch to some people](../admin/devices.md#keep-a-switch-to-some-people)) | Correct it, or have someone who may switch it own the automation    |
 | `<node>: endpoint is needed: endpoint`                                    | A setting the node's kind needs is missing                                                                                        | Add it; [The nodes](#the-nodes) lists each kind's                   |
 | `<node>: above: a device node does not read this`                         | A setting is misspelt, or one another kind takes                                                                                  | Use the settings in [The nodes](#the-nodes)                         |

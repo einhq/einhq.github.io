@@ -7,7 +7,7 @@ This page is for power users and administrators who know what they want to do an
 - Every command runs as you, with your permissions, in [the terminal](terminal.md) or over [SSH](ssh-sftp.md). The examples use the demo archive's invented Wrenfield family: the album `/archive/albums/christmas-2019`, the person `/archive/people/peggy-wrenfield`, the account `helen`. Albums and people come with the [Archive](../archive/index.md), so those paths are there once it is installed.
 - _administrators only_ marks a command that anyone else is refused before it starts, with `<name>: permission denied: only an administrator may run it`. A member of the `sudo` group can type `admin` to act as the administrator in that terminal. [Accounts and groups](../admin/accounts.md) explains who that is.
 - This page has core's commands. The modules' commands come with their [modules](../admin/modules.md), and their tasks are on [Archive commands by task](../archive/tasks.md) and [Assistant commands by task](../assistant/tasks.md); the [media service](../ems/index.md)'s are on its page. Without the module, the shell answers `error: command '<name>' not found`. `mod list` shows what is installed.
-- A command of a family can be typed as two words: `mod install` is `mod-install`, and `pipeline status` is `pipeline-status`. The families are `config`, `docs`, `group`, `mod`, `pipeline`, `pool`, `service`, `share` and `user`, and with the archive also `person` and `camera`. `<family> --help`, such as `mod --help`, lists its subcommands; typing `mod` alone answers `mod: missing subcommand`.
+- A command of a family can be typed as two words: `mod install` is `mod-install`, and `pipeline status` is `pipeline-status`. The families are `access`, `config`, `docs`, `group`, `mod`, `pipeline`, `pool`, `service` and `user`, and with the archive also `person` and `camera`. `<family> --help`, such as `mod --help`, lists its subcommands; typing `mod` alone answers `mod: missing subcommand`.
 - An option that takes a piece of text, such as `comment add`'s `--body` or `file-set-description`'s `--text`, reads it from standard input when its value is `-`: `cat notes.md | comment add <file> --body -`. That suits text over several lines or with quotes in it, which is awkward to type on a command line.
 - `<command> --help` prints a command's arguments, options and examples without running it. `JSON_OUTPUT=1` in front of a command makes it answer in JSON; [The shell language](bash.md) covers that and the rest of the syntax.
 - `cd`, `pwd`, `jobs`, `kill` and the other bash builtins have no reference entry. They are described in [The shell language](bash.md).
@@ -67,7 +67,7 @@ The tree works like a file system: paths start at `/`, `..` is the parent, and `
 
 The node types `find -type` takes are listed in [Node types](../reference/node-types.md).
 
-## Accounts, groups and sharing
+## Accounts, groups and access
 
 [Accounts and groups](../admin/accounts.md) explains the built-in accounts and groups, and [Permissions in depth](../admin/permissions.md) the permission model these commands change.
 
@@ -108,23 +108,23 @@ A new account has no password and cannot sign in until one is set. `whoami` and 
 
 A change of groups applies the next time that person signs in. To let someone use `ssh` and `scp` from EiN, add them to the group `ssh`: see [Reaching other machines](remote.md).
 
-### Permissions and sharing
+### Permissions and access
 
-| Task                                               | Command                                                    | Reference                                              |
-| -------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------ |
-| Who has access to a node, and through what         | `share-info /archive/albums/christmas-2019`                | [share-info](../reference/commands-core.md#share-info) |
-| Give a group access to an album and what is in it  | `share-set -m g:family:rx /archive/albums/christmas-2019`  | [share-set](../reference/commands-core.md#share-set)   |
-| Set the mode of a node and everything below        | `share-set --mode 0750 /archive/albums/malpas-summer`      | [share-set](../reference/commands-core.md#share-set)   |
-| Keep a node's own access when its folder changes   | `share-set --pin <path>`                                   | [share-set](../reference/commands-core.md#share-set)   |
-| Make a link that opens an album without signing in | `share-link create /archive/albums/christmas-2019`         | [share-link](../reference/commands-core.md#share-link) |
-| A link that does not expire                        | `share-link create --never /archive/albums/christmas-2019` | [share-link](../reference/commands-core.md#share-link) |
-| List your links, turn one off                      | `share-link list`, `share-link remove <id>`                | [share-link](../reference/commands-core.md#share-link) |
-| Change mode bits                                   | `chmod 750 <path>`, `chmod -r g+rx <path>`                 | [chmod](../reference/commands-core.md#chmod)           |
-| Change owner or group                              | `chown helen:family <path>`, `chown :family <path>`        | [chown](../reference/commands-core.md#chown)           |
-| Show a node's access list                          | `acl <path>`                                               | [acl](../reference/commands-core.md#acl)               |
-| Add or remove an access list entry                 | `acl -m u:anna:rx <path>`, `acl -x u:anna <path>`          | [acl](../reference/commands-core.md#acl)               |
+| Task                                               | Command                                                    | Reference                                                |
+| -------------------------------------------------- | ---------------------------------------------------------- | -------------------------------------------------------- |
+| Who has access to a node, and through what         | `access-info /archive/albums/christmas-2019`               | [access-info](../reference/commands-core.md#access-info) |
+| Give a group access to an album and what is in it  | `access-set -m g:family:rx /archive/albums/christmas-2019` | [access-set](../reference/commands-core.md#access-set)   |
+| Set the mode of a node and everything below        | `access-set --mode 0750 /archive/albums/malpas-summer`     | [access-set](../reference/commands-core.md#access-set)   |
+| Keep a node's own access when its folder changes   | `access-set --pin <path>`                                  | [access-set](../reference/commands-core.md#access-set)   |
+| Make a link that opens an album without signing in | `share-link create /archive/albums/christmas-2019`         | [share-link](../reference/commands-core.md#share-link)   |
+| A link that does not expire                        | `share-link create --never /archive/albums/christmas-2019` | [share-link](../reference/commands-core.md#share-link)   |
+| List your links, turn one off                      | `share-link list`, `share-link remove <id>`                | [share-link](../reference/commands-core.md#share-link)   |
+| Change mode bits                                   | `chmod 750 <path>`, `chmod -r g+rx <path>`                 | [chmod](../reference/commands-core.md#chmod)             |
+| Change owner or group                              | `chown helen:family <path>`, `chown :family <path>`        | [chown](../reference/commands-core.md#chown)             |
+| Show a node's access list                          | `acl <path>`                                               | [acl](../reference/commands-core.md#acl)                 |
+| Add or remove an access list entry                 | `acl -m u:anna:rx <path>`, `acl -x u:anna <path>`          | [acl](../reference/commands-core.md#acl)                 |
 
-The recursive flag of `chmod`, `chown` and `acl` is a lower-case `-r`. A share link made with `share-link create` lasts 30 days unless you give `--expires` or `--never`. [Sharing](../guide/sharing.md) shows the Share dialog that does the same in the Web UI.
+The recursive flag of `chmod`, `chown` and `acl` is a lower-case `-r`. A share link made with `share-link create` lasts 30 days unless you give `--expires` or `--never`. [Access](../guide/access.md) shows the Share dialog that does the same in the Web UI.
 
 ## Settings and modules
 
@@ -162,7 +162,7 @@ The sensors, plugs, phones and loggers under `/dev`; [Devices](../guide/devices.
 | Switch or set a control                                   | `echo on > /dev/hall-plug/switch-0`, `echo toggle > /dev/hall-plug/switch-0` | [Switch something](../guide/devices.md#switch-something) |
 | Follow an endpoint as its values come                     | `tail -f /dev/hall-sensor/temperature`                                       | [tail](../reference/commands-core.md#tail)               |
 | Every press of a button kept, as the administrator        | `mkqueue -k 'dev.porch-button.#' ~/presses`                                  | [mkqueue](../reference/commands-core.md#mkqueue)         |
-| Share a device, as a member of `devices`                  | `share-set -m g:parents:rx /dev/front-door`                                  | [Share a device](../admin/devices.md#share-a-device)     |
+| Share a device, as a member of `devices`                  | `access-set -m g:parents:rx /dev/front-door`                                 | [Share a device](../admin/devices.md#share-a-device)     |
 | Make a phone, tracker or logger, as a member of `devices` | `device-create 'Ruby phone' --driver tracker --class phone`                  | [device-create](../reference/commands-core.md)           |
 | Give a GPX file to a tracker                              | `cat ~/walk.gpx > /dev/jon-s-etrex/position`                                 | [cat](../reference/commands-core.md#cat)                 |
 | The address a phone posts to, with a new key              | `device-key ruby-phone --new --origin https://ein.wrenfield.example`         | [device-key](../reference/commands-core.md)              |

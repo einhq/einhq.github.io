@@ -96,7 +96,7 @@ games-fetch rover demo
 
 ### `games-host`
 
-Host a game that others here join, and whoever holds a share link to the game made with --sockets: its module's service runs it until you stop it with games-stop or nobody has played for five minutes.
+Host a game that others here join, and whoever holds a share link to the game made with --sockets: its module's service runs it until you stop it with games-stop or nobody has played for five minutes. A game may be hosted many times over, up to 3 at once by one person and 8 at once in all.
 
 <small>changes things</small>
 

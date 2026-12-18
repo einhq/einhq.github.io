@@ -67,7 +67,7 @@
         <nav class="docs-nav" aria-label="Pages">
 <ul class="top"><li><a href="../index.html">Welcome</a></li></ul>
 <p class="docs-part">Core</p><section><h2>Getting started</h2><ul><li><a href="../start/how-ein-works.html">How EiN works</a></li><li><a href="../start/demo.html">Try the demo</a></li><li><a href="../start/install.html">Install EiN</a></li><li><a href="../start/first-steps.html">First steps</a></li></ul></section>
-<section><h2>Using EiN</h2><ul><li><a href="../guide/interface.html">Finding your way around</a></li><li><a href="../guide/search.html">Search and the finder</a></li><li><a href="../guide/home.html">Home and statistics</a></li><li><a href="../guide/devices.html">Devices</a></li><li><a href="../guide/sharing.html">Sharing</a></li><li><a href="../guide/profile.html">Your profile, favourites and trash</a></li><li><a href="../guide/customizing.html">Your sidebar and top bar</a></li><li><a href="../guide/phone.html">EiN on a phone</a></li><li><a href="../guide/app-privacy.html">The EiN app's privacy policy</a></li><li><a href="../guide/webdav.html">WebDAV</a></li></ul></section>
+<section><h2>Using EiN</h2><ul><li><a href="../guide/interface.html">Finding your way around</a></li><li><a href="../guide/search.html">Search and the finder</a></li><li><a href="../guide/home.html">Home and statistics</a></li><li><a href="../guide/devices.html">Devices</a></li><li><a href="../guide/access.html">Access</a></li><li><a href="../guide/profile.html">Your profile, favourites and trash</a></li><li><a href="../guide/customizing.html">Your sidebar and top bar</a></li><li><a href="../guide/phone.html">EiN on a phone</a></li><li><a href="../guide/app-privacy.html">The EiN app's privacy policy</a></li><li><a href="../guide/webdav.html">WebDAV</a></li></ul></section>
 <section><h2>The shell and SSH</h2><ul><li><a href="../shell/terminal.html">The terminal</a></li><li><a href="../shell/bash.html">The shell language</a></li><li><a href="../shell/commands.html">Commands by task</a></li><li><a href="../shell/editor.html">The editor</a></li><li><a href="../shell/ssh-sftp.html">SSH and SFTP</a></li><li><a href="../shell/remote.html">Reaching other machines</a></li></ul></section>
 <section><h2>Administration</h2><ul><li><a href="../admin/install.html">Installing in detail</a></li><li><a href="../admin/network.html">Ports, HTTPS and remote access</a></li><li><a href="../admin/configuration.html">Configuration</a></li><li><a href="../admin/modules.html">Modules</a></li><li><a href="../admin/accounts.html">Accounts and groups</a></li><li><a href="../admin/permissions.html">Permissions in depth</a></li><li><a href="../admin/devices.html">Devices and their keys</a></li><li><a href="../admin/monitoring.html">Health and status</a></li><li><a href="../admin/processing.html">Processing and pipelines</a></li><li><a href="../admin/services-logs.html">Services and logs</a></li><li><a href="../admin/performance.html">Performance and sizing</a></li><li><a href="../admin/updating.html">Updating</a></li><li><a href="../admin/supervisor.html">The supervisor</a></li><li><a href="../admin/data.html">Your data: backup, moving and removing</a></li><li><a href="../admin/troubleshooting.html">Troubleshooting</a></li></ul></section>
 <section><h2>Concepts</h2><ul><li><a href="../concepts/nodes.html">Nodes and node types</a></li><li><a href="../concepts/tree.html">The tree</a></li><li><a href="../concepts/links.html">Links</a></li><li><a href="../concepts/files.html">Files and storage</a></li><li><a href="../concepts/pipelines.html">Changes and pipelines</a></li><li><a href="../concepts/devices.html">Devices, endpoints and drivers</a></li></ul></section>
@@ -112,7 +112,7 @@ own, use an account made for screens, so a screen sees only what it should:</p>
 lists, and <strong>devices</strong> for the devices.</li>
 <li>Take it out of the <strong>Users</strong> group: on the account, untick <strong>Users</strong> under <strong>Groups</strong>. Every
 account is in it, and it sees what is shared with everyone with an account, such as most albums
-and people. Left in, so does the screen. The share dialog says so when the account you choose
+and people. Left in, so does the screen. The <strong>Access</strong> dialog says so when the account you choose
 is still in it.</li>
 </ol>
 <p>A card showing something the account may not read, such as a device outside its groups, says so on
@@ -122,7 +122,7 @@ the screen instead.</p>
 administrator makes one as another account.</p>
 <h2 id="make-the-display-link">Make the display link<a class="anchor" href="#make-the-display-link" aria-label="Link to this section"></a></h2>
 <ol>
-<li>Open the dashboard and choose <strong>Share</strong>.</li>
+<li>Open the dashboard and choose <strong>Access</strong>.</li>
 <li>Under <strong>Show it on a screen</strong>, choose <strong>Shows it as</strong>: the account for screens. Choosing
 yourself warns that anyone with the link can read everything you can.</li>
 <li>Choose how long it <strong>Works for</strong>. A screen wants <strong>No end date</strong>, which the dialog offers first.</li>
@@ -204,7 +204,7 @@ moves on. <code>page-stream state &lt;id&gt;</code> says what the page shows, wh
 <h3 id="on-a-tv-where-your-phone-is">On a TV where your phone is<a class="anchor" href="#on-a-tv-where-your-phone-is" aria-label="Link to this section"></a></h3>
 <p>When you reach EiN over the internet, away from home, the cast icon, <strong>Show on a screen near you</strong>,
 gives a TV where you are a dashboard&#39;s wall, an album&#39;s slideshow or the slideshow of what the
-<strong>Media</strong> page found, from the header&#39;s corner after <strong>Share</strong> and <strong>Edit</strong> (beside <strong>⋮</strong> on a
+<strong>Media</strong> page found, from the header&#39;s corner after <strong>Access</strong> and <strong>Edit</strong> (beside <strong>⋮</strong> on a
 phone), and the file open in the <a href="../archive/viewer.html">viewer</a>, from the bar under the picture, or
 on a phone from the viewer&#39;s top right corner. EiN cannot see the TV in the room you are in, but
 your browser can: EiN makes something the TV can fetch, and the browser hands its address to the TV
@@ -226,7 +226,7 @@ open, and a few minutes after.</li>
 video of that page.</li>
 </ul>
 <p>What goes is what you may see, or what one of your groups may when one is chosen under <strong>Show as</strong>
-in the <strong>Casting</strong> dialog or the <strong>Show on</strong> dialog (<a href="../guide/sharing.html#show-pictures-only-as-a-group-sees-them">Show pictures only as a group sees them</a>).</p>
+in the <strong>Casting</strong> dialog or the <strong>Show on</strong> dialog (<a href="../guide/access.html#show-pictures-only-as-a-group-sees-them">Show pictures only as a group sees them</a>).</p>
 <ul>
 <li>Chrome offers the Google Cast screens on the network you are on, and Safari the AirPlay ones.
 Firefox offers none, and the icon is not there.</li>
@@ -281,7 +281,7 @@ video, by the command the setting <code>CFG_PAGE_CONTROL</code> names, <code>pag
 is installed, which names <code>devices-nearby</code> as the setting <code>CFG_FILE_STREAMER</code>; <code>stream-file &lt;path&gt;</code>
 answers the address, <code>stream-file --renew &lt;id&gt;</code> keeps it five minutes more and <code>stream-file --stop &lt;id&gt;</code> lets go of it.</p>
 <h2 id="turn-it-off">Turn it off<a class="anchor" href="#turn-it-off" aria-label="Link to this section"></a></h2>
-<p>Choose <strong>Delete link</strong> in the dashboard&#39;s <strong>Share</strong> dialog. Every screen showing it goes to <strong>This
+<p>Choose <strong>Delete link</strong> in the dashboard&#39;s <strong>Access</strong> dialog. Every screen showing it goes to <strong>This
 link no longer works</strong> at once. Deleting the account does the same for every link shown as it.</p>
 <h2 id="from-the-terminal">From the terminal<a class="anchor" href="#from-the-terminal" aria-label="Link to this section"></a></h2>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal: a link shown as the account display, with no end date</span>

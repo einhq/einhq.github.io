@@ -368,7 +368,7 @@ copy; remove it on the category's **Duplicates** tab ([Duplicates](duplicates.md
 
 **An album has no Upload button.** You may not change that album, or it is a suggested album from
 staging. Filing from staging into an album also needs you to be able to change it, so ask whoever
-shares the album to let you edit it ([Sharing](../guide/sharing.md)), or file the pictures into an album of
+shares the album to let you edit it ([Access](../guide/access.md)), or file the pictures into an album of
 your own.
 
 **Files stay "being prepared" for a long time.** A large import can take hours. If the count does not

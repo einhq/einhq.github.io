@@ -5,7 +5,7 @@ covers the **Users**, **Groups** and **Permissions** tabs of **Settings**, the b
 and groups, how to let a second person administer, and the same work in the terminal.
 
 What a group may see and change is decided by the sharing of each folder, and with the Archive of each album, not here.
-[Sharing](../guide/sharing.md) shows how to share with a group, and
+[Access](../guide/access.md) shows how to share with a group, and
 [Permissions in depth](permissions.md) explains owners, groups and modes.
 
 ## Where accounts are managed
@@ -127,7 +127,7 @@ Other people's personal groups are listed only while this account is in one.
 **Primary group** is a group the person is always in. It does not decide the group of what they
 create: a new file or folder takes the group of the folder it is created in, whoever creates it. It
 is used where nothing else names a group, such as what they create as shared when
-[`CFG_DEFAULT_SHARE_GROUP`](../reference/settings.md#cfg_default_share_group) is empty. It starts as
+[`CFG_DEFAULT_ACCESS_GROUP`](../reference/settings.md#cfg_default_access_group) is empty. It starts as
 the personal group. You can pick any shared group instead.
 
 > [!NOTE]
@@ -334,7 +334,7 @@ whose membership stays yours, the boxes are greyed and the panel says so.
 A **private group** is off in every sign-in until one of its members turns it on with their
 password. What its members give to it stays out of sight while it is off, their own sight
 included: someone showing pictures to the family from their own account turns it off, or never
-turns it on, and what they made private does not show. [Sharing](../guide/sharing.md#hide-something-from-your-own-sign-in)
+turns it on, and what they made private does not show. [Access](../guide/access.md#hide-something-from-your-own-sign-in)
 shows how a member hides something in one.
 
 Make one for each person who wants it, named after them, such as `helen-private`, with that person
@@ -372,9 +372,15 @@ group-use --session helen-private      # on in this sign-in: every page and term
 group-use --off --session helen-private
 ```
 
+Run in a page's terminal, `--session` loads that page again once it is done, as the account menu
+does, and turning a group off loads the browser's other tabs again too.
+
 It stays on until it is turned off, which needs no password, the person signs out, or they leave
-the group. Off is at once: every page and terminal of the sign-in stops seeing what the group
-holds, and live connections it opened to a stream or socket close. A group's admins who are its
+the group. Off is at once, and ends what was started with it on: off in one terminal, the commands
+running there with it are stopped, jobs in the background included; off for the sign-in, every
+page and terminal of it stops seeing what the group holds, the commands its terminals run with the
+group are stopped, and a download, a video playing or a live connection to a stream or socket that
+only the group let it read is cut off. Signing the browser out cuts those off too. A group's admins who are its
 members keep their role in it while it is on. The [access log](monitoring.md#the-activity-tab) records each time a
 private group is turned on, and each failed try.
 
@@ -395,24 +401,24 @@ changed here is marked **Set here**, and **Restore inherited value** clears it a
 | **New users** | **Groups** ([`CFG_DEFAULT_USER_GROUPS`](../reference/settings.md#cfg_default_user_groups))    | The groups ticked on the New user form, besides the account's own. Empty means none.                                                                                      | `users`                      |
 | **Visitors**  | **Visitors may browse** ([`CFG_GUEST_BROWSING`](../reference/settings.md#cfg_guest_browsing)) | Whether someone who has not signed in browses as `guest`, seeing what is shared with visitors, instead of being asked to sign in.                                         | off                          |
 | **Visitors**  | **Public address** ([`CFG_PUBLIC_URL`](../reference/settings.md#cfg_public_url))              | The address people outside reach EiN at, such as `https://ein.example.org`. A share link is made with it, so one copied on the home network opens elsewhere too.          | the address EiN is opened at |
-| **Sharing**   | **Owner**, **Group**, **Permissions**                                                         | Who owns anything created as shared, such as a new album with the Archive, which group it is shared with, and what the owner, the group and everyone else may do with it. | creator, `users`, `0750`     |
+| **Access**    | **Owner**, **Group**, **Permissions**                                                         | Who owns anything created as shared, such as a new album with the Archive, which group it is shared with, and what the owner, the group and everyone else may do with it. | creator, `users`, `0750`     |
 
 How long a sign-in lasts is set on **Settings → System → Sign-in**, under **Set up**:
 [Configuration](configuration.md#set-up-one-thing-at-a-time) lists it.
 
 Leave **Visitors may browse** off for a family's own archive. With it off, someone who is not
-signed in can only sign in or open a share link. [Sharing](../guide/sharing.md#visitors-who-are-not-signed-in)
+signed in can only sign in or open a share link. [Access](../guide/access.md#visitors-who-are-not-signed-in)
 explains what visitors see when it is on.
 
-The **Sharing** card's settings are
-[`CFG_DEFAULT_SHARE_OWNER`](../reference/settings.md#cfg_default_share_owner),
-[`CFG_DEFAULT_SHARE_GROUP`](../reference/settings.md#cfg_default_share_group) and
-[`CFG_DEFAULT_SHARE_MODE`](../reference/settings.md#cfg_default_share_mode). They apply to what is
+The **Access** card's settings are
+[`CFG_DEFAULT_ACCESS_OWNER`](../reference/settings.md#cfg_default_access_owner),
+[`CFG_DEFAULT_ACCESS_GROUP`](../reference/settings.md#cfg_default_access_group) and
+[`CFG_DEFAULT_ACCESS_MODE`](../reference/settings.md#cfg_default_access_mode). They apply to what is
 created after you change them; [First steps](../start/first-steps.md#decide-who-sees-what) suggests
-values for common households, and [How new albums start out](../guide/sharing.md#how-new-albums-start-out)
+values for common households, and [How new albums start out](../guide/access.md#how-new-albums-start-out)
 shows how each person can narrow them.
 
-![The Permissions tab: the New users, Visitors and Sharing cards, each with a sentence saying what its values come to](../../assets/shots/settings-permissions.webp "Each card says in plain words what new accounts, visitors and new albums get")
+![The Permissions tab: the New users, Visitors and Access cards, each with a sentence saying what its values come to](../../assets/shots/settings-permissions.webp "Each card says in plain words what new accounts, visitors and new albums get")
 
 ## Let a second person administer
 
@@ -431,7 +437,8 @@ orange ring and a shield on their picture, and **Leave admin mode** in the accou
 **Administer…**. A wrong password answers "That is not your password."
 
 In a terminal, `admin` does the same for that terminal alone, and `admin --off` ends it.
-`user-elevate --session` acts for the whole sign-in, every page and terminal of it.
+`user-elevate --session` acts for the whole sign-in, every page and terminal of it; run in a page's
+terminal, it loads that page again, as **Administer** does.
 
 Taking someone out of `sudo` ends their admin mode at once, in every page and terminal. Such a
 person can also set a new password for `admin` if it is lost, so keep at least one account you
@@ -545,7 +552,7 @@ list every option.
 ## Related pages
 
 - [First steps](../start/first-steps.md): accounts for a family, in order
-- [Sharing](../guide/sharing.md): sharing albums with groups, people and links
+- [Access](../guide/access.md): sharing albums with groups, people and links
 - [Permissions in depth](permissions.md): owners, groups, modes and grants
 - [Your profile, favourites and trash](../guide/profile.md): what each person changes themselves
 - [SSH and SFTP](../shell/ssh-sftp.md): signing in from other machines with a password or key

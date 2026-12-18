@@ -17,7 +17,7 @@
 - [Search and the finder](guide/search.md)
 - [Home and statistics](guide/home.md)
 - [Devices](guide/devices.md)
-- [Sharing](guide/sharing.md)
+- [Access](guide/access.md)
 - [Your profile, favourites and trash](guide/profile.md)
 - [Your sidebar and top bar](guide/customizing.md)
 - [EiN on a phone](guide/phone.md)

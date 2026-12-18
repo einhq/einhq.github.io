@@ -118,6 +118,6 @@ and [Commands by task](../shell/commands.md) lists more.
 
 - [Memories, news and events on Home](../archive/home.md): what the Archive shows on Home and on
   the Statistics page.
-- [Sharing](sharing.md): who sees what.
+- [Access](access.md): who sees what.
 - [Modules](../admin/modules.md): the modules that fill Home.
 - [Commands by task](../shell/commands.md): the shell commands by what they do.

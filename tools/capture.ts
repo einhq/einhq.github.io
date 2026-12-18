@@ -289,7 +289,7 @@ const SHOTS: Shot[] = [
     clip: { x: 350, y: 100, width: 740, height: 700 },
     run: async (page) => {
       await open(page, album('sailing-2025'));
-      await page.getByRole('button', { name: 'Share', exact: true }).first().click();
+      await page.getByRole('button', { name: 'Access', exact: true }).first().click();
       await settle(page, 1500);
     },
   },

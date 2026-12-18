@@ -194,8 +194,8 @@ leads to **Home**. Someone already signed in who opens `/login` goes straight on
 ### Share links
 
 A share link has the form `/s/<token>`, for example `http://ein.local:8080/s/` followed by a long
-string of letters and digits. You make one with **Share** in the interface, see
-[Sharing](../guide/sharing.md), or with [`share-link create`](commands-core.md#share-link) in the
+string of letters and digits. You make one with **Access** in the interface, see
+[Access](../guide/access.md), or with [`share-link create`](commands-core.md#share-link) in the
 terminal.
 
 Opening it shows **Opening what was shared with you…** and then the page of what was shared,
@@ -420,7 +420,7 @@ picks them up when you reload it.
 
 - [Finding your way around](../guide/interface.md): the pages, dialogs and side panel these
   addresses open.
-- [Sharing](../guide/sharing.md): making and turning off share links.
+- [Access](../guide/access.md): making and turning off share links.
 - [Search and the finder](../guide/search.md): the search the `/search` parameters describe.
 - [Your sidebar and top bar](../guide/customizing.md): which entries open which address.
 - [Keyboard shortcuts](shortcuts.md).

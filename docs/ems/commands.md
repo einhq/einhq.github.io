@@ -240,7 +240,7 @@ page-stream state page-3f2a9c41d07b5e18
 page-stream message page-3f2a9c41d07b5e18 '{"seek":80}'
 ```
 
-With `JSON_OUTPUT=1`: start: id, path (its stream nodes <path>.mp4 and <path>.ts), remote (the MP4 for a screen near a browser), hls (the live HLS playlist), route, uid and startedAt; list: those with state, readers (of its stream nodes) and encoder; stop, press: ok; state: what the page says it shows, or null; message: ok and whether the page took it.
+With `JSON_OUTPUT=1`: start: id, path (its stream nodes \<path>.mp4 and \<path>.ts), remote (the MP4 for a screen near a browser), hls (the live HLS playlist), route, uid and startedAt; list: those with state, readers (of its stream nodes) and encoder; stop, press: ok; state: what the page says it shows, or null; message: ok and whether the page took it.
 
 ## S
 

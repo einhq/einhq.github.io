@@ -2,11 +2,24 @@
 
 # Settings
 
-Every setting of an EiN with all its modules: 128 of them, in the groups the Settings page shows. [Configuration](../admin/configuration.md) says where each value comes from and how to change it.
+Every setting of an EiN with all its modules: 126 of them, in the groups the Settings page shows. [Configuration](../admin/configuration.md) says where each value comes from and how to change it.
 
 - **Who it is for**: _everyone_ is a system setting, which only an administrator changes, on Settings → System or with `config set`; _each person_ is a preference everyone sets for themselves, on Profile → Preferences.
 - **Default**: the value until someone changes it. A deployment can set another in `.env`, and a module can choose one.
 - **Restarts**: the services a change restarts by itself. Work already running is picked up again when they are back.
+
+## Access
+
+### `CFG_USER_DEFAULT_ACCESS`
+
+**Who has access to what you create**. Where anything you create as shared starts out: private, shared with its group, or with everyone who has an account. "Default" follows the system setting.
+
+| | |
+| --- | --- |
+| Who it is for | Each person (Profile → Preferences) |
+| Default | `default` |
+| Choices | `default`, `private`, `shared`, `everyone` |
+| Kind | select |
 
 ## Access log
 
@@ -20,32 +33,6 @@ Every setting of an EiN with all its modules: 128 of them, in the groups the Set
 | Default | `365` |
 | Kind | number |
 | Restarts | `access-log-purger` |
-
-## Album folders
-
-### `CFG_ALBUM_FOLDERS_INTERVAL`
-
-**Album folders full check (seconds)**. How often every album folder is compared with its album, beside following each change as it happens. This catches what a change notice missed.
-
-| | |
-| --- | --- |
-| Who it is for | Everyone (an administrator sets it) |
-| Default | `3600` |
-| Kind | number |
-| Restarts | `album-folders` |
-| From the module | Album folders |
-
-### `CFG_ALBUM_FOLDERS_PATH`
-
-**Album folders location**. Where the albums are kept as folders of files, as the EiN server sees it. Empty means the folder albums beside the stored files. It must be on the same mount as the stored files, since each file there is a hard link to one of them.
-
-| | |
-| --- | --- |
-| Who it is for | Everyone (an administrator sets it) |
-| Default | empty |
-| Kind | string |
-| Restarts | `album-folders` |
-| From the module | Album folders |
 
 ## Albums
 
@@ -289,7 +276,7 @@ Every setting of an EiN with all its modules: 128 of them, in the groups the Set
 
 ### `CFG_FILE_STREAMER`
 
-**File streamer**. The command that makes a recording or video into what a screen near the browser fetches from EiN's address, run with start <path>, renew <id> and stop <id>. Empty offers a screen near the browser for pages only. The devices module sets itself here when it is installed.
+**File streamer**. The command that makes a recording or video into what a screen near the browser fetches from EiN's address, run with start \<path>, renew \<id> and stop \<id>. Empty offers a screen near the browser for pages only. The devices module sets itself here when it is installed.
 
 | | |
 | --- | --- |
@@ -780,7 +767,7 @@ Every setting of an EiN with all its modules: 128 of them, in the groups the Set
 
 ### `CFG_MODULE_SOURCES`
 
-**Module sources**. Where published modules are looked for: organisations on GitHub, Forgejo or Gitea, as their addresses separated by spaces, such as https://github.com/einhq. Each repository named module-<name> in them is a module. A module installed by name comes from the first source that has it, and a module's dependencies from its own organisation first.
+**Module sources**. Where published modules are looked for: organisations on GitHub, Forgejo or Gitea, as their addresses separated by spaces, such as https://github.com/einhq. Each repository named module-\<name> in them is a module. A module installed by name comes from the first source that has it, and a module's dependencies from its own organisation first.
 
 | | |
 | --- | --- |
@@ -1189,19 +1176,6 @@ Every setting of an EiN with all its modules: 128 of them, in the groups the Set
 | Default | `300` |
 | Kind | number |
 
-## Sharing
-
-### `CFG_USER_DEFAULT_SHARE`
-
-**How widely what you create is shared**. Where anything you create as shared starts out: private, shared with its group, or with everyone who has an account. "Default" follows the system setting.
-
-| | |
-| --- | --- |
-| Who it is for | Each person (Profile → Preferences) |
-| Default | `default` |
-| Choices | `default`, `private`, `shared`, `everyone` |
-| Kind | select |
-
 ## Shell
 
 ### `HISTSIZE`
@@ -1310,16 +1284,16 @@ Every setting of an EiN with all its modules: 128 of them, in the groups the Set
 | Kind | number |
 | Restarts | `trash-purger` |
 
-## Users and sharing
+## Users and access
 
-### `CFG_DEFAULT_SHARE_GROUP`
+### `CFG_DEFAULT_ACCESS_GROUP`
 
-**Default group**. The group anything created as shared belongs to. This is the grant that lets the rest of the household see it.
+**Default group**. The group anything created as shared belongs to. Empty, it is the creator’s own group and nobody else sees it until it is shared; name a group, such as users, to let that group see it.
 
 | | |
 | --- | --- |
 | Who it is for | Everyone (an administrator sets it) |
-| Default | `users` |
+| Default | empty, which means the creator's primary group |
 | Kind | group |
 
 ### `CFG_DEFAULT_USER_GROUPS`
@@ -1332,7 +1306,7 @@ Every setting of an EiN with all its modules: 128 of them, in the groups the Set
 | Default | `users` |
 | Kind | string |
 
-### `CFG_DEFAULT_SHARE_OWNER`
+### `CFG_DEFAULT_ACCESS_OWNER`
 
 **Default owner**. Who owns anything created as shared; a private album stays its creator's. Leave empty to let whoever creates it own it.
 
@@ -1342,7 +1316,7 @@ Every setting of an EiN with all its modules: 128 of them, in the groups the Set
 | Default | empty, which means the person who creates it |
 | Kind | user |
 
-### `CFG_DEFAULT_SHARE_MODE`
+### `CFG_DEFAULT_ACCESS_MODE`
 
 **Default permissions**. Who may see and who may change anything created as shared: its owner, its group and everyone else, each with no access, view or edit. Everyone else is visitors who are not signed in, where they may browse, and anyone with an account outside the group. Kept as an octal mode, as in 0750.
 

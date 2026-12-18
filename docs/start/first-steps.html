@@ -67,7 +67,7 @@
         <nav class="docs-nav" aria-label="Pages">
 <ul class="top"><li><a href="../index.html">Welcome</a></li></ul>
 <p class="docs-part">Core</p><section class="here"><h2>Getting started</h2><ul><li><a href="how-ein-works.html">How EiN works</a></li><li><a href="demo.html">Try the demo</a></li><li><a href="install.html">Install EiN</a></li><li><a href="first-steps.html" aria-current="page">First steps</a></li></ul></section>
-<section><h2>Using EiN</h2><ul><li><a href="../guide/interface.html">Finding your way around</a></li><li><a href="../guide/search.html">Search and the finder</a></li><li><a href="../guide/home.html">Home and statistics</a></li><li><a href="../guide/devices.html">Devices</a></li><li><a href="../guide/sharing.html">Sharing</a></li><li><a href="../guide/profile.html">Your profile, favourites and trash</a></li><li><a href="../guide/customizing.html">Your sidebar and top bar</a></li><li><a href="../guide/phone.html">EiN on a phone</a></li><li><a href="../guide/app-privacy.html">The EiN app's privacy policy</a></li><li><a href="../guide/webdav.html">WebDAV</a></li></ul></section>
+<section><h2>Using EiN</h2><ul><li><a href="../guide/interface.html">Finding your way around</a></li><li><a href="../guide/search.html">Search and the finder</a></li><li><a href="../guide/home.html">Home and statistics</a></li><li><a href="../guide/devices.html">Devices</a></li><li><a href="../guide/access.html">Access</a></li><li><a href="../guide/profile.html">Your profile, favourites and trash</a></li><li><a href="../guide/customizing.html">Your sidebar and top bar</a></li><li><a href="../guide/phone.html">EiN on a phone</a></li><li><a href="../guide/app-privacy.html">The EiN app's privacy policy</a></li><li><a href="../guide/webdav.html">WebDAV</a></li></ul></section>
 <section><h2>The shell and SSH</h2><ul><li><a href="../shell/terminal.html">The terminal</a></li><li><a href="../shell/bash.html">The shell language</a></li><li><a href="../shell/commands.html">Commands by task</a></li><li><a href="../shell/editor.html">The editor</a></li><li><a href="../shell/ssh-sftp.html">SSH and SFTP</a></li><li><a href="../shell/remote.html">Reaching other machines</a></li></ul></section>
 <section><h2>Administration</h2><ul><li><a href="../admin/install.html">Installing in detail</a></li><li><a href="../admin/network.html">Ports, HTTPS and remote access</a></li><li><a href="../admin/configuration.html">Configuration</a></li><li><a href="../admin/modules.html">Modules</a></li><li><a href="../admin/accounts.html">Accounts and groups</a></li><li><a href="../admin/permissions.html">Permissions in depth</a></li><li><a href="../admin/devices.html">Devices and their keys</a></li><li><a href="../admin/monitoring.html">Health and status</a></li><li><a href="../admin/processing.html">Processing and pipelines</a></li><li><a href="../admin/services-logs.html">Services and logs</a></li><li><a href="../admin/performance.html">Performance and sizing</a></li><li><a href="../admin/updating.html">Updating</a></li><li><a href="../admin/supervisor.html">The supervisor</a></li><li><a href="../admin/data.html">Your data: backup, moving and removing</a></li><li><a href="../admin/troubleshooting.html">Troubleshooting</a></li></ul></section>
 <section><h2>Concepts</h2><ul><li><a href="../concepts/nodes.html">Nodes and node types</a></li><li><a href="../concepts/tree.html">The tree</a></li><li><a href="../concepts/links.html">Links</a></li><li><a href="../concepts/files.html">Files and storage</a></li><li><a href="../concepts/pipelines.html">Changes and pipelines</a></li><li><a href="../concepts/devices.html">Devices, endpoints and drivers</a></li></ul></section>
@@ -259,12 +259,12 @@ Each setting says what it does and which module brought it, and is saved on its 
 <strong>Save change</strong>. <a href="../admin/configuration.html">Configuration</a> explains the page and the same settings
 in the terminal. Start with who sees what.</p>
 <p>Open <strong>Settings → Permissions</strong>. Its cards each say in a sentence what their settings come to.</p>
-<figure class="shot"><a href="../../assets/shots/settings-permissions@2x.webp"><img src="../../assets/shots/settings-permissions.webp" srcset="../../assets/shots/settings-permissions.webp 1x, ../../assets/shots/settings-permissions@2x.webp 2x" alt="Settings → Permissions with the New users, Visitors and Sharing cards" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>The demo shown here lets visitors browse; a family&#39;s own EiN keeps that off</figcaption></figure>
+<figure class="shot"><a href="../../assets/shots/settings-permissions@2x.webp"><img src="../../assets/shots/settings-permissions.webp" srcset="../../assets/shots/settings-permissions.webp 1x, ../../assets/shots/settings-permissions@2x.webp 2x" alt="Settings → Permissions with the New users, Visitors and Access cards" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>The demo shown here lets visitors browse; a family&#39;s own EiN keeps that off</figcaption></figure>
 <p><strong>Visitors.</strong> <strong>Visitors may browse</strong> is <strong>Off</strong> on a new install, and the setting itself advises
 keeping it off for a family&#39;s own archive. Off, anyone who has not signed in is asked to sign in.
-A share link still opens what it was made for (see <a href="../guide/sharing.html">Sharing</a>). Turn it on only
+A share link still opens what it was made for (see <a href="../guide/access.html">Access</a>). Turn it on only
 for an archive meant to be public. The setting is <a href="../reference/settings.html#cfg_guest_browsing"><code>CFG_GUEST_BROWSING</code></a>.</p>
-<p><strong>Sharing</strong> sets what anything created as shared starts with. With the Archive installed, that is
+<p><strong>Access</strong> sets what anything created as shared starts with. With the Archive installed, that is
 an album made with <strong>Create → Album</strong>, and a group filed from staging into a new album; the rest of
 this step speaks of albums for that reason. Its rows:</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
@@ -316,14 +316,14 @@ it, anyone else can&#39;t see it.&quot; Some common choices:</p>
 </tbody></table>
 </div>
 <p>Each row is saved on its own with <strong>Save change</strong>. A change applies to what is created afterwards;
-albums that exist keep their sharing, which you change with <strong>Share</strong>, as
-<a href="../guide/sharing.html">Sharing</a> shows. Each person can
+albums that exist keep their sharing, which you change with <strong>Access</strong>, as
+<a href="../guide/access.html">Access</a> shows. Each person can
 also narrow what they create, under <strong>Profile → Preferences → How widely what you create is
 shared</strong>.</p>
 <p><strong>Sign-in.</strong> A browser stays signed in for <strong>1 day</strong> after its last visit
 (<strong>Browser sign-in</strong>), and a session unused for <strong>12 hours</strong> ends (<strong>Idle session</strong>). Lengthen both
 on <strong>Settings → System → Sign-in</strong> if the family should stay signed in longer on their own devices.</p>
-<p><a href="../guide/sharing.html">Sharing</a> and <a href="../admin/permissions.html">Permissions in depth</a> explain what each
+<p><a href="../guide/access.html">Access</a> and <a href="../admin/permissions.html">Permissions in depth</a> explain what each
 choice does.</p>
 <h2 id="create-accounts-for-the-family">Create accounts for the family<a class="anchor" href="#create-accounts-for-the-family" aria-label="Link to this section"></a></h2>
 <p>Give each person an account of their own. With the Archive installed, what they upload waits in
@@ -348,7 +348,7 @@ other group. If some accounts are not family, make a group for the family:</p>
 <li>Type a <strong>Name</strong>, such as <code>family</code>, a <strong>Title</strong>, such as Family, and
 tick the <strong>Members</strong>.</li>
 <li>Choose <strong>Create group</strong>.</li>
-<li>On <strong>Settings → Permissions</strong>, choose the group as <strong>Group</strong> on the <strong>Sharing</strong> card, and add it
+<li>On <strong>Settings → Permissions</strong>, choose the group as <strong>Group</strong> on the <strong>Access</strong> card, and add it
 under <strong>Groups</strong> on the <strong>New users</strong> card, so the New user form ticks it for each new account.</li>
 </ol>
 <p>Group changes reach a person the next time they sign in.</p>

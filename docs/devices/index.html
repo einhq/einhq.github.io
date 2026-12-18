@@ -67,7 +67,7 @@
         <nav class="docs-nav" aria-label="Pages">
 <ul class="top"><li><a href="../index.html">Welcome</a></li></ul>
 <p class="docs-part">Core</p><section><h2>Getting started</h2><ul><li><a href="../start/how-ein-works.html">How EiN works</a></li><li><a href="../start/demo.html">Try the demo</a></li><li><a href="../start/install.html">Install EiN</a></li><li><a href="../start/first-steps.html">First steps</a></li></ul></section>
-<section><h2>Using EiN</h2><ul><li><a href="../guide/interface.html">Finding your way around</a></li><li><a href="../guide/search.html">Search and the finder</a></li><li><a href="../guide/home.html">Home and statistics</a></li><li><a href="../guide/devices.html">Devices</a></li><li><a href="../guide/sharing.html">Sharing</a></li><li><a href="../guide/profile.html">Your profile, favourites and trash</a></li><li><a href="../guide/customizing.html">Your sidebar and top bar</a></li><li><a href="../guide/phone.html">EiN on a phone</a></li><li><a href="../guide/app-privacy.html">The EiN app's privacy policy</a></li><li><a href="../guide/webdav.html">WebDAV</a></li></ul></section>
+<section><h2>Using EiN</h2><ul><li><a href="../guide/interface.html">Finding your way around</a></li><li><a href="../guide/search.html">Search and the finder</a></li><li><a href="../guide/home.html">Home and statistics</a></li><li><a href="../guide/devices.html">Devices</a></li><li><a href="../guide/access.html">Access</a></li><li><a href="../guide/profile.html">Your profile, favourites and trash</a></li><li><a href="../guide/customizing.html">Your sidebar and top bar</a></li><li><a href="../guide/phone.html">EiN on a phone</a></li><li><a href="../guide/app-privacy.html">The EiN app's privacy policy</a></li><li><a href="../guide/webdav.html">WebDAV</a></li></ul></section>
 <section><h2>The shell and SSH</h2><ul><li><a href="../shell/terminal.html">The terminal</a></li><li><a href="../shell/bash.html">The shell language</a></li><li><a href="../shell/commands.html">Commands by task</a></li><li><a href="../shell/editor.html">The editor</a></li><li><a href="../shell/ssh-sftp.html">SSH and SFTP</a></li><li><a href="../shell/remote.html">Reaching other machines</a></li></ul></section>
 <section><h2>Administration</h2><ul><li><a href="../admin/install.html">Installing in detail</a></li><li><a href="../admin/network.html">Ports, HTTPS and remote access</a></li><li><a href="../admin/configuration.html">Configuration</a></li><li><a href="../admin/modules.html">Modules</a></li><li><a href="../admin/accounts.html">Accounts and groups</a></li><li><a href="../admin/permissions.html">Permissions in depth</a></li><li><a href="../admin/devices.html">Devices and their keys</a></li><li><a href="../admin/monitoring.html">Health and status</a></li><li><a href="../admin/processing.html">Processing and pipelines</a></li><li><a href="../admin/services-logs.html">Services and logs</a></li><li><a href="../admin/performance.html">Performance and sizing</a></li><li><a href="../admin/updating.html">Updating</a></li><li><a href="../admin/supervisor.html">The supervisor</a></li><li><a href="../admin/data.html">Your data: backup, moving and removing</a></li><li><a href="../admin/troubleshooting.html">Troubleshooting</a></li></ul></section>
 <section><h2>Concepts</h2><ul><li><a href="../concepts/nodes.html">Nodes and node types</a></li><li><a href="../concepts/tree.html">The tree</a></li><li><a href="../concepts/links.html">Links</a></li><li><a href="../concepts/files.html">Files and storage</a></li><li><a href="../concepts/pipelines.html">Changes and pipelines</a></li><li><a href="../concepts/devices.html">Devices, endpoints and drivers</a></li></ul></section>
@@ -1025,10 +1025,13 @@ played.</p>
 <a href="../admin/accounts.html#private-groups">private groups</a> off, even while one is on. A list naming
 private media is refused, as in <code>/archive/albums/Summer-2025/IMG_0042.jpg: private media is not played or shown on a device</code>, and a page shows what it shows with them off. Something made private
 while it plays is let go of at the next look at the device.</p>
+<p><code>show</code> keeps no history, as the paths written to it name media that may be made private later: its
+history holds only the line it is on, and what was last written to it is kept while the speaker or
+screen plays or shows something, or for a minute after it was written.</p>
 <p>A list written as one of your groups sees things gives the speaker or screen only what that group
 may see, its pages included: from the terminal with <code>show-as family &#39;find … | sort &gt; /dev/living-room-tv/show&#39;</code>, and over HTTP with <code>as=</code> added to the address, as in a <code>POST</code> to
 <code>/file/dev/living-room-tv/show?as=family</code>. The <code>show</code> is written as you, and the group need not
-reach the device. See <a href="../guide/sharing.html#show-pictures-only-as-a-group-sees-them">Show pictures only as a group sees them</a>.</p>
+reach the device. See <a href="../guide/access.html#show-pictures-only-as-a-group-sees-them">Show pictures only as a group sees them</a>.</p>
 <p>A TV that has both Cast and a DLNA renderer is one device. EiN plays on it over Cast, and over its
 renderer when Cast does not answer, and then asks and tells it over the one it played on until the
 list is done. A DLNA renderer plays one thing at a time, so EiN gives it the next as the one before
@@ -1068,9 +1071,9 @@ cannot be chosen until it answers again. Choose one to give it what is open, and
 of the screen says what it answered, such as <strong>Kitchen speaker: playing evening-song</strong>, or why it
 refused. The square beside each stops what it plays. <strong>Show as</strong>, above the list, gives them only
 what one of your groups may see, such as <strong>Family</strong>, and is kept in the browser for the next time:
-see <a href="../guide/sharing.html#show-pictures-only-as-a-group-sees-them">Show pictures only as a group sees them</a>.</p>
+see <a href="../guide/access.html#show-pictures-only-as-a-group-sees-them">Show pictures only as a group sees them</a>.</p>
 <p>A TV where your phone is, which EiN does not reach itself, has a button of its own, the cast icon
-<strong>Show on a screen near you</strong>, beside <strong>Share</strong> and <strong>Edit</strong>, and in the viewer under the picture
+<strong>Show on a screen near you</strong>, beside <strong>Access</strong> and <strong>Edit</strong>, and in the viewer under the picture
 or, on a phone, in its top right corner (<a href="../dashboard/screens.html#on-a-tv-where-your-phone-is">On a TV where your phone is</a>).</p>
 <p><code>player</code> and <code>playing</code> say what it plays, <code>pause</code>, <code>play</code> and <code>stop</code> act on it, and a number of
 seconds written to <code>seek</code> goes there. A Cast speaker or screen that lets go of the list on its own
@@ -1265,7 +1268,7 @@ devices-snmp 192.0.2.40            <span class="hljs-comment"># what a NAS answe
 <td><code>CFG_DEVICES_HISTORY</code></td>
 <td><strong>Reading history</strong></td>
 <td><code>365 day</code></td>
-<td>How long an endpoint&#39;s values are kept: <code>30 day</code>, <code>90 day</code>, <code>365 day</code> or <code>forever</code>. It applies to endpoints found from then on; one found before keeps its own, which <code>attrs</code> on the endpoint changes (below)</td>
+<td>How long an endpoint&#39;s values are kept: <code>30 day</code>, <code>90 day</code>, <code>365 day</code> or <code>forever</code>. It applies to endpoints found from then on; one found before keeps its own, which <code>attrs</code> on the endpoint changes (below). A speaker&#39;s or screen&#39;s <code>show</code> keeps only its latest</td>
 </tr>
 <tr>
 <td><code>CFG_DEVICES_MIN_INTERVAL</code></td>

@@ -56,18 +56,19 @@
 
   <!-- No chip -->
   <rect x="432" y="136" width="344" height="88" rx="10" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.25" />
-  <rect x="452" y="150" width="76" height="26" rx="13" fill="none" stroke="#a2abbb" stroke-opacity="0.6" stroke-width="1.25" stroke-dasharray="5 4" />
-  <text x="490" y="168" text-anchor="middle" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#a2abbb">no chip</text>
+  <rect x="452" y="150" width="150" height="26" rx="13" fill="#a2abbb" fill-opacity="0.18" />
+  <text x="527" y="168" text-anchor="middle" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600"
+    fill="#a2abbb">All logged-in users</text>
   <text x="452" y="194" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#a2abbb">Everyone with an account can see it</text>
 
   <!-- Restricted -->
   <rect x="432" y="248" width="344" height="88" rx="10" fill="#fd7e14" fill-opacity="0.08" stroke="#fd7e14" stroke-opacity="0.7" stroke-width="1.25" />
-  <rect x="452" y="262" width="104" height="26" rx="13" fill="#fd7e14" fill-opacity="0.18" />
-  <text x="504" y="280" text-anchor="middle" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600"
-    fill="#fd7e14">Restricted</text>
+  <rect x="452" y="262" width="150" height="26" rx="13" fill="#fd7e14" fill-opacity="0.18" />
+  <text x="527" y="280" text-anchor="middle" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600"
+    fill="#fd7e14">Group names +1</text>
   <text font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#a2abbb">
-    <tspan x="452" y="304">Only some of the people with an account</tspan>
-    <tspan x="452" y="322">can see it</tspan>
+    <tspan x="452" y="304">The groups and people it is shared with,</tspan>
+    <tspan x="452" y="322">named</tspan>
   </text>
 
   <!-- Private -->

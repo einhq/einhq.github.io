@@ -130,10 +130,10 @@ Removing the module never removes the folders under `/archive`, since they hold 
    which <kbd>Enter</kbd> accepts on a computer; or choose **Create album…** in the group's ⋯ menu,
    check the **Name** and choose **Create album**. The pictures leave staging for the album, which is now under **Albums**. Every
    decision can be undone. See [Sorting in staging](staging.md).
-3. **Share an album.** Open the album and choose **Share** in its header. Under **Who can see it**,
+3. **Share an album.** Open the album and choose **Access** in its header. Under **Who can see it**,
    **Default** lets everyone with an account see it, and **Private** only its owner; for someone
    without an account, choose **Create link** under **Share with a link**. See
-   [Sharing](../guide/sharing.md).
+   [Access](../guide/access.md).
 
 Then name the people in your pictures ([People and faces](people.md)), and find what you have
 ([Searching your pictures](search.md)). An administrator setting EiN up for a family finds the

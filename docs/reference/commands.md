@@ -2,7 +2,7 @@
 
 # Commands
 
-Every command an EiN with all its modules has: 509 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
+Every command an EiN with all its modules has: 514 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
 
 ## Reading an entry
 
@@ -21,13 +21,16 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Core
 
-[All 242 in full](commands-core.md).
+[All 244 in full](commands-core.md).
 
 | Command | What it does |
 | --- | --- |
 | [abspath](commands-core.md#abspath) | Ensure path is abspath. |
+| [access](commands-core.md#access) | Show and set who has access to a node, and read the access log. |
+| [access-info](commands-core.md#access-info) | Show who has access to a node, and through what. |
 | [access-log](commands-core.md#access-log) | Show who signed in or out, opened a share link or downloaded what, from where, and when (administrators only) |
 | [access-log-purge](commands-core.md#access-log-purge) | Remove access-log records older than a given age, so the access log does not grow without bound (administrators only) |
+| [access-set](commands-core.md#access-set) | Set who has access to nodes and everything below them. |
 | [acl](commands-core.md#acl) | Display or modify a node access control list. |
 | [admin](commands-core.md#admin) | Become the administrator in this terminal, for a member of the sudo group (user-elevate) |
 | [attrs](commands-core.md#attrs) | Display or set node attributes. |
@@ -51,7 +54,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [config](commands-core.md#config) | Read and change system and personal settings. |
 | [config-get](commands-core.md#config-get) | Print the effective value of one setting; for a key, only whether it is set. |
 | [config-list](commands-core.md#config-list) | List settings with their effective values. |
-| [config-publish](commands-core.md#config-publish) | Copy settings from this process's environment into /etc/environment. |
+| [config-publish](commands-core.md#config-publish) | Copy settings from this process's environment into /etc/environment, and move values saved under a setting's former name to its name. |
 | [config-set](commands-core.md#config-set) | Change a setting, or several at once, and restart the services that read them only at start. |
 | [config-unset](commands-core.md#config-unset) | Reset settings to what the deployment or the default says. |
 | [cp](commands-core.md#cp) | Copy files and directories. |
@@ -101,10 +104,11 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [group-list](commands-core.md#group-list) | List the groups; as JSON with each one's description, built-in role and whether it has a home. |
 | [group-members](commands-core.md#group-members) | List members of a group, each a member or an admin: the administrator's, and the group's members'. |
 | [group-remove-member](commands-core.md#group-remove-member) | Remove a user from a group, and its admin role there; from users (everyone), take the account out of what is shared with every account. The administrator's, and a group's admins' where its membership is not the administrator's alone, who never remove its last admin. |
-| [group-set-role](commands-core.md#group-set-role) | Make a member of a group an admin of it, or a member only. The administrator's, and a group's admins' where its membership is not the administrator's alone, who never take the role from its last admin. |
 | [group-rename](commands-core.md#group-rename) | Change a group's name: its home, its members, the links into them, the settings that name it and the modules kept to it follow, and what is shared with it stays shared with it. |
 | [group-resolve](commands-core.md#group-resolve) | Resolve group name to GID or vice versa. |
-| [group-update](commands-core.md#group-update) | Update a group's title or description; its gid is fixed when it is created. |
+| [group-set-role](commands-core.md#group-set-role) | Make a member of a group an admin of it, or a member only. The administrator's, and a group's admins' where its membership is not the administrator's alone, who never take the role from its last admin. |
+| [group-update](commands-core.md#group-update) | Update a group's title or description, or make it private or not; its gid is fixed when it is created. |
+| [group-use](commands-core.md#group-use) | Turn a private group of yours on in this shell, or with --session the whole sign-in, after entering your password again, so what it holds shows; or off again. Without a group, list your private groups and whether each is on. |
 | [gunzip](commands-core.md#gunzip) | Decompress each FILE.gz into FILE (FILE.tgz into FILE.tar), removing it unless -k; with no file, or -, stdin to stdout. Reads several gzip members one after another, and zeros after the last, as one stream. |
 | [gzip](commands-core.md#gzip) | Compress each file into FILE.gz, removing the file unless -k, or decompress it with -d; with no file, or -, stdin to stdout. Streams the bytes, so a file of any size takes little memory. |
 | [head](commands-core.md#head) | Output the first part of files, logs, or stdin; on a queue, the next entries without consuming them. |
@@ -209,10 +213,8 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [service-stop](commands-core.md#service-stop) | Stop a service. |
 | [service-stop-all](commands-core.md#service-stop-all) | Stop all running services. |
 | [session-reap](commands-core.md#session-reap) | Remove session and tty nodes left behind by dead shells. |
-| [share](commands-core.md#share) | Show and set who has access to a node. |
-| [share-info](commands-core.md#share-info) | Show who has access to a node, and through what. |
 | [share-link](commands-core.md#share-link) | Make, list, change and turn off links that open a node without signing in. |
-| [share-set](commands-core.md#share-set) | Set who has access to nodes and everything below them. |
+| [show-as](commands-core.md#show-as) | Run a command line showing things as one of your groups sees them: only what that group may read, and you too, and no writes. For a slideshow or a cast that leaves out what the group was never given. |
 | [sleep](commands-core.md#sleep) | Delay for a specified amount of time. |
 | [sort](commands-core.md#sort) | Sort lines of text. |
 | [ssh](commands-core.md#ssh) | Log in to another machine or run a command there (members of group ssh) |
@@ -268,17 +270,9 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [www](commands-core.md#www) | Manage active Web UI. |
 | [xargs](commands-core.md#xargs) | Run a command with the items read from stdin as its arguments, as GNU xargs does: as many per run as fit, or -n per run, or one input line per run with -L, or once per line with -I replacing a string in the command. Items are separated by blanks and newlines, with quotes and backslashes as GNU has them; -0 and -d split on one character instead. The command reads an empty stdin, or the terminal with -o; with no command it is echo. -P runs several at once, -p asks before each run. Exits 123 when a run failed, 124 when one exited 255, 125 when one was killed, 126 or 127 when one could not run. |
 
-## Album folders
-
-[All 1 in full](../album-folders/commands.md).
-
-| Command | What it does |
-| --- | --- |
-| [album-folders](../album-folders/commands.md#album-folders) | Keep the albums as folders of real files on disk, for browsing outside EiN (status, sync, watch) |
-
 ## Archive
 
-[All 147 in full](../archive/commands.md).
+[All 148 in full](../archive/commands.md).
 
 | Command | What it does |
 | --- | --- |
@@ -425,6 +419,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [trip-album](../archive/commands.md#trip-album) | Make a trip of a track an album, a new one or one that is there, or take it from its album. |
 | [trip-edit](../archive/commands.md#trip-edit) | Join a track's trip to the one before it, or part the track on a day, and derive its trips again. |
 | [trip-list](../archive/commands.md#trip-list) | A track's trips and stays, as track-trips last derived them. |
+| [user-set-person](../archive/commands.md#user-set-person) | Link an account to the person in the archive it is, or take the link away. |
 | [voiceprint-file](../archive/commands.md#voiceprint-file) | Find the voices of an audio or video recording: who speaks when, with one voiceprint per voice. |
 | [weather](../archive/commands.md#weather) | The weather at a place and time, or every hour of a span with --to: temperature, wind and cloud cover from the nearest SMHI station, or from Open-Meteo. |
 | [weather-forecast](../archive/commands.md#weather-forecast) | The weather at a place now and in the hours and days ahead, from Open-Meteo. |
@@ -542,7 +537,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [games-adopt](../games/commands.md#games-adopt) | Make a game from where a game module kept it before games were nodes, a file or a folder, a game of the module in /archive/games: the file, or the folder's files, moved into it and the folder removed; the links that led to the game, players' favourites, led to it; each player's saves of it named as the game, from its old id; and what the module says of it kept on it. A game module's setup runs it once over its old folder. |
 | [games-describe](../games/commands.md#games-describe) | Keep on each game's node, as its attributes, what its game module's list command says of it: its title as name, genre, description, year, developer, publisher, players, platform, and the game it needs. Search finds a game by them. An upload, a download and the move of the games run it. |
 | [games-fetch](../games/commands.md#games-fetch) | Fetch a free game a game module offers, as Download on the Games page does: its release is fetched, checked against its SHA-256 and, a zip, unpacked, and what the module keeps of it moved into a new game named as the offer in /archive/games, whose module's description is kept on it, or, for what is no game but what the module's games play on, into the module's data folder in /var/lib/games; readable by everyone when the offer is public. A game whose module fetches it itself is fetched with the module's own command. |
-| [games-host](../games/commands.md#games-host) | Host a game that others here join, and whoever holds a share link to the game made with --sockets: its module's service runs it until you stop it with games-stop or nobody has played for five minutes. |
+| [games-host](../games/commands.md#games-host) | Host a game that others here join, and whoever holds a share link to the game made with --sockets: its module's service runs it until you stop it with games-stop or nobody has played for five minutes. A game may be hosted many times over, up to 3 at once by one person and 8 at once in all. |
 | [games-join](../games/commands.md#games-join) | The way into a hosted game: its socket node, which a player's page connects to and carries the game's datagrams both ways over, and the address the game connects to. |
 | [games-list](../games/commands.md#games-list) | List the game modules installed and their games: each module's drop-in in /etc/games.d, and the games its list command answers, run as the caller. |
 | [games-new](../games/commands.md#games-new) | Make a new game of a game module in /archive/games, empty, for an upload to fill: the Games page makes one for each game dropped on it. It takes the name given, or the first free one after it, 'name (2)' and on. |

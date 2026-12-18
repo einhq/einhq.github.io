@@ -180,8 +180,8 @@ Its page says so: "No serial and no make/model — nothing is matched to this ca
 `camera-link --camera` links files to it by hand."
 
 Anyone signed in can register a camera. Changing it afterwards, with the buttons this page
-describes, is offered to whoever may change it, which the camera's **Share** dialog shows and sets
-(see [Sharing](../guide/sharing.md)).
+describes, is offered to whoever may change it, which the camera's **Access** dialog shows and sets
+(see [Access](../guide/access.md)).
 
 ## A camera's page
 
@@ -193,10 +193,10 @@ for spaces and no punctuation: **David's 7D** would be `/cameras/Davids_7D`.
 Under the name, the header shows the current owners (up to three, then "and N more"), how many
 files the camera took and in which years, such as **75 files · 2025–2026** (**N+ files** when
 counting stopped at its limit), and the camera's labels. For those who may change the camera, the
-corner has **Share** and **Edit**, and the ⋮ menu has **Add event** and **Move to trash**. On a
+corner has **Access** and **Edit**, and the ⋮ menu has **Add event** and **Move to trash**. On a
 phone they are all under ⋮.
 
-![The camera page of Ruby's iPhone: Ruby Wrenfield and "75 files · 2025–2026" under the name, Share and Edit at the top right, and the tabs Info and Media; on the Info tab its timeline with the albums Christmas in Wellington and Ruby's Wellington on the left, and on the right Camera with Apple, iPhone 15 and Pacific/Auckland above Link existing media, Owners with Ruby Wrenfield, dates unknown, and Device with Ruby's iPhone](../../assets/shots/camera.webp "A phone's camera: who owns it, the albums it took pictures for, and the phone it is part of.")
+![The camera page of Ruby's iPhone: Ruby Wrenfield and "75 files · 2025–2026" under the name, Access and Edit at the top right, and the tabs Info and Media; on the Info tab its timeline with the albums Christmas in Wellington and Ruby's Wellington on the left, and on the right Camera with Apple, iPhone 15 and Pacific/Auckland above Link existing media, Owners with Ruby Wrenfield, dates unknown, and Device with Ruby's iPhone](../../assets/shots/camera.webp "A phone's camera: who owns it, the albums it took pictures for, and the phone it is part of.")
 
 | Tab       | What it shows                                                                                                                                                                                         |
 | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

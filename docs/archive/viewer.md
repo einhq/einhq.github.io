@@ -101,7 +101,7 @@ picture to picture and the next time you open it.
 
 **Show toolbar** in ⋮ (on a computer **More** at the right end of the bar) floats the
 [file's actions](#change-a-file-from-the-toolbar) as icons on a dark, rounded strip at the top of the viewer, where it stays from picture to picture (on a phone
-under the date, with larger icons): **Edit**, **Share**, **Add to album**,
+under the date, with larger icons): **Edit**, **Access**, **Add to album**,
 **Edit faces**, **Edit text**, **Restore…**, **Rotate left**, **Rotate right** and the others, as
 the file allows. Point at an icon to see its name. An action that is on, such as drawing faces or a
 mirrored picture, has its icon coloured. Past a divider at its right end, × (**Hide toolbar**)
@@ -164,6 +164,7 @@ text laid on the picture, the mouse wheel scrolls the text; hold <kbd>Ctrl</kbd>
 | <kbd>←</kbd> / <kbd>→</kbd>  | Previous / next file                                                  |
 | <kbd>i</kbd>                 | Show or hide the details                                              |
 | <kbd>f</kbd>                 | Show or hide the faces                                                |
+| <kbd>e</kbd>                 | Edit the faces shown, or stop                                         |
 | <kbd>t</kbd>                 | Show or hide the text in the picture                                  |
 | <kbd>s</kbd>                 | Favourite or unfavourite                                              |
 | <kbd>+</kbd> or <kbd>=</kbd> | Zoom in                                                               |
@@ -233,7 +234,7 @@ folded is remembered in this browser, for the next picture and the next visit. F
 
 | Row         | What it shows                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The file    | The file name, which downloads the original, and its size. Under it a line of facts: `3200 × 2400 · 7.7 MP · ISO 100 · 1/250 s`; a video adds its length and frame rate, and a recording its length, kbps, kHz and `mono` or `stereo`; a document shows its first page's size in millimetres, such as `210 × 297 mm`. Then the sharing chip, which says who can see the file ([Sharing](../guide/sharing.md)), and the file's labels; a label opens a search for it ([Media, Year and labels](media.md)). On a computer close sits at the right.                                                                                                                                  |
+| The file    | The file name, which downloads the original, and its size. Under it a line of facts: `3200 × 2400 · 7.7 MP · ISO 100 · 1/250 s`; a video adds its length and frame rate, and a recording its length, kbps, kHz and `mono` or `stereo`; a document shows its first page's size in millimetres, such as `210 × 297 mm`. Then the sharing chip, which says who can see the file ([Access](../guide/access.md)), and the file's labels; a label opens a search for it ([Media, Year and labels](media.md)). On a computer close sits at the right.                                                                                                                                    |
 | Description | What someone wrote about the file.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | Duplicates  | Only for a file of yours still in your staging area that has exact copies: the other files with its bytes, as a small grid; click one to compare. See [Duplicates](duplicates.md).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | Transcript  | For videos and recordings with speech: what is said, line by line. See [Read along with a transcript](#read-along-with-a-transcript).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
@@ -330,6 +331,13 @@ its card, to open the review over the viewer, where you name them or say they ar
 already have. When you may change the picture, the card also has **Not a person** (**Remove tag**
 for a tag), as above. [People and faces](people.md) describes the review and how recognition works.
 
+A face that belongs to nobody, one too small or turned away for recognition to start a person for,
+is listed the same way under the name **Unidentified**, and its box on the picture reads the same.
+Click the row, the box's name or **Name this person** in its card, when you may change the picture,
+to open **Who is this?** (see [Draw or correct a face box](#draw-or-correct-a-face-box)). Its
+**Not a person** hides the face and keeps recognition from putting it on anyone; on a tag the
+choice reads **Remove the tag**.
+
 ![The viewer on a black-and-white scanned print of a bride and groom on church steps, dated Saturday, 16 June 1956; the details panel names Helen's scanner as the camera, the album Arthur and Peggy's wedding, and two faces listed as Unknown RVVY0G and Unknown JCJY21](../../assets/shots/scan.webp "A scanned print. The camera row names the scanner it was digitized on, and the two faces nobody has named yet wait under placeholder names; clicking one opens the review where you say who it is.")
 
 ### The Details section
@@ -360,7 +368,7 @@ you may only see to an album, select it in a grid and use **Add to album** in th
 | Icon                                  | Who sees it                                                                        | What it does                                                                                                                                                                                                                                                                                                 |
 | ------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Edit**                              | Readers who may change the file                                                    | Opens **Edit file**: description, labels and location. See below.                                                                                                                                                                                                                                            |
-| **Share**                             | Readers who may change the file                                                    | Opens the Share dialog for this file. See [Sharing](../guide/sharing.md).                                                                                                                                                                                                                                    |
+| **Access**                            | Readers who may change the file                                                    | Opens the Access dialog for this file. See [Access](../guide/access.md).                                                                                                                                                                                                                                     |
 | **Add to album**                      | Readers who may change the file                                                    | Opens **Add to an album**. Type part of an album's name to find it, or a name that is not taken to make an album by that name. The file is linked into the album, not copied; a file from your staging area moves into it instead. A message such as **1 added to Christmas in Wellington** offers **Undo**. |
 | **Edit faces**                        | Readers who may change the file, on photos and videos, not on a phone held upright | Draw, move or remove face boxes. See [Draw or correct a face box](#draw-or-correct-a-face-box).                                                                                                                                                                                                              |
 | **Edit text**, **Add text**           | Readers who may change the file, on photos                                         | Opens the text in the picture to correct it, or to write it by hand. See [Correct the text, or add it by hand](#correct-the-text-or-add-it-by-hand).                                                                                                                                                         |
@@ -407,7 +415,9 @@ a face nobody has named yet.
 - With the faces pinned, click a box as you would its name. Unpinned, a box is part of the picture:
   a click or a double-click on a face does what it does anywhere else on the picture, so zooming in
   on a face never opens the person by accident.
-- A face that belongs to nobody reads **Unassigned**.
+- A name shows under its box, or above it for a face along the bottom of the picture, and never
+  runs off its left or right edge.
+- A face that belongs to nobody reads **Unidentified**, and is listed with the faces nobody has named.
 - A dashed box is a tag: "Tag: a box with a name, not used to recognise faces". It says who is
   there without helping to recognise them in other pictures. A box drawn by hand is a tag, and so
   is a found face whose box someone has moved or resized.
@@ -421,34 +431,46 @@ picture while you draw, and the one on the bar still plays. A box you draw on a 
 that moment and shows from half a second before it to half a second after. A box already there can
 be chosen and removed or given to someone else, but not moved or resized.
 
-1. On the toolbar, choose **Edit faces**. The bar under the picture reads **Draw a new box or
-   select a face**, and every box shows.
+1. On the toolbar, choose **Edit faces**, or press <kbd>e</kbd> while the faces are shown. The bar
+   under the picture reads **Draw a new box or select a face**, and every box shows.
 2. To add a face, drag a box over it. To change a face, click its box.
 3. Drag the box to move it, or drag one of the round handles on its edges and corners to resize it.
    The bar reads **Adjust the box, change who it is, or remove it**.
-4. Under the box, choose:
-   - **Done** to save the box;
-   - **Cancel** to drop your changes to it;
+4. Under the box, or above it for a box along the bottom of the picture, choose:
+   - **Done** (<kbd>Enter</kbd>) to save the box;
+   - **Cancel** (<kbd>Esc</kbd>) to drop your changes to it;
    - the person's name (tooltip **Change who this is**) to say who the face is, in the dialog
      described below;
-   - **Remove**, then **Confirm remove**, to take the face away.
+   - **Remove**, then **Confirm remove**, to take the face away. On the keyboard, <kbd>Delete</kbd>,
+     then <kbd>Delete</kbd> or <kbd>Enter</kbd>.
 
 A box you drew is given an unidentified person of its own, and the review opens so you can name
 them or say they are someone already in the archive. A found face whose box you move or resize
-keeps its person, but becomes a tag and no longer helps recognition. To leave **Edit faces**, choose
-it again on the toolbar, press × in the bar under the picture, or press <kbd>Esc</kbd>.
+keeps its person, but becomes a tag and no longer helps recognition.
+
+**Edit faces** stays on as you step to the next or previous photo with the arrows or <kbd>←</kbd> and
+<kbd>→</kbd>, so you can go through an album fixing faces; the keys wait while a box is selected,
+until you press **Done** or **Cancel**. It ends on a video, and on a photo you may not change. To
+leave **Edit faces**, choose it again on the toolbar, press × in the bar under the picture, press
+<kbd>e</kbd>, or press <kbd>Esc</kbd> (with a box selected, the first <kbd>Esc</kbd> cancels the box).
 
 The dialog for a face's name is **Who is this?**, with **Now marked as Helen Okafor** or
-**Not marked as anyone** under the title:
+**Not marked as anyone** under the title, and the face beside a **Their name** box that works as
+the one in an [unidentified person's review](people.md#look-at-everything-before-you-decide):
 
-- **Someone I know**: pick the person in **Who it is**, then press **Move**.
-- **Someone new**: "the face becomes a new unidentified person, for you to name now or later".
-  Press **Move**.
-- **Let recognition decide**: the face is matched again against everyone else. Press
-  **Match again**. The bar then says what happened, such as **Recognition matched the face to Ruby
+- Type a name. As you type, the box lists the people who already have a name, each with their
+  picture, and with their full name in brackets when it says more, such as **Ruby Wrenfield (Ruby
+  Anne Wrenfield)**; two people of the same name are told apart that way. Pick one, or press
+  <kbd>Enter</kbd> or **Add to &lt;name&gt;** on a name someone already has, and the face moves to
+  them. A name nobody has yet makes the face a new person of that name; the button reads **Name**.
+- **Someone new**: the face becomes a new unidentified person, and its review opens for you to name
+  it now or later.
+- **Let recognition decide**: the face is matched again against everyone else. The bar then says what happened, such as **Recognition matched the face to Ruby
   Wrenfield.**, **Recognition made the face a new unidentified person.** or **Recognition left the
-  face unassigned: too small or unclear to start a new person.** This choice is not there for a
-  tag, which recognition cannot match.
+  face unidentified: too small or unclear to start a new person. It stays in the list to be
+  identified.** This choice is not there for a tag, which recognition cannot match.
+- **Not a person**: the face is hidden and recognition never puts it on anyone. For a tag the
+  button reads **Remove the tag**, and the box is deleted.
 
 Changes you make to faces are decisions by a person, and later recognition runs leave them alone;
 see [People and faces](people.md).
@@ -904,7 +926,7 @@ the selection bar. Visitors who are not signed in have no favourites and see no 
 | A visitor who is not signed in       | No heart, no toolbar and no sharing chip. **Path** is plain text.                                                                                                                                                                               |
 | Someone who opened a share link      | The pictures without the details panel; its handle and <kbd>i</kbd> are not there.                                                                                                                                                              |
 
-[Sharing](../guide/sharing.md) explains who can see what.
+[Access](../guide/access.md) explains who can see what.
 
 ## When something is not as expected
 

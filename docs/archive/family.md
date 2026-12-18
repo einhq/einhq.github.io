@@ -23,7 +23,7 @@ of the controls are shown only to an administrator:
 An administrator is someone signed in as `admin`, or a member of the `sudo` group who has chosen
 **Administer…** in the account menu and entered their password again. See
 [Accounts and groups](../admin/accounts.md). Who may change a person or a location is a matter of
-its sharing; see [Sharing](../guide/sharing.md).
+its sharing; see [Access](../guide/access.md).
 
 Everyone else reads the tree, the homes and the timelines like any other page, and sees no ⋯ menus
 on the tree's cards and no **Add home** button.

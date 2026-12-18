@@ -19,7 +19,7 @@ own, use an account made for screens, so a screen sees only what it should:
    lists, and **devices** for the devices.
 3. Take it out of the **Users** group: on the account, untick **Users** under **Groups**. Every
    account is in it, and it sees what is shared with everyone with an account, such as most albums
-   and people. Left in, so does the screen. The share dialog says so when the account you choose
+   and people. Left in, so does the screen. The **Access** dialog says so when the account you choose
    is still in it.
 
 A card showing something the account may not read, such as a device outside its groups, says so on
@@ -31,7 +31,7 @@ administrator makes one as another account.
 
 ## Make the display link
 
-1. Open the dashboard and choose **Share**.
+1. Open the dashboard and choose **Access**.
 2. Under **Show it on a screen**, choose **Shows it as**: the account for screens. Choosing
    yourself warns that anyone with the link can read everything you can.
 3. Choose how long it **Works for**. A screen wants **No end date**, which the dialog offers first.
@@ -124,7 +124,7 @@ message <id> '{"seek":80}'` moves the slideshow's video to 1:20.
 
 When you reach EiN over the internet, away from home, the cast icon, **Show on a screen near you**,
 gives a TV where you are a dashboard's wall, an album's slideshow or the slideshow of what the
-**Media** page found, from the header's corner after **Share** and **Edit** (beside **⋮** on a
+**Media** page found, from the header's corner after **Access** and **Edit** (beside **⋮** on a
 phone), and the file open in the [viewer](../archive/viewer.md), from the bar under the picture, or
 on a phone from the viewer's top right corner. EiN cannot see the TV in the room you are in, but
 your browser can: EiN makes something the TV can fetch, and the browser hands its address to the TV
@@ -146,7 +146,7 @@ you choose in its own list of screens. The TV then fetches it from EiN, over the
   video of that page.
 
 What goes is what you may see, or what one of your groups may when one is chosen under **Show as**
-in the **Casting** dialog or the **Show on** dialog ([Show pictures only as a group sees them](../guide/sharing.md#show-pictures-only-as-a-group-sees-them)).
+in the **Casting** dialog or the **Show on** dialog ([Show pictures only as a group sees them](../guide/access.md#show-pictures-only-as-a-group-sees-them)).
 
 - Chrome offers the Google Cast screens on the network you are on, and Safari the AirPlay ones.
   Firefox offers none, and the icon is not there.
@@ -205,7 +205,7 @@ answers the address, `stream-file --renew <id>` keeps it five minutes more and `
 
 ## Turn it off
 
-Choose **Delete link** in the dashboard's **Share** dialog. Every screen showing it goes to **This
+Choose **Delete link** in the dashboard's **Access** dialog. Every screen showing it goes to **This
 link no longer works** at once. Deleting the account does the same for every link shown as it.
 
 ## From the terminal

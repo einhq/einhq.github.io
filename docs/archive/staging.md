@@ -309,7 +309,7 @@ Instead of the proposal you can choose another way, with a button of the card or
 Filing moves the files out of your staging into the album. Everything EiN has read about them
 goes along: dates, places, faces and thumbnails. Text in them, such as a letter or a sign, is read
 once they are filed. A new album is shared the way your new albums are, as the administrator set
-it up (see [Sharing](../guide/sharing.md)). Filed into an existing album,
+it up (see [Access](../guide/access.md)). Filed into an existing album,
 the files are shared the way that album is. An album you may only look at is refused before
 anything moves: "You can't add to “Christmas 1975”."
 
