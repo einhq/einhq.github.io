@@ -578,18 +578,19 @@ person's own file is laid over it.
 edit /etc/ui/nav.json
 ```
 
-Four fields show an entry to some people only. They work in any file, but the file for everyone is
+Five fields show an entry to some people only. They work in any file, but the file for everyone is
 where they matter:
 
-| Field                | The entry is shown                                                                                                                                             |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"admin": true`      | Only to administrators: the `admin` account and anyone in admin mode. In your own file, it shows the entry only while you are in admin mode.                   |
-| `"signedIn": true`   | Only to someone signed in, never to a visitor browsing without signing in, where [**Visitors may browse**](../reference/settings.md#cfg_guest_browsing) is on. |
-| `"group": "devices"` | Only to the members of that group, and to administrators.                                                                                                      |
-| `"app": true`        | Only in the [EiN app](phone.md#the-ein-app), never in a browser.                                                                                               |
+| Field                | The entry is shown                                                                                                                                                     |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `"admin": true`      | Only to administrators: the `admin` account and anyone in admin mode. In your own file, it shows the entry only while you are in admin mode.                           |
+| `"signedIn": true`   | Only to someone signed in, never to a visitor browsing without signing in, where [**Visitors may browse**](../reference/settings.md#cfg_guest_browsing) is on.         |
+| `"writes": true`     | Only to someone signed in who may change things: not to a visitor, nor while the sign-in [shows things as a group](access.md#show-your-own-screen-as-a-group-sees-it). |
+| `"group": "devices"` | Only to the members of that group, and to administrators.                                                                                                              |
+| `"app": true`        | Only in the [EiN app](phone.md#the-ein-app), never in a browser.                                                                                                       |
 
-EiN uses them itself: **Nodes** and **Status** are `admin`; **Staging**, **Settings**, **Create**
-and the account menu are `signedIn`; **Device** under **Create** is the `devices` group's; **App** in the account menu is the EiN app's.
+EiN uses them itself: **Nodes** and **Status** are `admin`; **Settings** and the account menu are
+`signedIn`; **Create**, **Staging**, **Upload** and **Chat** are `writes`; **Device** under **Create** is the `devices` group's; **App** in the account menu is the EiN app's.
 
 This file, for a family with no cameras to register and no devices, hides **Cameras** and
 **Devices** in the sidebar and **Camera** in the **Create** menu, keeps **Statistics** from visitors, and gives administrators a

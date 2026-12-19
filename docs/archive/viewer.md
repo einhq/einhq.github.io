@@ -458,11 +458,15 @@ The dialog for a face's name is **Who is this?**, with **Now marked as Helen Oka
 **Not marked as anyone** under the title, and the face beside a **Their name** box that works as
 the one in an [unidentified person's review](people.md#look-at-everything-before-you-decide):
 
+- Before you type, the box lists who the face may be: a few of the people you named last on this
+  device, then the people in the album's other pictures, the most pictured first, then the rest of
+  the recent ones. Whoever is already in this picture is left out.
 - Type a name. As you type, the box lists the people who already have a name, each with their
   picture, and with their full name in brackets when it says more, such as **Ruby Wrenfield (Ruby
-  Anne Wrenfield)**; two people of the same name are told apart that way. Pick one, or press
-  <kbd>Enter</kbd> or **Add to &lt;name&gt;** on a name someone already has, and the face moves to
-  them. A name nobody has yet makes the face a new person of that name; the button reads **Name**.
+  Anne Wrenfield)**; two people of the same name are told apart that way. Clicking one puts their
+  name in the box; <kbd>Enter</kbd> or **Add to &lt;name&gt;** then moves the face to them (one
+  picked with the arrow keys and <kbd>Enter</kbd> moves at once). A name nobody has yet asks **A new
+  person?** first, and then makes the face a new person of that name; the button reads **Name**.
 - **Someone new**: the face becomes a new unidentified person, and its review opens for you to name
   it now or later.
 - **Let recognition decide**: the face is matched again against everyone else. The bar then says what happened, such as **Recognition matched the face to Ruby

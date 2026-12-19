@@ -479,8 +479,11 @@ To see everything again, choose **Showing as Family** in the header, or **Stop s
 in the account menu, and enter your password: whoever the screen was handed to does not get the
 rest by stopping it.
 
-While it lasts the sign-in changes nothing: uploads, edits, the chat and your settings are refused,
-though your settings still apply (your language, map and navigation). It writes only to a screen or
+While it lasts the sign-in changes nothing, and offers nothing that would: **Create**, **Upload**,
+**Staging**, the chat, the hearts and the **New** buttons are gone, the lightbox and the
+**Access** dialog show without their editing, and your profile's forms are greyed out. Your settings
+still apply (your language, map and navigation). Anything refused all the same, from the terminal
+say, says the sign-in is shown as a group and how to stop. It writes only to a screen or
 speaker you may use. A private group cannot be shown, nor admin mode chosen, until you stop; admin
 mode that was on ends, and **Administer…** turns it on again afterwards. Pages kept on this device to read without a
 connection are kept apart, so nothing you saw before shows. From the terminal:

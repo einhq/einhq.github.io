@@ -235,7 +235,8 @@ explains each.
 | <kbd>0</kbd>                 | Fits the whole picture again.                                                                                                                           |
 | <kbd>Esc</kbd>               | Closes what lies over the picture first: a menu, the enlarged map, the text dialog, drawing a face box. Then stops a slideshow. Then closes the viewer. |
 
-In the **Who is this?** box of an unnamed face, <kbd>Enter</kbd> names it. In the **Text in the
+In the **Who is this?** box of an unnamed face, <kbd>Enter</kbd> names it; a name nobody has asks
+**A new person?** first, where <kbd>Enter</kbd> goes on and <kbd>Esc</kbd> goes back. In the **Text in the
 picture** dialog, <kbd>Enter</kbd> saves and <kbd>Shift</kbd>+<kbd>Enter</kbd> starts a new line.
 While a dialog lies over the viewer, the viewer's keys rest.
 
@@ -286,7 +287,7 @@ On **Home**, while **On this day** plays as a story ([Memories, news and events 
 | Reviewing an unidentified person | <kbd>Ctrl</kbd>+<kbd>A</kbd> (<kbd>⌘</kbd>+<kbd>A</kbd> on a Mac) | Picks every face and recording shown.                                           |
 |                                  | <kbd>Shift</kbd>+click                                            | Picks a range.                                                                  |
 |                                  | <kbd>Esc</kbd>                                                    | Closes an open photo first, then clears what is picked, then closes the review. |
-|                                  | <kbd>Enter</kbd> in the name box                                  | Names the person.                                                               |
+|                                  | <kbd>Enter</kbd> in the name box                                  | Names the person, after **A new person?** for a name nobody has.                |
 | **Split** a person               | <kbd>Esc</kbd>                                                    | Closes an open photo first, then the dialog.                                    |
 | A person's faces                 |                                                                   | The keys of [pictures in a grid](#pictures-in-a-grid).                          |
 

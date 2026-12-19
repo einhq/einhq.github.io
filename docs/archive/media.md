@@ -19,7 +19,7 @@ The page works in two ways:
 - Click a date heading to select everything under it. Click it again to clear the selection.
 - A picture known only to a year, such as a scan dated 1975, sits under the year alone. Pictures with no date at all come last, under **Undated**. [Dates and places of pictures](dates-places.md) explains where dates come from.
 - Above the feed, a row of round rings shows this day in earlier years: one for each earlier year with pictures taken on today's date, however far back, marked "1 year ago", "12 years ago" and so on. When they do not all fit, swipe the row sideways, or use the arrows at its ends with a mouse. A ring plays that year's pictures as a story. [Memories, news and events on Home](home.md) describes it.
-- Once the feed holds more than 120 pictures, a time rail runs down the right edge of the page. Drag it to move through the years; the feed loads the pictures from the date you drag to.
+- Once the feed holds more than 120 pictures, a time rail runs down the right edge of the page. Drag it to move through the years; the feed loads the pictures from the date you drag to. Its handle is there as soon as the page opens: in the moment before the feed's dates have been counted it works like a scrollbar, and the years appear on it once they are.
 - Click a picture to open it in the viewer, where the arrows walk through the feed. The viewer's "N of M" counter is not shown here, because the feed loads part of the archive at a time. [Viewing photos, videos and recordings](viewer.md) covers the viewer.
 - On a phone, in the **Default** layout, pinch the grid to fit between 2 and 5 pictures across.
 

@@ -394,7 +394,10 @@ A top-bar entry's `action` is `{ "navigate": "/recipes" }` for the page, `{ "dia
 for the dialog over it, `{ "drawer": … }` for the side drawer and `{ "fullscreen": … }` for over
 everything; `{ "run": … }` runs a command line instead, and with `navigate` beside it goes where the
 command's answer says. Each entry's `id` is `<module>.<name>`. `icon` is a Tabler icon name. `admin: true` shows
-an entry to administrators only, `signedIn: true` to people who are signed in, `group: "<group>"` to that group's
+an entry to administrators only, `signedIn: true` to people who are signed in, `writes: true` to people who are signed in
+and may change things (not while the sign-in shows things as a group: give it to what only writes, a **New** entry or an
+upload; in a page, `mayWrite` from `@ein/ui/signals` and `writesNothing` from `@ein/ui/lib` say the same for a button of
+your own, and `canWrite` for one node), `group: "<group>"` to that group's
 members and administrators, and `app: true` only in the EiN app for Android, never in a browser. `ui-nav` prints the
 navigation as the reader gets it, with a warning for each entry it left out and why.
 

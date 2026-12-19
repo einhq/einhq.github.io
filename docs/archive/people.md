@@ -74,13 +74,14 @@ Both choices are kept in the address, so a link opens the same view.
 To name someone from their card:
 
 1. Click in the card's **Who is this?** box and type the name, for example `Ruby Wrenfield`. Once you type, the box lists the matching people who already have a name, the best match first: the name exactly as typed, then names holding every typed word whole, then names where a typed word only starts or is inside a word (`Johan` in `Johansson`). A match in someone's full or birth name comes after the same match in the name they go by. Each is listed with their picture, and with their full name in brackets when it says more, such as **Ruby Wrenfield (Ruby Anne Wrenfield)**, so two people of the same name are told apart.
-2. Press <kbd>Enter</kbd>, or click one of the listed people, which adds this person to them at
-   once. While it is saved, the box shows a spinner and the card fades in and out until it leaves
-   the page.
+2. Press <kbd>Enter</kbd>. Clicking one of the listed people only puts their name in the box, so
+   nothing is saved until you press <kbd>Enter</kbd>; one picked with the arrow keys and
+   <kbd>Enter</kbd> is saved at once. While it is saved, the box shows a spinner and the card fades
+   in and out until it leaves the page.
 
 What happens depends on the name:
 
-- **A new name** names the person. They move to the People page with every face and voice they hold, and a message says **Named Ruby Wrenfield**.
+- **A new name** first asks **A new person?** ("Nobody is called Ruby Wrenfield yet. Make a new person by that name?"); **Make Ruby Wrenfield**, or <kbd>Enter</kbd>, goes on, **Cancel** or <kbd>Esc</kbd> takes you back to the box. Then it names the person. They move to the People page with every face and voice they hold, and a message says **Named Ruby Wrenfield**.
 - **The name of someone who already exists** adds the faces and voices to that person instead of making a second one, and the message says **Added to Ruby Wrenfield**. The name must match exactly, apart from capital letters, so pick it from the list rather than typing it differently.
 
 Faces in photos taken before the person you add them to was born stay where they were, since they must be somebody else. A yellow message says so, for example **2 faces stayed: their photos were taken before Ruby Wrenfield was born (2018-04-18)**, and the card stays on the page with those faces. When the birth date or the photos' dates are wrong, press **Move anyway** in the message, or correct the date and add them again. The same goes for **Move to…**, **Someone I know**, and giving a face in the viewer to someone.
