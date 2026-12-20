@@ -520,7 +520,7 @@ archive-parse --rules <span class="hljs-string">&#x27;filmer från 2010&#x27;</s
 <h3 id="assign-faces"><code>assign-faces</code><a class="anchor" href="#assign-faces" aria-label="Link to this section"></a></h3>
 <p>Match an image&#39;s detected faces to existing people, creating unnamed people for the rest.</p>
 <p><small>changes things</small></p>
-<div class="code"><pre tabindex="0"><code>assign-faces [--vote-threshold=&lt;string&gt;] [--attach-threshold=&lt;string&gt;] [--margin=&lt;string&gt;] [-k &lt;string&gt;] [--min-create-confidence=&lt;string&gt;] [--min-create-size=&lt;string&gt;] [--no-create] [--reassign] [--allow-duplicate-person] [--dry-run] [--verbose] &lt;file&gt;</code></pre></div>
+<div class="code"><pre tabindex="0"><code>assign-faces [--vote-threshold=&lt;string&gt;] [--attach-threshold=&lt;string&gt;] [--margin=&lt;string&gt;] [--min-share=&lt;string&gt;] [--auto-vote-weight=&lt;string&gt;] [--min-attach-size=&lt;string&gt;] [-k &lt;string&gt;] [--min-create-confidence=&lt;string&gt;] [--min-create-size=&lt;string&gt;] [--no-create] [--reassign] [--allow-duplicate-person] [--dry-run] [--verbose] &lt;file&gt;</code></pre></div>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -547,11 +547,23 @@ archive-parse --rules <span class="hljs-string">&#x27;filmer från 2010&#x27;</s
 </tr>
 <tr>
 <td><code>--attach-threshold=&lt;string&gt;</code></td>
-<td>min winning vote weight to attach to a person (default 0.56)</td>
+<td>min summed similarity of the winner&#39;s voters to attach to a person (default 0.56)</td>
 </tr>
 <tr>
 <td><code>--margin=&lt;string&gt;</code></td>
 <td>winner must beat runner-up by this factor (default 1.2)</td>
+</tr>
+<tr>
+<td><code>--min-share=&lt;string&gt;</code></td>
+<td>min share of the whole weighted vote the winner must hold (default 0.7)</td>
+</tr>
+<tr>
+<td><code>--auto-vote-weight=&lt;string&gt;</code></td>
+<td>what a face recognition tagged itself counts for in the vote, against 1 for a person&#39;s (default 0.25)</td>
+</tr>
+<tr>
+<td><code>--min-attach-size=&lt;string&gt;</code></td>
+<td>min face box side in px to join anyone (default 40)</td>
 </tr>
 <tr>
 <td><code>-k &lt;string&gt;</code></td>
@@ -571,7 +583,7 @@ archive-parse --rules <span class="hljs-string">&#x27;filmer från 2010&#x27;</s
 </tr>
 <tr>
 <td><code>--reassign</code></td>
-<td>also re-decide faces a previous automatic run assigned.</td>
+<td>also re-decide faces a previous automatic run assigned; one that no longer wins anybody is left unidentified, and nobody new is started.</td>
 </tr>
 <tr>
 <td><code>--allow-duplicate-person</code></td>
@@ -589,7 +601,7 @@ archive-parse --rules <span class="hljs-string">&#x27;filmer från 2010&#x27;</s
 </div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>assign-faces /archive/albums/Exempelalbum_2019/files/IMG_0007.jpg
 assign-faces --dry-run --no-create /archive/albums/Exempelalbum_2019/files/IMG_0007.jpg</code></pre></div>
-<p>With <code>JSON_OUTPUT=1</code>: each detected face with the person it was matched to, the score, and whether a new unnamed person was created.</p>
+<p>With <code>JSON_OUTPUT=1</code>: each detected face with the person it was matched to, the score, and whether a new unnamed person was created or the face was left unidentified.</p>
 <h3 id="assign-speakers"><code>assign-speakers</code><a class="anchor" href="#assign-speakers" aria-label="Link to this section"></a></h3>
 <p>Match a recording&#39;s voices to existing people, creating unnamed people for the rest.</p>
 <p><small>changes things</small></p>
@@ -1304,7 +1316,7 @@ camera-device anna-phone --off</code></pre></div>
 <h3 id="cluster-faces"><code>cluster-faces</code><a class="anchor" href="#cluster-faces" aria-label="Link to this section"></a></h3>
 <p>Recognize untagged faces as existing people (label propagation) + optionally create unnamed people for leftover clusters.</p>
 <p><small>changes things</small></p>
-<div class="code"><pre tabindex="0"><code>cluster-faces [--threshold=&lt;string&gt;] [--margin=&lt;string&gt;] [--min-votes=&lt;string&gt;] [-k &lt;string&gt;] [--min-cluster=&lt;string&gt;] [--cluster-threshold=&lt;string&gt;] [--max-cluster=&lt;string&gt;] [--max-people=&lt;string&gt;] [--create-people] [--mutual] [--no-mutual] [--dry-run] [--verbose]</code></pre></div>
+<div class="code"><pre tabindex="0"><code>cluster-faces [--threshold=&lt;string&gt;] [--margin=&lt;string&gt;] [--min-votes=&lt;string&gt;] [--min-share=&lt;string&gt;] [--auto-vote-weight=&lt;string&gt;] [-k &lt;string&gt;] [--min-cluster=&lt;string&gt;] [--cluster-threshold=&lt;string&gt;] [--max-cluster=&lt;string&gt;] [--max-people=&lt;string&gt;] [--create-people] [--mutual] [--no-mutual] [--dry-run] [--verbose]</code></pre></div>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -1322,7 +1334,15 @@ camera-device anna-phone --off</code></pre></div>
 </tr>
 <tr>
 <td><code>--min-votes=&lt;string&gt;</code></td>
-<td>min winning vote weight to assign (default 0.51)</td>
+<td>min summed similarity of the winner&#39;s voters to assign (default 0.51)</td>
+</tr>
+<tr>
+<td><code>--min-share=&lt;string&gt;</code></td>
+<td>min share of the whole weighted vote the winner must hold (default 0.7)</td>
+</tr>
+<tr>
+<td><code>--auto-vote-weight=&lt;string&gt;</code></td>
+<td>what a face recognition tagged itself counts for in the vote, against 1 for a person&#39;s (default 0.25)</td>
 </tr>
 <tr>
 <td><code>-k &lt;string&gt;</code></td>

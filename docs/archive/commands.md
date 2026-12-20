@@ -310,33 +310,36 @@ Match an image's detected faces to existing people, creating unnamed people for 
 <small>changes things</small>
 
 ```text
-assign-faces [--vote-threshold=<string>] [--attach-threshold=<string>] [--margin=<string>] [-k <string>] [--min-create-confidence=<string>] [--min-create-size=<string>] [--no-create] [--reassign] [--allow-duplicate-person] [--dry-run] [--verbose] <file>
+assign-faces [--vote-threshold=<string>] [--attach-threshold=<string>] [--margin=<string>] [--min-share=<string>] [--auto-vote-weight=<string>] [--min-attach-size=<string>] [-k <string>] [--min-create-confidence=<string>] [--min-create-size=<string>] [--no-create] [--reassign] [--allow-duplicate-person] [--dry-run] [--verbose] <file>
 ```
 
 | Argument | What it is                  |
 | -------- | --------------------------- |
 | `<file>` | VFS path to the image file. |
 
-| Option                             | What it does                                                 |
-| ---------------------------------- | ------------------------------------------------------------ |
-| `--vote-threshold=<string>`        | min cosine similarity for a neighbour vote (default 0.51)    |
-| `--attach-threshold=<string>`      | min winning vote weight to attach to a person (default 0.56) |
-| `--margin=<string>`                | winner must beat runner-up by this factor (default 1.2)      |
-| `-k <string>`                      | neighbours to consider per face (default 24)                 |
-| `--min-create-confidence=<string>` | min detection confidence to seed a new person (default 0.7)  |
-| `--min-create-size=<string>`       | min face box side in px to seed a new person (default 48)    |
-| `--no-create`                      | attach only; never create an unnamed person.                 |
-| `--reassign`                       | also re-decide faces a previous automatic run assigned.      |
-| `--allow-duplicate-person`         | permit one person on two faces of the same image.            |
-| `--dry-run`                        | report without writing.                                      |
-| `--verbose`                        | print each face.                                             |
+| Option                             | What it does                                                                                                                             |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `--vote-threshold=<string>`        | min cosine similarity for a neighbour vote (default 0.51)                                                                                |
+| `--attach-threshold=<string>`      | min summed similarity of the winner's voters to attach to a person (default 0.56)                                                        |
+| `--margin=<string>`                | winner must beat runner-up by this factor (default 1.2)                                                                                  |
+| `--min-share=<string>`             | min share of the whole weighted vote the winner must hold (default 0.7)                                                                  |
+| `--auto-vote-weight=<string>`      | what a face recognition tagged itself counts for in the vote, against 1 for a person's (default 0.25)                                    |
+| `--min-attach-size=<string>`       | min face box side in px to join anyone (default 40)                                                                                      |
+| `-k <string>`                      | neighbours to consider per face (default 24)                                                                                             |
+| `--min-create-confidence=<string>` | min detection confidence to seed a new person (default 0.7)                                                                              |
+| `--min-create-size=<string>`       | min face box side in px to seed a new person (default 48)                                                                                |
+| `--no-create`                      | attach only; never create an unnamed person.                                                                                             |
+| `--reassign`                       | also re-decide faces a previous automatic run assigned; one that no longer wins anybody is left unidentified, and nobody new is started. |
+| `--allow-duplicate-person`         | permit one person on two faces of the same image.                                                                                        |
+| `--dry-run`                        | report without writing.                                                                                                                  |
+| `--verbose`                        | print each face.                                                                                                                         |
 
 ```bash
 assign-faces /archive/albums/Exempelalbum_2019/files/IMG_0007.jpg
 assign-faces --dry-run --no-create /archive/albums/Exempelalbum_2019/files/IMG_0007.jpg
 ```
 
-With `JSON_OUTPUT=1`: each detected face with the person it was matched to, the score, and whether a new unnamed person was created.
+With `JSON_OUTPUT=1`: each detected face with the person it was matched to, the score, and whether a new unnamed person was created or the face was left unidentified.
 
 ### `assign-speakers`
 
@@ -777,24 +780,26 @@ Recognize untagged faces as existing people (label propagation) + optionally cre
 <small>changes things</small>
 
 ```text
-cluster-faces [--threshold=<string>] [--margin=<string>] [--min-votes=<string>] [-k <string>] [--min-cluster=<string>] [--cluster-threshold=<string>] [--max-cluster=<string>] [--max-people=<string>] [--create-people] [--mutual] [--no-mutual] [--dry-run] [--verbose]
+cluster-faces [--threshold=<string>] [--margin=<string>] [--min-votes=<string>] [--min-share=<string>] [--auto-vote-weight=<string>] [-k <string>] [--min-cluster=<string>] [--cluster-threshold=<string>] [--max-cluster=<string>] [--max-people=<string>] [--create-people] [--mutual] [--no-mutual] [--dry-run] [--verbose]
 ```
 
-| Option                         | What it does                                                       |
-| ------------------------------ | ------------------------------------------------------------------ |
-| `--threshold=<string>`         | min cosine similarity for a neighbour vote (default 0.51)          |
-| `--margin=<string>`            | winning person must beat runner-up by this factor (default 1.2)    |
-| `--min-votes=<string>`         | min winning vote weight to assign (default 0.51)                   |
-| `-k <string>`                  | nearest neighbours per face (default 8)                            |
-| `--min-cluster=<string>`       | min faces in a new-person cluster (default 3)                      |
-| `--cluster-threshold=<string>` | stricter min similarity to group two untagged faces (default 0.61) |
-| `--max-cluster=<string>`       | skip clusters larger than this as likely chained (default 60)      |
-| `--max-people=<string>`        | max unnamed people to create per run (default 500)                 |
-| `--create-people`              | create an unnamed person per leftover cluster (off by default)     |
-| `--mutual`                     | keep only mutual nearest-neighbour edges (on with --create-people) |
-| `--no-mutual`                  | disable the mutual-neighbour filter.                               |
-| `--dry-run`                    | report recognitions without writing personId.                      |
-| `--verbose`                    | print each recognition.                                            |
+| Option                         | What it does                                                                                          |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| `--threshold=<string>`         | min cosine similarity for a neighbour vote (default 0.51)                                             |
+| `--margin=<string>`            | winning person must beat runner-up by this factor (default 1.2)                                       |
+| `--min-votes=<string>`         | min summed similarity of the winner's voters to assign (default 0.51)                                 |
+| `--min-share=<string>`         | min share of the whole weighted vote the winner must hold (default 0.7)                               |
+| `--auto-vote-weight=<string>`  | what a face recognition tagged itself counts for in the vote, against 1 for a person's (default 0.25) |
+| `-k <string>`                  | nearest neighbours per face (default 8)                                                               |
+| `--min-cluster=<string>`       | min faces in a new-person cluster (default 3)                                                         |
+| `--cluster-threshold=<string>` | stricter min similarity to group two untagged faces (default 0.61)                                    |
+| `--max-cluster=<string>`       | skip clusters larger than this as likely chained (default 60)                                         |
+| `--max-people=<string>`        | max unnamed people to create per run (default 500)                                                    |
+| `--create-people`              | create an unnamed person per leftover cluster (off by default)                                        |
+| `--mutual`                     | keep only mutual nearest-neighbour edges (on with --create-people)                                    |
+| `--no-mutual`                  | disable the mutual-neighbour filter.                                                                  |
+| `--dry-run`                    | report recognitions without writing personId.                                                         |
+| `--verbose`                    | print each recognition.                                                                               |
 
 ```bash
 cluster-faces --create-people --min-cluster 4

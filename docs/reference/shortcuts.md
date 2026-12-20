@@ -235,7 +235,7 @@ explains each.
 | <kbd>0</kbd>                 | Fits the whole picture again.                                                                                                                           |
 | <kbd>Esc</kbd>               | Closes what lies over the picture first: a menu, the enlarged map, the text dialog, drawing a face box. Then stops a slideshow. Then closes the viewer. |
 
-In the **Who is this?** box of an unnamed face, <kbd>Enter</kbd> names it; a name nobody has asks
+In the **Who is this?** box of a face, <kbd>Enter</kbd> names it, or saves the face you clicked below the box; a name nobody has asks
 **A new person?** first, where <kbd>Enter</kbd> goes on and <kbd>Esc</kbd> goes back. In the **Text in the
 picture** dialog, <kbd>Enter</kbd> saves and <kbd>Shift</kbd>+<kbd>Enter</kbd> starts a new line.
 While a dialog lies over the viewer, the viewer's keys rest.

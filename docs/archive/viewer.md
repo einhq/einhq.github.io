@@ -326,17 +326,16 @@ one alone, click its chip above the transcript.
 #### Faces nobody has named
 
 Faces that recognition has grouped as one person but nobody has named yet are listed with a crop of
-the face and a placeholder name, such as **Unknown 8F3C81**. Click one, or **Name this person** in
-its card, to open the review over the viewer, where you name them or say they are someone you
-already have. When you may change the picture, the card also has **Not a person** (**Remove tag**
-for a tag), as above. [People and faces](people.md) describes the review and how recognition works.
+the face and a placeholder name, such as **Unknown 8F3C81**. When you may change the picture, click
+one, its box's name with the faces pinned, or **Name this person** in its card, to open
+[**Who is this?**](#who-is-this), where you name them, say they are someone you already have, or open
+their review. Without that right, the click opens the review itself. The card also has **Not a
+person** (**Remove tag** for a tag), as above. [People and faces](people.md) describes the review and
+how recognition works.
 
 A face that belongs to nobody, one too small or turned away for recognition to start a person for,
 is listed the same way under the name **Unidentified**, and its box on the picture reads the same.
-Click the row, the box's name or **Name this person** in its card, when you may change the picture,
-to open **Who is this?** (see [Draw or correct a face box](#draw-or-correct-a-face-box)). Its
-**Not a person** hides the face and keeps recognition from putting it on anyone; on a tag the
-choice reads **Remove the tag**.
+Clicking it opens **Who is this?** too, when you may change the picture.
 
 ![The viewer on a black-and-white scanned print of a bride and groom on church steps, dated Saturday, 16 June 1956; the details panel names Helen's scanner as the camera, the album Arthur and Peggy's wedding, and two faces listed as Unknown RVVY0G and Unknown JCJY21](../../assets/shots/scan.webp "A scanned print. The camera row names the scanner it was digitized on, and the two faces nobody has named yet wait under placeholder names; clicking one opens the review where you say who it is.")
 
@@ -444,8 +443,8 @@ be chosen and removed or given to someone else, but not moved or resized.
    - **Remove**, then **Confirm remove**, to take the face away. On the keyboard, <kbd>Delete</kbd>,
      then <kbd>Delete</kbd> or <kbd>Enter</kbd>.
 
-A box you drew is given an unidentified person of its own, and the review opens so you can name
-them or say they are someone already in the archive. A found face whose box you move or resize
+A box you drew is given an unidentified person of its own, and **Who is this?** opens so you can
+name them or say they are someone already in the archive. A found face whose box you move or resize
 keeps its person, but becomes a tag and no longer helps recognition.
 
 **Edit faces** stays on as you step to the next or previous photo with the arrows or <kbd>←</kbd> and
@@ -454,27 +453,43 @@ until you press **Done** or **Cancel**. It ends on a video, and on a photo you m
 leave **Edit faces**, choose it again on the toolbar, press × in the bar under the picture, press
 <kbd>e</kbd>, or press <kbd>Esc</kbd> (with a box selected, the first <kbd>Esc</kbd> cancels the box).
 
-The dialog for a face's name is **Who is this?**, with **Now marked as Helen Okafor** or
-**Not marked as anyone** under the title, and the face beside a **Their name** box that works as
-the one in an [unidentified person's review](people.md#look-at-everything-before-you-decide):
+#### Who is this?
 
-- Before you type, the box lists who the face may be: a few of the people you named last on this
-  device, then the people in the album's other pictures, the most pictured first, then the rest of
-  the recent ones. Whoever is already in this picture is left out.
+**Who is this?** is the one dialog for who a face is, whether you open it from the face's name on
+the picture, its row in the details panel, or a box in **Edit faces**. Under the title it says who
+the face is now: **Now marked as Helen Okafor**, **Not marked as anyone**, or the unidentified
+person's placeholder name and how many faces they have, such as **Unknown 8F3C81 · 6 faces**.
+
+When the face is one of an unidentified person's several, a switch at the top says what your answer
+is for: **All 6 faces of Unknown 8F3C81**, or **This face only**. It starts on all of them when you
+open the dialog from the face's name or row, and on this face only from **Edit faces**, which is
+for correcting one box. For all of them, a name names the person, and someone who already has a
+name takes in every face, as in their [review](people.md#look-at-everything-before-you-decide).
+
+Below the face is a **Their name** box, and under a line, **Named lately, or in this album**: the
+faces of who it may be, all of them, a few of the people you named last on this device first, then
+the people in the album's other pictures, the most pictured first, then the rest of the recent ones.
+Whoever is already in this picture is left out. Click a face to put that name in the box, then press
+<kbd>Enter</kbd> or **Add to &lt;name&gt;**.
+
 - Type a name. As you type, the box lists the people who already have a name, each with their
   picture, and with their full name in brackets when it says more, such as **Ruby Wrenfield (Ruby
   Anne Wrenfield)**; two people of the same name are told apart that way. Clicking one puts their
   name in the box; <kbd>Enter</kbd> or **Add to &lt;name&gt;** then moves the face to them (one
   picked with the arrow keys and <kbd>Enter</kbd> moves at once). A name nobody has yet asks **A new
   person?** first, and then makes the face a new person of that name; the button reads **Name**.
-- **Someone new**: the face becomes a new unidentified person, and its review opens for you to name
-  it now or later.
+- **Someone new**: the face becomes a new unidentified person, for you to name now or later.
 - **Let recognition decide**: the face is matched again against everyone else. The bar then says what happened, such as **Recognition matched the face to Ruby
   Wrenfield.**, **Recognition made the face a new unidentified person.** or **Recognition left the
   face unidentified: too small or unclear to start a new person. It stays in the list to be
   identified.** This choice is not there for a tag, which recognition cannot match.
 - **Not a person**: the face is hidden and recognition never puts it on anyone. For a tag the
   button reads **Remove the tag**, and the box is deleted.
+
+**Someone new** and **Let recognition decide** are for one face, so they are left out while the
+switch is on all of an unidentified person's faces; **Not a person** is then for the whole person,
+and asks first. **See all 6 faces**, at the foot, opens the person's review, with every face and
+recording of theirs, to split off the ones that are someone else.
 
 Changes you make to faces are decisions by a person, and later recognition runs leave them alone;
 see [People and faces](people.md).

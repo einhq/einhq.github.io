@@ -21,8 +21,8 @@
   <rect x="24" y="168" width="240" height="104" rx="10" fill="#da77f2" fill-opacity="0.12" stroke="#da77f2" stroke-width="1.25" />
   <text x="44" y="196" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600" fill="#eceff4">Joins a person</text>
   <text font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#a2abbb">
-    <tspan x="44" y="220">looks clearly like their faces</tspan>
-    <tspan x="44" y="238">in other photos, named or not</tspan>
+    <tspan x="44" y="220">looks clearly like their faces,</tspan>
+    <tspan x="44" y="238">named or not; 40 px or more</tspan>
   </text>
   <text x="44" y="258" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#7d8697">never two faces of one photo</text>
 
