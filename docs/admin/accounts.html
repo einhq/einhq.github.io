@@ -413,53 +413,35 @@ they sign in after being named: the tab lists only the groups they are an admin 
 panel shows its members alone, with <strong>You are its admin</strong>. They tick and untick members and set
 <strong>Member</strong> or <strong>Admin</strong> as you do. The last admin is greyed, marked <strong>the last admin</strong>. In a group
 whose membership stays yours, the boxes are greyed and the panel says so.</p>
-<h3 id="private-groups">Private groups<a class="anchor" href="#private-groups" aria-label="Link to this section"></a></h3>
-<p>A <strong>private group</strong> is off in every sign-in until one of its members turns it on with their
-password. What its members give to it stays out of sight while it is off, their own sight
-included: someone showing pictures to the family from their own account turns it off, or never
-turns it on, and what they made private does not show. <a href="../guide/access.html#hide-something-from-your-own-sign-in">Access</a>
-shows how a member hides something in one.</p>
-<p>Make one for each person who wants it, named after them, such as <code>helen-private</code>, with that person
-as its only member. On their account in <strong>Settings → Users</strong>, under <strong>Groups</strong>, <strong>Make a private
-group</strong> does both in one click, for an account in no private group yet. <strong>New group</strong> in
-<strong>Settings → Groups</strong> has <strong>Off at sign-in</strong> for any other, and a group&#39;s page has a <strong>Private</strong>
-section whose switch turns it on or off. The list marks each private group <strong>Off at sign-in</strong>, and
-an account&#39;s <strong>Groups</strong> list says &quot;off at sign-in&quot; beside it.</p>
-<p>From the terminal:</p>
-<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal, as the administrator</span>
-group-create helen-private --private
-group-add-member helen-private helen
-group-update family --private        <span class="hljs-comment"># an existing group; --no-private makes it ordinary again</span></code></pre></div>
-<p>A group made private leaves its members&#39; sign-ins at once, open ones included; made ordinary again,
-it is on in them at once. A share link that shows things as one of them, and a page shown on a
-screen, never have a private group on: a group made private leaves them too. A group made at boot, <code>devices</code>, a group a module is
-<a href="modules.html#keep-a-module-to-some-groups">kept to</a> and anyone&#39;s primary group cannot be private:
-each would take something its members are given out of every sign-in. <code>group-info</code>,
-<code>group-list</code> and <code>user-groups</code> mark private groups.</p>
-<p>A member turns theirs on with <strong>Show helen-private…</strong> in the account menu under their picture, which
-asks for their password again, as <a href="#let-a-second-person-administer">admin mode</a> does, and turns it
-off with <strong>Hide helen-private</strong>, which does not. In a terminal it is <code>group-use</code>:</p>
-<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal, as a member</span>
-group-use                              <span class="hljs-comment"># your private groups, each on or off</span>
-group-use helen-private                <span class="hljs-comment"># on in this terminal, after your password</span>
-group-use --session helen-private      <span class="hljs-comment"># on in this sign-in: every page and terminal of it</span>
-group-use --off --session helen-private</code></pre></div>
+<h3 id="hidden-things">Hidden things<a class="anchor" href="#hidden-things" aria-label="Link to this section"></a></h3>
+<p>Anything may be <strong>hidden</strong>: then nobody sees it until they show hidden things with their password,
+whatever else lets them see it, its owner and an administrator in admin mode included. Someone
+showing pictures to the family from their own account keeps what they hid out of sight, and it
+does not show. <a href="../guide/access.html#hide-something-from-your-own-sign-in">Access</a> shows how a person
+hides something, apart from making it private, which is theirs alone.</p>
+<p>Every sign-in starts with hidden things hidden. <strong>Show hidden…</strong> in the account menu under a
+person&#39;s picture asks for their password again, as <a href="#let-a-second-person-administer">admin mode</a>
+does, and <strong>Hide hidden</strong> hides them again, which does not. In a terminal it is <code>hidden</code>:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
+hidden                 <span class="hljs-comment"># on or off</span>
+hidden on              <span class="hljs-comment"># in this terminal, after your password</span>
+hidden on --session    <span class="hljs-comment"># in this sign-in: every page and terminal of it</span>
+hidden off --session</code></pre></div>
 <p>Run in a page&#39;s terminal, <code>--session</code> loads that page again once it is done, as the account menu
-does, and turning a group off loads the browser&#39;s other tabs again too.</p>
-<p>It stays on until it is turned off, which needs no password, the person signs out, or they leave
-the group. Off is at once, and ends what was started with it on: off in one terminal, the commands
-running there with it are stopped, jobs in the background included; off for the sign-in, every
-page and terminal of it stops seeing what the group holds, the commands its terminals run with the
-group are stopped, and a download, a video playing or a live connection to a stream or socket that
-only the group let it read is cut off. Signing the browser out cuts those off too. A group&#39;s admins who are its
-members keep their role in it while it is on. The <a href="monitoring.html#the-activity-tab">access log</a> records each time a
-private group is turned on, and each failed try.</p>
-<p>What a private group cannot do:</p>
-<ul>
-<li>An administrator, admin mode included, sees everything, private media too.</li>
-<li>Work EiN does for someone in the background, such as sorting their inbox, sees what they see with
-their private groups off.</li>
-</ul>
+does, and hiding them loads the browser&#39;s other tabs again too.</p>
+<p>They stay shown until they are hidden again, which needs no password, or the person signs out.
+Hiding is at once, and ends what was started with them shown: in one terminal, the commands running
+there seeing them are stopped, jobs in the background included; for the sign-in, every page and
+terminal of it stops seeing them, the commands its terminals run seeing them are stopped, and a
+download, a video playing or a live connection to a stream or socket that only showing hidden
+things let it read is cut off. Signing the browser out cuts those off too. The
+<a href="monitoring.html#the-activity-tab">access log</a> records each time hidden things are shown, and each
+failed try.</p>
+<p>A share link, a visitor, a page shown on a screen and a sign-in showing things as a group never see
+hidden things. Work EiN does for someone in the background, such as sorting their inbox, sees what
+they see with hidden things hidden. EiN&#39;s own work — making renditions, recognising faces, the
+hourly sweeps — sees them, but what it works out for everyone, an album&#39;s cover or count, leaves
+them out.</p>
 <h2 id="what-new-accounts-start-with">What new accounts start with<a class="anchor" href="#what-new-accounts-start-with" aria-label="Link to this section"></a></h2>
 <p>The <strong>Permissions</strong> tab has three cards. Each says in a sentence what its saved values come to, and
 each setting on it is saved on its own with <strong>Save change</strong>, as on the <strong>System</strong> tab. A value
@@ -675,21 +657,6 @@ list every option.</p>
 <td>Name another admin first, or ask the administrator.</td>
 </tr>
 <tr>
-<td><code>group use: &lt;name&gt; is not in the group &#39;&lt;group&gt;&#39;</code></td>
-<td>Only a private group&#39;s members turn it on.</td>
-<td>Ask the administrator to add them.</td>
-</tr>
-<tr>
-<td><code>group use: &#39;&lt;group&gt;&#39; is not a private group: it is on whenever its members sign in</code></td>
-<td>Ordinary groups are always on.</td>
-<td>Nothing to do.</td>
-</tr>
-<tr>
-<td><code>&#39;&lt;group&gt;&#39; cannot be private: …</code></td>
-<td>It is built in, <code>devices</code>, a group a module is kept to, or someone&#39;s primary group.</td>
-<td>Make a group of its own for what should be private.</td>
-</tr>
-<tr>
 <td>A group&#39;s admin cannot change an album shared with the group</td>
 <td>The administrator owns it, or the group may not even view it, or they have not signed in again since being named.</td>
 <td>Give the album to someone else, share it with the group, or sign in again.</td>
@@ -712,7 +679,7 @@ list every option.</p>
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/admin/accounts.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#where-accounts-are-managed">Where accounts are managed</a></li><li><a href="#the-accounts-and-groups-ein-starts-with">The accounts and groups EiN starts with</a></li><li><a href="#create-an-account">Create an account</a></li><li><a href="#change-an-account">Change an account</a></li><li class="nested"><a href="#profile">Profile</a></li><li class="nested"><a href="#username">Username</a></li><li class="nested"><a href="#groups">Groups</a></li><li class="nested"><a href="#password">Password</a></li><li class="nested"><a href="#sign-in-link">Sign-in link</a></li><li class="nested"><a href="#sign-in-and-removal">Sign-in and removal</a></li><li><a href="#delete-an-account">Delete an account</a></li><li><a href="#create-and-change-groups">Create and change groups</a></li><li class="nested"><a href="#a-groups-shared-home">A group's shared home</a></li><li class="nested"><a href="#delete-a-group">Delete a group</a></li><li class="nested"><a href="#a-groups-admins">A group's admins</a></li><li class="nested"><a href="#private-groups">Private groups</a></li><li><a href="#what-new-accounts-start-with">What new accounts start with</a></li><li><a href="#let-a-second-person-administer">Let a second person administer</a></li><li><a href="#signing-in-and-why-it-fails">Signing in and why it fails</a></li><li><a href="#from-the-terminal">From the terminal</a></li><li><a href="#when-something-goes-differently">When something goes differently</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#where-accounts-are-managed">Where accounts are managed</a></li><li><a href="#the-accounts-and-groups-ein-starts-with">The accounts and groups EiN starts with</a></li><li><a href="#create-an-account">Create an account</a></li><li><a href="#change-an-account">Change an account</a></li><li class="nested"><a href="#profile">Profile</a></li><li class="nested"><a href="#username">Username</a></li><li class="nested"><a href="#groups">Groups</a></li><li class="nested"><a href="#password">Password</a></li><li class="nested"><a href="#sign-in-link">Sign-in link</a></li><li class="nested"><a href="#sign-in-and-removal">Sign-in and removal</a></li><li><a href="#delete-an-account">Delete an account</a></li><li><a href="#create-and-change-groups">Create and change groups</a></li><li class="nested"><a href="#a-groups-shared-home">A group's shared home</a></li><li class="nested"><a href="#delete-a-group">Delete a group</a></li><li class="nested"><a href="#a-groups-admins">A group's admins</a></li><li class="nested"><a href="#hidden-things">Hidden things</a></li><li><a href="#what-new-accounts-start-with">What new accounts start with</a></li><li><a href="#let-a-second-person-administer">Let a second person administer</a></li><li><a href="#signing-in-and-why-it-fails">Signing in and why it fails</a></li><li><a href="#from-the-terminal">From the terminal</a></li><li><a href="#when-something-goes-differently">When something goes differently</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
     </div>
   </body>
 </html>

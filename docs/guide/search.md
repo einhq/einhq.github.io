@@ -120,8 +120,8 @@ only what is shared with everyone ([Access](access.md)).
 Before you type, the Search page shows **Recent searches**: your last eight searches on this page.
 Click one to run it again, its × (**Forget …**) to drop it, or **Clear** to drop them all. They are
 kept in this browser, not in your account, so another computer or phone has a list of its own.
-They are emptied when someone else signs in here, and when you show or hide a
-[private group](../admin/accounts.md#private-groups), since a search may name what only it shows.
+They are emptied when someone else signs in here, and when you show or hide
+[hidden things](../admin/accounts.md#hidden-things), since a search may name what only they show.
 
 Under them come the sections the modules give the page. With the Archive installed, these are the
 people, locations, years and labels to start from; see

@@ -48,6 +48,10 @@ The tree is drawn the way family trees usually are:
   began is written over the line and the year it ended under it.
 - **Each card** shows the person's picture, their name and their years: `1934 – 2021`, `b. 1958`
   for someone with only a birth date, `d. 2011` for someone with only a death date.
+- **Foster, adoptive and step parents** have a dashed line of their own. Point at it, or tap it,
+  and `foster`, `adoptive` or `step` is written beside it. Blood parents' lines are solid. A child with a mother and
+  two foster parents hangs from two lines: a solid one from the mother and a dashed one from the
+  foster parents. The kind is the one recorded on the parent (see [Parent kinds](#parent-kinds)).
 - **The person the page is about** has an outlined card and a bold name.
 - **Click a name** to open that person's page.
 
@@ -64,6 +68,13 @@ loads one more generation that way: the parents above the card, or the children 
 chevron then turns round ("Hide &lt;name&gt;'s parents" or "Hide &lt;name&gt;'s children"), and
 clicking it folds those relatives away again.
 
+**Expand all ancestors and descendants**, in the tree's top right corner, follows the person's own
+line as far as it goes: parents, their parents and so on upward, and children, their children and
+so on downward, until no card on that line has more to show or the tree holds 500 people. It does
+not open a grandparent's other children, or a grandchild's partner's parents; their chevrons are
+left for you. **Collapse to parents and children**
+folds everything opened back, to the tree as it was when the tab opened.
+
 Two things are not drawn until you ask:
 
 - **Brothers and sisters.** The tree walks up from the person and down from the person, so their
@@ -73,16 +84,19 @@ Two things are not drawn until you ask:
 
 ### Move around the tree
 
-The tree moves inside its own box, as a map does, so the rest of the page stays where it is. Drag
-it with the mouse or one finger. Scroll over it to zoom around the pointer, or pinch with two
+The tree fills the window below the person's name and tabs, and moves inside it as a map does.
+Drag it with the mouse or one finger. Scroll over it to zoom around the pointer, or pinch with two
 fingers or on a trackpad. A double click or double tap on the space between the cards zooms in
-there; hold <kbd>Shift</kbd> to zoom out. The buttons in the box's top right corner:
+there; hold <kbd>Shift</kbd> to zoom out. Scroll the page back up, above the tree, to bring the
+person's header down again. The buttons in the tree's top right corner:
 
-| Button                    | What it does                                                                         |
-| ------------------------- | ------------------------------------------------------------------------------------ |
-| **Full screen**           | Opens the tree in a window that fills the screen; **Leave full screen** closes it.   |
-| **Fit the whole family**  | Shrinks the drawing until all of it fits the box.                                    |
-| **Centre on this person** | Moves back to the person the page is about. Hidden while the whole family is fitted. |
+| Button                                   | What it does                                                                         |
+| ---------------------------------------- | ------------------------------------------------------------------------------------ |
+| **Fit the whole family**                 | Shrinks the drawing until all of it fits the window.                                 |
+| **Centre on this person**                | Moves back to the person the page is about. Hidden while the whole family is fitted. |
+| **Full screen**                          | Shows the tree alone over the whole window. **Leave full screen** goes back.         |
+| **Expand all ancestors and descendants** | Opens the chevrons on the person's own line, up and down, as far as it goes.         |
+| **Collapse to parents and children**     | Folds back everything opened, to the tree as the tab opened it.                      |
 
 ### Brothers, sisters and in-laws
 
@@ -412,13 +426,23 @@ brings in the people and families in it:
 - **Parents and partners are added** where the archive does not have them yet: a marriage with its
   date, an adoption or a foster child as such (see [Parent kinds](#parent-kinds)). A child who has
   two parents already gets no third, and nobody becomes their own ancestor.
-- **Events are added**: christenings, occupations, emigrations, censuses, burials and the other
-  events and facts the file gives, each as an [event](#record-an-event) on the person, with its
+- **Details are added**: an occupation, a title, a religion, an education or a nationality the file
+  gives becomes one of the person's details, such as **Occupation** Farmer, shown on their **Info**
+  tab, with when and where it held if the file says: `Farmer (1950–1975, Sundsvall)`. One they have
+  already is not added again.
+- **Events are added**: christenings, emigrations, censuses, burials and the other events the file
+  gives, each as an [event](#record-an-event) on the person, with its
   place and notes as its text. A birth, death, marriage or divorce becomes an event only when the
-  file says where it happened or has a note on it, since the dates are on the person and the
-  partnership already; a marriage or divorce the file dates only roughly becomes one too, since
+  file says where it happened, has a note on it or names its source, since the dates are on the
+  person and the partnership already; a marriage or divorce the file dates only roughly becomes one too, since
   a partnership's dates are exact. A wedding goes on one of the two partners. An event the person has already,
   of the same kind on the same day, is not added again, and a person has one birth and one death.
+- **Sources go with their events.** Where the file says an event was read, such as a church book,
+  a census or a note of the researcher's own, the event keeps it: the source's title, the page and
+  the citation's note. They are listed under the event on the person's **Timeline**. A
+  Riksarkivet image id in one, such as `C0012345_00067`, is a link to that page in Riksarkivet's
+  image viewer. An event the person has already gains the sources of the file's that it lacks, so
+  importing a newer export of the tree adds the sources found since.
 - **A place that is a location in the archive** gives the event that location's position on the
   map: the whole place, or its first part, such as "Lower Wrenfield" for "Lower Wrenfield, Kent",
   must be the name of exactly one location. A residence at such a location becomes a
@@ -430,7 +454,7 @@ brings in the people and families in it:
 The file is read as you: someone you may not change is still recognised, but nothing is written on
 them, and a relation that would need writing on them is left out. Uploading the same file again
 finds the same people and adds nothing, and so does a newer export of the same tree from a program
-that gives each person a lasting identifier. When EiN has made two pages for one person after all,
+that gives each person a lasting identifier, but for sources the events did not have. When EiN has made two pages for one person after all,
 fold them together with `person-merge` (see [People and faces](people.md#fold-several-unidentified-people-into-one)).
 
 ### Look over a family tree before it is imported
@@ -523,6 +547,35 @@ gedcom-import "$HOME/staging/genealogy/wrenfield.ged" --match @I3@=ruby-wrenfiel
 
 Run on a file outside staging, `gedcom-import` keeps a copy and leaves your file where it is.
 
+## Keep documents about a person
+
+A scanned church record, a page saved from a genealogy site or a letter can be kept with the person
+it is about. On their **Info** tab, **Sources** lists the files that describe them, the GEDCOM files
+they were imported from among them, and if you may change the person, **Add** there picks files from
+your computer or phone. Each is kept in `/archive/sources/documents/` and listed under **Sources**,
+where anyone who sees the person can download it. The same file added to someone else, such as a
+household record naming the whole family, is kept once and listed on each of them.
+
+The **×** beside a file takes it away from the person: press it, then press it again to confirm.
+The file itself is removed with it when you added it and nobody else has it listed; a GEDCOM file
+stays where it is.
+
+When an event's source names a file kept for the person, such as a citation "Stockholms stadsarkiv,
+image 01_00042.pdf" and a kept `01_00042.pdf` or `01_00042 Anna Andersson.pdf`, the source on the
+**Timeline** opens that file (see the GEDCOM import's
+[sources](#bring-in-a-family-tree-from-a-gedcom-file)).
+
+In the terminal, `source-add` keeps a file as a person's source and `source-rm` takes it away:
+
+```bash
+# in EiN's terminal
+source-add /archive/people/ruby-wrenfield "$HOME/scans/baptism-1962.pdf" --copy
+source-list /archive/people/ruby-wrenfield
+source-rm /archive/people/ruby-wrenfield baptism-1962.pdf
+```
+
+Without `--copy`, the file is moved, not copied.
+
 ## Birthdays, memorials and anniversaries on the Home page
 
 The **Events** panel on the Home page lists what comes round in the next 30 days and what came round
@@ -563,23 +616,25 @@ person-family-tree /archive/people/peggy-wrenfield
 Give `person-set-parent`, `person-set-partner` and `person-how-related` the two people first and the
 flags after them: placed before the people, a flag's value is taken for a person.
 
-| Command                                                | What it does                                                                                   |
-| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
-| [`person-set-parent`](commands.md#person-set-parent)   | Adds a parent; the child comes first. `--kind blood\|adoptive\|step\|foster`.                  |
-| [`person-set-partner`](commands.md#person-set-partner) | Adds a partnership, or updates the dates of one. `--kind partner\|married`, `--from`, `--to`.  |
-| [`person-remove`](commands.md#person-remove)           | Removes the tie between two people, from both sides.                                           |
-| [`person-set-home`](commands.md#person-set-home)       | Records a home with `--from` and `--to`; `--update` rewrites the dates of one already there.   |
-| [`person-remove-home`](commands.md#person-remove-home) | Removes a home, from both the person and the location.                                         |
-| [`person-add-event`](commands.md#person-add-event)     | Adds an event to a person, album, location or camera.                                          |
-| [`person-info`](commands.md#person-info)               | Shows a person's dates, relatives, homes and events, the undated ones too.                     |
-| [`person-family-tree`](commands.md#person-family-tree) | Prints ancestors and descendants as text.                                                      |
-| [`person-how-related`](commands.md#person-how-related) | Names how two people are related.                                                              |
-| [`person-timeline`](commands.md#person-timeline)       | Prints a person's timeline.                                                                    |
-| [`person-check`](commands.md#person-check)             | Looks for broken ties, impossible dates and loops in the tree: `person-check /archive/people`. |
-| [`gedcom-read`](commands.md#gedcom-read)               | Says who each person in a GEDCOM file would be, and who else could be them.                    |
-| [`gedcom-import`](commands.md#gedcom-import)           | Brings in a GEDCOM file: people, relations, events and homes. `--dry-run` writes nothing.      |
-| [`source-list`](commands.md#source-list)               | Lists the files a person was read from, such as a GEDCOM file.                                 |
-| [`events`](../reference/commands-core.md#events)       | Prints what the Home page's Events panel shows.                                                |
+| Command                                                | What it does                                                                                                 |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| [`person-set-parent`](commands.md#person-set-parent)   | Adds a parent; the child comes first. `--kind blood\|adoptive\|step\|foster`.                                |
+| [`person-set-partner`](commands.md#person-set-partner) | Adds a partnership, or updates the dates of one. `--kind partner\|married`, `--from`, `--to`.                |
+| [`person-remove`](commands.md#person-remove)           | Removes the tie between two people, from both sides.                                                         |
+| [`person-set-home`](commands.md#person-set-home)       | Records a home with `--from` and `--to`; `--update` rewrites the dates of one already there.                 |
+| [`person-remove-home`](commands.md#person-remove-home) | Removes a home, from both the person and the location.                                                       |
+| [`person-add-event`](commands.md#person-add-event)     | Adds an event to a person, album, location or camera.                                                        |
+| [`person-info`](commands.md#person-info)               | Shows a person's dates, relatives, homes and events, the undated ones too.                                   |
+| [`person-family-tree`](commands.md#person-family-tree) | Prints ancestors and descendants as text.                                                                    |
+| [`person-how-related`](commands.md#person-how-related) | Names how two people are related.                                                                            |
+| [`person-timeline`](commands.md#person-timeline)       | Prints a person's timeline.                                                                                  |
+| [`person-check`](commands.md#person-check)             | Looks for broken ties, impossible dates and loops in the tree: `person-check /archive/people`.               |
+| [`gedcom-read`](commands.md#gedcom-read)               | Says who each person in a GEDCOM file would be, and who else could be them.                                  |
+| [`gedcom-import`](commands.md#gedcom-import)           | Brings in a GEDCOM file: people, relations, events and their sources, and homes. `--dry-run` writes nothing. |
+| [`source-list`](commands.md#source-list)               | Lists the files a person was read from, such as a GEDCOM file.                                               |
+| [`source-add`](commands.md#source-add)                 | Keeps a file as a source of a person, in `/archive/sources/documents/`.                                      |
+| [`source-rm`](commands.md#source-rm)                   | Takes a source away from a person, and the kept file when nobody else has it.                                |
+| [`events`](../reference/commands-core.md#events)       | Prints what the Home page's Events panel shows.                                                              |
 
 You can also tell the [assistant](../assistant/chat.md) a parent, a partnership or an event the archive
 should record, for example "Leo was adopted by Jon and Kiri". It proposes the command, and nothing

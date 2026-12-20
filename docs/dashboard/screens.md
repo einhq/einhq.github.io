@@ -71,8 +71,8 @@ How long a link's session lasts is the administrator's to change: **Share link s
 A TV that plays video but runs no browser of its own — a Google Cast TV or Chromecast, a TV that
 plays from the network (DLNA) — can still show a dashboard: the
 [media service](../ems/index.md) opens it in a browser of its own, as you see it and changing
-nothing, and makes live video of it. It sees it with your private groups off, even while you have
-one on, since whoever is in the room sees the screen: no private media shows there. In EiN's terminal:
+nothing, and makes live video of it. It sees it with hidden things hidden, even while your sign-in
+shows them, since whoever is in the room sees the screen: nothing hidden shows there. In EiN's terminal:
 
 ```bash
 page-stream start /dashboard-wall/Kitchen

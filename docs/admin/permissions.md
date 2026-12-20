@@ -39,6 +39,8 @@ the Archive to albums, people and locations: a photo holds its thumbnails and me
 
 EiN asks, in this order, and stops at the first yes:
 
+0. Is the node [hidden](#hidden-nodes), and does your sign-in not show hidden things? Then no,
+   whoever you are.
 1. Are you an administrator? Then yes, always.
 2. Is this a write, and are you not signed in? Then no, whatever the bits say.
 3. Are you the owner, and do the owner's bits allow it?
@@ -48,20 +50,32 @@ EiN asks, in this order, and stops at the first yes:
 7. Is this a write, does the administrator not own the node, and are you an admin of a group the
    node's group bits or an access-list entry let read? Then yes.
 
-Every step can only grant. Unlike Linux, being the owner does not shut you out of what the other
-bits give: a node at `0074` still lets its owner read it. The access list adds people and never
-takes anyone away; there is no entry that denies.
+Every step after the first can only grant. Unlike Linux, being the owner does not shut you out of
+what the other bits give: a node at `0074` still lets its owner read it. The access list adds people
+and never takes anyone away; there is no entry that denies.
 
-That is what [private groups](accounts.md#private-groups) build on. A node at `0070` in a private
-group gives its owner nothing by step 3, so the owner, like everyone else in the group, has it
-only by step 4, while the group is one of their groups: while they have it on. Changing the node
-takes write, which the group gives only while it is on, so the owner cannot undo it with the group
-off either.
+### Hidden nodes
+
+A node may be **hidden**: the bit above the others (`access-set --hide`, `0o10000`). A sign-in sees
+it only once it shows hidden things with its password (`hidden on`), and then by the steps above as
+any other node; until then step 0 refuses it, to its owner and an administrator in admin mode too.
+A hidden folder hides everything under it, whatever those nodes are themselves, so a hidden album's
+photos are out of reach through it. EiN's own work sees hidden nodes; a share link, a visitor, a
+page shown on a screen and a sign-in showing things as a group never do.
+
+The hidden bit is the owner's, like the owner's own bits: only the owner or an administrator hides
+a node or shows it again (`--unhide`), and showing it takes seeing it first. Any other change keeps
+each node's own bit: `chmod`, `access-set --mode` or `--reference` over a folder leave what is
+hidden in it hidden, and `access-set --pinned-below` passes hidden nodes over. `access-info` says
+`"hidden": true` of it, and its list of who has access says who sees it once they show hidden
+things. In the Web UI the **Hidden** switch in the Access dialog and **Hide** in an album's
+selection bar set it, apart from **Make private**, which leaves a node its owner's alone (`0700`);
+see [Hide something from your own sign-in](../guide/access.md#hide-something-from-your-own-sign-in).
 
 > [!NOTE]
 > Write on a node is enough to change its group's and everyone else's bits and its access list. That
 > is why **Can edit** in the **Access** dialog also lets someone change who a node is shared with. The
-> owner's own bits and [the sticky bit](#the-sticky-bit) stay the owner's, and changing the owner is
+> owner's own bits, [the sticky bit](#the-sticky-bit) and the [hidden bit](#hidden-nodes) stay the owner's, and changing the owner is
 > the administrator's; see [Change the owner and the group](#change-the-owner-and-the-group).
 
 ## Who you are to EiN
@@ -71,7 +85,6 @@ off either.
 | The administrator, `admin`                   | `0`                                  | `admin` (`0`), `users`                                    | Passes every check.                                                                                                                                                          |
 | An account, such as `helen`                  | its own                              | its own group, `users`, and every group it is a member of | —                                                                                                                                                                            |
 | A member of `sudo` who chose **Administer…** | its own                              | as above                                                  | Passes every check until the sign-in ends or they leave admin mode.                                                                                                          |
-| A member of a private group                  | its own                              | as above, the private group only while it is turned on    | Turns it on with their password (`group-use`); off at sign-in.                                                                                                               |
 | An account showing things as a group         | its own                              | as above, but only that group counts                      | Reads only what that group alone and the account both may (`show-as`, or `--session` for the sign-in, which only the password ends); writes nothing but a device's controls. |
 | The guest, `guest`                           | `1001`                               | `guest` (`1001`)                                          | Never writes. Whoever opens EiN without signing in.                                                                                                                          |
 | A share link                                 | one of its own, from `1073741824` up | none                                                      | Never writes; its entries stop granting when the link expires.                                                                                                               |
@@ -92,13 +105,10 @@ A few rules follow from how groups are read:
   groups they signed in with until they sign in again, and so with being named or no longer an
   admin; `user-whoami` shows both as `gids` and `adminGids`. Membership of `sudo` is the exception: it
   counts at once, and taking someone out of `sudo` ends their admin mode at once.
-- **A private group is off at sign-in.** It is left out of `gids`, and its admin role out of
-  `adminGids`, until its member turns it on with `group-use` and their password, for one terminal or
-  with `--session` for the whole sign-in; `user-whoami` names it under `privateGids` either way.
-  Leaving the group, the group being made private, and turning it off reach every open page,
-  terminal, running command, download and connection of the sign-in at once. A member may give a node they may write to a
-  private group of theirs that is off (`chown`, `access-set --group`), so hiding something needs no
-  password. See [Private groups](accounts.md#private-groups).
+- **Hidden things are hidden at sign-in.** A sign-in shows them only after its password
+  (`hidden on`, for one terminal or with `--session` for the whole sign-in); `user-whoami` says
+  `seesHidden`. Hiding them again reaches every open page, terminal, running command, download and
+  connection of the sign-in at once. See [Hidden things](accounts.md#hidden-things).
 - **Being in the `admin` group makes nobody an administrator.** It is the administrator's own group,
   as root's is on Linux, and gives no write to the system's folders. To let someone act as the
   administrator when they need to, add them to `sudo`; see [Accounts and groups](accounts.md).
@@ -404,13 +414,13 @@ out of everyone else's search and map, whatever their own modes say.
   an open folder makes it visible there even when its other path is closed.
 - **A softlink is not a path.** It points somewhere; whoever follows it still needs the access along
   the target's own path.
-- **A softlink to private media is as private as it.** A link is made at `0777`, anyone's to list,
-  but its name and target say what it points at. When a node on the way to its target is private
-  media (`0070`, its owner without bits), the link takes that node's group, mode and access list, so
-  listing and counting a tag, an album or a folder leaves it out for everyone that node hides from.
+- **A softlink to a hidden node is as hidden as it.** A link is made at `0777`, anyone's to list,
+  but its name and target say what it points at. When a node on the way to its target is hidden,
+  the link takes that node's owner, group, mode and access list, so listing and counting a tag, an
+  album or a folder leaves it out for everyone that node hides from.
   `chmod`, `chown`, `acl` and `access-set` give the links their access as they change a node; `ln -s`,
   `label add`, `star` and a cover give a new link its access as they make it. A relative link is
-  judged by where it leads. Once nothing on the way is private, the link is back at `0777`. A
+  judged by where it leads. Once nothing on the way is hidden, the link is back at `0777`. A
   recursive change from above passes such a link over, as it does a pinned node, and whoever may
   write its folder still removes or moves it with the folder: it holds none of the media.
 - **What is in someone's trash is never offered by a search**, to anyone, the administrator
@@ -585,13 +595,12 @@ folder they can reach.
 **`chown` says `Access denied for operation 'change gid'`.** You are not in the group you named.
 An administrator can make the change, or add you to the group.
 
-**The owner of a photo cannot see it, nor change it back.** It is at `0070` in a private group
-they have off. They turn it on with `group-use <group>`; see
+**The owner of a photo cannot see it, nor change it back.** It is hidden, and their sign-in does not
+show hidden things. They show them with `hidden on`; see
 [Hide something from your own sign-in](../guide/access.md#hide-something-from-your-own-sign-in).
 
-**`rm -r`, the trash or `mv` says `'…' holds private media you cannot see`.** Something inside is
-at `0070` in a private group you are not in or have off, and nobody removes or moves that unseen,
-its owner included. Turn the group on first, or ask someone in it. A delete of a folder is checked
+**`rm -r`, the trash or `mv` says `'…' holds something hidden`.** Something inside is hidden from you
+now, and nobody removes or moves that unseen, its owner included. Show hidden things first. A delete of a folder is checked
 whole before anything goes, so a folder holding something you may not remove, or a folder you may
 not change, is refused with nothing removed, rather than emptied part of the way.
 

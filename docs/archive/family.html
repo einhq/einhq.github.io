@@ -171,6 +171,10 @@ someone&#39;s tree directly.</p>
 began is written over the line and the year it ended under it.</li>
 <li><strong>Each card</strong> shows the person&#39;s picture, their name and their years: <code>1934 – 2021</code>, <code>b. 1958</code>
 for someone with only a birth date, <code>d. 2011</code> for someone with only a death date.</li>
+<li><strong>Foster, adoptive and step parents</strong> have a dashed line of their own. Point at it, or tap it,
+and <code>foster</code>, <code>adoptive</code> or <code>step</code> is written beside it. Blood parents&#39; lines are solid. A child with a mother and
+two foster parents hangs from two lines: a solid one from the mother and a dashed one from the
+foster parents. The kind is the one recorded on the parent (see <a href="#parent-kinds">Parent kinds</a>).</li>
 <li><strong>The person the page is about</strong> has an outlined card and a bold name.</li>
 <li><strong>Click a name</strong> to open that person&#39;s page.</li>
 </ul>
@@ -184,6 +188,12 @@ the bottom when there are more children (&quot;Show &lt;name&gt;&#39;s children&
 loads one more generation that way: the parents above the card, or the children below it. The
 chevron then turns round (&quot;Hide &lt;name&gt;&#39;s parents&quot; or &quot;Hide &lt;name&gt;&#39;s children&quot;), and
 clicking it folds those relatives away again.</p>
+<p><strong>Expand all ancestors and descendants</strong>, in the tree&#39;s top right corner, follows the person&#39;s own
+line as far as it goes: parents, their parents and so on upward, and children, their children and
+so on downward, until no card on that line has more to show or the tree holds 500 people. It does
+not open a grandparent&#39;s other children, or a grandchild&#39;s partner&#39;s parents; their chevrons are
+left for you. <strong>Collapse to parents and children</strong>
+folds everything opened back, to the tree as it was when the tab opened.</p>
 <p>Two things are not drawn until you ask:</p>
 <ul>
 <li><strong>Brothers and sisters.</strong> The tree walks up from the person and down from the person, so their
@@ -192,10 +202,11 @@ siblings appear once you open the chevron on one of their parents&#39; cards.</l
 chevron on the partner&#39;s card to bring them in.</li>
 </ul>
 <h3 id="move-around-the-tree">Move around the tree<a class="anchor" href="#move-around-the-tree" aria-label="Link to this section"></a></h3>
-<p>The tree moves inside its own box, as a map does, so the rest of the page stays where it is. Drag
-it with the mouse or one finger. Scroll over it to zoom around the pointer, or pinch with two
+<p>The tree fills the window below the person&#39;s name and tabs, and moves inside it as a map does.
+Drag it with the mouse or one finger. Scroll over it to zoom around the pointer, or pinch with two
 fingers or on a trackpad. A double click or double tap on the space between the cards zooms in
-there; hold <kbd>Shift</kbd> to zoom out. The buttons in the box&#39;s top right corner:</p>
+there; hold <kbd>Shift</kbd> to zoom out. Scroll the page back up, above the tree, to bring the
+person&#39;s header down again. The buttons in the tree&#39;s top right corner:</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -204,16 +215,24 @@ there; hold <kbd>Shift</kbd> to zoom out. The buttons in the box&#39;s top right
 </tr>
 </thead>
 <tbody><tr>
-<td><strong>Full screen</strong></td>
-<td>Opens the tree in a window that fills the screen; <strong>Leave full screen</strong> closes it.</td>
-</tr>
-<tr>
 <td><strong>Fit the whole family</strong></td>
-<td>Shrinks the drawing until all of it fits the box.</td>
+<td>Shrinks the drawing until all of it fits the window.</td>
 </tr>
 <tr>
 <td><strong>Centre on this person</strong></td>
 <td>Moves back to the person the page is about. Hidden while the whole family is fitted.</td>
+</tr>
+<tr>
+<td><strong>Full screen</strong></td>
+<td>Shows the tree alone over the whole window. <strong>Leave full screen</strong> goes back.</td>
+</tr>
+<tr>
+<td><strong>Expand all ancestors and descendants</strong></td>
+<td>Opens the chevrons on the person&#39;s own line, up and down, as far as it goes.</td>
+</tr>
+<tr>
+<td><strong>Collapse to parents and children</strong></td>
+<td>Folds back everything opened, to the tree as the tab opened it.</td>
 </tr>
 </tbody></table>
 </div>
@@ -611,13 +630,23 @@ does not have yet is taken from the file, and so are their notes, as the descrip
 <li><strong>Parents and partners are added</strong> where the archive does not have them yet: a marriage with its
 date, an adoption or a foster child as such (see <a href="#parent-kinds">Parent kinds</a>). A child who has
 two parents already gets no third, and nobody becomes their own ancestor.</li>
-<li><strong>Events are added</strong>: christenings, occupations, emigrations, censuses, burials and the other
-events and facts the file gives, each as an <a href="#record-an-event">event</a> on the person, with its
+<li><strong>Details are added</strong>: an occupation, a title, a religion, an education or a nationality the file
+gives becomes one of the person&#39;s details, such as <strong>Occupation</strong> Farmer, shown on their <strong>Info</strong>
+tab, with when and where it held if the file says: <code>Farmer (1950–1975, Sundsvall)</code>. One they have
+already is not added again.</li>
+<li><strong>Events are added</strong>: christenings, emigrations, censuses, burials and the other events the file
+gives, each as an <a href="#record-an-event">event</a> on the person, with its
 place and notes as its text. A birth, death, marriage or divorce becomes an event only when the
-file says where it happened or has a note on it, since the dates are on the person and the
-partnership already; a marriage or divorce the file dates only roughly becomes one too, since
+file says where it happened, has a note on it or names its source, since the dates are on the
+person and the partnership already; a marriage or divorce the file dates only roughly becomes one too, since
 a partnership&#39;s dates are exact. A wedding goes on one of the two partners. An event the person has already,
 of the same kind on the same day, is not added again, and a person has one birth and one death.</li>
+<li><strong>Sources go with their events.</strong> Where the file says an event was read, such as a church book,
+a census or a note of the researcher&#39;s own, the event keeps it: the source&#39;s title, the page and
+the citation&#39;s note. They are listed under the event on the person&#39;s <strong>Timeline</strong>. A
+Riksarkivet image id in one, such as <code>C0012345_00067</code>, is a link to that page in Riksarkivet&#39;s
+image viewer. An event the person has already gains the sources of the file&#39;s that it lacks, so
+importing a newer export of the tree adds the sources found since.</li>
 <li><strong>A place that is a location in the archive</strong> gives the event that location&#39;s position on the
 map: the whole place, or its first part, such as &quot;Lower Wrenfield&quot; for &quot;Lower Wrenfield, Kent&quot;,
 must be the name of exactly one location. A residence at such a location becomes a
@@ -629,7 +658,7 @@ under <strong>Sources</strong> on their <strong>Info</strong> tab, where you can
 <p>The file is read as you: someone you may not change is still recognised, but nothing is written on
 them, and a relation that would need writing on them is left out. Uploading the same file again
 finds the same people and adds nothing, and so does a newer export of the same tree from a program
-that gives each person a lasting identifier. When EiN has made two pages for one person after all,
+that gives each person a lasting identifier, but for sources the events did not have. When EiN has made two pages for one person after all,
 fold them together with <code>person-merge</code> (see <a href="people.html#fold-several-unidentified-people-into-one">People and faces</a>).</p>
 <h3 id="look-over-a-family-tree-before-it-is-imported">Look over a family tree before it is imported<a class="anchor" href="#look-over-a-family-tree-before-it-is-imported" aria-label="Link to this section"></a></h3>
 <p><strong>Review and import</strong> on the Staging page opens the family tree waiting there, drawn over the whole
@@ -734,6 +763,26 @@ gedcom-read <span class="hljs-string">&quot;<span class="hljs-variable">$HOME</s
 gedcom-import <span class="hljs-string">&quot;<span class="hljs-variable">$HOME</span>/staging/genealogy/wrenfield.ged&quot;</span> --match @I3@=ruby-wrenfield --dry-run
 gedcom-import <span class="hljs-string">&quot;<span class="hljs-variable">$HOME</span>/staging/genealogy/wrenfield.ged&quot;</span> --match @I3@=ruby-wrenfield</code></pre></div>
 <p>Run on a file outside staging, <code>gedcom-import</code> keeps a copy and leaves your file where it is.</p>
+<h2 id="keep-documents-about-a-person">Keep documents about a person<a class="anchor" href="#keep-documents-about-a-person" aria-label="Link to this section"></a></h2>
+<p>A scanned church record, a page saved from a genealogy site or a letter can be kept with the person
+it is about. On their <strong>Info</strong> tab, <strong>Sources</strong> lists the files that describe them, the GEDCOM files
+they were imported from among them, and if you may change the person, <strong>Add</strong> there picks files from
+your computer or phone. Each is kept in <code>/archive/sources/documents/</code> and listed under <strong>Sources</strong>,
+where anyone who sees the person can download it. The same file added to someone else, such as a
+household record naming the whole family, is kept once and listed on each of them.</p>
+<p>The <strong>×</strong> beside a file takes it away from the person: press it, then press it again to confirm.
+The file itself is removed with it when you added it and nobody else has it listed; a GEDCOM file
+stays where it is.</p>
+<p>When an event&#39;s source names a file kept for the person, such as a citation &quot;Stockholms stadsarkiv,
+image 01_00042.pdf&quot; and a kept <code>01_00042.pdf</code> or <code>01_00042 Anna Andersson.pdf</code>, the source on the
+<strong>Timeline</strong> opens that file (see the GEDCOM import&#39;s
+<a href="#bring-in-a-family-tree-from-a-gedcom-file">sources</a>).</p>
+<p>In the terminal, <code>source-add</code> keeps a file as a person&#39;s source and <code>source-rm</code> takes it away:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
+source-add /archive/people/ruby-wrenfield <span class="hljs-string">&quot;<span class="hljs-variable">$HOME</span>/scans/baptism-1962.pdf&quot;</span> --copy
+source-list /archive/people/ruby-wrenfield
+source-rm /archive/people/ruby-wrenfield baptism-1962.pdf</code></pre></div>
+<p>Without <code>--copy</code>, the file is moved, not copied.</p>
 <h2 id="birthdays-memorials-and-anniversaries-on-the-home-page">Birthdays, memorials and anniversaries on the Home page<a class="anchor" href="#birthdays-memorials-and-anniversaries-on-the-home-page" aria-label="Link to this section"></a></h2>
 <p>The <strong>Events</strong> panel on the Home page lists what comes round in the next 30 days and what came round
 in the last 7, under <strong>Today</strong>, <strong>Coming up</strong> and <strong>Recently</strong>. It is filled from the dates on this
@@ -840,11 +889,19 @@ flags after them: placed before the people, a flag&#39;s value is taken for a pe
 </tr>
 <tr>
 <td><a href="commands.html#gedcom-import"><code>gedcom-import</code></a></td>
-<td>Brings in a GEDCOM file: people, relations, events and homes. <code>--dry-run</code> writes nothing.</td>
+<td>Brings in a GEDCOM file: people, relations, events and their sources, and homes. <code>--dry-run</code> writes nothing.</td>
 </tr>
 <tr>
 <td><a href="commands.html#source-list"><code>source-list</code></a></td>
 <td>Lists the files a person was read from, such as a GEDCOM file.</td>
+</tr>
+<tr>
+<td><a href="commands.html#source-add"><code>source-add</code></a></td>
+<td>Keeps a file as a source of a person, in <code>/archive/sources/documents/</code>.</td>
+</tr>
+<tr>
+<td><a href="commands.html#source-rm"><code>source-rm</code></a></td>
+<td>Takes a source away from a person, and the kept file when nobody else has it.</td>
 </tr>
 <tr>
 <td><a href="../reference/commands-core.html#events"><code>events</code></a></td>
@@ -885,7 +942,7 @@ Add one.</p>
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/archive/family.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#who-may-change-what">Who may change what</a></li><li><a href="#the-family-tree">The family tree</a></li><li class="nested"><a href="#show-more-of-the-family">Show more of the family</a></li><li class="nested"><a href="#move-around-the-tree">Move around the tree</a></li><li class="nested"><a href="#brothers-sisters-and-in-laws">Brothers, sisters and in-laws</a></li><li><a href="#add-a-parent-partner-or-child">Add a parent, partner or child</a></li><li class="nested"><a href="#parent-kinds">Parent kinds</a></li><li class="nested"><a href="#partnerships-and-their-dates">Partnerships and their dates</a></li><li class="nested"><a href="#when-ein-refuses">When EiN refuses</a></li><li><a href="#remove-a-relation">Remove a relation</a></li><li><a href="#how-two-people-are-related">How two people are related</a></li><li><a href="#record-an-event">Record an event</a></li><li class="nested"><a href="#record-a-wedding">Record a wedding</a></li><li class="nested"><a href="#events-of-albums-locations-and-cameras">Events of albums, locations and cameras</a></li><li><a href="#what-appears-on-a-timeline">What appears on a timeline</a></li><li><a href="#homes-and-residents">Homes and residents</a></li><li class="nested"><a href="#add-a-home-to-a-person">Add a home to a person</a></li><li class="nested"><a href="#add-a-resident-to-a-location">Add a resident to a location</a></li><li class="nested"><a href="#why-the-dates-matter">Why the dates matter</a></li><li class="nested"><a href="#when-saving-a-home-fails">When saving a home fails</a></li><li><a href="#bring-in-a-family-tree-from-a-gedcom-file">Bring in a family tree from a GEDCOM file</a></li><li class="nested"><a href="#look-over-a-family-tree-before-it-is-imported">Look over a family tree before it is imported</a></li><li class="nested"><a href="#spellings-of-a-name">Spellings of a name</a></li><li class="nested"><a href="#import-a-gedcom-file-in-the-terminal">Import a GEDCOM file in the terminal</a></li><li><a href="#birthdays-memorials-and-anniversaries-on-the-home-page">Birthdays, memorials and anniversaries on the Home page</a></li><li><a href="#in-the-terminal">In the terminal</a></li><li><a href="#when-something-goes-differently">When something goes differently</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#who-may-change-what">Who may change what</a></li><li><a href="#the-family-tree">The family tree</a></li><li class="nested"><a href="#show-more-of-the-family">Show more of the family</a></li><li class="nested"><a href="#move-around-the-tree">Move around the tree</a></li><li class="nested"><a href="#brothers-sisters-and-in-laws">Brothers, sisters and in-laws</a></li><li><a href="#add-a-parent-partner-or-child">Add a parent, partner or child</a></li><li class="nested"><a href="#parent-kinds">Parent kinds</a></li><li class="nested"><a href="#partnerships-and-their-dates">Partnerships and their dates</a></li><li class="nested"><a href="#when-ein-refuses">When EiN refuses</a></li><li><a href="#remove-a-relation">Remove a relation</a></li><li><a href="#how-two-people-are-related">How two people are related</a></li><li><a href="#record-an-event">Record an event</a></li><li class="nested"><a href="#record-a-wedding">Record a wedding</a></li><li class="nested"><a href="#events-of-albums-locations-and-cameras">Events of albums, locations and cameras</a></li><li><a href="#what-appears-on-a-timeline">What appears on a timeline</a></li><li><a href="#homes-and-residents">Homes and residents</a></li><li class="nested"><a href="#add-a-home-to-a-person">Add a home to a person</a></li><li class="nested"><a href="#add-a-resident-to-a-location">Add a resident to a location</a></li><li class="nested"><a href="#why-the-dates-matter">Why the dates matter</a></li><li class="nested"><a href="#when-saving-a-home-fails">When saving a home fails</a></li><li><a href="#bring-in-a-family-tree-from-a-gedcom-file">Bring in a family tree from a GEDCOM file</a></li><li class="nested"><a href="#look-over-a-family-tree-before-it-is-imported">Look over a family tree before it is imported</a></li><li class="nested"><a href="#spellings-of-a-name">Spellings of a name</a></li><li class="nested"><a href="#import-a-gedcom-file-in-the-terminal">Import a GEDCOM file in the terminal</a></li><li><a href="#keep-documents-about-a-person">Keep documents about a person</a></li><li><a href="#birthdays-memorials-and-anniversaries-on-the-home-page">Birthdays, memorials and anniversaries on the Home page</a></li><li><a href="#in-the-terminal">In the terminal</a></li><li><a href="#when-something-goes-differently">When something goes differently</a></li></ul></aside>
     </div>
   </body>
 </html>

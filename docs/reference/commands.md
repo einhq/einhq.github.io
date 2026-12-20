@@ -2,7 +2,7 @@
 
 # Commands
 
-Every command an EiN with all its modules has: 514 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
+Every command an EiN with all its modules has: 517 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
 
 ## Reading an entry
 
@@ -107,12 +107,12 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [group-rename](commands-core.md#group-rename) | Change a group's name: its home, its members, the links into them, the settings that name it and the modules kept to it follow, and what is shared with it stays shared with it. |
 | [group-resolve](commands-core.md#group-resolve) | Resolve group name to GID or vice versa. |
 | [group-set-role](commands-core.md#group-set-role) | Make a member of a group an admin of it, or a member only. The administrator's, and a group's admins' where its membership is not the administrator's alone, who never take the role from its last admin. |
-| [group-update](commands-core.md#group-update) | Update a group's title or description, or make it private or not; its gid is fixed when it is created. |
-| [group-use](commands-core.md#group-use) | Turn a private group of yours on in this shell, or with --session the whole sign-in, after entering your password again, so what it holds shows; or off again. Without a group, list your private groups and whether each is on. |
+| [group-update](commands-core.md#group-update) | Update a group's title or description; its gid is fixed when it is created. |
 | [gunzip](commands-core.md#gunzip) | Decompress each FILE.gz into FILE (FILE.tgz into FILE.tar), removing it unless -k; with no file, or -, stdin to stdout. Reads several gzip members one after another, and zeros after the last, as one stream. |
 | [gzip](commands-core.md#gzip) | Compress each file into FILE.gz, removing the file unless -k, or decompress it with -d; with no file, or -, stdin to stdout. Streams the bytes, so a file of any size takes little memory. |
 | [head](commands-core.md#head) | Output the first part of files, logs, or stdin; on a queue, the next entries without consuming them. |
 | [health](commands-core.md#health) | Say whether the system is healthy, catching up, stuck or needs a person, and the checks that decide it. |
+| [hidden](commands-core.md#hidden) | Show hidden things in this shell, or with --session the whole sign-in, after entering your password again; or hide them again. Without on or off, say whether they show. |
 | [host-metrics](commands-core.md#host-metrics) | The machine's CPU and memory, this container's share of each, and event-loop lag now, with their recent history from metrics-sampler. |
 | [http-server](commands-core.md#http-server) | Start an HTTP server. |
 | [info](commands-core.md#info) | Display node ID and type. |
@@ -214,7 +214,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [service-stop-all](commands-core.md#service-stop-all) | Stop all running services. |
 | [session-reap](commands-core.md#session-reap) | Remove session and tty nodes left behind by dead shells. |
 | [share-link](commands-core.md#share-link) | Make, list, change and turn off links that open a node without signing in. |
-| [show-as](commands-core.md#show-as) | Run a command line showing things as one of your groups sees them: only what that group may read, and you too, and no writes. For a slideshow or a cast that leaves out what the group was never given. |
+| [show-as](commands-core.md#show-as) | Run a command line showing things as one of your groups sees them: only what that group may read, and you too, and no writes. For a slideshow or a cast that leaves out what the group was never given. With --session, the whole sign-in shows things so until --off, which asks for your password. |
 | [sleep](commands-core.md#sleep) | Delay for a specified amount of time. |
 | [sort](commands-core.md#sort) | Sort lines of text. |
 | [ssh](commands-core.md#ssh) | Log in to another machine or run a command there (members of group ssh) |
@@ -272,7 +272,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Archive
 
-[All 148 in full](../archive/commands.md).
+[All 151 in full](../archive/commands.md).
 
 | Command | What it does |
 | --- | --- |
@@ -319,6 +319,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [face-add](../archive/commands.md#face-add) | Add a human-drawn face box to an image or a video frame as a new unidentified person. |
 | [face-confirm](../archive/commands.md#face-confirm) | Confirm that regions show the person they are assigned to. |
 | [face-doubt](../archive/commands.md#face-doubt) | Question whether regions show the person they are assigned to. |
+| [face-merge](../archive/commands.md#face-merge) | Merge two faces of one file that are the same face: keep one box, remove the other, and keep the person a human decided. |
 | [face-remove](../archive/commands.md#face-remove) | Remove a face and its person when it was the person's only unidentified face. |
 | [face-reset](../archive/commands.md#face-reset) | Undo automatic face→person assignments by provenance, leaving manual ones intact. |
 | [face-set-box](../archive/commands.md#face-set-box) | Change a region's box and regenerate its preview crop; a moved face stops voting in recognition. |
@@ -329,7 +330,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [file-set-speaker](../archive/commands.md#file-set-speaker) | Say who speaks from one second to another of a video or a recording, over what was heard. |
 | [file-set-time](../archive/commands.md#file-set-time) | Set, annotate or clear a hand-typed capture time (whenManual) on one or more files. |
 | [find-within](../archive/commands.md#find-within) | Find positions inside a geographic bounding box: media points and locations. |
-| [gedcom-import](../archive/commands.md#gedcom-import) | Import a GEDCOM file's people and relations: match each individual to a person of the archive or make one, add missing parents, partners, events, homes and descriptions, and keep the file in /archive/sources/genealogy, linked from every person it describes. |
+| [gedcom-import](../archive/commands.md#gedcom-import) | Import a GEDCOM file's people and relations: match each individual to a person of the archive or make one, add missing parents, partners, events with the sources they cite, homes and descriptions, and keep the file in /archive/sources/genealogy, linked from every person it describes. |
 | [gedcom-read](../archive/commands.md#gedcom-read) | Read a GEDCOM file and say who each of its individuals would be if it were imported now: matched to a person, made one or left out, with the people who could be them. |
 | [gedcom-stage](../archive/commands.md#gedcom-stage) | Move a GEDCOM file staged under files/ to its staging area's genealogy/, where it waits to be looked over and imported. |
 | [geocode-files](../archive/commands.md#geocode-files) | Batch reverse geocode the position nodes of the files under a directory. |
@@ -393,7 +394,9 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [search-people](../archive/commands.md#search-people) | Search people by partial name; every query word must match the same person. |
 | [search-track](../archive/commands.md#search-track) | Search tracks by the device they belong to, or their description. |
 | [see-speakers](../archive/commands.md#see-speakers) | Tie a video's voices to the faces seen speaking them, the video's own face regions first. |
+| [source-add](../archive/commands.md#source-add) | Keep a file as a source of a node, such as a scanned record of a person: moved to /archive/sources/documents, kept once, and linked from the node's sources/. |
 | [source-list](../archive/commands.md#source-list) | List the files a node was read from: the links in its sources/, such as a track's GPX files or a person's GEDCOM files. |
+| [source-rm](../archive/commands.md#source-rm) | Take a source away from a node: its link to a file, and the file kept in /archive/sources/documents when you added it and nothing else links it. |
 | [staging](../archive/commands.md#staging) | Manage a user's private staging area: its categories and where a newly arrived folder looks like it came from, their suggested groups and the organizer that makes them, the edits that change them, and the decisions that file them into the library or discard them, each journaled and undoable. |
 | [staging-hold](../archive/commands.md#staging-hold) | Decide a file's duplicate finding before the media module reads it: a staged exact copy of a file its owner can read is held unread (deferred) unless forced, another staged file's finding is recorded, and one left on a file no longer staged is taken off. |
 | [subcluster-faces](../archive/commands.md#subcluster-faces) | Re-cluster one person's faces with average linkage, to find two people fused into one. |

@@ -770,11 +770,11 @@ audio/flac`. It fetches a file with a link for that one file, made as you and go
 plays, and a video or page made for it at an address of its own, so only what you may read is
 played.
 
-A speaker or screen is heard and seen by whoever is near it, so it is given what you read with your
-[private groups](../admin/accounts.md#private-groups) off, even while one is on. A list naming
-private media is refused, as in `/archive/albums/Summer-2025/IMG_0042.jpg: private media is not
-played or shown on a device`, and a page shows what it shows with them off. Something made private
-while it plays is let go of at the next look at the device.
+A speaker or screen is heard and seen by whoever is near it, so it is given what you read with
+[hidden things](../admin/accounts.md#hidden-things) hidden, even while your sign-in shows them. A
+list naming something hidden is refused, as in `/archive/albums/Summer-2025/IMG_0042.jpg: hidden
+media is not played or shown on a device`, and a page shows what it shows with them hidden.
+Something made private while it plays is let go of at the next look at the device.
 
 `show` keeps no history, as the paths written to it name media that may be made private later: its
 history holds only the line it is on, and what was last written to it is kept while the speaker or

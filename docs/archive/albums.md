@@ -409,11 +409,11 @@ bar. If one of them is already in a stack, the others join it and its front stay
 Selecting a stack's tile selects its front photo only, so **Download**, **Delete** and the other
 actions of the bar act on that one photo.
 
-A [private](../guide/access.md#hide-something-from-your-own-sign-in) photo is in no stack, since an
+A [hidden](../guide/access.md#hide-something-from-your-own-sign-in) photo is in no stack, since an
 album's stacks are kept for everyone who sees it: it is never a stack's front, never folded under one,
-and **Make front** and **Stack** refuse it (`private media is not stacked`). A photo made private
-leaves its stack, and when it was the front, the next photo in the stack takes its place. Made not
-private, it is stacked again as similar photos are; a stack you made yourself keeps the photos it
+and **Make front** and **Stack** refuse it (`hidden media is not stacked`). A photo hidden
+leaves its stack, and when it was the front, the next photo in the stack takes its place. Shown
+again, it is stacked again as similar photos are; a stack you made yourself keeps the photos it
 had meanwhile.
 
 ## Folders inside an album

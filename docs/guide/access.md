@@ -24,8 +24,9 @@ On a standard installation a new album starts out seen by everyone with an accou
 by you. [How new albums start out](#how-new-albums-start-out) has the details.
 
 > [!NOTE]
-> The administrator sees and can change everything, private albums included. "Private" keeps an
-> album from the rest of the family, not from the administrator.
+> The administrator sees and can change everything, private albums included, once they show
+> hidden things with their password. "Private" keeps an album from the rest of the family, not from
+> the administrator.
 
 You do not need to know how this is stored. The **Access** dialog says it in words, and
 [Permissions in depth](../admin/permissions.md) has the exact rules underneath.
@@ -179,13 +180,13 @@ clicking it opens a list of who, and what each may do, with a link to the Access
 
 ![A decision flow for the chip: if a share link opens it, or visitors may see it and visitors may browse, the chip is Public in green; otherwise, if everyone with an account can see it, the chip is All logged-in users in grey; otherwise, if some people or groups can, the chip names them in orange; otherwise it is Private in red, seen only by its owner](../diagrams/visibility.svg "The chip answers one question at a glance: who besides you can see this.")
 
-| Chip                                                              | When                                                                                                   | What it says                                                                                     |
-| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
-| **Public**, green, with a globe                                   | A share link opens it, or it is shared with visitors and visitors may browse.                          | "Anyone with its link, or any visitor, can see it without signing in"                            |
-| **All logged-in users**, grey, with people                        | Everyone with an account can see it.                                                                   | "Every account can see it, and nobody who is not signed in"                                      |
-| **The groups' names**, orange, with people                        | Some groups or people besides the owner can see it, but not everyone with an account.                  | "Only some of the people with an account can see it"                                             |
-| **Private**, red, with a lock                                     | Nobody but its owner.                                                                                  | "Only its owner can see it"                                                                      |
-| **Private, in helen-private**, purple, with an eye struck through | It is [private](#hide-something-from-your-own-sign-in) in a private group of yours, which you have on. | "Only the people in helen-private can see it, each only while they have helen-private turned on" |
+| Chip                                           | When                                                                                                                                                        | What it says                                                          |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| **Public**, green, with a globe                | A share link opens it, or it is shared with visitors and visitors may browse.                                                                               | "Anyone with its link, or any visitor, can see it without signing in" |
+| **All logged-in users**, grey, with people     | Everyone with an account can see it.                                                                                                                        | "Every account can see it, and nobody who is not signed in"           |
+| **The groups' names**, orange, with people     | Some groups or people besides the owner can see it, but not everyone with an account.                                                                       | "Only some of the people with an account can see it"                  |
+| **Private**, red, with a lock                  | Nobody but its owner.                                                                                                                                       | "Only its owner can see it"                                           |
+| **Hidden**, purple, with an eye struck through | It is [hidden](#hide-something-from-your-own-sign-in), and you show hidden things now. It shows beside the other chips, as it is apart from who may see it. | "Seen only while hidden things are shown, by whoever may see it"      |
 
 The orange chip says the first two names, a group or a person, and how many more there are, for
 example _Wrenfield family, Cousins +1_; beside a photo it says one name and the count. The
@@ -323,36 +324,33 @@ There are three ways:
 ## Hide something from your own sign-in
 
 Everything above shares with more people; nothing takes away what you see of your own. To show
-pictures to the family from your own account and leave some out, give those to a
-[private group](../admin/accounts.md#private-groups) of yours: a group that is off whenever you
-sign in, until you turn it on with your password. The administrator makes one for you, such as
-`helen-private`, with you as its only member (**Make a private group** on your account in
-**Settings → Users**).
+pictures to the family from your own account and leave some out, **hide** them: they stay out of
+every sign-in, yours too, until it shows hidden things with its password. Hiding leaves the sharing
+as it is: an album shared with a group stays shared with it, and its members see it once they show
+hidden things themselves.
 
-### Make photos or an album private
+**Private** is apart from it: something private is yours alone, and shows to you as usual. Use both
+to keep something to yourself and out of sight.
+
+### Hide photos or an album
 
 With the Archive installed:
 
-- **Photos in an album:** select them and choose **Make private** in the selection bar.
-- **One photo:** open it and choose **Make private** on the viewer's toolbar (the eye with a line
-  through it).
-- **A whole album:** choose **Make private…** in the album's menu, beside **Access**.
+- **Photos in an album:** select them and choose **Hide** in the selection bar's **Actions**, beside
+  **Make private**. When every selected photo is hidden it says **Unhide**.
+- **A photo, an album or a folder:** open **Access** and turn on **Hidden** under **Who can see it**
+  ("Seen only while hidden things are shown, by whoever may see it, with everything in it."), then
+  **Save**. An album or folder is hidden with everything in it.
 
-The dialog, headed **Make 3 photos private**, says what follows: "Only the people in helen-private
-see them, each only while they have helen-private turned on, you too. No link opens them, and
-changes to how its album is shared do not reach them." If you are in more than one private group,
-choose which under **Private in**. With the group off it adds: "They will be gone from here at once.
-To see them again, choose Show helen-private… in your account menu and enter your password." Choose
-**Make private**; EiN says "3 items made private in helen-private".
-
-No password is needed, and you stay the owner. What you made private is gone at once from your
-sight, in search too, and from everyone else's. An album made private hides everything in it with
-it, and the album's own page closes.
+Only the owner, or the administrator, hides something or shows it again; the switch is there for
+them alone. No password is needed. While your sign-in does not show hidden things, what you hid is
+gone at once, in search too: the Access dialog closes with "Hidden: it shows again once you show
+hidden things.", and a viewer on it closes.
 
 Links to it go with it. Where it is linked rather than kept, under a tag, in another album, as an
 album's or a person's cover, or among someone's stars, it is left out of the list and the count for
-everyone but the group's members while they have the group on. A link made to it later is hidden in
-the same way, and making it not private brings every link back.
+everyone who does not see it. A link made to it later is hidden in the same way, and showing it again
+brings every link back.
 
 What EiN works out for everyone leaves it out as well: an album's stacks, time span, count and cover,
 and a duplicate in a staging area, which no longer names it as its original. A
@@ -361,81 +359,85 @@ showed before.
 
 ### See it again
 
-Open the account menu under your picture and choose **Show helen-private…**. It asks for your
-password again ("Enter your password again to see what is private in helen-private, in every tab of
-this sign-in, until you hide it again or sign out."), then loads the page again with what the group
-holds. While it is on:
+Open the account menu under your picture and choose **Show hidden…**. It asks for your password
+again ("Enter your password again to see what is hidden, in every tab of this sign-in, until you
+hide it again or sign out."), then loads the page again with what is hidden. While hidden things
+show:
 
-- a photo that is private carries an eye with a line through it in its corner; resting the pointer on
-  it says "Private, in helen-private";
-- its chip, under an album's title or in the viewer's details panel, says **Private, in
-  helen-private** in purple;
-- you see it, and change it, like anything of yours; so does anyone else in the group who has it on.
+- a hidden photo carries an eye with a line through it in its corner; resting the pointer on it says
+  "Hidden";
+- its Access dialog says **Hidden** beside who may see it, and its switch is on;
+- you see it, and change it, like anything of yours.
 
-**Hide helen-private** in the same menu turns it off with one click, no password: every tab of this
+**Hide hidden** in the same menu hides them again with one click, no password: every tab of this
 sign-in loads again at once, a viewer or a running slideshow in another tab included, and nothing on
-them is left to say that something is hidden. Signing out turns it off too.
+them is left to say that something is hidden. Signing out hides them too.
 
-### Make it not private
+Showing hidden things is for your own sign-in. An administrator's is no different: admin mode does
+not show them, only the administrator's password does.
 
-With the group on, the same places offer **Make not private**: in the selection bar when every
-selected photo is private, on the viewer's toolbar, and in the album's menu. A photo is shared like
-its album again, and changes with it; an album gets the sharing new albums start with (see
-[How new albums start out](#how-new-albums-start-out)), you keeping it. Either way you see it again
-as its owner, with the group off too.
+To show something again for good, show hidden things, then choose **Unhide** in the selection bar
+or turn **Hidden** off in its Access dialog and **Save**.
 
-### Private media in the Access dialog
+### Make photos or an album private
 
-The Access dialog of something private says **Private, in helen-private** where the visibility is,
-and "Only the people in helen-private can see it, each only while they have helen-private turned on."
-Saving keeps it so: a change to its rows does not give you, its owner, your rights back. Only
-**Private**, which leaves it to you alone, or **Default** does. The private group's row stays at
-**Can edit** ("helen-private keeps Can edit: its members, you among them, make it not private again
-through it."): with less, nobody but the administrator could change it again. An album's **With their own access**
-list marks such a photo **Private, in helen-private**, and **All with the album's access** leaves it
-private; **Same access as the album** on its row makes it not private.
+- **Photos in an album:** select them and choose **Make private** (the lock) in the selection bar's
+  **Actions**.
+- **One photo:** open it and choose **Make private** on the viewer's toolbar.
+- **A whole album:** choose **Make private…** in the album's menu, beside **Access**.
+
+The dialog, headed **Make 3 photos private**, says: "Only you see them. No link opens them, and
+changes to how its album is shared do not reach them." An album made private is changed alone:
+nobody else gets to what it holds, which keeps its own access for when the album is shared again.
+It stays in your sight; hide it as well to keep it out of your own sign-in. **Make not private**, in
+the same places, shares a photo like its album again, and an album the way new albums start out
+(see [How new albums start out](#how-new-albums-start-out)).
 
 ### From the terminal
 
 ```bash
 # in EiN's terminal
-access-set '/archive/albums/Summer 1987/IMG_0042.jpg' --group helen-private --mode 0070 -b --drop-links --pin
-group-use --session helen-private        # asks for your password; every page and terminal of this sign-in
-group-use --off --session helen-private  # hides it again, at once; no password
+access-set '/archive/albums/Summer 1987/IMG_0042.jpg' --hide              # hidden, its sharing kept
+access-set '/archive/albums/Summer 1987/IMG_0042.jpg' --mode 0700 -b --drop-links --pin   # private
+hidden on --session    # asks for your password; every page and terminal of this sign-in
+hidden off --session   # hides them again, at once; no password
+hidden                 # says whether they show
 ```
 
-After `group-use --session`, the page the terminal is in loads again, as after **Show** and **Hide**
-in the account menu.
+After `hidden on --session`, the page the terminal is in loads again, as after **Show hidden** and
+**Hide hidden** in the account menu. Without `--session`, only that terminal shows them.
 
-`--mode 0070` takes away what you see as its owner and what everyone else sees, `-b` the people and
+`--hide` hides it. For private, `--mode 0700` leaves it to you alone, `-b` takes away the people and
 groups it was shared with, `--drop-links` its share links, and `--pin` keeps it so when the album's
-sharing changes. For a whole album, add `--no-recursive`: only the album changes, and what is in it
-is hidden because nobody but the group passes through it any more.
+sharing changes. `--unhide` shows it again; only its owner, or the administrator, hides or shows something,
+and showing it again takes seeing it first. A recursive `access-set --mode` or `chmod` keeps what
+is hidden below hidden.
+
+`--hide` alone hides something and leaves its sharing as it is: whoever it is shared with still
+sees it, but only while they show hidden things themselves. A hidden folder or album hides
+everything under it, even what is not hidden itself.
 
 Keep in mind:
 
-- **An administrator sees it**, as they see everything, and so does a member of `sudo` in admin mode.
-- **An album made private hides what is in it**, but nothing in it is changed. A photo in it that is
-  also linked into another album is still seen there: make the photo itself private to hide it
-  everywhere.
-- **Sharing it again shows it again.** Another group or person added to it, or a new link, shows it
-  to them, whatever the private group says.
-- `access-info` on it names those who see it only while their private group is on, with
-  `"whileOn"`.
+- **Nobody sees it without showing hidden things**, its owner, the people it is shared with and an
+  administrator in admin mode alike.
+- **A photo also kept elsewhere** (a hard link from another album) is hidden there as well once the
+  photo itself is hidden, which hiding an album does for everything in it.
+- `access-info` on it says `"hidden": true`, and its list of who has access says who sees it once
+  they show hidden things.
 - **Nothing derived from it gives it away.** Album, label and place counts, album and person covers,
   the timeline, search suggestions and recent searches leave it out for whoever does not see it,
-  you too while the group is off. What you see only through the group is not kept by the browser,
-  in its cache or for reading offline, so once the group is off nothing of it comes back, by its
-  address either. Recent searches are emptied each time you show or hide a group.
+  you too while hidden things are hidden. What you see only by showing them is not kept by the
+  browser, in its cache or for reading offline, so once they are hidden nothing of it comes back, by
+  its address either. Recent searches are emptied each time you show or hide them.
 - **It is never shown on a screen.** A TV, a speaker or a [browser display](../devices/index.md#play-on-a-speaker-or-a-screen),
-  and a page shown on a TV, read what you see with your private groups off, even while one is on:
-  whoever is in the room sees what a screen shows. A slideshow given to a screen leaves private
+  and a page shown on a TV, read what you see with hidden things hidden, even while they show:
+  whoever is in the room sees what a screen shows. A slideshow given to a screen leaves hidden
   media out.
-- **Nobody removes or moves it unseen.** An album or folder that holds private media you cannot
-  see now, yours with the group off or someone else's, is neither deleted, put in the trash nor
-  moved to another folder: EiN says "'/archive/albums/Summer 1987' holds private media you cannot
-  see", and nothing in it changes. Show the group first; someone outside the group asks someone in
-  it, or the administrator. Renaming it in place is fine.
+- **Nobody removes or moves it unseen.** An album or folder that holds something hidden from you now
+  is neither deleted, put in the trash nor moved to another folder: EiN says "'/archive/albums/Summer
+  1987' holds something hidden", and nothing in it changes. Show hidden things first. Renaming it in
+  place is fine.
 
 ## Show pictures only as a group sees them
 
@@ -448,7 +450,7 @@ what that group may see, and you too: a picture in the album that the family was
 out, private or only forgotten. What is shared with everyone with an account, `users`, stays out as
 well, unless that is the group you choose. Nothing is changed by it.
 
-Your own groups are offered, but not the administrators', a private group, a group that opens a
+Your own groups are offered, but not the administrators', a group that opens a
 feature rather than naming people (`ssh`, `sudo`, one a module is kept to) or your account's own
 group. The choice is kept in this browser for your account until you choose **Me: all I may see**
 again.
@@ -465,7 +467,8 @@ show-as family stream-page '/slideshow?under=/archive/albums/Summer-2025&slidesh
 A command run so reads only what the group alone may read and you may too, and writes nothing but
 the `show` and other controls of a speaker or screen you may use, which is then given what the
 group may see. A group you are not in is refused, as in `show-as: you are not in the group
-'friends'`, and so are `admin` and a private group.
+'friends'`, and so is `admin`. Nothing hidden is shown as a group, even while you show hidden
+things.
 
 ### Show your own screen as a group sees it
 
@@ -484,7 +487,7 @@ While it lasts the sign-in changes nothing, and offers nothing that would: **Cre
 **Access** dialog show without their editing, and your profile's forms are greyed out. Your settings
 still apply (your language, map and navigation). Anything refused all the same, from the terminal
 say, says the sign-in is shown as a group and how to stop. It writes only to a screen or
-speaker you may use. A private group cannot be shown, nor admin mode chosen, until you stop; admin
+speaker you may use. Hidden things cannot be shown, nor admin mode chosen, until you stop; admin
 mode that was on ends, and **Administer…** turns it on again afterwards. Pages kept on this device to read without a
 connection are kept apart, so nothing you saw before shows. From the terminal:
 
@@ -566,9 +569,8 @@ you **Can edit**, or to share it for you.
 shared with; for the administrator, `access-info` names them with `via: group-admin` and the group. Share it with a group
 they are no admin of, or ask the administrator to change the group's admins.
 
-**You cannot see a photo of your own, nor change it back.** You made it private, and your private
-group is off. Choose **Show helen-private…** in the account menu: see
-[See it again](#see-it-again).
+**You cannot see a photo of your own, nor change it back.** You hid it, and hidden things are
+hidden. Choose **Show hidden…** in the account menu: see [See it again](#see-it-again).
 
 **Someone you shared with cannot see the album.** If you shared it with a group they joined
 recently, they sign out and in again: group changes apply at the next sign-in. If they see the

@@ -736,31 +736,51 @@ wrong person. It is offered on photos and videos you may change, except on a pho
 a video it pauses the video, and you draw on the frame on screen; the large play button leaves the
 picture while you draw, and the one on the bar still plays. A box you draw on a video belongs to
 that moment and shows from half a second before it to half a second after. A box already there can
-be chosen and removed or given to someone else, but not moved or resized.</p>
+be chosen and removed, given to someone else, or merged into another, but not moved or resized.</p>
 <ol>
 <li>On the toolbar, choose <strong>Edit faces</strong>, or press <kbd>e</kbd> while the faces are shown. The bar
-under the picture reads <strong>Draw a new box or select a face</strong>, and every box shows.</li>
+under the picture reads <strong>Draw a new box or select a face</strong>, and every box shows, framed in blue
+while you edit rather than the viewer&#39;s white.</li>
 <li>To add a face, drag a box over it. To change a face, click its box.</li>
 <li>Drag the box to move it, or drag one of the round handles on its edges and corners to resize it.
-The bar reads <strong>Adjust the box, change who it is, or remove it</strong>.</li>
-<li>Under the box, or above it for a box along the bottom of the picture, choose:<ul>
-<li><strong>Done</strong> (<kbd>Enter</kbd>) to save the box;</li>
-<li><strong>Cancel</strong> (<kbd>Esc</kbd>) to drop your changes to it;</li>
-<li>the person&#39;s name (tooltip <strong>Change who this is</strong>) to say who the face is, in the dialog
-described below;</li>
-<li><strong>Remove</strong>, then <strong>Confirm remove</strong>, to take the face away. On the keyboard, <kbd>Delete</kbd>,
-then <kbd>Delete</kbd> or <kbd>Enter</kbd>.</li>
+The bar reads <strong>Adjust the box, change who it is, remove it, or merge it into another</strong>. A box drawn
+by hand (dashed) keeps its new place as soon as you let go. A box you have just drawn, and one
+recognition found (solid), wait for <strong>Done</strong>: a found face whose box you move or resize no longer
+helps recognition.</li>
+<li>Under the box, or above it for a box along the bottom of the picture, a small toolbar offers:<ul>
+<li>for a box you have just drawn, or a found face you have moved or resized, a green ✓ (<strong>Done</strong>,
+<kbd>Enter</kbd>) to save it, and × (<strong>Cancel</strong>, <kbd>Esc</kbd>) to drop the change;</li>
+<li>a red bin (<strong>Remove</strong>), then <strong>Remove?</strong>, to take the face away. On the keyboard,
+<kbd>Delete</kbd>, then <kbd>Delete</kbd> or <kbd>Enter</kbd>;</li>
+<li>past a divider, the person&#39;s name, or <strong>Unidentified</strong> (tooltip <strong>Change who this is</strong>), to say
+who the face is, in the dialog described below.</li>
 </ul>
 </li>
+<li>In the middle of every other box, <strong>Merge into this</strong> (just its icon on a small box; pointing at
+it lights its box) makes the two boxes one: the box it is in stays, and the one you selected goes.
+See <a href="#merge-two-boxes-of-the-same-face">Merge two boxes of the same face</a>.</li>
 </ol>
 <p>A box you drew is given an unidentified person of its own, and <strong>Who is this?</strong> opens so you can
 name them or say they are someone already in the archive. A found face whose box you move or resize
 keeps its person, but becomes a tag and no longer helps recognition.</p>
 <p><strong>Edit faces</strong> stays on as you step to the next or previous photo with the arrows or <kbd>←</kbd> and
 <kbd>→</kbd>, so you can go through an album fixing faces; the keys wait while a box is selected,
-until you press <strong>Done</strong> or <strong>Cancel</strong>. It ends on a video, and on a photo you may not change. To
+until you let it go: <strong>Done</strong> or <strong>Cancel</strong> when they show, and otherwise <kbd>Esc</kbd> or a
+click beside it on the picture. It ends on a video, and on a photo you may not change. To
 leave <strong>Edit faces</strong>, choose it again on the toolbar, press × in the bar under the picture, press
-<kbd>e</kbd>, or press <kbd>Esc</kbd> (with a box selected, the first <kbd>Esc</kbd> cancels the box).</p>
+<kbd>e</kbd>, or press <kbd>Esc</kbd> (with a box selected, the first <kbd>Esc</kbd> lets the box go).</p>
+<h4 id="merge-two-boxes-of-the-same-face">Merge two boxes of the same face<a class="anchor" href="#merge-two-boxes-of-the-same-face" aria-label="Link to this section"></a></h4>
+<p>A photo from an import can carry its own boxes, drawn by whoever named the people in it, beside the
+boxes recognition found. When the two are close, recognition gives its box the name on the import&#39;s
+and you see one face. When they differ too much, often an import&#39;s loose box around recognition&#39;s
+tight one, you see two boxes on one face, and the name on only one of them.</p>
+<p>To make them one, in <strong>Edit faces</strong> click the box that should go (for a box around another, click
+near its edge), then <strong>Merge into this</strong> in the middle of the box that should stay. Usually that is
+recognition&#39;s box, drawn solid: it is the one that helps recognise the person in other pictures.</p>
+<p>The box that stays takes the name of the one that goes when it has none, or when its name was only
+recognition&#39;s guess and the other&#39;s was given by a person or carried by the import. Otherwise it
+keeps its own; choose its name afterwards to change it. An unidentified person left with no face is
+removed.</p>
 <h4 id="who-is-this">Who is this?<a class="anchor" href="#who-is-this" aria-label="Link to this section"></a></h4>
 <p><strong>Who is this?</strong> is the one dialog for who a face is, whether you open it from the face&#39;s name on
 the picture, its row in the details panel, or a box in <strong>Edit faces</strong>. Under the title it says who

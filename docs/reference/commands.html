@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Commands – EiN documentation</title>
-    <meta name="description" content="Every command an EiN with all its modules has: 514 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.">
+    <meta name="description" content="Every command an EiN with all its modules has: 517 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.">
     <meta name="theme-color" content="#12151c">
     <meta name="color-scheme" content="dark">
     <link rel="canonical" href="https://einhq.eu/docs/reference/commands.html">
     <meta property="og:title" content="Commands – EiN documentation">
-    <meta property="og:description" content="Every command an EiN with all its modules has: 514 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.">
+    <meta property="og:description" content="Every command an EiN with all its modules has: 517 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.">
     <meta property="og:image" content="https://einhq.eu/assets/og.jpg">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="EiN">
@@ -96,7 +96,7 @@
           <h1>Commands</h1>
         </header>
         <article class="prose">
-<!-- Written by tools/reference.ts from `docs commands` on a running EiN: make reference, never by hand. --><p>Every command an EiN with all its modules has: 514 of them. Each module&#39;s page describes its commands in full; this page lists them by what they are for, in a line each.</p>
+<!-- Written by tools/reference.ts from `docs commands` on a running EiN: make reference, never by hand. --><p>Every command an EiN with all its modules has: 517 of them. Each module&#39;s page describes its commands in full; this page lists them by what they are for, in a line each.</p>
 <h2 id="reading-an-entry">Reading an entry<a class="anchor" href="#reading-an-entry" aria-label="Link to this section"></a></h2>
 <p>Each command is shown with how it is typed:</p>
 <div class="code"><pre tabindex="0"><code>share-link [--expires=&lt;string&gt;] [--never] [--session] &lt;subcommand&gt; &lt;target&gt;</code></pre></div>
@@ -446,11 +446,7 @@
 </tr>
 <tr>
 <td><a href="commands-core.html#group-update">group-update</a></td>
-<td>Update a group&#39;s title or description, or make it private or not; its gid is fixed when it is created.</td>
-</tr>
-<tr>
-<td><a href="commands-core.html#group-use">group-use</a></td>
-<td>Turn a private group of yours on in this shell, or with --session the whole sign-in, after entering your password again, so what it holds shows; or off again. Without a group, list your private groups and whether each is on.</td>
+<td>Update a group&#39;s title or description; its gid is fixed when it is created.</td>
 </tr>
 <tr>
 <td><a href="commands-core.html#gunzip">gunzip</a></td>
@@ -467,6 +463,10 @@
 <tr>
 <td><a href="commands-core.html#health">health</a></td>
 <td>Say whether the system is healthy, catching up, stuck or needs a person, and the checks that decide it.</td>
+</tr>
+<tr>
+<td><a href="commands-core.html#hidden">hidden</a></td>
+<td>Show hidden things in this shell, or with --session the whole sign-in, after entering your password again; or hide them again. Without on or off, say whether they show.</td>
 </tr>
 <tr>
 <td><a href="commands-core.html#host-metrics">host-metrics</a></td>
@@ -874,7 +874,7 @@
 </tr>
 <tr>
 <td><a href="commands-core.html#show-as">show-as</a></td>
-<td>Run a command line showing things as one of your groups sees them: only what that group may read, and you too, and no writes. For a slideshow or a cast that leaves out what the group was never given.</td>
+<td>Run a command line showing things as one of your groups sees them: only what that group may read, and you too, and no writes. For a slideshow or a cast that leaves out what the group was never given. With --session, the whole sign-in shows things so until --off, which asks for your password.</td>
 </tr>
 <tr>
 <td><a href="commands-core.html#sleep">sleep</a></td>
@@ -1095,7 +1095,7 @@
 </tbody></table>
 </div>
 <h2 id="archive">Archive<a class="anchor" href="#archive" aria-label="Link to this section"></a></h2>
-<p><a href="../archive/commands.html">All 148 in full</a>.</p>
+<p><a href="../archive/commands.html">All 151 in full</a>.</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -1276,6 +1276,10 @@
 <td>Question whether regions show the person they are assigned to.</td>
 </tr>
 <tr>
+<td><a href="../archive/commands.html#face-merge">face-merge</a></td>
+<td>Merge two faces of one file that are the same face: keep one box, remove the other, and keep the person a human decided.</td>
+</tr>
+<tr>
 <td><a href="../archive/commands.html#face-remove">face-remove</a></td>
 <td>Remove a face and its person when it was the person&#39;s only unidentified face.</td>
 </tr>
@@ -1317,7 +1321,7 @@
 </tr>
 <tr>
 <td><a href="../archive/commands.html#gedcom-import">gedcom-import</a></td>
-<td>Import a GEDCOM file&#39;s people and relations: match each individual to a person of the archive or make one, add missing parents, partners, events, homes and descriptions, and keep the file in /archive/sources/genealogy, linked from every person it describes.</td>
+<td>Import a GEDCOM file&#39;s people and relations: match each individual to a person of the archive or make one, add missing parents, partners, events with the sources they cite, homes and descriptions, and keep the file in /archive/sources/genealogy, linked from every person it describes.</td>
 </tr>
 <tr>
 <td><a href="../archive/commands.html#gedcom-read">gedcom-read</a></td>
@@ -1572,8 +1576,16 @@
 <td>Tie a video&#39;s voices to the faces seen speaking them, the video&#39;s own face regions first.</td>
 </tr>
 <tr>
+<td><a href="../archive/commands.html#source-add">source-add</a></td>
+<td>Keep a file as a source of a node, such as a scanned record of a person: moved to /archive/sources/documents, kept once, and linked from the node&#39;s sources/.</td>
+</tr>
+<tr>
 <td><a href="../archive/commands.html#source-list">source-list</a></td>
 <td>List the files a node was read from: the links in its sources/, such as a track&#39;s GPX files or a person&#39;s GEDCOM files.</td>
+</tr>
+<tr>
+<td><a href="../archive/commands.html#source-rm">source-rm</a></td>
+<td>Take a source away from a node: its link to a file, and the file kept in /archive/sources/documents when you added it and nothing else links it.</td>
 </tr>
 <tr>
 <td><a href="../archive/commands.html#staging">staging</a></td>

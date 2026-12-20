@@ -62,10 +62,10 @@ they were added.
 - **What EiN knows about the pictures**: faces, people, places, descriptions and comments stay in
   EiN, as do thumbnails and video renditions. The folders hold the originals.
 - **Suggested albums** in staging, until they are filed as albums.
-- **Private media.** A picture someone made [private](../guide/access.md#hide-something-from-your-own-sign-in),
-  and an album made private with everything in it, is never in the folders, where whoever reads
-  them would see it. Making something private changes no album, so it leaves the folders at the
-  next hourly comparison.
+- **Hidden media.** A picture someone [hid](../guide/access.md#hide-something-from-your-own-sign-in),
+  and a hidden album with everything in it, is never in the folders, where
+  whoever reads them would see it. Hiding something changes no album, so it leaves the folders at
+  the next hourly comparison.
 
 ## Share them read-only
 

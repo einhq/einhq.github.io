@@ -170,7 +170,7 @@ Each chat is a log in your home folder, under `~/.chats/`. The folder and its lo
 
 A chat's log holds your questions, the answers, the commands that ran and what they printed, so it holds copies of what the assistant read to answer you.
 
-A question asked while you had a [private group](../admin/accounts.md#private-groups) on, and its answer, may show what only the group shows, so each records the groups that were on. While one of them is off, they are left out of the chat, for you and for the assistant alike, and a chat that began with such a question is listed as **New chat**. Show the group again and they are back.
+A question asked while your sign-in showed [hidden things](../admin/accounts.md#hidden-things), and its answer, may show what is hidden, so each is marked so. While hidden things are hidden, they are left out of the chat, for you and for the assistant alike, and a chat that began with such a question is listed as **New chat**. Show hidden things again and they are back.
 
 From the [terminal](../shell/terminal.md) you can list, read and delete your chats; see [`assistant-chat`](commands.md#assistant-chat):
 
