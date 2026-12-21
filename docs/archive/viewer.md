@@ -433,7 +433,11 @@ be chosen and removed, given to someone else, or merged into another, but not mo
 1. On the toolbar, choose **Edit faces**, or press <kbd>e</kbd> while the faces are shown. The bar
    under the picture reads **Draw a new box or select a face**, and every box shows, framed in blue
    while you edit rather than the viewer's white.
-2. To add a face, drag a box over it. To change a face, click its box.
+2. To add a face, drag a box over it, also while another box is selected, which is then let go
+   (unless it waits for **Done** or **Cancel**). To change a face, click its box. To
+   only say who it is, click the name under it, **Unidentified** say: that does what it does outside
+   **Edit faces**, opening [**Who is this?**](#who-is-this) for an unidentified face and the person's
+   page for a named one, and selects no box.
 3. Drag the box to move it, or drag one of the round handles on its edges and corners to resize it.
    The bar reads **Adjust the box, change who it is, remove it, or merge it into another**. A box drawn
    by hand (dashed) keeps its new place as soon as you let go. A box you have just drawn, and one
@@ -487,7 +491,7 @@ person's placeholder name and how many faces they have, such as **Unknown 8F3C81
 
 When the face is one of an unidentified person's several, a switch at the top says what your answer
 is for: **All 6 faces of Unknown 8F3C81**, or **This face only**. It starts on all of them when you
-open the dialog from the face's name or row, and on this face only from **Edit faces**, which is
+open the dialog from the face's name or row, and on this face only from a box selected in **Edit faces**, which is
 for correcting one box. For all of them, a name names the person, and someone who already has a
 name takes in every face, as in their [review](people.md#look-at-everything-before-you-decide).
 
