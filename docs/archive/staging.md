@@ -27,7 +27,7 @@ Only filing makes the files visible to anyone else. Every decision can be undone
 ![Four ways in (Upload, drag and drop, SFTP or WebDAV, a zip or Takeout) lead to a category folder in your staging area, where files go through arriving, being prepared and being grouped and become a suggested album in a lane; from there they are filed into the library as a new album or into an album already there, or discarded to your trash](../diagrams/staging-flow.svg "A file's way through staging: nothing reaches the shared library until you file it")
 
 Until a file is filed, the views of the whole library leave it out: the Media page and its
-counts, the map, On this day, search, and the number on a person's card on the People page. The
+counts, the map, On this day, search, and how many files a person is in (`person-list`). The
 faces and voices in it are found all the same, and count once the file is filed.
 
 > [!NOTE]

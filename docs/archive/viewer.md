@@ -451,7 +451,8 @@ be chosen and removed, given to someone else, or merged into another, but not mo
    See [Merge two boxes of the same face](#merge-two-boxes-of-the-same-face).
 
 A box you drew is given an unidentified person of its own, and **Who is this?** opens so you can
-name them or say they are someone already in the archive. A found face whose box you move or resize
+name them or say they are someone already in the archive. **Edit faces** stays on, so you can draw
+the next one when the dialog closes. A found face whose box you move or resize
 keeps its person, but becomes a tag and no longer helps recognition.
 
 **Edit faces** stays on as you step to the next or previous photo with the arrows or <kbd>←</kbd> and
@@ -493,8 +494,8 @@ name takes in every face, as in their [review](people.md#look-at-everything-befo
 Below the face is a **Their name** box, and under a line, **Named lately, or in this album**: the
 faces of who it may be, all of them, a few of the people you named last on this device first, then
 the people in the album's other pictures, the most pictured first, then the rest of the recent ones.
-Whoever is already in this picture is left out. Click a face to put that name in the box, then press
-<kbd>Enter</kbd> or **Add to &lt;name&gt;**.
+Whoever is already in this picture is left out. Click a face to add to that person at once; the
+dialog closes.
 
 - Type a name. As you type, the box lists the people who already have a name, each with their
   picture, and with their full name in brackets when it says more, such as **Ruby Wrenfield (Ruby

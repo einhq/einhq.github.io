@@ -52,8 +52,14 @@ The tree is drawn the way family trees usually are:
   and `foster`, `adoptive` or `step` is written beside it. Blood parents' lines are solid. A child with a mother and
   two foster parents hangs from two lines: a solid one from the mother and a dashed one from the
   foster parents. The kind is the one recorded on the parent (see [Parent kinds](#parent-kinds)).
+- **Each family has its own lines.** Where the lines of two families between the same two rows
+  would run along one another, one runs a little higher, and the gap between those rows grows to
+  fit them; where they would only just overlap, the couples below move apart instead. A child of
+  two families, such as a mother and foster parents, has a line from each, side by side.
 - **The person the page is about** has an outlined card and a bold name.
-- **Click a name** to open that person's page.
+- **Click a name** to open that person's Family tab with the tree as it is: their card stays
+  where it was on screen, the branches you opened stay open, and their own parents and children
+  are added. Open it in a new tab to start their tree afresh.
 
 The tree shows only people you may see. Someone whose page is hidden from you is left out, with
 the lines to them.
@@ -90,13 +96,29 @@ fingers or on a trackpad. A double click or double tap on the space between the 
 there; hold <kbd>Shift</kbd> to zoom out. Scroll the page back up, above the tree, to bring the
 person's header down again. The buttons in the tree's top right corner:
 
-| Button                                   | What it does                                                                         |
-| ---------------------------------------- | ------------------------------------------------------------------------------------ |
-| **Fit the whole family**                 | Shrinks the drawing until all of it fits the window.                                 |
-| **Centre on this person**                | Moves back to the person the page is about. Hidden while the whole family is fitted. |
-| **Full screen**                          | Shows the tree alone over the whole window. **Leave full screen** goes back.         |
-| **Expand all ancestors and descendants** | Opens the chevrons on the person's own line, up and down, as far as it goes.         |
-| **Collapse to parents and children**     | Folds back everything opened, to the tree as the tab opened it.                      |
+| Button                                   | What it does                                                                                                          |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| **Fit the whole family**                 | Shrinks the drawing until all of it fits the window.                                                                  |
+| **Centre on this person**                | Moves back to the person the page is about. Hidden while the whole family is fitted.                                  |
+| **Full screen**                          | Shows the tree alone over the whole window, as a picture is shown. The **X** in the corner, Escape or Back closes it. |
+| **Expand all ancestors and descendants** | Opens the chevrons on the person's own line, up and down, as far as it goes.                                          |
+| **Collapse to parents and children**     | Folds back everything opened, to the tree as the tab opened it.                                                       |
+
+### Find someone, and keep to some years
+
+At the foot of the tree, as on the [map](places.md#the-map-page), are a search box and a year slider. They work on
+the people the tree holds; open more of it first to search further.
+
+- **Type a name** in the box. Everyone whose name has all the words you typed is outlined, and once
+  you stop typing the tree moves to show them all. The box says how many it found. Press
+  <kbd>Enter</kbd> to go to each in turn, <kbd>Shift</kbd>+<kbd>Enter</kbd> to go back. Accents
+  don't matter: `zoe` finds Zoë. The search doesn't hide anyone.
+- **Drag the years** to keep only the people who lived some of their life between them. The rest
+  are left out, and the rows close up over a generation that is gone. Someone with only a birth
+  year is taken to have lived up to a hundred years, and someone with no years at all is always
+  kept. Drag both ends back out to show everyone.
+
+The search and the years are also in **Full screen**.
 
 ### Brothers, sisters and in-laws
 

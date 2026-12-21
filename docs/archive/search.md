@@ -254,7 +254,7 @@ name carries it: `album christmas 1975` finds Christmas 1975 even when its scans
 Before you type, the Search page shows your **Recent searches**
 ([Before you search](../guide/search.md#before-you-search)), and under them the Archive's rows:
 
-- **People**: the people in the most pictures.
+- **People**: you and your closest family, then the others by name, in the order of the [People page](people.md#the-people-page).
 - **Locations**: up to 16 locations that have a place on the map, as small maps, those placed from
   the most geotagged pictures first.
 - **Years**: every year with something in it, each opening that year on the
