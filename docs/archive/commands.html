@@ -2249,7 +2249,7 @@ file-set-time --clear /archive/albums/Exempelalbum_2019/files/IMG_0007.jpg</code
 </div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>gedcom-import /home/ruby/wrenfield.ged --dry-run
 gedcom-import /home/ruby/wrenfield.ged
-gedcom-import /home/ruby/staging/genealogy/wrenfield.ged --match @I3@=ruby-wrenfield --new @I4@ --skip @I9@</code></pre></div>
+gedcom-import /home/ruby/staging/files/inbox/upload-2026-11-01/wrenfield.ged --match @I3@=ruby-wrenfield --new @I4@ --skip @I9@</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: the kept file, who each individual was found to be or was made, what was skipped, and how many relations, events and homes were added.</p>
 <h3 id="gedcom-read"><code>gedcom-read</code><a class="anchor" href="#gedcom-read" aria-label="Link to this section"></a></h3>
 <p>Read a GEDCOM file and say who each of its individuals would be if it were imported now: matched to a person, made one or left out, with the people who could be them.</p>
@@ -2289,11 +2289,11 @@ gedcom-import /home/ruby/staging/genealogy/wrenfield.ged --match @I3@=ruby-wrenf
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>gedcom-read /home/ruby/staging/genealogy/wrenfield.ged
-gedcom-read /home/ruby/staging/genealogy/wrenfield.ged --match @I3@=ruby-wrenfield</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>gedcom-read /home/ruby/staging/files/inbox/upload-2026-11-01/wrenfield.ged
+gedcom-read /home/ruby/staging/files/inbox/upload-2026-11-01/wrenfield.ged --match @I3@=ruby-wrenfield</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: each individual with their names, dates and relatives in the file, whether they would be matched, made or left out, and their candidates; and the archive&#39;s people named, with their relatives.</p>
 <h3 id="gedcom-stage"><code>gedcom-stage</code><a class="anchor" href="#gedcom-stage" aria-label="Link to this section"></a></h3>
-<p>Move a GEDCOM file staged under files/ to its staging area&#39;s genealogy/, where it waits to be looked over and imported.</p>
+<p>Mark a GEDCOM file staged in a category as GEDCOM, where it waits to be looked over and imported.</p>
 <p><small>changes things</small></p>
 <div class="code"><pre tabindex="0"><code>gedcom-stage &lt;file&gt;</code></pre></div>
 <div class="table-scroll" role="region" tabindex="0"><table>
@@ -2465,8 +2465,8 @@ geocode-location /archive/locations/Exempelstad --accept 0 --radius 150</code></
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>gpx-info /home/anna/staging/routes/hike.gpx
-gpx-info /home/anna/staging/routes/*.gpx</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>gpx-info /home/anna/staging/files/inbox/upload-2026-10-16/hike.gpx
+gpx-info /home/anna/staging/files/inbox/upload-2026-10-16/*.gpx</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: one entry per file, in the order given; a file that could not be read gives its error instead.</p>
 <h2 id="h">H<a class="anchor" href="#h" aria-label="Link to this section"></a></h2>
 <h3 id="hello"><code>hello</code><a class="anchor" href="#hello" aria-label="Link to this section"></a></h3>
@@ -5683,7 +5683,7 @@ track-places /dev/sailboat/position --dry-run</code></pre></div>
 </tbody></table>
 </div>
 <h3 id="track-stage"><code>track-stage</code><a class="anchor" href="#track-stage" aria-label="Link to this section"></a></h3>
-<p>Import a staged GPX file into the device it names, and move the file to its track&#39;s routes/; mark it pending when no single device matches, and keep it in its staging area&#39;s routes/.</p>
+<p>Import a staged GPX file into the device it names, and move the file to its track&#39;s routes/; mark it pending, where it is, when no single device matches.</p>
 <p><small>changes things</small></p>
 <div class="code"><pre tabindex="0"><code>track-stage [--track=&lt;path&gt;] [--name=&lt;string&gt;] &lt;gpx&gt;</code></pre></div>
 <div class="table-scroll" role="region" tabindex="0"><table>
@@ -5717,7 +5717,7 @@ track-places /dev/sailboat/position --dry-run</code></pre></div>
 </tbody></table>
 </div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>track-stage /home/anna/staging/files/inbox/upload-2026-10-16/hike.gpx
-track-stage /home/anna/staging/routes/hike.gpx --track hiking-gps</code></pre></div>
+track-stage /home/anna/staging/files/inbox/upload-2026-10-16/hike.gpx --track hiking-gps</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: imported, with the track, the number of new fixes and where the file is kept; or pending, with why.</p>
 <h3 id="track-trips"><code>track-trips</code><a class="anchor" href="#track-trips" aria-label="Link to this section"></a></h3>
 <p>Derive a track&#39;s trips and stays, into &lt;track&gt;/.trips.</p>

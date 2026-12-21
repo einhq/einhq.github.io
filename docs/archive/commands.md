@@ -1362,7 +1362,7 @@ gedcom-import [--match=<string>] [--new=<string>] [--skip=<string>] [--dry-run] 
 ```bash
 gedcom-import /home/ruby/wrenfield.ged --dry-run
 gedcom-import /home/ruby/wrenfield.ged
-gedcom-import /home/ruby/staging/genealogy/wrenfield.ged --match @I3@=ruby-wrenfield --new @I4@ --skip @I9@
+gedcom-import /home/ruby/staging/files/inbox/upload-2026-11-01/wrenfield.ged --match @I3@=ruby-wrenfield --new @I4@ --skip @I9@
 ```
 
 With `JSON_OUTPUT=1`: the kept file, who each individual was found to be or was made, what was skipped, and how many relations, events and homes were added.
@@ -1388,15 +1388,15 @@ gedcom-read [--match=<string>] [--new=<string>] [--skip=<string>] <file>
 | `--skip=<string>`  | leave the individual with this xref out (repeatable)                              |
 
 ```bash
-gedcom-read /home/ruby/staging/genealogy/wrenfield.ged
-gedcom-read /home/ruby/staging/genealogy/wrenfield.ged --match @I3@=ruby-wrenfield
+gedcom-read /home/ruby/staging/files/inbox/upload-2026-11-01/wrenfield.ged
+gedcom-read /home/ruby/staging/files/inbox/upload-2026-11-01/wrenfield.ged --match @I3@=ruby-wrenfield
 ```
 
 With `JSON_OUTPUT=1`: each individual with their names, dates and relatives in the file, whether they would be matched, made or left out, and their candidates; and the archive's people named, with their relatives.
 
 ### `gedcom-stage`
 
-Move a GEDCOM file staged under files/ to its staging area's genealogy/, where it waits to be looked over and imported.
+Mark a GEDCOM file staged in a category as GEDCOM, where it waits to be looked over and imported.
 
 <small>changes things</small>
 
@@ -1512,8 +1512,8 @@ gpx-info <gpx>...
 | `<gpx>...` | VFS paths to GPX files. |
 
 ```bash
-gpx-info /home/anna/staging/routes/hike.gpx
-gpx-info /home/anna/staging/routes/*.gpx
+gpx-info /home/anna/staging/files/inbox/upload-2026-10-16/hike.gpx
+gpx-info /home/anna/staging/files/inbox/upload-2026-10-16/*.gpx
 ```
 
 With `JSON_OUTPUT=1`: one entry per file, in the order given; a file that could not be read gives its error instead.
@@ -3588,7 +3588,7 @@ track-read [--from=<string>] [--to=<string>] [--bbox=<string>] [--margin=<string
 
 ### `track-stage`
 
-Import a staged GPX file into the device it names, and move the file to its track's routes/; mark it pending when no single device matches, and keep it in its staging area's routes/.
+Import a staged GPX file into the device it names, and move the file to its track's routes/; mark it pending, where it is, when no single device matches.
 
 <small>changes things</small>
 
@@ -3607,7 +3607,7 @@ track-stage [--track=<path>] [--name=<string>] <gpx>
 
 ```bash
 track-stage /home/anna/staging/files/inbox/upload-2026-10-16/hike.gpx
-track-stage /home/anna/staging/routes/hike.gpx --track hiking-gps
+track-stage /home/anna/staging/files/inbox/upload-2026-10-16/hike.gpx --track hiking-gps
 ```
 
 With `JSON_OUTPUT=1`: imported, with the track, the number of new fixes and where the file is kept; or pending, with why.

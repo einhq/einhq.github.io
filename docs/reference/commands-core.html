@@ -5140,7 +5140,7 @@ scp -r <span class="hljs-string">&quot;/archive/albums/Summer 2020&quot;</span> 
 <h3 id="search"><code>search</code><a class="anchor" href="#search" aria-label="Link to this section"></a></h3>
 <p>Faceted search over content: text, time, region, kind, tags, subjects (people, locations, devices) and containers.</p>
 <p><small>reads only</small></p>
-<div class="code"><pre tabindex="0"><code>search [-l &lt;number&gt;] [--limit=&lt;number&gt;] [--kind=&lt;string&gt;] [--tag=&lt;string&gt;] [--from=&lt;string&gt;] [--to=&lt;string&gt;] [--occasion=&lt;string&gt;] [--after=&lt;string&gt;] [--before=&lt;string&gt;] [--creator=&lt;string&gt;] [--subject=&lt;string&gt;] [--subject-name=&lt;string&gt;] [--under=&lt;path&gt;] [--include-stacked] [--within=&lt;path&gt;] [--include-unlisted=&lt;path&gt;] [--undated] [--missing=&lt;string&gt;] [--has=&lt;string&gt;] [--like=&lt;path&gt;] [--bbox=&lt;string&gt;] [--circle=&lt;string&gt;] [--polygon=&lt;string&gt;] [--sort=&lt;string&gt;] [--at=&lt;string&gt;] [--facets] [--group-by=&lt;string&gt;] [--layout] [--cursor=&lt;string&gt;] [--above=&lt;string&gt;] [--max-scan=&lt;number&gt;] [--fields=&lt;string&gt;] [&lt;query&gt;]</code></pre></div>
+<div class="code"><pre tabindex="0"><code>search [-l &lt;number&gt;] [--limit=&lt;number&gt;] [--kind=&lt;string&gt;] [--tag=&lt;string&gt;] [--from=&lt;string&gt;] [--to=&lt;string&gt;] [--occasion=&lt;string&gt;] [--after=&lt;string&gt;] [--before=&lt;string&gt;] [--creator=&lt;string&gt;] [--subject=&lt;string&gt;] [--subject-name=&lt;string&gt;] [--under=&lt;path&gt;] [--include-stacked] [--within=&lt;path&gt;] [--include-unlisted=&lt;path&gt;] [--undated] [--hidden] [--missing=&lt;string&gt;] [--has=&lt;string&gt;] [--like=&lt;path&gt;] [--bbox=&lt;string&gt;] [--circle=&lt;string&gt;] [--polygon=&lt;string&gt;] [--sort=&lt;string&gt;] [--at=&lt;string&gt;] [--facets] [--group-by=&lt;string&gt;] [--layout] [--cursor=&lt;string&gt;] [--above=&lt;string&gt;] [--max-scan=&lt;number&gt;] [--fields=&lt;string&gt;] [&lt;query&gt;]</code></pre></div>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -5228,6 +5228,10 @@ scp -r <span class="hljs-string">&quot;/archive/albums/Summer 2020&quot;</span> 
 <tr>
 <td><code>--undated</code></td>
 <td>only media with no capture time, in the order it arrived.</td>
+</tr>
+<tr>
+<td><code>--hidden</code></td>
+<td>only hidden media, which shows only while hidden things show (hidden on)</td>
 </tr>
 <tr>
 <td><code>--missing=&lt;string&gt;</code></td>

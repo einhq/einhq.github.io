@@ -3370,7 +3370,7 @@ Faceted search over content: text, time, region, kind, tags, subjects (people, l
 <small>reads only</small>
 
 ```text
-search [-l <number>] [--limit=<number>] [--kind=<string>] [--tag=<string>] [--from=<string>] [--to=<string>] [--occasion=<string>] [--after=<string>] [--before=<string>] [--creator=<string>] [--subject=<string>] [--subject-name=<string>] [--under=<path>] [--include-stacked] [--within=<path>] [--include-unlisted=<path>] [--undated] [--missing=<string>] [--has=<string>] [--like=<path>] [--bbox=<string>] [--circle=<string>] [--polygon=<string>] [--sort=<string>] [--at=<string>] [--facets] [--group-by=<string>] [--layout] [--cursor=<string>] [--above=<string>] [--max-scan=<number>] [--fields=<string>] [<query>]
+search [-l <number>] [--limit=<number>] [--kind=<string>] [--tag=<string>] [--from=<string>] [--to=<string>] [--occasion=<string>] [--after=<string>] [--before=<string>] [--creator=<string>] [--subject=<string>] [--subject-name=<string>] [--under=<path>] [--include-stacked] [--within=<path>] [--include-unlisted=<path>] [--undated] [--hidden] [--missing=<string>] [--has=<string>] [--like=<path>] [--bbox=<string>] [--circle=<string>] [--polygon=<string>] [--sort=<string>] [--at=<string>] [--facets] [--group-by=<string>] [--layout] [--cursor=<string>] [--above=<string>] [--max-scan=<number>] [--fields=<string>] [<query>]
 ```
 
 | Argument | What it is |
@@ -3396,6 +3396,7 @@ search [-l <number>] [--limit=<number>] [--kind=<string>] [--tag=<string>] [--fr
 | `--within=<path>` | media anywhere in the tree under this directory, at any depth; by time, with the undated after the dated when there is no date window. Inside an unlisted tree (staging) it lists what the library's searches leave out. |
 | `--include-unlisted=<path>` | a directory in an unlisted tree (staging) to list as well, the rest of the tree still left out (repeatable) |
 | `--undated` | only media with no capture time, in the order it arrived. |
+| `--hidden` | only hidden media, which shows only while hidden things show (hidden on) |
 | `--missing=<string>` | only what lacks this attr, dotted for a nested one (duplicate.deferred); repeatable, each must be missing. Quick on an attr core or a module keeps statistics on (labels, damage); on another one it may read the whole library. |
 | `--has=<string>` | only what holds this value in an attr, as \<attr>=\<value>: the attr is the value, or a list holding it (labels=sea); repeatable, each must hold. Quick on an attr core or a module indexes (labels, damage); on another one it may read the whole library. |
 | `--like=<path>` | rank by how much each picture looks like this photo or video (more like this), or like a label's tag directory (/archive/tags/\<label>, by its model), instead of by words; the other filters still narrow it. |

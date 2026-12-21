@@ -396,9 +396,9 @@ The form stays open with the reason in a red box:
 ## Bring in a family tree from a GEDCOM file
 
 A GEDCOM file (`.ged`) is the file genealogy programs and family tree websites export a family
-tree as. Upload one into your staging area, by **Upload** on the Staging page or over
-SFTP (see [Getting your photos in](importing.md)). Nothing is imported yet: the file waits, and
-a card at the head of the Inbox's **Sort** tab in Staging says so. Its **Review and import** opens the family tree
+tree as. Upload one into a category of your staging area, by **Upload** on its page or over
+SFTP (see [Getting your photos in](importing.md)). Nothing is imported yet: the file waits in that
+category, and a card at the head of its **Sort** tab says so. Its **Review and import** opens the family tree
 (see [Look over a family tree before it is imported](#look-over-a-family-tree-before-it-is-imported)),
 where you can say who each person is before anything is written. When you press **Import**, EiN
 brings in the people and families in it:
@@ -459,9 +459,9 @@ fold them together with `person-merge` (see [People and faces](people.md#fold-se
 
 ### Look over a family tree before it is imported
 
-**Review and import** on the Staging page opens the family tree waiting there, drawn over the whole
-window as one tree with the archive's own people; the header counts them by what becomes of them,
-and **← Staging** above its title leads back to staging.
+**Review and import** on a category's Sort tab opens the family tree waiting there, drawn over the
+whole window as one tree with the archive's own people; the header counts them by what becomes of
+them, and the category's name above its title leads back to it.
 Each card is a person in the file, and its coloured stripe says what the import would do with
 them:
 
@@ -540,9 +540,9 @@ person, and `--skip @I9@` leaves them out. With `--dry-run`, `gedcom-import` wri
 
 ```bash
 # in EiN's terminal
-gedcom-read "$HOME/staging/genealogy/wrenfield.ged"
-gedcom-import "$HOME/staging/genealogy/wrenfield.ged" --match @I3@=ruby-wrenfield --dry-run
-gedcom-import "$HOME/staging/genealogy/wrenfield.ged" --match @I3@=ruby-wrenfield
+gedcom-read "$HOME/staging/files/inbox/upload-2026-11-01/wrenfield.ged"
+gedcom-import "$HOME/staging/files/inbox/upload-2026-11-01/wrenfield.ged" --match @I3@=ruby-wrenfield --dry-run
+gedcom-import "$HOME/staging/files/inbox/upload-2026-11-01/wrenfield.ged" --match @I3@=ruby-wrenfield
 ```
 
 Run on a file outside staging, `gedcom-import` keeps a copy and leaves your file where it is.

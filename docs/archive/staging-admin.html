@@ -108,9 +108,7 @@ module provides staging; without the <code>archive</code> module there is none (
 <div class="code"><pre tabindex="0"><code>/home/helen/staging/
   files/&lt;category&gt;/…        the staged files, in any folders below a category
   albums/&lt;category&gt;/&lt;slug&gt;  the suggested albums (groups) for that category's files
-  journal/&lt;id&gt;              one entry per decision, with the plan that undoes it
-  routes/                   GPX files waiting for the device they belong to
-  genealogy/                GEDCOM files waiting to be looked over and imported</code></pre></div>
+  journal/&lt;id&gt;              one entry per decision, with the plan that undoes it</code></pre></div>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -120,7 +118,7 @@ module provides staging; without the <code>archive</code> module there is none (
 </thead>
 <tbody><tr>
 <td><code>files/inbox</code></td>
-<td>The default category. It is always there and cannot be removed; uploads from the Media page go here.</td>
+<td>The default category, the one every staging area starts with. It is always there and cannot be removed; files shared from another app go here.</td>
 </tr>
 <tr>
 <td><code>files/&lt;category&gt;</code></td>
@@ -133,14 +131,6 @@ module provides staging; without the <code>archive</code> module there is none (
 <tr>
 <td><code>journal/</code></td>
 <td>Every decision: filing, discarding, removing copies, changing the groups and &quot;not this album&quot;. Entries are never deleted; each is undone from the <strong>Done</strong> tab or with <code>staging undo</code>.</td>
-</tr>
-<tr>
-<td><code>routes/</code></td>
-<td>GPX files that name no device EiN knows, or more than one, until their owner says which device they belong to.</td>
-</tr>
-<tr>
-<td><code>genealogy/</code></td>
-<td>GEDCOM family trees, until their owner has said who the people in them are and imported them.</td>
 </tr>
 </tbody></table>
 </div>
@@ -264,12 +254,12 @@ engine, which <a href="../admin/processing.html">Processing and pipelines</a> co
 <tr>
 <td><code>track-stage</code></td>
 <td>A <code>.gpx</code> file lands anywhere in staging</td>
-<td>Writes it to the device it names, whose driver reads its points into the device&#39;s track, and moves the file to the track&#39;s <code>routes/</code>; one that names no device, or several, waits for its owner.</td>
+<td>Writes it to the device it names, whose driver reads its points into the device&#39;s track, and moves the file to the track&#39;s <code>routes/</code>; one that names no device, or several, is marked <code>trackPending</code> and waits in its category for its owner.</td>
 </tr>
 <tr>
 <td><code>gedcom-stage</code></td>
 <td>A <code>.ged</code> file lands under <code>files/</code></td>
-<td>Moves it to <code>genealogy/</code>, where it waits for its owner to look it over and import it (<code>gedcom-import</code>, which moves it to <code>/archive/sources/genealogy/</code> and imports as the staging area&#39;s owner).</td>
+<td>Gives it the GEDCOM type where it is, in its category, where it waits for its owner to look it over and import it (<code>gedcom-import</code>, which moves it to <code>/archive/sources/genealogy/</code> and imports as the staging area&#39;s owner).</td>
 </tr>
 <tr>
 <td><code>staging-organizer</code> (service)</td>

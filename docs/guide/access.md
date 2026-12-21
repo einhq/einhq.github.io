@@ -367,7 +367,10 @@ show:
 - a hidden photo carries an eye with a line through it in its corner; resting the pointer on it says
   "Hidden";
 - its Access dialog says **Hidden** beside who may see it, and its switch is on;
-- you see it, and change it, like anything of yours.
+- you see it, and change it, like anything of yours;
+- `@hidden` in a search box, an album's among them, shows only what is hidden: pick **hidden** from
+  what the `@` offers, and it becomes a chip, removed with its **×**. In a terminal it is
+  `search --hidden`. While hidden things are hidden it finds nothing.
 
 **Hide hidden** in the same menu hides them again with one click, no password: every tab of this
 sign-in loads again at once, a viewer or a running slideshow in another tab included, and nothing on

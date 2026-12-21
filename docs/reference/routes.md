@@ -302,13 +302,12 @@ a page by their address. All of them need you to be signed in.
 
 All of these need you to be signed in. [Sorting in staging](../archive/staging.md) and [Getting your photos in](../archive/importing.md) explain the work itself.
 
-| Address                      | What it shows                                                                                          |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `/staging`                   | **Staging**: your categories, or the one category when you have only one                               |
-| `/staging/receive`           | Takes files shared to EiN from another app into your Inbox, then opens it                              |
-| `/staging/categories/new`    | **New category**                                                                                       |
-| `/staging/categories/<name>` | **Edit** for one category                                                                              |
-| `/staging/routes`            | **Routes waiting for a device**, see [GPX files in staging](../archive/tracks.md#gpx-files-in-staging) |
+| Address                      | What it shows                                                             |
+| ---------------------------- | ------------------------------------------------------------------------- |
+| `/staging`                   | **Staging**: the overview of your categories                              |
+| `/staging/receive`           | Takes files shared to EiN from another app into your Inbox, then opens it |
+| `/staging/categories/new`    | **New category**                                                          |
+| `/staging/categories/<name>` | **Edit** for one category                                                 |
 
 ### Parts of other pages
 

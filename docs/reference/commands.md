@@ -332,7 +332,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [find-within](../archive/commands.md#find-within) | Find positions inside a geographic bounding box: media points and locations. |
 | [gedcom-import](../archive/commands.md#gedcom-import) | Import a GEDCOM file's people and relations: match each individual to a person of the archive or make one, add missing parents, partners, events with the sources they cite, homes and descriptions, and keep the file in /archive/sources/genealogy, linked from every person it describes. |
 | [gedcom-read](../archive/commands.md#gedcom-read) | Read a GEDCOM file and say who each of its individuals would be if it were imported now: matched to a person, made one or left out, with the people who could be them. |
-| [gedcom-stage](../archive/commands.md#gedcom-stage) | Move a GEDCOM file staged under files/ to its staging area's genealogy/, where it waits to be looked over and imported. |
+| [gedcom-stage](../archive/commands.md#gedcom-stage) | Mark a GEDCOM file staged in a category as GEDCOM, where it waits to be looked over and imported. |
 | [geocode-files](../archive/commands.md#geocode-files) | Batch reverse geocode the position nodes of the files under a directory. |
 | [geocode-location](../archive/commands.md#geocode-location) | Resolve a location's written address to coordinates (Nominatim forward geocoding) |
 | [geocode-position](../archive/commands.md#geocode-position) | Reverse geocode a file's position node using Nominatim (OSM) |
@@ -382,7 +382,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [person-stats](../archive/commands.md#person-stats) | Count births, engagements, marriages and deaths by calendar month across all years. |
 | [person-timeline](../archive/commands.md#person-timeline) | One person's life as a chronological feed: events, homes, partnerships, children and albums. |
 | [person-unknown](../archive/commands.md#person-unknown) | List auto-created people nobody has named yet, with face counts and crops. |
-| [person-update](../archive/commands.md#person-update) | Change a person's profile: names, birth and death dates, gender, allergies, description, contact details. An empty value clears the field. |
+| [person-update](../archive/commands.md#person-update) | Change a person's profile: names, birth and death dates, gender, allergies, description, contact details, details. An empty value clears the field. |
 | [person-voices](../archive/commands.md#person-voices) | Every recording a person is heard in, with how long they speak and a moment to hear them. |
 | [raw](../archive/commands.md#raw) | Detect RAW image files and report (or --sort) the non-RAW file(s) they are related to. |
 | [regenerate-face-crops](../archive/commands.md#regenerate-face-crops) | Re-encode a bounded, resumable batch of existing face crops without re-detecting faces, or with --missing cut the ones that have no bytes. |
@@ -415,7 +415,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [track-move](../archive/commands.md#track-move) | Move the fixes of a time range from one track to another, for a trip recorded into the wrong track. |
 | [track-places](../archive/commands.md#track-places) | Put each of a track's stays at a location, naming the ones it makes after the harbour, island, bay or town there. |
 | [track-read](../archive/commands.md#track-read) | Read a track as drawable segments ({segments, points, truncated}) |
-| [track-stage](../archive/commands.md#track-stage) | Import a staged GPX file into the device it names, and move the file to its track's routes/; mark it pending when no single device matches, and keep it in its staging area's routes/. |
+| [track-stage](../archive/commands.md#track-stage) | Import a staged GPX file into the device it names, and move the file to its track's routes/; mark it pending, where it is, when no single device matches. |
 | [track-trips](../archive/commands.md#track-trips) | Derive a track's trips and stays, into \<track>/.trips. |
 | [track-update](../archive/commands.md#track-update) | Change how a track travels: its kind, the timezone its trips are cut in, its description. |
 | [track-weather](../archive/commands.md#track-weather) | Give a track's trips and their days the weather along it: wind, temperature and cloud cover. |

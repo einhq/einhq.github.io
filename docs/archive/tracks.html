@@ -373,31 +373,26 @@ own name as the creator (<code>Track Logger 2.1</code>) and no device anywhere; 
 to choose its device, as below.</p>
 <p>When a file names no device, or more than one, it waits for you:</p>
 <ol>
-<li>Open <strong>Staging</strong> in the sidebar, the Inbox, and its <strong>Sort</strong> tab. Whichever category the files
-were dropped on, a card heads the groups there: <strong>21 GPX files</strong> (or how many), when they were
+<li>Open <strong>Staging</strong> in the sidebar, the category you uploaded the files to, and its <strong>Sort</strong> tab.
+A card heads the groups there: <strong>21 GPX files</strong> (or how many), when they were
 recorded and how large they are together. Each file is a line with when it was recorded (in
 UTC), how many points it has and its size; with more than 24, <strong>Show all</strong> lists the rest.</li>
 <li>At the card&#39;s top right is a button for each device, named after it, the ones last heard from
 first; the others are in the card&#39;s <strong>⋮</strong> menu. Click the device the files were recorded on:
 every file&#39;s route joins that device&#39;s track, one file after another, and the files move out of
-staging into the track&#39;s <code>routes</code> folder. To give only some files to a device, check them first
+the category into the track&#39;s <code>routes</code> folder. To give only some files to a device, check them first
 (the box in the card&#39;s header checks them all), then click its button. A file that cannot be
 read stays, and the card names it and why. Once no file waits, the card is gone.</li>
-<li>To see more of what a file says about itself, choose <strong>Open the files</strong> in the card&#39;s <strong>⋮</strong> menu.
-The page <strong>Routes waiting for a device</strong> lists your staging area&#39;s <code>routes</code> folder as on the
-Nodes page, with a panel beside it. Click a file to see in the panel its <strong>Name</strong> and
-<strong>Description</strong>, its <strong>Tracks</strong>, its <strong>Creator</strong>, when it was <strong>Recorded</strong> (first and last point,
-in UTC, and how long between), its <strong>Points</strong>, its <strong>Size</strong>, and under <strong>Matches</strong> the devices
-it names, or &quot;no device it names&quot;. There too you can select files, choose the device in the
-<strong>Device they come from</strong> list and click <strong>Import</strong>. <strong>← Staging</strong> above the page&#39;s title
-returns to the staging page. On a narrow screen the panel is below the list.</li>
+<li><strong>Open the files</strong> in the card&#39;s <strong>⋮</strong> menu opens the folder the first waiting file is in, on
+the category&#39;s <strong>Files</strong> tab.</li>
 </ol>
-<p>In the terminal, <a href="commands.html#gpx-info"><code>gpx-info</code></a> says the same of any GPX file without importing it:
-<code>gpx-info /home/&lt;you&gt;/staging/routes/*.gpx</code>.</p>
+<p>In the terminal, <a href="commands.html#gpx-info"><code>gpx-info</code></a> says what any GPX file holds, the devices it
+names among it, without importing it:
+<code>gpx-info /home/&lt;you&gt;/staging/files/inbox/upload-2026-10-16/*.gpx</code>.</p>
 <p>If the device does not exist yet, have a member of <code>devices</code> make it first (see
 <a href="#where-tracks-come-from">Where tracks come from</a>) and open the page again; a waiting file is not
-tried again by itself. Waiting files are kept in your staging area&#39;s <code>routes</code> folder,
-<code>/home/&lt;you&gt;/staging/routes/</code>. <a href="staging.html">Sorting in staging</a> describes the staging area.</p>
+tried again by itself. Waiting files stay where you uploaded them, in their category.
+<a href="staging.html">Sorting in staging</a> describes the staging area.</p>
 <h2 id="trips">Trips<a class="anchor" href="#trips" aria-label="Link to this section"></a></h2>
 <p>EiN cuts a track into trips by itself, and the <strong>Trips</strong> view of the device&#39;s <strong>Trips</strong> tab lists
 them, newest first. A trip runs from where the track lay still to where it lay still again:</p>
@@ -535,7 +530,7 @@ see the albums the trip may belong to under <strong>Maybe in</strong>.</p>
 <tr>
 <td>A GPX file dropped in staging waits, though its device exists.</td>
 <td>The file names neither the device nor a camera linked to it, or it names more than one device.</td>
-<td>Click the device&#39;s button on the GPX files&#39; card, at the head of the Inbox&#39;s <strong>Sort</strong> tab in Staging; see <a href="#gpx-files-in-staging">GPX files in staging</a>.</td>
+<td>Click the device&#39;s button on the GPX files&#39; card, at the head of the <strong>Sort</strong> tab of the category it was uploaded to; see <a href="#gpx-files-in-staging">GPX files in staging</a>.</td>
 </tr>
 <tr>
 <td>The phone reports nothing to the track.</td>

@@ -36,14 +36,16 @@ faces and voices in it are found all the same, and count once the file is filed.
 
 ## Open staging
 
-Open **Staging** in the sidebar, under **Media**. While you have only the Inbox, staging opens the
-Inbox's page directly. Once you have more than one category, it opens on the overview of all of
-them. A category's page leads back to the overview with **← Staging** above its title.
+Open **Staging** in the sidebar, under **Media**. It opens on the overview of your categories, even
+while you have only the Inbox, so **New category** is always at hand. A category's page leads back to
+the overview with **← Staging** above its title.
 
 ## The overview
 
 The overview lists your categories as cards, two side by side (one on a phone). Click a card to open the category's
-page; you upload from there. The header's one button is **New category**.
+page; you upload from there. The header's one button is **New category**. You can also drag files
+or folders over the overview: a tile appears for each category, and the files you drop on one go
+into that category's folder for today, folders and all.
 
 Each card shows:
 
@@ -80,14 +82,13 @@ strongest clues.
 
 Nothing moves by itself.
 
-On the Inbox's **Sort** tab, a card heads the groups when GPX files wait for the device they
-belong to: it lists them, and a button per device gives their routes to that device's track (see
-[GPX files in staging](tracks.md#gpx-files-in-staging)). Another card appears when a family tree (a
-GEDCOM file) waits; its **Review and import** opens it (see
+A GPX or GEDCOM file stays in the category you uploaded it to, among its files, until you answer
+for it on that category's **Sort** tab. A card heads the groups there when GPX files wait for the
+device they belong to: it lists them, and a button per device gives their routes to that device's
+track (see [GPX files in staging](tracks.md#gpx-files-in-staging)). Another card appears when a
+family tree (a GEDCOM file) waits; its **Review and import** opens it (see
 [Look over a family tree before it is imported](family.md#look-over-a-family-tree-before-it-is-imported)).
-A GPX or GEDCOM file uploaded into any category does not stay among its files but waits in the
-staging area, so the cards are on the Inbox's Sort tab whichever category it came through (and on
-the only category's while you have just one).
+The count on the Sort tab includes them.
 
 ## Categories
 
@@ -96,8 +97,8 @@ another, your phone in a third. Each category is a folder of your staging area. 
 only buckets to sort in: every category's files are grouped, dated and processed the same way, so
 which one a file lands in changes nothing but where you find it.
 
-The **Inbox** is always there and cannot be removed. Uploads land in it unless you choose another
-category.
+The **Inbox** is always there and cannot be removed: it is the category every staging area starts
+with, and otherwise like any other. Files shared to EiN from another app land in it.
 
 ### Make a category
 

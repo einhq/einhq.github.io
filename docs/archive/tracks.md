@@ -293,32 +293,27 @@ to choose its device, as below.
 
 When a file names no device, or more than one, it waits for you:
 
-1. Open **Staging** in the sidebar, the Inbox, and its **Sort** tab. Whichever category the files
-   were dropped on, a card heads the groups there: **21 GPX files** (or how many), when they were
+1. Open **Staging** in the sidebar, the category you uploaded the files to, and its **Sort** tab.
+   A card heads the groups there: **21 GPX files** (or how many), when they were
    recorded and how large they are together. Each file is a line with when it was recorded (in
    UTC), how many points it has and its size; with more than 24, **Show all** lists the rest.
 2. At the card's top right is a button for each device, named after it, the ones last heard from
    first; the others are in the card's **⋮** menu. Click the device the files were recorded on:
    every file's route joins that device's track, one file after another, and the files move out of
-   staging into the track's `routes` folder. To give only some files to a device, check them first
+   the category into the track's `routes` folder. To give only some files to a device, check them first
    (the box in the card's header checks them all), then click its button. A file that cannot be
    read stays, and the card names it and why. Once no file waits, the card is gone.
-3. To see more of what a file says about itself, choose **Open the files** in the card's **⋮** menu.
-   The page **Routes waiting for a device** lists your staging area's `routes` folder as on the
-   Nodes page, with a panel beside it. Click a file to see in the panel its **Name** and
-   **Description**, its **Tracks**, its **Creator**, when it was **Recorded** (first and last point,
-   in UTC, and how long between), its **Points**, its **Size**, and under **Matches** the devices
-   it names, or "no device it names". There too you can select files, choose the device in the
-   **Device they come from** list and click **Import**. **← Staging** above the page's title
-   returns to the staging page. On a narrow screen the panel is below the list.
+3. **Open the files** in the card's **⋮** menu opens the folder the first waiting file is in, on
+   the category's **Files** tab.
 
-In the terminal, [`gpx-info`](commands.md#gpx-info) says the same of any GPX file without importing it:
-`gpx-info /home/<you>/staging/routes/*.gpx`.
+In the terminal, [`gpx-info`](commands.md#gpx-info) says what any GPX file holds, the devices it
+names among it, without importing it:
+`gpx-info /home/<you>/staging/files/inbox/upload-2026-10-16/*.gpx`.
 
 If the device does not exist yet, have a member of `devices` make it first (see
 [Where tracks come from](#where-tracks-come-from)) and open the page again; a waiting file is not
-tried again by itself. Waiting files are kept in your staging area's `routes` folder,
-`/home/<you>/staging/routes/`. [Sorting in staging](staging.md) describes the staging area.
+tried again by itself. Waiting files stay where you uploaded them, in their category.
+[Sorting in staging](staging.md) describes the staging area.
 
 ## Trips
 
@@ -425,19 +420,19 @@ see the albums the trip may belong to under **Maybe in**.
 
 ## If something goes differently
 
-| What you see                                                                      | Why                                                                                                                                      | What to do                                                                                                                                                |
-| --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A device has no **Trips** tab.                                                    | It has no track: it is a sensor or a plug, or a tracker made without `--driver tracker` that has had no position yet.                    | Make a phone or a logger with `device-create <name> --driver tracker`; see [Where tracks come from](#where-tracks-come-from).                             |
-| The **Trips** view says **No trips** though the track has positions.              | Its trips have not been found yet, or no part of the track went 500 m or more from where it started.                                     | Click **Find trips**, or **Find trips again**.                                                                                                            |
-| A trip ends at home in the middle of a holiday, or two trips should be one.       | Arriving at a home base, or staying somewhere longer than three days, ends a trip.                                                       | Click **Join to the trip before** on the second trip's card.                                                                                              |
-| A trip's days end at the wrong hour.                                              | The track's **Timezone** is not set, so its days are cut in UTC, or it is set to another zone.                                           | Click **How it travels** and choose the **Timezone** its days belong in.                                                                                  |
-| A trip is listed under the wrong device.                                          | The phone or tracker that recorded it posted to another device, or its GPX file was given to the wrong device.                           | Click **Move to another device…** on the trip's card; see [Move a trip to another device](#move-a-trip-to-another-device).                                |
-| **How it travels**, **Upload GPX** or **Add home base** is missing.               | You may not change this track: it is the device's owner's.                                                                               | Ask whoever made the device, or an administrator.                                                                                                         |
-| **Upload GPX** gives a message ending in "no track points found".                 | The file holds no recorded track points, only a planned route or waypoints.                                                              | Use the file that was recorded while it moved.                                                                                                            |
-| **Upload GPX** gives a message ending in "none of its N track points has a time". | The file's points carry no times: a route drawn on a map, or a file the program saved without them.                                      | Use the file that was recorded while it moved, or export it again with times.                                                                             |
-| A GPX file dropped in staging waits, though its device exists.                    | The file names neither the device nor a camera linked to it, or it names more than one device.                                           | Click the device's button on the GPX files' card, at the head of the Inbox's **Sort** tab in Staging; see [GPX files in staging](#gpx-files-in-staging).  |
-| The phone reports nothing to the track.                                           | It cannot reach EiN over HTTPS from where it is, its key was renewed or taken away, or tracking is off in Traccar Client or the EiN app. | See [Report from a phone](../guide/devices.md#report-from-a-phone) and [Ports, HTTPS and remote access](../admin/network.md#phones-and-trackers-posting). |
-| A GPX file sits in an album as an ordinary file.                                  | It was uploaded straight into the album, where GPX files are not read as routes.                                                         | Upload it on the device's **Trips** tab, then delete the file from the album.                                                                             |
+| What you see                                                                      | Why                                                                                                                                      | What to do                                                                                                                                                               |
+| --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| A device has no **Trips** tab.                                                    | It has no track: it is a sensor or a plug, or a tracker made without `--driver tracker` that has had no position yet.                    | Make a phone or a logger with `device-create <name> --driver tracker`; see [Where tracks come from](#where-tracks-come-from).                                            |
+| The **Trips** view says **No trips** though the track has positions.              | Its trips have not been found yet, or no part of the track went 500 m or more from where it started.                                     | Click **Find trips**, or **Find trips again**.                                                                                                                           |
+| A trip ends at home in the middle of a holiday, or two trips should be one.       | Arriving at a home base, or staying somewhere longer than three days, ends a trip.                                                       | Click **Join to the trip before** on the second trip's card.                                                                                                             |
+| A trip's days end at the wrong hour.                                              | The track's **Timezone** is not set, so its days are cut in UTC, or it is set to another zone.                                           | Click **How it travels** and choose the **Timezone** its days belong in.                                                                                                 |
+| A trip is listed under the wrong device.                                          | The phone or tracker that recorded it posted to another device, or its GPX file was given to the wrong device.                           | Click **Move to another device…** on the trip's card; see [Move a trip to another device](#move-a-trip-to-another-device).                                               |
+| **How it travels**, **Upload GPX** or **Add home base** is missing.               | You may not change this track: it is the device's owner's.                                                                               | Ask whoever made the device, or an administrator.                                                                                                                        |
+| **Upload GPX** gives a message ending in "no track points found".                 | The file holds no recorded track points, only a planned route or waypoints.                                                              | Use the file that was recorded while it moved.                                                                                                                           |
+| **Upload GPX** gives a message ending in "none of its N track points has a time". | The file's points carry no times: a route drawn on a map, or a file the program saved without them.                                      | Use the file that was recorded while it moved, or export it again with times.                                                                                            |
+| A GPX file dropped in staging waits, though its device exists.                    | The file names neither the device nor a camera linked to it, or it names more than one device.                                           | Click the device's button on the GPX files' card, at the head of the **Sort** tab of the category it was uploaded to; see [GPX files in staging](#gpx-files-in-staging). |
+| The phone reports nothing to the track.                                           | It cannot reach EiN over HTTPS from where it is, its key was renewed or taken away, or tracking is off in Traccar Client or the EiN app. | See [Report from a phone](../guide/devices.md#report-from-a-phone) and [Ports, HTTPS and remote access](../admin/network.md#phones-and-trackers-posting).                |
+| A GPX file sits in an album as an ordinary file.                                  | It was uploaded straight into the album, where GPX files are not read as routes.                                                         | Upload it on the device's **Trips** tab, then delete the file from the album.                                                                                            |
 
 ## From the terminal
 

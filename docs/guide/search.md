@@ -104,7 +104,8 @@ The box takes `@` to pick something exactly, turns what it understood into chips
 one by one, and offers the **Interpreted filter** to show what it searched for. Which words it
 reads as people, places, years and kinds comes from a module: the Archive reads them, and
 [Searching your pictures](../archive/search.md#write-what-you-are-looking-for) explains how.
-Without it, the box searches your words as they are.
+Without it, the box searches your words as they are. `@hidden` keeps only what is
+[hidden](access.md#hide-something-from-your-own-sign-in), while your sign-in shows hidden things.
 
 The button at the end of the box says what it will do. While you type, it is an arrow, which
 searches as <kbd>Enter</kbd> does. Once the search is shown, it is an **×** (**Clear the search**),
