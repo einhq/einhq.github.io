@@ -103,8 +103,9 @@ A few rules follow from how groups are read:
   `group-remove-member`. See [A group's admins](accounts.md#a-groups-admins).
 - **Groups are read when someone signs in.** A person added to or taken out of a group keeps the
   groups they signed in with until they sign in again, and so with being named or no longer an
-  admin; `user-whoami` shows both as `gids` and `adminGids`. Membership of `sudo` is the exception: it
-  counts at once, and taking someone out of `sudo` ends their admin mode at once.
+  admin; `user-whoami` shows both as `gids` and `adminGids`. Two things count at
+  once: taking someone out of `sudo` ends their admin mode, and taking them out of any group closes
+  the live connections, such as to a game's server, that only the group let them open.
 - **Hidden things are hidden at sign-in.** A sign-in shows them only after its password
   (`hidden on`, for one terminal or with `--session` for the whole sign-in); `user-whoami` says
   `seesHidden`. Hiding them again reaches every open page, terminal, running command, download and
@@ -375,7 +376,7 @@ administrator sets under **Settings → Permissions**, on the **Access** card. *
 new album, made in the Web UI or with `album create`, and what staging publishes start with
 it.
 
-![The Permissions tab of Settings: the New users card with Users (users) chosen under Groups, the Visitors card with Visitors may browse on, the Access card saying "Shared with Users: the owner can change it, members can see it, anyone else can't see it", with Owner empty (the person who creates it), Group Users and Permissions Owner Edit, Group "users" View, Everyone else None, as 0750](../../assets/shots/settings-permissions.webp "The Sharing card sets what every new album starts with, and says in a sentence what that comes to.")
+![The Permissions tab of Settings: the New users card with Users (users) chosen under Groups, the Visitors card with Visitors may browse on and an empty Public address, the Access card saying "Shared with Users: the owner can change it, members can see it, anyone else can't see it", with Owner empty (the person who creates it), Group Users and Permissions Owner Edit, Group "users" View, Everyone else None, as 0750](../../assets/shots/settings-permissions.webp "The Access card sets what every new album starts with, and says in a sentence what that comes to.")
 
 | Setting                                                                         | On the card                                                                        | Default                   |
 | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------- |
@@ -385,9 +386,9 @@ it.
 
 With the defaults, a new album is therefore owned by its creator, seen by everyone with an
 account and changed only by its owner. Each person narrows or widens that for what they create with
-**How widely what you create is shared** on their profile
+**Who has access to what you create** on their profile
 ([`CFG_USER_DEFAULT_ACCESS`](../reference/settings.md#cfg_user_default_access)); see
-[Your profile](../guide/profile.md#how-widely-what-you-create-is-shared). With the defaults,
+[Your profile](../guide/profile.md#who-has-access-to-what-you-create). With the defaults,
 **Default** in the **Access** dialog lets everyone with an account see a node.
 
 The same settings in the terminal, in the octal form:
@@ -520,7 +521,8 @@ Two things a link can be made with, for something other than an album:
   one elsewhere that a softlink under the node leads to, when the link's creator or the
   administrator made that softlink: a game keeps its hosted servers apart from itself that way.
   A softlink someone else put there leads nowhere for the link. Turning the link off, or its expiry,
-  closes the connections.
+  closes the connections, and so does its creator losing the socket: a disabled account, a group they
+  were taken out of, a changed access.
 
 ```bash
 # in EiN's terminal

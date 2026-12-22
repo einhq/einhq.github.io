@@ -200,17 +200,24 @@ service is built from its newest source, and <code>setup.sh</code> only says whe
 modules take.</p>
 <h2 id="before-you-update">Before you update<a class="anchor" href="#before-you-update" aria-label="Link to this section"></a></h2>
 <ol>
-<li>Back up: <code>~/ein/setup.sh --backup /mnt/backup/ein</code>. An update cannot be undone: there is no
+<li><p>Back up: <code>~/ein/setup.sh --backup /mnt/backup/ein</code>. An update cannot be undone: there is no
 command to go back to the previous version, and the database is changed in place when the new
 EiN starts; <code>setup.sh --restore</code> puts the backup back. <a href="data.html#back-up-ein">Your data</a> explains
-both.</li>
-<li>Make sure the admin password is one you know. A first one <code>setup.sh</code> made is
+both.</p>
+</li>
+<li><p>Make sure the admin password is one you know. A first one <code>setup.sh</code> made is
 <code>INITIAL_ADMIN_PASSWORD</code> in <code>~/ein/.env</code> until you delete that line; one you chose at the
 install is not kept there. An older <code>.env</code> has no such line, and the random password a new EiN
-printed to its log goes when an update makes the containers again.</li>
-<li>Check that the container engine has room. An update downloads the new images while the old ones
+printed to its log goes when an update makes the containers again.</p>
+</li>
+<li><p>Check that the container engine has room. An update downloads the new images while the old ones
 are still there, and removes the old ones only once EiN is up again; the media service&#39;s image
-is about 30 GB. <code>podman system df</code> shows the space images take.</li>
+is about 30 GB. <code>podman system df</code> shows the space images take.</p>
+</li>
+<li><p>See what the update does to your modules: <strong>Settings → Modules → Overview</strong>, or <code>mod outdated</code> in
+EiN&#39;s terminal, names each one the new EiN cannot run, and whether it has a release that it can
+(<a href="modules.html#what-an-update-of-ein-leaves-behind">What an update of EiN leaves behind</a>).</p>
+</li>
 </ol>
 <h2 id="update-ein">Update EiN<a class="anchor" href="#update-ein" aria-label="Link to this section"></a></h2>
 <p>Run the installer again, as your own user, on the machine EiN runs on:</p>

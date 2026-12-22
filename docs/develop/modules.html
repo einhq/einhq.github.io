@@ -986,6 +986,12 @@ node&#39;s own permissions, and only from EiN&#39;s own pages; a page from any o
 sign-in. A file ticket (<code>?ticket=</code>) reads a stream instead, and never writes, and a share link&#39;s
 visitor connects to the sockets under what the link opens (below). <code>nodeSocketUrl(path, mode)</code>
 gives a socket&#39;s address without opening it. Any other node type is refused.</p>
+<p>It is decided again while the socket is open. A socket closes with 4403 at once when its session
+signs out or signs in as someone else, its account is disabled, deleted or taken out of the group
+that let it in, or the node, or a folder on the way to it, is moved or its access changed so that the
+account could no longer open it. A connection through a share link closes when the account that made
+the link could no longer open it. Do not open it again by yourself after a 4403: it is refused until
+the account is let in.</p>
 <p>What could not open, and how a socket ended, is in its close code, with a reason a page can show.
 All of them are in <code>NODE_SOCKET_CLOSE</code>:</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
@@ -1039,7 +1045,7 @@ All of them are in <code>NODE_SOCKET_CLOSE</code>:</p>
 <tr>
 <td>4403</td>
 <td><code>forbidden</code></td>
-<td>The account may not open the node in that mode, or the ticket does not open it</td>
+<td>The account may not, or no longer, open the node in that mode, or the ticket does not open it</td>
 </tr>
 <tr>
 <td>4404</td>
@@ -1073,14 +1079,14 @@ the page that shows it:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal, as someone who may change the board&#x27;s folder</span>
 share-link create /groups/family/board --page /board --sockets
 <span class="hljs-comment"># /s/Xq3…  opens /groups/family/board at /board, its sockets to connect to until …</span></code></pre></div>
-<p>A page makes the same link with <code>ShareButton</code> from <code>@ein/ui/components</code>, given
+<p>A page makes the same link with <code>AccessButton</code> from <code>@ein/ui/components</code>, given
 <code>link={{ page, sockets: true }}</code>. The visitor&#39;s page connects with <code>openNodeSocket(path, &#39;rw&#39;)</code>, as
 anyone&#39;s does; a connection through the link is its maker&#39;s, and its <code>peer.link</code> is the link&#39;s id,
 so the service can tell a visitor from the maker. When the link expires or is turned off, its
 sockets close with 4410.</p>
 <p><code>openNodeSocket</code>, <code>nodeSocketUrl</code> and <code>NODE_SOCKET_CLOSE</code> came with core&#39;s module contract 0.15.71;
 socket nodes, <code>isSocketListener</code>, <code>isSocketConnection</code> and <code>rw</code> with 0.15.74; and share links&#39;
-<code>--page</code> and <code>--sockets</code>, <code>peer.link</code> and <code>ShareButton</code>&#39;s <code>link</code> with 0.15.79; and <code>accept</code>&#39;s
+<code>--page</code> and <code>--sockets</code>, <code>peer.link</code> and <code>AccessButton</code>&#39;s <code>link</code> with 0.15.79; and <code>accept</code>&#39;s
 <code>handOn</code> with 0.16.16: give a module that uses them all <code>&quot;coreApi&quot;: &quot;^0.16.16&quot;</code>.</p>
 <h2 id="react-to-changes-with-pipelines">React to changes with pipelines<a class="anchor" href="#react-to-changes-with-pipelines" aria-label="Link to this section"></a></h2>
 <p>A pipeline runs commands when something happens in the tree, such as a photo&#39;s metadata being read.

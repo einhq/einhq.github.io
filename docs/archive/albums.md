@@ -79,13 +79,13 @@ has and choose **New album “<name>”**. And when you sort your uploads in sta
 into an album of its own makes one.
 
 An album you create starts out shared the way your albums are by default. An administrator sets
-that for everyone, and you can change it for yourself with **How widely what you create is shared**
+that for everyone, and you can change it for yourself with **Who has access to what you create**
 under **Profile → Preferences**. [Access](../guide/access.md) explains both, and how to share one album
 differently with **Access**.
 
 ## What an album page shows
 
-![An album page, Sailing in the archipelago: dates and title over the cover, the Upload, Access and Edit buttons, the Search the album box with All, Images, Video and Oldest first at its right, the Media, Map and Info tabs under it, and the pictures of 4 August 2025](../../assets/shots/album.webp "An album opens on its pictures, one section for each day they were taken.")
+![An album page, Sailing in the archipelago: dates, title and "All logged-in users" over the cover, the Upload, Access and Edit buttons, the Search the album box with All, Images, Video and Oldest first at its right, the Media, Map and Info tabs under it, and the pictures of 4 August 2025](../../assets/shots/album.webp "An album opens on its pictures, one section for each day they were taken.")
 
 The header holds, from the top:
 
@@ -144,7 +144,7 @@ scroll; on a phone it floats at the bottom of the screen instead.
 Picks and words go together: `@Peggy Wrenfield cake` finds the pictures of Peggy that look like a
 cake. The **×** at the end of the box clears it and shows the whole album again. With only picks, the pictures stay in their days, in the order **Sort** says. When nothing
 matches, the grid says **Nothing in this album matches.** The search goes into the page's address
-(`?subject=person:peggy-wrenfield`, `?q=cake`), so a link opens the album already searched; a
+(`?subject=person:Peggy_Wrenfield`, `?q=cake`), so a link opens the album already searched; a
 person's [timeline](family.md#what-appears-on-a-timeline) links to their albums this way.
 
 Folders inside the album come first, as square cards (see
@@ -226,7 +226,7 @@ album has a position, and it has no devices whose routes to show.**
 
 ### The Info tab
 
-![The album's Info tab: the Album section with Name, When, Holds and On the map, the People, Places and Cameras sections with counts, and Devices with Erik's iPhone and a box to add a device to the map](../../assets/shots/album-info.webp "The Info tab sums up who and what is in the album, each with a link.")
+![The album's Info tab: the Album section with Name, When, Holds and On the map, a box for comments, the People, Places and Cameras sections with counts, and Devices with Erik's iPhone and a box to add a device to the map](../../assets/shots/album-info.webp "The Info tab sums up who and what is in the album, each with a link.")
 
 | Section           | What it shows                                                                                                                                                                                              |
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -454,7 +454,7 @@ EiN says **Event moved to the trash** and offers **Undo**.
 You select pictures to act on several at once: download them, add them to another album or move
 them there, give them a date or a place, delete them.
 
-![The album with every picture of 4 August 2025 selected, the day's heading reading 24 / 24, and the selection bar at the foot with 24 selected and its buttons](../../assets/shots/selection.webp "Choosing a day's heading selects all of that day; the bar at the foot acts on the selection.")
+![The album with every picture of 4 August 2025 selected, the day's heading reading 24 / 24, and the selection bar at the foot with 24 selected and its Actions menu open](../../assets/shots/selection.webp "Choosing a day's heading selects all of that day; the bar at the foot acts on the selection.")
 
 | To                           | Do this                                                                                                                    |
 | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------- |

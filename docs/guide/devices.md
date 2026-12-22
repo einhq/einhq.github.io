@@ -53,7 +53,7 @@ yet**: "Devices appear here when a driver finds them, or when someone makes one 
 The header names the device, its manufacturer and model, whether it is online, what it is, and how
 long ago its last value came. Under it are three tabs, and any that modules add:
 
-![The device page of Erik's iPhone: the tracker badge and "last value 460 d ago" under the name, Access and Edit at the top right, and the tabs Overview, History, Info and Trips; on Overview a Position tile with a small map of the track up to its pin, the coordinates 59.28599° N, 18.69303° E, "10 Aug 2025, 14:10, 460 d ago" and Over time](../../assets/shots/device.webp "A tracker's Overview is its last position, with the way it came that day.")
+![The device page of Erik's iPhone: the tracker badge and "last value 499 d ago" under the name, Access and Edit at the top right, and the tabs Overview, History, Info and Trips; on Overview a Position tile with a small map of the track up to its pin, the coordinates 59.28599° N, 18.69303° E, "10 Aug 2025, 14:10, 499 d ago" and Over time](../../assets/shots/device.webp "A tracker's Overview is its last position, with the way it came that day.")
 
 | Tab          | What it shows                                                                                            |
 | ------------ | -------------------------------------------------------------------------------------------------------- |

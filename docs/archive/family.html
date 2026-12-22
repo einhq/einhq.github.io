@@ -163,7 +163,7 @@ administrator rights. See <a href="#in-the-terminal">In the terminal</a>.</p>
 <h2 id="the-family-tree">The family tree<a class="anchor" href="#the-family-tree" aria-label="Link to this section"></a></h2>
 <p>Open a person and choose the <strong>Family</strong> tab. The address ends in <code>?tab=family</code>, so you can link to
 someone&#39;s tree directly.</p>
-<figure class="shot"><a href="../../assets/shots/family@2x.webp"><img src="../../assets/shots/family.webp" srcset="../../assets/shots/family.webp 1x, ../../assets/shots/family@2x.webp 2x" alt="Peggy Wrenfield's Family tab: her card outlined at the top beside Arthur Wrenfield's, and on the row below, which runs past both edges, their children Helen Okafor, Thomas Wrenfield and Jon Wrenfield beside their partners David Okafor, Annika Lindqvist and Rachel Moore" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>Generations are rows and couples sit side by side, so the tree reads like a family tree on paper.</figcaption></figure>
+<figure class="shot"><a href="../../assets/shots/family@2x.webp"><img src="../../assets/shots/family.webp" srcset="../../assets/shots/family.webp 1x, ../../assets/shots/family@2x.webp 2x" alt="Peggy Wrenfield's Family tab: her card outlined at the top beside Arthur Wrenfield's, and on the row below, which runs past both edges, their children Helen Okafor, Thomas Wrenfield and Jon Wrenfield beside their partners David Okafor, Annika Lindqvist and Rachel Moore, and under those the grandchildren; a box to find someone in the tree and a slider of years at the foot" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>Generations are rows and couples sit side by side, so the tree reads like a family tree on paper.</figcaption></figure>
 <p>The tree is drawn the way family trees usually are:</p>
 <ul>
 <li><strong>Generations are rows.</strong> Parents and grandparents are above, children and grandchildren below.</li>
@@ -338,7 +338,7 @@ partnership you have instead of adding a second one, and keeps its <strong>Relat
 change the <strong>Relationship</strong> or to clear a date, remove the relation and add it again.</p>
 <h3 id="when-ein-refuses">When EiN refuses<a class="anchor" href="#when-ein-refuses" aria-label="Link to this section"></a></h3>
 <p>Problems show in a red box in the dialog, which stays open so you can correct them. People are
-named there by the last part of their page&#39;s address, such as <code>helen-okafor</code>.</p>
+named there by the last part of their page&#39;s address, such as <code>Helen_Okafor</code>.</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -390,8 +390,8 @@ example &quot;How is Ruby related to Peggy?&quot;. Its answer can carry a small 
 line between the two, with a <strong>Full screen</strong> button. In the <a href="../shell/terminal.html">terminal</a>,
 <code>person-how-related</code> answers in English or Swedish:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
-person-how-related /archive/people/peggy-wrenfield /archive/people/ruby-wrenfield
-person-how-related /archive/people/erik-wrenfield /archive/people/rachel-moore</code></pre></div>
+person-how-related /archive/people/Peggy_Wrenfield /archive/people/Ruby_Wrenfield
+person-how-related /archive/people/Erik_Wrenfield /archive/people/Rachel_Moore</code></pre></div>
 <div class="code"><pre tabindex="0"><code>Ruby Wrenfield is Peggy Wrenfield's granddaughter
 Rachel Moore is Erik Wrenfield's stepmother</code></pre></div>
 <p>Add <code>--lang sv</code> after the two people for the Swedish word.</p>
@@ -457,8 +457,8 @@ by. Give it a date to see it.</p>
 administrator, or anyone who may change the person, can do it in the terminal: the events are
 files in the person&#39;s <code>events</code> folder.</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
-<span class="hljs-built_in">ls</span> /archive/people/peggy-wrenfield/events
-trash put /archive/people/peggy-wrenfield/events/event-1999</code></pre></div>
+<span class="hljs-built_in">ls</span> /archive/people/Peggy_Wrenfield/events
+trash put /archive/people/Peggy_Wrenfield/events/event-1999</code></pre></div>
 <p><code>trash put</code> moves the event to your trash, where you can restore it; see
 <a href="../guide/profile.html">Your profile, favourites and trash</a>.</p>
 </li>
@@ -489,7 +489,7 @@ be changed in the Web UI afterwards.</li>
 <h2 id="what-appears-on-a-timeline">What appears on a timeline<a class="anchor" href="#what-appears-on-a-timeline" aria-label="Link to this section"></a></h2>
 <p>A person&#39;s <strong>Timeline</strong> tab is put together from what is recorded about them and their family. You
 do not add entries to it directly.</p>
-<figure class="shot"><a href="../../assets/shots/person@2x.webp"><img src="../../assets/shots/person.webp" srcset="../../assets/shots/person.webp 1x, ../../assets/shots/person@2x.webp 2x" alt="Peggy Wrenfield's Timeline tab: &quot;Peggy Wrenfield died&quot; and &quot;Peggy Wrenfield left The cottage at Malpas&quot; in 2021, the album &quot;Christmas at the cottage&quot; in 2019, &quot;Peggy Wrenfield and Arthur Wrenfield parted&quot; in 2014 and &quot;Peggy Wrenfield left Highbury&quot; in 1999" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>Her death, her moves and the end of her marriage all come from records on her page and her family&#39;s, not from entries typed into the timeline.</figcaption></figure>
+<figure class="shot"><a href="../../assets/shots/person@2x.webp"><img src="../../assets/shots/person.webp" srcset="../../assets/shots/person.webp 1x, ../../assets/shots/person@2x.webp 2x" alt="Peggy Wrenfield's Timeline tab: &quot;Peggy Wrenfield died&quot; and &quot;Peggy Wrenfield left The cottage at Malpas&quot; in 2021, and the albums &quot;Freya's phone&quot; in 2020, &quot;Christmas at the cottage&quot; in 2019 and &quot;Grandchildren&quot; in 2018" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>Her death, her moves and the end of her marriage all come from records on her page and her family&#39;s, not from entries typed into the timeline.</figcaption></figure>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -776,12 +776,12 @@ is not a regular expression stops the match with the file and the line, such as
 <h3 id="import-a-gedcom-file-in-the-terminal">Import a GEDCOM file in the terminal<a class="anchor" href="#import-a-gedcom-file-in-the-terminal" aria-label="Link to this section"></a></h3>
 <p><code>gedcom-read</code> says who each person in a file would be, and <code>gedcom-import</code> brings it in. The same
 choices as on the family tree are flags that name a person by their record in the file (its xref,
-such as <code>@I3@</code>): <code>--match @I3@=ruby-wrenfield</code> says who they are, <code>--new @I4@</code> makes them a new
+such as <code>@I3@</code>): <code>--match @I3@=Ruby_Wrenfield</code> says who they are, <code>--new @I4@</code> makes them a new
 person, and <code>--skip @I9@</code> leaves them out. With <code>--dry-run</code>, <code>gedcom-import</code> writes nothing:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
 gedcom-read <span class="hljs-string">&quot;<span class="hljs-variable">$HOME</span>/staging/files/inbox/upload-2026-11-01/wrenfield.ged&quot;</span>
-gedcom-import <span class="hljs-string">&quot;<span class="hljs-variable">$HOME</span>/staging/files/inbox/upload-2026-11-01/wrenfield.ged&quot;</span> --match @I3@=ruby-wrenfield --dry-run
-gedcom-import <span class="hljs-string">&quot;<span class="hljs-variable">$HOME</span>/staging/files/inbox/upload-2026-11-01/wrenfield.ged&quot;</span> --match @I3@=ruby-wrenfield</code></pre></div>
+gedcom-import <span class="hljs-string">&quot;<span class="hljs-variable">$HOME</span>/staging/files/inbox/upload-2026-11-01/wrenfield.ged&quot;</span> --match @I3@=Ruby_Wrenfield --dry-run
+gedcom-import <span class="hljs-string">&quot;<span class="hljs-variable">$HOME</span>/staging/files/inbox/upload-2026-11-01/wrenfield.ged&quot;</span> --match @I3@=Ruby_Wrenfield</code></pre></div>
 <p>Run on a file outside staging, <code>gedcom-import</code> keeps a copy and leaves your file where it is.</p>
 <h2 id="keep-documents-about-a-person">Keep documents about a person<a class="anchor" href="#keep-documents-about-a-person" aria-label="Link to this section"></a></h2>
 <p>A scanned church record, a page saved from a genealogy site or a letter can be kept with the person
@@ -799,9 +799,9 @@ image 01_00042.pdf&quot; and a kept <code>01_00042.pdf</code> or <code>01_00042 
 <a href="#bring-in-a-family-tree-from-a-gedcom-file">sources</a>).</p>
 <p>In the terminal, <code>source-add</code> keeps a file as a person&#39;s source and <code>source-rm</code> takes it away:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
-source-add /archive/people/ruby-wrenfield <span class="hljs-string">&quot;<span class="hljs-variable">$HOME</span>/scans/baptism-1962.pdf&quot;</span> --copy
-source-list /archive/people/ruby-wrenfield
-source-rm /archive/people/ruby-wrenfield baptism-1962.pdf</code></pre></div>
+source-add /archive/people/Ruby_Wrenfield <span class="hljs-string">&quot;<span class="hljs-variable">$HOME</span>/scans/baptism-1962.pdf&quot;</span> --copy
+source-list /archive/people/Ruby_Wrenfield
+source-rm /archive/people/Ruby_Wrenfield baptism-1962.pdf</code></pre></div>
 <p>Without <code>--copy</code>, the file is moved, not copied.</p>
 <h2 id="birthdays-memorials-and-anniversaries-on-the-home-page">Birthdays, memorials and anniversaries on the Home page<a class="anchor" href="#birthdays-memorials-and-anniversaries-on-the-home-page" aria-label="Link to this section"></a></h2>
 <p>The <strong>Events</strong> panel on the Home page lists what comes round in the next 30 days and what came round
@@ -845,11 +845,11 @@ its charts of births, engagements, marriages and deaths by month.</p>
 <a href="../shell/terminal.html">terminal</a> or over <a href="../shell/ssh-sftp.html">SSH</a>. The commands need permission
 to change the people and locations they write to; they do not ask for administrator rights.</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
-person-set-parent /archive/people/leo-wrenfield /archive/people/kiri-wrenfield --kind adoptive
-person-set-partner /archive/people/jon-wrenfield /archive/people/kiri-wrenfield --kind married --from 1996-02-03
-person-set-home --from 1996 /archive/people/jon-wrenfield /archive/locations/Kelburn
-person-add-event --<span class="hljs-built_in">type</span> marriage --<span class="hljs-built_in">date</span> 1956-06-16 --body <span class="hljs-string">&#x27;Married at Islington Town Hall&#x27;</span> /archive/people/peggy-wrenfield
-person-family-tree /archive/people/peggy-wrenfield</code></pre></div>
+person-set-parent /archive/people/Leo_Wrenfield /archive/people/Kiri_Wrenfield --kind adoptive
+person-set-partner /archive/people/Jon_Wrenfield /archive/people/Kiri_Wrenfield --kind married --from 1996-02-03
+person-set-home --from 1996 /archive/people/Jon_Wrenfield /archive/locations/Kelburn
+person-add-event --<span class="hljs-built_in">type</span> marriage --<span class="hljs-built_in">date</span> 1956-06-16 --body <span class="hljs-string">&#x27;Married at Islington Town Hall&#x27;</span> /archive/people/Peggy_Wrenfield
+person-family-tree /archive/people/Peggy_Wrenfield</code></pre></div>
 <p>Give <code>person-set-parent</code>, <code>person-set-partner</code> and <code>person-how-related</code> the two people first and the
 flags after them: placed before the people, a flag&#39;s value is taken for a person.</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
@@ -898,6 +898,10 @@ flags after them: placed before the people, a flag&#39;s value is taken for a pe
 <tr>
 <td><a href="commands.html#person-timeline"><code>person-timeline</code></a></td>
 <td>Prints a person&#39;s timeline.</td>
+</tr>
+<tr>
+<td><a href="commands.html#person-rename"><code>person-rename</code></a></td>
+<td>Gives a person another address, with every link to them; see <a href="people.html#a-persons-address">People</a>.</td>
 </tr>
 <tr>
 <td><a href="commands.html#person-check"><code>person-check</code></a></td>

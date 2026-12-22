@@ -698,6 +698,13 @@ sign-in. A file ticket (`?ticket=`) reads a stream instead, and never writes, an
 visitor connects to the sockets under what the link opens (below). `nodeSocketUrl(path, mode)`
 gives a socket's address without opening it. Any other node type is refused.
 
+It is decided again while the socket is open. A socket closes with 4403 at once when its session
+signs out or signs in as someone else, its account is disabled, deleted or taken out of the group
+that let it in, or the node, or a folder on the way to it, is moved or its access changed so that the
+account could no longer open it. A connection through a share link closes when the account that made
+the link could no longer open it. Do not open it again by yourself after a 4403: it is refused until
+the account is let in.
+
 What could not open, and how a socket ended, is in its close code, with a reason a page can show.
 All of them are in `NODE_SOCKET_CLOSE`:
 
@@ -711,7 +718,7 @@ All of them are in `NODE_SOCKET_CLOSE`:
 | 4001 | `behind`            | The reader, or one end of a connection, fell more than 8 MiB behind                            |
 | 4400 | `badRequest`        | No `mode`, a mode the node does not open with, or a node that is neither a stream nor a socket |
 | 4401 | `signIn`            | Not signed in, where visitors may not browse                                                   |
-| 4403 | `forbidden`         | The account may not open the node in that mode, or the ticket does not open it                 |
+| 4403 | `forbidden`         | The account may not, or no longer, open the node in that mode, or the ticket does not open it  |
 | 4404 | `notFound`          | Nothing at the path                                                                            |
 | 4409 | `conflict`          | The stream has a writer already                                                                |
 | 4410 | `gone`              | The node was removed under its writer, or the share link expired or was turned off             |
@@ -732,7 +739,7 @@ share-link create /groups/family/board --page /board --sockets
 # /s/Xq3…  opens /groups/family/board at /board, its sockets to connect to until …
 ```
 
-A page makes the same link with `ShareButton` from `@ein/ui/components`, given
+A page makes the same link with `AccessButton` from `@ein/ui/components`, given
 `link={{ page, sockets: true }}`. The visitor's page connects with `openNodeSocket(path, 'rw')`, as
 anyone's does; a connection through the link is its maker's, and its `peer.link` is the link's id,
 so the service can tell a visitor from the maker. When the link expires or is turned off, its
@@ -740,7 +747,7 @@ sockets close with 4410.
 
 `openNodeSocket`, `nodeSocketUrl` and `NODE_SOCKET_CLOSE` came with core's module contract 0.15.71;
 socket nodes, `isSocketListener`, `isSocketConnection` and `rw` with 0.15.74; and share links'
-`--page` and `--sockets`, `peer.link` and `ShareButton`'s `link` with 0.15.79; and `accept`'s
+`--page` and `--sockets`, `peer.link` and `AccessButton`'s `link` with 0.15.79; and `accept`'s
 `handOn` with 0.16.16: give a module that uses them all `"coreApi": "^0.16.16"`.
 
 ## React to changes with pipelines

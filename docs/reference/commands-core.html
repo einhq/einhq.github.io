@@ -3658,9 +3658,9 @@ mod <span class="hljs-built_in">groups</span> archive --everyone</code></pre></d
 </tbody></table>
 </div>
 <h3 id="mod-outdated"><code>mod-outdated</code><a class="anchor" href="#mod-outdated" aria-label="Link to this section"></a></h3>
-<p>The installed modules with a newer release, or a newer commit of the branch or tag they were installed from, than the one installed.</p>
+<p>The installed modules with a newer release, or a newer commit of the branch or tag they were installed from, than the one installed, those this EiN cannot run, and the ones a newer EiN would leave out.</p>
 <p><small>reads only</small></p>
-<div class="code"><pre tabindex="0"><code>mod-outdated &lt;names&gt;...</code></pre></div>
+<div class="code"><pre tabindex="0"><code>mod-outdated [--core=&lt;string&gt;] &lt;names&gt;...</code></pre></div>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -3671,6 +3671,19 @@ mod <span class="hljs-built_in">groups</span> archive --everyone</code></pre></d
 <tbody><tr>
 <td><code>&lt;names&gt;...</code></td>
 <td>Modules to check; every module mod install fetched when none.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--core=&lt;string&gt;</code></td>
+<td>The release, tag, branch or commit of EiN to check the installed modules against; EiN&#39;s newest release when it is newer than this one, without it.</td>
 </tr>
 </tbody></table>
 </div>
@@ -5203,7 +5216,7 @@ scp -r <span class="hljs-string">&quot;/archive/albums/Summer 2020&quot;</span> 
 </tr>
 <tr>
 <td><code>--subject=&lt;string&gt;</code></td>
-<td>media a subject has, as &lt;kind&gt;:&lt;slug or path&gt; (person:anna-exempel, location:…, camera:…) or a path; any kind a subject-&lt;kind&gt; command answers for (repeatable, intersected). For a town or country use --bbox from location-region.</td>
+<td>media a subject has, as &lt;kind&gt;:&lt;slug or path&gt; (person:Anna_Exempel, location:…, camera:…) or a path; any kind a subject-&lt;kind&gt; command answers for (repeatable, intersected). For a town or country use --bbox from location-region.</td>
 </tr>
 <tr>
 <td><code>--subject-name=&lt;string&gt;</code></td>
@@ -5296,13 +5309,13 @@ scp -r <span class="hljs-string">&quot;/archive/albums/Summer 2020&quot;</span> 
 </tbody></table>
 </div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>search segelbåt --kind photo
-search --subject person:anna-exempel --subject person:bo-exempel --kind photo --<span class="hljs-built_in">sort</span> -<span class="hljs-keyword">time</span>
+search --subject person:Anna_Exempel --subject person:Bo_Exempel --kind photo --<span class="hljs-built_in">sort</span> -<span class="hljs-keyword">time</span>
 search --subject-name <span class="hljs-string">&#x27;person:anna&#x27;</span> --kind video
 search --bbox=$(location-region Exempelstad --bbox-only) --from 2007 --to 2007
 search --occasion midsummer --from 1995 --to 2000
-search --subject person:anna-exempel --group-by album
+search --subject person:Anna_Exempel --group-by album
 search --under /archive/albums/Exempelalbum --group-by person
-search --like /archive/albums/Exempelalbum/files/IMG_0001.jpg --subject person:anna-exempel
+search --like /archive/albums/Exempelalbum/files/IMG_0001.jpg --subject person:Anna_Exempel
 search --within /home/anna/staging/files --<span class="hljs-built_in">sort</span> <span class="hljs-keyword">time</span>
 search --within /home/anna/staging/files --undated --facets
 search --within /home/anna/staging/files --missing duplicate.deferred

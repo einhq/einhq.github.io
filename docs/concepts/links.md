@@ -78,21 +78,21 @@ together:
 
 - Removing a relation with `unrelate`, or with the Archive's pages and `person-remove`, removes both halves.
 - When one side is deleted for good, the `relations-guard` service removes the other half.
-- With the Archive, when a person is moved, or merged into another with `person-merge`, the pairs follow.
+- With the Archive, when a person is moved, given another address with `person-rename`, or merged into another with `person-merge`, the pairs follow.
 
 You can make a pair of your own between any two nodes with `relate`. It puts the links in a
 `relations/` folder of each node, named `<label>-<name of the other>`:
 
 ```bash
 # in EiN's terminal
-relate /archive/people/peggy-wrenfield /archive/people/helen-okafor godmother --reverse goddaughter
+relate /archive/people/Peggy_Wrenfield /archive/people/Helen_Okafor godmother --reverse goddaughter
 ```
 
 ```text
-Created bidirectional relation: /archive/people/peggy-wrenfield <-godmother/goddaughter-> /archive/people/helen-okafor
+Created bidirectional relation: /archive/people/Peggy_Wrenfield <-godmother/goddaughter-> /archive/people/Helen_Okafor
 ```
 
-`unrelate /archive/people/peggy-wrenfield/relations/godmother-helen-okafor` removes both halves
+`unrelate /archive/people/Peggy_Wrenfield/relations/godmother-Helen_Okafor` removes both halves
 again. `relate` refuses a pair that is already there with `relate: relation already exists:`
 and the path.
 

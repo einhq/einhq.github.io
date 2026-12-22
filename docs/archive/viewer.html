@@ -670,7 +670,7 @@ you may only see to an album, select it in a grid and use <strong>Add to album</
 <tr>
 <td><strong>Restore…</strong></td>
 <td>Readers who may change the file, on JPEG, PNG, TIFF, WebP and BMP photos</td>
-<td>Makes a restored copy beside the photo: faded colours back, dust and scratches filled, blur taken out, grain lessened. See <a href="#restore-a-faded-or-damaged-photo">Restore a faded or damaged photo</a>; to restore many at once, <a href="#restore-many-photos-at-once">Restore many photos at once</a>.</td>
+<td>Makes a restored copy beside the photo: faded colours back, dust and scratches filled, blur taken out, grain lessened, a black-and-white one coloured. See <a href="#restore-a-faded-or-damaged-photo">Restore a faded or damaged photo</a>; to restore many at once, <a href="#restore-many-photos-at-once">Restore many photos at once</a>.</td>
 </tr>
 <tr>
 <td><strong>Remove a blemish…</strong></td>
@@ -842,6 +842,10 @@ moving as it was taken. It brings back detail the blur softened: shake is mended
 slightly soft photo a little, and detail lost in a photo far out of focus does not come back.</li>
 <li><strong>Grain and noise</strong> smooths film grain and the scanner&#39;s noise, by as much as the slider says.
 Grain is part of a photograph: at half strength about half of it is left.</li>
+<li><strong>Colour a black-and-white photo</strong> gives it colours. A model guesses them from what the photo
+shows, so they are likely ones, not the ones that were there: a dress it makes blue may have been
+green. Nothing is redrawn: the light and detail of the photo, its faces too, stay its own.
+A print toned brown is coloured the same way.</li>
 </ul>
 </li>
 <li>Choose <strong>Restore</strong>. The dialog waits while the media service works: seconds for a small photo, a
@@ -860,7 +864,7 @@ pixel or two across, zoom in: the wheel, two fingers or the buttons in the corne
 drag with the right mouse button or two fingers moves the picture. Zoomed in, the part in view
 sharpens to the photo&#39;s own resolution a moment after it holds still, and the marks are shown
 exactly as they are kept.</li>
-<li>Choose <strong>Fill again</strong>. A new copy is made with the same colours, fill and grain, filling exactly
+<li>Choose <strong>Fill again</strong>. A new copy is made with the same steps and fill, filling exactly
 what is marked now, and it takes the place of the copy you corrected. <strong>Back</strong> returns to the
 comparison without filling.</li>
 </ol>
@@ -875,7 +879,7 @@ back.</li>
 <p>A copy carries the photo&#39;s metadata: when and where it was taken, the camera, its description and
 colour profile, and which way up it is shown. It also says it was restored: its XMP history names
 each step, with the program that made it and when, and its IPTC digital source type says
-<em>composite with trained algorithmic media</em> when the careful fill painted it, and <em>algorithmically
+<em>composite with trained algorithmic media</em> when the careful fill painted it or a model coloured it, and <em>algorithmically
 enhanced</em> otherwise.</p>
 <p>In the details panel, <strong>Versions</strong> lists each restored copy with what was done to it, and
 <strong>Compare</strong> opens the comparison again.</p>

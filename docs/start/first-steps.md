@@ -189,8 +189,8 @@ it, anyone else can't see it." Some common choices:
 Each row is saved on its own with **Save change**. A change applies to what is created afterwards;
 albums that exist keep their sharing, which you change with **Access**, as
 [Access](../guide/access.md) shows. Each person can
-also narrow what they create, under **Profile → Preferences → How widely what you create is
-shared**.
+also narrow what they create, under **Profile → Preferences → Who has access to what you
+create**.
 
 **Sign-in.** A browser stays signed in for **1 day** after its last visit
 (**Browser sign-in**), and a session unused for **12 hours** ends (**Idle session**). Lengthen both

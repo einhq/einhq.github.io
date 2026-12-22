@@ -15,15 +15,16 @@ EiN publishes two ports, and more with the Devices module's sidecar, on every ad
 
 These are the ports `setup.sh` picks; `MQTT_PORT` and `STREAMS_PORT` in `.env` are the sidecar's, which it listens on itself, on the machine's own network. When another program on the machine already listens on one, it takes the next free port instead, writes it to `.env` and says so ("Port 8080 is taken on this machine: EiN uses 8081 instead").
 
-Nothing else is reachable from outside. The database, and the media service and the language model when they are installed, answer only EiN, on the containers' own network: no port of theirs is published on the machine's network, unless `.env` sets `EIN_EMS_BIND` for callers of the media service on other machines ([Callers on other machines](../ems/index.md#callers-on-other-machines)).
+Nothing else is reachable from outside. The database, and the media service, the language model and the address lookup server when they are installed, answer only EiN, on the containers' own network: no port of theirs is published on the machine's network, unless `.env` sets `EIN_EMS_BIND` for callers of the media service on other machines ([Callers on other machines](../ems/index.md#callers-on-other-machines)), or `EIN_NOMINATIM_BIND` for an EiN on another machine that asks the address lookup server, at port 18280. That one answers anyone who reaches it, over plain HTTP, so set it only on a network you trust.
 
 Under rootless podman, EiN does not sit on that network: there a published port would reach EiN from the network's own address, and EiN would see every visitor as that one address. EiN gets a network of its own, which keeps each visitor's address, and reaches the others on the machine's loopback address, where they are published for it alone:
 
-| Line           | Default | What answers on `127.0.0.1` |
-| -------------- | ------- | --------------------------- |
-| `EIN_DB_PORT`  | `15432` | the database                |
-| `EIN_EMS_PORT` | `18181` | the media service           |
-| `EIN_LLM_PORT` | `18190` | the language model          |
+| Line                 | Default | What answers on `127.0.0.1` |
+| -------------------- | ------- | --------------------------- |
+| `EIN_DB_PORT`        | `15432` | the database                |
+| `EIN_EMS_PORT`       | `18181` | the media service           |
+| `EIN_LLM_PORT`       | `18190` | the language model          |
+| `EIN_NOMINATIM_PORT` | `18280` | the address lookup server   |
 
 `setup.sh` moves one to the next free port when another program has it, and writes it to `.env`, as with EiN's own ports. Under Docker and rootful podman these lines do nothing. EiN reaches the sidecar at the machine's loopback too, on its own ports, and under Docker and rootful podman at the machine's address on the containers' network, which is why the sidecar needs `EIN_BIND` to be `0.0.0.0` there.
 

@@ -122,7 +122,7 @@ Asked "Add to Ruby Wrenfield's timeline that she graduated in December 2021", th
 set -e
 
 # Add an event (blob) to a person, album, location or camera
-person-add-event --date=2021-12 --body='Graduated' /archive/people/ruby-wrenfield
+person-add-event --date=2021-12 --body='Graduated' /archive/people/Ruby_Wrenfield
 ```
 
 A command that can say what it would do without doing it, such as `automation-new --dry-run`, is tried that way before the card is shown. If the try fails, the assistant is told why and corrects the command, so a card does not offer a change that would be refused.

@@ -140,8 +140,8 @@ The Web UI merges only unidentified people. To fold one named person into anothe
 
 ```bash
 # in EiN's terminal
-person-merge --dry-run /archive/people/ruby-wrenfeld /archive/people/ruby-wrenfield
-person-merge /archive/people/ruby-wrenfeld /archive/people/ruby-wrenfield
+person-merge --dry-run /archive/people/Ruby_Wrenfeld /archive/people/Ruby_Wrenfield
+person-merge /archive/people/Ruby_Wrenfeld /archive/people/Ruby_Wrenfield
 ```
 
 The last path is the person who stays. Faces in photos taken before that person was born stay on the other, which is then kept; `--before-birth` moves them too. `person-check /archive/people` lists the faces already on someone in a photo taken before their birth. See [`person-merge`](commands.md#person-merge) in the command reference.
@@ -179,7 +179,7 @@ Someone who is in no picture yet, a great-grandparent for the family tree for ex
 2. In **Create Person**, fill in **Name** (required), and if you like **Full name** and **Gender** (**Female**, **Male**, **Other** or **Unknown**).
 3. Press **Create**. The new person's page opens.
 
-Look on the People page first, so that you do not add someone who is already there: the dialog does not look for someone of the same name. The address of the new page is made from the name, and if a person already has that address the dialog shows an error instead; give the new person a name that tells the two apart.
+Look on the People page first, so that you do not add someone who is already there: the dialog does not look for someone of the same name. The [address](#a-persons-address) of the new page is made from the name, and if a person already has that address the dialog shows an error instead; give the new person a name that tells the two apart.
 
 Later faces only join a person through faces that already belong to them, so a person made by hand gets pictures once you give them a face: add an unidentified person to them by typing their name, or move faces to them with **Move to…**, **Someone I know**, or by typing their name for a face in the viewer.
 
@@ -187,7 +187,7 @@ Later faces only join a person through faces that already belong to them, so a p
 
 Click a person on the People page, a name in the viewer, or a person in search results.
 
-![Peggy Wrenfield's page: her cover picture, the names "Peggy Wrenfield" and "Margaret Wrenfield", "1934 – 2021 · died aged 86" and "7 photos · 1956–2019", Share and Edit buttons, the tabs Timeline, Info, Media, Faces, Heard in, Family and Homes, and the Timeline tab listing her death, moves, an album and a partnership by year](../../assets/shots/person.webp "The header places a person in time; the tabs hold everything else.")
+![Peggy Wrenfield's page: her cover picture, the names "Peggy Wrenfield" and "Margaret Wrenfield", "1934 – 2021 · died aged 86" and "37 photos · 1956–2020", Access and Edit buttons, the tabs Timeline, Info, Media, Faces, Heard in, Family and Homes, and the Timeline tab listing her death, a move and albums by year](../../assets/shots/person.webp "The header places a person in time; the tabs hold everything else.")
 
 The header shows:
 
@@ -222,7 +222,7 @@ On a phone, the tabs show only their icons, except the one that is open, and the
 
 The **Faces** tab shows every face assigned to the person, as crops in a grid, newest first under a heading for each month. Click a crop to open the photo it came from in the viewer; the arrows step through the photos in the order of the grid. With more than a hundred or so faces from different months, a time slider stands at the side, as on the **Media** tab: drag it to go straight to another month or year. While there are more faces than are loaded, a note says "N of M loaded", and more load as you scroll up or down. Selecting covers the faces loaded, and going to a date that is not loaded starts the list again there.
 
-![Helen Okafor's Faces tab: a grid of crops of her face from childhood to old age, under her header and the tabs](../../assets/shots/faces.webp "A wrong face stands out among the right ones; select it and say who it really is.")
+![Helen Okafor's Faces tab: crops of her face in rows by month, November 2026, December 2025 and June 2023, under her header with Access and Edit and the tabs](../../assets/shots/faces.webp "A wrong face stands out among the right ones; select it and say who it really is.")
 
 Select faces as you select pictures in an album: hover a crop and tick its box, <kbd>Shift</kbd>+click for a range, or long-press on a phone. The selection bar then offers:
 
@@ -315,6 +315,30 @@ An age worked out from a date **About** a year is shown with a `~`; a birth or d
 **Before** or **After** a year gives no age at all. Typing a new date in **Edit person** keeps the
 choice beside it; in the terminal, `person-update --born` alone makes the date exact, and
 `--born-qualifier about` (or `before`, `after`) qualifies it.
+
+### A person's address
+
+A person's page, and their folder under `/archive/people`, are named after them: the words of the name
+with a capital each and `_` between them, a double name keeping its hyphen, and accented letters
+written without the accent. Helen Okafor is `Helen_Okafor`, and Åsa Öberg-Lind would be `Asa_Oberg-Lind`.
+EiN adds a number, such as `Helen_Okafor-2`, when it names a second person of the same name itself, as
+when you name a face or bring in a GEDCOM file.
+
+Changing the **Name** in **Edit person** keeps the address, so links to the page go on working. To give a
+person the address of the name they have now, or one you choose with `--slug`, use `person-rename` in the
+[terminal](../shell/terminal.md):
+
+```bash
+# in EiN's terminal
+person-rename --dry-run /archive/people/Helen_Okafor --slug Helen_Cole
+person-rename /archive/people/Helen_Okafor --slug Helen_Cole
+```
+
+Everything that refers to the person follows in the same step: the photos they are in or took, their
+relatives, homes, cameras and account. `--dry-run` shows how many links that is without changing anything,
+and `--verbose` lists them. `person-rename --all` does it for everyone whose address is not written as above, such as people added when EiN
+wrote addresses in lower case. A bookmark to the old address stops working. See
+[`person-rename`](commands.md#person-rename) in the command reference.
 
 ## Cover pictures
 

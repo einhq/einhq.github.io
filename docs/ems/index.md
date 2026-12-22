@@ -67,7 +67,7 @@ The media service's own code is under the MIT licence, as [The licence](../devel
 also downloads and carries models and tools made by others, each under its own licence. None of
 their own licences forbids commercial use, and two state no licence for their weights
 ([Using EiN commercially](#using-ein-commercially)). This is what the image carries, all of it used
-by the Archive; LaMa, the scratch detector, SCUNet and Restormer run when someone restores a photo
+by the Archive; LaMa, the scratch detector, SCUNet, Restormer and DDColor run when someone restores a photo
 ([Restore a faded or damaged photo](../archive/viewer.md#restore-a-faded-or-damaged-photo)), and
 the scratch detector also when a scan arrives, to tell how dusty and scratched it is
 ([Find the scans worth restoring](../archive/viewer.md#find-the-scans-worth-restoring)):
@@ -94,6 +94,7 @@ the scratch detector also when a scan arrives, to tell how dusty and scratched i
 | Dust and scratches in scanned photos                    | The scratch detector of Microsoft's [Bringing Old Photos Back to Life](https://github.com/microsoft/Bringing-Old-Photos-Back-to-Life), its v1.0 release                                                                            | [MIT][mit] / [MIT][mit]                                                                                        |                                                         |
 | Less noise in scanned photos                            | [SCUNet](https://github.com/cszn/SCUNet), its weights `scunet_color_15`, `_25` and `_real_psnr` from [KAIR's v1.0 release](https://github.com/cszn/KAIR/releases/tag/v1.0)                                                         | [Apache-2.0][apache] / [Apache-2.0][apache]                                                                    |                                                         |
 | Sharper scanned photos, out of focus or shaken          | [Restormer](https://github.com/swz30/Restormer), its weights `single_image_defocus_deblurring` and `motion_deblurring` from its [v1.0 release](https://github.com/swz30/Restormer/releases/tag/v1.0)                               | [MIT][mit] / [MIT][mit]                                                                                        | Trained on DPDD, whose licence is not stated, and GoPro |
+| Colours for black-and-white photos                      | [DDColor](https://github.com/piddnad/DDColor), its weights [`ddcolor_modelscope`](https://huggingface.co/piddnad/ddcolor_modelscope)                                                                                               | [Apache-2.0][apache] / [Apache-2.0][apache]                                                                    | Trained on ImageNet's pictures                          |
 | Shot boundaries: chapters in a video                    | [TransNetV2](https://github.com/soCzech/TransNetV2), its weights [converted to PyTorch](https://huggingface.co/Sn4kehead/TransNetV2)                                                                                               | [MIT][mit] / [Apache-2.0][apache]                                                                              | The authors' own weights are in their MIT repository    |
 | Video and audio: renditions, stills, waveforms          | [FFmpeg](https://github.com/BtbN/FFmpeg-Builds#package-list) 9.0, BtbN's `lgpl` build                                                                                                                                              | [LGPL-3.0][lgpl-3.0], as built                                                                                 |                                                         |
 | Pictures: turning, sizes, AVIF                          | [ImageMagick](https://imagemagick.org/) with [libheif](https://github.com/strukturag/libheif) and [aom](https://aomedia.googlesource.com/aom)                                                                                      | [ImageMagick License][imagemagick]; [LGPL-3.0][lgpl-3.0]; [BSD-2-Clause][bsd-2]                                |                                                         |
@@ -162,6 +163,10 @@ An installation used commercially checks those two with their makers.
 Restormer, which sharpens a scanned photo out of focus or shaken when someone asks for it, and its
 weights are under MIT. Its weights for photos out of focus were trained on DPDD, a dataset of
 photographs whose licence is stated nowhere; those for a shaken camera on GoPro, under CC BY 4.0.
+
+DDColor, which colours a black-and-white photo when someone asks for it, and its weights are under
+Apache-2.0. The weights were trained on ImageNet, a collection of other people's pictures that its
+keepers hand out for non-commercial research and education.
 
 The licences in the table set conditions on passing a model or tool on: CC BY 4.0 a credit to its
 maker and a link to the licence, Apache-2.0 a copy of the licence and MIT its

@@ -62,7 +62,8 @@ refused with `403 Forbidden`, while renaming, moving and deleting it work. Which
 up to your administrator, in `/etc/frozen-uploads`.
 
 A file whose sending breaks off part-way, as when the phone loses its connection, is not kept: the
-program sends it again from the start next time.
+program sends it again from the start next time. When it was sent over a file already there, a
+document you were saving again, that file stays as it was until the new one has arrived whole.
 
 ## Signing in
 

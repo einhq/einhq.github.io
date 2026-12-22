@@ -291,9 +291,9 @@
 <div class="code" data-lang="bash"><pre tabindex="0"><code>file-crop /archive/scans/1952/portrait.tif --box 0.4,0.3,0.1,0.1 --width 1200 -o /tmp/eye.jpg</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: The file written, its size, and the size of the picture as shown (frame)</p>
 <h3 id="file-restore"><code>file-restore</code><a class="anchor" href="#file-restore" aria-label="Link to this section"></a></h3>
-<p>Restore a photo into a new version beside it: faded colours back, dust and scratches filled, blur taken out, grain lessened.</p>
+<p>Restore a photo into a new version beside it: faded colours back, dust and scratches filled, blur taken out, grain lessened, a black-and-white one coloured.</p>
 <p><small>changes things</small></p>
-<div class="code"><pre tabindex="0"><code>file-restore [--unfade] [--dust] [--dark] [--fill=&lt;string&gt;] [--mask=&lt;path&gt;] [--blur=&lt;string&gt;] [--grain=&lt;string&gt;] [--queue] [--requested] [-v] &lt;file&gt;</code></pre></div>
+<div class="code"><pre tabindex="0"><code>file-restore [--unfade] [--dust] [--dark] [--fill=&lt;string&gt;] [--mask=&lt;path&gt;] [--blur=&lt;string&gt;] [--grain=&lt;string&gt;] [--colorize] [--queue] [--requested] [-v] &lt;file&gt;</code></pre></div>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -343,6 +343,10 @@
 <td>Lessen grain and noise, at this strength (above 0, at most 1; 0.5 keeps about half the grain)</td>
 </tr>
 <tr>
+<td><code>--colorize</code></td>
+<td>Give a black-and-white picture colours a model guesses: likely ones, not the real ones; the picture&#39;s own light and detail are kept</td>
+</tr>
+<tr>
 <td><code>--queue</code></td>
 <td>Restore the pictures named in the media pool, nobody waiting: each gets its steps as restoreRequest, and a version when its turn comes.</td>
 </tr>
@@ -360,6 +364,7 @@
 file-restore /archive/scans/1952/portrait.tif --dust --dark --fill lama --grain 0.5
 file-restore /archive/scans/1974/print-07.jpg --unfade --mask /archive/scans/1974/print-07-mask.png
 file-restore /archive/scans/1968/party.jpg --blur motion
+file-restore /archive/scans/1938/wedding.jpg --dust --colorize
 file-restore --queue --unfade --dust /archive/scans/1974/*.jpg</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: The version written, with the steps that made it and, with --dust or --mask, its mask and marks; with --queue the pictures queued and those refused, and why.</p>
 <h3 id="file-set-text"><code>file-set-text</code><a class="anchor" href="#file-set-text" aria-label="Link to this section"></a></h3>

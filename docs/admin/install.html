@@ -288,6 +288,14 @@ Install? [Y/n]</code></pre></div>
 <td>Takes the sidecar out again. Sets <code>EIN_DEVICES=0</code>. What it kept stays in the data folder.</td>
 </tr>
 <tr>
+<td><code>--nominatim &lt;region&gt;</code></td>
+<td>Adds an address lookup server, OpenStreetMap&#39;s Nominatim, with the map of one region of <a href="https://download.geofabrik.de">download.geofabrik.de</a>, such as <code>europe/sweden</code>, which EiN asks for its pictures&#39; street addresses before the public one. Given again with another region, it imports that one. Sets <code>EIN_NOMINATIM=1</code> and <code>EIN_NOMINATIM_REGION</code>. See <a href="../archive/places.html#look-addresses-up-on-a-server-of-your-own">Look addresses up on a server of your own</a>.</td>
+</tr>
+<tr>
+<td><code>--no-nominatim</code></td>
+<td>Takes the address lookup server out again. Sets <code>EIN_NOMINATIM=0</code>. Its map stays in the data folder.</td>
+</tr>
+<tr>
 <td><code>--supervisor</code></td>
 <td>Adds the <a href="supervisor.html">supervisor</a>, which installs the services and updates them when you ask in EiN, with their modules and each night. A new install from GitHub has it already. Sets <code>EIN_SUPERVISOR=1</code>.</td>
 </tr>
@@ -325,7 +333,7 @@ Install? [Y/n]</code></pre></div>
 </tr>
 <tr>
 <td><code>--only &lt;service&gt;</code></td>
-<td>Updates one service, <code>core</code>, <code>ems</code>, <code>db</code>, <code>llm</code>, <code>devices</code> or <code>supervisor</code>, or several separated by commas, such as <code>core,db</code>, one after another: downloads its newest image, or builds it from another source, and restarts it alone, leaving the others running (<code>db</code> restarts EiN with it). A service whose new image does not come up is put back on the image it ran, and <code>setup.sh</code> fails, saying so. It updates an installation, so it needs <code>.env</code>, and takes no other option.</td>
+<td>Updates one service, <code>core</code>, <code>ems</code>, <code>db</code>, <code>llm</code>, <code>devices</code>, <code>nominatim</code> or <code>supervisor</code>, or several separated by commas, such as <code>core,db</code>, one after another: downloads its newest image, or builds it from another source, and restarts it alone, leaving the others running (<code>db</code> restarts EiN with it). A service whose new image does not come up is put back on the image it ran, and <code>setup.sh</code> fails, saying so. It updates an installation, so it needs <code>.env</code>, and takes no other option.</td>
 </tr>
 <tr>
 <td><code>--core-version &lt;x.y.z&gt;</code></td>
@@ -700,6 +708,13 @@ podman compose down
 <td>with <code>--devices</code></td>
 </tr>
 <tr>
+<td><code>nominatim</code></td>
+<td>mediagis/nominatim, downloaded ready-made from Docker Hub</td>
+<td><code>nominatim:8080</code>, on the compose network only</td>
+<td><code>NOMINATIM_MEMORY</code>, <code>4g</code></td>
+<td>with <code>--nominatim</code></td>
+</tr>
+<tr>
 <td><code>supervisor</code></td>
 <td><code>ghcr.io/einhq/supervisor</code>, with the installation from GitHub only</td>
 <td><code>supervisor:8199</code>, on the compose network, for EiN alone</td>
@@ -741,6 +756,11 @@ podman compose down
 <tr>
 <td><code>compose.devices.yaml</code></td>
 <td>the Devices module&#39;s sidecar</td>
+<td>ein/deploy</td>
+</tr>
+<tr>
+<td><code>compose.nominatim.yaml</code></td>
+<td>the address lookup server</td>
 <td>ein/deploy</td>
 </tr>
 <tr>
@@ -805,6 +825,11 @@ podman compose down
 <td><code>mqtt</code></td>
 <td><code>/data/mqtt</code> in the sidecar</td>
 <td>with <code>--devices</code>, the broker&#39;s two accounts, hashed, and what the devices announced</td>
+</tr>
+<tr>
+<td><code>nominatim</code></td>
+<td><code>/var/lib/postgresql/16/main</code> in the address lookup server, a folder a region</td>
+<td>with <code>--nominatim</code>, the region&#39;s map, imported at its first start; <code>EIN_NOMINATIM_DIR</code> puts it in another folder</td>
 </tr>
 <tr>
 <td><code>modules</code></td>
@@ -878,6 +903,10 @@ podman compose down
 <tr>
 <td><code>EIN_DEVICES</code>, <code>MQTT_PORT</code>, <code>STREAMS_PORT</code></td>
 <td><code>1</code> when the Devices module&#39;s sidecar is installed, which <code>--devices</code> and <code>--no-devices</code> set, and its ports: the broker&#39;s, 1883, which the devices reach, and the restreamer&#39;s API (1984); <code>setup.sh</code> moves one to the next free port when something else uses it</td>
+</tr>
+<tr>
+<td><code>EIN_NOMINATIM</code>, <code>EIN_NOMINATIM_REGION</code>, <code>EIN_NOMINATIM_DIR</code>, <code>NOMINATIM_MEMORY</code></td>
+<td><code>1</code> when the address lookup server is installed and the region it has, which <code>--nominatim</code> and <code>--no-nominatim</code> set; its folder, <code>nominatim</code> in the data folder when empty; and its memory limit, <code>4g</code></td>
 </tr>
 <tr>
 <td><code>MQTT_EIN_PASSWORD</code>, <code>MQTT_DEVICE_PASSWORD</code>, <code>STREAMS_PASSWORD</code></td>
@@ -991,6 +1020,10 @@ podman compose down
 <tr>
 <td>Add or remove the Devices module&#39;s sidecar</td>
 <td><code>~/ein/setup.sh --devices</code> or <code>--no-devices</code>; see <a href="../devices/index.html#install-it">Devices</a>.</td>
+</tr>
+<tr>
+<td>Add or remove the address lookup server</td>
+<td><code>~/ein/setup.sh --nominatim &lt;region&gt;</code> or <code>--no-nominatim</code>; see <a href="../archive/places.html#look-addresses-up-on-a-server-of-your-own">Look addresses up on a server of your own</a>.</td>
 </tr>
 <tr>
 <td>Add a module EiN installs at its start</td>

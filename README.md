@@ -170,6 +170,11 @@ make capture URL=… ONLY=lightbox,family                           # some of th
 make images                                                       # build/ into assets/, as WebP, and the thumbnails
 ```
 
+The demo archive alone is not all the shots show: they also need the assistant, todo, recipes and
+dashboard modules, a shared todo list Shopping and a dashboard Kitchen with its cards. The public demo
+(demo.einhq.eu) has none of these, so take those shots from an instance of your own, such as a copy
+of the demo with them added.
+
 The instance must be fully processed for every shot to show what the page says. `search` and
 `postcard` need its media service answering, `chat` needs the assistant's language model, and
 `dashboard` says Healthy only once nothing waits. Look at each shot before committing it.

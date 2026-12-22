@@ -204,9 +204,10 @@ the content is refused.
 
 **Photos you copy in are frozen.** A picture, video or recording is
 [frozen](../concepts/files.md#frozen-files) once the whole of it has arrived, as an upload in the
-browser is, so writing over it is refused with `Permission denied`; renaming, moving and deleting it
-work. A copy that stopped part-way is not frozen and can be sent again. Which types are frozen is up
-to your administrator, in `/etc/frozen-uploads`.
+browser is, so writing over it, or renaming another file to its name, is refused with
+`Permission denied`; renaming, moving and deleting it work. A copy that stopped part-way is not
+frozen and can be sent again. Which types are frozen is up to your administrator, in
+`/etc/frozen-uploads`.
 
 **Links.** Softlinks, such as your favourites, or with the Archive an album's cover, a picture added
 to an album and a person tagged in a photo, appear as symbolic links, and following one takes you to
@@ -230,7 +231,7 @@ sshfs -p 2222 -o transform_symlinks helen@ein.local:/ ~/ein
 ```
 
 `-o transform_symlinks` matters: a link's target is a path in EiN, such as
-`/archive/people/peggy-wrenfield`, and the option makes it point inside the mount rather than to the
+`/archive/people/Peggy_Wrenfield`, and the option makes it point inside the mount rather than to the
 same path on your computer. `fusermount -u ~/ein` (on macOS `umount ~/ein`) unmounts it.
 
 With the [Album folders](../album-folders/index.md) module, the albums are also folders of real files on the machine EiN runs on, which a shared folder can offer without SSH.

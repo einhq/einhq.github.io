@@ -196,7 +196,7 @@ counting stopped at its limit), and the camera's labels. For those who may chang
 corner has **Access** and **Edit**, and the ⋮ menu has **Add event** and **Move to trash**. On a
 phone they are all under ⋮.
 
-![The camera page of Ruby's iPhone: Ruby Wrenfield and "75 files · 2025–2026" under the name, Access and Edit at the top right, and the tabs Info and Media; on the Info tab its timeline with the albums Christmas in Wellington and Ruby's Wellington on the left, and on the right Camera with Apple, iPhone 15 and Pacific/Auckland above Link existing media, Owners with Ruby Wrenfield, dates unknown, and Device with Ruby's iPhone](../../assets/shots/camera.webp "A phone's camera: who owns it, the albums it took pictures for, and the phone it is part of.")
+![The camera page of Ruby's iPhone: Ruby Wrenfield and "86 files · 2025–2026" under the name, Access and Edit at the top right, and the tabs Info and Media; on the Info tab its timeline with the albums Winter in Kelburn, Christmas in Wellington and Ruby's Wellington on the left, and on the right Camera with Apple, iPhone 15 and Pacific/Auckland above Link existing media, Owners with Ruby Wrenfield, dates unknown, and Device with Ruby's iPhone](../../assets/shots/camera.webp "A phone's camera: who owns it, the albums it took pictures for, and the phone it is part of.")
 
 | Tab       | What it shows                                                                                                                                                                                         |
 | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -477,7 +477,7 @@ Registering Jon's camera and making him its owner:
 ```bash
 # in EiN's terminal
 camera-create --name "Jon's X-Pro1" --make FUJIFILM --model X-Pro1 --timezone Pacific/Auckland
-camera-set-owner /archive/cameras/Jons_X-Pro1 /archive/people/jon-wrenfield --from 2014
+camera-set-owner /archive/cameras/Jons_X-Pro1 /archive/people/Jon_Wrenfield --from 2014
 ```
 
 `camera-create` prints the camera's folder, `/archive/cameras/Jons_X-Pro1`, and how many files it

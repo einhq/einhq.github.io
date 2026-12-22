@@ -69,11 +69,11 @@ by EiN itself.
 
 There is no button to link an account to a person. An administrator makes the link in the terminal
 with `user set-person`, giving the account and the person. For the account `helen` and the person
-whose page is at `/people/helen-okafor`:
+whose page is at `/people/Helen_Okafor`:
 
 ```bash
 # in EiN's terminal, as the administrator
-user set-person helen /archive/people/helen-okafor
+user set-person helen /archive/people/Helen_Okafor
 ```
 
 Helen sees her picture and **Me** the next time her page loads. Running it again with another
@@ -91,7 +91,7 @@ Choose your picture, then **Profile**, then the **Preferences** tab. It says: "T
 alone. They are stored in your home directory and follow you to the terminal as well." Your
 preferences belong to your account, so they follow you to every browser and device you sign in on.
 
-![The Preferences tab of the profile: the text saying they apply to you alone, the Find a setting box, the Overrides only button, the categories Appearance, Automation, Language, Playback, Sharing and Shell, and the Header entrance setting set to drawn with the Default badge](../../assets/shots/preferences.webp "Preferences are grouped in categories; the badge under each says whether the value is the default or your own.")
+![The Preferences tab of the profile: the text saying they apply to you alone, the Find a setting box, the Overrides only button, the categories Access, Appearance, Language, Maps, Playback and Shell, and under Access the setting Who has access to what you create, set to default with the Default badge](../../assets/shots/preferences.webp "Preferences are grouped in categories; the badge under each says whether the value is the default or your own.")
 
 The tab is laid out like the administrator's settings page:
 
@@ -119,20 +119,20 @@ the default. If a save fails, the reason shows in a red box under the setting.
 
 ### The settings
 
-| Category   | Setting                                  | Default   | What it changes                                                                                                                                                                                                                                                                 |
-| ---------- | ---------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Appearance | **Header entrance**                      | `drawn`   | How the tiles of the coloured band at the top of a page arrive when the page opens; the choices are below. A device set to reduce motion never animates it.                                                                                                                     |
-| Appearance | **Header entrance time**                 | `450`     | How many milliseconds that entrance takes, from the first tile starting to the last one in place. `0` shows the header as it is, without an entrance.                                                                                                                           |
-| Appearance | **Header over a cover**                  | `split`   | How the tiles meet a page's cover photo, such as an album's or a person's: `split` gives the left of the header to the tiles, which dissolve into the photo along a slanted edge, the photo starting where they begin to fade; `lines` lays only their outlines over the photo. |
-| Language   | **Date and time format**                 | empty     | How dates and times are written for you; see below. Empty follows the administrator's **Date and time format**.                                                                                                                                                                 |
-| Maps       | **Where maps open**                      | empty     | Where a map opens for you when it has nothing of its own to show, such as the Map page; see below. Empty follows the administrator's **Where maps open**.                                                                                                                       |
-| Maps       | **Map style**                            | empty     | The style every map shows you when it names none of its own; the Map page sets it. Empty is the first style, **Map**.                                                                                                                                                           |
-| Maps       | **Map layers**                           | empty     | What the Map page draws for you; the Map page sets it. Empty is the layers that start on.                                                                                                                                                                                       |
-| Playback   | **Seconds per slide**                    | `3`       | How long each photo is shown in a slideshow.                                                                                                                                                                                                                                    |
-| Playback   | **Ken Burns effect**                     | **On**    | Slowly pan and zoom each photo during a slideshow.                                                                                                                                                                                                                              |
-| Access     | **How widely what you create is shared** | `default` | Where an album you create starts out; see below.                                                                                                                                                                                                                                |
-| Shell      | **Shell history length**                 | `1000`    | How many commands the terminal remembers between sessions, in `~/.bash_history`.                                                                                                                                                                                                |
-| Todo       | **Todo widget**                          | **Off**   | A button floating over every page, which you can drag anywhere, counting and listing the todos about what is on screen; see [The todo widget](../todo/index.md#the-todo-widget).                                                                                                |
+| Category   | Setting                               | Default   | What it changes                                                                                                                                                                                                                                                                 |
+| ---------- | ------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Appearance | **Header entrance**                   | `drawn`   | How the tiles of the coloured band at the top of a page arrive when the page opens; the choices are below. A device set to reduce motion never animates it.                                                                                                                     |
+| Appearance | **Header entrance time**              | `450`     | How many milliseconds that entrance takes, from the first tile starting to the last one in place. `0` shows the header as it is, without an entrance.                                                                                                                           |
+| Appearance | **Header over a cover**               | `split`   | How the tiles meet a page's cover photo, such as an album's or a person's: `split` gives the left of the header to the tiles, which dissolve into the photo along a slanted edge, the photo starting where they begin to fade; `lines` lays only their outlines over the photo. |
+| Language   | **Date and time format**              | empty     | How dates and times are written for you; see below. Empty follows the administrator's **Date and time format**.                                                                                                                                                                 |
+| Maps       | **Where maps open**                   | empty     | Where a map opens for you when it has nothing of its own to show, such as the Map page; see below. Empty follows the administrator's **Where maps open**.                                                                                                                       |
+| Maps       | **Map style**                         | empty     | The style every map shows you when it names none of its own; the Map page sets it. Empty is the first style, **Map**.                                                                                                                                                           |
+| Maps       | **Map layers**                        | empty     | What the Map page draws for you; the Map page sets it. Empty is the layers that start on.                                                                                                                                                                                       |
+| Playback   | **Seconds per slide**                 | `3`       | How long each photo is shown in a slideshow.                                                                                                                                                                                                                                    |
+| Playback   | **Ken Burns effect**                  | **On**    | Slowly pan and zoom each photo during a slideshow.                                                                                                                                                                                                                              |
+| Access     | **Who has access to what you create** | `default` | Where an album you create starts out; see below.                                                                                                                                                                                                                                |
+| Shell      | **Shell history length**              | `1000`    | How many commands the terminal remembers between sessions, in `~/.bash_history`.                                                                                                                                                                                                |
+| Todo       | **Todo widget**                       | **Off**   | A button floating over every page, which you can drag anywhere, counting and listing the todos about what is on screen; see [The todo widget](../todo/index.md#the-todo-widget).                                                                                                |
 
 EiN itself gives the settings under Access, Appearance, Language, Maps and Shell. The two under Playback come with
 the archive module, and only an EiN with the archive has them; the one under Todo comes with the
@@ -212,7 +212,7 @@ layers that start on. Their keys are `CFG_USER_MAP_STYLE` and `CFG_USER_MAP_LAYE
 export CFG_USER_MAP_STYLE='ui.dark-map'
 ```
 
-### How widely what you create is shared
+### Who has access to what you create
 
 This preference decides how an album you create starts out: one made with **Create → Album**, with
 **New album “…”** in **Add to an album**, or with **Create album** in staging. It does not change albums
@@ -233,13 +233,13 @@ administrator's default sharing lets everyone else view; otherwise you grant tha
 
 ### When a change takes effect
 
-| Setting                                  | Takes effect                                                                                                                            |
-| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Appearance and Playback                  | At once, in the browser tab where you saved it. Other open tabs, and your other devices, when their page loads again.                   |
-| **Date and time format**                 | In the browser tab where you saved it, on the next page you open. Other open tabs, and your other devices, when their page loads again. |
-| **Where maps open**                      | In the browser tab where you saved it, on the next map you open. Other open tabs, and your other devices, when their page loads again.  |
-| **How widely what you create is shared** | At once, for the next album you create.                                                                                                 |
-| **Shell history length**                 | In the next terminal you open.                                                                                                          |
+| Setting                               | Takes effect                                                                                                                            |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Appearance and Playback               | At once, in the browser tab where you saved it. Other open tabs, and your other devices, when their page loads again.                   |
+| **Date and time format**              | In the browser tab where you saved it, on the next page you open. Other open tabs, and your other devices, when their page loads again. |
+| **Where maps open**                   | In the browser tab where you saved it, on the next map you open. Other open tabs, and your other devices, when their page loads again.  |
+| **Who has access to what you create** | At once, for the next album you create.                                                                                                 |
+| **Shell history length**              | In the next terminal you open.                                                                                                          |
 
 ### Your preferences in the terminal
 

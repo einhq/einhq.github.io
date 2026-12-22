@@ -337,11 +337,12 @@ install went, with its last lines when it failed.</p>
 </div>
 <p>When nothing is to be installed or updated, the panel says &quot;Every published module is installed,
 and none has a newer release this EiN can run.&quot;</p>
-<p>A module written for a different core API says &quot;Needs core API ^0.6.0, which this EiN does not
-provide.&quot; (with its own range), and its button is greyed out. When only its newest release is
+<p>A module written for a different core API says so, as &quot;archive needs core API ^0.9.0, which this EiN
+does not provide: EiN is too old for it. Update EiN first.&quot;, or that EiN is too new for it, when the
+module waits for a newer release of its own; and its button is greyed out. When only its newest release is
 written for another core API and an older one runs here, the module is listed at that older
-release, with a note such as &quot;0.3.0 needs core API ^0.8.0, which this EiN does not provide; 0.2.4
-is the newest release it can run.&quot;, and <strong>Install</strong> installs 0.2.4. <strong>Refresh</strong> asks the sources
+release, with a note such as &quot;0.3.0 needs core API ^0.8.0, which this EiN does not provide:
+EiN is too old for it; 0.2.4 is the newest release it can run.&quot;, and <strong>Install</strong> installs 0.2.4. <strong>Refresh</strong> asks the sources
 again.</p>
 <p>In the terminal, <code>mod search</code> lists the same, and <code>mod install</code> installs:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
@@ -403,7 +404,7 @@ was pushed after the last one. A module that is missing and needed by the one yo
 its newest release that the module accepts: <code>archive</code> needing <code>ems ^0.1.0</code> gets <code>ems</code> 0.1.2 even
 when 0.2.0 is out, and the newest in that range this EiN can run. <code>mod search</code> lists each module
 at the release <code>mod install</code> would take, its version and the core API it needs, and names a newer
-release written for another core API: <code>archive 0.2.4 (0.3.0 needs core API ^0.8.0, this is 0.7.2)</code>.</p>
+release written for another core API: <code>archive 0.2.4 (0.3.0 needs core API ^0.8.0, this is 0.7.2: update EiN first)</code>.</p>
 <p>The install goes on when the terminal is closed or the connection drops; <code>mod install</code> only
 follows it, and stops following when you press <kbd>Ctrl</kbd>+<kbd>C</kbd>. <code>mod install --background archive</code> starts it and returns at once. <code>mod status</code> says how far the install running
 now has got, or what the last one came to, and <code>mod status --follow</code> follows it to its end:</p>
@@ -447,7 +448,8 @@ Fetching https://github.com/einhq/module-archive at v0.4.0 (8c2e41d07)...</code>
 <p>The release it takes can be older than the newest published: when the newest needs a newer EiN
 than this one, it takes the newest that runs here. When no release runs here, the module stays as
 it was, does not set up, and <code>setup.sh</code>&#39;s list ends with the reason, such as
-<code>mod install: archive: needs @ein/client ^0.7.0, this core provides 0.8.0</code>.</p>
+<code>mod install: archive: needs @ein/client ^0.7.0, this core provides 0.8.0: EiN is too new for it, and a newer release of archive is needed</code>. <a href="#what-an-update-of-ein-leaves-behind">What an update of EiN leaves behind</a>
+says it before the update.</p>
 <h2 id="see-what-can-be-updated">See what can be updated<a class="anchor" href="#see-what-can-be-updated" aria-label="Link to this section"></a></h2>
 <p>On <strong>Settings → Modules</strong>, the administrator&#39;s list starts with <strong>Overview</strong>: everything that can be
 updated in one place, and what needs a look. <strong>Check again</strong> asks once more; under the title it
@@ -474,7 +476,23 @@ says when the modules and the services were last checked.</p>
 </tbody></table>
 </div>
 <p>Update EiN and its services first: a module&#39;s newer release may need the newer EiN, and the
-overview offers it once EiN runs it.</p>
+overview offers it once EiN runs it. Until then it says so under <strong>Modules</strong>, as &quot;archive 0.5.0 needs
+core API ^0.9.0, which this EiN does not provide: EiN is too old for it. Update EiN first.&quot; A module
+whose newest build is only a prerelease is there too, as &quot;a newer build, not released&quot;, unless
+prereleases are installed.</p>
+<h3 id="what-an-update-of-ein-leaves-behind">What an update of EiN leaves behind<a class="anchor" href="#what-an-update-of-ein-leaves-behind" aria-label="Link to this section"></a></h3>
+<p>A new EiN can change the module API, and a module written for the old one then does not run on it.
+When EiN has a newer release, the overview and <strong>Services beside EiN</strong> say what it does to the
+installed modules before you update: that every one runs on it, or which do not, each with the
+release EiN replaces it with as it starts, or that it will not work, since no release of it
+runs on the new EiN yet. Wait with the update when that is a module you need.</p>
+<p><code>mod outdated</code> says the same in the terminal:</p>
+<div class="code"><pre tabindex="0"><code>EiN 0.3.8 → 0.4.0, core API 0.16.18 → 0.17.0
+  archive 0.4.0 needs core API ^0.16.6: EiN installs 0.5.0 (v0.5.0), which runs on it, as it starts
+  letters 0.2.0 needs core API ^0.16.0 and will not work: no release of it runs on it</code></pre></div>
+<p><code>mod outdated --core 0.3.9</code> checks the modules against that release of EiN instead, or against a
+branch or a commit. EiN&#39;s releases are read from the repository <code>core</code> of the first of the
+<a href="../reference/settings.html#cfg_module_sources">module sources</a> that has one.</p>
 <h2 id="update-a-module">Update a module<a class="anchor" href="#update-a-module" aria-label="Link to this section"></a></h2>
 <p>Updating EiN with <code>setup.sh</code> does not update its modules. Update them here instead.</p>
 <ul>
@@ -505,7 +523,9 @@ ems 0.1.2 → 0.1.3 (v0.1.3)</code></pre></div>
 update it to, the same way <strong>Update</strong> does, and lists those that would move on, with the version, or
 the commit when the version is the same, and the release or ref. Names after it list only those
 modules. When every one is current it says <code>Every module is up to date</code>; a module whose repository
-does not answer is named with why, and the others are still listed.</p>
+does not answer is named with why, and the others are still listed. A module this EiN cannot run, at
+the version installed or at its newest release, and a newer build that is not released, have a line
+each, such as <code>archive 0.5.0 cannot be installed: it needs core API ^0.9.0, and this core provides 0.8.0: EiN is too old for it</code>.</p>
 <p>An update installs what the new version needs and is missing. A module and the modules that depend
 on it ask each other for versions, such as <code>^0.1.0</code>, so a new version that one of them does not
 accept is updated together with the newer releases that accept it. <code>mod outdated</code> names them after
@@ -688,7 +708,9 @@ runs from there: the published modules mark it <strong>The deployment&#39;s</str
 <strong>Remove</strong> in its panel. <code>mod remove</code> takes away only its link, which the next start puts back. It
 is updated with the deployment.</p>
 <h2 id="when-a-module-does-not-work">When a module does not work<a class="anchor" href="#when-a-module-does-not-work" aria-label="Link to this section"></a></h2>
-<p>Open <strong>Settings → Modules</strong>: a module that does not work is at the top of the list with its badge.</p>
+<p>Open <strong>Settings → Modules</strong>: a module that does not work is at the top of the list with its badge.
+The <strong>Status</strong> page and <code>health</code> name one whose setup failed as <code>module archive</code>, a failed check, so
+the verdict is <strong>Needs a person</strong> until it is set up.</p>
 <p><strong>Setup failed.</strong> Its panel shows &quot;Its setup failed&quot; with each problem, as <code>mod list --long</code>
 does. The usual ones:</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
@@ -707,8 +729,12 @@ does. The usual ones:</p>
 <td>Update the module it needs.</td>
 </tr>
 <tr>
-<td><code>archive: needs @ein/client ^0.7.0, this core provides 0.6.0</code></td>
-<td>The module is written for another version of EiN, often after EiN was updated, and EiN&#39;s start found no release of it that fits. Update the module once one is published; until then it waits.</td>
+<td><code>archive: needs @ein/client ^0.7.0, this core provides 0.8.0: EiN is too new for it, …</code></td>
+<td>EiN was updated, and its start found no release of the module that fits. Update the module once one is published; until then it waits.</td>
+</tr>
+<tr>
+<td><code>archive: needs @ein/client ^0.9.0, this core provides 0.8.0: EiN is too old for it: update EiN first</code></td>
+<td>The module is written for a newer EiN. Update EiN.</td>
 </tr>
 </tbody></table>
 </div>
@@ -809,7 +835,7 @@ something are for administrators only.</p>
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/admin/modules.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#the-modules-there-are">The modules there are</a></li><li><a href="#see-what-is-installed">See what is installed</a></li><li><a href="#install-a-module">Install a module</a></li><li class="nested"><a href="#install-modules-with-the-installer">Install modules with the installer</a></li><li class="nested"><a href="#what-eins-start-does-with-installed-modules">What EiN's start does with installed modules</a></li><li><a href="#see-what-can-be-updated">See what can be updated</a></li><li><a href="#update-a-module">Update a module</a></li><li><a href="#see-what-changed">See what changed</a></li><li><a href="#services-a-module-needs">Services a module needs</a></li><li><a href="#keep-a-module-to-some-groups">Keep a module to some groups</a></li><li><a href="#remove-a-module">Remove a module</a></li><li><a href="#modules-from-other-places">Modules from other places</a></li><li><a href="#where-modules-are-kept">Where modules are kept</a></li><li class="nested"><a href="#modules-the-deployment-provides">Modules the deployment provides</a></li><li><a href="#when-a-module-does-not-work">When a module does not work</a></li><li><a href="#commands">Commands</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#the-modules-there-are">The modules there are</a></li><li><a href="#see-what-is-installed">See what is installed</a></li><li><a href="#install-a-module">Install a module</a></li><li class="nested"><a href="#install-modules-with-the-installer">Install modules with the installer</a></li><li class="nested"><a href="#what-eins-start-does-with-installed-modules">What EiN's start does with installed modules</a></li><li><a href="#see-what-can-be-updated">See what can be updated</a></li><li class="nested"><a href="#what-an-update-of-ein-leaves-behind">What an update of EiN leaves behind</a></li><li><a href="#update-a-module">Update a module</a></li><li><a href="#see-what-changed">See what changed</a></li><li><a href="#services-a-module-needs">Services a module needs</a></li><li><a href="#keep-a-module-to-some-groups">Keep a module to some groups</a></li><li><a href="#remove-a-module">Remove a module</a></li><li><a href="#modules-from-other-places">Modules from other places</a></li><li><a href="#where-modules-are-kept">Where modules are kept</a></li><li class="nested"><a href="#modules-the-deployment-provides">Modules the deployment provides</a></li><li><a href="#when-a-module-does-not-work">When a module does not work</a></li><li><a href="#commands">Commands</a></li></ul></aside>
     </div>
   </body>
 </html>

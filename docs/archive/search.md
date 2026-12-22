@@ -292,7 +292,9 @@ added a few minutes ago may not turn up by meaning yet. Your administrator's
 
 If your administrator chose a hosted provider for the language model, the words you type into a
 search box are sent to that provider to be read. A place in your words that is none of your
-locations is looked up on OpenStreetMap's address service, Nominatim, to find its area.
+locations is looked up on OpenStreetMap's address service, Nominatim, to find its area, also when
+EiN has [an address lookup server of its own](places.md#look-addresses-up-on-a-server-of-your-own),
+which knows one region.
 
 ### When the media service is not answering
 

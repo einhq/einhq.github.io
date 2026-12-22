@@ -103,10 +103,10 @@ or type one in. It is for anyone who uses EiN in a browser, and for administrato
 EiN from elsewhere.</p>
 <h2 id="how-an-address-is-made">How an address is made<a class="anchor" href="#how-an-address-is-made" aria-label="Link to this section"></a></h2>
 <p>An address is the place EiN is reached at, then a path, then sometimes a query:</p>
-<div class="code"><pre tabindex="0"><code>http://ein.local:8080/people/helen-okafor?tab=faces
+<div class="code"><pre tabindex="0"><code>http://ein.local:8080/people/Helen_Okafor?tab=faces
 └──── where EiN is ──┘└────── path ──────┘└─ query ─┘</code></pre></div>
 <ul>
-<li>The path says which page: <code>/people/helen-okafor</code> is Helen Okafor&#39;s page, one of the Archive&#39;s.</li>
+<li>The path says which page: <code>/people/Helen_Okafor</code> is Helen Okafor&#39;s page, one of the Archive&#39;s.</li>
 <li>The query, after <code>?</code>, says how the page looks: <code>tab=faces</code> opens it on <strong>Faces</strong>. Several
 parameters are joined with <code>&amp;</code>.</li>
 <li>A part that holds a path in the tree, such as an album&#39;s, is URL-encoded: <code>/</code> becomes <code>%2F</code> and a
@@ -319,7 +319,7 @@ reload; the Archive&#39;s <strong>Media</strong> page takes the same parameters.
 <tr>
 <td><code>subject</code></td>
 <td>A person, location or camera that must be in it, as <code>&lt;kind&gt;:&lt;name&gt;</code> or a path; repeat it for several, all of which must be there</td>
-<td><code>subject=person:helen-okafor</code></td>
+<td><code>subject=person:Helen_Okafor</code></td>
 </tr>
 <tr>
 <td><code>subject-name</code></td>
@@ -366,7 +366,7 @@ reload; the Archive&#39;s <strong>Media</strong> page takes the same parameters.
 <p>The kinds <code>person</code>, <code>location</code>, <code>album</code>, <code>camera</code> and <code>track</code>, and a <code>subject</code>, find something only
 with the Archive installed. With it, for example, every picture and video of Helen Okafor from the 1980s,
 newest first:</p>
-<div class="code"><pre tabindex="0"><code>/media?kind=photo,video&amp;subject=person:helen-okafor&amp;from=1980&amp;to=1989&amp;sort=-time</code></pre></div>
+<div class="code"><pre tabindex="0"><code>/media?kind=photo,video&amp;subject=person:Helen_Okafor&amp;from=1980&amp;to=1989&amp;sort=-time</code></pre></div>
 <p>Only one of <code>bbox</code>, <code>circle</code> and <code>poly</code> applies. <strong>Search</strong> with no parameters shows its landing
 page rather than searching for everything.</p>
 <h3 id="other-pages">Other pages<a class="anchor" href="#other-pages" aria-label="Link to this section"></a></h3>
@@ -607,6 +607,8 @@ shows the page or <strong>Nothing here</strong>. A visitor who is not signed in 
 gets <code>sign in first</code> from <code>/file/</code> and <code>/archive/</code>. A write to <code>/file/dev/</code> takes a body of at most 4 MB, 64 MB for a
 track&#39;s fixes, and <code>/archive</code> one of at most 2 MB; a larger one is answered <code>413</code>, and one that may
 not be written is refused before it is sent in full.</p>
+<p>A <code>PUT</code> replaces a file only once its whole body has arrived: one that breaks off leaves the file as
+it was, or no file when there was none.</p>
 <h3 id="uploads-in-pieces">Uploads in pieces<a class="anchor" href="#uploads-in-pieces" aria-label="Link to this section"></a></h3>
 <p><code>/upload/</code> takes a file in pieces, so a long video over a slow or patchy connection still arrives:
 when a piece breaks off, the sender asks how much arrived and goes on from there instead of starting
@@ -631,10 +633,9 @@ changes it. An upload no piece has reached for
 </ul>
 <h2 id="the-archives-pages">The Archive&#39;s pages<a class="anchor" href="#the-archives-pages" aria-label="Link to this section"></a></h2>
 <p>These addresses exist with the <a href="../archive/index.html">Archive</a> installed.</p>
-<p>Addresses with <code>&lt;name&gt;</code> take the name of the node in the tree. A person&#39;s or a place&#39;s is its name
-in lower case with hyphens: Helen Okafor is <code>/people/helen-okafor</code>. A camera&#39;s keeps its capitals and
-has <code>_</code> for spaces, such as <code>/cameras/Canon_EOS_5D_Mark_III</code>. Addresses with
-<code>&lt;path&gt;</code> take the node&#39;s whole path, URL-encoded.</p>
+<p>Addresses with <code>&lt;name&gt;</code> take the name of the node in the tree, which has <code>_</code> for spaces: Helen
+Okafor is <code>/people/Helen_Okafor</code> (<a href="../archive/people.html#a-persons-address">A person&#39;s address</a>), and a camera
+is <code>/cameras/Canon_EOS_5D_Mark_III</code>. Addresses with <code>&lt;path&gt;</code> take the node&#39;s whole path, URL-encoded.</p>
 <h3 id="browsing">Browsing<a class="anchor" href="#browsing" aria-label="Link to this section"></a></h3>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
@@ -677,7 +678,7 @@ has <code>_</code> for spaces, such as <code>/cameras/Canon_EOS_5D_Mark_III</cod
 </tr>
 <tr>
 <td><code>/people/&lt;name&gt;</code></td>
-<td>One person, for example <code>/people/peggy-wrenfield</code></td>
+<td>One person, for example <code>/people/Peggy_Wrenfield</code></td>
 </tr>
 <tr>
 <td><code>/people/unknown</code></td>

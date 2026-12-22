@@ -581,26 +581,62 @@ the cottage at Malpas from 1968 to 1975, and nothing else. Every address of the 
 The map pictures, the address lookups and the weather come from outside services. Your photos, videos and
 recordings are never sent to them.
 
-| What                                                 | From                                                                                                  | What is sent                                                                                                                                                               |
-| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The **Map** style, and the small maps on cards in it | OpenStreetMap's tile servers, `tile.openstreetmap.org`                                                | Your browser asks for the map squares of the area you look at                                                                                                              |
-| The **Sea marks** layer                              | OpenSeaMap, `tiles.openseamap.org`                                                                    | The same                                                                                                                                                                   |
-| The **Dark map** and **Satellite** styles            | Esri, `server.arcgisonline.com`                                                                       | The same                                                                                                                                                                   |
-| A location's position from its address               | OpenStreetMap's Nominatim, `nominatim.openstreetmap.org`                                              | The machine EiN runs on sends the location's address, or its name                                                                                                          |
-| Pictures' street addresses                           | Nominatim                                                                                             | The machine EiN runs on sends each picture's coordinates                                                                                                                   |
-| The names of places a track stayed at                | OpenStreetMap's Overpass API, `overpass-api.de`, and Nominatim                                        | The machine EiN runs on sends the corners of each new area, about 5 km across, and the point of a stay with no harbour, island or bay near it                              |
-| The weather at a place and time, unless turned off   | SMHI's observations, `opendata-download-metobs.smhi.se`, and Open-Meteo, `archive-api.open-meteo.com` | The machine EiN runs on asks SMHI for its list of stations and a station's values, which says roughly where; it sends Open-Meteo the place, to 0.25 degrees, and the month |
+| What                                                 | From                                                                                                                | What is sent                                                                                                                                                               |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The **Map** style, and the small maps on cards in it | OpenStreetMap's tile servers, `tile.openstreetmap.org`                                                              | Your browser asks for the map squares of the area you look at                                                                                                              |
+| The **Sea marks** layer                              | OpenSeaMap, `tiles.openseamap.org`                                                                                  | The same                                                                                                                                                                   |
+| The **Dark map** and **Satellite** styles            | Esri, `server.arcgisonline.com`                                                                                     | The same                                                                                                                                                                   |
+| A location's position from its address               | OpenStreetMap's Nominatim, `nominatim.openstreetmap.org`, or [your own](#look-addresses-up-on-a-server-of-your-own) | The machine EiN runs on sends the location's address, or its name                                                                                                          |
+| Pictures' street addresses                           | Nominatim                                                                                                           | The machine EiN runs on sends each picture's coordinates                                                                                                                   |
+| The names of places a track stayed at                | OpenStreetMap's Overpass API, `overpass-api.de`, and Nominatim                                                      | The machine EiN runs on sends the corners of each new area, about 5 km across, and the point of a stay with no harbour, island or bay near it                              |
+| The weather at a place and time, unless turned off   | SMHI's observations, `opendata-download-metobs.smhi.se`, and Open-Meteo, `archive-api.open-meteo.com`               | The machine EiN runs on asks SMHI for its list of stations and a station's values, which says roughly where; it sends Open-Meteo the place, to 0.25 degrees, and the month |
 
 Without an internet connection, the maps have no background, while pins, thumbnails and tracks are
 still drawn, and addresses cannot be looked up.
 
 For administrators: the public Nominatim service answers one request a second, and EiN paces its
-own requests to that, and its Overpass requests to one every 1.1 seconds. The environment variable
-`NOMINATIM_SEARCH_URL` points the address lookups at another Nominatim server, such as one of your
-own, and `NOMINATIM_REVERSE_URL` the lookups from coordinates. `OVERPASS_URL` lists the Overpass
-servers, separated by spaces, which EiN takes in turn when one is busy. SMHI and Open-Meteo are
-asked at most once a second each; `SMHI_METOBS_URL` and `OPEN_METEO_ARCHIVE_URL` point the weather
-lookups at other servers. See [Environment variables](../reference/environment.md#options-you-set).
+own requests to that, and its Overpass requests to one every 1.1 seconds. The next section puts a
+Nominatim server of your own in its place. `OVERPASS_URL` lists the Overpass servers, separated by
+spaces, which EiN takes in turn when one is busy. SMHI and Open-Meteo are asked at most once a second
+each; `SMHI_METOBS_URL` and `OPEN_METEO_ARCHIVE_URL` point the weather lookups at other servers. See
+[Environment variables](../reference/environment.md#options-you-set).
+
+### Look addresses up on a server of your own
+
+The public Nominatim service is meant for a few questions, and blocks an installation that asks it
+about a large archive. An administrator can run one beside EiN, with the map of one region: a country,
+or a part of one. The coordinates of the pictures taken there then stay on your machine, and EiN asks
+as fast as it answers.
+
+```bash
+# on the machine EiN runs on
+~/ein/setup.sh --nominatim europe/sweden
+```
+
+The region is its path on [download.geofabrik.de](https://download.geofabrik.de), such as `europe/sweden`
+or `north-america/us/california`. EiN asks your server first, and the public one only about a point
+your server has no address for, such as a picture from a journey abroad, and for a place you name
+without its country.
+
+- **The first start takes a while.** The server downloads the region and imports it, an hour or more for
+  a country, and answers once that is done. The lookups wait until then: a picture shows its street
+  address later, and nothing fails. `podman compose logs -f nominatim` in `~/ein` shows how far it is.
+- **The import needs memory**, about twice the size Geofabrik gives for the region's `.osm.pbf` file.
+  `NOMINATIM_MEMORY` in `~/ein/.env` is the limit, `4g` unless set, which is enough for a file of up to
+  1.5 GB. `NOMINATIM_THREADS` there gives it more of the processor than two threads.
+- **The map is in the data folder**, in `nominatim`, unless `EIN_NOMINATIM_DIR` in `~/ein/.env` names
+  another folder. Put it on an SSD. Sweden, a file of 1.1 GB, took 47 minutes on six threads and 20 GB
+  of disk to import, and 5 GB of disk after that.
+- **The map stays as it was imported.** For a newer one, stop the server, remove the region's folder and
+  run `~/ein/setup.sh --only nominatim`.
+
+`~/ein/setup.sh --no-nominatim` takes the server out again and leaves its folder.
+
+Which servers EiN asks is **Address lookup servers** (`CFG_NOMINATIM_URL`) in **Settings → System**,
+under **Places**: their addresses, separated by spaces, from the one that covers least to the one
+that covers most. `setup.sh --nominatim` sets it to your server and the public one. To use a server that
+runs elsewhere, give its address there; leave the public one out, and no coordinates go to it, and a
+point outside your region gets no address.
 
 ## In the terminal
 

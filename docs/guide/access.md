@@ -54,7 +54,7 @@ open the same dialog; see [The visibility chip](#the-visibility-chip). Opened by
 only look, the dialog shows who has access without letting them change it, and says "Only Helen
 Okafor and people who can edit it can change who it is shared with."
 
-![The Access dialog of the album "Sailing in the archipelago": Who can see it with the Default and Private buttons; People with access with the Add people or groups box over the owner, Everyone with an account at Can view and Visitors who are not signed in at No access; Share with a link with a Create link button; Close and Save at the foot](../../assets/shots/share.webp "One dialog decides who sees an album and who may change it, and makes the link for someone without an account.")
+![The Access dialog of the album "Sailing in the archipelago": Who can see it with the Hidden switch and the Default and Private buttons; People with access with the Add people or groups box over the owner, Everyone with an account at Can view and Visitors who are not signed in at No access; Share with a link with a Create link button; Close and Save at the foot](../../assets/shots/share.webp "One dialog decides who sees an album and who may change it, and makes the link for someone without an account.")
 
 The dialog is headed with what it is about, such as **Access to “Christmas at the cottage”**, and has
 up to four parts: **Who can see it**, **People with access**, **Share with a link** (albums only)
@@ -95,7 +95,7 @@ it.
 standard installation that is everyone with an account, who can view it. Where the administrator
 also named an owner, **Default** gives the album to that person, and the dialog shows them as its
 owner before you save; you then keep only the access the default sharing gives you. It is not
-**How widely what you create is shared** on your profile, which is yours alone.
+**Who has access to what you create** on your profile, which is yours alone.
 
 **Private** does not touch a share link. An album with a link stays **Public** to anyone holding
 the link until you choose **Delete link** under **Share with a link**.
@@ -275,7 +275,7 @@ links, which it does every hour by default. While it is still listed, choose a n
 With the Archive installed, you can keep a few photos of a shared album to yourself, or show them
 to fewer people, without moving them out of the album.
 
-![An album with a day's photos selected and the selection bar at the bottom: 24 selected, then Favourite, Download, Add to album, Set time, Stack, Set as cover, Access, Set location, Label and Delete](../../assets/shots/selection.webp "Share in the selection bar gives the chosen photos sharing of their own, apart from the album's.")
+![An album with a day's photos selected and the selection bar at the bottom: 24 selected and its Actions menu open, with Favourite, Download, Add to album, Move to album, Set time, the rotate and mirror actions, Stack, Set as cover, Access, Make private, Hide, Set location, Label and Delete](../../assets/shots/selection.webp "Access in the selection bar gives the chosen photos access of their own, apart from the album's.")
 
 1. In the album, select the photos: tick the round box in a picture's top-left corner,
    <kbd>Ctrl</kbd>-click (<kbd>⌘</kbd>-click on a Mac) to add more, or <kbd>Shift</kbd>-click to add
@@ -515,7 +515,7 @@ a new album is seen by everyone with an account and changed only by you. See
 [Permissions in depth](../admin/permissions.md).
 
 **Your own preference** narrows or widens that. Choose your picture at the right of the top bar,
-then **Profile**, the **Preferences** tab, and **How widely what you create is shared**:
+then **Profile**, the **Preferences** tab, and **Who has access to what you create**:
 
 | Choice     | A new album starts out                                                                                                                                             |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -610,8 +610,8 @@ under **Share with a link**.
 administrator turns that on; see [Accounts and groups](../admin/accounts.md). To show one album to
 someone without an account, send a link instead.
 
-**New albums start out private, or shared more widely, than you expected.** Check **How widely what
-you create is shared** under **Profile → Preferences**, and ask the administrator what the default
+**New albums start out private, or shared more widely, than you expected.** Check **Who has access to
+what you create** under **Profile → Preferences**, and ask the administrator what the default
 sharing is.
 
 ## From the terminal

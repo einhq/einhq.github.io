@@ -241,10 +241,10 @@ Environment variables the module reads that are not its settings, documented for
 
 ```json
 {
-  "key": "NOMINATIM_SEARCH_URL",
+  "key": "SMHI_METOBS_URL",
   "kind": "option",
-  "default": "https://nominatim.openstreetmap.org/search",
-  "description": "Where geocoding asks Nominatim for an address, as geocode-location and location-region do. Point it at your own server to avoid the public one's rate limit."
+  "default": "https://opendata-download-metobs.smhi.se/api/version/1.0",
+  "description": "Where weather asks SMHI's meteorological observations for the weather stations and their hourly values."
 }
 ```
 

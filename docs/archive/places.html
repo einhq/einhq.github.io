@@ -790,7 +790,7 @@ recordings are never sent to them.</p>
 </tr>
 <tr>
 <td>A location&#39;s position from its address</td>
-<td>OpenStreetMap&#39;s Nominatim, <code>nominatim.openstreetmap.org</code></td>
+<td>OpenStreetMap&#39;s Nominatim, <code>nominatim.openstreetmap.org</code>, or <a href="#look-addresses-up-on-a-server-of-your-own">your own</a></td>
 <td>The machine EiN runs on sends the location&#39;s address, or its name</td>
 </tr>
 <tr>
@@ -813,12 +813,41 @@ recordings are never sent to them.</p>
 <p>Without an internet connection, the maps have no background, while pins, thumbnails and tracks are
 still drawn, and addresses cannot be looked up.</p>
 <p>For administrators: the public Nominatim service answers one request a second, and EiN paces its
-own requests to that, and its Overpass requests to one every 1.1 seconds. The environment variable
-<code>NOMINATIM_SEARCH_URL</code> points the address lookups at another Nominatim server, such as one of your
-own, and <code>NOMINATIM_REVERSE_URL</code> the lookups from coordinates. <code>OVERPASS_URL</code> lists the Overpass
-servers, separated by spaces, which EiN takes in turn when one is busy. SMHI and Open-Meteo are
-asked at most once a second each; <code>SMHI_METOBS_URL</code> and <code>OPEN_METEO_ARCHIVE_URL</code> point the weather
-lookups at other servers. See <a href="../reference/environment.html#options-you-set">Environment variables</a>.</p>
+own requests to that, and its Overpass requests to one every 1.1 seconds. The next section puts a
+Nominatim server of your own in its place. <code>OVERPASS_URL</code> lists the Overpass servers, separated by
+spaces, which EiN takes in turn when one is busy. SMHI and Open-Meteo are asked at most once a second
+each; <code>SMHI_METOBS_URL</code> and <code>OPEN_METEO_ARCHIVE_URL</code> point the weather lookups at other servers. See
+<a href="../reference/environment.html#options-you-set">Environment variables</a>.</p>
+<h3 id="look-addresses-up-on-a-server-of-your-own">Look addresses up on a server of your own<a class="anchor" href="#look-addresses-up-on-a-server-of-your-own" aria-label="Link to this section"></a></h3>
+<p>The public Nominatim service is meant for a few questions, and blocks an installation that asks it
+about a large archive. An administrator can run one beside EiN, with the map of one region: a country,
+or a part of one. The coordinates of the pictures taken there then stay on your machine, and EiN asks
+as fast as it answers.</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># on the machine EiN runs on</span>
+~/ein/setup.sh --nominatim europe/sweden</code></pre></div>
+<p>The region is its path on <a href="https://download.geofabrik.de">download.geofabrik.de</a>, such as <code>europe/sweden</code>
+or <code>north-america/us/california</code>. EiN asks your server first, and the public one only about a point
+your server has no address for, such as a picture from a journey abroad, and for a place you name
+without its country.</p>
+<ul>
+<li><strong>The first start takes a while.</strong> The server downloads the region and imports it, an hour or more for
+a country, and answers once that is done. The lookups wait until then: a picture shows its street
+address later, and nothing fails. <code>podman compose logs -f nominatim</code> in <code>~/ein</code> shows how far it is.</li>
+<li><strong>The import needs memory</strong>, about twice the size Geofabrik gives for the region&#39;s <code>.osm.pbf</code> file.
+<code>NOMINATIM_MEMORY</code> in <code>~/ein/.env</code> is the limit, <code>4g</code> unless set, which is enough for a file of up to
+1.5 GB. <code>NOMINATIM_THREADS</code> there gives it more of the processor than two threads.</li>
+<li><strong>The map is in the data folder</strong>, in <code>nominatim</code>, unless <code>EIN_NOMINATIM_DIR</code> in <code>~/ein/.env</code> names
+another folder. Put it on an SSD. Sweden, a file of 1.1 GB, took 47 minutes on six threads and 20 GB
+of disk to import, and 5 GB of disk after that.</li>
+<li><strong>The map stays as it was imported.</strong> For a newer one, stop the server, remove the region&#39;s folder and
+run <code>~/ein/setup.sh --only nominatim</code>.</li>
+</ul>
+<p><code>~/ein/setup.sh --no-nominatim</code> takes the server out again and leaves its folder.</p>
+<p>Which servers EiN asks is <strong>Address lookup servers</strong> (<code>CFG_NOMINATIM_URL</code>) in <strong>Settings → System</strong>,
+under <strong>Places</strong>: their addresses, separated by spaces, from the one that covers least to the one
+that covers most. <code>setup.sh --nominatim</code> sets it to your server and the public one. To use a server that
+runs elsewhere, give its address there; leave the public one out, and no coordinates go to it, and a
+point outside your region gets no address.</p>
 <h2 id="in-the-terminal">In the terminal<a class="anchor" href="#in-the-terminal" aria-label="Link to this section"></a></h2>
 <p>Locations are ordinary nodes, and these commands work on them in the
 <a href="../shell/terminal.html">terminal</a>. Each links to its reference entry.</p>
@@ -955,7 +984,7 @@ later lookups there are immediate.</li>
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/archive/places.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#what-a-location-is">What a location is</a></li><li><a href="#browse-the-locations-page">Browse the Locations page</a></li><li><a href="#create-a-location">Create a location</a></li><li><a href="#where-a-locations-position-comes-from">Where a location's position comes from</a></li><li><a href="#places-a-track-stayed-at">Places a track stayed at</a></li><li><a href="#the-weather-at-a-place-and-time">The weather at a place and time</a></li><li class="nested"><a href="#the-weather-ahead">The weather ahead</a></li><li><a href="#a-locations-page">A location's page</a></li><li class="nested"><a href="#the-info-tab">The Info tab</a></li><li class="nested"><a href="#the-map-tab">The Map tab</a></li><li class="nested"><a href="#the-media-tab">The Media tab</a></li><li><a href="#pick-from-suggested-locations">Pick from suggested locations</a></li><li><a href="#draw-a-circle-or-a-polygon">Draw a circle or a polygon</a></li><li><a href="#change-a-locations-name-address-or-description">Change a location's name, address or description</a></li><li><a href="#how-pictures-join-a-location">How pictures join a location</a></li><li><a href="#residents-and-events">Residents and events</a></li><li><a href="#move-a-location-to-the-trash">Move a location to the trash</a></li><li><a href="#the-map-page">The Map page</a></li><li class="nested"><a href="#move-around-the-map">Move around the map</a></li><li class="nested"><a href="#open-pictures-and-piles">Open pictures and piles</a></li><li class="nested"><a href="#locations-and-tracks-on-the-map">Locations and tracks on the map</a></li><li class="nested"><a href="#follow-a-track-live">Follow a track live</a></li><li class="nested"><a href="#choose-the-style-and-the-layers">Choose the style and the layers</a></li><li class="nested"><a href="#narrow-by-years">Narrow by years</a></li><li class="nested"><a href="#search-the-map">Search the map</a></li><li class="nested"><a href="#share-or-bookmark-a-view">Share or bookmark a view</a></li><li><a href="#where-the-maps-and-addresses-come-from">Where the maps and addresses come from</a></li><li><a href="#in-the-terminal">In the terminal</a></li><li><a href="#when-something-goes-differently">When something goes differently</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#what-a-location-is">What a location is</a></li><li><a href="#browse-the-locations-page">Browse the Locations page</a></li><li><a href="#create-a-location">Create a location</a></li><li><a href="#where-a-locations-position-comes-from">Where a location's position comes from</a></li><li><a href="#places-a-track-stayed-at">Places a track stayed at</a></li><li><a href="#the-weather-at-a-place-and-time">The weather at a place and time</a></li><li class="nested"><a href="#the-weather-ahead">The weather ahead</a></li><li><a href="#a-locations-page">A location's page</a></li><li class="nested"><a href="#the-info-tab">The Info tab</a></li><li class="nested"><a href="#the-map-tab">The Map tab</a></li><li class="nested"><a href="#the-media-tab">The Media tab</a></li><li><a href="#pick-from-suggested-locations">Pick from suggested locations</a></li><li><a href="#draw-a-circle-or-a-polygon">Draw a circle or a polygon</a></li><li><a href="#change-a-locations-name-address-or-description">Change a location's name, address or description</a></li><li><a href="#how-pictures-join-a-location">How pictures join a location</a></li><li><a href="#residents-and-events">Residents and events</a></li><li><a href="#move-a-location-to-the-trash">Move a location to the trash</a></li><li><a href="#the-map-page">The Map page</a></li><li class="nested"><a href="#move-around-the-map">Move around the map</a></li><li class="nested"><a href="#open-pictures-and-piles">Open pictures and piles</a></li><li class="nested"><a href="#locations-and-tracks-on-the-map">Locations and tracks on the map</a></li><li class="nested"><a href="#follow-a-track-live">Follow a track live</a></li><li class="nested"><a href="#choose-the-style-and-the-layers">Choose the style and the layers</a></li><li class="nested"><a href="#narrow-by-years">Narrow by years</a></li><li class="nested"><a href="#search-the-map">Search the map</a></li><li class="nested"><a href="#share-or-bookmark-a-view">Share or bookmark a view</a></li><li><a href="#where-the-maps-and-addresses-come-from">Where the maps and addresses come from</a></li><li class="nested"><a href="#look-addresses-up-on-a-server-of-your-own">Look addresses up on a server of your own</a></li><li><a href="#in-the-terminal">In the terminal</a></li><li><a href="#when-something-goes-differently">When something goes differently</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
     </div>
   </body>
 </html>

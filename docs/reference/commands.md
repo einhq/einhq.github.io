@@ -2,7 +2,7 @@
 
 # Commands
 
-Every command an EiN with all its modules has: 519 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
+Every command an EiN with all its modules has: 520 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
 
 ## Reading an entry
 
@@ -143,7 +143,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [mod-info](commands-core.md#mod-info) | Show module information. |
 | [mod-install](commands-core.md#mod-install) | Install modules from their repositories, or update them, with the dependencies they lack, and set them up: one install at a time, which goes on when the session ends. |
 | [mod-list](commands-core.md#mod-list) | List installed modules, those kept to groups only for their members and administrators. |
-| [mod-outdated](commands-core.md#mod-outdated) | The installed modules with a newer release, or a newer commit of the branch or tag they were installed from, than the one installed. |
+| [mod-outdated](commands-core.md#mod-outdated) | The installed modules with a newer release, or a newer commit of the branch or tag they were installed from, than the one installed, those this EiN cannot run, and the ones a newer EiN would leave out. |
 | [mod-remove](commands-core.md#mod-remove) | Uninstall a module. |
 | [mod-search](commands-core.md#mod-search) | The published modules: each module-* repository of the module sources (CFG_MODULE_SOURCES), with its version and whether it is installed. |
 | [mod-setup](commands-core.md#mod-setup) | Set up a module already in the modules directory. |
@@ -272,7 +272,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Archive
 
-[All 151 in full](../archive/commands.md).
+[All 152 in full](../archive/commands.md).
 
 | Command | What it does |
 | --- | --- |
@@ -376,6 +376,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [person-relatives](../archive/commands.md#person-relatives) | Who a kin phrase reaches from a person through the family tree: 'moster', 'mammas syster', 'barn', 'my father's brother'. |
 | [person-remove](../archive/commands.md#person-remove) | Remove a relationship between two persons (both sides) |
 | [person-remove-home](../archive/commands.md#person-remove-home) | Remove a person↔location residence relation (both halves) |
+| [person-rename](../archive/commands.md#person-rename) | Give a person another slug, moving every link to them along (photos, relatives, homes, cameras, accounts) |
 | [person-set-home](../archive/commands.md#person-set-home) | Record where a person lived, and when (dated relation pair) |
 | [person-set-parent](../archive/commands.md#person-set-parent) | Add a parent relationship (parents/ ↔ children/) |
 | [person-set-partner](../archive/commands.md#person-set-partner) | Add or update a partner relationship (partners/, both directions) |
@@ -563,7 +564,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [embed-picture](../media/commands.md#embed-picture) | Embed a photo or a video's keyframes for search by what is in the picture. |
 | [exif-extract](../media/commands.md#exif-extract) | Read a media file's metadata: the probe's dump and what it says of the file under metadata/exif, and its mimetype, dimensions, angle, duration, codec and whether it can be decoded on the file. Each module's hold command runs first, and a file it holds is not read unless forced. |
 | [file-crop](../media/commands.md#file-crop) | Cut a part of a picture out at its own resolution, into a new file. |
-| [file-restore](../media/commands.md#file-restore) | Restore a photo into a new version beside it: faded colours back, dust and scratches filled, blur taken out, grain lessened. |
+| [file-restore](../media/commands.md#file-restore) | Restore a photo into a new version beside it: faded colours back, dust and scratches filled, blur taken out, grain lessened, a black-and-white one coloured. |
 | [file-set-text](../media/commands.md#file-set-text) | Write the text in a picture by hand, in place of what was read from it. |
 | [file-set-text-language](../media/commands.md#file-set-text-language) | Set the language the text in a picture is written in (or auto), and read the picture again in it. |
 | [file-set-transcript](../media/commands.md#file-set-transcript) | Write what is said in a video or a recording by hand, in place of the transcript, from WebVTT on stdin. |

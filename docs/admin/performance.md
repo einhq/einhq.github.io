@@ -8,12 +8,13 @@ EiN without modules needs little. Most of what this page sizes and tunes comes w
 
 EiN runs as two containers, `core` and `db`, and up to four with the media service and the language model. Each has its own appetite, and three of them have a memory limit that compose sets from `~/ein/.env`.
 
-| Container | What uses the machine                                                                                                                                       | Memory limit                | Processor   |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- | ----------- |
-| `ein`     | The Web UI, every shell and SSH session, the pipelines that decide what to do with each file, and the modules' services                                     | `EIN_MEMORY`, default `6g`  | not limited |
-| `db`      | PostgreSQL: every node, link, setting and the search index                                                                                                  | none; 1 GB of shared memory | not limited |
-| `ems`     | The media service, with `--ems`, for the Archive: thumbnails, video encoding, fingerprints, and the models for faces, voices, transcripts, text and vectors | `EMS_MEMORY`, default `16g` | not limited |
-| `llm`     | The language model, with `--llm`, for the Assistant: about 5.6 GB of model, on the card or in memory                                                        | `LLM_MEMORY`, default `10g` | not limited |
+| Container   | What uses the machine                                                                                                                                       | Memory limit                     | Processor   |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- | ----------- |
+| `ein`       | The Web UI, every shell and SSH session, the pipelines that decide what to do with each file, and the modules' services                                     | `EIN_MEMORY`, default `6g`       | not limited |
+| `db`        | PostgreSQL: every node, link, setting and the search index                                                                                                  | none; 1 GB of shared memory      | not limited |
+| `ems`       | The media service, with `--ems`, for the Archive: thumbnails, video encoding, fingerprints, and the models for faces, voices, transcripts, text and vectors | `EMS_MEMORY`, default `16g`      | not limited |
+| `llm`       | The language model, with `--llm`, for the Assistant: about 5.6 GB of model, on the card or in memory                                                        | `LLM_MEMORY`, default `10g`      | not limited |
+| `nominatim` | The address lookup server, with `--nominatim`: the import of its region at the first start, and little after that                                           | `NOMINATIM_MEMORY`, default `4g` | not limited |
 
 Nothing limits how many cores a container uses. With the Archive, the heavy work is in the media service: most of the Archive's pipeline steps are calls into it, and EiN mostly decides what to ask for and stores the answers. A machine running EiN Core alone, without the media service, does little beyond serving the interface and the shell.
 

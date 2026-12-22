@@ -337,6 +337,10 @@ curl -fsSL https://einhq.eu/install.sh | bash -s -- --<span class="hljs-built_in
 <td>The <a href="../devices/index.html">Devices</a> module&#39;s sidecar: an MQTT broker for its devices, on port 1883 of the machine, a listener that finds devices on the network, and a restreamer for cameras.</td>
 </tr>
 <tr>
+<td><code>--nominatim &lt;region&gt;</code></td>
+<td>An address lookup server, OpenStreetMap&#39;s Nominatim, with the map of a region such as <code>europe/sweden</code>, for the Archive&#39;s <a href="../archive/places.html#look-addresses-up-on-a-server-of-your-own">street addresses</a>.</td>
+</tr>
+<tr>
 <td><code>--no-ems</code>, <code>--no-llm</code></td>
 <td>Leave the media service or the model out again on a later run. Its data stays.</td>
 </tr>
@@ -623,12 +627,13 @@ user passwd admin</code></pre></div>
 ~/ein/setup.sh --ems              <span class="hljs-comment"># the media service</span>
 ~/ein/setup.sh --llm              <span class="hljs-comment"># the assistant&#x27;s language model</span>
 ~/ein/setup.sh --devices          <span class="hljs-comment"># the Devices module&#x27;s broker and restreamer</span>
+~/ein/setup.sh --nominatim europe/sweden   <span class="hljs-comment"># an address lookup server, with a region&#x27;s map</span>
 ~/ein/setup.sh --module archive   <span class="hljs-comment"># a module, with the modules it needs</span></code></pre></div>
 <ul>
 <li>An option is kept in <code>.env</code> once given, so a later run without it keeps it. Give each option only when you add it.</li>
 <li>Every run of <code>setup.sh</code> is also an update: it brings <code>~/ein</code> itself up to date, fetches the newest sources of what is installed, builds again and restarts EiN, which is down while it starts. <a href="../admin/updating.html">Updating</a> has the details.</li>
 <li>A module given with <code>--module</code> is installed by EiN at its next start, which that same run brings about.</li>
-<li><code>--no-ems</code>, <code>--no-llm</code> and <code>--no-devices</code> take the media service, the model or the Devices module&#39;s sidecar out again. Their data stays.</li>
+<li><code>--no-ems</code>, <code>--no-llm</code>, <code>--no-devices</code> and <code>--no-nominatim</code> take the media service, the model, the Devices module&#39;s sidecar or the address lookup server out again. Their data stays.</li>
 </ul>
 <p>Modules can also be installed without a restart. In the Web UI, open <strong>Settings → Modules</strong>, click <strong>Install</strong> beside the filter, and click <strong>Install</strong> on the module. In the terminal, <code>mod install archive</code> does the same (<a href="../reference/commands-core.html#mod-install">reference</a>). <a href="../admin/modules.html">Modules</a> covers updating and removing them, and why a module you remove in <strong>Settings → Modules</strong> comes back at the next start while <code>EIN_MODULES</code> in <code>.env</code> still names it.</p>
 <p>Instead of <code>--llm</code>, the assistant can use a hosted model, set in <code>~/ein/.env</code>: see <a href="../assistant/language-model.html">The language model</a>.</p>

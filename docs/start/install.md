@@ -131,13 +131,14 @@ The admin password is not an option, so that it stays off the command line: the 
 
 Everything after `bash -s --` other than a module's name and `--home`, `--yes` and `--check` is passed on to `~/ein/setup.sh`, EiN's own setup script, and the names become its options: `archive` is `--ems --module archive`. Its options can be given the same way:
 
-| Option                 | What it adds                                                                                                                                                                                  |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--ems`                | The media service: every media tool and model, in an image of about 30 GB. It uses the graphics card when the first install found one ready for containers.                                   |
-| `--llm`                | The language model the assistant answers with, Qwen3.5-4B in llama.cpp.                                                                                                                       |
-| `--module <name>`      | A module, such as `archive` or `assistant`, which EiN installs at its start with the modules it needs, without the services it needs. Give it once for each module.                           |
-| `--devices`            | The [Devices](../devices/index.md) module's sidecar: an MQTT broker for its devices, on port 1883 of the machine, a listener that finds devices on the network, and a restreamer for cameras. |
-| `--no-ems`, `--no-llm` | Leave the media service or the model out again on a later run. Its data stays.                                                                                                                |
+| Option                 | What it adds                                                                                                                                                                                                 |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `--ems`                | The media service: every media tool and model, in an image of about 30 GB. It uses the graphics card when the first install found one ready for containers.                                                  |
+| `--llm`                | The language model the assistant answers with, Qwen3.5-4B in llama.cpp.                                                                                                                                      |
+| `--module <name>`      | A module, such as `archive` or `assistant`, which EiN installs at its start with the modules it needs, without the services it needs. Give it once for each module.                                          |
+| `--devices`            | The [Devices](../devices/index.md) module's sidecar: an MQTT broker for its devices, on port 1883 of the machine, a listener that finds devices on the network, and a restreamer for cameras.                |
+| `--nominatim <region>` | An address lookup server, OpenStreetMap's Nominatim, with the map of a region such as `europe/sweden`, for the Archive's [street addresses](../archive/places.md#look-addresses-up-on-a-server-of-your-own). |
+| `--no-ems`, `--no-llm` | Leave the media service or the model out again on a later run. Its data stays.                                                                                                                               |
 
 > [!NOTE]
 > The Archive module needs the media service. Installed with `--module archive` but without `--ems`, it still installs: the installer's `archive` line says `low`, and `setup.sh` ends with `The Archive module needs the media service, which is not installed here: ./setup.sh --ems adds it.` Nothing you upload then gets thumbnails, dates, faces or searchable text: that work waits until the media service is there. [Modules](../admin/modules.md) lists what each module needs.
@@ -325,13 +326,14 @@ Everything the Archive command installs can be added to EiN Core afterwards. Run
 ~/ein/setup.sh --ems              # the media service
 ~/ein/setup.sh --llm              # the assistant's language model
 ~/ein/setup.sh --devices          # the Devices module's broker and restreamer
+~/ein/setup.sh --nominatim europe/sweden   # an address lookup server, with a region's map
 ~/ein/setup.sh --module archive   # a module, with the modules it needs
 ```
 
 - An option is kept in `.env` once given, so a later run without it keeps it. Give each option only when you add it.
 - Every run of `setup.sh` is also an update: it brings `~/ein` itself up to date, fetches the newest sources of what is installed, builds again and restarts EiN, which is down while it starts. [Updating](../admin/updating.md) has the details.
 - A module given with `--module` is installed by EiN at its next start, which that same run brings about.
-- `--no-ems`, `--no-llm` and `--no-devices` take the media service, the model or the Devices module's sidecar out again. Their data stays.
+- `--no-ems`, `--no-llm`, `--no-devices` and `--no-nominatim` take the media service, the model, the Devices module's sidecar or the address lookup server out again. Their data stays.
 
 Modules can also be installed without a restart. In the Web UI, open **Settings → Modules**, click **Install** beside the filter, and click **Install** on the module. In the terminal, `mod install archive` does the same ([reference](../reference/commands-core.md#mod-install)). [Modules](../admin/modules.md) covers updating and removing them, and why a module you remove in **Settings → Modules** comes back at the next start while `EIN_MODULES` in `.env` still names it.
 

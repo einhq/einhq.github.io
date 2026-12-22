@@ -198,7 +198,7 @@ headings, Todo first and Done last.
   commands below.
 
 - **Make a list**: choose **⋮** in the page's bar and **New list**, type a **Title** such as Shopping, and under
-  **Shared with** keep **Nobody, it is mine** or pick a group. Choose **Create list**.
+  **Who has access** keep **Nobody, it is mine** or pick a group. Choose **Create list**.
 - **Add an item**: open the list's tab, type in **Add an item** at the foot of **Todo** (on a phone,
   of the screen) and press
   <kbd>Enter</kbd>. The line stays for the next one. <kbd>Shift</kbd>+<kbd>Enter</kbd>, or pasting
@@ -362,7 +362,7 @@ option.
 
 | What you see                                           | What it means                                          | What to do                                                             |
 | ------------------------------------------------------ | ------------------------------------------------------ | ---------------------------------------------------------------------- |
-| **Shared with** offers no group                        | None of your groups has a shared home                  | Ask the administrator to give your group one, or share it with `users` |
+| **Who has access** offers no group                     | None of your groups has a shared home                  | Ask the administrator to give your group one, or share it with `users` |
 | `todo-add: 'peggy' is not in the group 'family'`       | An item goes only to a member of the list's group      | Pick a member, or ask the administrator to add them to the group       |
 | `todo-add: an item on your own list can only be yours` | A list of your own is nobody else's                    | Make the list a group's to share it                                    |
 | `todo-add: GDN-12 is taken: an item has it`            | `--number` names a number the list has given out       | Leave `--number` out for the next free one, or pick another            |

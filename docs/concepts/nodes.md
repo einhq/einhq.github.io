@@ -92,7 +92,7 @@ Five commands show a node, each a different amount of it. All of them take a pat
 
 ```bash
 # in EiN's terminal
-attrs /archive/people/peggy-wrenfield
+attrs /archive/people/Peggy_Wrenfield
 ```
 
 ```text
@@ -107,7 +107,7 @@ name: Peggy Wrenfield
 
 ```bash
 # in EiN's terminal
-ls -l /archive/people/peggy-wrenfield
+ls -l /archive/people/Peggy_Wrenfield
 ```
 
 ```text
@@ -179,9 +179,9 @@ For anything else, `attrs` sets and removes attributes directly:
 
 ```bash
 # in EiN's terminal
-attrs -s 'birthname=Margaret Cole' /archive/people/peggy-wrenfield
-attrs -J 'contact=[{"type":"phone","data":"01632 960 418"}]' /archive/people/helen-okafor
-attrs -d contact /archive/people/helen-okafor
+attrs -s 'birthname=Margaret Cole' /archive/people/Peggy_Wrenfield
+attrs -J 'contact=[{"type":"phone","data":"01632 960 418"}]' /archive/people/Helen_Okafor
+attrs -d contact /archive/people/Helen_Okafor
 ```
 
 - `-s key=value` sets an attribute to the text after the first `=`.

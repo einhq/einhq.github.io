@@ -133,6 +133,12 @@
 <td><code>LLM_MEMORY</code>, default <code>10g</code></td>
 <td>not limited</td>
 </tr>
+<tr>
+<td><code>nominatim</code></td>
+<td>The address lookup server, with <code>--nominatim</code>: the import of its region at the first start, and little after that</td>
+<td><code>NOMINATIM_MEMORY</code>, default <code>4g</code></td>
+<td>not limited</td>
+</tr>
 </tbody></table>
 </div>
 <p>Nothing limits how many cores a container uses. With the Archive, the heavy work is in the media service: most of the Archive&#39;s pipeline steps are calls into it, and EiN mostly decides what to ask for and stores the answers. A machine running EiN Core alone, without the media service, does little beyond serving the interface and the shell.</p>

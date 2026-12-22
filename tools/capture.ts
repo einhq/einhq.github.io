@@ -243,7 +243,16 @@ const SHOTS: Shot[] = [
   { id: 'settings-mqtt', run: (page) => open(page, '/settings?view=devices.mqtt', 5000) },
   { id: 'settings-processing', run: (page) => open(page, '/settings?view=media.processing', 5000) },
   { id: 'settings-users', run: (page) => open(page, '/settings?tab=users', 4000) },
-  { id: 'settings-permissions', run: (page) => open(page, '/settings?tab=permissions', 4000) },
+  {
+    id: 'settings-permissions',
+    run: async (page) => {
+      await open(page, '/settings?tab=permissions', 4000);
+      // Down far enough that the last card is whole.
+      await page.mouse.move(800, 600);
+      await page.mouse.wheel(0, 110);
+      await settle(page, 1500);
+    },
+  },
   { id: 'docs', run: (page) => open(page, '/docs', 4000) },
   { id: 'docs-node-types', run: (page) => open(page, '/docs/node-types', 4000) },
   { id: 'stats', run: (page) => open(page, '/stats', 5000) },
@@ -299,6 +308,10 @@ const SHOTS: Shot[] = [
       await open(page, album('sailing-2025'), 5000);
       await page.getByRole('button', { name: /^Select everything from/ }).first().click();
       await settle(page, 1500);
+      // The bar folds its buttons into one menu when they do not all fit: opened, so they show.
+      const actions = page.getByRole('button', { name: 'Actions', exact: true });
+      if (await actions.isVisible()) await actions.click();
+      await settle(page, 1000);
     },
   },
   // Staging's Inbox, where Upload puts what it brings.

@@ -194,7 +194,8 @@ whole of it has arrived, as an upload in the browser is: sending another file un
 refused with <code>403 Forbidden</code>, while renaming, moving and deleting it work. Which types are frozen is
 up to your administrator, in <code>/etc/frozen-uploads</code>.</p>
 <p>A file whose sending breaks off part-way, as when the phone loses its connection, is not kept: the
-program sends it again from the start next time.</p>
+program sends it again from the start next time. When it was sent over a file already there, a
+document you were saving again, that file stays as it was until the new one has arrived whole.</p>
 <h2 id="signing-in">Signing in<a class="anchor" href="#signing-in" aria-label="Link to this section"></a></h2>
 <p>A program signs in with your username and password on each request, so there is nothing to sign
 out of. EiN remembers a password that was right for up to an hour, so a program sending thousands

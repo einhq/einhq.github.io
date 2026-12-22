@@ -75,7 +75,7 @@ the pointer over a card holds it still for a few seconds, and where the computer
 reduced motion, the rows fade from one to the next instead of gliding. A **Note** too long for its
 tile scrolls; make it larger.
 
-![The Kitchen dashboard's page, By the fridge, with Access, Full screen, Arrange and the ⋮ menu at the top right, and its cards: a clock, the weather at Home, a picture of an older couple with coffee on a boat, Birthdays, a Todo list, Coming up with a todo and the birthdays ahead, and a Device card with Erik's iPhone's position on a map](../../assets/shots/dashboard.webp "Cards from Dashboards, the Archive and Todo side by side on one page.")
+![The Kitchen dashboard's page, By the fridge, with Access, Full screen, Arrange and the ⋮ menu at the top right, and its cards: a clock, the weather at Home, a picture of an elderly woman in a lilac coat and hat, Birthdays, a Todo list, Coming up with a todo, birthdays and a wedding anniversary ahead, and a Device card with Erik's iPhone's position on a map](../../assets/shots/dashboard.webp "Cards from Dashboards, the Archive and Todo side by side on one page.")
 
 ### The Map card
 

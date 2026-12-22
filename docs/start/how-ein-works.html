@@ -125,7 +125,7 @@ the system&#39;s settings. Each has a path from <code>/</code>, as a file does:<
 </tr>
 <tr>
 <td>A person</td>
-<td><code>/archive/people/peggy-wrenfield</code></td>
+<td><code>/archive/people/Peggy_Wrenfield</code></td>
 <td><code>person</code></td>
 </tr>
 <tr>
@@ -568,10 +568,15 @@ service and the language model.</p>
 <td>The Devices module&#39;s sidecar: Mosquitto, the MQTT broker the house&#39;s sensors, plugs and buttons talk to, and EiN through them; a listener that finds devices on the network; and go2rtc, which keeps one connection to each camera.</td>
 <td>With <a href="../devices/index.html">Devices</a>: the installer&#39;s <code>--devices</code>, unless you have a broker</td>
 </tr>
+<tr>
+<td><code>nominatim</code></td>
+<td>An address lookup server, OpenStreetMap&#39;s Nominatim, with the map of one region: it turns the coordinates of the pictures taken there into street addresses without asking the public server.</td>
+<td>For a large Archive: the installer&#39;s <code>--nominatim</code></td>
+</tr>
 </tbody></table>
 </div>
 <p>Only EiN is reachable from other machines: port 8080 for the Web UI and 2222 for SSH and
-SFTP, and with <code>--devices</code> the broker&#39;s 1883 and the restreamer&#39;s 1984, for the devices on your network. The database, the media service and the language model answer only EiN, on the network
+SFTP, and with <code>--devices</code> the broker&#39;s 1883 and the restreamer&#39;s 1984, for the devices on your network. The database, the media service, the language model and the address lookup server answer only EiN, on the network
 compose makes for them.</p>
 <p>Your files are on the machine&#39;s disk, in the data folder (<code>~/ein/data</code> unless you chose another):
 the originals in <code>files</code>, the thumbnails and renditions EiN makes from them in <code>files-volatile</code>. The

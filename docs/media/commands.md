@@ -143,12 +143,12 @@ With `JSON_OUTPUT=1`: The file written, its size, and the size of the picture as
 
 ### `file-restore`
 
-Restore a photo into a new version beside it: faded colours back, dust and scratches filled, blur taken out, grain lessened.
+Restore a photo into a new version beside it: faded colours back, dust and scratches filled, blur taken out, grain lessened, a black-and-white one coloured.
 
 <small>changes things</small>
 
 ```text
-file-restore [--unfade] [--dust] [--dark] [--fill=<string>] [--mask=<path>] [--blur=<string>] [--grain=<string>] [--queue] [--requested] [-v] <file>
+file-restore [--unfade] [--dust] [--dark] [--fill=<string>] [--mask=<path>] [--blur=<string>] [--grain=<string>] [--colorize] [--queue] [--requested] [-v] <file>
 ```
 
 | Argument | What it is                                                                                              |
@@ -164,6 +164,7 @@ file-restore [--unfade] [--dust] [--dark] [--fill=<string>] [--mask=<path>] [--b
 | `--mask=<path>`    | Fill what this mask marks instead of finding the damage: a one-channel PNG the size of the picture as stored, nonzero where marked. It is copied beside the version. |
 | `--blur=<string>`  | Take out blur: focus for a picture out of focus, motion for one blurred by a moving camera.                                                                          |
 | `--grain=<string>` | Lessen grain and noise, at this strength (above 0, at most 1; 0.5 keeps about half the grain)                                                                        |
+| `--colorize`       | Give a black-and-white picture colours a model guesses: likely ones, not the real ones; the picture's own light and detail are kept                                  |
 | `--queue`          | Restore the pictures named in the media pool, nobody waiting: each gets its steps as restoreRequest, and a version when its turn comes.                              |
 | `--requested`      | Run the steps a picture's restoreRequest asks for, and clear it (what the media pool runs)                                                                           |
 | `-v`               | Say each step as it runs.                                                                                                                                            |
@@ -173,6 +174,7 @@ file-restore /archive/scans/1974/print-07.jpg --unfade --dust
 file-restore /archive/scans/1952/portrait.tif --dust --dark --fill lama --grain 0.5
 file-restore /archive/scans/1974/print-07.jpg --unfade --mask /archive/scans/1974/print-07-mask.png
 file-restore /archive/scans/1968/party.jpg --blur motion
+file-restore /archive/scans/1938/wedding.jpg --dust --colorize
 file-restore --queue --unfade --dust /archive/scans/1974/*.jpg
 ```
 

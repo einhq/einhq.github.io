@@ -171,11 +171,12 @@ The group a published module is in says what is installed of it:
 When nothing is to be installed or updated, the panel says "Every published module is installed,
 and none has a newer release this EiN can run."
 
-A module written for a different core API says "Needs core API ^0.6.0, which this EiN does not
-provide." (with its own range), and its button is greyed out. When only its newest release is
+A module written for a different core API says so, as "archive needs core API ^0.9.0, which this EiN
+does not provide: EiN is too old for it. Update EiN first.", or that EiN is too new for it, when the
+module waits for a newer release of its own; and its button is greyed out. When only its newest release is
 written for another core API and an older one runs here, the module is listed at that older
-release, with a note such as "0.3.0 needs core API ^0.8.0, which this EiN does not provide; 0.2.4
-is the newest release it can run.", and **Install** installs 0.2.4. **Refresh** asks the sources
+release, with a note such as "0.3.0 needs core API ^0.8.0, which this EiN does not provide:
+EiN is too old for it; 0.2.4 is the newest release it can run.", and **Install** installs 0.2.4. **Refresh** asks the sources
 again.
 
 In the terminal, `mod search` lists the same, and `mod install` installs:
@@ -239,7 +240,7 @@ its newest release that the module accepts: `archive` needing `ems ^0.1.0` gets 
 when 0.2.0 is out, and the newest in that range this EiN can run. `mod search` lists each module
 at the release `mod install` would take, its version and the core API it needs, and names a newer
 release written for another core API: `archive 0.2.4 (0.3.0 needs core API ^0.8.0, this is
-0.7.2)`.
+0.7.2: update EiN first)`.
 
 The install goes on when the terminal is closed or the connection drops; `mod install` only
 follows it, and stops following when you press <kbd>Ctrl</kbd>+<kbd>C</kbd>. `mod install
@@ -308,7 +309,9 @@ Fetching https://github.com/einhq/module-archive at v0.4.0 (8c2e41d07)...
 The release it takes can be older than the newest published: when the newest needs a newer EiN
 than this one, it takes the newest that runs here. When no release runs here, the module stays as
 it was, does not set up, and `setup.sh`'s list ends with the reason, such as
-`mod install: archive: needs @ein/client ^0.7.0, this core provides 0.8.0`.
+`mod install: archive: needs @ein/client ^0.7.0, this core provides 0.8.0: EiN is too new for it, and
+a newer release of archive is needed`. [What an update of EiN leaves behind](#what-an-update-of-ein-leaves-behind)
+says it before the update.
 
 ## See what can be updated
 
@@ -323,7 +326,30 @@ says when the modules and the services were last checked.
 | **Needs a look**                   | Modules whose setup failed or that are not set up, modules whose repository did not answer, how the last install went, and the supervisor's last job when it failed                                                                                                          |
 
 Update EiN and its services first: a module's newer release may need the newer EiN, and the
-overview offers it once EiN runs it.
+overview offers it once EiN runs it. Until then it says so under **Modules**, as "archive 0.5.0 needs
+core API ^0.9.0, which this EiN does not provide: EiN is too old for it. Update EiN first." A module
+whose newest build is only a prerelease is there too, as "a newer build, not released", unless
+prereleases are installed.
+
+### What an update of EiN leaves behind
+
+A new EiN can change the module API, and a module written for the old one then does not run on it.
+When EiN has a newer release, the overview and **Services beside EiN** say what it does to the
+installed modules before you update: that every one runs on it, or which do not, each with the
+release EiN replaces it with as it starts, or that it will not work, since no release of it
+runs on the new EiN yet. Wait with the update when that is a module you need.
+
+`mod outdated` says the same in the terminal:
+
+```text
+EiN 0.3.8 → 0.4.0, core API 0.16.18 → 0.17.0
+  archive 0.4.0 needs core API ^0.16.6: EiN installs 0.5.0 (v0.5.0), which runs on it, as it starts
+  letters 0.2.0 needs core API ^0.16.0 and will not work: no release of it runs on it
+```
+
+`mod outdated --core 0.3.9` checks the modules against that release of EiN instead, or against a
+branch or a commit. EiN's releases are read from the repository `core` of the first of the
+[module sources](../reference/settings.md#cfg_module_sources) that has one.
 
 ## Update a module
 
@@ -362,7 +388,10 @@ ems 0.1.2 → 0.1.3 (v0.1.3)
 update it to, the same way **Update** does, and lists those that would move on, with the version, or
 the commit when the version is the same, and the release or ref. Names after it list only those
 modules. When every one is current it says `Every module is up to date`; a module whose repository
-does not answer is named with why, and the others are still listed.
+does not answer is named with why, and the others are still listed. A module this EiN cannot run, at
+the version installed or at its newest release, and a newer build that is not released, have a line
+each, such as `archive 0.5.0 cannot be installed: it needs core API ^0.9.0, and this core provides
+0.8.0: EiN is too old for it`.
 
 An update installs what the new version needs and is missing. A module and the modules that depend
 on it ask each other for versions, such as `^0.1.0`, so a new version that one of them does not
@@ -607,15 +636,18 @@ is updated with the deployment.
 ## When a module does not work
 
 Open **Settings → Modules**: a module that does not work is at the top of the list with its badge.
+The **Status** page and `health` name one whose setup failed as `module archive`, a failed check, so
+the verdict is **Needs a person** until it is set up.
 
 **Setup failed.** Its panel shows "Its setup failed" with each problem, as `mod list --long`
 does. The usual ones:
 
-| Problem                                                           | What to do                                                                                                                                                                                     |
-| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `archive: requires module 'ems' (^0.1.0), which is not installed` | Install the missing module: `mod install ems`, or **Install** on the **Install a module** panel.                                                                                               |
-| `archive: requires 'ems' ^0.2.0, but 0.1.0 is installed`          | Update the module it needs.                                                                                                                                                                    |
-| `archive: needs @ein/client ^0.7.0, this core provides 0.6.0`     | The module is written for another version of EiN, often after EiN was updated, and EiN's start found no release of it that fits. Update the module once one is published; until then it waits. |
+| Problem                                                                                                | What to do                                                                                                                             |
+| ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `archive: requires module 'ems' (^0.1.0), which is not installed`                                      | Install the missing module: `mod install ems`, or **Install** on the **Install a module** panel.                                       |
+| `archive: requires 'ems' ^0.2.0, but 0.1.0 is installed`                                               | Update the module it needs.                                                                                                            |
+| `archive: needs @ein/client ^0.7.0, this core provides 0.8.0: EiN is too new for it, …`                | EiN was updated, and its start found no release of the module that fits. Update the module once one is published; until then it waits. |
+| `archive: needs @ein/client ^0.9.0, this core provides 0.8.0: EiN is too old for it: update EiN first` | The module is written for a newer EiN. Update EiN.                                                                                     |
 
 After fixing the cause, set the module up again with `mod setup archive`, or every module with
 `mod setup --all`, which is what EiN runs at each start. Restarting EiN does the same.

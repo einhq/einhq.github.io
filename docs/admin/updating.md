@@ -86,6 +86,10 @@ modules take.
    are still there, and removes the old ones only once EiN is up again; the media service's image
    is about 30 GB. `podman system df` shows the space images take.
 
+4. See what the update does to your modules: **Settings → Modules → Overview**, or `mod outdated` in
+   EiN's terminal, names each one the new EiN cannot run, and whether it has a release that it can
+   ([What an update of EiN leaves behind](modules.md#what-an-update-of-ein-leaves-behind)).
+
 ## Update EiN
 
 Run the installer again, as your own user, on the machine EiN runs on:

@@ -134,6 +134,11 @@
 <td>The language model the Assistant uses, added with <code>--llm</code>.</td>
 </tr>
 <tr>
+<td><code>compose.nominatim.yaml</code></td>
+<td>the deployment</td>
+<td>The address lookup server, added with <code>--nominatim</code>.</td>
+</tr>
+<tr>
 <td><code>llm/</code></td>
 <td>the deployment</td>
 <td>The language model&#39;s chat template.</td>
@@ -222,6 +227,11 @@
 <td><code>EIN_LLM</code></td>
 <td><code>1</code> runs the language model. <code>--llm</code> and <code>--no-llm</code> set it.</td>
 <td><a href="../assistant/language-model.html">The language model</a></td>
+</tr>
+<tr>
+<td><code>EIN_NOMINATIM</code>, <code>EIN_NOMINATIM_REGION</code></td>
+<td><code>1</code> runs the address lookup server, with the map of that region. <code>--nominatim</code> and <code>--no-nominatim</code> set them.</td>
+<td><a href="../archive/places.html#look-addresses-up-on-a-server-of-your-own">Locations and the map</a></td>
 </tr>
 <tr>
 <td><code>EIN_GPU</code></td>
@@ -323,6 +333,16 @@
 <td><code>LLM_GGUF_REPO</code>, <code>LLM_GGUF_FILE</code>, <code>LLM_IMAGE</code>, <code>LLM_CARD_RESERVE_MB</code></td>
 <td>compose</td>
 <td>The language model&#39;s file, image and share of the card.</td>
+</tr>
+<tr>
+<td><code>EIN_NOMINATIM_DIR</code>, <code>NOMINATIM_MEMORY</code></td>
+<td><code>setup.sh</code>, compose</td>
+<td>The folder of the address lookup server&#39;s map, instead of <code>nominatim</code> in the data folder, and the most memory it may use, <code>4g</code> unless set.</td>
+</tr>
+<tr>
+<td><code>EIN_NOMINATIM_BIND</code></td>
+<td><code>setup.sh</code></td>
+<td>Publishes the address lookup server on this address of the machine, at <code>EIN_NOMINATIM_PORT</code> (18280), for an EiN on another machine. See <a href="../admin/network.html">Ports, HTTPS and remote access</a>.</td>
 </tr>
 <tr>
 <td><code>TRUSTED_PROXIES</code></td>

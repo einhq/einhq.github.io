@@ -435,7 +435,9 @@ sidecar alike, and <strong>Set location</strong> refuses it.</p>
 service, which turns coordinates into a street address. Only the coordinates are sent, never the
 picture. The address shows in the place section of the details panel, and in the viewer&#39;s bar when
 the picture is linked to no location. It can arrive a while after the picture: Nominatim answers
-one question a second, and a lookup that fails is asked again later. Pictures taken within about
+one question a second, and a lookup it cannot answer now waits and is asked again. An administrator
+can <a href="places.html#look-addresses-up-on-a-server-of-your-own">run a Nominatim server beside EiN</a>, which
+answers faster and keeps the coordinates on the machine. Pictures taken within about
 ten metres of each other share one lookup, so an album shot in one place costs one question.</p>
 <p><strong>Locations.</strong> When a picture gets a position, EiN links it to the location whose shape contains the
 point, the nearest one when several do. A shape is a circle or a polygon drawn for the location, or
@@ -551,11 +553,14 @@ were taken in another time zone than your browser&#39;s; see the warning under
 address once per picture and does not look again when the point moves. An administrator can look
 it up again in the terminal with <code>geocode-position -f &#39;&lt;file&gt;/position&#39;</code>.</li>
 <li><strong>A picture is on the map but has no street address.</strong> The lookup has not run yet, or the machine
-EiN runs on cannot reach <code>nominatim.openstreetmap.org</code>. It is asked again later.</li>
-<li><strong>Many pictures fail their street address with &quot;nominatim has blocked this installation&quot;.</strong>
+EiN runs on cannot reach <code>nominatim.openstreetmap.org</code>. The lookup waits, and is asked again every
+few minutes.</li>
+<li><strong>Many pictures wait for their street address with &quot;nominatim has blocked this installation&quot;.</strong>
 Nominatim refused EiN with 403 &quot;Access blocked&quot;, which it does to an address that has asked it
 too much, and lifts after some hours without requests. EiN stops asking for six hours at the first
-403, and the failed lookups are run again with <code>pipeline heal --apply --now</code> once it is over.</li>
+403, and the waiting lookups go on by themselves once it is over.
+<a href="places.html#look-addresses-up-on-a-server-of-your-own">A Nominatim server of your own</a> has no such
+limit.</li>
 <li><strong>The picture is not linked to the location you picked.</strong> That location is a single point, which
 contains nothing. Draw a circle or a polygon for it, as
 <a href="places.html">Locations and the map</a> describes, and the pictures inside join it.</li>

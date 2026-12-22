@@ -266,8 +266,9 @@ them, its admins included, who go through <code>group-add-member</code>, <code>g
 <code>group-remove-member</code>. See <a href="accounts.html#a-groups-admins">A group&#39;s admins</a>.</li>
 <li><strong>Groups are read when someone signs in.</strong> A person added to or taken out of a group keeps the
 groups they signed in with until they sign in again, and so with being named or no longer an
-admin; <code>user-whoami</code> shows both as <code>gids</code> and <code>adminGids</code>. Membership of <code>sudo</code> is the exception: it
-counts at once, and taking someone out of <code>sudo</code> ends their admin mode at once.</li>
+admin; <code>user-whoami</code> shows both as <code>gids</code> and <code>adminGids</code>. Two things count at
+once: taking someone out of <code>sudo</code> ends their admin mode, and taking them out of any group closes
+the live connections, such as to a game&#39;s server, that only the group let them open.</li>
 <li><strong>Hidden things are hidden at sign-in.</strong> A sign-in shows them only after its password
 (<code>hidden on</code>, for one terminal or with <code>--session</code> for the whole sign-in); <code>user-whoami</code> says
 <code>seesHidden</code>. Hiding them again reaches every open page, terminal, running command, download and
@@ -556,7 +557,7 @@ administrator sets under <strong>Settings → Permissions</strong>, on the <stro
 <strong>Access</strong> dialog and <code>access-set --default-owner</code> apply it to a node. With the Archive installed, a
 new album, made in the Web UI or with <code>album create</code>, and what staging publishes start with
 it.</p>
-<figure class="shot"><a href="../../assets/shots/settings-permissions@2x.webp"><img src="../../assets/shots/settings-permissions.webp" srcset="../../assets/shots/settings-permissions.webp 1x, ../../assets/shots/settings-permissions@2x.webp 2x" alt="The Permissions tab of Settings: the New users card with Users (users) chosen under Groups, the Visitors card with Visitors may browse on, the Access card saying &quot;Shared with Users: the owner can change it, members can see it, anyone else can't see it&quot;, with Owner empty (the person who creates it), Group Users and Permissions Owner Edit, Group &quot;users&quot; View, Everyone else None, as 0750" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>The Sharing card sets what every new album starts with, and says in a sentence what that comes to.</figcaption></figure>
+<figure class="shot"><a href="../../assets/shots/settings-permissions@2x.webp"><img src="../../assets/shots/settings-permissions.webp" srcset="../../assets/shots/settings-permissions.webp 1x, ../../assets/shots/settings-permissions@2x.webp 2x" alt="The Permissions tab of Settings: the New users card with Users (users) chosen under Groups, the Visitors card with Visitors may browse on and an empty Public address, the Access card saying &quot;Shared with Users: the owner can change it, members can see it, anyone else can't see it&quot;, with Owner empty (the person who creates it), Group Users and Permissions Owner Edit, Group &quot;users&quot; View, Everyone else None, as 0750" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>The Access card sets what every new album starts with, and says in a sentence what that comes to.</figcaption></figure>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -584,9 +585,9 @@ it.</p>
 </div>
 <p>With the defaults, a new album is therefore owned by its creator, seen by everyone with an
 account and changed only by its owner. Each person narrows or widens that for what they create with
-<strong>How widely what you create is shared</strong> on their profile
+<strong>Who has access to what you create</strong> on their profile
 (<a href="../reference/settings.html#cfg_user_default_access"><code>CFG_USER_DEFAULT_ACCESS</code></a>); see
-<a href="../guide/profile.html#how-widely-what-you-create-is-shared">Your profile</a>. With the defaults,
+<a href="../guide/profile.html#who-has-access-to-what-you-create">Your profile</a>. With the defaults,
 <strong>Default</strong> in the <strong>Access</strong> dialog lets everyone with an account see a node.</p>
 <p>The same settings in the terminal, in the octal form:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal, as the administrator</span>
@@ -770,7 +771,8 @@ reaches more than they do. A socket made under the node after the link counts to
 one elsewhere that a softlink under the node leads to, when the link&#39;s creator or the
 administrator made that softlink: a game keeps its hosted servers apart from itself that way.
 A softlink someone else put there leads nowhere for the link. Turning the link off, or its expiry,
-closes the connections.</li>
+closes the connections, and so does its creator losing the socket: a disabled account, a group they
+were taken out of, a changed access.</li>
 </ul>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
 share-link create /groups/family/game --page /games --sockets

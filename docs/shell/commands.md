@@ -4,7 +4,7 @@ This page is for power users and administrators who know what they want to do an
 
 ## How to read the tables
 
-- Every command runs as you, with your permissions, in [the terminal](terminal.md) or over [SSH](ssh-sftp.md). The examples use the demo archive's invented Wrenfield family: the album `/archive/albums/christmas-2019`, the person `/archive/people/peggy-wrenfield`, the account `helen`. Albums and people come with the [Archive](../archive/index.md), so those paths are there once it is installed.
+- Every command runs as you, with your permissions, in [the terminal](terminal.md) or over [SSH](ssh-sftp.md). The examples use the demo archive's invented Wrenfield family: the album `/archive/albums/christmas-2019`, the person `/archive/people/Peggy_Wrenfield`, the account `helen`. Albums and people come with the [Archive](../archive/index.md), so those paths are there once it is installed.
 - _administrators only_ marks a command that anyone else is refused before it starts, with `<name>: permission denied: only an administrator may run it`. A member of the `sudo` group can type `admin` to act as the administrator in that terminal. [Accounts and groups](../admin/accounts.md) explains who that is.
 - This page has core's commands. The modules' commands come with their [modules](../admin/modules.md), and their tasks are on [Archive commands by task](../archive/tasks.md) and [Assistant commands by task](../assistant/tasks.md); the [media service](../ems/index.md)'s are on its page. Without the module, the shell answers `error: command '<name>' not found`. `mod list` shows what is installed.
 - A command of a family can be typed as two words: `mod install` is `mod-install`, and `pipeline status` is `pipeline-status`. The families are `access`, `config`, `docs`, `group`, `mod`, `pipeline`, `pool`, `service` and `user`, and with the archive also `person` and `camera`. `<family> --help`, such as `mod --help`, lists its subcommands; typing `mod` alone answers `mod: missing subcommand`.
@@ -124,7 +124,7 @@ A change of groups applies the next time that person signs in. To let someone us
 | Show a node's access list                          | `acl <path>`                                               | [acl](../reference/commands-core.md#acl)                 |
 | Add or remove an access list entry                 | `acl -m u:anna:rx <path>`, `acl -x u:anna <path>`          | [acl](../reference/commands-core.md#acl)                 |
 
-The recursive flag of `chmod`, `chown` and `acl` is a lower-case `-r`. A share link made with `share-link create` lasts 30 days unless you give `--expires` or `--never`. [Access](../guide/access.md) shows the Share dialog that does the same in the Web UI.
+The recursive flag of `chmod`, `chown` and `acl` is a lower-case `-r`. A share link made with `share-link create` lasts 30 days unless you give `--expires` or `--never`. [Access](../guide/access.md) shows the **Access** dialog that does the same in the Web UI.
 
 ## Settings and modules
 

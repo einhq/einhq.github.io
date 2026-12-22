@@ -2,9 +2,9 @@
 
 # Archive commands
 
-The commands the archive module adds. They are there once the module is installed. 151 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
+The commands the archive module adds. They are there once the module is installed. 152 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
 
-[album](#album) · [album-cover](#album-cover) · [album-device-add](#album-device-add) · [album-device-list](#album-device-list) · [album-device-rm](#album-device-rm) · [album-profile](#album-profile) · [album-random](#album-random) · [album-span](#album-span) · [album-stack](#album-stack) · [anniversaries](#anniversaries) · [archive-bridge](#archive-bridge) · [archive-parse](#archive-parse) · [assign-faces](#assign-faces) · [assign-speakers](#assign-speakers) · [auto-album-assign](#auto-album-assign) · [auto-album-cluster](#auto-album-cluster) · [camera](#camera) · [camera-clip](#camera-clip) · [camera-cover](#camera-cover) · [camera-create](#camera-create) · [camera-device](#camera-device) · [camera-faces](#camera-faces) · [camera-info](#camera-info) · [camera-link](#camera-link) · [camera-list](#camera-list) · [camera-match](#camera-match) · [camera-relink](#camera-relink) · [camera-remove-owner](#camera-remove-owner) · [camera-scan](#camera-scan) · [camera-set-owner](#camera-set-owner) · [camera-timeline](#camera-timeline) · [camera-update](#camera-update) · [camera-usage](#camera-usage) · [cluster-faces](#cluster-faces) · [cluster-voices](#cluster-voices) · [dayinhistory](#dayinhistory) · [detect-faces](#detect-faces) · [duplicates](#duplicates) · [events-anniversaries](#events-anniversaries) · [exif-interpret](#exif-interpret) · [face-add](#face-add) · [face-confirm](#face-confirm) · [face-doubt](#face-doubt) · [face-merge](#face-merge) · [face-remove](#face-remove) · [face-reset](#face-reset) · [face-set-box](#face-set-box) · [file-set-description](#file-set-description) · [file-set-orientation](#file-set-orientation) · [file-set-photographer](#file-set-photographer) · [file-set-position](#file-set-position) · [file-set-speaker](#file-set-speaker) · [file-set-time](#file-set-time) · [find-within](#find-within) · [gedcom-import](#gedcom-import) · [gedcom-read](#gedcom-read) · [gedcom-stage](#gedcom-stage) · [geocode-files](#geocode-files) · [geocode-location](#geocode-location) · [geocode-position](#geocode-position) · [gpx-info](#gpx-info) · [hello](#hello) · [label-model](#label-model) · [latest](#latest) · [location-link-media](#location-link-media) · [location-list](#location-list) · [location-locate](#location-locate) · [location-region](#location-region) · [location-timeline](#location-timeline) · [location-update](#location-update) · [media-details](#media-details) · [media-heal](#media-heal) · [media-resolve-time](#media-resolve-time) · [media-scan](#media-scan) · [media-sidecars](#media-sidecars) · [members-album](#members-album) · [merge-duplicates](#merge-duplicates) · [news-albums](#news-albums) · [onthisday-media](#onthisday-media) · [parse-eval](#parse-eval) · [person](#person) · [person-add-event](#person-add-event) · [person-check](#person-check) · [person-children](#person-children) · [person-cover](#person-cover) · [person-create](#person-create) · [person-detach](#person-detach) · [person-discard](#person-discard) · [person-faces](#person-faces) · [person-family-tree](#person-family-tree) · [person-fixup](#person-fixup) · [person-graph](#person-graph) · [person-how-related](#person-how-related) · [person-info](#person-info) · [person-list](#person-list) · [person-merge](#person-merge) · [person-name](#person-name) · [person-relatives](#person-relatives) · [person-remove](#person-remove) · [person-remove-home](#person-remove-home) · [person-set-home](#person-set-home) · [person-set-parent](#person-set-parent) · [person-set-partner](#person-set-partner) · [person-stats](#person-stats) · [person-timeline](#person-timeline) · [person-unknown](#person-unknown) · [person-update](#person-update) · [person-voices](#person-voices) · [raw](#raw) · [regenerate-face-crops](#regenerate-face-crops) · [search-album](#search-album) · [search-camera](#search-camera) · [search-document](#search-document) · [search-location](#search-location) · [search-media](#search-media) · [search-people](#search-people) · [search-track](#search-track) · [see-speakers](#see-speakers) · [source-add](#source-add) · [source-list](#source-list) · [source-rm](#source-rm) · [staging](#staging) · [staging-hold](#staging-hold) · [subcluster-faces](#subcluster-faces) · [subcluster-voices](#subcluster-voices) · [subject-camera](#subject-camera) · [subject-location](#subject-location) · [subject-person](#subject-person) · [subjects-in](#subjects-in) · [timeline](#timeline) · [timeline-facets](#timeline-facets) · [track-append](#track-append) · [track-home](#track-home) · [track-import](#track-import) · [track-list](#track-list) · [track-mark](#track-mark) · [track-move](#track-move) · [track-places](#track-places) · [track-read](#track-read) · [track-stage](#track-stage) · [track-trips](#track-trips) · [track-update](#track-update) · [track-weather](#track-weather) · [trip-album](#trip-album) · [trip-edit](#trip-edit) · [trip-list](#trip-list) · [user-set-person](#user-set-person) · [voiceprint-file](#voiceprint-file) · [weather](#weather) · [weather-forecast](#weather-forecast) · [weather-photo](#weather-photo)
+[album](#album) · [album-cover](#album-cover) · [album-device-add](#album-device-add) · [album-device-list](#album-device-list) · [album-device-rm](#album-device-rm) · [album-profile](#album-profile) · [album-random](#album-random) · [album-span](#album-span) · [album-stack](#album-stack) · [anniversaries](#anniversaries) · [archive-bridge](#archive-bridge) · [archive-parse](#archive-parse) · [assign-faces](#assign-faces) · [assign-speakers](#assign-speakers) · [auto-album-assign](#auto-album-assign) · [auto-album-cluster](#auto-album-cluster) · [camera](#camera) · [camera-clip](#camera-clip) · [camera-cover](#camera-cover) · [camera-create](#camera-create) · [camera-device](#camera-device) · [camera-faces](#camera-faces) · [camera-info](#camera-info) · [camera-link](#camera-link) · [camera-list](#camera-list) · [camera-match](#camera-match) · [camera-relink](#camera-relink) · [camera-remove-owner](#camera-remove-owner) · [camera-scan](#camera-scan) · [camera-set-owner](#camera-set-owner) · [camera-timeline](#camera-timeline) · [camera-update](#camera-update) · [camera-usage](#camera-usage) · [cluster-faces](#cluster-faces) · [cluster-voices](#cluster-voices) · [dayinhistory](#dayinhistory) · [detect-faces](#detect-faces) · [duplicates](#duplicates) · [events-anniversaries](#events-anniversaries) · [exif-interpret](#exif-interpret) · [face-add](#face-add) · [face-confirm](#face-confirm) · [face-doubt](#face-doubt) · [face-merge](#face-merge) · [face-remove](#face-remove) · [face-reset](#face-reset) · [face-set-box](#face-set-box) · [file-set-description](#file-set-description) · [file-set-orientation](#file-set-orientation) · [file-set-photographer](#file-set-photographer) · [file-set-position](#file-set-position) · [file-set-speaker](#file-set-speaker) · [file-set-time](#file-set-time) · [find-within](#find-within) · [gedcom-import](#gedcom-import) · [gedcom-read](#gedcom-read) · [gedcom-stage](#gedcom-stage) · [geocode-files](#geocode-files) · [geocode-location](#geocode-location) · [geocode-position](#geocode-position) · [gpx-info](#gpx-info) · [hello](#hello) · [label-model](#label-model) · [latest](#latest) · [location-link-media](#location-link-media) · [location-list](#location-list) · [location-locate](#location-locate) · [location-region](#location-region) · [location-timeline](#location-timeline) · [location-update](#location-update) · [media-details](#media-details) · [media-heal](#media-heal) · [media-resolve-time](#media-resolve-time) · [media-scan](#media-scan) · [media-sidecars](#media-sidecars) · [members-album](#members-album) · [merge-duplicates](#merge-duplicates) · [news-albums](#news-albums) · [onthisday-media](#onthisday-media) · [parse-eval](#parse-eval) · [person](#person) · [person-add-event](#person-add-event) · [person-check](#person-check) · [person-children](#person-children) · [person-cover](#person-cover) · [person-create](#person-create) · [person-detach](#person-detach) · [person-discard](#person-discard) · [person-faces](#person-faces) · [person-family-tree](#person-family-tree) · [person-fixup](#person-fixup) · [person-graph](#person-graph) · [person-how-related](#person-how-related) · [person-info](#person-info) · [person-list](#person-list) · [person-merge](#person-merge) · [person-name](#person-name) · [person-relatives](#person-relatives) · [person-remove](#person-remove) · [person-remove-home](#person-remove-home) · [person-rename](#person-rename) · [person-set-home](#person-set-home) · [person-set-parent](#person-set-parent) · [person-set-partner](#person-set-partner) · [person-stats](#person-stats) · [person-timeline](#person-timeline) · [person-unknown](#person-unknown) · [person-update](#person-update) · [person-voices](#person-voices) · [raw](#raw) · [regenerate-face-crops](#regenerate-face-crops) · [search-album](#search-album) · [search-camera](#search-camera) · [search-document](#search-document) · [search-location](#search-location) · [search-media](#search-media) · [search-people](#search-people) · [search-track](#search-track) · [see-speakers](#see-speakers) · [source-add](#source-add) · [source-list](#source-list) · [source-rm](#source-rm) · [staging](#staging) · [staging-hold](#staging-hold) · [subcluster-faces](#subcluster-faces) · [subcluster-voices](#subcluster-voices) · [subject-camera](#subject-camera) · [subject-location](#subject-location) · [subject-person](#subject-person) · [subjects-in](#subjects-in) · [timeline](#timeline) · [timeline-facets](#timeline-facets) · [track-append](#track-append) · [track-home](#track-home) · [track-import](#track-import) · [track-list](#track-list) · [track-mark](#track-mark) · [track-move](#track-move) · [track-places](#track-places) · [track-read](#track-read) · [track-stage](#track-stage) · [track-trips](#track-trips) · [track-update](#track-update) · [track-weather](#track-weather) · [trip-album](#trip-album) · [trip-edit](#trip-edit) · [trip-list](#trip-list) · [user-set-person](#user-set-person) · [voiceprint-file](#voiceprint-file) · [weather](#weather) · [weather-forecast](#weather-forecast) · [weather-photo](#weather-photo)
 
 ## A
 
@@ -1223,7 +1223,7 @@ file-set-photographer <file> <person>
 | `<person>` | VFS path to person node. |
 
 ```bash
-file-set-photographer /archive/albums/Exempelalbum_2019/files/IMG_0007.jpg /archive/people/anna-exempel
+file-set-photographer /archive/albums/Exempelalbum_2019/files/IMG_0007.jpg /archive/people/Anna_Exempel
 ```
 
 With `JSON_OUTPUT=1`: nothing; the photographer link is written.
@@ -1272,7 +1272,7 @@ file-set-speaker <file> <lines>...
 | `<lines>...` | \<start>-\<end>=\<who>, in seconds; who is a voice of the recording (s1), a person's path, new:\<name>, none, or auto for whoever was heard. |
 
 ```bash
-file-set-speaker /archive/albums/Exempelalbum_2019/files/MVI_0042.MOV 12.3-15.2=/archive/people/anna-exempel 15.2-17=s1
+file-set-speaker /archive/albums/Exempelalbum_2019/files/MVI_0042.MOV 12.3-15.2=/archive/people/Anna_Exempel 15.2-17=s1
 file-set-speaker /archive/albums/Exempelalbum_2019/files/MVI_0042.MOV '20-22.5=new:Disa Exempel' 30-31=none
 ```
 
@@ -1362,7 +1362,7 @@ gedcom-import [--match=<string>] [--new=<string>] [--skip=<string>] [--dry-run] 
 ```bash
 gedcom-import /home/ruby/wrenfield.ged --dry-run
 gedcom-import /home/ruby/wrenfield.ged
-gedcom-import /home/ruby/staging/files/inbox/upload-2026-11-01/wrenfield.ged --match @I3@=ruby-wrenfield --new @I4@ --skip @I9@
+gedcom-import /home/ruby/staging/files/inbox/upload-2026-11-01/wrenfield.ged --match @I3@=Ruby_Wrenfield --new @I4@ --skip @I9@
 ```
 
 With `JSON_OUTPUT=1`: the kept file, who each individual was found to be or was made, what was skipped, and how many relations, events and homes were added.
@@ -1389,7 +1389,7 @@ gedcom-read [--match=<string>] [--new=<string>] [--skip=<string>] <file>
 
 ```bash
 gedcom-read /home/ruby/staging/files/inbox/upload-2026-11-01/wrenfield.ged
-gedcom-read /home/ruby/staging/files/inbox/upload-2026-11-01/wrenfield.ged --match @I3@=ruby-wrenfield
+gedcom-read /home/ruby/staging/files/inbox/upload-2026-11-01/wrenfield.ged --match @I3@=Ruby_Wrenfield
 ```
 
 With `JSON_OUTPUT=1`: each individual with their names, dates and relatives in the file, whether they would be matched, made or left out, and their candidates; and the archive's people named, with their relatives.
@@ -2011,13 +2011,13 @@ People and family tree management.
 person <subcommand>
 ```
 
-| Argument       | What it is                                                                                                                                                                                   |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `<subcommand>` | Subcommand: list, create, name, merge, detach, discard, unknown, faces, set-parent, set-partner, remove, add-event, info, children, family-tree, graph, timeline, how-related, check, fixup. |
+| Argument       | What it is                                                                                                                                                                                           |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `<subcommand>` | Subcommand: list, create, name, rename, merge, detach, discard, unknown, faces, set-parent, set-partner, remove, add-event, info, children, family-tree, graph, timeline, how-related, check, fixup. |
 
 ```bash
-person info /archive/people/anna-exempel
-person create /archive/people/cecilia-exempel --name 'Cecilia Exempel'
+person info /archive/people/Anna_Exempel
+person create /archive/people/Cecilia_Exempel --name 'Cecilia Exempel'
 ```
 
 With `JSON_OUTPUT=1`: whatever the subcommand answers with; 'person' alone lists the subcommands.
@@ -2048,9 +2048,9 @@ person-add-event [--type=<string>] [--date=<string>] [--qualifier=<string>] [--b
 | `--writer=<path>`      | the person who wrote the text, linked as the event's `writer`; without it, whoever adds the event.                     |
 
 ```bash
-person-add-event --date 1998-06 --body 'Flyttade till Lund' /archive/people/anna-exempel
-person-add-event --type marriage --date 1972-05-20 /archive/people/anna-exempel wedding
-person-add-event --date 2019-07-14 --body 'A day on the water' --writer /archive/people/anna-exempel /archive/albums/Exempelalbum_2019
+person-add-event --date 1998-06 --body 'Flyttade till Lund' /archive/people/Anna_Exempel
+person-add-event --type marriage --date 1972-05-20 /archive/people/Anna_Exempel wedding
+person-add-event --date 2019-07-14 --body 'A day on the water' --writer /archive/people/Anna_Exempel /archive/albums/Exempelalbum_2019
 ```
 
 With `JSON_OUTPUT=1`: the event path; the event is written, and for a dated birth/death the born/died attr.
@@ -2094,7 +2094,7 @@ person-children <target>
 | `<target>` | VFS path to person node. |
 
 ```bash
-person-children /archive/people/bo-exempel
+person-children /archive/people/Bo_Exempel
 ```
 
 With `JSON_OUTPUT=1`: each child's name and slug.
@@ -2122,7 +2122,7 @@ person-cover [--all] [--file=<path>] [--repick] [--limit=<number>] [--verbose] <
 | `--verbose`        | print each person as it is written.                                                 |
 
 ```bash
-person-cover /archive/people/anna-exempel
+person-cover /archive/people/Anna_Exempel
 person-cover --file /archive/media/2019/IMG_0001.jpg
 person-cover --all --limit 50
 person-cover --all --repick
@@ -2154,7 +2154,7 @@ person-create [--name=<string>] [--fullname=<string>] [--gender=<string>] [--bor
 | `--allergies=<string>`, `-a` | Allergy notes.                        |
 
 ```bash
-person-create /archive/people/disa-exempel --name 'Disa Exempel' --born 2019-01-01
+person-create /archive/people/Disa_Exempel --name 'Disa Exempel' --born 2019-01-01
 ```
 
 With `JSON_OUTPUT=1`: nothing; the person node is created.
@@ -2237,10 +2237,10 @@ person-faces [--limit=<string>] [--offset=<string>] [--sort=<string>] [--at=<str
 | `--doubtful`        | only the faces in question: questioned by somebody, or found looking like somebody else.                                            |
 
 ```bash
-person-faces /archive/people/anna-exempel
-person-faces --limit 20 --sort date /archive/people/anna-exempel
-person-faces --sort newest --at 2012-06 /archive/people/anna-exempel
-person-faces --doubtful --sort doubt /archive/people/anna-exempel
+person-faces /archive/people/Anna_Exempel
+person-faces --limit 20 --sort date /archive/people/Anna_Exempel
+person-faces --sort newest --at 2012-06 /archive/people/Anna_Exempel
+person-faces --doubtful --sort doubt /archive/people/Anna_Exempel
 ```
 
 With `JSON_OUTPUT=1`: the faces assigned to the person, with the photo each came from; JSON pages, and nextOffset starts the next page.
@@ -2265,7 +2265,7 @@ person-family-tree [--up=<number>] [--down=<number>] <target>
 | `--down=<number>` | descendant generations (default 2) |
 
 ```bash
-person-family-tree --up 2 --down 2 /archive/people/anna-exempel
+person-family-tree --up 2 --down 2 /archive/people/Anna_Exempel
 ```
 
 With `JSON_OUTPUT=1`: the person's ancestors and descendants to the given depth.
@@ -2317,9 +2317,9 @@ person-graph [--up=<number>] [--down=<number>] [--only=<path>] [--to=<path>] <ta
 | `--to=<path>`     | draw the line of relations from the person to this one: how the two are related (repeatable) |
 
 ```bash
-person-graph --up 2 --down 2 /archive/people/anna-exempel
-person-graph /archive/people/anna-exempel --only /archive/people/bo-exempel --only /archive/people/cecilia-exempel
-person-graph /archive/people/anna-exempel --to /archive/people/bo-exempel
+person-graph --up 2 --down 2 /archive/people/Anna_Exempel
+person-graph /archive/people/Anna_Exempel --only /archive/people/Bo_Exempel --only /archive/people/Cecilia_Exempel
+person-graph /archive/people/Anna_Exempel --to /archive/people/Bo_Exempel
 ```
 
 With `JSON_OUTPUT=1`: the family graph around the person as nodes and edges, for drawing.
@@ -2345,8 +2345,8 @@ person-how-related [--lang=<string>] [--json] <a> <b>
 | `--json`          | JSON output.                         |
 
 ```bash
-person-how-related /archive/people/anna-exempel /archive/people/bo-exempel
-person-how-related --lang sv /archive/people/anna-exempel /archive/people/bo-exempel
+person-how-related /archive/people/Anna_Exempel /archive/people/Bo_Exempel
+person-how-related --lang sv /archive/people/Anna_Exempel /archive/people/Bo_Exempel
 ```
 
 With `JSON_OUTPUT=1`: the kinship term in English and Swedish, as a sentence to repeat as it comes.
@@ -2366,7 +2366,7 @@ person-info <target>
 | `<target>` | VFS path to person node. |
 
 ```bash
-person-info /archive/people/bo-exempel
+person-info /archive/people/Bo_Exempel
 ```
 
 With `JSON_OUTPUT=1`: the person's name, birth and death dates, their parents, partners and children, and their events.
@@ -2412,7 +2412,7 @@ person-merge [--dry-run] [--force] [--before-birth] [--verbose] <src...> <dst>
 | `--verbose`      | print detail.                                                                                         |
 
 ```bash
-person-merge /archive/people/unnamed-1 /archive/people/anna-exempel
+person-merge /archive/people/unnamed-1 /archive/people/Anna_Exempel
 ```
 
 With `JSON_OUTPUT=1`: what moved; with --dry-run, what would move.
@@ -2467,9 +2467,9 @@ person-relatives [--relation=<string>] [--age=<number>] <person>
 | `--age=<number>`      | also give the capture-date span in which each relative was this many years old. |
 
 ```bash
-person-relatives /archive/people/anna-exempel --relation moster
-person-relatives anna-exempel --relation 'mammas syster'
-person-relatives anna-exempel --relation dotter --age 6
+person-relatives /archive/people/Anna_Exempel --relation moster
+person-relatives Anna_Exempel --relation 'mammas syster'
+person-relatives Anna_Exempel --relation dotter --age 6
 ```
 
 With `JSON_OUTPUT=1`: each relative the phrase reaches, with their path, name, birth and death dates and what they are to the person in Swedish and English; with --age, the capture-date span to search in.
@@ -2490,7 +2490,7 @@ person-remove <a> <b>
 | `<b>`    | second person. |
 
 ```bash
-person-remove /archive/people/anna-exempel /archive/people/bo-exempel
+person-remove /archive/people/Anna_Exempel /archive/people/Bo_Exempel
 ```
 
 With `JSON_OUTPUT=1`: nothing; the relation is removed from both sides.
@@ -2511,10 +2511,38 @@ person-remove-home <person> <location>
 | `<location>` | VFS path to a location.  |
 
 ```bash
-person-remove-home /archive/people/anna-exempel /archive/locations/Exempelstad
+person-remove-home /archive/people/Anna_Exempel /archive/locations/Exempelstad
 ```
 
 With `JSON_OUTPUT=1`: nothing; the residence relation is removed from both sides.
+
+### `person-rename`
+
+Give a person another slug, moving every link to them along (photos, relatives, homes, cameras, accounts)
+
+<small>changes things</small>
+
+```text
+person-rename [--slug=<string>] [--all] [--dry-run] [--verbose] [<person...>]
+```
+
+| Argument        | What it is                                                   |
+| --------------- | ------------------------------------------------------------ |
+| `[<person...>]` | path of a named person, or their slug under /archive/people. |
+
+| Option            | What it does                                                                               |
+| ----------------- | ------------------------------------------------------------------------------------------ |
+| `--slug=<string>` | the new slug, written as Capital_Underscore (default: derived from the name they have now) |
+| `--all`           | every person whose slug is not Capital_Underscore, instead of the people named.            |
+| `--dry-run`       | report what would change without changing anything.                                        |
+| `--verbose`       | list each link too.                                                                        |
+
+```bash
+person-rename /archive/people/Anna_Exempel --slug Anna_Exempelsson
+person-rename --all --dry-run
+```
+
+With `JSON_OUTPUT=1`: each person renamed: their old and new path, how many links followed and how many of those took the new slug as their name; with --dry-run, what would change.
 
 ### `person-set-home`
 
@@ -2538,7 +2566,7 @@ person-set-home [--from=<string>] [--to=<string>] [--update] <person> <location>
 | `--update`        | rewrite the span of a residence that already exists; the flags given are the new span. |
 
 ```bash
-person-set-home --from 2001-01 /archive/people/anna-exempel /archive/locations/Exempelstad
+person-set-home --from 2001-01 /archive/people/Anna_Exempel /archive/locations/Exempelstad
 ```
 
 With `JSON_OUTPUT=1`: nothing; the residence relation is written on both sides.
@@ -2563,8 +2591,8 @@ person-set-parent [--kind=<string>] <child> <parent>
 | `--kind=<string>` | blood (default) \| adoptive \| step \| foster. |
 
 ```bash
-person-set-parent /archive/people/cecilia-exempel /archive/people/anna-exempel
-person-set-parent --kind adoptive /archive/people/disa-exempel /archive/people/bo-exempel
+person-set-parent /archive/people/Cecilia_Exempel /archive/people/Anna_Exempel
+person-set-parent --kind adoptive /archive/people/Disa_Exempel /archive/people/Bo_Exempel
 ```
 
 With `JSON_OUTPUT=1`: nothing; the link is written.
@@ -2591,7 +2619,7 @@ person-set-partner [--kind=<string>] [--from=<string>] [--to=<string>] <a> <b>
 | `--to=<string>`   | partnership end date.         |
 
 ```bash
-person-set-partner --kind married --from 2001-01-01 /archive/people/anna-exempel /archive/people/bo-exempel
+person-set-partner --kind married --from 2001-01-01 /archive/people/Anna_Exempel /archive/people/Bo_Exempel
 ```
 
 With `JSON_OUTPUT=1`: nothing; the link is written in both directions.
@@ -2631,7 +2659,7 @@ person-timeline [--no-albums] <target>
 | `--no-albums` | skip the albums, which are most of the cost — the life itself in a few round trips. |
 
 ```bash
-person-timeline /archive/people/anna-exempel
+person-timeline /archive/people/Anna_Exempel
 ```
 
 With `JSON_OUTPUT=1`: the person's life in order: events, homes, partnerships, children and the albums they appear in.
@@ -2720,7 +2748,7 @@ person-voices [--limit=<string>] [--offset=<string>] [--sort=<string>] <person>
 | `--sort=<string>`   | 'duration' (most spoken first, default), 'file', or chronological 'date'. |
 
 ```bash
-person-voices /archive/people/anna-exempel
+person-voices /archive/people/Anna_Exempel
 ```
 
 With `JSON_OUTPUT=1`: every recording voice assigned to the person, with its talk time and the moment to play.
@@ -3019,8 +3047,8 @@ source-add [--copy] [--name=<string>] <node> <file>
 | `--name=<string>` | the name to keep it under, instead of its own.                |
 
 ```bash
-source-add /archive/people/ruby-wrenfield /tmp/upload-3f2a.pdf --name baptism-1962.pdf
-source-add /archive/people/harold-wrenfield /archive/sources/documents/baptism-1962.pdf
+source-add /archive/people/Ruby_Wrenfield /tmp/upload-3f2a.pdf --name baptism-1962.pdf
+source-add /archive/people/Harold_Wrenfield /archive/sources/documents/baptism-1962.pdf
 ```
 
 With `JSON_OUTPUT=1`: where the file is kept, the link made in the node's sources/, and whether the same bytes were kept already.
@@ -3041,7 +3069,7 @@ source-list <node>
 
 ```bash
 source-list /archive/cameras/ruby-iphone/track
-source-list /archive/people/ruby-wrenfield
+source-list /archive/people/Ruby_Wrenfield
 ```
 
 With `JSON_OUTPUT=1`: one row per kept file: its link name, path, size, type, when written, and the GEDCOM record for a person.
@@ -3062,7 +3090,7 @@ source-rm <node> <file>
 | `<file>` | the kept file's path, or the link's name in the node's sources/. |
 
 ```bash
-source-rm /archive/people/ruby-wrenfield baptism-1962.pdf
+source-rm /archive/people/Ruby_Wrenfield baptism-1962.pdf
 ```
 
 With `JSON_OUTPUT=1`: the link taken away, and the kept file removed with it, if it was.
@@ -3215,7 +3243,7 @@ subcluster-faces [--threshold=<string>] [-k <string>] [--verbose] <person>
 | `--verbose`            | list the photos in each group.                                                             |
 
 ```bash
-subcluster-faces /archive/people/anna-exempel
+subcluster-faces /archive/people/Anna_Exempel
 ```
 
 With `JSON_OUTPUT=1`: the sub-clusters the person's faces fall into, which is how two people fused into one show up.
@@ -3241,7 +3269,7 @@ subcluster-voices [--threshold=<string>] [-k <string>] [--verbose] <person>
 | `--verbose`            | list the recordings in each group.                                                          |
 
 ```bash
-subcluster-voices /archive/people/anna-exempel
+subcluster-voices /archive/people/Anna_Exempel
 ```
 
 With `JSON_OUTPUT=1`: the sub-clusters the person's voices fall into, which is how two speakers fused into one show up.
@@ -3315,7 +3343,7 @@ subject-person [--of=<path>] <ref>...
 | `--of=<path>` | a JSON array of media ids: answer with the people in each, named or not, for `search --group-by person`. |
 
 ```bash
-JSON_OUTPUT=1 subject-person anna-exempel
+JSON_OUTPUT=1 subject-person Anna_Exempel
 JSON_OUTPUT=1 subject-person --of /tmp/ids.json
 ```
 
@@ -3783,7 +3811,7 @@ user-set-person [--none] <user> [<person>]
 | `--none` | take the account's link away; the person is kept. |
 
 ```bash
-user set-person helen /archive/people/helen-okafor
+user set-person helen /archive/people/Helen_Okafor
 user set-person helen --none
 ```
 

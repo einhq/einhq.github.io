@@ -39,7 +39,7 @@ on the tree's cards and no **Add home** button.
 Open a person and choose the **Family** tab. The address ends in `?tab=family`, so you can link to
 someone's tree directly.
 
-![Peggy Wrenfield's Family tab: her card outlined at the top beside Arthur Wrenfield's, and on the row below, which runs past both edges, their children Helen Okafor, Thomas Wrenfield and Jon Wrenfield beside their partners David Okafor, Annika Lindqvist and Rachel Moore](../../assets/shots/family.webp "Generations are rows and couples sit side by side, so the tree reads like a family tree on paper.")
+![Peggy Wrenfield's Family tab: her card outlined at the top beside Arthur Wrenfield's, and on the row below, which runs past both edges, their children Helen Okafor, Thomas Wrenfield and Jon Wrenfield beside their partners David Okafor, Annika Lindqvist and Rachel Moore, and under those the grandchildren; a box to find someone in the tree and a slider of years at the foot](../../assets/shots/family.webp "Generations are rows and couples sit side by side, so the tree reads like a family tree on paper.")
 
 The tree is drawn the way family trees usually are:
 
@@ -196,7 +196,7 @@ change the **Relationship** or to clear a date, remove the relation and add it a
 ### When EiN refuses
 
 Problems show in a red box in the dialog, which stays open so you can correct them. People are
-named there by the last part of their page's address, such as `helen-okafor`.
+named there by the last part of their page's address, such as `Helen_Okafor`.
 
 | Message                                                                             | What it means                                                           |
 | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
@@ -230,8 +230,8 @@ line between the two, with a **Full screen** button. In the [terminal](../shell/
 
 ```bash
 # in EiN's terminal
-person-how-related /archive/people/peggy-wrenfield /archive/people/ruby-wrenfield
-person-how-related /archive/people/erik-wrenfield /archive/people/rachel-moore
+person-how-related /archive/people/Peggy_Wrenfield /archive/people/Ruby_Wrenfield
+person-how-related /archive/people/Erik_Wrenfield /archive/people/Rachel_Moore
 ```
 
 ```text
@@ -282,8 +282,8 @@ Things to know:
 
   ```bash
   # in EiN's terminal
-  ls /archive/people/peggy-wrenfield/events
-  trash put /archive/people/peggy-wrenfield/events/event-1999
+  ls /archive/people/Peggy_Wrenfield/events
+  trash put /archive/people/Peggy_Wrenfield/events/event-1999
   ```
 
   `trash put` moves the event to your trash, where you can restore it; see
@@ -320,7 +320,7 @@ events are always generic, and need both a **Date** and a **Description**.
 A person's **Timeline** tab is put together from what is recorded about them and their family. You
 do not add entries to it directly.
 
-![Peggy Wrenfield's Timeline tab: "Peggy Wrenfield died" and "Peggy Wrenfield left The cottage at Malpas" in 2021, the album "Christmas at the cottage" in 2019, "Peggy Wrenfield and Arthur Wrenfield parted" in 2014 and "Peggy Wrenfield left Highbury" in 1999](../../assets/shots/person.webp "Her death, her moves and the end of her marriage all come from records on her page and her family's, not from entries typed into the timeline.")
+![Peggy Wrenfield's Timeline tab: "Peggy Wrenfield died" and "Peggy Wrenfield left The cottage at Malpas" in 2021, and the albums "Freya's phone" in 2020, "Christmas at the cottage" in 2019 and "Grandchildren" in 2018](../../assets/shots/person.webp "Her death, her moves and the end of her marriage all come from records on her page and her family's, not from entries typed into the timeline.")
 
 | Entry                                                                          | Where it comes from                                      |
 | ------------------------------------------------------------------------------ | -------------------------------------------------------- |
@@ -557,14 +557,14 @@ is not a regular expression stops the match with the file and the line, such as
 
 `gedcom-read` says who each person in a file would be, and `gedcom-import` brings it in. The same
 choices as on the family tree are flags that name a person by their record in the file (its xref,
-such as `@I3@`): `--match @I3@=ruby-wrenfield` says who they are, `--new @I4@` makes them a new
+such as `@I3@`): `--match @I3@=Ruby_Wrenfield` says who they are, `--new @I4@` makes them a new
 person, and `--skip @I9@` leaves them out. With `--dry-run`, `gedcom-import` writes nothing:
 
 ```bash
 # in EiN's terminal
 gedcom-read "$HOME/staging/files/inbox/upload-2026-11-01/wrenfield.ged"
-gedcom-import "$HOME/staging/files/inbox/upload-2026-11-01/wrenfield.ged" --match @I3@=ruby-wrenfield --dry-run
-gedcom-import "$HOME/staging/files/inbox/upload-2026-11-01/wrenfield.ged" --match @I3@=ruby-wrenfield
+gedcom-import "$HOME/staging/files/inbox/upload-2026-11-01/wrenfield.ged" --match @I3@=Ruby_Wrenfield --dry-run
+gedcom-import "$HOME/staging/files/inbox/upload-2026-11-01/wrenfield.ged" --match @I3@=Ruby_Wrenfield
 ```
 
 Run on a file outside staging, `gedcom-import` keeps a copy and leaves your file where it is.
@@ -591,9 +591,9 @@ In the terminal, `source-add` keeps a file as a person's source and `source-rm` 
 
 ```bash
 # in EiN's terminal
-source-add /archive/people/ruby-wrenfield "$HOME/scans/baptism-1962.pdf" --copy
-source-list /archive/people/ruby-wrenfield
-source-rm /archive/people/ruby-wrenfield baptism-1962.pdf
+source-add /archive/people/Ruby_Wrenfield "$HOME/scans/baptism-1962.pdf" --copy
+source-list /archive/people/Ruby_Wrenfield
+source-rm /archive/people/Ruby_Wrenfield baptism-1962.pdf
 ```
 
 Without `--copy`, the file is moved, not copied.
@@ -628,11 +628,11 @@ to change the people and locations they write to; they do not ask for administra
 
 ```bash
 # in EiN's terminal
-person-set-parent /archive/people/leo-wrenfield /archive/people/kiri-wrenfield --kind adoptive
-person-set-partner /archive/people/jon-wrenfield /archive/people/kiri-wrenfield --kind married --from 1996-02-03
-person-set-home --from 1996 /archive/people/jon-wrenfield /archive/locations/Kelburn
-person-add-event --type marriage --date 1956-06-16 --body 'Married at Islington Town Hall' /archive/people/peggy-wrenfield
-person-family-tree /archive/people/peggy-wrenfield
+person-set-parent /archive/people/Leo_Wrenfield /archive/people/Kiri_Wrenfield --kind adoptive
+person-set-partner /archive/people/Jon_Wrenfield /archive/people/Kiri_Wrenfield --kind married --from 1996-02-03
+person-set-home --from 1996 /archive/people/Jon_Wrenfield /archive/locations/Kelburn
+person-add-event --type marriage --date 1956-06-16 --body 'Married at Islington Town Hall' /archive/people/Peggy_Wrenfield
+person-family-tree /archive/people/Peggy_Wrenfield
 ```
 
 Give `person-set-parent`, `person-set-partner` and `person-how-related` the two people first and the
@@ -650,6 +650,7 @@ flags after them: placed before the people, a flag's value is taken for a person
 | [`person-family-tree`](commands.md#person-family-tree) | Prints ancestors and descendants as text.                                                                    |
 | [`person-how-related`](commands.md#person-how-related) | Names how two people are related.                                                                            |
 | [`person-timeline`](commands.md#person-timeline)       | Prints a person's timeline.                                                                                  |
+| [`person-rename`](commands.md#person-rename)           | Gives a person another address, with every link to them; see [People](people.md#a-persons-address).          |
 | [`person-check`](commands.md#person-check)             | Looks for broken ties, impossible dates and loops in the tree: `person-check /archive/people`.               |
 | [`gedcom-read`](commands.md#gedcom-read)               | Says who each person in a GEDCOM file would be, and who else could be them.                                  |
 | [`gedcom-import`](commands.md#gedcom-import)           | Brings in a GEDCOM file: people, relations, events and their sources, and homes. `--dry-run` writes nothing. |

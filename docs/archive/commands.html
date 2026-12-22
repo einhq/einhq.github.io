@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Archive commands – EiN documentation</title>
-    <meta name="description" content="The commands the archive module adds. They are there once the module is installed. 151 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
+    <meta name="description" content="The commands the archive module adds. They are there once the module is installed. 152 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
     <meta name="theme-color" content="#12151c">
     <meta name="color-scheme" content="dark">
     <link rel="canonical" href="https://einhq.eu/docs/archive/commands.html">
     <meta property="og:title" content="Archive commands – EiN documentation">
-    <meta property="og:description" content="The commands the archive module adds. They are there once the module is installed. 151 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
+    <meta property="og:description" content="The commands the archive module adds. They are there once the module is installed. 152 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
     <meta property="og:image" content="https://einhq.eu/assets/og.jpg">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="EiN">
@@ -96,8 +96,8 @@
           <h1>Archive commands</h1>
         </header>
         <article class="prose">
-<!-- Written by tools/reference.ts from `docs commands` on a running EiN: make reference, never by hand. --><p>The commands the archive module adds. They are there once the module is installed. 151 of them, by name. Every command also says this with <code>--help</code>; <a href="../reference/commands.html">Commands</a> explains how to read an entry.</p>
-<p><a href="#album">album</a> · <a href="#album-cover">album-cover</a> · <a href="#album-device-add">album-device-add</a> · <a href="#album-device-list">album-device-list</a> · <a href="#album-device-rm">album-device-rm</a> · <a href="#album-profile">album-profile</a> · <a href="#album-random">album-random</a> · <a href="#album-span">album-span</a> · <a href="#album-stack">album-stack</a> · <a href="#anniversaries">anniversaries</a> · <a href="#archive-bridge">archive-bridge</a> · <a href="#archive-parse">archive-parse</a> · <a href="#assign-faces">assign-faces</a> · <a href="#assign-speakers">assign-speakers</a> · <a href="#auto-album-assign">auto-album-assign</a> · <a href="#auto-album-cluster">auto-album-cluster</a> · <a href="#camera">camera</a> · <a href="#camera-clip">camera-clip</a> · <a href="#camera-cover">camera-cover</a> · <a href="#camera-create">camera-create</a> · <a href="#camera-device">camera-device</a> · <a href="#camera-faces">camera-faces</a> · <a href="#camera-info">camera-info</a> · <a href="#camera-link">camera-link</a> · <a href="#camera-list">camera-list</a> · <a href="#camera-match">camera-match</a> · <a href="#camera-relink">camera-relink</a> · <a href="#camera-remove-owner">camera-remove-owner</a> · <a href="#camera-scan">camera-scan</a> · <a href="#camera-set-owner">camera-set-owner</a> · <a href="#camera-timeline">camera-timeline</a> · <a href="#camera-update">camera-update</a> · <a href="#camera-usage">camera-usage</a> · <a href="#cluster-faces">cluster-faces</a> · <a href="#cluster-voices">cluster-voices</a> · <a href="#dayinhistory">dayinhistory</a> · <a href="#detect-faces">detect-faces</a> · <a href="#duplicates">duplicates</a> · <a href="#events-anniversaries">events-anniversaries</a> · <a href="#exif-interpret">exif-interpret</a> · <a href="#face-add">face-add</a> · <a href="#face-confirm">face-confirm</a> · <a href="#face-doubt">face-doubt</a> · <a href="#face-merge">face-merge</a> · <a href="#face-remove">face-remove</a> · <a href="#face-reset">face-reset</a> · <a href="#face-set-box">face-set-box</a> · <a href="#file-set-description">file-set-description</a> · <a href="#file-set-orientation">file-set-orientation</a> · <a href="#file-set-photographer">file-set-photographer</a> · <a href="#file-set-position">file-set-position</a> · <a href="#file-set-speaker">file-set-speaker</a> · <a href="#file-set-time">file-set-time</a> · <a href="#find-within">find-within</a> · <a href="#gedcom-import">gedcom-import</a> · <a href="#gedcom-read">gedcom-read</a> · <a href="#gedcom-stage">gedcom-stage</a> · <a href="#geocode-files">geocode-files</a> · <a href="#geocode-location">geocode-location</a> · <a href="#geocode-position">geocode-position</a> · <a href="#gpx-info">gpx-info</a> · <a href="#hello">hello</a> · <a href="#label-model">label-model</a> · <a href="#latest">latest</a> · <a href="#location-link-media">location-link-media</a> · <a href="#location-list">location-list</a> · <a href="#location-locate">location-locate</a> · <a href="#location-region">location-region</a> · <a href="#location-timeline">location-timeline</a> · <a href="#location-update">location-update</a> · <a href="#media-details">media-details</a> · <a href="#media-heal">media-heal</a> · <a href="#media-resolve-time">media-resolve-time</a> · <a href="#media-scan">media-scan</a> · <a href="#media-sidecars">media-sidecars</a> · <a href="#members-album">members-album</a> · <a href="#merge-duplicates">merge-duplicates</a> · <a href="#news-albums">news-albums</a> · <a href="#onthisday-media">onthisday-media</a> · <a href="#parse-eval">parse-eval</a> · <a href="#person">person</a> · <a href="#person-add-event">person-add-event</a> · <a href="#person-check">person-check</a> · <a href="#person-children">person-children</a> · <a href="#person-cover">person-cover</a> · <a href="#person-create">person-create</a> · <a href="#person-detach">person-detach</a> · <a href="#person-discard">person-discard</a> · <a href="#person-faces">person-faces</a> · <a href="#person-family-tree">person-family-tree</a> · <a href="#person-fixup">person-fixup</a> · <a href="#person-graph">person-graph</a> · <a href="#person-how-related">person-how-related</a> · <a href="#person-info">person-info</a> · <a href="#person-list">person-list</a> · <a href="#person-merge">person-merge</a> · <a href="#person-name">person-name</a> · <a href="#person-relatives">person-relatives</a> · <a href="#person-remove">person-remove</a> · <a href="#person-remove-home">person-remove-home</a> · <a href="#person-set-home">person-set-home</a> · <a href="#person-set-parent">person-set-parent</a> · <a href="#person-set-partner">person-set-partner</a> · <a href="#person-stats">person-stats</a> · <a href="#person-timeline">person-timeline</a> · <a href="#person-unknown">person-unknown</a> · <a href="#person-update">person-update</a> · <a href="#person-voices">person-voices</a> · <a href="#raw">raw</a> · <a href="#regenerate-face-crops">regenerate-face-crops</a> · <a href="#search-album">search-album</a> · <a href="#search-camera">search-camera</a> · <a href="#search-document">search-document</a> · <a href="#search-location">search-location</a> · <a href="#search-media">search-media</a> · <a href="#search-people">search-people</a> · <a href="#search-track">search-track</a> · <a href="#see-speakers">see-speakers</a> · <a href="#source-add">source-add</a> · <a href="#source-list">source-list</a> · <a href="#source-rm">source-rm</a> · <a href="#staging">staging</a> · <a href="#staging-hold">staging-hold</a> · <a href="#subcluster-faces">subcluster-faces</a> · <a href="#subcluster-voices">subcluster-voices</a> · <a href="#subject-camera">subject-camera</a> · <a href="#subject-location">subject-location</a> · <a href="#subject-person">subject-person</a> · <a href="#subjects-in">subjects-in</a> · <a href="#timeline">timeline</a> · <a href="#timeline-facets">timeline-facets</a> · <a href="#track-append">track-append</a> · <a href="#track-home">track-home</a> · <a href="#track-import">track-import</a> · <a href="#track-list">track-list</a> · <a href="#track-mark">track-mark</a> · <a href="#track-move">track-move</a> · <a href="#track-places">track-places</a> · <a href="#track-read">track-read</a> · <a href="#track-stage">track-stage</a> · <a href="#track-trips">track-trips</a> · <a href="#track-update">track-update</a> · <a href="#track-weather">track-weather</a> · <a href="#trip-album">trip-album</a> · <a href="#trip-edit">trip-edit</a> · <a href="#trip-list">trip-list</a> · <a href="#user-set-person">user-set-person</a> · <a href="#voiceprint-file">voiceprint-file</a> · <a href="#weather">weather</a> · <a href="#weather-forecast">weather-forecast</a> · <a href="#weather-photo">weather-photo</a></p>
+<!-- Written by tools/reference.ts from `docs commands` on a running EiN: make reference, never by hand. --><p>The commands the archive module adds. They are there once the module is installed. 152 of them, by name. Every command also says this with <code>--help</code>; <a href="../reference/commands.html">Commands</a> explains how to read an entry.</p>
+<p><a href="#album">album</a> · <a href="#album-cover">album-cover</a> · <a href="#album-device-add">album-device-add</a> · <a href="#album-device-list">album-device-list</a> · <a href="#album-device-rm">album-device-rm</a> · <a href="#album-profile">album-profile</a> · <a href="#album-random">album-random</a> · <a href="#album-span">album-span</a> · <a href="#album-stack">album-stack</a> · <a href="#anniversaries">anniversaries</a> · <a href="#archive-bridge">archive-bridge</a> · <a href="#archive-parse">archive-parse</a> · <a href="#assign-faces">assign-faces</a> · <a href="#assign-speakers">assign-speakers</a> · <a href="#auto-album-assign">auto-album-assign</a> · <a href="#auto-album-cluster">auto-album-cluster</a> · <a href="#camera">camera</a> · <a href="#camera-clip">camera-clip</a> · <a href="#camera-cover">camera-cover</a> · <a href="#camera-create">camera-create</a> · <a href="#camera-device">camera-device</a> · <a href="#camera-faces">camera-faces</a> · <a href="#camera-info">camera-info</a> · <a href="#camera-link">camera-link</a> · <a href="#camera-list">camera-list</a> · <a href="#camera-match">camera-match</a> · <a href="#camera-relink">camera-relink</a> · <a href="#camera-remove-owner">camera-remove-owner</a> · <a href="#camera-scan">camera-scan</a> · <a href="#camera-set-owner">camera-set-owner</a> · <a href="#camera-timeline">camera-timeline</a> · <a href="#camera-update">camera-update</a> · <a href="#camera-usage">camera-usage</a> · <a href="#cluster-faces">cluster-faces</a> · <a href="#cluster-voices">cluster-voices</a> · <a href="#dayinhistory">dayinhistory</a> · <a href="#detect-faces">detect-faces</a> · <a href="#duplicates">duplicates</a> · <a href="#events-anniversaries">events-anniversaries</a> · <a href="#exif-interpret">exif-interpret</a> · <a href="#face-add">face-add</a> · <a href="#face-confirm">face-confirm</a> · <a href="#face-doubt">face-doubt</a> · <a href="#face-merge">face-merge</a> · <a href="#face-remove">face-remove</a> · <a href="#face-reset">face-reset</a> · <a href="#face-set-box">face-set-box</a> · <a href="#file-set-description">file-set-description</a> · <a href="#file-set-orientation">file-set-orientation</a> · <a href="#file-set-photographer">file-set-photographer</a> · <a href="#file-set-position">file-set-position</a> · <a href="#file-set-speaker">file-set-speaker</a> · <a href="#file-set-time">file-set-time</a> · <a href="#find-within">find-within</a> · <a href="#gedcom-import">gedcom-import</a> · <a href="#gedcom-read">gedcom-read</a> · <a href="#gedcom-stage">gedcom-stage</a> · <a href="#geocode-files">geocode-files</a> · <a href="#geocode-location">geocode-location</a> · <a href="#geocode-position">geocode-position</a> · <a href="#gpx-info">gpx-info</a> · <a href="#hello">hello</a> · <a href="#label-model">label-model</a> · <a href="#latest">latest</a> · <a href="#location-link-media">location-link-media</a> · <a href="#location-list">location-list</a> · <a href="#location-locate">location-locate</a> · <a href="#location-region">location-region</a> · <a href="#location-timeline">location-timeline</a> · <a href="#location-update">location-update</a> · <a href="#media-details">media-details</a> · <a href="#media-heal">media-heal</a> · <a href="#media-resolve-time">media-resolve-time</a> · <a href="#media-scan">media-scan</a> · <a href="#media-sidecars">media-sidecars</a> · <a href="#members-album">members-album</a> · <a href="#merge-duplicates">merge-duplicates</a> · <a href="#news-albums">news-albums</a> · <a href="#onthisday-media">onthisday-media</a> · <a href="#parse-eval">parse-eval</a> · <a href="#person">person</a> · <a href="#person-add-event">person-add-event</a> · <a href="#person-check">person-check</a> · <a href="#person-children">person-children</a> · <a href="#person-cover">person-cover</a> · <a href="#person-create">person-create</a> · <a href="#person-detach">person-detach</a> · <a href="#person-discard">person-discard</a> · <a href="#person-faces">person-faces</a> · <a href="#person-family-tree">person-family-tree</a> · <a href="#person-fixup">person-fixup</a> · <a href="#person-graph">person-graph</a> · <a href="#person-how-related">person-how-related</a> · <a href="#person-info">person-info</a> · <a href="#person-list">person-list</a> · <a href="#person-merge">person-merge</a> · <a href="#person-name">person-name</a> · <a href="#person-relatives">person-relatives</a> · <a href="#person-remove">person-remove</a> · <a href="#person-remove-home">person-remove-home</a> · <a href="#person-rename">person-rename</a> · <a href="#person-set-home">person-set-home</a> · <a href="#person-set-parent">person-set-parent</a> · <a href="#person-set-partner">person-set-partner</a> · <a href="#person-stats">person-stats</a> · <a href="#person-timeline">person-timeline</a> · <a href="#person-unknown">person-unknown</a> · <a href="#person-update">person-update</a> · <a href="#person-voices">person-voices</a> · <a href="#raw">raw</a> · <a href="#regenerate-face-crops">regenerate-face-crops</a> · <a href="#search-album">search-album</a> · <a href="#search-camera">search-camera</a> · <a href="#search-document">search-document</a> · <a href="#search-location">search-location</a> · <a href="#search-media">search-media</a> · <a href="#search-people">search-people</a> · <a href="#search-track">search-track</a> · <a href="#see-speakers">see-speakers</a> · <a href="#source-add">source-add</a> · <a href="#source-list">source-list</a> · <a href="#source-rm">source-rm</a> · <a href="#staging">staging</a> · <a href="#staging-hold">staging-hold</a> · <a href="#subcluster-faces">subcluster-faces</a> · <a href="#subcluster-voices">subcluster-voices</a> · <a href="#subject-camera">subject-camera</a> · <a href="#subject-location">subject-location</a> · <a href="#subject-person">subject-person</a> · <a href="#subjects-in">subjects-in</a> · <a href="#timeline">timeline</a> · <a href="#timeline-facets">timeline-facets</a> · <a href="#track-append">track-append</a> · <a href="#track-home">track-home</a> · <a href="#track-import">track-import</a> · <a href="#track-list">track-list</a> · <a href="#track-mark">track-mark</a> · <a href="#track-move">track-move</a> · <a href="#track-places">track-places</a> · <a href="#track-read">track-read</a> · <a href="#track-stage">track-stage</a> · <a href="#track-trips">track-trips</a> · <a href="#track-update">track-update</a> · <a href="#track-weather">track-weather</a> · <a href="#trip-album">trip-album</a> · <a href="#trip-edit">trip-edit</a> · <a href="#trip-list">trip-list</a> · <a href="#user-set-person">user-set-person</a> · <a href="#voiceprint-file">voiceprint-file</a> · <a href="#weather">weather</a> · <a href="#weather-forecast">weather-forecast</a> · <a href="#weather-photo">weather-photo</a></p>
 <h2 id="a">A<a class="anchor" href="#a" aria-label="Link to this section"></a></h2>
 <h3 id="album"><code>album</code><a class="anchor" href="#album" aria-label="Link to this section"></a></h3>
 <p>Manage albums (create, info, list, set, add or move files)</p>
@@ -2004,7 +2004,7 @@ face-doubt --clear /archive/photos/2001/IMG_0001.jpg/regions/face-0</code></pre>
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>file-set-photographer /archive/albums/Exempelalbum_2019/files/IMG_0007.jpg /archive/people/anna-exempel</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>file-set-photographer /archive/albums/Exempelalbum_2019/files/IMG_0007.jpg /archive/people/Anna_Exempel</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: nothing; the photographer link is written.</p>
 <h3 id="file-set-position"><code>file-set-position</code><a class="anchor" href="#file-set-position" aria-label="Link to this section"></a></h3>
 <p>Set a manual location override (positionManual + child position node) on a file, or clear its location.</p>
@@ -2075,7 +2075,7 @@ face-doubt --clear /archive/photos/2001/IMG_0001.jpg/regions/face-0</code></pre>
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>file-set-speaker /archive/albums/Exempelalbum_2019/files/MVI_0042.MOV 12.3-15.2=/archive/people/anna-exempel 15.2-17=s1
+<div class="code" data-lang="bash"><pre tabindex="0"><code>file-set-speaker /archive/albums/Exempelalbum_2019/files/MVI_0042.MOV 12.3-15.2=/archive/people/Anna_Exempel 15.2-17=s1
 file-set-speaker /archive/albums/Exempelalbum_2019/files/MVI_0042.MOV <span class="hljs-string">&#x27;20-22.5=new:Disa Exempel&#x27;</span> 30-31=none</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: nothing; the voices speak as said from then on, through later voiceprints and recognition.</p>
 <h3 id="file-set-time"><code>file-set-time</code><a class="anchor" href="#file-set-time" aria-label="Link to this section"></a></h3>
@@ -2249,7 +2249,7 @@ file-set-time --clear /archive/albums/Exempelalbum_2019/files/IMG_0007.jpg</code
 </div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>gedcom-import /home/ruby/wrenfield.ged --dry-run
 gedcom-import /home/ruby/wrenfield.ged
-gedcom-import /home/ruby/staging/files/inbox/upload-2026-11-01/wrenfield.ged --match @I3@=ruby-wrenfield --new @I4@ --skip @I9@</code></pre></div>
+gedcom-import /home/ruby/staging/files/inbox/upload-2026-11-01/wrenfield.ged --match @I3@=Ruby_Wrenfield --new @I4@ --skip @I9@</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: the kept file, who each individual was found to be or was made, what was skipped, and how many relations, events and homes were added.</p>
 <h3 id="gedcom-read"><code>gedcom-read</code><a class="anchor" href="#gedcom-read" aria-label="Link to this section"></a></h3>
 <p>Read a GEDCOM file and say who each of its individuals would be if it were imported now: matched to a person, made one or left out, with the people who could be them.</p>
@@ -2290,7 +2290,7 @@ gedcom-import /home/ruby/staging/files/inbox/upload-2026-11-01/wrenfield.ged --m
 </tbody></table>
 </div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>gedcom-read /home/ruby/staging/files/inbox/upload-2026-11-01/wrenfield.ged
-gedcom-read /home/ruby/staging/files/inbox/upload-2026-11-01/wrenfield.ged --match @I3@=ruby-wrenfield</code></pre></div>
+gedcom-read /home/ruby/staging/files/inbox/upload-2026-11-01/wrenfield.ged --match @I3@=Ruby_Wrenfield</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: each individual with their names, dates and relatives in the file, whether they would be matched, made or left out, and their candidates; and the archive&#39;s people named, with their relatives.</p>
 <h3 id="gedcom-stage"><code>gedcom-stage</code><a class="anchor" href="#gedcom-stage" aria-label="Link to this section"></a></h3>
 <p>Mark a GEDCOM file staged in a category as GEDCOM, where it waits to be looked over and imported.</p>
@@ -3195,12 +3195,12 @@ onthisday-media --<span class="hljs-built_in">limit</span> all</code></pre></div
 </thead>
 <tbody><tr>
 <td><code>&lt;subcommand&gt;</code></td>
-<td>Subcommand: list, create, name, merge, detach, discard, unknown, faces, set-parent, set-partner, remove, add-event, info, children, family-tree, graph, timeline, how-related, check, fixup.</td>
+<td>Subcommand: list, create, name, rename, merge, detach, discard, unknown, faces, set-parent, set-partner, remove, add-event, info, children, family-tree, graph, timeline, how-related, check, fixup.</td>
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>person info /archive/people/anna-exempel
-person create /archive/people/cecilia-exempel --name <span class="hljs-string">&#x27;Cecilia Exempel&#x27;</span></code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>person info /archive/people/Anna_Exempel
+person create /archive/people/Cecilia_Exempel --name <span class="hljs-string">&#x27;Cecilia Exempel&#x27;</span></code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: whatever the subcommand answers with; &#39;person&#39; alone lists the subcommands.</p>
 <h3 id="person-add-event"><code>person-add-event</code><a class="anchor" href="#person-add-event" aria-label="Link to this section"></a></h3>
 <p>Add an event (blob) to a person, album, location or camera.</p>
@@ -3260,9 +3260,9 @@ person create /archive/people/cecilia-exempel --name <span class="hljs-string">&
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>person-add-event --<span class="hljs-built_in">date</span> 1998-06 --body <span class="hljs-string">&#x27;Flyttade till Lund&#x27;</span> /archive/people/anna-exempel
-person-add-event --<span class="hljs-built_in">type</span> marriage --<span class="hljs-built_in">date</span> 1972-05-20 /archive/people/anna-exempel wedding
-person-add-event --<span class="hljs-built_in">date</span> 2019-07-14 --body <span class="hljs-string">&#x27;A day on the water&#x27;</span> --writer /archive/people/anna-exempel /archive/albums/Exempelalbum_2019</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>person-add-event --<span class="hljs-built_in">date</span> 1998-06 --body <span class="hljs-string">&#x27;Flyttade till Lund&#x27;</span> /archive/people/Anna_Exempel
+person-add-event --<span class="hljs-built_in">type</span> marriage --<span class="hljs-built_in">date</span> 1972-05-20 /archive/people/Anna_Exempel wedding
+person-add-event --<span class="hljs-built_in">date</span> 2019-07-14 --body <span class="hljs-string">&#x27;A day on the water&#x27;</span> --writer /archive/people/Anna_Exempel /archive/albums/Exempelalbum_2019</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: the event path; the event is written, and for a dated birth/death the born/died attr.</p>
 <h3 id="person-check"><code>person-check</code><a class="anchor" href="#person-check" aria-label="Link to this section"></a></h3>
 <p>Check family-tree integrity (dangling links, reciprocity, cycles, dates, birth/death events not on born/died, faces on photos from before the birth)</p>
@@ -3313,7 +3313,7 @@ person-add-event --<span class="hljs-built_in">date</span> 2019-07-14 --body <sp
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>person-children /archive/people/bo-exempel</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>person-children /archive/people/Bo_Exempel</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: each child&#39;s name and slug.</p>
 <h3 id="person-cover"><code>person-cover</code><a class="anchor" href="#person-cover" aria-label="Link to this section"></a></h3>
 <p>Give a named person without a cover the crop of one of their own faces (coverPhoto softlink)</p>
@@ -3361,7 +3361,7 @@ person-add-event --<span class="hljs-built_in">date</span> 2019-07-14 --body <sp
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>person-cover /archive/people/anna-exempel
+<div class="code" data-lang="bash"><pre tabindex="0"><code>person-cover /archive/people/Anna_Exempel
 person-cover --file /archive/media/2019/IMG_0001.jpg
 person-cover --all --<span class="hljs-built_in">limit</span> 50
 person-cover --all --repick</code></pre></div>
@@ -3416,7 +3416,7 @@ person-cover --all --repick</code></pre></div>
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>person-create /archive/people/disa-exempel --name <span class="hljs-string">&#x27;Disa Exempel&#x27;</span> --born 2019-01-01</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>person-create /archive/people/Disa_Exempel --name <span class="hljs-string">&#x27;Disa Exempel&#x27;</span> --born 2019-01-01</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: nothing; the person node is created.</p>
 <h3 id="person-detach"><code>person-detach</code><a class="anchor" href="#person-detach" aria-label="Link to this section"></a></h3>
 <p>Take faces off a person: to a new unnamed person, to an existing one, or off identity entirely.</p>
@@ -3550,10 +3550,10 @@ person-discard --dry-run 01J0EXAMPLE 01J0EXAMPLF</code></pre></div>
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>person-faces /archive/people/anna-exempel
-person-faces --<span class="hljs-built_in">limit</span> 20 --<span class="hljs-built_in">sort</span> <span class="hljs-built_in">date</span> /archive/people/anna-exempel
-person-faces --<span class="hljs-built_in">sort</span> newest --at 2012-06 /archive/people/anna-exempel
-person-faces --doubtful --<span class="hljs-built_in">sort</span> doubt /archive/people/anna-exempel</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>person-faces /archive/people/Anna_Exempel
+person-faces --<span class="hljs-built_in">limit</span> 20 --<span class="hljs-built_in">sort</span> <span class="hljs-built_in">date</span> /archive/people/Anna_Exempel
+person-faces --<span class="hljs-built_in">sort</span> newest --at 2012-06 /archive/people/Anna_Exempel
+person-faces --doubtful --<span class="hljs-built_in">sort</span> doubt /archive/people/Anna_Exempel</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: the faces assigned to the person, with the photo each came from; JSON pages, and nextOffset starts the next page.</p>
 <h3 id="person-family-tree"><code>person-family-tree</code><a class="anchor" href="#person-family-tree" aria-label="Link to this section"></a></h3>
 <p>Display ancestors and descendants of a person.</p>
@@ -3589,7 +3589,7 @@ person-faces --doubtful --<span class="hljs-built_in">sort</span> doubt /archive
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>person-family-tree --up 2 --down 2 /archive/people/anna-exempel</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>person-family-tree --up 2 --down 2 /archive/people/Anna_Exempel</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: the person&#39;s ancestors and descendants to the given depth.</p>
 <h3 id="person-fixup"><code>person-fixup</code><a class="anchor" href="#person-fixup" aria-label="Link to this section"></a></h3>
 <p>Repair family-tree links (recreate missing reciprocals, rewrite stale reciprocal paths, drop dangling)</p>
@@ -3669,9 +3669,9 @@ person-faces --doubtful --<span class="hljs-built_in">sort</span> doubt /archive
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>person-graph --up 2 --down 2 /archive/people/anna-exempel
-person-graph /archive/people/anna-exempel --only /archive/people/bo-exempel --only /archive/people/cecilia-exempel
-person-graph /archive/people/anna-exempel --to /archive/people/bo-exempel</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>person-graph --up 2 --down 2 /archive/people/Anna_Exempel
+person-graph /archive/people/Anna_Exempel --only /archive/people/Bo_Exempel --only /archive/people/Cecilia_Exempel
+person-graph /archive/people/Anna_Exempel --to /archive/people/Bo_Exempel</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: the family graph around the person as nodes and edges, for drawing.</p>
 <h3 id="person-how-related"><code>person-how-related</code><a class="anchor" href="#person-how-related" aria-label="Link to this section"></a></h3>
 <p>Compute the kinship term between two persons (English/Swedish)</p>
@@ -3711,8 +3711,8 @@ person-graph /archive/people/anna-exempel --to /archive/people/bo-exempel</code>
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>person-how-related /archive/people/anna-exempel /archive/people/bo-exempel
-person-how-related --lang sv /archive/people/anna-exempel /archive/people/bo-exempel</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>person-how-related /archive/people/Anna_Exempel /archive/people/Bo_Exempel
+person-how-related --lang sv /archive/people/Anna_Exempel /archive/people/Bo_Exempel</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: the kinship term in English and Swedish, as a sentence to repeat as it comes.</p>
 <h3 id="person-info"><code>person-info</code><a class="anchor" href="#person-info" aria-label="Link to this section"></a></h3>
 <p>Show person details, relationships, and events.</p>
@@ -3731,7 +3731,7 @@ person-how-related --lang sv /archive/people/anna-exempel /archive/people/bo-exe
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>person-info /archive/people/bo-exempel</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>person-info /archive/people/Bo_Exempel</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: the person&#39;s name, birth and death dates, their parents, partners and children, and their events.</p>
 <h3 id="person-list"><code>person-list</code><a class="anchor" href="#person-list" aria-label="Link to this section"></a></h3>
 <p>List the named people, with how many files of the library each is seen or heard in.</p>
@@ -3805,7 +3805,7 @@ person-how-related --lang sv /archive/people/anna-exempel /archive/people/bo-exe
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>person-merge /archive/people/unnamed-1 /archive/people/anna-exempel</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>person-merge /archive/people/unnamed-1 /archive/people/Anna_Exempel</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: what moved; with --dry-run, what would move.</p>
 <h3 id="person-name"><code>person-name</code><a class="anchor" href="#person-name" aria-label="Link to this section"></a></h3>
 <p>Name an unidentified person and move them into /people.</p>
@@ -3897,9 +3897,9 @@ person-how-related --lang sv /archive/people/anna-exempel /archive/people/bo-exe
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>person-relatives /archive/people/anna-exempel --relation moster
-person-relatives anna-exempel --relation <span class="hljs-string">&#x27;mammas syster&#x27;</span>
-person-relatives anna-exempel --relation dotter --age 6</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>person-relatives /archive/people/Anna_Exempel --relation moster
+person-relatives Anna_Exempel --relation <span class="hljs-string">&#x27;mammas syster&#x27;</span>
+person-relatives Anna_Exempel --relation dotter --age 6</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: each relative the phrase reaches, with their path, name, birth and death dates and what they are to the person in Swedish and English; with --age, the capture-date span to search in.</p>
 <h3 id="person-remove"><code>person-remove</code><a class="anchor" href="#person-remove" aria-label="Link to this section"></a></h3>
 <p>Remove a relationship between two persons (both sides)</p>
@@ -3922,7 +3922,7 @@ person-relatives anna-exempel --relation dotter --age 6</code></pre></div>
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>person-remove /archive/people/anna-exempel /archive/people/bo-exempel</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>person-remove /archive/people/Anna_Exempel /archive/people/Bo_Exempel</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: nothing; the relation is removed from both sides.</p>
 <h3 id="person-remove-home"><code>person-remove-home</code><a class="anchor" href="#person-remove-home" aria-label="Link to this section"></a></h3>
 <p>Remove a person↔location residence relation (both halves)</p>
@@ -3945,8 +3945,53 @@ person-relatives anna-exempel --relation dotter --age 6</code></pre></div>
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>person-remove-home /archive/people/anna-exempel /archive/locations/Exempelstad</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>person-remove-home /archive/people/Anna_Exempel /archive/locations/Exempelstad</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: nothing; the residence relation is removed from both sides.</p>
+<h3 id="person-rename"><code>person-rename</code><a class="anchor" href="#person-rename" aria-label="Link to this section"></a></h3>
+<p>Give a person another slug, moving every link to them along (photos, relatives, homes, cameras, accounts)</p>
+<p><small>changes things</small></p>
+<div class="code"><pre tabindex="0"><code>person-rename [--slug=&lt;string&gt;] [--all] [--dry-run] [--verbose] [&lt;person...&gt;]</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[&lt;person...&gt;]</code></td>
+<td>path of a named person, or their slug under /archive/people.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--slug=&lt;string&gt;</code></td>
+<td>the new slug, written as Capital_Underscore (default: derived from the name they have now)</td>
+</tr>
+<tr>
+<td><code>--all</code></td>
+<td>every person whose slug is not Capital_Underscore, instead of the people named.</td>
+</tr>
+<tr>
+<td><code>--dry-run</code></td>
+<td>report what would change without changing anything.</td>
+</tr>
+<tr>
+<td><code>--verbose</code></td>
+<td>list each link too.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>person-rename /archive/people/Anna_Exempel --slug Anna_Exempelsson
+person-rename --all --dry-run</code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: each person renamed: their old and new path, how many links followed and how many of those took the new slug as their name; with --dry-run, what would change.</p>
 <h3 id="person-set-home"><code>person-set-home</code><a class="anchor" href="#person-set-home" aria-label="Link to this section"></a></h3>
 <p>Record where a person lived, and when (dated relation pair)</p>
 <p><small>changes things</small></p>
@@ -3989,7 +4034,7 @@ person-relatives anna-exempel --relation dotter --age 6</code></pre></div>
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>person-set-home --from 2001-01 /archive/people/anna-exempel /archive/locations/Exempelstad</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>person-set-home --from 2001-01 /archive/people/Anna_Exempel /archive/locations/Exempelstad</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: nothing; the residence relation is written on both sides.</p>
 <h3 id="person-set-parent"><code>person-set-parent</code><a class="anchor" href="#person-set-parent" aria-label="Link to this section"></a></h3>
 <p>Add a parent relationship (parents/ ↔ children/)</p>
@@ -4025,8 +4070,8 @@ person-relatives anna-exempel --relation dotter --age 6</code></pre></div>
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>person-set-parent /archive/people/cecilia-exempel /archive/people/anna-exempel
-person-set-parent --kind adoptive /archive/people/disa-exempel /archive/people/bo-exempel</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>person-set-parent /archive/people/Cecilia_Exempel /archive/people/Anna_Exempel
+person-set-parent --kind adoptive /archive/people/Disa_Exempel /archive/people/Bo_Exempel</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: nothing; the link is written.</p>
 <h3 id="person-set-partner"><code>person-set-partner</code><a class="anchor" href="#person-set-partner" aria-label="Link to this section"></a></h3>
 <p>Add or update a partner relationship (partners/, both directions)</p>
@@ -4070,7 +4115,7 @@ person-set-parent --kind adoptive /archive/people/disa-exempel /archive/people/b
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>person-set-partner --kind married --from 2001-01-01 /archive/people/anna-exempel /archive/people/bo-exempel</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>person-set-partner --kind married --from 2001-01-01 /archive/people/Anna_Exempel /archive/people/Bo_Exempel</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: nothing; the link is written in both directions.</p>
 <h3 id="person-stats"><code>person-stats</code><a class="anchor" href="#person-stats" aria-label="Link to this section"></a></h3>
 <p>Count births, engagements, marriages and deaths by calendar month across all years.</p>
@@ -4108,7 +4153,7 @@ person-set-parent --kind adoptive /archive/people/disa-exempel /archive/people/b
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>person-timeline /archive/people/anna-exempel</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>person-timeline /archive/people/Anna_Exempel</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: the person&#39;s life in order: events, homes, partnerships, children and the albums they appear in.</p>
 <h3 id="person-unknown"><code>person-unknown</code><a class="anchor" href="#person-unknown" aria-label="Link to this section"></a></h3>
 <p>List auto-created people nobody has named yet, with face counts and crops.</p>
@@ -4266,7 +4311,7 @@ person-update /archive/people/Anna_Andersson --contact <span class="hljs-string"
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>person-voices /archive/people/anna-exempel</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>person-voices /archive/people/Anna_Exempel</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: every recording voice assigned to the person, with its talk time and the moment to play.</p>
 <h2 id="r">R<a class="anchor" href="#r" aria-label="Link to this section"></a></h2>
 <h3 id="raw"><code>raw</code><a class="anchor" href="#raw" aria-label="Link to this section"></a></h3>
@@ -4729,8 +4774,8 @@ search-people -l 5 Anna</code></pre></div>
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>source-add /archive/people/ruby-wrenfield /tmp/upload-3f2a.pdf --name baptism-1962.pdf
-source-add /archive/people/harold-wrenfield /archive/sources/documents/baptism-1962.pdf</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>source-add /archive/people/Ruby_Wrenfield /tmp/upload-3f2a.pdf --name baptism-1962.pdf
+source-add /archive/people/Harold_Wrenfield /archive/sources/documents/baptism-1962.pdf</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: where the file is kept, the link made in the node&#39;s sources/, and whether the same bytes were kept already.</p>
 <h3 id="source-list"><code>source-list</code><a class="anchor" href="#source-list" aria-label="Link to this section"></a></h3>
 <p>List the files a node was read from: the links in its sources/, such as a track&#39;s GPX files or a person&#39;s GEDCOM files.</p>
@@ -4750,7 +4795,7 @@ source-add /archive/people/harold-wrenfield /archive/sources/documents/baptism-1
 </tbody></table>
 </div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>source-list /archive/cameras/ruby-iphone/track
-source-list /archive/people/ruby-wrenfield</code></pre></div>
+source-list /archive/people/Ruby_Wrenfield</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: one row per kept file: its link name, path, size, type, when written, and the GEDCOM record for a person.</p>
 <h3 id="source-rm"><code>source-rm</code><a class="anchor" href="#source-rm" aria-label="Link to this section"></a></h3>
 <p>Take a source away from a node: its link to a file, and the file kept in /archive/sources/documents when you added it and nothing else links it.</p>
@@ -4773,7 +4818,7 @@ source-list /archive/people/ruby-wrenfield</code></pre></div>
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>source-rm /archive/people/ruby-wrenfield baptism-1962.pdf</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>source-rm /archive/people/Ruby_Wrenfield baptism-1962.pdf</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: the link taken away, and the kept file removed with it, if it was.</p>
 <h3 id="staging"><code>staging</code><a class="anchor" href="#staging" aria-label="Link to this section"></a></h3>
 <p>Manage a user&#39;s private staging area: its categories and where a newly arrived folder looks like it came from, their suggested groups and the organizer that makes them, the edits that change them, and the decisions that file them into the library or discard them, each journaled and undoable.</p>
@@ -5064,7 +5109,7 @@ staging separate /home/anna/staging/files/inbox/IMG_0001.jpg /home/anna/staging/
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>subcluster-faces /archive/people/anna-exempel</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>subcluster-faces /archive/people/Anna_Exempel</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: the sub-clusters the person&#39;s faces fall into, which is how two people fused into one show up.</p>
 <h3 id="subcluster-voices"><code>subcluster-voices</code><a class="anchor" href="#subcluster-voices" aria-label="Link to this section"></a></h3>
 <p>Re-cluster one person&#39;s voices with average linkage, to find two people fused into one.</p>
@@ -5104,7 +5149,7 @@ staging separate /home/anna/staging/files/inbox/IMG_0001.jpg /home/anna/staging/
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>subcluster-voices /archive/people/anna-exempel</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>subcluster-voices /archive/people/Anna_Exempel</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: the sub-clusters the person&#39;s voices fall into, which is how two speakers fused into one show up.</p>
 <h3 id="subject-camera"><code>subject-camera</code><a class="anchor" href="#subject-camera" aria-label="Link to this section"></a></h3>
 <p>What <code>search --subject camera:&lt;ref&gt;</code> asks: the media a camera produced, as the attr equality the store answers.</p>
@@ -5202,7 +5247,7 @@ JSON_OUTPUT=1 subject-location --of /tmp/ids.json</code></pre></div>
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>JSON_OUTPUT=1 subject-person anna-exempel
+<div class="code" data-lang="bash"><pre tabindex="0"><code>JSON_OUTPUT=1 subject-person Anna_Exempel
 JSON_OUTPUT=1 subject-person --of /tmp/ids.json</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: per ref, the path of the person and its media as node ids, truncated past 20000, or why the ref names no person; with --of, the people in them once each and per media id the ones it has.</p>
 <h3 id="subjects-in"><code>subjects-in</code><a class="anchor" href="#subjects-in" aria-label="Link to this section"></a></h3>
@@ -5979,7 +6024,7 @@ trip-edit sailboat 2025-06-10 --<span class="hljs-built_in">split</span></code><
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>user set-person helen /archive/people/helen-okafor
+<div class="code" data-lang="bash"><pre tabindex="0"><code>user set-person helen /archive/people/Helen_Okafor
 user set-person helen --none</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: nothing; the account&#39;s <code>person</code> softlink is written, replaced or removed. --json: {user, person?, previous?}.</p>
 <h2 id="v">V<a class="anchor" href="#v" aria-label="Link to this section"></a></h2>

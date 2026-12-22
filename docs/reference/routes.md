@@ -11,11 +11,11 @@ EiN from elsewhere.
 An address is the place EiN is reached at, then a path, then sometimes a query:
 
 ```text
-http://ein.local:8080/people/helen-okafor?tab=faces
+http://ein.local:8080/people/Helen_Okafor?tab=faces
 └──── where EiN is ──┘└────── path ──────┘└─ query ─┘
 ```
 
-- The path says which page: `/people/helen-okafor` is Helen Okafor's page, one of the Archive's.
+- The path says which page: `/people/Helen_Okafor` is Helen Okafor's page, one of the Archive's.
 - The query, after `?`, says how the page looks: `tab=faces` opens it on **Faces**. Several
   parameters are joined with `&`.
 - A part that holds a path in the tree, such as an album's, is URL-encoded: `/` becomes `%2F` and a
@@ -115,7 +115,7 @@ reload; the Archive's **Media** page takes the same parameters. The parameters a
 | `q`            | The words searched for                                                                                                           | `q=sailing`                          |
 | `kind`         | Kinds, separated by commas: `photo`, `video`, `audio`, `document`, `person`, `location`, `album`, `camera`, `track`              | `kind=photo,video`                   |
 | `tag`          | Labels, separated by commas                                                                                                      | `tag=beach`                          |
-| `subject`      | A person, location or camera that must be in it, as `<kind>:<name>` or a path; repeat it for several, all of which must be there | `subject=person:helen-okafor`        |
+| `subject`      | A person, location or camera that must be in it, as `<kind>:<name>` or a path; repeat it for several, all of which must be there | `subject=person:Helen_Okafor`        |
 | `subject-name` | Every subject of a kind whose name matches the words, as `<kind>:<words>`; repeatable                                            | `subject-name=person:Wrenfield`      |
 | `from`, `to`   | The first and last year, both included                                                                                           | `from=1975&to=1985`                  |
 | `bbox`         | A rectangle on the map: north, south, east, west                                                                                 | `bbox=50.3,50.2,-5.0,-5.1`           |
@@ -130,7 +130,7 @@ with the Archive installed. With it, for example, every picture and video of Hel
 newest first:
 
 ```text
-/media?kind=photo,video&subject=person:helen-okafor&from=1980&to=1989&sort=-time
+/media?kind=photo,video&subject=person:Helen_Okafor&from=1980&to=1989&sort=-time
 ```
 
 Only one of `bbox`, `circle` and `poly` applies. **Search** with no parameters shows its landing
@@ -232,6 +232,9 @@ gets `sign in first` from `/file/` and `/archive/`. A write to `/file/dev/` take
 track's fixes, and `/archive` one of at most 2 MB; a larger one is answered `413`, and one that may
 not be written is refused before it is sent in full.
 
+A `PUT` replaces a file only once its whole body has arrived: one that breaks off leaves the file as
+it was, or no file when there was none.
+
 ### Uploads in pieces
 
 `/upload/` takes a file in pieces, so a long video over a slow or patchy connection still arrives:
@@ -259,10 +262,9 @@ most languages speak. The Web UI sends its uploads this way.
 
 These addresses exist with the [Archive](../archive/index.md) installed.
 
-Addresses with `<name>` take the name of the node in the tree. A person's or a place's is its name
-in lower case with hyphens: Helen Okafor is `/people/helen-okafor`. A camera's keeps its capitals and
-has `_` for spaces, such as `/cameras/Canon_EOS_5D_Mark_III`. Addresses with
-`<path>` take the node's whole path, URL-encoded.
+Addresses with `<name>` take the name of the node in the tree, which has `_` for spaces: Helen
+Okafor is `/people/Helen_Okafor` ([A person's address](../archive/people.md#a-persons-address)), and a camera
+is `/cameras/Canon_EOS_5D_Mark_III`. Addresses with `<path>` take the node's whole path, URL-encoded.
 
 ### Browsing
 
@@ -276,7 +278,7 @@ has `_` for spaces, such as `/cameras/Canon_EOS_5D_Mark_III`. Addresses with
 | `/albums`                 | **Albums**, see [Albums](../archive/albums.md)                                                             |
 | `/albums/<path>`          | One album, for example `/albums/%2Farchive%2Falbums%2FMalpas%201979`                                       |
 | `/people`                 | **People**, see [People and faces](../archive/people.md)                                                   |
-| `/people/<name>`          | One person, for example `/people/peggy-wrenfield`                                                          |
+| `/people/<name>`          | One person, for example `/people/Peggy_Wrenfield`                                                          |
 | `/people/unknown`         | The people EiN has seen or heard but nobody has named                                                      |
 | `/family`                 | A family tree of chosen people, see [Family tree, events and homes](../archive/family.md)                  |
 | `/locations`              | **Locations**                                                                                              |

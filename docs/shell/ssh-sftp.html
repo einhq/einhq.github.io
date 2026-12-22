@@ -271,9 +271,10 @@ description are being worked out. <code>put -p</code>, <code>scp -p</code> and <
 the content is refused.</p>
 <p><strong>Photos you copy in are frozen.</strong> A picture, video or recording is
 <a href="../concepts/files.html#frozen-files">frozen</a> once the whole of it has arrived, as an upload in the
-browser is, so writing over it is refused with <code>Permission denied</code>; renaming, moving and deleting it
-work. A copy that stopped part-way is not frozen and can be sent again. Which types are frozen is up
-to your administrator, in <code>/etc/frozen-uploads</code>.</p>
+browser is, so writing over it, or renaming another file to its name, is refused with
+<code>Permission denied</code>; renaming, moving and deleting it work. A copy that stopped part-way is not
+frozen and can be sent again. Which types are frozen is up to your administrator, in
+<code>/etc/frozen-uploads</code>.</p>
 <p><strong>Links.</strong> Softlinks, such as your favourites, or with the Archive an album&#39;s cover, a picture added
 to an album and a person tagged in a photo, appear as symbolic links, and following one takes you to
 what it points to. A recursive copy therefore copies the link, not what lies behind it. <code>ln -s</code> in
@@ -290,7 +291,7 @@ program on it:</p>
 <span class="hljs-built_in">mkdir</span> -p ~/ein
 sshfs -p 2222 -o transform_symlinks helen@ein.local:/ ~/ein</code></pre></div>
 <p><code>-o transform_symlinks</code> matters: a link&#39;s target is a path in EiN, such as
-<code>/archive/people/peggy-wrenfield</code>, and the option makes it point inside the mount rather than to the
+<code>/archive/people/Peggy_Wrenfield</code>, and the option makes it point inside the mount rather than to the
 same path on your computer. <code>fusermount -u ~/ein</code> (on macOS <code>umount ~/ein</code>) unmounts it.</p>
 <p>With the <a href="../album-folders/index.html">Album folders</a> module, the albums are also folders of real files on the machine EiN runs on, which a shared folder can offer without SSH.</p>
 <p><code>rsync</code> works against such a mount. Over SSH directly, <code>rsync helen@ein.local:…</code> does not, because

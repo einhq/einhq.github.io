@@ -2368,17 +2368,21 @@ mod-list [--long]
 
 ### `mod-outdated`
 
-The installed modules with a newer release, or a newer commit of the branch or tag they were installed from, than the one installed.
+The installed modules with a newer release, or a newer commit of the branch or tag they were installed from, than the one installed, those this EiN cannot run, and the ones a newer EiN would leave out.
 
 <small>reads only</small>
 
 ```text
-mod-outdated <names>...
+mod-outdated [--core=<string>] <names>...
 ```
 
 | Argument | What it is |
 | --- | --- |
 | `<names>...` | Modules to check; every module mod install fetched when none. |
+
+| Option | What it does |
+| --- | --- |
+| `--core=<string>` | The release, tag, branch or commit of EiN to check the installed modules against; EiN's newest release when it is newer than this one, without it. |
 
 ### `mod-remove`
 
@@ -3389,7 +3393,7 @@ search [-l <number>] [--limit=<number>] [--kind=<string>] [--tag=<string>] [--fr
 | `--after=<string>` | alias for --from. |
 | `--before=<string>` | alias for --to. |
 | `--creator=<string>` | media created (uploaded or imported) by a user, by name or uid. |
-| `--subject=<string>` | media a subject has, as \<kind>:\<slug or path> (person:anna-exempel, location:…, camera:…) or a path; any kind a subject-\<kind> command answers for (repeatable, intersected). For a town or country use --bbox from location-region. |
+| `--subject=<string>` | media a subject has, as \<kind>:\<slug or path> (person:Anna_Exempel, location:…, camera:…) or a path; any kind a subject-\<kind> command answers for (repeatable, intersected). For a town or country use --bbox from location-region. |
 | `--subject-name=<string>` | media of any subject of a kind whose name matches, as \<kind>:\<words> (person:anna); repeatable groups intersect. |
 | `--under=<path>` | media held by one album or directory (its own level; softlink members followed) |
 | `--include-stacked` | with --under, include hidden stack members (internal aggregate mode) |
@@ -3415,13 +3419,13 @@ search [-l <number>] [--limit=<number>] [--kind=<string>] [--tag=<string>] [--fr
 
 ```bash
 search segelbåt --kind photo
-search --subject person:anna-exempel --subject person:bo-exempel --kind photo --sort -time
+search --subject person:Anna_Exempel --subject person:Bo_Exempel --kind photo --sort -time
 search --subject-name 'person:anna' --kind video
 search --bbox=$(location-region Exempelstad --bbox-only) --from 2007 --to 2007
 search --occasion midsummer --from 1995 --to 2000
-search --subject person:anna-exempel --group-by album
+search --subject person:Anna_Exempel --group-by album
 search --under /archive/albums/Exempelalbum --group-by person
-search --like /archive/albums/Exempelalbum/files/IMG_0001.jpg --subject person:anna-exempel
+search --like /archive/albums/Exempelalbum/files/IMG_0001.jpg --subject person:Anna_Exempel
 search --within /home/anna/staging/files --sort time
 search --within /home/anna/staging/files --undated --facets
 search --within /home/anna/staging/files --missing duplicate.deferred
