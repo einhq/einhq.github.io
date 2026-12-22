@@ -185,7 +185,7 @@ page gives the letter that <a href="#describe-and-file-a-document">archive seria
 lands in the inbox, cut or not. A number another document has already is left off, and the
 document&#39;s own is never replaced.</p>
 <p>This needs a <a href="../ems/index.html">media service</a> from version 0.6.5; with an older one a scan stays
-whole. To cut a scan by hand, at the pages you name, see <a href="#from-the-terminal">From the terminal</a>.</p>
+whole. To cut a scan by hand, see <a href="#change-a-documents-pages">Change a document&#39;s pages</a>.</p>
 <h2 id="describe-and-file-a-document">Describe and file a document<a class="anchor" href="#describe-and-file-a-document" aria-label="Link to this section"></a></h2>
 <p>Open <strong>Documents</strong> in the sidebar. <strong>Inbox</strong> lists what waits, the oldest first; pick one, and it
 opens beside a form:</p>
@@ -248,6 +248,34 @@ off each page is laid invisibly over the words, where they stand.</p>
 </ul>
 <p>The copy needs a <a href="../ems/index.html">media service</a> that makes them, from version 0.6.5. An older
 one makes none, and nothing else is different.</p>
+<h2 id="change-a-documents-pages">Change a document&#39;s pages<a class="anchor" href="#change-a-documents-pages" aria-label="Link to this section"></a></h2>
+<p>A page scanned upside down is turned, a blank one taken out, two scans of one contract put
+together. <strong>Pages</strong>, in the bar above an open PDF, lays its pages out small under it, for whoever may
+change the document:</p>
+<ul>
+<li><strong>Move</strong> a page by dragging it. With the keyboard: Space on the page, the arrow keys, Space again.</li>
+<li><strong>Turn</strong> it left or right, a quarter at a time.</li>
+<li><strong>Remove</strong> it. It stays in the strip, faded, until you save, and can be kept after all.</li>
+<li><strong>Cut</strong> with the scissors on a page, and a document of its own begins there.</li>
+<li><strong>Add pages</strong> picks other documents, whose pages come after this one&#39;s, in the order you pick them;
+they become one document as soon as you say so.</li>
+</ul>
+<p>The other changes wait for <strong>Save</strong>; <strong>Undo</strong> puts the strip back as the document is. The changed
+document has the same name, place, permissions and description as before, and its text, first page
+and <a href="#a-searchable-copy-of-a-scan">searchable copy</a> are made again, which takes a little while.</p>
+<p>The document as it was goes to your <a href="../guide/profile.html#the-trash">trash</a>, from where it can be restored,
+beside the new one.
+A scan in the inbox that you cut is kept instead, like
+<a href="#a-stack-of-letters-in-one-scan">a stack of letters</a>, until the last of its parts is filed.</p>
+<ul>
+<li><strong>Put together</strong>, the document is described as the first one is, and by the others where that one
+says nothing, with the tags of all. Only those who could read every one of them can read it.</li>
+<li><strong>Cut</strong>, the first part keeps everything said about the document; the others get its correspondent,
+type, date and tags.</li>
+<li>The pages are copied as they are, not drawn anew. A PDF&#39;s bookmarks and what is typed into its form
+fields may not come along, and a digital signature no longer holds.</li>
+</ul>
+<p>This is for PDFs, and needs a <a href="../ems/index.html">media service</a> from version 0.6.8.</p>
 <h2 id="fields-of-a-document">Fields of a document<a class="anchor" href="#fields-of-a-document" aria-label="Link to this section"></a></h2>
 <p>A document can carry fields of its own: what an invoice comes to and when it is due, when a policy
 or a guarantee runs out, a reference number. A household starts with three:</p>
@@ -378,7 +406,8 @@ or the library, <code>document-set</code> describes a document, <code>document-f
 says what is known about one, <code>document-suggest</code> says what its text suggests,
 <code>document-fields</code> and <code>document-field</code> list and define fields, <code>document-views</code> and
 <code>document-view</code> list, save and pin views, <code>document-scan</code> makes photos of a paper a document, <code>document-split</code> cuts a scan of several
-letters into them, <code>document-searchable</code> makes a scan&#39;s searchable copy, and
+letters into them, <code>document-pages</code> turns, removes and reorders pages, <code>document-merge</code> makes one
+document of several, <code>document-searchable</code> makes a scan&#39;s searchable copy, and
 <code>correspondents</code>, <code>document-types</code> and <code>document-tags</code> list what there is.</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>documents --inbox
 document-set /archive/documents/inbox/scan.pdf --correspondent <span class="hljs-string">&#x27;Thamesway Energy&#x27;</span> --<span class="hljs-built_in">type</span> Invoice --<span class="hljs-built_in">date</span> 2025-09-04
@@ -386,6 +415,8 @@ document-file /archive/documents/inbox/scan.pdf
 documents --correspondent <span class="hljs-string">&#x27;Thamesway Energy&#x27;</span> --from 2025
 document-scan /archive/documents/inbox/IMG_4001.HEIC /archive/documents/inbox/IMG_4002.HEIC --to <span class="hljs-string">&#x27;/archive/documents/inbox/Housing association notice.pdf&#x27;</span>
 document-split /archive/documents/inbox/scan.pdf --at 3,5
+document-pages /archive/documents/inbox/scan.pdf --rotate 2:90 --delete 3 --order 4,1,2
+document-merge contract-1.pdf contract-2.pdf -o contract.pdf
 document-set /archive/documents/inbox/bill.pdf --field <span class="hljs-string">&#x27;amount=713,00 kr&#x27;</span> --field due=2025-09-30
 documents --field <span class="hljs-string">&#x27;due&gt;=today&#x27;</span> --field <span class="hljs-string">&#x27;due&lt;=today+30&#x27;</span> --<span class="hljs-built_in">sort</span> due:asc
 document-view <span class="hljs-string">&#x27;Due this month&#x27;</span> --<span class="hljs-built_in">type</span> Invoice --field <span class="hljs-string">&#x27;due&gt;=today&#x27;</span> --field <span class="hljs-string">&#x27;due&lt;=today+30&#x27;</span> --<span class="hljs-built_in">sort</span> due:asc --columns amount,due --pin</code></pre></div>
@@ -396,7 +427,7 @@ document-view <span class="hljs-string">&#x27;Due this month&#x27;</span> --<spa
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/documents/index.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#install-it">Install it</a></li><li><a href="#where-documents-are">Where documents are</a></li><li><a href="#get-documents-into-the-inbox">Get documents into the inbox</a></li><li><a href="#photos-of-a-paper">Photos of a paper</a></li><li><a href="#a-stack-of-letters-in-one-scan">A stack of letters in one scan</a></li><li><a href="#describe-and-file-a-document">Describe and file a document</a></li><li class="nested"><a href="#what-ein-suggests">What EiN suggests</a></li><li><a href="#a-searchable-copy-of-a-scan">A searchable copy of a scan</a></li><li><a href="#fields-of-a-document">Fields of a document</a></li><li><a href="#saved-views">Saved views</a></li><li><a href="#find-a-document">Find a document</a></li><li><a href="#correspondents-and-types">Correspondents and types</a></li><li><a href="#from-the-terminal">From the terminal</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#install-it">Install it</a></li><li><a href="#where-documents-are">Where documents are</a></li><li><a href="#get-documents-into-the-inbox">Get documents into the inbox</a></li><li><a href="#photos-of-a-paper">Photos of a paper</a></li><li><a href="#a-stack-of-letters-in-one-scan">A stack of letters in one scan</a></li><li><a href="#describe-and-file-a-document">Describe and file a document</a></li><li class="nested"><a href="#what-ein-suggests">What EiN suggests</a></li><li><a href="#a-searchable-copy-of-a-scan">A searchable copy of a scan</a></li><li><a href="#change-a-documents-pages">Change a document's pages</a></li><li><a href="#fields-of-a-document">Fields of a document</a></li><li><a href="#saved-views">Saved views</a></li><li><a href="#find-a-document">Find a document</a></li><li><a href="#correspondents-and-types">Correspondents and types</a></li><li><a href="#from-the-terminal">From the terminal</a></li></ul></aside>
     </div>
   </body>
 </html>

@@ -386,6 +386,11 @@ to `stdout.log` and `stderr.log` in `/var/logs/jobs/<pid>/`, beside a `status.js
 whether it still runs and how it ended. `detach --list` lists the detached jobs, newest first, one line each with the process id, the
 state, when it started and the command, or `no detached jobs`.
 
+A detached job reads what you gave it: `nohup source ~/names.sh < names.txt` reads the file to its end,
+also after you leave. Without a redirection it shares the terminal's input for as long as the shell is
+open; when the shell closes, a command in the job that reads its input gets end of file and the job
+goes on.
+
 `running` means it still goes, `exited` gives its status in brackets, and `abandoned` means EiN
 restarted while it ran. A detached job does not survive a restart of EiN.
 

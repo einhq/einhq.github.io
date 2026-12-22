@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Documents commands – EiN documentation</title>
-    <meta name="description" content="The commands the documents module adds. They are there once the module is installed. 16 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
+    <meta name="description" content="The commands the documents module adds. They are there once the module is installed. 18 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
     <meta name="theme-color" content="#12151c">
     <meta name="color-scheme" content="dark">
     <link rel="canonical" href="https://einhq.eu/docs/documents/commands.html">
     <meta property="og:title" content="Documents commands – EiN documentation">
-    <meta property="og:description" content="The commands the documents module adds. They are there once the module is installed. 16 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
+    <meta property="og:description" content="The commands the documents module adds. They are there once the module is installed. 18 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
     <meta property="og:image" content="https://einhq.eu/assets/og.jpg">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="EiN">
@@ -96,8 +96,8 @@
           <h1>Documents commands</h1>
         </header>
         <article class="prose">
-<!-- Written by tools/reference.ts from `docs commands` on a running EiN: make reference, never by hand. --><p>The commands the documents module adds. They are there once the module is installed. 16 of them, by name. Every command also says this with <code>--help</code>; <a href="../reference/commands.html">Commands</a> explains how to read an entry.</p>
-<p><a href="#correspondents">correspondents</a> · <a href="#document-field">document-field</a> · <a href="#document-fields">document-fields</a> · <a href="#document-file">document-file</a> · <a href="#document-scan">document-scan</a> · <a href="#document-searchable">document-searchable</a> · <a href="#document-set">document-set</a> · <a href="#document-show">document-show</a> · <a href="#document-split">document-split</a> · <a href="#document-suggest">document-suggest</a> · <a href="#document-tags">document-tags</a> · <a href="#document-types">document-types</a> · <a href="#document-view">document-view</a> · <a href="#document-views">document-views</a> · <a href="#documents">documents</a> · <a href="#search-paperwork">search-paperwork</a></p>
+<!-- Written by tools/reference.ts from `docs commands` on a running EiN: make reference, never by hand. --><p>The commands the documents module adds. They are there once the module is installed. 18 of them, by name. Every command also says this with <code>--help</code>; <a href="../reference/commands.html">Commands</a> explains how to read an entry.</p>
+<p><a href="#correspondents">correspondents</a> · <a href="#document-field">document-field</a> · <a href="#document-fields">document-fields</a> · <a href="#document-file">document-file</a> · <a href="#document-merge">document-merge</a> · <a href="#document-pages">document-pages</a> · <a href="#document-scan">document-scan</a> · <a href="#document-searchable">document-searchable</a> · <a href="#document-set">document-set</a> · <a href="#document-show">document-show</a> · <a href="#document-split">document-split</a> · <a href="#document-suggest">document-suggest</a> · <a href="#document-tags">document-tags</a> · <a href="#document-types">document-types</a> · <a href="#document-view">document-view</a> · <a href="#document-views">document-views</a> · <a href="#documents">documents</a> · <a href="#search-paperwork">search-paperwork</a></p>
 <h2 id="c">C<a class="anchor" href="#c" aria-label="Link to this section"></a></h2>
 <h3 id="correspondents"><code>correspondents</code><a class="anchor" href="#correspondents" aria-label="Link to this section"></a></h3>
 <p>List the correspondents documents are from or to: the files in /archive/documents/correspondents, a name and other names each.</p>
@@ -182,6 +182,81 @@ document-field Amount --currency SEK</code></pre></div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>document-file /archive/documents/inbox/scan.pdf
 <span class="hljs-built_in">cd</span> /archive/documents/inbox &amp;&amp; document-file *.pdf</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: Each document filed: from where, and its path now.</p>
+<h3 id="document-merge"><code>document-merge</code><a class="anchor" href="#document-merge" aria-label="Link to this section"></a></h3>
+<p>Merge PDF documents into one, their pages one after another in the order given. It is described as the first of them is, and by the others where that says nothing, with the tags of all; only who may read every one of them may read it. Its text is read again, and the documents merged go to the trash together.</p>
+<p><small>changes things</small></p>
+<div class="code"><pre tabindex="0"><code>document-merge [--output=&lt;string&gt;] &lt;documents&gt;...</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&lt;documents&gt;...</code></td>
+<td>the documents, PDFs, in order.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--output=&lt;string&gt;</code></td>
+<td>the PDF to make; the first document&#39;s name by default.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>document-merge contract-1.pdf contract-2.pdf -o contract.pdf
+<span class="hljs-built_in">cd</span> /archive/documents/inbox &amp;&amp; document-merge <span class="hljs-string">&quot;scan (1 of 3).pdf&quot;</span> <span class="hljs-string">&quot;scan (2 of 3).pdf&quot;</span></code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: The document made (path), its page count, the documents merged (from), and trashed, their entry in the trash.</p>
+<h3 id="document-pages"><code>document-pages</code><a class="anchor" href="#document-pages" aria-label="Link to this section"></a></h3>
+<p>Turn, remove and reorder a PDF document&#39;s pages, each named by its number in the document as it is. The new PDF takes the document&#39;s name, permissions and description, its text is read again, and the old one goes to the trash. With no change asked for, say how many pages it has and draw them small on one picture.</p>
+<p><small>changes things</small></p>
+<div class="code"><pre tabindex="0"><code>document-pages [--rotate=&lt;string&gt;] [--delete=&lt;string&gt;] [--order=&lt;string&gt;] &lt;document&gt;</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&lt;document&gt;</code></td>
+<td>the document, a PDF.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--rotate=&lt;string&gt;</code></td>
+<td>degrees clockwise to turn a page, &lt;page&gt;:&lt;degrees&gt;, several separated by commas: 2:90,3:180; or degrees alone for every page: 180.</td>
+</tr>
+<tr>
+<td><code>--delete=&lt;string&gt;</code></td>
+<td>the pages to remove, separated by commas: 3,4.</td>
+</tr>
+<tr>
+<td><code>--order=&lt;string&gt;</code></td>
+<td>the pages in their new order, separated by commas, every page that is not removed named once: 3,1,2.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>document-pages scan.pdf --rotate 180
+document-pages scan.pdf --rotate 2:90 --delete 3 --order 4,1,2
+document-pages scan.pdf</code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: The document (path) and its page count; after a change trashed, the old one&#39;s entry in the trash; without one sheet, the picture of its first 500 pages: its path, the columns, the tile&#39;s size and each page&#39;s size in it.</p>
 <h3 id="document-scan"><code>document-scan</code><a class="anchor" href="#document-scan" aria-label="Link to this section"></a></h3>
 <p>Make photos of a paper a document: each page found in its photo, flattened, stood up and evenly lit, one PDF of them in their order, the photos kept until it is filed. With --inbox, as the documents inbox does with a photo put in it: one loose in the inbox becomes a document of its own, and those in a folder of the inbox one together once no photo has come into it for a minute.</p>
 <p><small>changes things</small></p>
@@ -320,9 +395,9 @@ document-set inbox/bill.pdf --field amount=713,00 --field due=2025-09-30</code><
 <div class="code" data-lang="bash"><pre tabindex="0"><code>document-show /archive/documents/inbox/scan.pdf</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: The document: path, name, title, mimetype, inbox, correspondent, documentType, documentDate, tags, asn, note, addedAt.</p>
 <h3 id="document-split"><code>document-split</code><a class="anchor" href="#document-split" aria-label="Link to this section"></a></h3>
-<p>Cut a batch scan into the documents it holds, each a PDF beside it, the scan kept until they are all filed. Its pages are read for separator sheets, as Separator sheets (CFG_DOCUMENTS_SEPARATOR) says, and blank pages are left out; or it is cut at the pages --at names. A barcode ASN&lt;number&gt; on a document gives it its archive serial number.</p>
+<p>Cut a batch scan into the documents it holds, each a PDF beside it, the scan kept until they are all filed. Its pages are read for separator sheets, as Separator sheets (CFG_DOCUMENTS_SEPARATOR) says, and blank pages are left out; or it is cut at the pages --at names, or before those --before names. One cut by hand outside the inbox goes to the trash at once, its parts keeping whom it is from, its type, date and tags. A barcode ASN&lt;number&gt; on a document gives it its archive serial number.</p>
 <p><small>changes things</small></p>
-<div class="code"><pre tabindex="0"><code>document-split [--at=&lt;string&gt;] &lt;pdf&gt;</code></pre></div>
+<div class="code"><pre tabindex="0"><code>document-split [--at=&lt;string&gt;] [--before=&lt;string&gt;] &lt;pdf&gt;</code></pre></div>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -347,11 +422,16 @@ document-set inbox/bill.pdf --field amount=713,00 --field due=2025-09-30</code><
 <td><code>--at=&lt;string&gt;</code></td>
 <td>the separator pages, left out, separated by commas: 3,5. Every other page is kept.</td>
 </tr>
+<tr>
+<td><code>--before=&lt;string&gt;</code></td>
+<td>the pages a new document begins with, separated by commas: 3,5. Every page is kept.</td>
+</tr>
 </tbody></table>
 </div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>document-split /archive/documents/inbox/20251206_140517.pdf
-document-split /archive/documents/inbox/scan.pdf --at 3,5</code></pre></div>
-<p>With <code>JSON_OUTPUT=1</code>: The PDF (path), its page count (pages), the separator pages, and the parts cut with their pages and archive serial numbers; or skipped, and why none was cut, with the archive serial number of a PDF that holds one document; problems with an archive serial number.</p>
+document-split /archive/documents/inbox/scan.pdf --at 3,5
+document-split two-letters.pdf --before 3</code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: The PDF (path), its page count (pages), the separator pages, and the parts cut with their pages and archive serial numbers, and trashed, its entry in the trash when it is not kept; or skipped, and why none was cut, with the archive serial number of a PDF that holds one document; problems with an archive serial number.</p>
 <h3 id="document-suggest"><code>document-suggest</code><a class="anchor" href="#document-suggest" aria-label="Link to this section"></a></h3>
 <p>Say what documents&#39; texts suggest they are: the correspondent and type by the rules and names in the labels&#39; files and by the filed documents most like them, and the date the text gives as its own.</p>
 <p><small>reads only</small></p>
@@ -609,7 +689,7 @@ documents --view <span class="hljs-string">&quot;Due this month&quot;</span></co
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/documents/commands.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#c">C</a></li><li class="nested"><a href="#correspondents">correspondents</a></li><li><a href="#d">D</a></li><li class="nested"><a href="#document-field">document-field</a></li><li class="nested"><a href="#document-fields">document-fields</a></li><li class="nested"><a href="#document-file">document-file</a></li><li class="nested"><a href="#document-scan">document-scan</a></li><li class="nested"><a href="#document-searchable">document-searchable</a></li><li class="nested"><a href="#document-set">document-set</a></li><li class="nested"><a href="#document-show">document-show</a></li><li class="nested"><a href="#document-split">document-split</a></li><li class="nested"><a href="#document-suggest">document-suggest</a></li><li class="nested"><a href="#document-tags">document-tags</a></li><li class="nested"><a href="#document-types">document-types</a></li><li class="nested"><a href="#document-view">document-view</a></li><li class="nested"><a href="#document-views">document-views</a></li><li class="nested"><a href="#documents">documents</a></li><li><a href="#s">S</a></li><li class="nested"><a href="#search-paperwork">search-paperwork</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#c">C</a></li><li class="nested"><a href="#correspondents">correspondents</a></li><li><a href="#d">D</a></li><li class="nested"><a href="#document-field">document-field</a></li><li class="nested"><a href="#document-fields">document-fields</a></li><li class="nested"><a href="#document-file">document-file</a></li><li class="nested"><a href="#document-merge">document-merge</a></li><li class="nested"><a href="#document-pages">document-pages</a></li><li class="nested"><a href="#document-scan">document-scan</a></li><li class="nested"><a href="#document-searchable">document-searchable</a></li><li class="nested"><a href="#document-set">document-set</a></li><li class="nested"><a href="#document-show">document-show</a></li><li class="nested"><a href="#document-split">document-split</a></li><li class="nested"><a href="#document-suggest">document-suggest</a></li><li class="nested"><a href="#document-tags">document-tags</a></li><li class="nested"><a href="#document-types">document-types</a></li><li class="nested"><a href="#document-view">document-view</a></li><li class="nested"><a href="#document-views">document-views</a></li><li class="nested"><a href="#documents">documents</a></li><li><a href="#s">S</a></li><li class="nested"><a href="#search-paperwork">search-paperwork</a></li></ul></aside>
     </div>
   </body>
 </html>

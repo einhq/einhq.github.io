@@ -353,7 +353,8 @@ everyone who does not see it. A link made to it later is hidden in the same way,
 brings every link back.
 
 What EiN works out for everyone leaves it out as well: an album's stacks, time span, count and cover,
-and a duplicate in a staging area, which no longer names it as its original. A
+and a duplicate in a staging area, which no longer names it as its original. Nobody is
+[recognised](../archive/people.md#how-faces-become-people) elsewhere by a face in it either. A
 speaker or screen plays none of it, and a screen's `show` keeps only the line it is on, not what it
 showed before.
 

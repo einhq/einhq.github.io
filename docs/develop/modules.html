@@ -945,6 +945,18 @@ go: the page&#39;s socket closes with 4001.</li>
 empty message, and the service&#39;s <code>close</code> closes the page&#39;s socket with 1000. Closing the listener,
 or removing the node, ends every connection.</li>
 </ul>
+<p>EiN runs its commands, services and pages&#39; requests on one thread, so what a service reads and
+writes itself waits while that thread is busy. A service whose answers must not wait, such as a
+game&#39;s server, hands its pages&#39; connections on to a <code>Worker</code> of its own: accepted with <code>handOn</code>, a
+page&#39;s connection has a <code>port</code>, a <code>MessagePort</code> that carries its messages, each a <code>Uint8Array</code>,
+straight between the page&#39;s WebSocket and whoever holds it.</p>
+<div class="code" data-lang="ts"><pre tabindex="0"><code><span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> connection = <span class="hljs-keyword">await</span> listener.<span class="hljs-title function_">accept</span>(<span class="hljs-literal">undefined</span>, { <span class="hljs-attr">handOn</span>: <span class="hljs-literal">true</span> }); connection; connection = <span class="hljs-keyword">await</span> listener.<span class="hljs-title function_">accept</span>(<span class="hljs-literal">undefined</span>, { <span class="hljs-attr">handOn</span>: <span class="hljs-literal">true</span> })) {
+  <span class="hljs-keyword">if</span> (connection.<span class="hljs-property">port</span>) worker.<span class="hljs-title function_">postMessage</span>(connection.<span class="hljs-property">port</span>, [connection.<span class="hljs-property">port</span>]);
+  <span class="hljs-keyword">else</span> <span class="hljs-built_in">void</span> <span class="hljs-title function_">answer</span>(connection);
+}</code></pre></div>
+<p>A connection handed on reads and writes nothing itself, but still ends as any other: its <code>read</code>
+answers an empty message once the page has left, and its <code>close</code> closes the page&#39;s socket. A client
+that is not a page, such as a command that opened the node, has no <code>port</code>.</p>
 <h3 id="one-writer-many-readers-a-stream">One writer, many readers: a stream<a class="anchor" href="#one-writer-many-readers-a-stream" aria-label="Link to this section"></a></h3>
 <p>A stream carries one direction: the service writes it and every page reading it is given what it
 writes from then on, or a page writes it for the service to read.</p>
@@ -1068,8 +1080,8 @@ so the service can tell a visitor from the maker. When the link expires or is tu
 sockets close with 4410.</p>
 <p><code>openNodeSocket</code>, <code>nodeSocketUrl</code> and <code>NODE_SOCKET_CLOSE</code> came with core&#39;s module contract 0.15.71;
 socket nodes, <code>isSocketListener</code>, <code>isSocketConnection</code> and <code>rw</code> with 0.15.74; and share links&#39;
-<code>--page</code> and <code>--sockets</code>, <code>peer.link</code> and <code>ShareButton</code>&#39;s <code>link</code> with 0.15.79: give a module that
-uses them <code>&quot;coreApi&quot;: &quot;^0.15.79&quot;</code>.</p>
+<code>--page</code> and <code>--sockets</code>, <code>peer.link</code> and <code>ShareButton</code>&#39;s <code>link</code> with 0.15.79; and <code>accept</code>&#39;s
+<code>handOn</code> with 0.16.16: give a module that uses them all <code>&quot;coreApi&quot;: &quot;^0.16.16&quot;</code>.</p>
 <h2 id="react-to-changes-with-pipelines">React to changes with pipelines<a class="anchor" href="#react-to-changes-with-pipelines" aria-label="Link to this section"></a></h2>
 <p>A pipeline runs commands when something happens in the tree, such as a photo&#39;s metadata being read.
 Each file in <code>pipelines/</code> defines one:</p>
@@ -2407,23 +2419,27 @@ minutes, and keeps a failed one listed for a minute with why. It makes each game
 listens on it. Whoever connects sits down at an address of the game&#39;s, <code>10.66.0.2</code>, <code>10.66.0.3</code> and
 on (<code>playerAddress(n)</code>), kept by their seat&#39;s name, the account&#39;s or <code>visitor</code> for a share link&#39;s,
 with <code>-2</code>, <code>-3</code> for another of the same, so a player who reloads the page is the same player to the
-game. It gives the engine every frame a player sends with their address, and sends every frame the
-engine gives for an address down that player&#39;s link.</p>
+game. It hands the engine each player&#39;s port, or gives it every frame a player sends with their
+address and sends every frame the engine gives for an address down that player&#39;s link.</p>
 <div class="code" data-lang="ts"><pre tabindex="0"><code><span class="hljs-keyword">type</span> <span class="hljs-title class_">ServerEngine</span> = { <span class="hljs-title function_">start</span>(<span class="hljs-attr">info</span>: <span class="hljs-title class_">ServerInfo</span>, <span class="hljs-attr">io</span>: <span class="hljs-title class_">ServerIo</span>): <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-title class_">HostedGame</span>&gt; };</code></pre></div>
 <ul>
 <li><code>start</code> resolves once the game runs, within two minutes, or rejects with why it did not start,
 which <code>games-host</code> and the page say. Run the game in a worker, so a slow frame never holds up EiN.</li>
-<li><code>HostedGame</code> is <code>deliver(ip, frame)</code>, a frame a player sent, the engine&#39;s to keep; <code>seated(ip, seat)</code>, called before anything a new player sends, which answers why they may not play when they
+<li><code>HostedGame</code> has its players&#39; frames in one of two ways: <code>carry(ip, port)</code>, for a game in a worker,
+is given the <code>MessagePort</code> a player&#39;s frames come and go over, to pass to the worker, so a busy EiN
+never holds up the game; <code>deliver(ip, frame)</code>, for one in EiN&#39;s own thread, is given each frame a
+player sent, the engine&#39;s to keep. Beside it are <code>seated(ip, seat)</code>, called before anything a new player sends, which answers why they may not play when they
 may not, and the service then closes their link; <code>left(ip)</code>, their link closed; and <code>stop()</code>.</li>
-<li><code>ServerIo</code> is what the game has of the service: <code>send(ip, frame)</code>, <code>log(line)</code>, <code>ended(error?)</code>
+<li><code>ServerIo</code> is what the game has of the service: <code>send(ip, frame)</code>, for a game with <code>deliver</code>, <code>log(line)</code>, <code>ended(error?)</code>
 when the game ends by itself, and <code>status(map, players)</code>. Call <code>status</code> every few seconds with the
 map and who plays, each by their address, with <code>name</code>, <code>frags</code> and <code>ping</code> as the game knows them:
 it is written into <code>server.json</code> when it changed, and a game whose status has listed nobody for
 five minutes is stopped.</li>
 </ul>
-<p>A server in a worker reads its players&#39; datagrams while it runs without returning, when no message
-could reach it: the service writes each frame into a <code>Ring</code> (<code>@games/net</code>), memory the two share,
-and the worker&#39;s <code>Network</code> reads it in its <code>pump</code>, given as the second argument, before each read.</p>
+<p>A server in a worker can read its players&#39; datagrams while it runs without returning, when no
+<code>onmessage</code> could be called: <code>receiveMessageOnPort</code> from <code>node:worker_threads</code> takes the next message
+waiting in a port, and the worker&#39;s <code>Network</code> calls its <code>pump</code>, given as the second argument, before
+each read, to deliver them.</p>
 <p>A server built with Emscripten needs none of that written: <code>startWasmServer</code> from
 <code>@games/wasm-server</code> runs it in a worker of its own and answers its <code>HostedGame</code>.</p>
 <div class="code" data-lang="ts"><pre tabindex="0"><code><span class="hljs-keyword">import</span> { startWasmServer } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@games/wasm-server&#x27;</span>;

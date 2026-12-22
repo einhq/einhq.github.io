@@ -2381,11 +2381,11 @@ List the named people, with how many files of the library each is seen or heard 
 person-list [--sort=<string>] [--limit=<number>] [--min=<number>]
 ```
 
-| Option             | What it does                                                          |
-| ------------------ | --------------------------------------------------------------------- |
-| `--sort=<string>`  | name (default; placeholder names last) or count (most pictured first) |
-| `--limit=<number>` | at most this many people.                                             |
-| `--min=<number>`   | only people in at least this many files.                              |
+| Option             | What it does                                                                                                                                              |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--sort=<string>`  | name (default; placeholder names last), count (most pictured first) or family (you and your close family, then the others by name; files are not counted) |
+| `--limit=<number>` | at most this many people.                                                                                                                                 |
+| `--min=<number>`   | only people in at least this many files.                                                                                                                  |
 
 With `JSON_OUTPUT=1`: the named people with the number of files each is in, as JSON (PersonListEntry[]).
 

@@ -2,7 +2,7 @@
 
 # Commands
 
-Every command an EiN with all its modules has: 517 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
+Every command an EiN with all its modules has: 519 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
 
 ## Reading an entry
 
@@ -490,7 +490,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Documents
 
-[All 16 in full](../documents/commands.md).
+[All 18 in full](../documents/commands.md).
 
 | Command | What it does |
 | --- | --- |
@@ -498,11 +498,13 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [document-field](../documents/commands.md#document-field) | Define a field documents may carry, or change the one of that name: its kind, the types of document it is offered for, a choice's options, a money field's currency, and the labels its value stands beside in a text, which suggest it. What is not given is kept. |
 | [document-fields](../documents/commands.md#document-fields) | List the fields a document may carry: the files in /archive/documents/fields, each a field's name, kind, the types it is offered for and the labels its value stands beside in a text. |
 | [document-file](../documents/commands.md#document-file) | File documents into /archive/documents, each in the folder Where documents are filed (CFG_DOCUMENTS_PATH) makes of its date, correspondent and type. |
+| [document-merge](../documents/commands.md#document-merge) | Merge PDF documents into one, their pages one after another in the order given. It is described as the first of them is, and by the others where that says nothing, with the tags of all; only who may read every one of them may read it. Its text is read again, and the documents merged go to the trash together. |
+| [document-pages](../documents/commands.md#document-pages) | Turn, remove and reorder a PDF document's pages, each named by its number in the document as it is. The new PDF takes the document's name, permissions and description, its text is read again, and the old one goes to the trash. With no change asked for, say how many pages it has and draw them small on one picture. |
 | [document-scan](../documents/commands.md#document-scan) | Make photos of a paper a document: each page found in its photo, flattened, stood up and evenly lit, one PDF of them in their order, the photos kept until it is filed. With --inbox, as the documents inbox does with a photo put in it: one loose in the inbox becomes a document of its own, and those in a folder of the inbox one together once no photo has come into it for a minute. |
 | [document-searchable](../documents/commands.md#document-searchable) | Make scanned documents' searchable PDFs: a scanned PDF's or a photographed page's text read and laid invisibly over the words, kept beside the original as searchable.pdf. |
 | [document-set](../documents/commands.md#document-set) | Say what a document is: its title, correspondent, type, date, tags, archive serial number, note and its fields' values; one given empty is taken away. |
 | [document-show](../documents/commands.md#document-show) | Say what is known about a document: its title, correspondent, type, date, tags, archive serial number and note. |
-| [document-split](../documents/commands.md#document-split) | Cut a batch scan into the documents it holds, each a PDF beside it, the scan kept until they are all filed. Its pages are read for separator sheets, as Separator sheets (CFG_DOCUMENTS_SEPARATOR) says, and blank pages are left out; or it is cut at the pages --at names. A barcode ASN\<number> on a document gives it its archive serial number. |
+| [document-split](../documents/commands.md#document-split) | Cut a batch scan into the documents it holds, each a PDF beside it, the scan kept until they are all filed. Its pages are read for separator sheets, as Separator sheets (CFG_DOCUMENTS_SEPARATOR) says, and blank pages are left out; or it is cut at the pages --at names, or before those --before names. One cut by hand outside the inbox goes to the trash at once, its parts keeping whom it is from, its type, date and tags. A barcode ASN\<number> on a document gives it its archive serial number. |
 | [document-suggest](../documents/commands.md#document-suggest) | Say what documents' texts suggest they are: the correspondent and type by the rules and names in the labels' files and by the filed documents most like them, and the date the text gives as its own. |
 | [document-tags](../documents/commands.md#document-tags) | List the tags the documents in /archive/documents carry, the most used first. |
 | [document-types](../documents/commands.md#document-types) | List the kinds of document there are: the files in /archive/documents/types, a name and other names each. |

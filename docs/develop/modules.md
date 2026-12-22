@@ -643,6 +643,23 @@ board.onclose = (event) => {
   empty message, and the service's `close` closes the page's socket with 1000. Closing the listener,
   or removing the node, ends every connection.
 
+EiN runs its commands, services and pages' requests on one thread, so what a service reads and
+writes itself waits while that thread is busy. A service whose answers must not wait, such as a
+game's server, hands its pages' connections on to a `Worker` of its own: accepted with `handOn`, a
+page's connection has a `port`, a `MessagePort` that carries its messages, each a `Uint8Array`,
+straight between the page's WebSocket and whoever holds it.
+
+```ts
+for (let connection = await listener.accept(undefined, { handOn: true }); connection; connection = await listener.accept(undefined, { handOn: true })) {
+  if (connection.port) worker.postMessage(connection.port, [connection.port]);
+  else void answer(connection);
+}
+```
+
+A connection handed on reads and writes nothing itself, but still ends as any other: its `read`
+answers an empty message once the page has left, and its `close` closes the page's socket. A client
+that is not a page, such as a command that opened the node, has no `port`.
+
 ### One writer, many readers: a stream
 
 A stream carries one direction: the service writes it and every page reading it is given what it
@@ -723,8 +740,8 @@ sockets close with 4410.
 
 `openNodeSocket`, `nodeSocketUrl` and `NODE_SOCKET_CLOSE` came with core's module contract 0.15.71;
 socket nodes, `isSocketListener`, `isSocketConnection` and `rw` with 0.15.74; and share links'
-`--page` and `--sockets`, `peer.link` and `ShareButton`'s `link` with 0.15.79: give a module that
-uses them `"coreApi": "^0.15.79"`.
+`--page` and `--sockets`, `peer.link` and `ShareButton`'s `link` with 0.15.79; and `accept`'s
+`handOn` with 0.16.16: give a module that uses them all `"coreApi": "^0.16.16"`.
 
 ## React to changes with pipelines
 
@@ -1664,8 +1681,8 @@ minutes, and keeps a failed one listed for a minute with why. It makes each game
 listens on it. Whoever connects sits down at an address of the game's, `10.66.0.2`, `10.66.0.3` and
 on (`playerAddress(n)`), kept by their seat's name, the account's or `visitor` for a share link's,
 with `-2`, `-3` for another of the same, so a player who reloads the page is the same player to the
-game. It gives the engine every frame a player sends with their address, and sends every frame the
-engine gives for an address down that player's link.
+game. It hands the engine each player's port, or gives it every frame a player sends with their
+address and sends every frame the engine gives for an address down that player's link.
 
 ```ts
 type ServerEngine = { start(info: ServerInfo, io: ServerIo): Promise<HostedGame> };
@@ -1673,18 +1690,22 @@ type ServerEngine = { start(info: ServerInfo, io: ServerIo): Promise<HostedGame>
 
 - `start` resolves once the game runs, within two minutes, or rejects with why it did not start,
   which `games-host` and the page say. Run the game in a worker, so a slow frame never holds up EiN.
-- `HostedGame` is `deliver(ip, frame)`, a frame a player sent, the engine's to keep; `seated(ip,
+- `HostedGame` has its players' frames in one of two ways: `carry(ip, port)`, for a game in a worker,
+  is given the `MessagePort` a player's frames come and go over, to pass to the worker, so a busy EiN
+  never holds up the game; `deliver(ip, frame)`, for one in EiN's own thread, is given each frame a
+  player sent, the engine's to keep. Beside it are `seated(ip,
   seat)`, called before anything a new player sends, which answers why they may not play when they
   may not, and the service then closes their link; `left(ip)`, their link closed; and `stop()`.
-- `ServerIo` is what the game has of the service: `send(ip, frame)`, `log(line)`, `ended(error?)`
+- `ServerIo` is what the game has of the service: `send(ip, frame)`, for a game with `deliver`, `log(line)`, `ended(error?)`
   when the game ends by itself, and `status(map, players)`. Call `status` every few seconds with the
   map and who plays, each by their address, with `name`, `frags` and `ping` as the game knows them:
   it is written into `server.json` when it changed, and a game whose status has listed nobody for
   five minutes is stopped.
 
-A server in a worker reads its players' datagrams while it runs without returning, when no message
-could reach it: the service writes each frame into a `Ring` (`@games/net`), memory the two share,
-and the worker's `Network` reads it in its `pump`, given as the second argument, before each read.
+A server in a worker can read its players' datagrams while it runs without returning, when no
+`onmessage` could be called: `receiveMessageOnPort` from `node:worker_threads` takes the next message
+waiting in a port, and the worker's `Network` calls its `pump`, given as the second argument, before
+each read, to deliver them.
 
 A server built with Emscripten needs none of that written: `startWasmServer` from
 `@games/wasm-server` runs it in a worker of its own and answers its `HostedGame`.

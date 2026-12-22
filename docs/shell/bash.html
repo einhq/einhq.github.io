@@ -523,6 +523,10 @@ answers <code>detached [1] &lt;pid&gt; &lt;command&gt;</code>.</p>
 to <code>stdout.log</code> and <code>stderr.log</code> in <code>/var/logs/jobs/&lt;pid&gt;/</code>, beside a <code>status.json</code> that says
 whether it still runs and how it ended. <code>detach --list</code> lists the detached jobs, newest first, one line each with the process id, the
 state, when it started and the command, or <code>no detached jobs</code>.</p>
+<p>A detached job reads what you gave it: <code>nohup source ~/names.sh &lt; names.txt</code> reads the file to its end,
+also after you leave. Without a redirection it shares the terminal&#39;s input for as long as the shell is
+open; when the shell closes, a command in the job that reads its input gets end of file and the job
+goes on.</p>
 <p><code>running</code> means it still goes, <code>exited</code> gives its status in brackets, and <code>abandoned</code> means EiN
 restarted while it ran. A detached job does not survive a restart of EiN.</p>
 <p><code>nohup</code> runs one command with its arguments. For several steps, or a pipe, put them in a script and

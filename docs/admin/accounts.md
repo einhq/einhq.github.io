@@ -364,8 +364,8 @@ failed try.
 A share link, a visitor, a page shown on a screen and a sign-in showing things as a group never see
 hidden things. Work EiN does for someone in the background, such as sorting their inbox, sees what
 they see with hidden things hidden. EiN's own work — making renditions, recognising faces, the
-hourly sweeps — sees them, but what it works out for everyone, an album's cover or count, leaves
-them out.
+hourly sweeps — sees them, but what it works out for everyone, an album's cover or count or who a
+face elsewhere is, leaves them out.
 
 ## What new accounts start with
 

@@ -104,7 +104,7 @@ lands in the inbox, cut or not. A number another document has already is left of
 document's own is never replaced.
 
 This needs a [media service](../ems/index.md) from version 0.6.5; with an older one a scan stays
-whole. To cut a scan by hand, at the pages you name, see [From the terminal](#from-the-terminal).
+whole. To cut a scan by hand, see [Change a document's pages](#change-a-documents-pages).
 
 ## Describe and file a document
 
@@ -174,6 +174,37 @@ off each page is laid invisibly over the words, where they stand.
 
 The copy needs a [media service](../ems/index.md) that makes them, from version 0.6.5. An older
 one makes none, and nothing else is different.
+
+## Change a document's pages
+
+A page scanned upside down is turned, a blank one taken out, two scans of one contract put
+together. **Pages**, in the bar above an open PDF, lays its pages out small under it, for whoever may
+change the document:
+
+- **Move** a page by dragging it. With the keyboard: Space on the page, the arrow keys, Space again.
+- **Turn** it left or right, a quarter at a time.
+- **Remove** it. It stays in the strip, faded, until you save, and can be kept after all.
+- **Cut** with the scissors on a page, and a document of its own begins there.
+- **Add pages** picks other documents, whose pages come after this one's, in the order you pick them;
+  they become one document as soon as you say so.
+
+The other changes wait for **Save**; **Undo** puts the strip back as the document is. The changed
+document has the same name, place, permissions and description as before, and its text, first page
+and [searchable copy](#a-searchable-copy-of-a-scan) are made again, which takes a little while.
+
+The document as it was goes to your [trash](../guide/profile.md#the-trash), from where it can be restored,
+beside the new one.
+A scan in the inbox that you cut is kept instead, like
+[a stack of letters](#a-stack-of-letters-in-one-scan), until the last of its parts is filed.
+
+- **Put together**, the document is described as the first one is, and by the others where that one
+  says nothing, with the tags of all. Only those who could read every one of them can read it.
+- **Cut**, the first part keeps everything said about the document; the others get its correspondent,
+  type, date and tags.
+- The pages are copied as they are, not drawn anew. A PDF's bookmarks and what is typed into its form
+  fields may not come along, and a digital signature no longer holds.
+
+This is for PDFs, and needs a [media service](../ems/index.md) from version 0.6.8.
 
 ## Fields of a document
 
@@ -291,7 +322,8 @@ or the library, `document-set` describes a document, `document-file` files it, `
 says what is known about one, `document-suggest` says what its text suggests,
 `document-fields` and `document-field` list and define fields, `document-views` and
 `document-view` list, save and pin views, `document-scan` makes photos of a paper a document, `document-split` cuts a scan of several
-letters into them, `document-searchable` makes a scan's searchable copy, and
+letters into them, `document-pages` turns, removes and reorders pages, `document-merge` makes one
+document of several, `document-searchable` makes a scan's searchable copy, and
 `correspondents`, `document-types` and `document-tags` list what there is.
 
 ```bash
@@ -301,6 +333,8 @@ document-file /archive/documents/inbox/scan.pdf
 documents --correspondent 'Thamesway Energy' --from 2025
 document-scan /archive/documents/inbox/IMG_4001.HEIC /archive/documents/inbox/IMG_4002.HEIC --to '/archive/documents/inbox/Housing association notice.pdf'
 document-split /archive/documents/inbox/scan.pdf --at 3,5
+document-pages /archive/documents/inbox/scan.pdf --rotate 2:90 --delete 3 --order 4,1,2
+document-merge contract-1.pdf contract-2.pdf -o contract.pdf
 document-set /archive/documents/inbox/bill.pdf --field 'amount=713,00 kr' --field due=2025-09-30
 documents --field 'due>=today' --field 'due<=today+30' --sort due:asc
 document-view 'Due this month' --type Invoice --field 'due>=today' --field 'due<=today+30' --sort due:asc --columns amount,due --pin

@@ -2,9 +2,9 @@
 
 # Documents commands
 
-The commands the documents module adds. They are there once the module is installed. 16 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
+The commands the documents module adds. They are there once the module is installed. 18 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
 
-[correspondents](#correspondents) · [document-field](#document-field) · [document-fields](#document-fields) · [document-file](#document-file) · [document-scan](#document-scan) · [document-searchable](#document-searchable) · [document-set](#document-set) · [document-show](#document-show) · [document-split](#document-split) · [document-suggest](#document-suggest) · [document-tags](#document-tags) · [document-types](#document-types) · [document-view](#document-view) · [document-views](#document-views) · [documents](#documents) · [search-paperwork](#search-paperwork)
+[correspondents](#correspondents) · [document-field](#document-field) · [document-fields](#document-fields) · [document-file](#document-file) · [document-merge](#document-merge) · [document-pages](#document-pages) · [document-scan](#document-scan) · [document-searchable](#document-searchable) · [document-set](#document-set) · [document-show](#document-show) · [document-split](#document-split) · [document-suggest](#document-suggest) · [document-tags](#document-tags) · [document-types](#document-types) · [document-view](#document-view) · [document-views](#document-views) · [documents](#documents) · [search-paperwork](#search-paperwork)
 
 ## C
 
@@ -92,6 +92,59 @@ cd /archive/documents/inbox && document-file *.pdf
 ```
 
 With `JSON_OUTPUT=1`: Each document filed: from where, and its path now.
+
+### `document-merge`
+
+Merge PDF documents into one, their pages one after another in the order given. It is described as the first of them is, and by the others where that says nothing, with the tags of all; only who may read every one of them may read it. Its text is read again, and the documents merged go to the trash together.
+
+<small>changes things</small>
+
+```text
+document-merge [--output=<string>] <documents>...
+```
+
+| Argument         | What it is                     |
+| ---------------- | ------------------------------ |
+| `<documents>...` | the documents, PDFs, in order. |
+
+| Option              | What it does                                           |
+| ------------------- | ------------------------------------------------------ |
+| `--output=<string>` | the PDF to make; the first document's name by default. |
+
+```bash
+document-merge contract-1.pdf contract-2.pdf -o contract.pdf
+cd /archive/documents/inbox && document-merge "scan (1 of 3).pdf" "scan (2 of 3).pdf"
+```
+
+With `JSON_OUTPUT=1`: The document made (path), its page count, the documents merged (from), and trashed, their entry in the trash.
+
+### `document-pages`
+
+Turn, remove and reorder a PDF document's pages, each named by its number in the document as it is. The new PDF takes the document's name, permissions and description, its text is read again, and the old one goes to the trash. With no change asked for, say how many pages it has and draw them small on one picture.
+
+<small>changes things</small>
+
+```text
+document-pages [--rotate=<string>] [--delete=<string>] [--order=<string>] <document>
+```
+
+| Argument     | What it is           |
+| ------------ | -------------------- |
+| `<document>` | the document, a PDF. |
+
+| Option              | What it does                                                                                                                         |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `--rotate=<string>` | degrees clockwise to turn a page, \<page>:\<degrees>, several separated by commas: 2:90,3:180; or degrees alone for every page: 180. |
+| `--delete=<string>` | the pages to remove, separated by commas: 3,4.                                                                                       |
+| `--order=<string>`  | the pages in their new order, separated by commas, every page that is not removed named once: 3,1,2.                                 |
+
+```bash
+document-pages scan.pdf --rotate 180
+document-pages scan.pdf --rotate 2:90 --delete 3 --order 4,1,2
+document-pages scan.pdf
+```
+
+With `JSON_OUTPUT=1`: The document (path) and its page count; after a change trashed, the old one's entry in the trash; without one sheet, the picture of its first 500 pages: its path, the columns, the tile's size and each page's size in it.
 
 ### `document-scan`
 
@@ -194,28 +247,30 @@ With `JSON_OUTPUT=1`: The document: path, name, title, mimetype, inbox, correspo
 
 ### `document-split`
 
-Cut a batch scan into the documents it holds, each a PDF beside it, the scan kept until they are all filed. Its pages are read for separator sheets, as Separator sheets (CFG_DOCUMENTS_SEPARATOR) says, and blank pages are left out; or it is cut at the pages --at names. A barcode ASN\<number> on a document gives it its archive serial number.
+Cut a batch scan into the documents it holds, each a PDF beside it, the scan kept until they are all filed. Its pages are read for separator sheets, as Separator sheets (CFG_DOCUMENTS_SEPARATOR) says, and blank pages are left out; or it is cut at the pages --at names, or before those --before names. One cut by hand outside the inbox goes to the trash at once, its parts keeping whom it is from, its type, date and tags. A barcode ASN\<number> on a document gives it its archive serial number.
 
 <small>changes things</small>
 
 ```text
-document-split [--at=<string>] <pdf>
+document-split [--at=<string>] [--before=<string>] <pdf>
 ```
 
 | Argument | What it is             |
 | -------- | ---------------------- |
 | `<pdf>`  | the batch scan, a PDF. |
 
-| Option          | What it does                                                                       |
-| --------------- | ---------------------------------------------------------------------------------- |
-| `--at=<string>` | the separator pages, left out, separated by commas: 3,5. Every other page is kept. |
+| Option              | What it does                                                                        |
+| ------------------- | ----------------------------------------------------------------------------------- |
+| `--at=<string>`     | the separator pages, left out, separated by commas: 3,5. Every other page is kept.  |
+| `--before=<string>` | the pages a new document begins with, separated by commas: 3,5. Every page is kept. |
 
 ```bash
 document-split /archive/documents/inbox/20251206_140517.pdf
 document-split /archive/documents/inbox/scan.pdf --at 3,5
+document-split two-letters.pdf --before 3
 ```
 
-With `JSON_OUTPUT=1`: The PDF (path), its page count (pages), the separator pages, and the parts cut with their pages and archive serial numbers; or skipped, and why none was cut, with the archive serial number of a PDF that holds one document; problems with an archive serial number.
+With `JSON_OUTPUT=1`: The PDF (path), its page count (pages), the separator pages, and the parts cut with their pages and archive serial numbers, and trashed, its entry in the trash when it is not kept; or skipped, and why none was cut, with the archive serial number of a PDF that holds one document; problems with an archive serial number.
 
 ### `document-suggest`
 

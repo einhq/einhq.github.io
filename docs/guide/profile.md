@@ -386,17 +386,18 @@ Only you see your trash, apart from an administrator, who can see everyone's.
 
 ### What goes to the trash
 
-Every row but the last two is on the Archive's pages; WebDAV and `trash put` work in any EiN.
+Every row but the last three is on the Archive's pages; WebDAV and `trash put` work in any EiN.
 
-| What you do                                                       | What goes                                                                                                    |
-| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| **Delete** in the selection bar                                   | The selected pictures that live where you are; see [Albums](../archive/albums.md#delete-or-remove-pictures). |
-| **Move to trash** under ⋮ on an album, person, location or camera | That album, person, location or camera, with everything that lives in it.                                    |
-| **Delete** in **Edit event**                                      | That event or note.                                                                                          |
-| **Discard** in staging                                            | The files, kept together as one entry; see [Sorting in staging](../archive/staging.md).                      |
-| Removing copies in staging's **Duplicates**                       | The copies, kept together as one entry; see [Duplicates](../archive/duplicates.md).                          |
-| Deleting over [WebDAV](webdav.md)                                 | What the program deletes, each as an entry of its own.                                                       |
-| `trash put` in the terminal                                       | What you name, if you may change it.                                                                         |
+| What you do                                                                   | What goes                                                                                                    |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| **Delete** in the selection bar                                               | The selected pictures that live where you are; see [Albums](../archive/albums.md#delete-or-remove-pictures). |
+| **Move to trash** under ⋮ on an album, person, location or camera             | That album, person, location or camera, with everything that lives in it.                                    |
+| **Delete** in **Edit event**                                                  | That event or note.                                                                                          |
+| **Discard** in staging                                                        | The files, kept together as one entry; see [Sorting in staging](../archive/staging.md).                      |
+| Removing copies in staging's **Duplicates**                                   | The copies, kept together as one entry; see [Duplicates](../archive/duplicates.md).                          |
+| Changing a [document's pages](../documents/index.md#change-a-documents-pages) | The document as it was before the change; documents put together go as one entry.                            |
+| Deleting over [WebDAV](webdav.md)                                             | What the program deletes, each as an entry of its own.                                                       |
+| `trash put` in the terminal                                                   | What you name, if you may change it.                                                                         |
 
 Each of these in the browser says what it did in a message at the foot of the screen, with **Undo**. **Undo** is
 the quickest way back; the Trash page is for later.

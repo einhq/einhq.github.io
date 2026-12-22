@@ -101,6 +101,10 @@ Wherever a command takes an item, its number works as well as its path: `todo-it
 lists with the same key need the list's path in front of it: `/groups/garden/todos/Beds/GDN-12`. In
 a list's own folder, `todo-item 12` does.
 
+The path of an item named for its number goes on naming it when it has moved to another column.
+Changes that several people or commands make to a list's items at the same moment are made one after
+the other, so all of them are kept.
+
 ### Kinds of item
 
 Under **Kinds of item**, choose **Turn kinds on**. The list starts with two kinds, **Group** and

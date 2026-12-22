@@ -286,6 +286,11 @@ The **Map** page has no header; the map fills the page.
 **Move to trash** puts the thing in your trash and leaves its page. A message at the foot of the
 screen says it was moved, with **Undo** to put it back.
 
+The cards that list things, such as people, albums, locations, recipes, devices, games and search
+hits, are links to their pages: a click opens the page in place, and the browser's own ways open it
+in a new tab, a middle click, <kbd>Ctrl</kbd>+click (<kbd>⌘</kbd>+click on a Mac), or **Open link in
+new tab** from a right click anywhere on the card.
+
 ## Pages, dialogs, the side drawer and full screen
 
 The same page can open in four ways. Which one you get depends on where you open it from.
