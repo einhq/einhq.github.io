@@ -209,6 +209,11 @@ Module code imports from core only `@ein/client`, the module API. What a command
 | `cmd.env`, `cmd.cwd`                             | The caller's environment, settings included, and working folder                                                 |
 | `cmd.interrupted`, `cmd.onInterrupt`             | Whether the person pressed <kbd>Ctrl</kbd>+<kbd>C</kbd>, and a handler for it                                   |
 
+`systemDay()` is today's date in EiN's time zone, `YYYY-MM-DD`, for a command given no day, and
+`systemDay(at)` the date it was at a time in milliseconds. `new Date().toISOString()` gives the date in
+UTC, which is another day for some hours around midnight. A module that uses it needs
+`"coreApi": "^0.16.35"`.
+
 To change a file by what it says, such as one entry of a list, use `cmd.sys.vfs.rewrite`:
 
 ```ts
@@ -1887,6 +1892,10 @@ Deno.test({ name: 'recipes', sanitizeResources: false, sanitizeOps: false }, asy
   assertEquals(recipes.map((recipe) => recipe.title), ['Apple cake']);
 });
 ```
+
+What depends on the day is tested with `testInZone(import.meta.url, 'Europe/Stockholm', name, run)`,
+which runs a test in a time zone of its own, and `atClock('2026-07-14T22:30:00Z', run)`, which sets
+the clock while `run` runs.
 
 The tests in core check what every module must keep to: a module imports from core only
 `@ein/client`, `@ein/api`, `@ein/paths` and, in pages, the interface's parts, and runs another

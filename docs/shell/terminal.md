@@ -292,7 +292,7 @@ Usage: onthisday [OPTIONS] <day>
 What the archive has from a calendar day (MM-DD, default today) in earlier years, from every onthisday-* command on PATH
 
 Arguments:
-  <day>    day as MM-DD (default today, UTC)
+  <day>    day as MM-DD (default today in EiN's time zone)
 
 Options:
   --limit <number>  entries returned across all providers (default 8)

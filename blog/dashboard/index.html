@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('ein-blog-theme') || 'light'; } catch { document.documentElement.dataset.theme = 'light'; }</script>
+    <title>Dashboard: cards from modules, for a screen on the wall – the EiN blog</title>
+    <meta name="description" content="A dashboard is a YAML file of cards, and a card is a route that a module offers. How cards are laid out, how a module offers one, and how a wall screen shows them without signing in.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="canonical" href="https://einhq.eu/blog/dashboard/">
+    <link rel="alternate" type="application/atom+xml" title="The EiN blog" href="https://einhq.eu/blog/feed.xml">
+    <meta property="og:title" content="Dashboard: cards from modules, for a screen on the wall">
+    <meta property="og:description" content="A dashboard is a YAML file of cards, and a card is a route that a module offers. How cards are laid out, how a module offers one, and how a wall screen shows them without signing in.">
+    <meta property="og:image" content="https://einhq.eu/blog/dashboard/card.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Dashboard: cards from modules, for a screen on the wall, on the EiN blog">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="EiN">
+    <meta property="og:url" content="https://einhq.eu/blog/dashboard/">
+    <meta property="article:published_time" content="2026-12-23">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../assets/icon-180.png">
+    <link rel="preload" href="../../assets/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/site.css">
+    <link rel="stylesheet" href="../../assets/docs.css">
+    <link rel="stylesheet" href="../../assets/blog.css">
+    <script type="module" src="../../assets/blog.js"></script>
+    <link rel="stylesheet" href="post.css">
+    <script type="module" src="post.js"></script>
+  </head>
+  <body class="blog">
+    <a class="skip" href="#main">Skip to the content</a>
+
+    <p class="notice">
+      <strong>Work in progress</strong>
+      <span class="notice-long">EiN runs, but nothing is released yet, and what these pages describe may change.</span>
+      <span class="notice-short">Nothing is released yet.</span>
+    </p>
+
+    <header class="bar" data-strip>
+      <div class="bar-hats" aria-hidden="true"></div>
+      <a class="brand" href="../../" aria-label="EiN, the presentation page">
+        <img src="../../assets/favicon.svg" alt="" width="26" height="26">
+        <span>EiN</span>
+      </a>
+      <nav id="chapters" aria-label="Chapters">
+        <a class="ch-core" href="../../#top">Core</a>
+        <a class="ch-assistant" href="../../#assistant">Assistant</a>
+        <a class="ch-archive" href="../../#archive">Archive</a>
+        <a class="ch-screenshots" href="../../#screenshots">Screenshots</a>
+        <a class="ch-start" href="../../#start">Getting started</a>
+        <a class="ch-docs" href="../../docs/">Docs</a>
+        <a class="ch-blog" href="../../blog/" aria-current="true">Blog</a>
+      </nav>
+      <button class="bar-theme" type="button" aria-label="Dark page" hidden><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <a class="bar-source" href="https://github.com/einhq">
+        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" />
+        </svg>
+        <span class="bar-source-label">GitHub</span>
+      </a>
+      <button class="bar-menu" type="button" aria-label="Chapters" aria-controls="chapters" aria-expanded="false" hidden><span></span></button>
+    </header>
+
+    <main id="main" class="blog-main">
+      <header class="blog-head">
+        <div class="blog-band" data-head-hats aria-hidden="true"></div>
+        <p class="crumb"><a href="../">Blog</a></p>
+        <h1>Dashboard: cards from modules, for a screen on the wall</h1>
+        <p class="byline"><span>The EiN team</span><time datetime="2026-12-23">23 December 2026</time><span>10 min read</span></p>
+      </header>
+      <article class="prose">
+<p>The <a href="../../docs/dashboard/index.html">Dashboards</a> module puts <strong>cards</strong> together on a page: the time, a camera, a sensor&#39;s reading, a todo list, the next birthdays. A <strong>dashboard</strong> is made to be read from across a room, on a screen where nobody signs in. The module draws some of the cards itself. The others come from whichever modules are installed, and Dashboards does not know any of those modules by name. This post first covers the file that holds a dashboard, and how its cards are laid out. Then it covers what a module writes to offer a card, and how a screen on the wall shows a dashboard.</p>
+<p>It is the last of three posts on devices. The first covers <a href="https://einhq.eu/blog/devices/">device nodes, drivers and the sidecar</a>, and the second <a href="https://einhq.eu/blog/automation/">automation</a>. Nodes, routes and modules are explained in <a href="../meet-ein/index.html">the post about the core</a>.</p>
+<figure class="shot"><a href="wall@2x.webp"><img src="wall.webp" srcset="wall.webp 1x, wall@2x.webp 2x" alt="A dashboard in full screen: a clock, a camera's picture of a porch, a shopping list, a greenhouse's temperature with a line for its last day, birthdays with faces, a picture of a forest path, and two round buttons: Coffee, which is lit, and Porch." width="1280" height="800" loading="lazy" decoding="async"></a><figcaption>Eight cards from four modules, as a screen on the wall shows them. The devices are stand-ins and the family is the demo archive&#39;s.</figcaption></figure>
+<h2 id="a-dashboard-is-a-file">A dashboard is a file<a class="anchor" href="#a-dashboard-is-a-file" aria-label="Link to this section"></a></h2>
+<p>A dashboard is <strong>one YAML file</strong> in <code>/archive/dashboards</code>, named by its title. This is the start of the one above, <code>Kitchen.yaml</code>:</p>
+<div class="code" data-lang="yaml"><pre tabindex="0"><code><span class="hljs-attr">columns:</span> <span class="hljs-number">12</span>
+<span class="hljs-attr">cards:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">id:</span> <span class="hljs-string">ko9n</span>
+    <span class="hljs-attr">card:</span> <span class="hljs-string">dashboard.clock</span>
+    <span class="hljs-attr">size:</span> [<span class="hljs-number">4</span>, <span class="hljs-number">3</span>]
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">id:</span> <span class="hljs-string">1irq</span>
+    <span class="hljs-attr">card:</span> <span class="hljs-string">devices.camera</span>
+    <span class="hljs-attr">size:</span> [<span class="hljs-number">5</span>, <span class="hljs-number">5</span>]
+    <span class="hljs-attr">with:</span> { <span class="hljs-attr">device:</span> <span class="hljs-string">porch</span> }
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">id:</span> <span class="hljs-string">g2bh</span>
+    <span class="hljs-attr">card:</span> <span class="hljs-string">todo.list</span>
+    <span class="hljs-attr">size:</span> [<span class="hljs-number">3</span>, <span class="hljs-number">5</span>]
+    <span class="hljs-attr">title:</span> <span class="hljs-string">Shopping</span>
+    <span class="hljs-attr">with:</span> { <span class="hljs-attr">list:</span> <span class="hljs-string">/groups/wrenfield/todos/Shopping</span> }</code></pre></div>
+<p>Each entry has the card&#39;s name as <code>&lt;module&gt;.&lt;name&gt;</code>, its size in cells and, in <code>with</code>, what it shows. The colour and the description are attributes of the node. Dashboards have no node type and no table of their own. A dashboard is an ordinary file, so it has an owner, a group, mode bits and an access list, and it is shared like any other node.</p>
+<p>The dashboard pages change the file with commands, as every page in EiN does. The same commands work in the terminal:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>dashboard-create Kitchen --color device --description <span class="hljs-string">&#x27;By the fridge&#x27;</span>
+dashboard-card-add Kitchen dashboard.clock --size 4x3
+dashboard-card-add Kitchen devices.camera --size 5x5 --with device=porch
+dashboard-show Kitchen                       <span class="hljs-comment"># its cards and their ids</span></code></pre></div>
+<p>If someone edits the file by hand, the module reads <strong>what is well-formed in it</strong>. It leaves out a card that it cannot read and reports it, and it shows the rest. An open dashboard listens for changes to its file, so an edit from anywhere shows at once, on the wall too.</p>
+<h2 id="layout-the-first-place-it-fits">Layout: the first place it fits<a class="anchor" href="#layout-the-first-place-it-fits" aria-label="Link to this section"></a></h2>
+<p>The file holds sizes but <strong>no positions</strong>. A card&#39;s place in the list decides where it goes. The cards are placed in order, and each one takes the first place where it fits, counting from the top left:</p>
+<div class="code" data-lang="ts"><pre tabindex="0"><code><span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> y = <span class="hljs-number">0</span>;; y++) {
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> x = <span class="hljs-number">0</span>; x + w &lt;= columns; x++) {
+    <span class="hljs-keyword">if</span> (!<span class="hljs-title function_">free</span>(x, y, w, h)) <span class="hljs-keyword">continue</span>;
+    <span class="hljs-keyword">const</span> placement = { x, y, w, h };
+    <span class="hljs-title function_">take</span>(placement);
+    <span class="hljs-keyword">return</span> placement;
+  }
+}</code></pre></div>
+<p>So a small card fills a gap that an earlier, larger card left. Two cards never overlap, whatever the file says, and nothing needs to be stored when one is removed. This one function does the layout for the page, the full-screen view, the small drawing on the list of dashboards and the commands, so they all agree.</p>
+<p>The figure lays out the dashboard above with the same rules. Choose a card and move or resize it:</p>
+<figure class="demo" id="layout"><p class="demo-fallback">Eight cards on 12 columns. The clock (4 × 3) takes the top left corner. The camera (5 × 5) goes beside it, and the todo list (3 × 5) goes beside the camera. The reading (4 × 3) no longer fits on the first row, so it goes below the clock.</p></figure><p>A dashboard is 6, 8 or 12 columns wide. On a phone it has two. A card takes one of them if it is up to a quarter of the dashboard&#39;s width, and both if it is wider. Each card keeps its proportions.</p>
+<p>On the page, <strong>Arrange</strong> puts tools on every card: a grip for dragging it, sizes to choose from, its settings and a button that removes it. Dragging the corner makes the card larger or smaller, a cell at a time. Dragging a card changes <strong>its place in the list</strong>. The other cards make room as it passes.</p>
+<figure class="shot"><a href="arrange@2x.webp"><img src="arrange.webp" srcset="arrange.webp 1x, arrange@2x.webp 2x" alt="The Kitchen dashboard while it is being arranged: each card has a dashed outline, a row of four small buttons and a bracket in its corner. An Add card tile comes after the last card." width="1200" height="860" loading="lazy" decoding="async"></a><figcaption>Arranging the same dashboard. The corner bracket resizes a card a cell at a time.</figcaption></figure>
+<p>The cards also have two <strong>looks</strong>. Normally they stand apart, with rounded corners. The other look cuts them as <strong>pieces of the hat tiling</strong>, the pattern behind the page&#39;s title:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>dashboard-set Kitchen --look hats</code></pre></div>
+<p>Each card is then the piece of the tiling that covers its cells. Two cards that meet share one jagged line, and the outer cards run to the edges of the page or the wall. The layout is the same, because only the outline of the cards changes. While the dashboard is being arranged, its cards stand apart again, so that the buttons and corners are easy to reach.</p>
+<figure class="shot"><a href="hats@2x.webp"><img src="hats.webp" srcset="hats.webp 1x, hats@2x.webp 2x" alt="The Kitchen dashboard in full screen with its cards cut as pieces of the hat tiling. The clock, the camera, the shopping list, the greenhouse's temperature, the birthdays, a family picture and the two buttons meet along jagged lines, with no gaps between them." width="1280" height="800" loading="lazy" decoding="async"></a><figcaption>The same cards in the same places, as pieces of the hat tiling.</figcaption></figure>
+<h2 id="a-card-is-a-route">A card is a route<a class="anchor" href="#a-card-is-a-route" aria-label="Link to this section"></a></h2>
+<p>A module&#39;s pages are routes: paths that each have a React component behind them. A card is <strong>one more route</strong>, drawn inside a tile. The query says what the card shows. On the dashboard above, the greenhouse&#39;s temperature comes from this route:</p>
+<div class="code"><pre tabindex="0"><code>/cards/dashboard/reading?device=greenhouse&amp;endpoint=temperature&amp;label=Greenhouse&amp;hours=24</code></pre></div>
+<p>These are the cards of EiN&#39;s own modules:</p>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Cards</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Dashboards</td>
+<td><strong>Clock</strong>, <strong>Coming up</strong>, <strong>On this day</strong>, <strong>News</strong>, <strong>Device</strong>, <strong>Reading</strong>, <strong>Note</strong>, <strong>Map</strong></td>
+</tr>
+<tr>
+<td>Archive</td>
+<td><strong>Picture of the day</strong>, <strong>Birthdays</strong>, <strong>Weather</strong></td>
+</tr>
+<tr>
+<td>Devices</td>
+<td><strong>Camera</strong>, <strong>Button</strong></td>
+</tr>
+<tr>
+<td>Todo</td>
+<td><strong>Todo list</strong></td>
+</tr>
+<tr>
+<td>Documents</td>
+<td><strong>Documents</strong>, a saved view such as the bills due this month</td>
+</tr>
+</tbody></table>
+</div>
+<p>Two of the Dashboards module&#39;s own cards also take content from other modules. <strong>Coming up</strong> lists events from every module that has some, such as birthdays and todos that are falling due. <strong>Map</strong> draws the map layers that the installed modules offer, such as the archive&#39;s photos.</p>
+<p>A card reads its own data by running commands <strong>as whoever is looking</strong>. The dashboard gives the card only its settings. Two people looking at the same dashboard can see different things. When a card shows something that a person may not read, the card says so instead.</p>
+<p>Nobody can scroll a tile on a wall. So when a list is longer than its tile, it shows its rows <strong>in turn</strong>. Every few seconds, the next row glides in at the bottom and the top row fades out.</p>
+<h2 id="offering-a-card-from-a-module">Offering a card from a module<a class="anchor" href="#offering-a-card-from-a-module" aria-label="Link to this section"></a></h2>
+<p>A module offers cards in a file, <code>etc/dashboard.d/cards.json</code>. This is the Devices module&#39;s button, shortened:</p>
+<div class="code" data-lang="json"><pre tabindex="0"><code><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;button&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;label&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Button&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;icon&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;hand-finger&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;color&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;orange&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;route&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/cards/devices/button&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;frame&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;plain&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;size&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-number">2</span><span class="hljs-punctuation">,</span> <span class="hljs-number">2</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;min&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-number">1</span><span class="hljs-punctuation">,</span> <span class="hljs-number">1</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;params&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;object&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;required&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;device&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;endpoint&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;properties&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;device&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;string&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Device&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;x-choices&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;command&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;devices&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;value&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;name&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;label&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;label&quot;</span> <span class="hljs-punctuation">}</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;endpoint&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;string&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Control&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;x-choices&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;command&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;device-show {device}&quot;</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;items&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;endpointList&quot;</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;where&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;control&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;value&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;name&quot;</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;label&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;label&quot;</span>
+        <span class="hljs-punctuation">}</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>It works like a drop-in folder under <code>/etc</code> on a Linux machine. Setting up the module links its folder as <code>/etc/dashboard.d/devices</code>, and the dashboard reads every folder there. The Devices module does not depend on Dashboards, and works the same without it.</p>
+<p><code>params</code> is a <strong>JSON Schema</strong> of the route&#39;s query. It does three jobs:</p>
+<ul>
+<li><strong>The settings form</strong> is drawn from it, with a live preview of the card beside it.</li>
+<li><strong>Commands check values</strong> against it. <code>dashboard-card-add</code> refuses a setting that the card does not have, and says which settings it takes.</li>
+<li><strong>Choices</strong> come from commands. <code>x-choices</code> names a read command, and the form runs it as the person who is editing. <code>{device}</code> stands for what that person chose in the field above, so the second list holds only that device&#39;s controls.</li>
+</ul>
+<p>The module then only needs a component. This is the whole of the <strong>Note</strong> card, which shows a few words in Markdown:</p>
+<div class="code" data-lang="tsx"><pre tabindex="0"><code>export default function NoteCard() {
+  const [params] = useSearchParams();
+  return (
+    &lt;Box h='100%' style={{ overflow: 'auto', fontSize: 'clamp(0.9rem, 5.5cqmin, 2rem)', lineHeight: 1.45 }}&gt;
+      &lt;Markdown content={params.get('text') ?? ''} /&gt;
+    &lt;/Box&gt;
+  );
+}</code></pre></div>
+<p>The tile is a CSS size container, so <code>cqmin</code> makes the text size follow the tile. The same card is readable in a corner and across a room. A card that reads something runs a command:</p>
+<div class="code" data-lang="tsx"><pre tabindex="0"><code>const info = usePolledCommand&lt;DeviceInfo&gt;(`device-show ${shq(device)}`, device !== '');</code></pre></div>
+<p><code>usePolledCommand</code> runs the command again every ten seconds. A card about files uses <code>useNodeEvents</code> instead, and reads again when a node changes. <a href="../../docs/develop/modules.html#offer-cards-to-dashboards">Offer cards to dashboards</a> lists every field.</p>
+<h2 id="switches-and-cameras">Switches and cameras<a class="anchor" href="#switches-and-cameras" aria-label="Link to this section"></a></h2>
+<p>Three cards tie a dashboard to <a href="https://einhq.eu/blog/devices/">devices</a>:</p>
+<ul>
+<li><strong>Reading</strong> shows one endpoint&#39;s latest value in large text, over a line of its last hours. Both the value and the line come from the endpoint&#39;s log.</li>
+<li><strong>Button</strong> is one large button for a control. When you press it, it writes to the control&#39;s node, as <code>echo on &gt; /dev/coffee-plug/relay</code> does. It says <strong>Waiting for the device…</strong> until the device has answered, and then shows the state that the device reported. With <strong>Ask first</strong>, the first press only asks you to press again. This option suits a gate.</li>
+<li><strong>Camera</strong> shows a new picture every ten seconds. A tap plays the camera live for five minutes. <strong>Always live</strong> keeps it playing.</li>
+</ul>
+<p>A button can also work with an <a href="https://einhq.eu/blog/automation/">automation</a>. The Automation module&#39;s <strong>virtual devices</strong> have controls with no hardware behind them, such as <code>away</code>. A button sets such a control, and the rules that read the control do the rest. The dashboard does not need to know anything about them.</p>
+<h2 id="on-the-wall">On the wall<a class="anchor" href="#on-the-wall" aria-label="Link to this section"></a></h2>
+<p><strong>Full screen</strong> opens the dashboard as its <strong>wall</strong>. The wall has no sidebar and no header, and its rows are stretched so that every card fits the screen. Its address is <code>/dashboard-wall/Kitchen</code>, and it can be a browser&#39;s start page. The wall is made to be left on:</p>
+<ul>
+<li>It holds a <strong>wake lock</strong>, so the screen does not sleep. Browsers allow that only over HTTPS. Over plain HTTP, turn off sleep on the screen itself.</li>
+<li>The cards <strong>drift</strong> by up to three pixels every ten minutes, so nothing stands still on the panel for months.</li>
+<li>It <strong>reloads itself</strong> each night at about half past three, to pick up a new version of EiN.</li>
+<li>If the dashboard says so, it <strong>dims</strong> between two times: <code>dashboard-set Kitchen --dim 22:30-06:30@0.3</code>.</li>
+</ul>
+<h2 id="signed-in-as-whom">Signed in as whom<a class="anchor" href="#signed-in-as-whom" aria-label="Link to this section"></a></h2>
+<p>A screen in the hall should not be signed in as a person. It gets a <strong>display link</strong> instead: a share link to the dashboard that shows things <strong>as one account sees them</strong>.</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># as the administrator</span>
+user-create --title <span class="hljs-string">&#x27;Kitchen display&#x27;</span> --<span class="hljs-built_in">groups</span> devices,wrenfield display
+share-link create /archive/dashboards/Kitchen.yaml --as display --never</code></pre></div>
+<p>The account is made for screens. Its groups decide what the cards may show: <code>devices</code> for the camera and the readings, the family&#39;s group for the shopping list. It is left out of <code>users</code>, the group that every account is otherwise in, so the screen does not see all that is shared with everyone who has an account.</p>
+<p>Anyone who opens the link can read what that account can read, and can <strong>write nothing</strong>. The VFS does this check, not the page. It refuses every write from a visitor who came through a link, whatever the mode bits say. On the wall the two buttons show whether the coffee machine and the porch lamp are on, and pressing them does nothing. To press them, sign in on the tablet as an account that is allowed to.</p>
+<p>A link never shows things as one of these accounts: the administrator, a disabled account, and members of <code>admin</code>, <code>sudo</code> and <code>ssh</code>. Anyone may make a link that shows things as themselves. Only the administrator may make one that shows them as another account:</p>
+<div class="code"><pre tabindex="0"><code>helen$ share-link create /archive/dashboards/Kitchen.yaml --as display --never
+share-link: --as display: only an administrator makes a link that shows things as another account</code></pre></div>
+<p>Deleting the link turns the screen off. The screen then shows that the link no longer works.</p>
+<p>A television without a browser can show a dashboard too. With the <a href="../../docs/ems/index.html">media service</a>, EiN opens the wall in a browser of its own and sends it as <strong>live video</strong>. The TV is a device, so this is one more write to a control:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-built_in">echo</span> /dashboard-wall/Kitchen &gt; /dev/living-room-tv/show</code></pre></div>
+<h2 id="read-more">Read more<a class="anchor" href="#read-more" aria-label="Link to this section"></a></h2>
+<ul>
+<li><a href="../../docs/dashboard/index.html">Dashboards</a>: making one, every card, arranging and full screen.</li>
+<li><a href="../../docs/dashboard/screens.html">Show a dashboard on a screen</a>: the account, the link, the screen and TVs.</li>
+<li><a href="../../docs/dashboard/commands.html">Dashboards commands</a>.</li>
+<li><a href="../../docs/develop/modules.html#offer-cards-to-dashboards">Offer cards to dashboards</a>, for a module of your own.</li>
+<li><a href="https://github.com/einhq/module-dashboard">module-dashboard</a> on GitHub.</li>
+</ul>
+
+      </article>
+      <footer class="docs-foot">
+        <nav class="pager" aria-label="Newer and older post"><a class="prev" href="../games/" rel="prev"><span>Older</span>Games: WebAssembly engines in a worker, files read on demand, and hosted matches</a><span></span></nav>
+        <p class="page-source"><a href="../">Every post</a> · <a href="https://github.com/einhq/einhq.github.io/blob/main/blog/dashboard/index.md">This post's source</a> · <a href="../feed.xml">Feed</a></p>
+      </footer>
+    </main>
+  </body>
+</html>

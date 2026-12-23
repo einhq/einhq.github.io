@@ -46,7 +46,7 @@ The time zone is the one setting on **Language and time** that is not saved ther
 
 ### Change the time zone
 
-EiN takes the machine's time zone when it is installed, or the one `--timezone` names. It shows times in it, and with the Archive it reads the clock of a camera that writes no zone in it. A server is often left on UTC: the times on such pictures look right, but beside pictures dated by GPS or by a phone that writes its zone they sort some hours too late or too early. `setup.sh` says which zone EiN runs in at the end of each run.
+EiN takes the machine's time zone when it is installed, or the one `--timezone` names. It shows times in it, a command given no day takes today's date in it, and with the Archive it reads the clock of a camera that writes no zone in it. A server is often left on UTC: the times on such pictures look right, but beside pictures dated by GPS or by a phone that writes its zone they sort some hours too late or too early. `setup.sh` says which zone EiN runs in at the end of each run.
 
 1. On the machine EiN runs on, give it your zone, by its name:
 

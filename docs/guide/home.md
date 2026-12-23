@@ -91,8 +91,8 @@ goes differently in the Archive's entries.
 ## In the terminal
 
 Home runs ordinary commands, which you can run yourself in [the terminal](../shell/terminal.md).
-The Home page passes your own date to them; run in the terminal, they take today's date in UTC
-unless you name a day.
+The Home page passes your own date to them; run in the terminal, they take today's date in
+[EiN's time zone](../admin/configuration.md#change-the-time-zone) unless you name a day.
 
 ```bash
 # in EiN's terminal

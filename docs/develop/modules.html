@@ -461,6 +461,10 @@ are bash scripts.</p>
 </tr>
 </tbody></table>
 </div>
+<p><code>systemDay()</code> is today&#39;s date in EiN&#39;s time zone, <code>YYYY-MM-DD</code>, for a command given no day, and
+<code>systemDay(at)</code> the date it was at a time in milliseconds. <code>new Date().toISOString()</code> gives the date in
+UTC, which is another day for some hours around midnight. A module that uses it needs
+<code>&quot;coreApi&quot;: &quot;^0.16.35&quot;</code>.</p>
 <p>To change a file by what it says, such as one entry of a list, use <code>cmd.sys.vfs.rewrite</code>:</p>
 <div class="code" data-lang="ts"><pre tabindex="0"><code><span class="hljs-keyword">await</span> cmd.<span class="hljs-property">sys</span>.<span class="hljs-property">vfs</span>.<span class="hljs-title function_">rewrite</span>(cmd.<span class="hljs-property">access</span>, <span class="hljs-string">&#x27;/archive/recipes/shopping.txt&#x27;</span>, <span class="hljs-function">(<span class="hljs-params">text</span>) =&gt;</span> <span class="hljs-string">`<span class="hljs-subst">${text}</span>milk\n`</span>);</code></pre></div>
 <p>It hands your function the file&#39;s text and puts the answer in its place in one step. Changes to one
@@ -2582,6 +2586,9 @@ that does it <code>&quot;coreApi&quot;: &quot;^0.15.75&quot;</code>.</p>
   <span class="hljs-keyword">const</span> recipes = <span class="hljs-keyword">await</span> client.<span class="hljs-property">execJson</span>&lt;{ <span class="hljs-attr">title</span>: <span class="hljs-built_in">string</span> }[]&gt;(<span class="hljs-string">&#x27;recipe-list&#x27;</span>);
   <span class="hljs-title function_">assertEquals</span>(recipes.<span class="hljs-title function_">map</span>(<span class="hljs-function">(<span class="hljs-params">recipe</span>) =&gt;</span> recipe.<span class="hljs-property">title</span>), [<span class="hljs-string">&#x27;Apple cake&#x27;</span>]);
 });</code></pre></div>
+<p>What depends on the day is tested with <code>testInZone(import.meta.url, &#39;Europe/Stockholm&#39;, name, run)</code>,
+which runs a test in a time zone of its own, and <code>atClock(&#39;2026-07-14T22:30:00Z&#39;, run)</code>, which sets
+the clock while <code>run</code> runs.</p>
 <p>The tests in core check what every module must keep to: a module imports from core only
 <code>@ein/client</code>, <code>@ein/api</code>, <code>@ein/paths</code> and, in pages, the interface&#39;s parts, and runs another
 module&#39;s commands only when it depends on it.</p>

@@ -339,7 +339,8 @@ view puts it there or takes it out.</li>
 </ul>
 <p><strong>Views</strong> beside <strong>Inbox</strong> and <strong>Library</strong> lists by one. Its filter can say what the page has no
 picker for, such as a field&#39;s value or a date counted from today; write it in the view&#39;s YAML file,
-or with <a href="commands.html#document-view"><code>document-view</code></a>:</p>
+or with <a href="commands.html#document-view"><code>document-view</code></a>. <code>today</code> is the date in
+<a href="../admin/configuration.html#change-the-time-zone">EiN&#39;s time zone</a>:</p>
 <div class="code" data-lang="yaml"><pre tabindex="0"><code><span class="hljs-attr">name:</span> <span class="hljs-string">Due</span> <span class="hljs-string">this</span> <span class="hljs-string">month</span>
 <span class="hljs-attr">filter:</span> { <span class="hljs-attr">type:</span> <span class="hljs-string">invoice</span>, <span class="hljs-attr">fields:</span> [<span class="hljs-string">&#x27;due&gt;=today&#x27;</span>, <span class="hljs-string">&#x27;due&lt;=today+30&#x27;</span>] }
 <span class="hljs-attr">sort:</span> { <span class="hljs-attr">by:</span> <span class="hljs-string">due</span>, <span class="hljs-attr">dir:</span> <span class="hljs-string">asc</span> }

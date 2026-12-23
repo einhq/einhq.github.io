@@ -1242,7 +1242,7 @@ events [--today=<string>] [--days-ahead=<number>] [--days-past=<number>] [--limi
 
 | Option | What it does |
 | --- | --- |
-| `--today=<string>` | the date to look around, YYYY-MM-DD (default today, UTC) |
+| `--today=<string>` | the date to look around, YYYY-MM-DD (default today in EiN's time zone) |
 | `--days-ahead=<number>` | how far forward to look (default 30) |
 | `--days-past=<number>` | how far back to look (default 7) |
 | `--limit=<number>` | entries returned across all providers; milestones, then the nearest, survive the cut (default 16) |
@@ -2627,7 +2627,7 @@ onthisday [--limit=<string>] [<day>]
 
 | Argument | What it is |
 | --- | --- |
-| `[<day>]` | day as MM-DD (default today, UTC) |
+| `[<day>]` | day as MM-DD (default today in EiN's time zone) |
 
 | Option | What it does |
 | --- | --- |

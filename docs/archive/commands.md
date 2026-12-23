@@ -2,9 +2,9 @@
 
 # Archive commands
 
-The commands the archive module adds. They are there once the module is installed. 155 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
+The commands the archive module adds. They are there once the module is installed. 158 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
 
-[album](#album) · [album-cover](#album-cover) · [album-device-add](#album-device-add) · [album-device-list](#album-device-list) · [album-device-rm](#album-device-rm) · [album-profile](#album-profile) · [album-random](#album-random) · [album-span](#album-span) · [album-stack](#album-stack) · [anniversaries](#anniversaries) · [archive-bridge](#archive-bridge) · [archive-parse](#archive-parse) · [assign-faces](#assign-faces) · [assign-speakers](#assign-speakers) · [auto-album-assign](#auto-album-assign) · [auto-album-cluster](#auto-album-cluster) · [camera](#camera) · [camera-clip](#camera-clip) · [camera-cover](#camera-cover) · [camera-create](#camera-create) · [camera-device](#camera-device) · [camera-faces](#camera-faces) · [camera-info](#camera-info) · [camera-link](#camera-link) · [camera-list](#camera-list) · [camera-match](#camera-match) · [camera-relink](#camera-relink) · [camera-remove-owner](#camera-remove-owner) · [camera-scan](#camera-scan) · [camera-set-owner](#camera-set-owner) · [camera-timeline](#camera-timeline) · [camera-update](#camera-update) · [camera-usage](#camera-usage) · [cluster-faces](#cluster-faces) · [cluster-voices](#cluster-voices) · [dayinhistory](#dayinhistory) · [detect-faces](#detect-faces) · [duplicates](#duplicates) · [events-anniversaries](#events-anniversaries) · [exif-interpret](#exif-interpret) · [face-add](#face-add) · [face-confirm](#face-confirm) · [face-doubt](#face-doubt) · [face-merge](#face-merge) · [face-rematch](#face-rematch) · [face-remove](#face-remove) · [face-reset](#face-reset) · [face-set-box](#face-set-box) · [file-set-description](#file-set-description) · [file-set-orientation](#file-set-orientation) · [file-set-photographer](#file-set-photographer) · [file-set-position](#file-set-position) · [file-set-speaker](#file-set-speaker) · [file-set-time](#file-set-time) · [find-within](#find-within) · [gedcom-import](#gedcom-import) · [gedcom-read](#gedcom-read) · [gedcom-stage](#gedcom-stage) · [geocode-files](#geocode-files) · [geocode-location](#geocode-location) · [geocode-position](#geocode-position) · [geocode-status](#geocode-status) · [gpx-info](#gpx-info) · [hello](#hello) · [label-model](#label-model) · [latest](#latest) · [location-link-media](#location-link-media) · [location-list](#location-list) · [location-locate](#location-locate) · [location-region](#location-region) · [location-timeline](#location-timeline) · [location-update](#location-update) · [media-details](#media-details) · [media-heal](#media-heal) · [media-resolve-time](#media-resolve-time) · [media-scan](#media-scan) · [media-sidecars](#media-sidecars) · [members-album](#members-album) · [merge-duplicates](#merge-duplicates) · [news-albums](#news-albums) · [onthisday-media](#onthisday-media) · [parse-eval](#parse-eval) · [person](#person) · [person-add-event](#person-add-event) · [person-check](#person-check) · [person-children](#person-children) · [person-cover](#person-cover) · [person-create](#person-create) · [person-detach](#person-detach) · [person-discard](#person-discard) · [person-faces](#person-faces) · [person-family-tree](#person-family-tree) · [person-fixup](#person-fixup) · [person-graph](#person-graph) · [person-how-related](#person-how-related) · [person-info](#person-info) · [person-list](#person-list) · [person-merge](#person-merge) · [person-name](#person-name) · [person-relatives](#person-relatives) · [person-remove](#person-remove) · [person-remove-home](#person-remove-home) · [person-rename](#person-rename) · [person-set-home](#person-set-home) · [person-set-parent](#person-set-parent) · [person-set-partner](#person-set-partner) · [person-stats](#person-stats) · [person-timeline](#person-timeline) · [person-unknown](#person-unknown) · [person-update](#person-update) · [person-voices](#person-voices) · [phone-uploads](#phone-uploads) · [raw](#raw) · [regenerate-face-crops](#regenerate-face-crops) · [search-album](#search-album) · [search-camera](#search-camera) · [search-document](#search-document) · [search-location](#search-location) · [search-media](#search-media) · [search-people](#search-people) · [search-track](#search-track) · [see-speakers](#see-speakers) · [source-add](#source-add) · [source-list](#source-list) · [source-rm](#source-rm) · [staging](#staging) · [staging-hold](#staging-hold) · [subcluster-faces](#subcluster-faces) · [subcluster-voices](#subcluster-voices) · [subject-camera](#subject-camera) · [subject-location](#subject-location) · [subject-person](#subject-person) · [subjects-in](#subjects-in) · [timeline](#timeline) · [timeline-facets](#timeline-facets) · [track-append](#track-append) · [track-home](#track-home) · [track-import](#track-import) · [track-list](#track-list) · [track-mark](#track-mark) · [track-move](#track-move) · [track-places](#track-places) · [track-read](#track-read) · [track-stage](#track-stage) · [track-trips](#track-trips) · [track-update](#track-update) · [track-weather](#track-weather) · [trip-album](#trip-album) · [trip-edit](#trip-edit) · [trip-list](#trip-list) · [user-set-person](#user-set-person) · [voiceprint-file](#voiceprint-file) · [weather](#weather) · [weather-forecast](#weather-forecast) · [weather-photo](#weather-photo)
+[album](#album) · [album-cover](#album-cover) · [album-device-add](#album-device-add) · [album-device-list](#album-device-list) · [album-device-rm](#album-device-rm) · [album-profile](#album-profile) · [album-random](#album-random) · [album-rename](#album-rename) · [album-span](#album-span) · [album-stack](#album-stack) · [anniversaries](#anniversaries) · [archive-bridge](#archive-bridge) · [archive-parse](#archive-parse) · [assign-faces](#assign-faces) · [assign-speakers](#assign-speakers) · [auto-album-assign](#auto-album-assign) · [auto-album-cluster](#auto-album-cluster) · [camera](#camera) · [camera-clip](#camera-clip) · [camera-cover](#camera-cover) · [camera-create](#camera-create) · [camera-device](#camera-device) · [camera-faces](#camera-faces) · [camera-info](#camera-info) · [camera-link](#camera-link) · [camera-list](#camera-list) · [camera-match](#camera-match) · [camera-relink](#camera-relink) · [camera-remove-owner](#camera-remove-owner) · [camera-rename](#camera-rename) · [camera-scan](#camera-scan) · [camera-set-owner](#camera-set-owner) · [camera-timeline](#camera-timeline) · [camera-update](#camera-update) · [camera-usage](#camera-usage) · [cluster-faces](#cluster-faces) · [cluster-voices](#cluster-voices) · [dayinhistory](#dayinhistory) · [detect-faces](#detect-faces) · [duplicates](#duplicates) · [events-anniversaries](#events-anniversaries) · [exif-interpret](#exif-interpret) · [face-add](#face-add) · [face-confirm](#face-confirm) · [face-doubt](#face-doubt) · [face-merge](#face-merge) · [face-rematch](#face-rematch) · [face-remove](#face-remove) · [face-reset](#face-reset) · [face-set-box](#face-set-box) · [file-set-description](#file-set-description) · [file-set-orientation](#file-set-orientation) · [file-set-photographer](#file-set-photographer) · [file-set-position](#file-set-position) · [file-set-speaker](#file-set-speaker) · [file-set-time](#file-set-time) · [find-within](#find-within) · [gedcom-import](#gedcom-import) · [gedcom-read](#gedcom-read) · [gedcom-stage](#gedcom-stage) · [geocode-files](#geocode-files) · [geocode-location](#geocode-location) · [geocode-position](#geocode-position) · [geocode-status](#geocode-status) · [gpx-info](#gpx-info) · [hello](#hello) · [label-model](#label-model) · [latest](#latest) · [location-link-media](#location-link-media) · [location-list](#location-list) · [location-locate](#location-locate) · [location-region](#location-region) · [location-rename](#location-rename) · [location-timeline](#location-timeline) · [location-update](#location-update) · [media-details](#media-details) · [media-heal](#media-heal) · [media-resolve-time](#media-resolve-time) · [media-scan](#media-scan) · [media-sidecars](#media-sidecars) · [members-album](#members-album) · [merge-duplicates](#merge-duplicates) · [news-albums](#news-albums) · [onthisday-media](#onthisday-media) · [parse-eval](#parse-eval) · [person](#person) · [person-add-event](#person-add-event) · [person-check](#person-check) · [person-children](#person-children) · [person-cover](#person-cover) · [person-create](#person-create) · [person-detach](#person-detach) · [person-discard](#person-discard) · [person-faces](#person-faces) · [person-family-tree](#person-family-tree) · [person-fixup](#person-fixup) · [person-graph](#person-graph) · [person-how-related](#person-how-related) · [person-info](#person-info) · [person-list](#person-list) · [person-merge](#person-merge) · [person-name](#person-name) · [person-relatives](#person-relatives) · [person-remove](#person-remove) · [person-remove-home](#person-remove-home) · [person-rename](#person-rename) · [person-set-home](#person-set-home) · [person-set-parent](#person-set-parent) · [person-set-partner](#person-set-partner) · [person-stats](#person-stats) · [person-timeline](#person-timeline) · [person-unknown](#person-unknown) · [person-update](#person-update) · [person-voices](#person-voices) · [phone-uploads](#phone-uploads) · [raw](#raw) · [regenerate-face-crops](#regenerate-face-crops) · [search-album](#search-album) · [search-camera](#search-camera) · [search-document](#search-document) · [search-location](#search-location) · [search-media](#search-media) · [search-people](#search-people) · [search-track](#search-track) · [see-speakers](#see-speakers) · [source-add](#source-add) · [source-list](#source-list) · [source-rm](#source-rm) · [staging](#staging) · [staging-hold](#staging-hold) · [subcluster-faces](#subcluster-faces) · [subcluster-voices](#subcluster-voices) · [subject-camera](#subject-camera) · [subject-location](#subject-location) · [subject-person](#subject-person) · [subjects-in](#subjects-in) · [timeline](#timeline) · [timeline-facets](#timeline-facets) · [track-append](#track-append) · [track-home](#track-home) · [track-import](#track-import) · [track-list](#track-list) · [track-mark](#track-mark) · [track-move](#track-move) · [track-places](#track-places) · [track-read](#track-read) · [track-stage](#track-stage) · [track-trips](#track-trips) · [track-update](#track-update) · [track-weather](#track-weather) · [trip-album](#trip-album) · [trip-edit](#trip-edit) · [trip-list](#trip-list) · [user-set-person](#user-set-person) · [voiceprint-file](#voiceprint-file) · [weather](#weather) · [weather-forecast](#weather-forecast) · [weather-photo](#weather-photo)
 
 ## A
 
@@ -15,29 +15,29 @@ Manage albums (create, info, list, set, add or move files)
 <small>reads only</small>
 
 ```text
-album [--name=<string>] [--access=<string>] [--create] [--description=<string>] [--cover=<string>] [--limit=<string>] [--cursor=<string>] <subcommand> <path> <files>...
+album [--name=<string>] [--access=<string>] [--create] [--description=<string>] [--cover=<string>] [--limit=<string>] [--cursor=<string>] <subcommand> [<path>] <files>...
 ```
 
 | Argument       | What it is                                                                                                                                                      |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `<subcommand>` | create \| info \| list \| set \| add \| move.                                                                                                                   |
-| `<path>`       | album path.                                                                                                                                                     |
+| `[<path>]`     | album path; create without one makes it in the library, at the slug of its --name.                                                                              |
 | `<files>...`   | add: the files to put in the album: linked, or moved there out of staging; move: the files or links to move into the album; info: more albums, up to 50 in all. |
 
-| Option                   | What it does                                                                                                             |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
-| `--name=<string>`        | create, add or move --create: the album display name (defaults to the slug)                                              |
-| `--access=<string>`      | create, add or move --create: who has access to it (default, private, shared, everyone; default: as your new albums are) |
-| `--create`               | add, move: make the album first when it is not there.                                                                    |
-| `--description=<string>` | album description (create)                                                                                               |
-| `--cover=<string>`       | cover media path (create)                                                                                                |
-| `--limit=<string>`       | albums per list page (max 1000)                                                                                          |
-| `--cursor=<string>`      | list: the last name of the page before (pages are in the store's name order)                                             |
+| Option                   | What it does                                                                                                                   |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `--name=<string>`        | create, add or move --create: the album display name (defaults to the slug)                                                    |
+| `--access=<string>`      | create, add or move --create: who has access to it (default, private, shared, everyone; default: as your new albums are)       |
+| `--create`               | add, move: make the album first when it is not there, or at the next free number when an album of another name than --name is. |
+| `--description=<string>` | album description (create)                                                                                                     |
+| `--cover=<string>`       | cover media path (create)                                                                                                      |
+| `--limit=<string>`       | albums per list page (max 1000)                                                                                                |
+| `--cursor=<string>`      | list: the last name of the page before (pages are in the store's name order)                                                   |
 
 ```bash
 album info /archive/albums/Exempelalbum_2019
 album info /archive/albums/Exempelalbum_2019 /archive/albums/Sommar_2020
-album create /archive/albums/Nytt_Exempelalbum --name 'Nytt exempelalbum'
+album create --name 'Nytt exempelalbum'
 album set /archive/albums/Exempelalbum_2019 spanStart 2019-05-30
 album set /archive/albums/Exempelalbum_2019 next /archive/albums/Exempelalbum_2020
 album create /archive/albums/Stugan --name 'Stugan' --access private
@@ -45,7 +45,7 @@ album add /archive/albums/Sommar_2020 /home/anna/staging/files/inbox/upload-2026
 album move /archive/albums/Sommar_2020 /archive/albums/Exempelalbum_2019/IMG_0412.jpg /archive/albums/Exempelalbum_2019/IMG_0413.jpg
 ```
 
-With `JSON_OUTPUT=1`: for `info`, each album's list row with its id, cover, neighbours in a series and child count, a suggested album's parts and candidate albums, and the paths that name none (AlbumInfoAnswer); for `list`, the albums under a root, a suggested album's with what staging decides it by and its best match (AlbumListResult); for `add`, the files linked and moved and where each now files, whether it made the album, and the staging journal entries that undo the moves (AlbumAddResult); for `move`, each file moved and where it now is, the links removed, and what was already there or did not move (AlbumMoveResult); for `create` and `set`, nothing.
+With `JSON_OUTPUT=1`: for `info`, each album's list row with its id, cover, neighbours in a series and child count, a suggested album's parts and candidate albums, and the paths that name none (AlbumInfoAnswer); for `list`, the albums under a root, a suggested album's with what staging decides it by and its best match (AlbumListResult); for `add`, the files linked and moved and where each now files, whether it made the album, and the staging journal entries that undo the moves (AlbumAddResult); for `move`, each file moved and where it now is, the links removed, and what was already there or did not move (AlbumMoveResult); for `set` of a name or description, where the album is, which is another path when its name changed (AlbumSetResult); for `create`, where it is (AlbumCreateAnswer).
 
 ### `album-cover`
 
@@ -174,6 +174,34 @@ The path of one album somebody made, at random.
 album-random
 ```
 
+### `album-rename`
+
+Give an album another slug, moving every link to it along (its photos in other places, covers, neighbours in a series)
+
+<small>changes things</small>
+
+```text
+album-rename [--slug=<string>] [--all] [--dry-run] [--verbose] [<album...>]
+```
+
+| Argument       | What it is                                                          |
+| -------------- | ------------------------------------------------------------------- |
+| `[<album...>]` | path of an album of the library, or its slug under /archive/albums. |
+
+| Option            | What it does                                                                            |
+| ----------------- | --------------------------------------------------------------------------------------- |
+| `--slug=<string>` | the new slug, written as Capital_Underscore (default: derived from the name it has now) |
+| `--all`           | every album whose slug is not Capital_Underscore, instead of the albums named.          |
+| `--dry-run`       | report what would change without changing anything.                                     |
+| `--verbose`       | list each link too.                                                                     |
+
+```bash
+album-rename /archive/albums/Sommar_2020 --slug Sommaren_I_Exempelby
+album-rename --all --dry-run
+```
+
+With `JSON_OUTPUT=1`: RenameAnswer: each album renamed, its old and new path, how many links followed, how many of those took the new slug as their name, and what else kept its path; with --dry-run, what would change.
+
 ### `album-span`
 
 Write an album's time span (timeStart/timeEnd/mediaCount) onto the album node: its media's, widened to the days set by hand (spanStart/spanEnd) and to its trip.
@@ -248,7 +276,7 @@ anniversaries [--today=<string>] [--days-ahead=<string>] [--days-past=<string>] 
 
 | Option                  | What it does                                                                                                 |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `--today=<string>`      | the day to look around, YYYY-MM-DD (default today, UTC)                                                      |
+| `--today=<string>`      | the day to look around, YYYY-MM-DD (default today in EiN's time zone)                                        |
 | `--days-ahead=<string>` | days after it to look at (default 30)                                                                        |
 | `--days-past=<string>`  | days before it to look at (default 0)                                                                        |
 | `--limit=<string>`      | at most this many (default 12)                                                                               |
@@ -666,6 +694,34 @@ camera-remove-owner <camera> <person>
 | `<camera>` | VFS path to camera node.                         |
 | `<person>` | VFS path to person node, or the owner link name. |
 
+### `camera-rename`
+
+Give a camera another slug, moving every link to it along (photos, owners)
+
+<small>changes things</small>
+
+```text
+camera-rename [--slug=<string>] [--all] [--dry-run] [--verbose] [<camera...>]
+```
+
+| Argument        | What it is                                            |
+| --------------- | ----------------------------------------------------- |
+| `[<camera...>]` | path of a camera, or its slug under /archive/cameras. |
+
+| Option            | What it does                                                                                                     |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `--slug=<string>` | the new slug, written as Capital_Underscore, a model's capitals kept (default: derived from the name it has now) |
+| `--all`           | every camera whose slug is not Capital_Underscore, instead of the cameras named.                                 |
+| `--dry-run`       | report what would change without changing anything.                                                              |
+| `--verbose`       | list each link too.                                                                                              |
+
+```bash
+camera-rename /archive/cameras/Canon_EOS_5D --slug 'Annas Canon'
+camera-rename --all --dry-run
+```
+
+With `JSON_OUTPUT=1`: RenameAnswer: each camera renamed, its old and new path, how many links followed, how many of those took the new slug as their name, and what else kept its path; with --dry-run, what would change.
+
 ### `camera-scan`
 
 Propose cameras seen in media but not registered; with --within, also list the pictures and videos of a folder that name no camera.
@@ -742,7 +798,7 @@ camera-update [--name=<string>] [--make=<string>] [--model=<string>] [--serial=<
 
 | Option                    | What it does                                                                                    |
 | ------------------------- | ----------------------------------------------------------------------------------------------- |
-| `--name=<string>`         | display name.                                                                                   |
+| `--name=<string>`         | display name; a changed one changes its slug too.                                               |
 | `--make=<string>`         | manufacturer, as exif writes it.                                                                |
 | `--model=<string>`        | model, as exif writes it.                                                                       |
 | `--serial=<string>`       | serial number (the strong match key)                                                            |
@@ -945,13 +1001,13 @@ Birthdays, memorials and wedding anniversaries around a date, as events entries 
 events-anniversaries [--days-ahead=<number>] [--days-past=<number>] [--limit=<number>] [--today=<string>] [--people=<path>]
 ```
 
-| Option                  | What it does                                                    |
-| ----------------------- | --------------------------------------------------------------- |
-| `--days-ahead=<number>` | how far forward to look (default 30)                            |
-| `--days-past=<number>`  | how far back to look (default 7)                                |
-| `--limit=<number>`      | anniversaries returned; milestones survive the cut (default 16) |
-| `--today=<string>`      | the date to look around, YYYY-MM-DD (default today, UTC)        |
-| `--people=<path>`       | people root to read (default /archive/people)                   |
+| Option                  | What it does                                                           |
+| ----------------------- | ---------------------------------------------------------------------- |
+| `--days-ahead=<number>` | how far forward to look (default 30)                                   |
+| `--days-past=<number>`  | how far back to look (default 7)                                       |
+| `--limit=<number>`      | anniversaries returned; milestones survive the cut (default 16)        |
+| `--today=<string>`      | the date to look around, YYYY-MM-DD (default today in EiN's time zone) |
+| `--people=<path>`       | people root to read (default /archive/people)                          |
 
 ```bash
 events-anniversaries
@@ -1727,6 +1783,34 @@ search --bbox=$(location-region Exempelstad --bbox-only) --group-by album
 
 With `JSON_OUTPUT=1`: the location's full name and its bounding box as north,south,east,west — the form search --bbox= takes.
 
+### `location-rename`
+
+Give a location another slug, moving every link to it along (photos, residents, tracks, suggested albums)
+
+<small>changes things</small>
+
+```text
+location-rename [--slug=<string>] [--all] [--dry-run] [--verbose] [<location...>]
+```
+
+| Argument          | What it is                                                |
+| ----------------- | --------------------------------------------------------- |
+| `[<location...>]` | path of a location, or its slug under /archive/locations. |
+
+| Option            | What it does                                                                            |
+| ----------------- | --------------------------------------------------------------------------------------- |
+| `--slug=<string>` | the new slug, written as Capital_Underscore (default: derived from the name it has now) |
+| `--all`           | every location whose slug is not Capital_Underscore, instead of the locations named.    |
+| `--dry-run`       | report what would change without changing anything.                                     |
+| `--verbose`       | list each link too.                                                                     |
+
+```bash
+location-rename /archive/locations/Exempelgatan_1 --slug Mormors_Hus
+location-rename --all --dry-run
+```
+
+With `JSON_OUTPUT=1`: RenameAnswer: each location renamed, its old and new path, how many links followed, how many of those took the new slug as their name, and what else kept its path; with --dry-run, what would change.
+
 ### `location-timeline`
 
 What happened at one location as a chronological feed: residents moving in and out, its events and the albums with photos from it.
@@ -1765,21 +1849,21 @@ location-update [--name=<string>] [--address=<string>] [--description=<string>] 
 | ---------- | -------------------------- |
 | `<target>` | VFS path to location node. |
 
-| Option                   | What it does                                                                                    |
-| ------------------------ | ----------------------------------------------------------------------------------------------- |
-| `--name=<string>`        | what the location is called; a name given here is never looked up again (track-places --rename) |
-| `--address=<string>`     | the written address; a change is geocoded again by location-upkeep.                             |
-| `--description=<string>` | free text about the location.                                                                   |
-| `--city=<string>`        | city.                                                                                           |
-| `--country=<string>`     | country.                                                                                        |
-| `--clear=<string>`       | remove a field (repeatable): address, description, city or country.                             |
+| Option                   | What it does                                                                                                          |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| `--name=<string>`        | what the location is called; its slug follows, and a name given here is never looked up again (track-places --rename) |
+| `--address=<string>`     | the written address; a change is geocoded again by location-upkeep.                                                   |
+| `--description=<string>` | free text about the location.                                                                                         |
+| `--city=<string>`        | city.                                                                                                                 |
+| `--country=<string>`     | country.                                                                                                              |
+| `--clear=<string>`       | remove a field (repeatable): address, description, city or country.                                                   |
 
 ```bash
 location-update /archive/locations/ekbacksvagen --address 'Ekbacksvägen 4, 123 45 Exempelby'
 location-update /archive/locations/ekbacksvagen --clear description
 ```
 
-With `JSON_OUTPUT=1`: which fields changed.
+With `JSON_OUTPUT=1`: which fields changed, and where the location is: at another path when its name changed.
 
 ## M
 
@@ -2005,9 +2089,9 @@ The years with pictures taken on a day (MM-DD, default today), as onthisday entr
 onthisday-media [--limit=<string>] [<day>]
 ```
 
-| Argument  | What it is                        |
-| --------- | --------------------------------- |
-| `[<day>]` | day as MM-DD (default today, UTC) |
+| Argument  | What it is                                      |
+| --------- | ----------------------------------------------- |
+| `[<day>]` | day as MM-DD (default today in EiN's time zone) |
 
 | Option             | What it does                                             |
 | ------------------ | -------------------------------------------------------- |
@@ -2583,7 +2667,7 @@ person-rename /archive/people/Anna_Exempel --slug Anna_Exempelsson
 person-rename --all --dry-run
 ```
 
-With `JSON_OUTPUT=1`: each person renamed: their old and new path, how many links followed and how many of those took the new slug as their name; with --dry-run, what would change.
+With `JSON_OUTPUT=1`: RenameAnswer: each person renamed, their old and new path, how many links followed, how many of those took the new slug as their name, and what else kept their path; with --dry-run, what would change.
 
 ### `person-set-home`
 
@@ -2747,7 +2831,7 @@ person-update [--name=<string>] [--fullname=<string>] [--birthname=<string>] [--
 
 | Option                      | What it does                                                                                            |
 | --------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `--name=<string>`           | the name shown everywhere (cannot be empty)                                                             |
+| `--name=<string>`           | the name shown everywhere (cannot be empty); a changed one changes their slug too.                      |
 | `--fullname=<string>`       | full name.                                                                                              |
 | `--birthname=<string>`      | name at birth.                                                                                          |
 | `--born=<string>`           | birth date, YYYY[-MM[-DD]].                                                                             |
@@ -2766,7 +2850,7 @@ person-update /archive/people/Anna_Andersson --born=1890 --born-qualifier=about
 person-update /archive/people/Anna_Andersson --contact '[{"type":"email","data":"anna@example.com"}]'
 ```
 
-With `JSON_OUTPUT=1`: nothing; the fields given are written, empty ones cleared.
+With `JSON_OUTPUT=1`: where the person is: at another path when the name changed. The fields given are written, empty ones cleared.
 
 ### `person-voices`
 
@@ -3784,7 +3868,7 @@ Make a trip of a track an album, a new one or one that is there, or take it from
 <small>changes things</small>
 
 ```text
-trip-album [--new] [--name=<string>] [--album=<path>] [--detach] <track> <trip>
+trip-album [--new] [--name=<string>] [--description=<string>] [--album=<path>] [--detach] <track> <trip>
 ```
 
 | Argument  | What it is                                                                        |
@@ -3792,12 +3876,13 @@ trip-album [--new] [--name=<string>] [--album=<path>] [--detach] <track> <trip>
 | `<track>` | the track's path, or a device or a camera linked to one, by its path or its name. |
 | `<trip>`  | the trip: its id from trip-list, or its first day.                                |
 
-| Option            | What it does                                                                       |
-| ----------------- | ---------------------------------------------------------------------------------- |
-| `--new`           | make a new album of the trip.                                                      |
-| `--name=<string>` | the new album's name; by default where the trip got farthest, or the track's name. |
-| `--album=<path>`  | make this album the album of the trip.                                             |
-| `--detach`        | take the trip off its album.                                                       |
+| Option                   | What it does                                                                       |
+| ------------------------ | ---------------------------------------------------------------------------------- |
+| `--new`                  | make a new album of the trip.                                                      |
+| `--name=<string>`        | the new album's name; by default where the trip got farthest, or the track's name. |
+| `--description=<string>` | the new album's description.                                                       |
+| `--album=<path>`         | make this album the album of the trip.                                             |
+| `--detach`               | take the trip off its album.                                                       |
 
 ```bash
 trip-album sailboat 2025-06-10 --new

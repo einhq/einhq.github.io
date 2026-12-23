@@ -5,8 +5,16 @@
   <link href="https://einhq.eu/blog/"/>
   <link rel="self" href="https://einhq.eu/blog/feed.xml"/>
   <id>https://einhq.eu/blog/</id>
-  <updated>2026-12-21T00:00:00Z</updated>
+  <updated>2026-12-23T00:00:00Z</updated>
   <author><name>The EiN team</name></author>
+  <entry>
+    <title>Dashboard: cards from modules, for a screen on the wall</title>
+    <link href="https://einhq.eu/blog/dashboard/"/>
+    <id>https://einhq.eu/blog/dashboard/</id>
+    <published>2026-12-23T00:00:00Z</published>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>A dashboard is a YAML file of cards, and a card is a route that a module offers. How cards are laid out, how a module offers one, and how a wall screen shows them without signing in.</summary>
+  </entry>
   <entry>
     <title>Games: WebAssembly engines in a worker, files read on demand, and hosted matches</title>
     <link href="https://einhq.eu/blog/games/"/>

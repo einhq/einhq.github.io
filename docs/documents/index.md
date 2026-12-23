@@ -257,7 +257,8 @@ beside its filters, **Save as a view**:
 
 **Views** beside **Inbox** and **Library** lists by one. Its filter can say what the page has no
 picker for, such as a field's value or a date counted from today; write it in the view's YAML file,
-or with [`document-view`](commands.md#document-view):
+or with [`document-view`](commands.md#document-view). `today` is the date in
+[EiN's time zone](../admin/configuration.md#change-the-time-zone):
 
 ```yaml
 name: Due this month

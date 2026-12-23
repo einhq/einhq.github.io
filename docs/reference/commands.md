@@ -2,7 +2,7 @@
 
 # Commands
 
-Every command an EiN with all its modules has: 533 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
+Every command an EiN with all its modules has: 536 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
 
 ## Reading an entry
 
@@ -277,7 +277,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Archive
 
-[All 155 in full](../archive/commands.md).
+[All 158 in full](../archive/commands.md).
 
 | Command | What it does |
 | --- | --- |
@@ -288,6 +288,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [album-device-rm](../archive/commands.md#album-device-rm) | Take devices off an album's list, whose tracks its map draws. |
 | [album-profile](../archive/commands.md#album-profile) | Build the profile staging matches suggested groups against, beside each library album as its .profile: its members' times, days, places and people, and the pictures that stand for it. |
 | [album-random](../archive/commands.md#album-random) | The path of one album somebody made, at random. |
+| [album-rename](../archive/commands.md#album-rename) | Give an album another slug, moving every link to it along (its photos in other places, covers, neighbours in a series) |
 | [album-span](../archive/commands.md#album-span) | Write an album's time span (timeStart/timeEnd/mediaCount) onto the album node: its media's, widened to the days set by hand (spanStart/spanEnd) and to its trip. |
 | [album-stack](../archive/commands.md#album-stack) | Reconcile album-local stacks of consecutive, perceptually similar photos. |
 | [anniversaries](../archive/commands.md#anniversaries) | Birthdays, memorials and wedding anniversaries around a day, nearest first, with the age or years married. |
@@ -309,6 +310,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [camera-match](../archive/commands.md#camera-match) | Match a camera by serial number or make/model. |
 | [camera-relink](../archive/commands.md#camera-relink) | Link existing media to a registered camera by its fingerprint. |
 | [camera-remove-owner](../archive/commands.md#camera-remove-owner) | Unlink a person from a camera (removes both halves) |
+| [camera-rename](../archive/commands.md#camera-rename) | Give a camera another slug, moving every link to it along (photos, owners) |
 | [camera-scan](../archive/commands.md#camera-scan) | Propose cameras seen in media but not registered; with --within, also list the pictures and videos of a folder that name no camera. |
 | [camera-set-owner](../archive/commands.md#camera-set-owner) | Link a person as owner of a camera (dated relation pair) |
 | [camera-timeline](../archive/commands.md#camera-timeline) | One camera's history as a chronological feed: owners getting and giving it up, its events and the albums with photos it took. |
@@ -351,6 +353,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [location-list](../archive/commands.md#location-list) | List locations with their saved coordinates. |
 | [location-locate](../archive/commands.md#location-locate) | Give a location coordinates from its linked media, falling back to geocoding its address. |
 | [location-region](../archive/commands.md#location-region) | Turn a location name (a city, a country, an area) into the region search --bbox filters on. |
+| [location-rename](../archive/commands.md#location-rename) | Give a location another slug, moving every link to it along (photos, residents, tracks, suggested albums) |
 | [location-timeline](../archive/commands.md#location-timeline) | What happened at one location as a chronological feed: residents moving in and out, its events and the albums with photos from it. |
 | [location-update](../archive/commands.md#location-update) | Change a location's name, address, description, city or country. |
 | [media-details](../archive/commands.md#media-details) | Read description, time, location, camera with owners, albums, tagged people (with age), comments and versions for a media file. |
