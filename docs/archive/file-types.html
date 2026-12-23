@@ -305,6 +305,9 @@ frame shows nothing, such as black, white or a tape&#39;s blue screen, the still
 into the video;</li>
 <li>makes a version your browser plays, at most 1920 × 1080 pixels, in the AV1 format inside an MP4
 file, with the sound at 128 kbit/s;</li>
+<li>draws whole pictures where the video holds half ones: a tape&#39;s picture, and that of many
+camcorders, comes in two halves a fiftieth or sixtieth of a second apart, which a computer would
+show as combs along everything that moves (<a href="#tapes-that-show-combs">Tapes that show combs</a>);</li>
 <li>makes a silent clip of up to 20 seconds that plays when you point at the tile, starting where
 the still was taken. A video shorter than 2 seconds gets none: its still already shows it all;</li>
 <li>makes the small pictures you see when you move along the timeline, and finds where one shot cuts
@@ -318,6 +321,19 @@ viewer can show subtitles;</li>
 so; the original can still be downloaded. If a video is too long or too heavy for the media service
 to convert within its limits, which can happen on a machine without a graphics card, it gets no
 playable version. Use <strong>Download</strong> to watch it on your own device.</p>
+<h3 id="tapes-that-show-combs">Tapes that show combs<a class="anchor" href="#tapes-that-show-combs" aria-label="Link to this section"></a></h3>
+<p>EiN from before December 2026 made its versions of tapes and of interlaced camcorder recordings with the
+combs left in, and keeps those until you ask for new ones. As an administrator, see how many videos
+it concerns, then have their stills, clips and playable versions made again:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>renditions-deinterlace
+renditions-deinterlace --apply</code></pre></div>
+<p>The first changes nothing. Both read each video once, which takes a few minutes in a large archive. The
+new versions are made in the background, in about the time it takes to make them for newly added videos,
+and each old one plays until the new one takes its place. Nothing else is made again, and the
+originals are never changed.</p>
+<p>A tape that some other program has already turned into an ordinary video file with the combs in the
+picture still shows them: the file does not say that they are there.
+<a href="viewer.html#restore-an-old-film-or-tape"><strong>Restore…</strong></a> makes a copy without them.</p>
 <h2 id="recordings">Recordings<a class="anchor" href="#recordings" aria-label="Link to this section"></a></h2>
 <p>EiN recognises M4A (what phone voice memos are), MP3, WAV, FLAC, Ogg and Opus, and AMR. M4B
 audiobooks count as recordings too.</p>
@@ -532,7 +548,7 @@ raw:     no</code></pre></div>
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/archive/file-types.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#what-ein-does-with-each-kind-of-file">What EiN does with each kind of file</a></li><li><a href="#how-ein-tells-what-a-file-is">How EiN tells what a file is</a></li><li><a href="#photos">Photos</a></li><li class="nested"><a href="#camera-raw">Camera RAW</a></li><li><a href="#videos">Videos</a></li><li><a href="#recordings">Recordings</a></li><li><a href="#documents">Documents</a></li><li><a href="#sidecar-files">Sidecar files</a></li><li><a href="#gps-tracks">GPS tracks</a></li><li><a href="#family-trees">Family trees</a></li><li><a href="#zip-files">Zip files</a></li><li><a href="#other-files">Other files</a></li><li><a href="#your-originals-stay-as-they-are">Your originals stay as they are</a></li><li><a href="#when-a-file-does-not-show-up-as-expected">When a file does not show up as expected</a></li><li><a href="#in-the-terminal">In the terminal</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#what-ein-does-with-each-kind-of-file">What EiN does with each kind of file</a></li><li><a href="#how-ein-tells-what-a-file-is">How EiN tells what a file is</a></li><li><a href="#photos">Photos</a></li><li class="nested"><a href="#camera-raw">Camera RAW</a></li><li><a href="#videos">Videos</a></li><li class="nested"><a href="#tapes-that-show-combs">Tapes that show combs</a></li><li><a href="#recordings">Recordings</a></li><li><a href="#documents">Documents</a></li><li><a href="#sidecar-files">Sidecar files</a></li><li><a href="#gps-tracks">GPS tracks</a></li><li><a href="#family-trees">Family trees</a></li><li><a href="#zip-files">Zip files</a></li><li><a href="#other-files">Other files</a></li><li><a href="#your-originals-stay-as-they-are">Your originals stay as they are</a></li><li><a href="#when-a-file-does-not-show-up-as-expected">When a file does not show up as expected</a></li><li><a href="#in-the-terminal">In the terminal</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
     </div>
   </body>
 </html>

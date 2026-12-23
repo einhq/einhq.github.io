@@ -2,9 +2,9 @@
 
 # Automation commands
 
-The commands the automation module adds. They are there once the module is installed. 10 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
+The commands the automation module adds. They are there once the module is installed. 11 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
 
-[automation-check](#automation-check) · [automation-disable](#automation-disable) · [automation-enable](#automation-enable) · [automation-engine](#automation-engine) · [automation-new](#automation-new) · [automation-set](#automation-set) · [automation-show](#automation-show) · [automation-status](#automation-status) · [automation-trigger](#automation-trigger) · [automations](#automations)
+[automation-check](#automation-check) · [automation-disable](#automation-disable) · [automation-enable](#automation-enable) · [automation-engine](#automation-engine) · [automation-new](#automation-new) · [automation-set](#automation-set) · [automation-show](#automation-show) · [automation-status](#automation-status) · [automation-trigger](#automation-trigger) · [automations](#automations) · [renamed-automation](#renamed-automation)
 
 ## A
 
@@ -220,3 +220,27 @@ automations
 ```
 
 With `JSON_OUTPUT=1`: AutomationSummary[]: name, path, module, owner, description, enabled, running, nodes, problems, writable.
+
+## R
+
+### `renamed-automation`
+
+Have people's automations that watch a folder in an account's or a group's home watch it under the home's new name, and say which shell lines and scripts still name the old one, which are for their owner to change. user-rename and group-rename run it; run it yourself when one warned that an automation still has the old name, or for a home renamed before.
+
+<small>administrators only · changes things</small>
+
+```text
+renamed-automation <kind> <from> <to>
+```
+
+| Argument | What it is                       |
+| -------- | -------------------------------- |
+| `<kind>` | user or group, what was renamed. |
+| `<from>` | the old name.                    |
+| `<to>`   | the new name.                    |
+
+```bash
+renamed-automation user peggy peggy.wren
+```
+
+With `JSON_OUTPUT=1`: AutomationsRenamed: automations, the names of those that were changed, and left (automation, owner, node or script), what still names the old home.

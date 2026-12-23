@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('ein-blog-theme') || 'light'; } catch { document.documentElement.dataset.theme = 'light'; }</script>
+    <title>The Archive: files, albums, people and places – the EiN blog</title>
+    <meta name="description" content="How EiN's Archive module keeps a family's photos, people and places as nodes in one tree, and how a file gets from an upload into an album.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="canonical" href="https://einhq.eu/blog/the-archive/">
+    <link rel="alternate" type="application/atom+xml" title="The EiN blog" href="https://einhq.eu/blog/feed.xml">
+    <meta property="og:title" content="The Archive: files, albums, people and places">
+    <meta property="og:description" content="How EiN's Archive module keeps a family's photos, people and places as nodes in one tree, and how a file gets from an upload into an album.">
+    <meta property="og:image" content="https://einhq.eu/blog/the-archive/card.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The Archive: files, albums, people and places, on the EiN blog">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="EiN">
+    <meta property="og:url" content="https://einhq.eu/blog/the-archive/">
+    <meta property="article:published_time" content="2026-12-03">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../assets/icon-180.png">
+    <link rel="preload" href="../../assets/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/site.css">
+    <link rel="stylesheet" href="../../assets/docs.css">
+    <link rel="stylesheet" href="../../assets/blog.css">
+    <script type="module" src="../../assets/blog.js"></script>
+    <link rel="stylesheet" href="post.css">
+    <script type="module" src="post.js"></script>
+  </head>
+  <body class="blog">
+    <a class="skip" href="#main">Skip to the content</a>
+
+    <p class="notice">
+      <strong>Work in progress</strong>
+      <span class="notice-long">EiN runs, but nothing is released yet, and what these pages describe may change.</span>
+      <span class="notice-short">Nothing is released yet.</span>
+    </p>
+
+    <header class="bar" data-strip>
+      <div class="bar-hats" aria-hidden="true"></div>
+      <a class="brand" href="../../" aria-label="EiN, the presentation page">
+        <img src="../../assets/favicon.svg" alt="" width="26" height="26">
+        <span>EiN</span>
+      </a>
+      <nav id="chapters" aria-label="Chapters">
+        <a class="ch-core" href="../../#top">Core</a>
+        <a class="ch-assistant" href="../../#assistant">Assistant</a>
+        <a class="ch-archive" href="../../#archive">Archive</a>
+        <a class="ch-screenshots" href="../../#screenshots">Screenshots</a>
+        <a class="ch-start" href="../../#start">Getting started</a>
+        <a class="ch-docs" href="../../docs/">Docs</a>
+        <a class="ch-blog" href="../../blog/" aria-current="true">Blog</a>
+      </nav>
+      <button class="bar-theme" type="button" aria-label="Dark page" hidden><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <a class="bar-source" href="https://github.com/einhq">
+        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" />
+        </svg>
+        <span class="bar-source-label">GitHub</span>
+      </a>
+      <button class="bar-menu" type="button" aria-label="Chapters" aria-controls="chapters" aria-expanded="false" hidden><span></span></button>
+    </header>
+
+    <main id="main" class="blog-main">
+      <header class="blog-head">
+        <div class="blog-band" data-head-hats aria-hidden="true"></div>
+        <p class="crumb"><a href="../">Blog</a></p>
+        <h1>The Archive: files, albums, people and places</h1>
+        <p class="byline"><span>The EiN team</span><time datetime="2026-12-03">3 December 2026</time><span>12 min read</span></p>
+      </header>
+      <article class="prose">
+<p>The Archive is EiN&#39;s first application. It is the module that makes EiN a family archive. It has albums of photos, videos, recordings and documents, the people in them, and the places where they were taken. It is an ordinary module. It is built on the core, which <a href="../meet-ein/index.html">the first post</a> walks through. Everything it keeps is a <strong>node</strong> in the same tree, with an owner, permission bits and attributes. This post is the first in a series on the Archive. It goes from a single photo to albums, people and places.</p>
+<h2 id="the-tree-under-archive">The tree under /archive<a class="anchor" href="#the-tree-under-archive" aria-label="Link to this section"></a></h2>
+<p>The Archive keeps its content in one folder per kind of thing:</p>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/archive/albums</code></td>
+<td>Albums, with the photos, videos, recordings and documents in them</td>
+</tr>
+<tr>
+<td><code>/archive/people</code></td>
+<td>People, with their family, homes and events</td>
+</tr>
+<tr>
+<td><code>/archive/locations</code></td>
+<td>Named places, each with its shape on the map</td>
+</tr>
+<tr>
+<td><code>/archive/cameras</code></td>
+<td>Cameras, phones and scanners, with their owners</td>
+</tr>
+<tr>
+<td><code>/archive/sources</code></td>
+<td>Files that other content was read from, such as an imported family tree</td>
+</tr>
+<tr>
+<td><code>~/staging</code></td>
+<td>In each person&#39;s home: files on their way in. Nobody else sees them</td>
+</tr>
+</tbody></table>
+</div>
+<p>The folders belong to the content, not to the module. Removing the module <strong>leaves them where they are</strong>.</p>
+<h2 id="a-photo-and-what-is-kept-beneath-it">A photo and what is kept beneath it<a class="anchor" href="#a-photo-and-what-is-kept-beneath-it" aria-label="Link to this section"></a></h2>
+<p>An uploaded photo is a <code>file</code> node, and it is <strong>frozen</strong>. Nothing in EiN writes over its bytes again. EiN puts what it works out about the photo in two places. Short facts, such as the capture time, become attributes on the file. The rest becomes <strong>children of the file</strong>, since any node in EiN can have children.</p>
+<p>Below is a photo from <a href="https://demo.einhq.eu">the demo</a>, together with the nodes that it has there. Step through to see how the nodes appear, or choose a node. Once the metadata is read, many of the steps run side by side:</p>
+<figure class="demo" id="photo"><p class="demo-fallback">A photo arrives as a file node with nothing beneath it. <code>exif-extract</code> writes <code>metadata/exif</code>. <code>exif-interpret</code> sets the capture time and writes <code>position</code>. Softlinks named <code>camera</code> and <code>location</code> point to the phone that took the photo and to the place where it was taken. <code>thumbnails</code> gets five AVIF pictures, and <code>metadata</code> gets a vector for search and a fingerprint for finding copies. <code>regions</code> gets one node for each face, with the face's vector and a crop. Then each face gets a person.</p></figure><p>When a photo is moved, it <strong>takes all of this with it</strong>, and nothing is computed again. When it is deleted, its children are deleted too.</p>
+<p>What is derived depends on the kind of file:</p>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>What EiN makes from it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Photo</td>
+<td>Date, place, camera, thumbnails, faces, text in the picture, vectors for search</td>
+</tr>
+<tr>
+<td>Video</td>
+<td>The same things from its frames, a version the browser can play, chapters, and a transcript</td>
+</tr>
+<tr>
+<td>Recording</td>
+<td>A playable version, a picture of the sound, and a transcript with who speaks</td>
+</tr>
+<tr>
+<td>Document</td>
+<td>A picture of the first page, and its text</td>
+</tr>
+<tr>
+<td>GPX track</td>
+<td>Points, added to the track of the device that recorded it</td>
+</tr>
+</tbody></table>
+</div>
+<p>The <a href="../../docs/media/index.html">Media</a> module reads the files, and the media service beside EiN does the heavy work. The Archive adds what the results mean: when, where, who and with which camera.</p>
+<h2 id="dates-the-wall-clock-and-the-instant">Dates: the wall clock and the instant<a class="anchor" href="#dates-the-wall-clock-and-the-instant" aria-label="Link to this section"></a></h2>
+<p>Several sources can say when a photo was taken, and they often disagree. The Archive uses the first source in this list that has an answer:</p>
+<ol>
+<li>A date <strong>set by hand</strong>.</li>
+<li>A date that a person set in a <strong>sidecar</strong>, which is an XMP file or the JSON from a Google Photos export.</li>
+<li>The <strong>GPS</strong> receiver&#39;s clock.</li>
+<li>The <strong>camera&#39;s</strong> own clock, corrected by what is known about that camera.</li>
+</ol>
+<p>A file name never dates a photo. The time of the upload never dates it either. If the camera is registered as a scanner, EiN ignores its clock, because that clock says when the print was scanned.</p>
+<p>The result is <strong>two attributes</strong>, not one. Here they are for the demo photo:</p>
+<div class="code" data-lang="yaml"><pre tabindex="0"><code><span class="hljs-attr">takenAt:</span> <span class="hljs-string">&#x27;2025-12-27T13:16:18+13:00&#x27;</span>
+<span class="hljs-attr">takenAtSource:</span> <span class="hljs-string">gps</span>
+<span class="hljs-attr">takenAtUtc:</span> <span class="hljs-string">&#x27;2025-12-27T00:16:18Z&#x27;</span></code></pre></div>
+<p><code>takenAt</code> is the time that a clock on the wall showed, and it is what people see. It can be as vague as <code>1968-08</code> or <code>1975</code>, and is then shown that way. <code>takenAtUtc</code> is always a complete instant, and the timeline sorts by it.</p>
+<h2 id="getting-files-in-staging">Getting files in: staging<a class="anchor" href="#getting-files-in-staging" aria-label="Link to this section"></a></h2>
+<p>New files normally land in <strong>staging</strong>, a private area in the uploader&#39;s home. It has mode <code>0700</code>. It is also marked <strong>unlisted</strong>. This keeps its files out of the views that cover the whole library, such as search and the map. Files arrive by upload, SFTP, a phone&#39;s backup over WebDAV, or as a zip that EiN expands.</p>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 516" role="img" aria-label="There are four ways in: upload, drag and drop, SFTP or WebDAV, and a zip or Takeout. They lead to a category folder in staging. There, files are prepared and grouped into suggested albums. Then they are filed into an album or discarded to the trash">
+  <title>A file's way through staging</title>
+  <defs>
+    <marker id="blog-the-archive-1-staging-flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#a2abbb" />
+    </marker>
+  </defs>
+  <rect width="800" height="516" rx="14" fill="#1a1e27" />
+
+  
+  <rect x="24" y="24" width="170" height="48" rx="10" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.25" />
+  <text x="109" y="53" text-anchor="middle" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600"
+    fill="#eceff4">Upload</text>
+  <rect x="218" y="24" width="170" height="48" rx="10" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.25" />
+  <text x="303" y="53" text-anchor="middle" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600"
+    fill="#eceff4">Drag and drop</text>
+  <rect x="412" y="24" width="170" height="48" rx="10" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.25" />
+  <text x="497" y="53" text-anchor="middle" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600"
+    fill="#eceff4">SFTP or WebDAV</text>
+  <rect x="606" y="24" width="170" height="48" rx="10" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.25" />
+  <text x="691" y="53" text-anchor="middle" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600"
+    fill="#eceff4">A zip or Takeout</text>
+
+  <line x1="109" y1="72" x2="109" y2="118" stroke="#a2abbb" stroke-width="1.5" marker-end="url(#blog-the-archive-1-staging-flow-arrow)" />
+  <line x1="303" y1="72" x2="303" y2="118" stroke="#a2abbb" stroke-width="1.5" marker-end="url(#blog-the-archive-1-staging-flow-arrow)" />
+  <line x1="497" y1="72" x2="497" y2="118" stroke="#a2abbb" stroke-width="1.5" marker-end="url(#blog-the-archive-1-staging-flow-arrow)" />
+  <line x1="691" y1="72" x2="691" y2="118" stroke="#a2abbb" stroke-width="1.5" marker-end="url(#blog-the-archive-1-staging-flow-arrow)" />
+
+  
+  <rect x="24" y="96" width="752" height="214" rx="12" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.25" />
+
+  
+  <rect x="48" y="120" width="704" height="48" rx="10" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.25" />
+  <text x="66" y="149" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600" fill="#eceff4">A category</text>
+  <text x="160" y="149" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#a2abbb">Inbox, Scans, Google Photos export…</text>
+  <text x="734" y="149" text-anchor="end" font-family="Fragment Mono, ui-monospace, monospace" font-size="13" fill="#7d8697">files/inbox/upload-2026-10-29/</text>
+
+  <line x1="125" y1="168" x2="125" y2="194" stroke="#a2abbb" stroke-width="1.5" marker-end="url(#blog-the-archive-1-staging-flow-arrow)" />
+
+  
+  <rect x="48" y="196" width="155" height="60" rx="10" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.25" />
+  <text x="64" y="222" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600" fill="#eceff4">Arriving</text>
+  <text x="64" y="243" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#a2abbb">from this browser</text>
+
+  <rect x="231" y="196" width="155" height="60" rx="10" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.25" />
+  <text x="247" y="222" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600" fill="#eceff4">Being prepared</text>
+  <text x="247" y="243" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#a2abbb">dates and places read</text>
+
+  <rect x="414" y="196" width="155" height="60" rx="10" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.25" />
+  <text x="430" y="222" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600" fill="#eceff4">Being grouped</text>
+  <text x="430" y="243" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#a2abbb">by the organizer</text>
+
+  <rect x="597" y="196" width="155" height="60" rx="10" fill="#339af0" fill-opacity="0.12" stroke="#339af0" stroke-width="1.25" />
+  <text x="613" y="222" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600" fill="#eceff4">Suggested album</text>
+  <text x="613" y="243" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#a2abbb">in a lane</text>
+
+  <line x1="203" y1="226" x2="229" y2="226" stroke="#a2abbb" stroke-width="1.5" marker-end="url(#blog-the-archive-1-staging-flow-arrow)" />
+  <line x1="386" y1="226" x2="412" y2="226" stroke="#a2abbb" stroke-width="1.5" marker-end="url(#blog-the-archive-1-staging-flow-arrow)" />
+  <line x1="569" y1="226" x2="595" y2="226" stroke="#a2abbb" stroke-width="1.5" marker-end="url(#blog-the-archive-1-staging-flow-arrow)" />
+
+  <text x="48" y="288" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600" fill="#eceff4">Your staging area</text>
+  <text x="188" y="288" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#7d8697">only you can see it</text>
+
+  
+  <path d="M674.5 256 V332 M169 332 H706" fill="none" stroke="#a2abbb" stroke-width="1.5" />
+  <line x1="169" y1="332" x2="169" y2="354" stroke="#a2abbb" stroke-width="1.5" marker-end="url(#blog-the-archive-1-staging-flow-arrow)" />
+  <line x1="475" y1="332" x2="475" y2="354" stroke="#a2abbb" stroke-width="1.5" marker-end="url(#blog-the-archive-1-staging-flow-arrow)" />
+  <line x1="706" y1="332" x2="706" y2="354" stroke="#a2abbb" stroke-width="1.5" marker-end="url(#blog-the-archive-1-staging-flow-arrow)" />
+
+  <rect x="24" y="356" width="290" height="44" rx="10" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.25" />
+  <text x="169" y="383" text-anchor="middle" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600"
+    fill="#eceff4">Create album</text>
+  <rect x="330" y="356" width="290" height="44" rx="10" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.25" />
+  <text x="475" y="383" text-anchor="middle" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600"
+    fill="#eceff4">Add to album…</text>
+  <rect x="636" y="356" width="140" height="44" rx="10" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.25" />
+  <text x="706" y="383" text-anchor="middle" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600"
+    fill="#eceff4">Discard</text>
+
+  
+  <line x1="169" y1="400" x2="169" y2="426" stroke="#a2abbb" stroke-width="1.5" marker-end="url(#blog-the-archive-1-staging-flow-arrow)" />
+  <line x1="475" y1="400" x2="475" y2="426" stroke="#a2abbb" stroke-width="1.5" marker-end="url(#blog-the-archive-1-staging-flow-arrow)" />
+  <line x1="706" y1="400" x2="706" y2="426" stroke="#a2abbb" stroke-width="1.5" marker-end="url(#blog-the-archive-1-staging-flow-arrow)" />
+
+  <rect x="24" y="428" width="596" height="64" rx="10" fill="#339af0" fill-opacity="0.12" stroke="#339af0" stroke-width="1.25" />
+  <text x="42" y="454" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600" fill="#eceff4">The library</text>
+  <text x="602" y="454" text-anchor="end" font-family="Fragment Mono, ui-monospace, monospace" font-size="13" fill="#7d8697">/archive/albums</text>
+  <text x="42" y="476" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="13"
+    fill="#a2abbb">a new album shared as your new albums are, an album already there as it is</text>
+
+  <rect x="636" y="428" width="140" height="64" rx="10" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.25" />
+  <text x="706" y="454" text-anchor="middle" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600"
+    fill="#eceff4">Your trash</text>
+  <text x="706" y="476" text-anchor="middle" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#a2abbb">Undo restores it</text>
+</svg></figure>
+<p>In staging, each file is read and its faces are found. Then the <strong>organizer</strong> puts every photo, video and recording in one group. It cuts the stream where there is a long pause, or where time, distance and the people in the pictures change together. Days away from home are joined into a trip. A folder that a person has named becomes a group with that name.</p>
+<p>A group is only a suggestion. It is an <code>album</code> node with softlinks to the files, so the group can be split, merged or renamed without touching the files. EiN also compares the group with the albums that are already in the library. If one of them fits, EiN proposes adding to it. <strong>A person decides on every group</strong>: whether it goes to a new album, an existing one, or the trash.</p>
+<p><strong>Filing is a move, not an import.</strong> The files keep their node ids and everything beneath them, and take on the access of the album that they enter. Links to the files follow them. EiN writes each decision to a journal, together with the plan that undoes it.</p>
+<p>Staging is also where <strong>duplicates</strong> are found. There are three kinds:</p>
+<ul>
+<li>An <strong>exact copy</strong> has the same SHA-256 as a file that its owner can already open. EiN finds it first and does not process it any further.</li>
+<li>A <strong>look-alike</strong> is the same picture, but its bytes are different. It can be, for example, a smaller version that a phone app saved. EiN finds it by its fingerprint and leaves it for a person to judge.</li>
+<li>A <strong>burst</strong> is several shots that were taken seconds apart. It is not a duplicate. EiN folds the shots into a stack and removes nothing.</li>
+</ul>
+<h2 id="albums-members-permissions-and-links">Albums: members, permissions and links<a class="anchor" href="#albums-members-permissions-and-links" aria-label="Link to this section"></a></h2>
+<p>An <code>album</code> node behaves as a directory. The files in it are its children. A photo that already lives in one album can be <strong>added to another as a softlink</strong>, so it is stored once and has one date, one place and one set of faces. The cover is also a softlink, and its name is <code>coverPhoto</code>. When an album&#39;s members change, a pipeline updates the album&#39;s time span and stacks. If the album has no cover, the pipeline also gives it one.</p>
+<p>Albums have <strong>no permission system of their own</strong>. They use the owner, group, mode bits and access list that every node has:</p>
+<ul>
+<li>A new album follows its creator&#39;s preference. On a new installation, only the creator sees it until it is shared, unless the administrator has chosen a default group.</li>
+<li>A <strong>private album</strong> is one that only its owner can read. It lies beside the others in <code>/archive/albums</code>, but no other user sees it in lists, counts or search results. The administrator can still read it.</li>
+<li>A few photos in a shared album can have <strong>access of their own</strong>. They are marked with a pin, and later changes to the album&#39;s access do not apply to them.</li>
+<li>An added photo keeps the access that it has in the place where it lives. Linking it into a shared album <strong>does not share it</strong>.</li>
+</ul>
+<p>An album can also be shared with someone who has no account, by a <strong>share link</strong>. The link is a principal of its own, with a uid but no account. It gets read access through an ordinary entry in the access lists of the album and of what is in the album. Whoever opens the link acts as that uid. Photos with their own access are not included. A link expires after 30 days unless its maker chooses otherwise.</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>album create /archive/albums/summer-2026 --name <span class="hljs-string">&#x27;Summer 2026&#x27;</span>
+album add /archive/albums/summer-2026 /archive/albums/sailing-2025/IMG_0660.HEIC
+share-link create /archive/albums/summer-2026</code></pre></div>
+<h2 id="people-faces-and-relations">People: faces and relations<a class="anchor" href="#people-faces-and-relations" aria-label="Link to this section"></a></h2>
+<p>A <code>person</code> is a node under <code>/archive/people</code>, with a name, dates of birth and death, and details such as contact information. Two kinds of data point to people: the faces in pictures, and other people.</p>
+<p><strong>Faces.</strong> Each face in a photo is a <code>media-region</code> node with a box, a crop and a <strong>vector</strong>. The Archive compares the vector with the 24 most similar known faces. These faces vote for the people that they belong to. There are three outcomes:</p>
+<ul>
+<li>The face <strong>joins a person</strong> when the votes clearly favour one. A face that a person has tagged counts four times as much as a face that recognition placed.</li>
+<li>It <strong>starts an unidentified person</strong> when it matches nobody but is large and clear enough. The next photo of the same stranger joins that person, so if you name them once, every face that they have gets the name.</li>
+<li>It <strong>stays unknown</strong> when it is too small or unclear.</li>
+</ul>
+<p>Some answers are ruled out. EiN never automatically makes two faces in one photo the same person. Nobody is recognised in a photo that was taken before they were born. All of this happens on your own machine.</p>
+<p><strong>Relations.</strong> The family tree is made of <strong>pairs of softlinks</strong>. A person has folders for <code>parents</code>, <code>children</code> and <code>partners</code>, and each link in them has a counterpart in the other person&#39;s folders. The link&#39;s attributes name that counterpart and say what the relation is:</p>
+<div class="code" data-lang="ts"><pre tabindex="0"><code><span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">RelationAttrs</span> = {
+  <span class="hljs-attr">relation</span>?: {
+    <span class="hljs-attr">peerLink</span>: <span class="hljs-built_in">string</span>;
+    <span class="hljs-comment">/** non-blood parent tie (adoptive|step|foster) or partner kind (married); unset ⇒ blood/partner */</span>
+    <span class="hljs-attr">kind</span>?: <span class="hljs-built_in">string</span>;
+    <span class="hljs-comment">/** partnership start (ISO) */</span>
+    <span class="hljs-attr">from</span>?: <span class="hljs-built_in">string</span>;
+    <span class="hljs-comment">/** partnership end (ISO) */</span>
+    <span class="hljs-attr">to</span>?: <span class="hljs-built_in">string</span>;
+  };
+};</code></pre></div>
+<p>When one half of a pair is deleted, a core service named <code>relations-guard</code> removes the other. Only parents, children and partners are stored. <strong>Everything else is worked out</strong> by walking the links: siblings share a parent, and a grandmother is a parent&#39;s mother. The same walk is used to draw the tree and to answer questions in the terminal:</p>
+<div class="code" data-lang="console"><pre tabindex="0"><code><span class="hljs-meta prompt_">$ </span><span class="language-bash">person-how-related /archive/people/Peggy_Wrenfield /archive/people/Ruby_Wrenfield</span>
+Ruby Wrenfield is Peggy Wrenfield&#x27;s granddaughter</code></pre></div>
+<figure class="shot"><a href="../../assets/shots/family@2x.webp"><img src="../../assets/shots/family.webp" srcset="../../assets/shots/family.webp 1x, ../../assets/shots/family@2x.webp 2x" alt="Peggy Wrenfield's Family tab: her card is beside Arthur Wrenfield's, and the row below shows their children and their partners" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>The Family tab draws the links as a tree. The years on the line between two partners come from the link&#39;s from and to.</figcaption></figure>
+<p>A family tree from a genealogy program can be imported as a GEDCOM file. EiN matches the people in it with the people who are already in the archive, and adds what is missing.</p>
+<h2 id="places-positions-locations-and-tracks">Places: positions, locations and tracks<a class="anchor" href="#places-positions-locations-and-tracks" aria-label="Link to this section"></a></h2>
+<p>Three node types say where something is. Two of them, <code>position</code> and <code>track</code>, belong to the core. The third, <code>location</code>, belongs to the Archive.</p>
+<ul>
+<li>A <strong><code>position</code></strong> is a point, a circle or a polygon. A photo&#39;s <code>position</code> child is the point where it was taken. Its attributes hold the address that was found for the point and the weather at that hour.</li>
+<li>A <strong><code>location</code></strong> is a named place, such as a home or a town. It has its own <code>position</code> child, which is its shape on the map. If a photo&#39;s point falls inside the shape, the photo gets a <code>location</code> softlink to the place. When the shape is changed, the links are updated to match. EiN never replaces a link that a person made.</li>
+<li>A <strong><code>track</code></strong> belongs to the device that recorded it. It is kept under <code>/dev</code>, for example at <code>/dev/erik-iphone/position</code>. The Archive cuts it into trips and stays, and a trip can become an album.</li>
+</ul>
+<p>People&#39;s <strong>homes</strong> are link pairs of the same kind as in the family tree. One half is in the person&#39;s <code>homes</code> and the other is in the location&#39;s <code>residents</code>. Both halves have the years.</p>
+<p><strong>Cameras</strong> connect the two sides. EiN matches a photo to a <code>camera</code> node by serial number. When there is no serial number, it uses the make and model. The camera has owners and a time zone. For a phone, it also has a link to its device. This link is how an album&#39;s map can show the pictures together with the route of the phone that took them:</p>
+<figure class="shot"><a href="../../assets/shots/album-map@2x.webp"><img src="../../assets/shots/album-map.webp" srcset="../../assets/shots/album-map.webp 1x, ../../assets/shots/album-map@2x.webp 2x" alt="The album Sailing in the archipelago on its Map tab. A map of the archipelago shows two piles of photos, and the routes that a phone recorded join them" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>An album&#39;s pictures and the track of the phone that took them. No route is stored in the album.</figcaption></figure>
+<p>EiN asks outside services for two things here: <strong>addresses and place names</strong> from OpenStreetMap, and <strong>weather</strong> from SMHI and Open-Meteo. A request contains a place or an address, and a weather request also contains a date. A request never contains a picture. You can turn the weather off, and you can use an address server of your own.</p>
+<h2 id="the-viewer-one-file-and-its-links">The viewer: one file and its links<a class="anchor" href="#the-viewer-one-file-and-its-links" aria-label="Link to this section"></a></h2>
+<p>The viewer shows one file with everything the tree knows about it. The panel on the right comes from one command, <code>media-details</code>. It reads the file&#39;s attributes and the nodes beneath it, and it follows their links.</p>
+<figure class="shot"><a href="../../assets/shots/lightbox@2x.webp"><img src="../../assets/shots/lightbox.webp" srcset="../../assets/shots/lightbox.webp 1x, ../../assets/shots/lightbox@2x.webp 2x" alt="The viewer shows the photo of Ruby Wrenfield, Helen Okafor and David Okafor by the sea, with their names on the face boxes. The details panel shows the camera, the album, the three people with their ages, the place on a map and the weather" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>The demo photo again. Most rows in the panel come from the nodes in the figure above.</figcaption></figure>
+<p>The rows are not stored on the photo. They are <strong>joined when the panel is read</strong>. The ages come from each person&#39;s date of birth and the photo&#39;s date. If you correct a birthday, every photo of that person shows the right age. The names, the camera and the place each lead to a page of their own, and each of these pages has its own media.</p>
+<h2 id="the-archives-node-types-in-modjson">The Archive&#39;s node types in mod.json<a class="anchor" href="#the-archives-node-types-in-modjson" aria-label="Link to this section"></a></h2>
+<p>The first post said that a node type is just a name and an attribute type. The Archive declares six of them in its manifest: <code>album</code>, <code>person</code>, <code>location</code>, <code>camera</code>, <code>media-region</code> and <code>album-profile</code>. The last one is the summary of an album, and staging compares its groups with these summaries. This is one of them:</p>
+<div class="code" data-lang="json"><pre tabindex="0"><code><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;person&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;pattern&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;person&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;label&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Person&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;category&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;content&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;root&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/archive/people&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;searchable&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;plural&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;People&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Someone in the archive, with names, dates of birth and death, and contact details. Parents, children and partners are links between people; the photos they appear in are found by their faces.&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>A person has <strong>no content</strong>, only attributes and children, so the type needs no registry. If you run <code>cat</code> on a person, it answers <code>unsupported node type &#39;person&#39;</code>. The rest comes from the core: paths, permissions, events, the audit trail and queries. The declaration adds a little more:</p>
+<ul>
+<li><code>root</code> makes <code>@</code> in the search box complete names from that folder.</li>
+<li><code>ui.open</code> is in another part of the manifest. It maps a type to its page: <code>&quot;person&quot;: &quot;/people/{name}&quot;</code>. A person then becomes a link wherever EiN shows one.</li>
+<li><code>indexes</code> asks PostgreSQL to index the attributes that the module queries by, such as <code>takenAtUtc</code> and <code>personId</code>.</li>
+</ul>
+<p>The behaviour is in about 150 commands, 26 pipelines and a few services. The pages are built on those commands. A <a href="../../docs/develop/modules.html">module of your own</a> can add its types in the same way.</p>
+<h2 id="where-to-read-more">Where to read more<a class="anchor" href="#where-to-read-more" aria-label="Link to this section"></a></h2>
+<p><a href="https://demo.einhq.eu">The demo</a> holds the archive of the invented Wrenfield family, and you can browse it without signing in. <a href="../../docs/archive/index.html">The Archive&#39;s documentation</a> covers it from the user&#39;s side, and <a href="../../docs/guide/access.html">Access</a> covers sharing. The source is on <a href="https://github.com/einhq/module-archive">GitHub</a>.</p>
+
+      </article>
+      <footer class="docs-foot">
+        <nav class="pager" aria-label="Newer and older post"><a class="prev" href="../meet-ein/" rel="prev"><span>Older</span>EiN's core: nodes, the VFS, the shell and pipelines</a><a class="next" href="../what-ein-derives/" rel="next"><span>Newer</span>The Archive: what EiN derives from each file</a></nav>
+        <p class="page-source"><a href="../">Every post</a> · <a href="https://github.com/einhq/einhq.github.io/blob/main/blog/the-archive/index.md">This post's source</a> · <a href="../feed.xml">Feed</a></p>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -127,6 +127,9 @@ For each video, EiN:
   into the video;
 - makes a version your browser plays, at most 1920 × 1080 pixels, in the AV1 format inside an MP4
   file, with the sound at 128 kbit/s;
+- draws whole pictures where the video holds half ones: a tape's picture, and that of many
+  camcorders, comes in two halves a fiftieth or sixtieth of a second apart, which a computer would
+  show as combs along everything that moves ([Tapes that show combs](#tapes-that-show-combs));
 - makes a silent clip of up to 20 seconds that plays when you point at the tile, starting where
   the still was taken. A video shorter than 2 seconds gets none: its still already shows it all;
 - makes the small pictures you see when you move along the timeline, and finds where one shot cuts
@@ -140,6 +143,26 @@ The viewer plays the AV1 version, not the original. A browser or device that can
 so; the original can still be downloaded. If a video is too long or too heavy for the media service
 to convert within its limits, which can happen on a machine without a graphics card, it gets no
 playable version. Use **Download** to watch it on your own device.
+
+### Tapes that show combs
+
+EiN from before December 2026 made its versions of tapes and of interlaced camcorder recordings with the
+combs left in, and keeps those until you ask for new ones. As an administrator, see how many videos
+it concerns, then have their stills, clips and playable versions made again:
+
+```bash
+renditions-deinterlace
+renditions-deinterlace --apply
+```
+
+The first changes nothing. Both read each video once, which takes a few minutes in a large archive. The
+new versions are made in the background, in about the time it takes to make them for newly added videos,
+and each old one plays until the new one takes its place. Nothing else is made again, and the
+originals are never changed.
+
+A tape that some other program has already turned into an ordinary video file with the combs in the
+picture still shows them: the file does not say that they are there.
+[**Restore…**](viewer.md#restore-an-old-film-or-tape) makes a copy without them.
 
 ## Recordings
 

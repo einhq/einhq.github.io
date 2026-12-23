@@ -70,10 +70,18 @@ For more than about 10,000 files, copy them over SFTP instead, folders and all; 
 
 While files upload, an **Uploads** button with a progress ring appears in the top bar. Its panel
 shows how far the whole upload is ("1,204 of 3,000" and the bytes), the progress of each place the
-files go (a category or an album), the files being sent, and the last failures with their reasons.
+files go (a category or an album), every file not sent yet, and the last failures with their reasons.
+The files being sent come first, each with its own progress, then the waiting ones with their sizes,
+in the order they go; scroll the list to see them all.
 
+- **Pause** stops sending, and **Resume** goes on where it stopped, also in the middle of a long
+  video. Keep the browser tab open meanwhile. EiN keeps the first part of a file for 24 hours after
+  the last of it arrived ([`CFG_UPLOAD_EXPIRES_HOURS`](../reference/settings.md#cfg_upload_expires_hours)),
+  and the panel counts down to when the first of those parts is removed. You can still resume after
+  that: those files are then sent from the start.
 - **Cancel** stops the upload: the files being sent are stopped and the waiting ones dropped.
-- **Retry failed** sends the failed files again.
+- **Retry failed** sends the failed files again, each from where it stopped if EiN still has its first
+  part.
 - **Clear** forgets the finished files; the button goes away until the next upload.
 
 Dropped files are read before the first of them is sent, and a dropped folder with thousands of

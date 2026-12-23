@@ -669,7 +669,7 @@ documents electricity bill --<span class="hljs-built_in">type</span> Invoice
 documents <span class="hljs-string">&#x27;home insurance renewal&#x27;</span>
 documents --field <span class="hljs-string">&#x27;due&gt;=today&#x27;</span> --field <span class="hljs-string">&#x27;due&lt;=today+30&#x27;</span> --<span class="hljs-built_in">sort</span> due:asc
 documents --view <span class="hljs-string">&quot;Due this month&quot;</span></code></pre></div>
-<p>With <code>JSON_OUTPUT=1</code>: documents (path, name, title, mimetype, inbox, correspondent, documentType, documentDate, tags, asn, note, fields, addedAt), and next when there are more.</p>
+<p>With <code>JSON_OUTPUT=1</code>: documents (path, name, title, mimetype, inbox, correspondent, documentType, documentDate, tags, asn, note, fields, addedAt), next when there are more, and with --type and words, otherTypes: how many documents of other types the words find, and the best of them.</p>
 <h2 id="s">S<a class="anchor" href="#s" aria-label="Link to this section"></a></h2>
 <h3 id="search-paperwork"><code>search-paperwork</code><a class="anchor" href="#search-paperwork" aria-label="Link to this section"></a></h3>
 <p>Search the documents of /archive/documents by title, file name or note, by the words their text holds, and by what it is about.</p>

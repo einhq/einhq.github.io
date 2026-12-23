@@ -836,7 +836,8 @@ server</strong>. Give the region, and EiN restarts with it. In EiN&#39;s termina
 <p>The region is its path on <a href="https://download.geofabrik.de">download.geofabrik.de</a>, such as <code>europe/sweden</code>
 or <code>north-america/us/california</code>. EiN asks your server first, and the public one only about a point
 your server has no address for, such as a picture from a journey abroad, and for a place you name
-without its country.</p>
+without its country. The pictures that wait for the public server do not hold up those that yours can
+answer.</p>
 <ul>
 <li><strong>The first start takes a while.</strong> The server downloads the region and imports it, an hour or more for
 a country, and answers once that is done. The lookups wait until then: a picture shows its street
@@ -851,7 +852,12 @@ of disk to import, and 5 GB of disk after that.</li>
 <li><strong>The map stays as it was imported.</strong> For a newer one, stop the server, remove the region&#39;s folder and
 run <code>~/ein/setup.sh --only nominatim</code>.</li>
 </ul>
-<p><code>~/ein/setup.sh --no-nominatim</code> takes the server out again and leaves its folder.</p>
+<p>To give the server another region, choose <strong>Change region…</strong> in its menu, <kbd>⋮</kbd>, under <strong>Services beside
+EiN</strong> (the button with the server beside <strong>Install</strong> in <strong>Settings → Modules</strong>), or run <code>supervisor install nominatim</code> or <code>setup.sh --nominatim</code> with the new region. It imports that one&#39;s map, and the lookups wait
+again until it is done. The old region&#39;s folder stays: changing back needs no new import, and removing
+the folder frees its space.</p>
+<p><strong>Remove…</strong> in the same menu, <code>supervisor remove nominatim</code> in EiN&#39;s terminal or <code>~/ein/setup.sh --no-nominatim</code>
+on the machine takes the server out again and leaves its folder.</p>
 <p>Which servers EiN asks is <strong>Address lookup servers</strong> (<code>CFG_NOMINATIM_URL</code>) in <strong>Settings → System</strong>,
 under <strong>Places</strong>: their addresses, separated by spaces, from the one that covers least to the one
 that covers most. <code>setup.sh --nominatim</code> sets it to your server and the public one. To use a server that

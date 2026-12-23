@@ -1,0 +1,124 @@
+/* The post's figure (post.js), in the page's colours, light or dark. */
+
+.demo-fallback {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.demo-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.demo-body button {
+  font: inherit;
+  cursor: pointer;
+}
+.demo-body :is(button, pre):focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chips button {
+  padding: 4px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.chips button:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.chips button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--text);
+}
+
+.panes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.pane {
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--ink);
+}
+.pane .pane-title {
+  margin: 0 0 6px;
+  padding: 0 8px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.pane .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 10px;
+  width: 100%;
+  padding: 2px 8px 2px calc(8px + var(--depth) * 18px);
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  text-align: left;
+}
+.pane .album {
+  color: var(--album);
+}
+.pane .row:hover {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.pane .row[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+/* What the account signed in may not read. */
+.pane .unseen > span:first-child {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+.row-note {
+  color: var(--muted);
+  font-size: 0.92em;
+}
+/* Room for the longest answer, so that the figure keeps its height. */
+.pane .sftp-output {
+  min-height: 9.8em;
+  margin: 0;
+  padding: 0 8px 4px;
+  overflow-x: auto;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-variant-ligatures: none;
+  line-height: 1.6;
+}
+.tree-says {
+  min-height: 3.2em;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.tree-says strong {
+  color: var(--text);
+}
+@media (max-width: 640px) {
+  .tree-says {
+    min-height: 4.8em;
+  }
+}

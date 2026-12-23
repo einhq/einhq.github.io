@@ -1,0 +1,275 @@
+/* The post's figures (post.js), in the page's colours, light or dark. */
+
+.demo-fallback {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.demo-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.demo-body button,
+.demo-body input,
+.demo-body textarea {
+  font: inherit;
+}
+.demo-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.demo-row > span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.demo-body input,
+.demo-body textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.92rem;
+  resize: vertical;
+}
+.demo-body :is(input, textarea):focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.chips,
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chips button,
+.tabs button {
+  max-width: 100%;
+  overflow: hidden;
+  padding: 4px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.chips button:hover,
+.tabs button:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.tabs button {
+  padding: 6px 14px;
+  font-size: 0.85rem;
+}
+.tabs button[aria-selected='true'] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--text);
+}
+
+/* On a narrow screen a drawing keeps a size its labels read at, and scrolls sideways. */
+.figure-scroll {
+  overflow-x: auto;
+}
+@media (max-width: 640px) {
+  .figure-scroll svg {
+    width: 560px;
+  }
+}
+
+/* --- #parse --- */
+
+.ast {
+  max-height: 420px;
+  overflow: auto;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+.ast summary,
+.ast-leaf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+.ast summary {
+  cursor: pointer;
+}
+.ast-kids {
+  margin-left: 7px;
+  padding-left: 14px;
+  border-left: 1px solid var(--line-strong);
+}
+.ast-key {
+  color: var(--faint);
+}
+.ast-type {
+  color: var(--album);
+  font-weight: 600;
+}
+.ast code {
+  color: var(--place);
+}
+.ast-error {
+  margin: 0;
+  color: var(--label);
+}
+
+.chips button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.demo-body select {
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+}
+.demo-row > span {
+  min-width: 3em;
+}
+.count {
+  align-self: center;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+}
+.step-says {
+  min-height: 4.8em;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* --- #expand --- */
+
+.words {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 2.6em;
+}
+.words .word {
+  max-width: 100%;
+  padding: 4px 10px;
+  border: 1px solid var(--album);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--album) 12%, transparent);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.setup {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.setup summary {
+  cursor: pointer;
+}
+.setup pre {
+  overflow: auto;
+  font-family: var(--mono);
+}
+
+/* --- #pipeline --- */
+
+.pipeline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.pipeline .stage {
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.pipeline .stage.on {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--raised));
+}
+.pipeline .stage.done:not(.on) {
+  border-style: dashed;
+  color: var(--faint);
+}
+.pipeline .pipe {
+  flex: 1 1 90px;
+  min-width: 90px;
+  text-align: center;
+}
+.pipeline .bytes {
+  display: flex;
+  gap: 1px;
+  height: 18px;
+  padding: 2px;
+  border-block: 1.5px solid var(--line-strong);
+}
+.pipeline .bytes i {
+  flex: 1;
+}
+.pipeline .bytes i.full {
+  background: var(--album);
+}
+.pipeline .pipe.on .bytes {
+  border-color: var(--accent);
+}
+.pipeline .pipe.unread .bytes {
+  border-style: dashed;
+  border-color: var(--label);
+}
+.pipeline .pipe code {
+  display: block;
+  overflow: hidden;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.pipeline .out {
+  flex-basis: 100%;
+  max-height: 8em;
+  margin: 0;
+  padding: 8px 12px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+}
+.demo-body input[type='range'] {
+  padding: 0;
+  border: 0;
+  background: none;
+  accent-color: var(--accent);
+}

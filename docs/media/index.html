@@ -165,12 +165,12 @@ staging area as an exact copy of one its owner already has
 </tr>
 <tr>
 <td><code>media-stills</code></td>
-<td><code>media.metadata.extracted</code>, <code>media.renditions.stale</code>, a document written or moved</td>
+<td><code>media.metadata.extracted</code>, <code>media.renditions.stale</code>, <code>media.renditions.combed</code>, a document written or moved</td>
 <td>A photo&#39;s sizes, a video&#39;s poster frames and hover clip, a recording&#39;s waveform, a document&#39;s first page</td>
 </tr>
 <tr>
 <td><code>media-transcode</code></td>
-<td><code>media.metadata.extracted</code>, <code>media.file.turned</code>, <code>media.renditions.stale</code></td>
+<td><code>media.metadata.extracted</code>, <code>media.file.turned</code>, <code>media.renditions.stale</code>, <code>media.renditions.combed</code></td>
 <td>Video and audio the browser can play, a video&#39;s storyboard and chapters</td>
 </tr>
 <tr>
@@ -232,8 +232,8 @@ which the viewer shows), and
 <code>media-transcode</code> the video and sound a browser can play, with a video&#39;s storyboard and its
 chapters, the cuts its player marks. A folder whose <code>processing</code> setting leaves out <code>renditions</code>
 gets none (<a href="../concepts/pipelines.html#which-processing-a-folder-wants">Which processing a folder wants</a>).</p>
-<p>The Media module installed the file, and a newer version of it never overwrites it, so a change you
-make stays. Each rendition is named after its size (<code>800x800.avif</code>), so a size changed is a new file
+<p>The Media module installed the file and updates it until you change it. After that a newer version
+of the module never overwrites it, so your change stays. Each rendition is named after its size (<code>800x800.avif</code>), so a size changed is a new file
 for every picture. Pages pick up the change when they are opened again.</p>
 <h2 id="renditions-kept-current">Renditions kept current<a class="anchor" href="#renditions-kept-current" aria-label="Link to this section"></a></h2>
 <p>Once a file has every rendition <code>/etc/renditions.yaml</code> names for it, it is marked with the table
@@ -267,9 +267,21 @@ rendition work waits, the scan announces nothing, so it never repeats what is al
 <td>Remove the renditions no role names any more</td>
 <td><code>regenerate --prune /archive</code></td>
 </tr>
+<tr>
+<td>See how many old copies of tapes show combs</td>
+<td><code>renditions-deinterlace</code></td>
+</tr>
+<tr>
+<td>Make those again, deinterlaced</td>
+<td><code>renditions-deinterlace --apply</code></td>
+</tr>
 </tbody></table>
 </div>
 <p><a href="commands.html">Media commands</a> lists their options.</p>
+<p>A video that is interlaced, a tape&#39;s or a camcorder&#39;s whose picture comes in two halves, has
+<code>interlaced</code> true among its attributes, and its stills, clip and playable copy are deinterlaced as they are made.
+See <a href="../archive/file-types.html#tapes-that-show-combs">Tapes that show combs</a> for those made before
+EiN did.</p>
 <h2 id="picture-vectors">Picture vectors<a class="anchor" href="#picture-vectors" aria-label="Link to this section"></a></h2>
 <p>A photo, and each keyframe of a video, gets a picture vector: what the media service&#39;s picture model
 sees in it, which <a href="../archive/search.html">search</a> compares with the words you type, so a picture is

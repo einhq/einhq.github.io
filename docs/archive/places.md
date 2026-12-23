@@ -626,7 +626,8 @@ europe/sweden` does the same, and on the machine:
 The region is its path on [download.geofabrik.de](https://download.geofabrik.de), such as `europe/sweden`
 or `north-america/us/california`. EiN asks your server first, and the public one only about a point
 your server has no address for, such as a picture from a journey abroad, and for a place you name
-without its country.
+without its country. The pictures that wait for the public server do not hold up those that yours can
+answer.
 
 - **The first start takes a while.** The server downloads the region and imports it, an hour or more for
   a country, and answers once that is done. The lookups wait until then: a picture shows its street
@@ -641,7 +642,14 @@ without its country.
 - **The map stays as it was imported.** For a newer one, stop the server, remove the region's folder and
   run `~/ein/setup.sh --only nominatim`.
 
-`~/ein/setup.sh --no-nominatim` takes the server out again and leaves its folder.
+To give the server another region, choose **Change region…** in its menu, <kbd>⋮</kbd>, under **Services beside
+EiN** (the button with the server beside **Install** in **Settings → Modules**), or run `supervisor install
+nominatim` or `setup.sh --nominatim` with the new region. It imports that one's map, and the lookups wait
+again until it is done. The old region's folder stays: changing back needs no new import, and removing
+the folder frees its space.
+
+**Remove…** in the same menu, `supervisor remove nominatim` in EiN's terminal or `~/ein/setup.sh --no-nominatim`
+on the machine takes the server out again and leaves its folder.
 
 Which servers EiN asks is **Address lookup servers** (`CFG_NOMINATIM_URL`) in **Settings → System**,
 under **Places**: their addresses, separated by spaces, from the one that covers least to the one

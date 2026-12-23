@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('ein-blog-theme') || 'light'; } catch { document.documentElement.dataset.theme = 'light'; }</script>
+    <title>The Archive: search and the Assistant – the EiN blog</title>
+    <meta name="description" content="How EiN searches a family archive by words, pictures, people and dates, and how the Assistant answers questions by running EiN's commands as the person who asks.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="canonical" href="https://einhq.eu/blog/archive-search/">
+    <link rel="alternate" type="application/atom+xml" title="The EiN blog" href="https://einhq.eu/blog/feed.xml">
+    <meta property="og:title" content="The Archive: search and the Assistant">
+    <meta property="og:description" content="How EiN searches a family archive by words, pictures, people and dates, and how the Assistant answers questions by running EiN's commands as the person who asks.">
+    <meta property="og:image" content="https://einhq.eu/blog/archive-search/card.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The Archive: search and the Assistant, on the EiN blog">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="EiN">
+    <meta property="og:url" content="https://einhq.eu/blog/archive-search/">
+    <meta property="article:published_time" content="2026-12-08">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../assets/icon-180.png">
+    <link rel="preload" href="../../assets/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/site.css">
+    <link rel="stylesheet" href="../../assets/docs.css">
+    <link rel="stylesheet" href="../../assets/blog.css">
+    <script type="module" src="../../assets/blog.js"></script>
+    <link rel="stylesheet" href="post.css">
+    <script type="module" src="post.js"></script>
+  </head>
+  <body class="blog">
+    <a class="skip" href="#main">Skip to the content</a>
+
+    <p class="notice">
+      <strong>Work in progress</strong>
+      <span class="notice-long">EiN runs, but nothing is released yet, and what these pages describe may change.</span>
+      <span class="notice-short">Nothing is released yet.</span>
+    </p>
+
+    <header class="bar" data-strip>
+      <div class="bar-hats" aria-hidden="true"></div>
+      <a class="brand" href="../../" aria-label="EiN, the presentation page">
+        <img src="../../assets/favicon.svg" alt="" width="26" height="26">
+        <span>EiN</span>
+      </a>
+      <nav id="chapters" aria-label="Chapters">
+        <a class="ch-core" href="../../#top">Core</a>
+        <a class="ch-assistant" href="../../#assistant">Assistant</a>
+        <a class="ch-archive" href="../../#archive">Archive</a>
+        <a class="ch-screenshots" href="../../#screenshots">Screenshots</a>
+        <a class="ch-start" href="../../#start">Getting started</a>
+        <a class="ch-docs" href="../../docs/">Docs</a>
+        <a class="ch-blog" href="../../blog/" aria-current="true">Blog</a>
+      </nav>
+      <button class="bar-theme" type="button" aria-label="Dark page" hidden><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <a class="bar-source" href="https://github.com/einhq">
+        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" />
+        </svg>
+        <span class="bar-source-label">GitHub</span>
+      </a>
+      <button class="bar-menu" type="button" aria-label="Chapters" aria-controls="chapters" aria-expanded="false" hidden><span></span></button>
+    </header>
+
+    <main id="main" class="blog-main">
+      <header class="blog-head">
+        <div class="blog-band" data-head-hats aria-hidden="true"></div>
+        <p class="crumb"><a href="../">Blog</a></p>
+        <h1>The Archive: search and the Assistant</h1>
+        <p class="byline"><span>The EiN team</span><time datetime="2026-12-08">8 December 2026</time><span>9 min read</span></p>
+      </header>
+      <article class="prose">
+<p>This post is about finding things in <a href="https://einhq.eu/blog/the-archive/">the Archive</a>, EiN&#39;s module for a family&#39;s photos, videos, recordings and documents. Earlier parts of this series cover its <a href="https://einhq.eu/blog/the-archive/">files, albums, people and places</a> and <a href="https://einhq.eu/blog/what-ein-derives/">what EiN derives from each file</a>. Search reads that derived information. There are two ways to find things. <strong>Search</strong> takes words, people, places and dates, and ranks what matches. The <strong>Assistant</strong> is a chat that answers a question by running EiN&#39;s commands. The post walks through what a query turns into and where the language model runs. It also explains why neither Search nor the Assistant shows you what you may not read.</p>
+<h2 id="one-command-behind-the-search-box">One command behind the search box<a class="anchor" href="#one-command-behind-the-search-box" aria-label="Link to this section"></a></h2>
+<p>The search pages in the web UI and the <code>search</code> command in the terminal are the same thing:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>search <span class="hljs-string">&#x27;Christmas tree&#x27;</span> --kind photo
+search boat --subject person:Freya_Wrenfield
+search --occasion midsummer --from 1995 --to 2000</code></pre></div>
+<p>A query has a few kinds of parts: words, a time window, an area on the map, a kind, labels, people and places, an album. <strong>Every part works on its own.</strong> One of them produces the candidates, and the others filter them. With no words and no filter at all, the timeline produces the candidates, newest first.</p>
+<p><code>search</code> itself knows nothing about photos. It asks each command on the path whose name starts with <code>search-</code> what kinds of things it can find. The Archive brings <code>search-media</code>, <code>search-people</code>, <code>search-album</code>, <code>search-location</code> and more. Your own module adds a provider in the same way.</p>
+<h2 id="what-the-words-are-compared-with">What the words are compared with<a class="anchor" href="#what-the-words-are-compared-with" aria-label="Link to this section"></a></h2>
+<p>For media, <code>search-media</code> looks in several places at once. Each of these places is a <strong>channel</strong> of its own:</p>
+<ul>
+<li><strong>What a picture shows.</strong> The <a href="../../docs/ems/index.html">media service</a> has a vector for every photo, and for keyframes of every video. It uses the SigLIP2 model to turn your words into a vector in the same space. Nothing needs to be labelled first.</li>
+<li><strong>Text in pictures and documents</strong>, such as a postcard or a letter. It is searched by meaning and by its exact words.</li>
+<li><strong>Speech</strong> in videos and recordings. It is searched a minute at a time, by meaning and by its exact words. A match opens the file at that moment.</li>
+<li><strong>Descriptions</strong> that someone wrote.</li>
+<li><strong>File names.</strong></li>
+</ul>
+<p>The scores of different channels cannot be compared, because a picture&#39;s similarity and a match on a file name are on different scales. So EiN compares only <strong>ranks</strong>. For each channel that found a file, EiN divides the channel&#39;s weight by 60 plus the file&#39;s rank in that channel. The file&#39;s score is the sum of these values. The weights are in the source:</p>
+<div class="code" data-lang="ts"><pre tabindex="0"><code><span class="hljs-keyword">const</span> <span class="hljs-attr">CHANNEL_WEIGHTS</span>: <span class="hljs-title class_">Record</span>&lt;<span class="hljs-title class_">SearchRankChannel</span>, <span class="hljs-built_in">number</span>&gt; = {
+  <span class="hljs-attr">picture</span>: <span class="hljs-number">1</span>,
+  <span class="hljs-attr">content</span>: <span class="hljs-number">0.3</span>,
+  <span class="hljs-attr">document</span>: <span class="hljs-number">1.5</span>,
+  <span class="hljs-attr">authored</span>: <span class="hljs-number">0.9</span>,
+  <span class="hljs-attr">name</span>: <span class="hljs-number">1.6</span>,
+  <span class="hljs-attr">description</span>: <span class="hljs-number">0.3</span>,
+  <span class="hljs-attr">transcript</span>: <span class="hljs-number">0.3</span>,
+  <span class="hljs-attr">members</span>: <span class="hljs-number">0.5</span>,
+  <span class="hljs-attr">subject</span>: <span class="hljs-number">0.7</span>,
+};</code></pre></div>
+<p>This is <strong>reciprocal rank fusion</strong>. A match on a name weighs most, because when you search for a person by name, you usually mean that person. <code>--fields channels</code> shows which channel found each result. In this example, two channels find the words of a postcard: the text in the picture, and what the picture shows.</p>
+<div class="code" data-lang="console"><pre tabindex="0"><code><span class="hljs-meta prompt_">$ </span><span class="language-bash">search <span class="hljs-string">&#x27;the cottage is ours&#x27;</span> -l 3 --fields channels</span>
+<span class="hljs-meta prompt_">100.0% </span><span class="language-bash"> 1968-08-21  photo     /archive/albums/cornwall-1968/img20120303_133900582.jpg</span>
+         content #1, picture #1
+<span class="hljs-meta prompt_"> 83.7% </span><span class="language-bash">             document  /archive/albums/papers/Letter 1994.pdf</span>
+         document #1, content #8
+<span class="hljs-meta prompt_"> 75.7% </span><span class="language-bash"> 2025-04-22  photo     /archive/albums/erik-archipelago/IMG_0592.HEIC</span>
+         picture #2</code></pre></div>
+<p>The percentage compares each result with the best one. It does not measure how sure EiN is. A picture that is too unlike the words is left out completely. This also applies inside one person&#39;s photos.</p>
+<h2 id="from-a-sentence-to-filters">From a sentence to filters<a class="anchor" href="#from-a-sentence-to-filters" aria-label="Link to this section"></a></h2>
+<p>In the web UI you can write a sentence. Type <code>Freya on a boat</code> and press <kbd>Enter</kbd>, and the sentence becomes a person and a description:</p>
+<figure class="shot"><a href="chips@2x.webp"><img src="chips.webp" srcset="chips.webp 1x, chips@2x.webp 2x" alt="The Media page with a search for Freya on a boat. It shows a chip for Freya Wrenfield, the word boat still in the box, the Interpreted filter that lists both, and four pictures of Freya with match percentages" width="1440" height="500" loading="lazy" decoding="async"></a><figcaption>The chip is a filter. The word left in the box is searched by meaning.</figcaption></figure>
+<p>EiN reads the sentence in two passes:</p>
+<ol>
+<li><strong>Rules</strong> read years and kinds, in English and Swedish. <code>before 1980</code> and <code>videos</code> need no model.</li>
+<li>A <strong>language model</strong> proposes which words are people, places and descriptions.</li>
+</ol>
+<p>The model only proposes. <strong>The code resolves every name</strong> against the archive. A name that several people share means all of them. A place that is not one of your saved locations becomes an area on the map. To work out who <code>me</code> and <code>my mother</code> are, EiN uses the person that your account is linked to, and the family tree. A name that matches nobody is searched as words, and the page says so.</p>
+<p>The chips show how EiN understood the sentence, and you can remove each of them. Without a language model, only the first pass runs.</p>
+<h2 id="permissions-what-you-may-not-read-is-not-found">Permissions: what you may not read is not found<a class="anchor" href="#permissions-what-you-may-not-read-is-not-found" aria-label="Link to this section"></a></h2>
+<p>As <a href="../meet-ein/index.html">the first post</a> describes, every node has an owner, a group, mode bits and an access list. Search does not add its own permission system. It also keeps no index of its own that gets around the existing permissions:</p>
+<ul>
+<li>A query to PostgreSQL carries <strong>the reader&#39;s permissions in its SQL</strong>. A row that the reader may not read is never returned. Counts are made from the same rows.</li>
+<li>The vector index cannot see permissions. So EiN asks it for twice as many matches as it needs, and drops the ones that the reader may not read:</li>
+</ul>
+<div class="code" data-lang="ts"><pre tabindex="0"><code><span class="hljs-comment">// Over-fetch: the registry cannot see access, and filtering drops rows.</span>
+<span class="hljs-keyword">const</span> own = <span class="hljs-keyword">await</span> <span class="hljs-variable language_">this</span>.<span class="hljs-property">regs</span>.<span class="hljs-property">embedding</span>.<span class="hljs-title function_">findSimilar</span>(embeddingType, data, <span class="hljs-title function_">bypassesAccess</span>(access) ? limit : limit * <span class="hljs-number">2</span>, threshold, within);
+matches.<span class="hljs-title function_">push</span>(...<span class="hljs-keyword">await</span> <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">onlyVisible</span>(access, own, <span class="hljs-function">(<span class="hljs-params">match</span>) =&gt;</span> [match.<span class="hljs-property">id</span>]));</code></pre></div>
+<p>A vector is also a node, and it is a child of its file. <code>onlyVisible</code> checks that the reader can reach it through the folders above as well. A private album is listed, counted and found only for its owner and the administrator. Files still in <a href="../../docs/archive/staging.html">staging</a> are left out of the library&#39;s searches until they are filed.</p>
+<h2 id="the-assistant-commands-run-as-you">The Assistant: commands, run as you<a class="anchor" href="#the-assistant-commands-run-as-you" aria-label="Link to this section"></a></h2>
+<p>The <a href="../../docs/assistant/index.html">Assistant</a> is a module of its own. It adds a chat, which you can open on its own page or in a drawer beside any page. Each question goes through a short loop:</p>
+<ul>
+<li>A language model is given a system message and a list of <strong>tools</strong>.</li>
+<li>It calls one tool, which is an EiN command.</li>
+<li>The command runs <strong>as the person asking</strong>, and the model reads what it printed.</li>
+<li>When the model has enough information, it answers. It gets 12 tool calls. If its answer is sent back to it so that it can read more, it gets a few more calls.</li>
+</ul>
+<p>So the Assistant sees exactly what you see. It has no access of its own and no copy of the archive.</p>
+<p>Here is one exchange with the demo archive of the invented Wrenfield family. Step through it, or choose a step:</p>
+<figure class="demo" id="chat"><p class="demo-fallback">The question was <em>What did Peggy write on the postcard from Cornwall? How old was Helen when it was sent?</em> The Assistant first ran <code>search --limit=20 'postcard Cornwall Peggy'</code>. Then it ran <code>media-details</code> on the first hit, which holds the text read from the card. Last, it ran <code>person-info</code> on Helen Okafor, born 3 May 1958. It answered with the text of the postcard and said that Helen was 10.</p></figure><p>The answer is right about the card and about Helen&#39;s age. It also says that the card was sent on 30 August. It was not. The card is dated 21 August, and says &quot;Back on the 30th&quot;. The model is small, and it can misread a result and still sound sure. That is why <strong>every command and its output can be opened</strong> under the answer.</p>
+<figure class="shot"><a href="chat@2x.webp"><img src="chat.webp" srcset="chat.webp 1x, chat@2x.webp 2x" alt="The Chat page. It shows the question about the postcard, the line Ran 3 commands, an answer that quotes the card and gives Helen's age, a grid of pictures and the button Show in search" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>The grid shows what the last search found, with the postcard first. The Show in search button opens the same search on the Media page.</figcaption></figure>
+<p>Links in an answer are checked before you get it. A link is left as plain words if it points to something that does not exist, or that you may not see.</p>
+<p>A simple request for pictures, such as <code>Show photos of Peggy Wrenfield in Falmouth</code>, can skip the loop. EiN reads the sentence in the same way as the search box does, searches once and answers.</p>
+<h2 id="changes-are-proposals">Changes are proposals<a class="anchor" href="#changes-are-proposals" aria-label="Link to this section"></a></h2>
+<p>The model can suggest commands that change things, but it is not allowed to run them. Every command says in its own <code>--help</code> spec whether it reads or writes. A line that only reads runs at once. A line that writes ends the turn with a <strong>proposal card</strong>, which holds the exact commands. In this example, the Assistant was asked to add to Ruby Wrenfield&#39;s timeline that she graduated in December 2021. The card reads:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-built_in">set</span> -e
+
+<span class="hljs-comment"># Add an event (blob) to a person, album, location or camera</span>
+person-add-event --<span class="hljs-built_in">type</span>=graduation --<span class="hljs-built_in">date</span>=2021-12 /archive/people/Ruby_Wrenfield</code></pre></div>
+<p>You can run it, edit it or decline it. It runs as you, as if you had typed it. EiN, not the model, decides what counts as a change. You can ask EiN from the terminal:</p>
+<div class="code" data-lang="console"><pre tabindex="0"><code><span class="hljs-meta prompt_">$ </span><span class="language-bash">assistant-commands judge <span class="hljs-string">&#x27;person-add-event --type=graduation --date=2021-12 /archive/people/Ruby_Wrenfield&#x27;</span></span>
+write
+  person-add-event changes something</code></pre></div>
+<h2 id="how-a-module-teaches-it">How a module teaches it<a class="anchor" href="#how-a-module-teaches-it" aria-label="Link to this section"></a></h2>
+<p>The Assistant does not know any module by name. Each module has a folder, <code>etc/assistant.d/</code>:</p>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it gives the Assistant</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tools</code></td>
+<td>Commands the model may call directly, one per line</td>
+</tr>
+<tr>
+<td><code>prompt.md</code></td>
+<td>Where the module keeps things, and which command to use</td>
+</tr>
+<tr>
+<td><code>cards.json</code></td>
+<td>Pages drawn under an answer, such as a map or a tree</td>
+</tr>
+<tr>
+<td><code>examples</code></td>
+<td>Questions an empty chat suggests</td>
+</tr>
+<tr>
+<td><code>eval.json</code></td>
+<td>Questions, each with commands that are known to be good</td>
+</tr>
+</tbody></table>
+</div>
+<p>The command&#39;s own <code>--help</code> describes each tool, so nothing is written twice. The rest of EiN, such as services, pipelines and settings, is not listed. The model finds it with <code>find_commands</code>. The model says what a command should do, and <code>find_commands</code> searches every command for that. <code>agent-eval</code> asks the modules&#39; questions through the same loop, and scores the commands that the model reached. <a href="../../docs/assistant/teaching.html">Teaching the assistant</a> covers all of it.</p>
+<h2 id="the-language-model-in-the-house-or-hosted">The language model: in the house or hosted<a class="anchor" href="#the-language-model-in-the-house-or-hosted" aria-label="Link to this section"></a></h2>
+<p>The module does not include a model. It uses the OpenAI chat API, and you choose who answers:</p>
+<ul>
+<li><strong>On your machine.</strong> <code>setup.sh --llm</code> adds a container with llama.cpp and the model Qwen3.5-4B. The model runs on the graphics card or the processor. Nothing you ask leaves the machine. The prompts are tuned for this model.</li>
+<li><strong>A hosted provider</strong>, such as Anthropic, OpenAI or Mistral AI, or any service with an OpenAI-compatible API. You set it on the <strong>Settings</strong> page, with your own key.</li>
+</ul>
+<p>If you use a provider, this information leaves the house:</p>
+<ul>
+<li>your question, your name and what page you are on;</li>
+<li>everything the commands print while answering: names, dates, places, captions and the text of files it reads;</li>
+<li>sentences typed into the search box, because the same model reads them.</li>
+</ul>
+<p><strong>Pictures, videos and recordings are never sent.</strong> Above the question box, the chat shows a line that names the provider. Whichever model you choose, your own media service processes the pictures.</p>
+<p>With either choice, one thing is sent out. If a search names a place that is not one of your saved locations, EiN looks it up with OpenStreetMap&#39;s Nominatim service, to find its area.</p>
+<h2 id="where-to-read-more">Where to read more<a class="anchor" href="#where-to-read-more" aria-label="Link to this section"></a></h2>
+<p><a href="https://demo.einhq.eu">The demo</a> has the Wrenfield archive, and you can browse it without signing in. The Assistant is not installed there. The documentation covers <a href="../../docs/archive/search.html">searching</a>, <a href="../../docs/assistant/chat.html">the chat</a> and <a href="../../docs/assistant/language-model.html">the language model</a>. The source of the Assistant is on <a href="https://github.com/einhq/module-assistant">GitHub</a>.</p>
+
+      </article>
+      <footer class="docs-foot">
+        <nav class="pager" aria-label="Newer and older post"><a class="prev" href="../what-ein-derives/" rel="prev"><span>Older</span>The Archive: what EiN derives from each file</a><a class="next" href="../album-folders/" rel="next"><span>Newer</span>The Archive: the albums as folders on disk</a></nav>
+        <p class="page-source"><a href="../">Every post</a> · <a href="https://github.com/einhq/einhq.github.io/blob/main/blog/archive-search/index.md">This post's source</a> · <a href="../feed.xml">Feed</a></p>
+      </footer>
+    </main>
+  </body>
+</html>

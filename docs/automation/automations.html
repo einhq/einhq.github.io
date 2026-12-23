@@ -314,6 +314,13 @@ run, since whoever could change it could act as its owner. <code>automation-new<
 alone; after a <code>chmod</code> or a <code>access-set</code> that let others write it, <code>chmod 755</code> and removing the entry
 are the way out. The same goes for its scripts and their folder: each must be the owner&#39;s, and no
 one else&#39;s to change.</p>
+<p>When an account or a group <a href="../admin/accounts.html#username">gets a new name</a>, its home moves, and the
+paths under it in everyone&#39;s automations (<code>folder</code>, <code>under</code>, and what an event out is about) are set to
+the new one; the rest of the file, comments too, stays as it is. A shell line, any
+other setting and a script are the owner&#39;s own text: whoever renames is told which still name the old
+home, for the owner to change. <code>~</code> in a line is the owner&#39;s home whatever it is called. If a home was
+renamed before EiN did this, the administrator runs <code>renamed-automation user helen helen.okafor</code> (or
+<code>group</code>) with the old name and the new one, which also lists what is left.</p>
 <p>What an automation&#39;s nodes say, in <code>automation-status &lt;name&gt;</code> and its run log, is for its owner (and
 whoever may change its file) to see: it holds the readings the owner may read.</p>
 <h2 id="what-an-automation-says">What an automation says<a class="anchor" href="#what-an-automation-says" aria-label="Link to this section"></a></h2>
@@ -691,19 +698,27 @@ so two cannot set each other off for ever.</p>
 waits for is kept when the engine stops. So a lamp whose motion ended four minutes before EiN
 restarted still goes off five minutes after the motion ended, when EiN is up again by then, and a
 lamp someone switched on by hand an hour after the motion ended is left on.</p>
-<p>A wait that runs out while the engine is stopped is often not made up for:</p>
-<ul>
-<li>A <code>timer</code> or <code>held</code> that follows a device&#39;s reading starts from what the reading says by then and
-switches nothing, however short the stop: a lamp whose five minutes ran out while EiN restarted
-stays on.</li>
-<li>A <code>delay</code>, <code>debounce</code> or <code>throttle</code>, and a <code>timer</code> or <code>held</code> set going by a button&#39;s press, is done
-at once when it came due no more than a minute before the engine starts again, and dropped when
-that was longer ago.</li>
-</ul>
-<p>Readings and presses that come while the engine is stopped wait in its queue. Those said more than a
-minute before it starts again bring the automations up to date but switch nothing: a press from an
+<p>A wait that runs out while the engine is stopped is carried out as the engine starts again, when it
+came due no more than a minute before, and the automation&#39;s log says it is late. So a lamp whose five
+minutes ran out while EiN restarted goes off a little late. One that came due longer ago is dropped,
+and switches nothing: after a long stop that lamp stays on until the next motion has ended.</p>
+<p>A <code>timer</code> or <code>held</code> goes by what the device said last. With motion again while the engine was
+stopped, the lamp stays on; when that motion has ended too, its five minutes count from then.</p>
+<p>A <code>held</code> waits from when what it is told first became true. A freezer that has been too warm since
+before EiN restarted is warned of when its time is up, whatever temperatures it has reported since,
+as long as each was too warm; once one was not, the wait starts anew.</p>
+<p>Readings and presses that come while the engine is stopped wait in its queue. Those said within the
+minute before it starts again do what they would have done: motion that began during a restart
+switches the lamp on. Older ones bring the automations up to date but switch nothing: a press from an
 hour ago does not toggle a lamp now. A time of day that passed meanwhile is not caught up, and a file
 that came into a folder meanwhile is not sent.</p>
+<h3 id="when-you-change-one">When you change one<a class="anchor" href="#when-you-change-one" aria-label="Link to this section"></a></h3>
+<p>A change takes effect as soon as it is saved, and what the automation waits for goes on: a lamp due to
+go off in two minutes still does. A <code>held</code> that has sent does not send again because you changed the
+lamp or the line after it, or its <code>for</code>: you are not warned twice of the same open door. Given another
+<code>for</code> while it still waits, it counts the new one from when the door was opened.</p>
+<p>A <code>held</code> that is told something else after the change, because you picked another sensor, set another
+limit or changed the wires before it, waits anew.</p>
 <h2 id="more-examples">More examples<a class="anchor" href="#more-examples" aria-label="Link to this section"></a></h2>
 <h3 id="a-tour-of-every-kind-of-node">A tour of every kind of node<a class="anchor" href="#a-tour-of-every-kind-of-node" aria-label="Link to this section"></a></h3>
 <p><strong>automation/tour</strong>, under System → Automations, is the Automation module&#39;s own: nine small flows
@@ -920,7 +935,7 @@ and the <code>automation-engine</code> service&#39;s line on the Status page&#39
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/automation/automations.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#the-automations-page">The Automations page</a></li><li><a href="#try-one-out-without-switching-anything">Try one out without switching anything</a></li><li><a href="#a-first-automation">A first automation</a></li><li class="nested"><a href="#a-starting-point-with-your-devices">A starting point with your devices</a></li><li><a href="#where-automations-are">Where automations are</a></li><li class="nested"><a href="#whose-automation-it-is">Whose automation it is</a></li><li><a href="#what-an-automation-says">What an automation says</a></li><li class="nested"><a href="#messages-and-true-and-false">Messages, and true and false</a></li><li class="nested"><a href="#the-nodes">The nodes</a></li><li class="nested"><a href="#expressions">Expressions</a></li><li class="nested"><a href="#lines">Lines</a></li><li class="nested"><a href="#scripts-of-its-own">Scripts of its own</a></li><li class="nested"><a href="#eins-events">EiN's events</a></li><li class="nested"><a href="#over-a-restart">Over a restart</a></li><li><a href="#more-examples">More examples</a></li><li class="nested"><a href="#a-tour-of-every-kind-of-node">A tour of every kind of node</a></li><li class="nested"><a href="#the-heater-between-two-temperatures">The heater between two temperatures</a></li><li class="nested"><a href="#a-button-toggles-a-lamp">A button toggles a lamp</a></li><li class="nested"><a href="#half-past-six-on-weekdays">Half past six on weekdays</a></li><li class="nested"><a href="#a-file-in-a-folder">A file in a folder</a></li><li class="nested"><a href="#from-sunset-to-sunrise">From sunset to sunrise</a></li><li><a href="#see-what-automations-did">See what automations did</a></li><li><a href="#when-an-automation-does-not-run">When an automation does not run</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#the-automations-page">The Automations page</a></li><li><a href="#try-one-out-without-switching-anything">Try one out without switching anything</a></li><li><a href="#a-first-automation">A first automation</a></li><li class="nested"><a href="#a-starting-point-with-your-devices">A starting point with your devices</a></li><li><a href="#where-automations-are">Where automations are</a></li><li class="nested"><a href="#whose-automation-it-is">Whose automation it is</a></li><li><a href="#what-an-automation-says">What an automation says</a></li><li class="nested"><a href="#messages-and-true-and-false">Messages, and true and false</a></li><li class="nested"><a href="#the-nodes">The nodes</a></li><li class="nested"><a href="#expressions">Expressions</a></li><li class="nested"><a href="#lines">Lines</a></li><li class="nested"><a href="#scripts-of-its-own">Scripts of its own</a></li><li class="nested"><a href="#eins-events">EiN's events</a></li><li class="nested"><a href="#over-a-restart">Over a restart</a></li><li class="nested"><a href="#when-you-change-one">When you change one</a></li><li><a href="#more-examples">More examples</a></li><li class="nested"><a href="#a-tour-of-every-kind-of-node">A tour of every kind of node</a></li><li class="nested"><a href="#the-heater-between-two-temperatures">The heater between two temperatures</a></li><li class="nested"><a href="#a-button-toggles-a-lamp">A button toggles a lamp</a></li><li class="nested"><a href="#half-past-six-on-weekdays">Half past six on weekdays</a></li><li class="nested"><a href="#a-file-in-a-folder">A file in a folder</a></li><li class="nested"><a href="#from-sunset-to-sunrise">From sunset to sunrise</a></li><li><a href="#see-what-automations-did">See what automations did</a></li><li><a href="#when-an-automation-does-not-run">When an automation does not run</a></li></ul></aside>
     </div>
   </body>
 </html>

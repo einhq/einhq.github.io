@@ -12,6 +12,8 @@ You do not have to tag anyone for recognition to start. Every photo, and frames 
 
 The next photo of the same stranger finds the first one, sees that it already belongs to an unidentified person, and joins that person instead of starting another. So when you name an unidentified person you name every face in the group at once, and new pictures of them join the named person by themselves from then on.
 
+A face is decided once, when it is found, so faces found before you had named many of a person stay unidentified though they would be matched today. [`face-rematch`](commands.md#face-rematch) in the [shell](../shell/terminal.md) decides them again: it says how many would join somebody with a name, and `face-rematch --apply` puts them there. What you decided yourself stays.
+
 Two faces in the same photo are never made the same person automatically, and nobody is recognised in a photo taken before they were born: once a person has a birth date, a look-alike in an older photo, such as an older brother or sister, is somebody else. Voices work the same way across recordings and the sound of videos: a voice that matches nobody starts an unidentified person when it speaks for at least 10 seconds in all in one recording, and two voices in one recording are never made the same person. In a video, a face seen speaking in step with a voice counts as evidence of who is speaking.
 
 A face in a photo or video that is [hidden](../guide/access.md#hide-something-from-your-own-sign-in) decides nothing outside it: no other face, a camera's included, is recognised by it, and it starts no unidentified person. It can still join someone recognised from other photos, which only those who see the hidden photo see, and you can name it yourself while hidden things show. Once the photo is shown again, its faces count like any others, and one that matched nobody can start an unidentified person. The voices in a hidden recording or video are treated the same way.
@@ -248,7 +250,7 @@ another account already has. `user set-person helen --none` takes the link away 
 link never removes the person it points at.
 
 The link is a softlink named `person` in the account's folder under `/etc/users`, so
-`ls -l /etc/users/helen/person` shows it, and `user-list --json` gives each account's as
+`ls -l /etc/users/helen/person` shows it, and `JSON_OUTPUT=1 user-list` gives each account's as
 `personPath`.
 
 ## Correct a person's faces

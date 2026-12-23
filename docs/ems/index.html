@@ -483,7 +483,8 @@ first minutes the media service loads its models; the tab then shows the <strong
 <p><code>--ems</code> writes <code>EIN_EMS=1</code> to <code>~/ein/.env</code>, so a later <code>./setup.sh</code> keeps it. When <code>setup.sh</code> found
 an NVIDIA card with its CDI spec at the first install (<code>EIN_GPU=1</code>), the media service gets the card;
 <a href="gpu.html">The graphics card</a> explains how.</p>
-<p>To leave the media service out again, run <code>./setup.sh --no-ems</code>. Its container stops and is
+<p>To leave the media service out again, run <code>./setup.sh --no-ems</code>, or with the
+<a href="../admin/supervisor.html#the-services-on-settings--modules">supervisor</a> choose <strong>Remove…</strong> in its menu in EiN. Its container stops and is
 removed; your files and everything already made from them stay.</p>
 <h2 id="how-ein-reaches-it">How EiN reaches it<a class="anchor" href="#how-ein-reaches-it" aria-label="Link to this section"></a></h2>
 <p>In the standard install, both containers run on the same machine and only EiN talks to the media

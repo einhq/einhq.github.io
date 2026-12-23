@@ -16,7 +16,7 @@ An installation keeps its data in two places: the data folder, which holds the d
 | `files`                         | the data folder, `~/ein/data` unless `EIN_DATA` names another | your originals                                                                                                                                                              | Yes, without the [Album folders](../album-folders/index.md) in `files/albums`, which EiN makes again               |
 | `old`                           | the data folder                                               | files kept from an older installation, which `files` links to; empty unless you put files there                                                                             | Yes                                                                                                                |
 | `modules`                       | the data folder                                               | the installed modules                                                                                                                                                       | Yes; the folder is EiN's list of what is installed                                                                 |
-| `files-volatile`                | the data folder                                               | with the Archive, the thumbnails, video renditions, face crops and the other renditions it makes from the originals                                                         | Yes: EiN does not notice by itself that they are gone, and making them again takes as long as the first processing |
+| `files-volatile`                | the data folder, or the folder `EIN_VOLATILE_DIR` names       | with the Archive, the thumbnails, video renditions, face crops and the other renditions it makes from the originals                                                         | Yes: EiN does not notice by itself that they are gone, and making them again takes as long as the first processing |
 | `mqtt`                          | the data folder                                               | with `--devices`, the MQTT broker's accounts, hashed, and what the devices announced                                                                                        | No; `setup.sh` writes the accounts again from `.env`, and the devices announce themselves again when they connect  |
 | `llm`                           | the data folder                                               | with `--llm`, the language model, downloaded at its first start                                                                                                             | No; it is downloaded again                                                                                         |
 | `nominatim`                     | the data folder, or the folder `EIN_NOMINATIM_DIR` names      | with `--nominatim`, the map the address lookup server answers from                                                                                                          | No; it is imported again                                                                                           |
@@ -59,12 +59,12 @@ A file that the backup before holds unchanged is not copied again: both backups 
 
 A backup holds:
 
-| In the backup's folder                      | What it is                                                                                                      |
-| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `ein.dump`                                  | the database, in PostgreSQL's custom format, with the small content EiN keeps in it, such as comments and keys  |
-| `env`, `ems.keys`                           | `.env`, and `ems.keys` when there is one                                                                        |
-| `about`                                     | when it was taken and from where, the releases of EiN and its database, and the TimescaleDB version of the dump |
-| `files`, `files-volatile`, `old`, `modules` | the data folder's folders, as [What makes up your data](#what-makes-up-your-data) says                          |
+| In the backup's folder                      | What it is                                                                                                                    |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `ein.dump`                                  | the database, in PostgreSQL's custom format, with the small content EiN keeps in it, such as comments and keys                |
+| `env`, `ems.keys`                           | `.env`, and `ems.keys` when there is one                                                                                      |
+| `about`                                     | when it was taken and from where, the releases of EiN and its database, and the TimescaleDB version of the dump               |
+| `files`, `files-volatile`, `old`, `modules` | the data folder's folders, the renditions from wherever they are, as [What makes up your data](#what-makes-up-your-data) says |
 
 The folder is readable by you alone, as `.env` is: it holds the passwords. A backup that went wrong or was cut short leaves `.<time>.partial`, which is no backup, and which the next one removes.
 
@@ -141,11 +141,11 @@ On a new machine, or after reinstalling the system, the installer installs EiN f
 curl -fsSL https://einhq.eu/install.sh | bash -s -- --restore /mnt/backup/ein
 ```
 
-It asks only where EiN goes, checks the machine for the options and the modules of the backup, and installs EiN with them. `--data` and `--db-dir` place the data folder and the database elsewhere, as at an install. The new machine keeps its own name, graphics card and container engine.
+It asks only where EiN goes, checks the machine for the options and the modules of the backup, and installs EiN with them. `--data`, `--db-dir` and `--volatile-dir` place the data folder, the database and the renditions elsewhere, as at an install; without them all three are in `~/ein/data`, wherever the old machine had them. The new machine keeps its own name, graphics card and container engine.
 
 Either way, `setup.sh`:
 
-1. stops EiN, when it runs here, and puts back `.env` with this machine's own settings in it, the data folder and the database's folder of the installation here, or the ones given;
+1. stops EiN, when it runs here, and puts back `.env` with this machine's own settings in it, the data folder, the database's folder and the renditions' of the installation here, or the ones given;
 2. copies the backup's files into the data folder, so that it holds exactly what the backup holds; [Album folders](../album-folders/index.md) are made again when EiN starts;
 3. starts the database alone, replaces EiN's database with the dump, and gives it the password of `.env`;
 4. starts EiN and the other services on it, as an update does.
@@ -207,7 +207,7 @@ The data folder can be moved on the same machine, such as to a larger disk mount
    EIN_DB_DIR=/srv/ein-data/db
    ```
 
-   Leave `EIN_DB_DIR` as it is if it names a folder outside the data folder, or is empty.
+   Leave `EIN_DB_DIR` as it is if it names a folder outside the data folder, or is empty, and `EIN_VOLATILE_DIR` too: empty, the renditions are in the data folder wherever that is.
 
 4. Make the containers again with the new folder:
 
@@ -219,6 +219,38 @@ The data folder can be moved on the same machine, such as to a larger disk mount
 Check that your files, and with the Archive their pictures and thumbnails, show before you delete the old folder. EiN stores no path of the machine in its database, only paths inside its containers, so nothing else needs changing.
 
 To put the database on a disk of its own, such as an SSD, stop it, copy its folder as in step 2 to an empty folder, and run `./setup.sh --db-dir /srv/ein-db`. An installation whose `EIN_DB_DIR` is empty keeps the database in the volume `ein_db`, in the container engine's storage: `./setup.sh --db-dir ~/ein/data/db` moves it into the data folder, and while the database is still in the volume, `setup.sh` stops and prints the commands that copy it there first.
+
+### Put the renditions on a faster disk
+
+On a machine with a small fast disk and a large slow one, such as an SSD and a pair of spinning disks, keep the originals on the large disk and the renditions on the fast one. Every page of pictures reads many small thumbnails from all over the renditions' folder, which a spinning disk is slow at.
+
+At an install, `--volatile-dir` names the folder, beside `--data` for the large disk and `--db-dir` for the database:
+
+```bash
+# on the machine EiN runs on
+curl -fsSL https://einhq.eu/install.sh | bash -s -- --data /srv/disk/ein --db-dir /srv/ssd/ein-db --volatile-dir /srv/ssd/ein-volatile
+```
+
+An installation that has renditions already moves them:
+
+1. Make a folder on the fast disk that your user owns, outside the data folder and with nothing else in it, such as `/srv/ssd/ein-volatile`. The disk needs room for all the renditions: `du -sh ~/ein/data/files-volatile` says how much they take.
+
+2. Stop EiN, copy them, and give `setup.sh` the folder, which starts EiN again:
+
+   ```bash
+   # on the machine EiN runs on, in ~/ein
+   podman compose stop core
+   cp -a data/files-volatile/. /srv/ssd/ein-volatile/
+   ./setup.sh --volatile-dir /srv/ssd/ein-volatile
+   ```
+
+   While some of them are missing from the new folder, `setup.sh` stops, changes nothing and prints these commands with your folders in them. Like any run of `setup.sh`, this one also updates EiN.
+
+3. Check that EiN shows your pictures' thumbnails, then remove `~/ein/data/files-volatile`.
+
+`setup.sh` keeps the folder in `.env` as `EIN_VOLATILE_DIR`, and a backup holds the renditions from there. To move them back, copy them the same way and run `./setup.sh --volatile-dir ~/ein/data/files-volatile`.
+
+A link from `files-volatile` in the data folder to the other disk does not work: `setup.sh` runs in a container that has only the folders `.env` names.
 
 ## Get your files out without EiN
 
@@ -275,12 +307,12 @@ trash empty --all
 
 Add `--older-than 7` to empty only what was deleted more than seven days ago. Either way it cannot be undone.
 
-| To remove                                                                  | Do this                                                                                                                                                                                                                                                                                                                         |
-| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Files and folders, and the Archive's pictures, albums, people and the like | Delete them in the Web UI, then empty the trash; see [Your profile, favourites and trash](../guide/profile.md#the-trash).                                                                                                                                                                                                       |
-| An account                                                                 | **Delete account…** removes its home folder at once, without the trash, and passes everything it owned elsewhere to another account; see [Accounts and groups](accounts.md#delete-an-account).                                                                                                                                  |
-| A module                                                                   | **Remove** in **Settings → Modules**; see [Modules](modules.md#remove-a-module).                                                                                                                                                                                                                                                |
-| The media service or the language model                                    | `~/ein/setup.sh --no-ems` or `--no-llm` stops it and keeps its data. Then `podman image rm ghcr.io/einhq/ems:0.4.9`, the release `EIN_EMS_VERSION` names in `~/ein/.env`, frees the media service's image of about 30 GB (`localhost/ein-ems` when it was built from your own source), and removing `~/ein/data/llm` the model. |
+| To remove                                                                  | Do this                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Files and folders, and the Archive's pictures, albums, people and the like | Delete them in the Web UI, then empty the trash; see [Your profile, favourites and trash](../guide/profile.md#the-trash).                                                                                                                                                                                                                                                                                                                                      |
+| An account                                                                 | **Delete account…** removes its home folder at once, without the trash, and passes everything it owned elsewhere to another account; see [Accounts and groups](accounts.md#delete-an-account).                                                                                                                                                                                                                                                                 |
+| A module                                                                   | **Remove** in **Settings → Modules**; see [Modules](modules.md#remove-a-module).                                                                                                                                                                                                                                                                                                                                                                               |
+| The media service or the language model                                    | **Remove…** in its menu under **Services beside EiN** ([The supervisor](supervisor.md#the-services-on-settings--modules)), or `~/ein/setup.sh --no-ems` or `--no-llm`, stops it and keeps its data. Then `podman image rm ghcr.io/einhq/ems:0.4.9`, the release `EIN_EMS_VERSION` names in `~/ein/.env`, frees the media service's image of about 30 GB (`localhost/ein-ems` when it was built from your own source), and removing `~/ein/data/llm` the model. |
 
 Deleting an account does not delete what it owned, such as pictures in the Archive: it passes to the account you choose. To remove them, delete them before or after.
 
@@ -295,7 +327,7 @@ There is no uninstall script. Removing EiN and everything in it takes these step
    podman compose down
    ```
 
-   The database stays in `db` in the data folder until step 4. If `EIN_DB_DIR` in `.env` names a folder outside it, remove that folder with `podman unshare rm -rf` and its path (under Docker, `sudo rm -rf`); if it is empty, the database is the volume `ein_db`: `podman volume rm ein_db`. Either deletes the database for good: every name, album, person, account and setting.
+   The database stays in `db` in the data folder until step 4. If `EIN_DB_DIR` in `.env` names a folder outside it, remove that folder with `podman unshare rm -rf` and its path (under Docker, `sudo rm -rf`); if it is empty, the database is the volume `ein_db`: `podman volume rm ein_db`. Either deletes the database for good: every name, album, person, account and setting. If `EIN_VOLATILE_DIR` names a folder, the renditions are there: remove it too.
 
 2. Remove the images:
 

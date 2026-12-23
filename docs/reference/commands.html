@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Commands – EiN documentation</title>
-    <meta name="description" content="Every command an EiN with all its modules has: 528 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.">
+    <meta name="description" content="Every command an EiN with all its modules has: 533 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.">
     <meta name="theme-color" content="#12151c">
     <meta name="color-scheme" content="dark">
     <link rel="canonical" href="https://einhq.eu/docs/reference/commands.html">
     <meta property="og:title" content="Commands – EiN documentation">
-    <meta property="og:description" content="Every command an EiN with all its modules has: 528 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.">
+    <meta property="og:description" content="Every command an EiN with all its modules has: 533 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.">
     <meta property="og:image" content="https://einhq.eu/assets/og.jpg">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="EiN">
@@ -96,7 +96,7 @@
           <h1>Commands</h1>
         </header>
         <article class="prose">
-<!-- Written by tools/reference.ts from `docs commands` on a running EiN: make reference, never by hand. --><p>Every command an EiN with all its modules has: 528 of them. Each module&#39;s page describes its commands in full; this page lists them by what they are for, in a line each.</p>
+<!-- Written by tools/reference.ts from `docs commands` on a running EiN: make reference, never by hand. --><p>Every command an EiN with all its modules has: 533 of them. Each module&#39;s page describes its commands in full; this page lists them by what they are for, in a line each.</p>
 <h2 id="reading-an-entry">Reading an entry<a class="anchor" href="#reading-an-entry" aria-label="Link to this section"></a></h2>
 <p>Each command is shown with how it is typed:</p>
 <div class="code"><pre tabindex="0"><code>share-link [--expires=&lt;string&gt;] [--never] [--session] &lt;subcommand&gt; &lt;target&gt;</code></pre></div>
@@ -108,7 +108,7 @@
 </ul>
 <p>A command of a family, such as <code>mod-install</code> or <code>user-passwd</code>, can be typed as two words where the family has a command of its own: <code>mod install archive</code>. In the shell, <code>&lt;command&gt; --help</code> says the same as these pages, for what is installed there; the documentation page in the Web UI has them too.</p>
 <h2 id="core">Core<a class="anchor" href="#core" aria-label="Link to this section"></a></h2>
-<p><a href="commands-core.html">All 248 in full</a>.</p>
+<p><a href="commands-core.html">All 249 in full</a>.</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -938,11 +938,15 @@
 </tr>
 <tr>
 <td><a href="commands-core.html#supervisor">supervisor</a></td>
-<td>The services beside EiN, which the supervisor installs and updates.</td>
+<td>The services beside EiN, which the supervisor installs, updates and removes.</td>
 </tr>
 <tr>
 <td><a href="commands-core.html#supervisor-install">supervisor-install</a></td>
 <td>Have the supervisor install a service beside EiN: the media service, the language model, the devices sidecar or the address lookup server.</td>
+</tr>
+<tr>
+<td><a href="commands-core.html#supervisor-remove">supervisor-remove</a></td>
+<td>Have the supervisor take a service beside EiN out again: its container goes, its image and its data stay on the machine.</td>
 </tr>
 <tr>
 <td><a href="commands-core.html#supervisor-status">supervisor-status</a></td>
@@ -1111,7 +1115,7 @@
 </tbody></table>
 </div>
 <h2 id="archive">Archive<a class="anchor" href="#archive" aria-label="Link to this section"></a></h2>
-<p><a href="../archive/commands.html">All 154 in full</a>.</p>
+<p><a href="../archive/commands.html">All 155 in full</a>.</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -1294,6 +1298,10 @@
 <tr>
 <td><a href="../archive/commands.html#face-merge">face-merge</a></td>
 <td>Merge two faces of one file that are the same face: keep one box, remove the other, and keep the person a human decided.</td>
+</tr>
+<tr>
+<td><a href="../archive/commands.html#face-rematch">face-rematch</a></td>
+<td>Decide faces without a named person again, and put the ones that match somebody named on them.</td>
 </tr>
 <tr>
 <td><a href="../archive/commands.html#face-remove">face-remove</a></td>
@@ -1773,7 +1781,7 @@
 </tbody></table>
 </div>
 <h2 id="automation">Automation<a class="anchor" href="#automation" aria-label="Link to this section"></a></h2>
-<p><a href="../automation/commands.html">All 10 in full</a>.</p>
+<p><a href="../automation/commands.html">All 11 in full</a>.</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -1821,10 +1829,14 @@
 <td><a href="../automation/commands.html#automations">automations</a></td>
 <td>The automations, whose each is, whether it runs, and what is wrong with those that do not.</td>
 </tr>
+<tr>
+<td><a href="../automation/commands.html#renamed-automation">renamed-automation</a></td>
+<td>Have people&#39;s automations that watch a folder in an account&#39;s or a group&#39;s home watch it under the home&#39;s new name, and say which shell lines and scripts still name the old one, which are for their owner to change. user-rename and group-rename run it; run it yourself when one warned that an automation still has the old name, or for a home renamed before.</td>
+</tr>
 </tbody></table>
 </div>
 <h2 id="dashboards">Dashboards<a class="anchor" href="#dashboards" aria-label="Link to this section"></a></h2>
-<p><a href="../dashboard/commands.html">All 9 in full</a>.</p>
+<p><a href="../dashboard/commands.html">All 10 in full</a>.</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -1867,6 +1879,10 @@
 <tr>
 <td><a href="../dashboard/commands.html#dashboards">dashboards</a></td>
 <td>List the dashboards you can see.</td>
+</tr>
+<tr>
+<td><a href="../dashboard/commands.html#renamed-dashboard">renamed-dashboard</a></td>
+<td>Have the cards on everyone&#39;s dashboards that show something in an account&#39;s or a group&#39;s home, such as a todo list, find it under the home&#39;s new name. user-rename and group-rename run it; run it yourself when one warned that a dashboard still has the old name, or for a home renamed before.</td>
 </tr>
 </tbody></table>
 </div>
@@ -2119,7 +2135,7 @@
 </tbody></table>
 </div>
 <h2 id="media">Media<a class="anchor" href="#media" aria-label="Link to this section"></a></h2>
-<p><a href="../media/commands.html">All 24 in full</a>.</p>
+<p><a href="../media/commands.html">All 25 in full</a>.</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -2141,7 +2157,7 @@
 </tr>
 <tr>
 <td><a href="../media/commands.html#exif-extract">exif-extract</a></td>
-<td>Read a media file&#39;s metadata: the probe&#39;s dump and what it says of the file under metadata/exif, and its mimetype, dimensions, angle, duration, codec and whether it can be decoded on the file. Each module&#39;s hold command runs first, and a file it holds is not read unless forced.</td>
+<td>Read a media file&#39;s metadata: the probe&#39;s dump and what it says of the file under metadata/exif, and its mimetype, dimensions, angle, duration, codec, whether a video is interlaced and whether it can be decoded on the file. Each module&#39;s hold command runs first, and a file it holds is not read unless forced.</td>
 </tr>
 <tr>
 <td><a href="../media/commands.html#file-crop">file-crop</a></td>
@@ -2206,6 +2222,10 @@
 <tr>
 <td><a href="../media/commands.html#regenerate">regenerate</a></td>
 <td>Regenerate web derivatives for media files under a path.</td>
+</tr>
+<tr>
+<td><a href="../media/commands.html#renditions-deinterlace">renditions-deinterlace</a></td>
+<td>Find the interlaced videos, such as digitised tapes, whose poster frames, playable copy or hover clip were made before EiN deinterlaced them, and have those made again.</td>
 </tr>
 <tr>
 <td><a href="../media/commands.html#renditions-scan">renditions-scan</a></td>

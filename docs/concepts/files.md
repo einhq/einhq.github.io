@@ -106,11 +106,11 @@ than your originals. The deployment sets the two places with `FILE_ROOT_PATH` an
 In a standard install, the data folder is `~/ein/data` unless you chose another place at the
 install. EiN sees its folders at fixed paths inside its container:
 
-| Folder in the data folder | Path inside EiN   | What it holds                                                                                             |
-| ------------------------- | ----------------- | --------------------------------------------------------------------------------------------------------- |
-| `files`                   | `/files`          | the `disk` tier: your originals                                                                           |
-| `files-volatile`          | `/files-volatile` | the `volatile` tier: thumbnails and other renditions                                                      |
-| `old`                     | `/old`            | files kept from an older installation, which EiN reads but never writes; empty unless you put files there |
+| Folder in the data folder | Path inside EiN   | What it holds                                                                                               |
+| ------------------------- | ----------------- | ----------------------------------------------------------------------------------------------------------- |
+| `files`                   | `/files`          | the `disk` tier: your originals                                                                             |
+| `files-volatile`          | `/files-volatile` | the `volatile` tier: thumbnails and other renditions; `setup.sh --volatile-dir` puts them in another folder |
+| `old`                     | `/old`            | files kept from an older installation, which EiN reads but never writes; empty unless you put files there   |
 
 The media service, which the Archive needs, mounts none of these folders: it reaches the files of each request through EiN,
 which serves it those files alone, by names of their own, while the request runs. A tool there reads only the part of a file it

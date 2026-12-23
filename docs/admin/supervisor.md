@@ -2,8 +2,8 @@
 
 This page is for the person who runs EiN on their own machine. It covers the supervisor: the small
 container beside EiN that installs the media service, the language model, the Devices module's
-sidecar and the address lookup server when you ask for them in EiN, and keeps every service up to date, so that after the
-install you need no shell on the machine for either.
+sidecar and the address lookup server when you ask for them in EiN, takes them out again, and keeps
+every service up to date, so that after the install you need no shell on the machine for any of it.
 
 ## What it is
 
@@ -15,7 +15,9 @@ the network and runs the code of the modules you install. So EiN asks the superv
 supervisor does only what it knows:
 
 - **install** the media service (`ems`), the language model (`llm`), the sidecar (`devices`), or the
-  address lookup server (`nominatim`) with the map of the region you name;
+  address lookup server (`nominatim`) with the map of the region you name, and give that server
+  another region;
+- **remove** any of those four again, leaving its data on the machine;
 - **update** any of `core`, `db`, `ems`, `llm`, `devices`, `nominatim` and itself (`supervisor`);
 - **report** each one's state, the image it runs and the version of what it offers EiN.
 
@@ -23,7 +25,7 @@ It never takes an image name, a mount or a capability from EiN: what each servic
 given is defined in `~/ein`, as for an install with `setup.sh`. EiN reaches it on the compose
 network with a key of its own, `SUPERVISOR_KEY` in `~/ein/.env`, which `setup.sh` makes.
 
-Each install or update the supervisor runs is `~/ein/setup.sh` with the options you would have given
+Each install, update or removal the supervisor runs is `~/ein/setup.sh` with the options you would have given
 it, in a container of the supervisor's own image, beside the supervisor: a **job**. A job goes on
 while EiN and the supervisor itself are made again, and its output is kept in
 `supervisor/job.log` in the data folder.
@@ -88,11 +90,19 @@ it costs in time and memory. A region Geofabrik has no map of is refused, and so
 the map's file, does not fit in the server's memory limit, 4 GB unless `NOMINATIM_MEMORY` in `~/ein/.env`
 raises it. While the server imports its map, its row says that it does not answer yet
 ([Look addresses up on a server of your own](../archive/places.md#look-addresses-up-on-a-server-of-your-own)).
-Another region is chosen on the machine, with `~/ein/setup.sh --nominatim <region>`.
+
+An installed service of those four has a menu, <kbd>⋮</kbd> beside its state:
+
+- **Change region…**, on the address lookup server, asks for the region it is to have instead. It
+  imports that region's map as at its first start, and address lookups wait until it is done. The old
+  map stays in its folder, so changing back to that region needs no new import.
+- **Remove…** stops the service and takes its container away. The question names the installed modules
+  that need it and what stays on the machine: its image, and its data in the data folder, so that
+  **Install** later finds them there. [Delete things and free space](data.md#delete-things-and-free-space) says how to remove those too.
 
 While a job runs, a notice at the foot of the screen says what it does and its last line; when it
-ends, whether it did, and when it failed **Details** opens the overview, which shows its last lines. Installing a service makes every container
-again, as `setup.sh --ems` does, so EiN is away for a minute or two, and the page comes back with
+ends, whether it did, and when it failed **Details** opens the overview, which shows its last lines. Installing a service, removing one
+and changing the region make every container again, as `setup.sh --ems` does, so EiN is away for a minute or two, and the page comes back with
 it. An update of EiN does the same; an update of another service leaves EiN running.
 
 ## Updates
@@ -125,6 +135,14 @@ and again — is put back on the release it ran before, and the job fails with t
 log lines and `setup.sh: core did not come up on its new image, and runs on the one it ran before`.
 The next night's update tries the newest release again.
 
+One thing an update from EiN cannot do: under podman, the files that make EiN start well when the
+machine boots are written on the machine itself ([Start EiN when the machine boots](install.md#start-ein-when-the-machine-boots)),
+which a job in a container does not reach. When those there may be missing or from an older release,
+**Settings → Modules** says **Run setup.sh once on the machine**, on its **Overview** and on
+**Services beside EiN**, with the reason and the command, and `supervisor status` says it too. Run
+it on the machine as the user who installed EiN. It is an ordinary update, so EiN is away for a
+minute or two, and the notice is gone afterwards.
+
 Modules are not part of this: they are updated on **Settings → Modules**, as [Modules](modules.md#update-a-module)
 describes.
 
@@ -136,7 +154,8 @@ The same, as the administrator:
 # in EiN's terminal, as the administrator
 supervisor status            # each service, the newer release it has, and the job that runs or ran last
 supervisor install ems       # install the media service; llm and devices the same way
-supervisor install nominatim europe/sweden   # the address lookup server, with a region's map
+supervisor install nominatim europe/sweden   # the address lookup server, with a region's map; again with another to change it
+supervisor remove llm        # take a service out again; its data stays
 supervisor update            # update every service that has a newer release now
 supervisor update core db    # update these
 ```
@@ -165,6 +184,7 @@ In an installation without a supervisor, `supervisor status` says so. The
 | **The supervisor does not answer** on **Services beside EiN**                 | On the machine, `podman compose ps supervisor` and `podman compose logs supervisor` in `~/ein`. `~/ein/setup.sh --only supervisor` makes it again.        |
 | `https://download.geofabrik.de has no map of …`                               | The region is written as its page there names it, the continent first: `europe/sweden`, `north-america/us/california`.                                    |
 | `an install or update is running`                                             | One job runs at a time, and a `setup.sh` run on the machine counts as one. Wait for it to end.                                                            |
+| **Run setup.sh once on the machine** on **Settings → Modules**                | Run the command it shows on the machine, as the user who installed EiN: an update from EiN cannot write the files that start it at boot.                  |
 | A job failed                                                                  | Its last lines are on the tab; the whole output is `supervisor/job.log` in the data folder. A failed update has put the service back on the image it ran. |
 
 With Docker, write `docker compose` for `podman compose`.

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('ein-blog-theme') || 'light'; } catch { document.documentElement.dataset.theme = 'light'; }</script>
+    <title>Recipes and Todo: what a small module is – the EiN blog</title>
+    <meta name="description" content="What a small EiN module looks like: Recipes with one node type, a scraper that fills it, and Todo, whose lists are folders and Markdown files.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="canonical" href="https://einhq.eu/blog/small-modules/">
+    <link rel="alternate" type="application/atom+xml" title="The EiN blog" href="https://einhq.eu/blog/feed.xml">
+    <meta property="og:title" content="Recipes and Todo: what a small module is">
+    <meta property="og:description" content="What a small EiN module looks like: Recipes with one node type, a scraper that fills it, and Todo, whose lists are folders and Markdown files.">
+    <meta property="og:image" content="https://einhq.eu/blog/small-modules/card.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Recipes and Todo: what a small module is, on the EiN blog">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="EiN">
+    <meta property="og:url" content="https://einhq.eu/blog/small-modules/">
+    <meta property="article:published_time" content="2026-12-16">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../assets/icon-180.png">
+    <link rel="preload" href="../../assets/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/site.css">
+    <link rel="stylesheet" href="../../assets/docs.css">
+    <link rel="stylesheet" href="../../assets/blog.css">
+    <script type="module" src="../../assets/blog.js"></script>
+    <link rel="stylesheet" href="post.css">
+    <script type="module" src="post.js"></script>
+  </head>
+  <body class="blog">
+    <a class="skip" href="#main">Skip to the content</a>
+
+    <p class="notice">
+      <strong>Work in progress</strong>
+      <span class="notice-long">EiN runs, but nothing is released yet, and what these pages describe may change.</span>
+      <span class="notice-short">Nothing is released yet.</span>
+    </p>
+
+    <header class="bar" data-strip>
+      <div class="bar-hats" aria-hidden="true"></div>
+      <a class="brand" href="../../" aria-label="EiN, the presentation page">
+        <img src="../../assets/favicon.svg" alt="" width="26" height="26">
+        <span>EiN</span>
+      </a>
+      <nav id="chapters" aria-label="Chapters">
+        <a class="ch-core" href="../../#top">Core</a>
+        <a class="ch-assistant" href="../../#assistant">Assistant</a>
+        <a class="ch-archive" href="../../#archive">Archive</a>
+        <a class="ch-screenshots" href="../../#screenshots">Screenshots</a>
+        <a class="ch-start" href="../../#start">Getting started</a>
+        <a class="ch-docs" href="../../docs/">Docs</a>
+        <a class="ch-blog" href="../../blog/" aria-current="true">Blog</a>
+      </nav>
+      <button class="bar-theme" type="button" aria-label="Dark page" hidden><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <a class="bar-source" href="https://github.com/einhq">
+        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" />
+        </svg>
+        <span class="bar-source-label">GitHub</span>
+      </a>
+      <button class="bar-menu" type="button" aria-label="Chapters" aria-controls="chapters" aria-expanded="false" hidden><span></span></button>
+    </header>
+
+    <main id="main" class="blog-main">
+      <header class="blog-head">
+        <div class="blog-band" data-head-hats aria-hidden="true"></div>
+        <p class="crumb"><a href="../">Blog</a></p>
+        <h1>Recipes and Todo: what a small module is</h1>
+        <p class="byline"><span>The EiN team</span><time datetime="2026-12-16">16 December 2026</time><span>9 min read</span></p>
+      </header>
+      <article class="prose">
+<p>Some of EiN&#39;s modules are large: the Archive, with its pipelines and media. Others are <strong>just an application</strong>: a node type or a few files, some commands, and a page or two. This post walks through three of the small ones, <strong>Recipes</strong>, its <strong>recipe scraper</strong> and <strong>Todo</strong>, and ends with <strong>Documents</strong>, which shows where a module stops being small. All of them are built from the parts that <a href="../meet-ein/index.html">the post about the core</a> describes.</p>
+<h2 id="what-a-small-module-brings">What a small module brings<a class="anchor" href="#what-a-small-module-brings" aria-label="Link to this section"></a></h2>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Its data</th>
+<th>Commands</th>
+<th>Routes</th>
+<th>TypeScript</th>
+<th>Depends on</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Recipes</td>
+<td>A node type, <code>recipe</code></td>
+<td>7</td>
+<td>4</td>
+<td>~1,300 lines</td>
+<td>Media</td>
+</tr>
+<tr>
+<td>Recipe scraper</td>
+<td>None of its own</td>
+<td>2</td>
+<td>0</td>
+<td>~700 lines</td>
+<td>Recipes</td>
+</tr>
+<tr>
+<td>Todo</td>
+<td>Folders and Markdown files</td>
+<td>19</td>
+<td>9</td>
+<td>~5,700 lines</td>
+<td>Nothing</td>
+</tr>
+<tr>
+<td>Documents</td>
+<td>Files with attributes, plus YAML files</td>
+<td>19</td>
+<td>2</td>
+<td>~5,000 lines</td>
+<td>Media, EMS</td>
+</tr>
+</tbody></table>
+</div>
+<p>The line counts leave out tests. None of the four runs a service. More than half of Todo is its pages.</p>
+<h2 id="recipes-one-node-type">Recipes: one node type<a class="anchor" href="#recipes-one-node-type" aria-label="Link to this section"></a></h2>
+<p>A module&#39;s manifest, <code>mod.json</code>, says what the module adds to the core&#39;s own machinery. This is the part of the Recipes manifest that shapes the module:</p>
+<div class="code" data-lang="json"><pre tabindex="0"><code><span class="hljs-attr">&quot;roots&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+  <span class="hljs-string">&quot;/archive/recipes&quot;</span>
+<span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+<span class="hljs-attr">&quot;nodeTypes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;recipe&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;label&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Recipe&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;plural&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Recipes&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;category&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;content&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;root&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/archive/recipes&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;searchable&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+<span class="hljs-attr">&quot;ui&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;routes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;/recipes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ui/pages/recipes.tsx&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;/recipes/new&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ui/pages/new-recipe.tsx&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;/recipes/edit&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ui/pages/edit-recipe.tsx&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;/recipes/:name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ui/pages/recipe.tsx&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;open&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;recipe&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/recipes/{name}&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>A recipe is <strong>one node</strong> in <code>/archive/recipes</code>, named after its title. Its attributes hold everything that is written about it: servings, time, categories, ingredients, steps. There is no table and no schema to migrate. The pictures are ordinary files in its <code>pictures/</code> directory, and one of them is its cover. <code>ui.open</code> makes every <code>recipe</code> node a link to its page, wherever EiN shows it.</p>
+<p>The whole interface is also available as <strong>seven commands</strong>:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>recipe-create <span class="hljs-string">&#x27;Wrenfield apple cake&#x27;</span> --serves 8 --categories <span class="hljs-string">&#x27;Baking, Dessert&#x27;</span> \
+  --ingredients $<span class="hljs-string">&#x27;4 apples\n2 dl sugar\n200 g butter&#x27;</span> \
+  --steps $<span class="hljs-string">&#x27;Slice the apples.\nBake for 45 minutes.&#x27;</span>
+recipe-list --category Baking
+recipe-show wrenfield-apple-cake
+recipe-set wrenfield-apple-cake --rating 5
+recipe-categories
+recipe-cover wrenfield-apple-cake
+search-recipe <span class="hljs-string">&#x27;apple cake&#x27;</span></code></pre></div>
+<p>Nobody types the last one. <code>search</code> asks every command on <code>PATH</code> that is named <code>search-…</code>. So the top bar finds recipes by title and description, and the core does not need to know that recipes exist.</p>
+<p>Recipes use the access rules of the tree itself. A new recipe gets the mode <code>0775</code> and belongs to the group <code>users</code>. Everyone who is signed in can read it, and members of <code>users</code> can change it.</p>
+<p>Otherwise, the recipe pictures would be mixed with the family&#39;s photos. So the module marks <code>/archive/recipes</code> as <strong>unlisted</strong>, which keeps the pictures off the Media page and the map. The module also says that the folder only needs <strong>renditions</strong>, which are the thumbnails. No pipeline looks for faces or text in a picture of a cake. The module depends on Media because of the thumbnails.</p>
+<h3 id="ingredients-a-line-as-written-an-amount-as-read">Ingredients: a line as written, an amount as read<a class="anchor" href="#ingredients-a-line-as-written-an-amount-as-read" aria-label="Link to this section"></a></h3>
+<p>An ingredient is stored as <strong>the line you wrote</strong>, plus what EiN can read from that line: a quantity, a unit and a name. <code>2 dl sugar</code> is <code>2</code>, <code>dl</code>, <code>sugar</code>. A line without an amount, such as <code>salt and pepper</code>, keeps only its text. The code that reads a line understands <code>1 1/2</code>, <code>1½</code>, <code>1,5</code> and ranges, and Swedish and English units. It also skips a remark in parentheses or an <code>or …</code> alternative. A line that starts with <code>#</code> names a section.</p>
+<p>A recipe&#39;s page scales the recipe by multiplying the quantities. At the number of servings that the recipe was written for, the page shows each line exactly as it was typed. At any other number, it builds the line from the parts. It also rounds the amount the way a cook reads it:</p>
+<ul>
+<li>from ten, to a whole number</li>
+<li>from one, to one decimal</li>
+<li>below one, to two decimals</li>
+</ul>
+<p>The units are not converted, and you can get half an egg. Try it. This figure runs the module&#39;s own code:</p>
+<figure class="demo" id="scale"><p class="demo-fallback">Written for 8 and shown for 12, <code>4 apples</code> becomes <code>6 apples</code>, <code>200 g butter</code> becomes <code>300 g butter</code>, <code>3 eggs</code> becomes <code>4.5 eggs</code>, and <code>a pinch of salt</code> stays as written.</p></figure><figure class="shot"><a href="recipe@2x.webp"><img src="recipe.webp" srcset="recipe.webp 1x, recipe@2x.webp 2x" alt="The page of the Wrenfield apple cake, scaled from 8 servings to 12: ingredients under Batter and Topping on the left, numbered steps on the right, the first one struck through." width="1200" height="760" loading="lazy" decoding="async"></a><figcaption>Scaled to twelve. Tap a step to strike it through, so that you keep your place. Neither the scaling nor the strike is saved.</figcaption></figure>
+<h2 id="the-scraper-a-second-module-that-writes-the-first-ones-recipes">The scraper: a second module that writes the first one&#39;s recipes<a class="anchor" href="#the-scraper-a-second-module-that-writes-the-first-ones-recipes" aria-label="Link to this section"></a></h2>
+<p>The <strong>recipe scraper</strong> is a module of its own. It has two commands and no pages:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># as a user in the users group</span>
+recipe-import https://www.example.org/recipes/barley-soup
+recipe-crawl koket --<span class="hljs-built_in">limit</span> 20</code></pre></div>
+<p>The scraper&#39;s manifest names Recipes as a dependency, and the scraper imports what Recipes chose to share:</p>
+<div class="code" data-lang="json"><pre tabindex="0"><code><span class="hljs-attr">&quot;dependencies&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;recipes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;^0.7.0&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<div class="code" data-lang="json"><pre tabindex="0"><code><span class="hljs-attr">&quot;exports&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;./api&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;./lib/api.ts&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;./store&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;./lib/store.ts&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;./ingredients&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;./lib/ingredients.ts&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The first excerpt is from the scraper&#39;s <code>mod.json</code>, and the second is from Recipes. A module can import <strong>only what is exported by a module that it depends on</strong>. So the scraper creates recipes with the same function as <code>recipe-create</code>, and it reads ingredient lines with the same code as the page.</p>
+<ul>
+<li><strong>Any page with a <a href="https://schema.org/Recipe">schema.org Recipe</a></strong> in its JSON-LD can be imported. Two Swedish sites, ICA and Köket, give more than the JSON-LD says, such as the sections of the ingredient list, and the scraper reads that too. For a flat list from another site, the scraper guesses the sections. It takes a short line with no amount, followed by a line with an amount, as the start of a section.</li>
+<li>If a recipe already has the address of a page, the page is <strong>not fetched again</strong>.</li>
+<li><code>recipe-crawl</code> imports from ICA&#39;s or Köket&#39;s own list of recipes, 20 at a time unless told otherwise. If you run it again, it continues where it stopped.</li>
+<li>The scraper sends requests to a site <strong>at most once a second</strong>. When a site answers that it is busy, the scraper waits and then tries again.</li>
+<li>The scraper <strong>refuses</strong> an address on the local network. Otherwise, a member could make EiN fetch from EiN&#39;s own services or from a device in the house. The administrator can allow local addresses with <code>CFG_RECIPE_IMPORT_PRIVATE</code>.</li>
+</ul>
+<h2 id="todo-no-node-type-at-all">Todo: no node type at all<a class="anchor" href="#todo-no-node-type-at-all" aria-label="Link to this section"></a></h2>
+<p>Todo adds <strong>no node type, no root and no index</strong>. A list is a folder, and an item is a Markdown file in it:</p>
+<div class="code" data-lang="markdown"><pre tabindex="0"><code>---
+due: 2026-12-24
+assignee: david
+---
+
+# Leeks and carrots</code></pre></div>
+<p>The first heading is the title, the text after it is the description, and the front matter holds the rest. So you can edit an item with any editor, over SFTP, or on the Todo page. <code>ls</code> on a list shows the items that are not started. A list is a <strong>board</strong>:</p>
+<ul>
+<li>The list&#39;s own folder is the <strong>Todo</strong> column.</li>
+<li>Every folder in it is a column, so <code>mkdir</code> makes a new column.</li>
+<li><code>done/</code> is the <strong>Done</strong> column. Moving an item there also writes <code>done:</code> and <code>done-by:</code> into its front matter.</li>
+</ul>
+<p>To change an item, a command rewrites its file. The commands therefore change the items of a list <strong>one at a time</strong>. So nothing is lost when two people add or move items at the same moment.</p>
+<figure class="shot"><a href="board@2x.webp"><img src="board.webp" srcset="board.webp 1x, board@2x.webp 2x" alt="The Shopping list as a board: four items in Todo, one of them due on 24 December and given to David, two in the column In the basket, and Milk in Done." width="1200" height="760" loading="lazy" decoding="async"></a><figcaption>A shared list. The column In the basket is a folder.</figcaption></figure>
+<p>A list can also do more, for a project with several parts. It can number its items and sort them into kinds. Items can also be placed under other items, and they can hold comments. You turn on numbers and kinds for each list separately, in the folder&#39;s attributes, so a shopping list stays a plain folder.</p>
+<h3 id="how-a-group-makes-a-list-shared">How a group makes a list shared<a class="anchor" href="#how-a-group-makes-a-list-shared" aria-label="Link to this section"></a></h3>
+<p>A list is in one of two places:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>todo-list-create <span class="hljs-string">&#x27;Before the trip&#x27;</span>          <span class="hljs-comment"># ~/todos, your own</span>
+todo-list-create Shopping --group <span class="hljs-built_in">users</span>     <span class="hljs-comment"># /groups/users/todos, everyone&#x27;s</span></code></pre></div>
+<p>Todo has <strong>no sharing settings</strong> and checks no membership when it reads a list. The difference between your own list and a shared one is where the folder is. <code>~/todos</code> is made with mode <code>0700</code>. A group&#39;s shared home, <code>/groups/users</code>, belongs to the group and has mode <code>0770</code>. In EiN, every new node also gets the <strong>group of its parent</strong>. By default, its mode comes from the parent&#39;s mode:</p>
+<div class="code" data-lang="ts"><pre tabindex="0"><code><span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> modeUnder = (<span class="hljs-attr">parentMode</span>: <span class="hljs-built_in">number</span>): <span class="hljs-function"><span class="hljs-params">number</span> =&gt;</span> <span class="hljs-number">0o750</span> | (parentMode &amp; <span class="hljs-number">0o025</span>);</code></pre></div>
+<p>This works like a setgid directory in Linux, but it applies everywhere. A new folder inside a folder with mode <code>0770</code> also gets <code>0770</code>. So the <code>todos/</code> folder, the list and each item David adds all belong to <code>users</code>, and Helen can change them:</p>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Group</th>
+<th>Mode</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/groups/users</code></td>
+<td><code>users</code></td>
+<td><code>0770</code></td>
+</tr>
+<tr>
+<td><code>/groups/users/todos</code></td>
+<td><code>users</code></td>
+<td><code>0770</code></td>
+</tr>
+<tr>
+<td><code>/groups/users/todos/Shopping</code></td>
+<td><code>users</code></td>
+<td><code>0770</code></td>
+</tr>
+<tr>
+<td>An item in it, whoever added it</td>
+<td><code>users</code></td>
+<td><code>0770</code></td>
+</tr>
+<tr>
+<td><code>/home/helen/todos</code>, for contrast</td>
+<td><code>helen</code></td>
+<td><code>0700</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>When David runs <code>ls /home/helen/todos</code>, the answer is <em>Access denied</em>, and search never shows him what is in that folder. To share a list with another group, you give that group a shared home. The module adds only one rule of its own: an item can only be <strong>given to</strong> a member of the list&#39;s group.</p>
+<h3 id="where-else-the-list-shows">Where else the list shows<a class="anchor" href="#where-else-the-list-shows" aria-label="Link to this section"></a></h3>
+<p>Todo also appears outside its own page, although no other part of EiN names it. Home runs every <code>events-…</code> command to list the items that are falling due, and <code>events-todo</code> is one of those commands. The <a href="../../docs/dashboard/index.html">Dashboards</a> module finds a <strong>Todo list</strong> card in Todo&#39;s <code>etc/dashboard.d/cards.json</code>. The <a href="../../docs/assistant/index.html">Assistant</a> finds the commands that it may run in <code>etc/assistant.d/tools</code>, and it asks before any of those commands changes something.</p>
+<h2 id="writing-one-like-it">Writing one like it<a class="anchor" href="#writing-one-like-it" aria-label="Link to this section"></a></h2>
+<p>This is the whole Recipes module:</p>
+<div class="code"><pre tabindex="0"><code>module-recipes/
+├── mod.json
+├── bin/          recipe-create, recipe-list, recipe-show, …
+├── lib/          the store, the ingredient reader, the types
+├── ui/
+│   ├── nav.json  the sidebar entry and the Create menu
+│   └── pages/    the list, one recipe, new and edit
+└── test/</code></pre></div>
+<p>A command is a TypeScript file whose default export carries a <code>spec</code>: its arguments, its examples and whether it reads or writes. That one object gives the command its <code>--help</code>, its completion and an entry in the reference. It also tells the Assistant whether to ask before it runs the command.</p>
+<p>A page gets its data by <strong>running a command</strong>. This is the edit page, without the code for its empty states:</p>
+<div class="code" data-lang="tsx"><pre tabindex="0"><code>const [params] = useSearchParams();
+const path = params.get('path') ?? '';
+const recipe = useCommand&lt;Recipe&gt;(`recipe-show ${shq(path)}`);
+if (recipe.loading &amp;&amp; !recipe.data) return &lt;PageLoader /&gt;;
+return &lt;RecipeForm recipe={recipe.data} /&gt;;</code></pre></div>
+<p>Saving the form runs <code>recipe-set</code>. You do not write an API in addition to the commands. The commands run as the person who reads the page, so the page does not need access checks of its own. <code>ui/nav.json</code> adds the ways to reach the module: a sidebar entry, and a row in the <strong>Create</strong> menu that opens <code>/recipes/new</code> in a dialog. <a href="../../docs/develop/modules.html">Writing a module</a> builds a smaller recipes module from an empty folder. EiN bundles the pages itself, so there is no build step.</p>
+<h2 id="documents-where-small-stops">Documents: where small stops<a class="anchor" href="#documents-where-small-stops" aria-label="Link to this section"></a></h2>
+<p>The <strong>Documents</strong> module files a household&#39;s paperwork by sender, kind and date. Its data is still simple. A document is an ordinary file under <code>/archive/documents</code>, and its attributes hold what is known about it. Each correspondent and document type is a small YAML file.</p>
+<p>Documents is more than an application because it <strong>acts on its own</strong>. It has four <a href="../meet-ein/index.html">pipelines</a>:</p>
+<ul>
+<li>When you drop photos of pages in the inbox, they become a document, with the pages flattened and evenly lit.</li>
+<li>A batch scan is split into separate letters at the separator sheets.</li>
+<li>The text of a new document is used to suggest its correspondent, type and date.</li>
+<li>A scanned document gets a searchable PDF.</li>
+</ul>
+<p>The pipelines need Media and the media service, so the module needs a container that runs next to EiN. The commands and the page are only a small part of the module.</p>
+<h2 id="read-more">Read more<a class="anchor" href="#read-more" aria-label="Link to this section"></a></h2>
+<p>The documentation covers <a href="../../docs/recipes/index.html">Recipes</a>, <a href="../../docs/todo/index.html">Todo</a> and <a href="../../docs/documents/index.html">Documents</a> from the user&#39;s side. <code>mod install recipe-scraper</code> installs the scraper and the modules that it depends on, and <code>mod install todo</code> installs the lists. The source of <a href="https://github.com/einhq/module-recipes">Recipes</a>, <a href="https://github.com/einhq/module-recipe-scraper">the scraper</a>, <a href="https://github.com/einhq/module-todo">Todo</a> and <a href="https://github.com/einhq/module-documents">Documents</a> is on GitHub, and it is short enough to read.</p>
+
+      </article>
+      <footer class="docs-foot">
+        <nav class="pager" aria-label="Newer and older post"><a class="prev" href="../ssh-and-sftp/" rel="prev"><span>Older</span>SSH and SFTP: the server, the mounts and the ssh2-ts library</a><a class="next" href="../devices/" rel="next"><span>Newer</span>Devices: drivers, device nodes and the sidecar</a></nav>
+        <p class="page-source"><a href="../">Every post</a> · <a href="https://github.com/einhq/einhq.github.io/blob/main/blog/small-modules/index.md">This post's source</a> · <a href="../feed.xml">Feed</a></p>
+      </footer>
+    </main>
+  </body>
+</html>

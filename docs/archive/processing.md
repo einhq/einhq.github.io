@@ -59,7 +59,7 @@ transcripts, are listed on [its page](../media/index.md#its-pipelines).
 | `media-camera`           | `media.metadata.interpreted`, with a camera in it                    | Links a file to the camera or phone that took it                                                                    | run by the engine                     |
 | `media-camera-cover`     | `media.renditions.made`, for a video                                 | Offers a video's poster frame to the camera that took it, once its renditions are made                              | run by the engine                     |
 | `media-damage`           | `media.metadata.interpreted`, for a scan, and `media.damage.missing` | How faded, dusty, scratched, blurred and shaken a scan is                                                           | `damage`                              |
-| `media-geocode`          | `media.position.available`                                           | Looks up the address of a file's GPS position                                                                       | `geocode`                             |
+| `media-geocode`          | `media.position.available`                                           | Looks up the address of a file's GPS position                                                                       | `geocode-own`, `geocode`              |
 | `media-weather`          | `location.point.changed`, `media.weather.owed`                       | Looks up the weather a photo was taken in, at its GPS position and its date                                         | run by the engine                     |
 | `media-album`            | `media.album.members-changed`                                        | An album's stacks, time span, missing cover and profile, when its members change                                    | run by the engine                     |
 | `media-duplicates`       | `media.duplicates.stale`                                             | Decides the duplicate findings of a staged file again, or once its fingerprints are in                              | `dedupe`                              |
@@ -116,10 +116,13 @@ and `restore`,
 and `models-second` the same kinds in the reverse order. How much of it runs at once is set there,
 in [How much runs at once](../media/index.md#how-much-runs-at-once).
 
-The Archive's own `geocoder` takes `geocode` and `track-places`, four at a time. They wait for an answer
-from the internet rather than work on this machine, and OpenStreetMap's public address service is asked
-at its own slow pace ([Where the maps and addresses come from](places.md#where-the-maps-and-addresses-come-from)),
-so they hold up none of the other work.
+The Archive's own `geocoder` takes `geocode-own`, four at a time, and beside it `geocode` and
+`track-places`, four at a time. They wait for an answer from an address server rather than work on this
+machine, and OpenStreetMap's public one is asked at its own slow pace
+([Where the maps and addresses come from](places.md#where-the-maps-and-addresses-come-from)), so they
+hold up none of the other work. `geocode-own` asks [a server of your own](places.md#look-addresses-up-on-a-server-of-your-own),
+when you have one, and never the public one. Only a picture it has no address for goes on to `geocode`,
+so pictures that wait for the public server do not hold up those yours can answer.
 
 ## Run work again on purpose
 

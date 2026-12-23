@@ -205,7 +205,8 @@ The installer adds it with `--ems`, at the first install or any time after:
 an NVIDIA card with its CDI spec at the first install (`EIN_GPU=1`), the media service gets the card;
 [The graphics card](gpu.md) explains how.
 
-To leave the media service out again, run `./setup.sh --no-ems`. Its container stops and is
+To leave the media service out again, run `./setup.sh --no-ems`, or with the
+[supervisor](../admin/supervisor.md#the-services-on-settings--modules) choose **Remove…** in its menu in EiN. Its container stops and is
 removed; your files and everything already made from them stay.
 
 ## How EiN reaches it

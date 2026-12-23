@@ -27,7 +27,7 @@ machinery core already has. Nothing in the manifest is code.
 | `ui/index.html`           | Links a built `ui/` as a site of its own, `/var/www/<name>`                                                                                                                                                                                           |
 | `etc/config`              | Links it as `/etc/config.d/<name>`: the module's own choice of settings                                                                                                                                                                               |
 | `etc/<x>.d/`              | Links it as `/etc/<x>.d/<name>`, for the module that reads that folder; `mod install` restarts the services that read it when it changes ([`dropIns`](manifest.md#dropins))                                                                           |
-| `etc/` (anything else)    | Copies it into `/etc` when it is not there yet; never overwrites                                                                                                                                                                                      |
+| `etc/` (anything else)    | Copies it into `/etc`, and updates a file there that nobody has changed ([`etcVersions`](manifest.md#etcversions))                                                                                                                                    |
 | `lib/`, `types/`, `test/` | Nothing; ordinary source, reached through the manifest's `imports` and `exports`                                                                                                                                                                      |
 | `setup.sh`                | Runs it, as the administrator, at the end of each setup: as the module is installed, updated and at every start of EiN; for what the module fetches once, which the script fetches only when it is not there. Its failure is said, not a failed setup |
 | `uninstall.sh`            | Runs it when the module is removed                                                                                                                                                                                                                    |
@@ -197,17 +197,17 @@ are bash scripts.
 
 Module code imports from core only `@ein/client`, the module API. What a command uses most:
 
-| Member                                           | What it is                                                                                                    |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
-| `cmd.args`                                       | The words after the command's name; read flags from them with `parseArgs`                                     |
-| `cmd.json`                                       | True when the caller wants JSON, as the Web UI and `JSON_OUTPUT=1` do                                         |
-| `cmd.writeLn`, `cmd.writeJSON`, `cmd.writeError` | Write a line, a JSON answer, or a line on stderr                                                              |
-| `cmd.stdin`                                      | Standard input: `for await (const line of cmd.stdin.lines())`, or all of it with `cmd.stdin.text()`           |
-| `cmd.execute(script, { stdin })`                 | Run a shell line and get its `code`, `stdout` and `stderr`; quote paths with `shq`, and pass text as `stdin`  |
-| `cmd.progress(fraction)`                         | Say how much of the work is done, 0 to 1; a pipeline step shows it under Ongoing, and it keeps it off quiet   |
-| `cmd.sys.vfs`                                    | The tree, read and written with `cmd.access`, the caller's access: nodes, their content, queries and searches |
-| `cmd.env`, `cmd.cwd`                             | The caller's environment, settings included, and working folder                                               |
-| `cmd.interrupted`, `cmd.onInterrupt`             | Whether the person pressed <kbd>Ctrl</kbd>+<kbd>C</kbd>, and a handler for it                                 |
+| Member                                           | What it is                                                                                                      |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| `cmd.args`                                       | The words after the command's name; read flags from them with `parseArgs`, which refuses one you do not declare |
+| `cmd.json`                                       | True when the caller wants JSON, as the Web UI and `JSON_OUTPUT=1` do                                           |
+| `cmd.writeLn`, `cmd.writeJSON`, `cmd.writeError` | Write a line, a JSON answer, or a line on stderr                                                                |
+| `cmd.stdin`                                      | Standard input: `for await (const line of cmd.stdin.lines())`, or all of it with `cmd.stdin.text()`             |
+| `cmd.execute(script, { stdin })`                 | Run a shell line and get its `code`, `stdout` and `stderr`; quote paths with `shq`, and pass text as `stdin`    |
+| `cmd.progress(fraction)`                         | Say how much of the work is done, 0 to 1; a pipeline step shows it under Ongoing, and it keeps it off quiet     |
+| `cmd.sys.vfs`                                    | The tree, read and written with `cmd.access`, the caller's access: nodes, their content, queries and searches   |
+| `cmd.env`, `cmd.cwd`                             | The caller's environment, settings included, and working folder                                                 |
+| `cmd.interrupted`, `cmd.onInterrupt`             | Whether the person pressed <kbd>Ctrl</kbd>+<kbd>C</kbd>, and a handler for it                                   |
 
 To change a file by what it says, such as one entry of a list, use `cmd.sys.vfs.rewrite`:
 
@@ -812,12 +812,14 @@ These prefixes are reserved: a command so named is asked, so do not use them for
 For the home page, each entry carries a `title`, the `route` of your own page that draws it, and the
 `path` of the node it is about.
 
-A module that keeps usernames, group names or paths under `/groups/<group>` in its files needs a
+A module that keeps usernames, group names or paths under `/home/<user>` or `/groups/<group>` in its files needs a
 `renamed-<x>`, which writes the new name in them; what it keeps by uid or gid needs nothing, since
 those stay. It runs as the administrator, once the account or group, its home and the settings have
 the new name; for an account whose personal group is renamed along, first with `group` and then with
 `user`. The rename is made by then, so when the command exits with anything but 0 the administrator
-gets a warning with the line that runs it again: running it twice must be safe.
+gets a warning with the line that runs it again: running it twice must be safe. What it writes on stderr
+when it succeeds reaches the administrator too, in the terminal and in Settings: say there, a line for
+each, what still has the old name and is for a person to change.
 
 Other jobs only one command may do are chosen by a setting the module sets in its `etc/config`:
 `CFG_SEARCH_PARSER` reads the words typed in the search box, `CFG_COMMAND_FINDER` finds commands

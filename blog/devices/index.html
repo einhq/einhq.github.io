@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('ein-blog-theme') || 'light'; } catch { document.documentElement.dataset.theme = 'light'; }</script>
+    <title>Devices: drivers, device nodes and the sidecar – the EiN blog</title>
+    <meta name="description" content="How EiN talks to sensors, plugs, screens and cameras: a device is a node, a driver turns its language into readings, and a sidecar runs the broker.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="canonical" href="https://einhq.eu/blog/devices/">
+    <link rel="alternate" type="application/atom+xml" title="The EiN blog" href="https://einhq.eu/blog/feed.xml">
+    <meta property="og:title" content="Devices: drivers, device nodes and the sidecar">
+    <meta property="og:description" content="How EiN talks to sensors, plugs, screens and cameras: a device is a node, a driver turns its language into readings, and a sidecar runs the broker.">
+    <meta property="og:image" content="https://einhq.eu/blog/devices/card.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Devices: drivers, device nodes and the sidecar, on the EiN blog">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="EiN">
+    <meta property="og:url" content="https://einhq.eu/blog/devices/">
+    <meta property="article:published_time" content="2026-12-18">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../assets/icon-180.png">
+    <link rel="preload" href="../../assets/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/site.css">
+    <link rel="stylesheet" href="../../assets/docs.css">
+    <link rel="stylesheet" href="../../assets/blog.css">
+    <script type="module" src="../../assets/blog.js"></script>
+    <link rel="stylesheet" href="post.css">
+    <script type="module" src="post.js"></script>
+  </head>
+  <body class="blog">
+    <a class="skip" href="#main">Skip to the content</a>
+
+    <p class="notice">
+      <strong>Work in progress</strong>
+      <span class="notice-long">EiN runs, but nothing is released yet, and what these pages describe may change.</span>
+      <span class="notice-short">Nothing is released yet.</span>
+    </p>
+
+    <header class="bar" data-strip>
+      <div class="bar-hats" aria-hidden="true"></div>
+      <a class="brand" href="../../" aria-label="EiN, the presentation page">
+        <img src="../../assets/favicon.svg" alt="" width="26" height="26">
+        <span>EiN</span>
+      </a>
+      <nav id="chapters" aria-label="Chapters">
+        <a class="ch-core" href="../../#top">Core</a>
+        <a class="ch-assistant" href="../../#assistant">Assistant</a>
+        <a class="ch-archive" href="../../#archive">Archive</a>
+        <a class="ch-screenshots" href="../../#screenshots">Screenshots</a>
+        <a class="ch-start" href="../../#start">Getting started</a>
+        <a class="ch-docs" href="../../docs/">Docs</a>
+        <a class="ch-blog" href="../../blog/" aria-current="true">Blog</a>
+      </nav>
+      <button class="bar-theme" type="button" aria-label="Dark page" hidden><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <a class="bar-source" href="https://github.com/einhq">
+        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" />
+        </svg>
+        <span class="bar-source-label">GitHub</span>
+      </a>
+      <button class="bar-menu" type="button" aria-label="Chapters" aria-controls="chapters" aria-expanded="false" hidden><span></span></button>
+    </header>
+
+    <main id="main" class="blog-main">
+      <header class="blog-head">
+        <div class="blog-band" data-head-hats aria-hidden="true"></div>
+        <p class="crumb"><a href="../">Blog</a></p>
+        <h1>Devices: drivers, device nodes and the sidecar</h1>
+        <p class="byline"><span>The EiN team</span><time datetime="2026-12-18">18 December 2026</time><span>10 min read</span></p>
+      </header>
+      <article class="prose">
+<p>EiN is also a household&#39;s hub for sensors, plugs, lights, speakers, screens and cameras. Core keeps each of them as <strong>nodes under <code>/dev</code></strong>, and the <a href="../../docs/devices/index.html">Devices</a> module teaches EiN to talk to them. This post starts with the nodes. Then it covers the <strong>drivers</strong> that fill them, the <strong>sidecar</strong> container beside EiN, the history that is kept, and camera video. It is the first post on devices, and builds on <a href="../meet-ein/index.html">the post about the core</a>: nodes, types, registries and the shell.</p>
+<h2 id="a-device-is-a-folder">A device is a folder<a class="anchor" href="#a-device-is-a-folder" aria-label="Link to this section"></a></h2>
+<p>A device is something outside EiN that reports, or can be told what to do. It is a node of the type <code>device</code>, directly under <code>/dev</code>, and the nodes in it are its <strong>endpoints</strong>:</p>
+<div class="code"><pre tabindex="0"><code>/dev/
+├── greenhouse/             found by the ha-discovery driver
+│   ├── temperature         a log of readings, in °C
+│   ├── humidity            a log of readings, in %
+│   └── fan                 a control: on or off
+└── kettle-plug/            found by the shelly driver
+    ├── switch-0            a control: the relay
+    ├── switch-0-power      a log of readings, in W
+    └── switch-0-energy     a log of readings, in Wh</code></pre></div>
+<p>The device node holds no values. Its attributes say what it is: a label, a class such as <code>plug</code> or <code>sensor</code>, the driver, and whether it is online. The endpoints hold the values. There are four types of endpoint:</p>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What it is</th>
+<th>Reading it gives</th>
+<th>Writing it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>log</code></td>
+<td>A series of values or events</td>
+<td>Each value with its time</td>
+<td>Appends an entry</td>
+</tr>
+<tr>
+<td><code>track</code></td>
+<td>A series of positions</td>
+<td>Each position with its time</td>
+<td>Appends a fix</td>
+</tr>
+<tr>
+<td><code>control</code></td>
+<td>Something that can be set</td>
+<td>The states the device reported</td>
+<td>Checked, then sent to the device</td>
+</tr>
+<tr>
+<td><code>stream</code></td>
+<td>Live bytes: a camera&#39;s video</td>
+<td>The bytes as they arrive</td>
+<td>Only its driver writes, and nothing is kept</td>
+</tr>
+</tbody></table>
+</div>
+<p>Each endpoint is an ordinary node, with an owner, a group, mode bits and attributes. Its attributes give its <code>unit</code>, what it measures (<code>deviceClass</code>), and how long its entries are kept (<code>retention</code>).</p>
+<figure class="shot"><a href="devices@2x.webp"><img src="devices.webp" srcset="devices.webp 1x, devices@2x.webp 2x" alt="The Devices page with two cards, greenhouse and kettle-plug, each with its main reading, its class and its number of endpoints." width="1200" height="750" loading="lazy" decoding="async"></a><figcaption>Two stand-in devices, announced on the broker.</figcaption></figure>
+<h2 id="controls-writing-is-asking">Controls: writing is asking<a class="anchor" href="#controls-writing-is-asking" aria-label="Link to this section"></a></h2>
+<p>In Unix, writing to a file stores what you wrote. A <code>control</code> works differently. <strong>A write is not stored.</strong> It is a request, and the VFS passes it to the device&#39;s driver. <code>cat</code> gives back what <strong>the device then reports</strong>.</p>
+<p>A control&#39;s <strong>schema</strong> says which values it takes:</p>
+<div class="code" data-lang="ts"><pre tabindex="0"><code><span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">ControlSchema</span> =
+  | { <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;bool&#x27;</span> }
+  | { <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;number&#x27;</span>; <span class="hljs-attr">min</span>?: <span class="hljs-built_in">number</span>; <span class="hljs-attr">max</span>?: <span class="hljs-built_in">number</span>; <span class="hljs-attr">step</span>?: <span class="hljs-built_in">number</span> }
+  | { <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;enum&#x27;</span>; <span class="hljs-attr">options</span>: <span class="hljs-built_in">string</span>[] }
+  | { <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;text&#x27;</span>; <span class="hljs-attr">lines</span>?: <span class="hljs-literal">true</span> }
+  | { <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;color&#x27;</span> }
+  | { <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;momentary&#x27;</span> };</code></pre></div>
+<p>A value that the schema does not accept never leaves EiN:</p>
+<div class="code"><pre tabindex="0"><code>$ echo 7 &gt; /dev/greenhouse/fan
+Error: greenhouse/fan takes on, off or toggle, not '7'</code></pre></div>
+<p>When the schema accepts a value, EiN notes it on the node as <code>requested</code>, with who asked and when. The page shows the switch as waiting until the device answers. If the driver refuses the value, the earlier <code>requested</code> is put back. The write fails if the driver has not taken the value within 45 seconds.</p>
+<p><strong>Nothing is queued for later.</strong> While the broker is away, a write is refused. A lamp that switches on an hour after you asked would be a surprise.</p>
+<h2 id="drivers">Drivers<a class="anchor" href="#drivers" aria-label="Link to this section"></a></h2>
+<p>A <strong>driver</strong> translates between a device&#39;s own language and endpoints. Core has drivers for phones, for webhooks and for the machine that EiN runs on. A module brings more:</p>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Driver</th>
+<th>What it drives</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ha-discovery</code></td>
+<td>Anything that announces itself over MQTT the way Home Assistant reads it: ESPHome, Zigbee2MQTT and others</td>
+</tr>
+<tr>
+<td><code>shelly</code>, <code>shelly-gen1</code></td>
+<td>Shelly relays, lights and covers over MQTT</td>
+</tr>
+<tr>
+<td><code>ipp</code>, <code>snmp</code>, <code>network</code></td>
+<td>A printer&#39;s state and ink, a NAS or router&#39;s load and volumes, anything that answers</td>
+</tr>
+<tr>
+<td><code>cast</code>, <code>dlna</code>, <code>browser</code></td>
+<td>Speakers and screens: what to play on them, volume, pause</td>
+</tr>
+<tr>
+<td><code>http</code></td>
+<td>A web API that answers with JSON: the weather, the price of electricity</td>
+</tr>
+<tr>
+<td><code>rtsp</code>, <code>onvif</code></td>
+<td>Cameras: their video, pictures, events and turning</td>
+</tr>
+</tbody></table>
+</div>
+<p>Zigbee devices reach EiN through a bridge such as Zigbee2MQTT. This works as far as the bridge&#39;s announcements match what ESPHome sends. The <code>ipp</code>, <code>snmp</code>, <code>cast</code> and similar drivers need no broker. They <strong>ask the device</strong> on a schedule.</p>
+<p>A <strong>service</strong> of the driver&#39;s module registers the driver, in EiN&#39;s own process. The driver lives as long as the service runs:</p>
+<div class="code" data-lang="ts"><pre tabindex="0"><code><span class="hljs-keyword">const</span> unregister = devices.<span class="hljs-title function_">registerDriver</span>(<span class="hljs-string">&#x27;weather-json&#x27;</span>, <span class="hljs-title function_">weatherDriver</span>(cmd, devices));</code></pre></div>
+<p>The driver itself is an object. Every hook except the description is optional:</p>
+<div class="code" data-lang="ts"><pre tabindex="0"><code><span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">Driver</span> = {
+  <span class="hljs-attr">description</span>: <span class="hljs-built_in">string</span>;
+  <span class="hljs-attr">module</span>?: <span class="hljs-built_in">string</span>;
+  <span class="hljs-attr">config</span>?: <span class="hljs-title class_">DriverConfigField</span>[];
+  input?(<span class="hljs-attr">raw</span>: <span class="hljs-title class_">DriverInput</span>): <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-title class_">DriverAnswer</span> | <span class="hljs-built_in">void</span>&gt;;
+  write?(<span class="hljs-attr">command</span>: <span class="hljs-title class_">DriverWrite</span>): <span class="hljs-title class_">Promise</span>&lt;{ <span class="hljs-attr">message</span>?: <span class="hljs-built_in">string</span> } | <span class="hljs-built_in">void</span>&gt;;
+  forget?(<span class="hljs-attr">device</span>: <span class="hljs-built_in">string</span>): <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-built_in">void</span>&gt;;
+  setup?(<span class="hljs-attr">device</span>: <span class="hljs-built_in">string</span>): <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-built_in">void</span>&gt;;
+};</code></pre></div>
+<p><code>write</code> receives a control&#39;s value, which has already been checked. <code>input</code> receives raw bytes that are written to the device itself. A webhook posts its data this way. When a person makes a device, <code>setup</code> gives it its first endpoints.</p>
+<p>In the other direction, the driver calls core. <code>ensureDevice</code> and <code>ensureEndpoint</code> make nodes when they are missing. <code>append</code> adds a reading. So a driver for a device that posts JSON is mostly a loop over the fields:</p>
+<div class="code" data-lang="ts"><pre tabindex="0"><code><span class="hljs-keyword">const</span> value = body[name];
+<span class="hljs-keyword">if</span> (<span class="hljs-keyword">typeof</span> value === <span class="hljs-string">&#x27;number&#x27;</span> &amp;&amp; <span class="hljs-keyword">await</span> devices.<span class="hljs-title function_">append</span>(cmd.<span class="hljs-property">access</span>, raw.<span class="hljs-property">device</span>, name, value)) taken++;</code></pre></div>
+<p><a href="../../docs/develop/drivers.html">Writing a driver</a> explains that driver step by step, from the service to the tests.</p>
+<h2 id="from-an-mqtt-message-to-a-node">From an MQTT message to a node<a class="anchor" href="#from-an-mqtt-message-to-a-node" aria-label="Link to this section"></a></h2>
+<p>Most home devices speak <strong>MQTT</strong>: they publish to a broker, and subscribe to the topics that they should hear. The <code>devices-bridge</code> service holds one connection to it. It hands each message to the drivers, and each driver reads only its own topics.</p>
+<p>The <code>ha-discovery</code> driver listens for <strong>announcements</strong>. A device publishes a retained message under <code>homeassistant/</code>. The message names the device&#39;s entities, their units, and the topics that their states and commands use. EiN makes the device and its endpoints from this message. Nothing is entered by hand. You only need to point an ESPHome board at the broker:</p>
+<div class="code" data-lang="yaml"><pre tabindex="0"><code><span class="hljs-attr">mqtt:</span>
+  <span class="hljs-attr">broker:</span> <span class="hljs-number">192.0</span><span class="hljs-number">.2</span><span class="hljs-number">.10</span> <span class="hljs-comment"># the machine EiN runs on</span>
+  <span class="hljs-attr">username:</span> <span class="hljs-string">device</span>
+  <span class="hljs-attr">password:</span> <span class="hljs-type">!secret</span> <span class="hljs-string">mqtt_password</span></code></pre></div>
+<p>A Shelly sends no announcement of that kind. Its driver reads <code>&lt;prefix&gt;/status/switch:0</code> and the other status topics, asks the device what it is, and sends commands as JSON-RPC on <code>&lt;prefix&gt;/rpc</code>.</p>
+<p>Follow one temperature reading. Step through it, or choose a part:</p>
+<figure class="demo" id="reading"><p class="demo-fallback">A sensor publishes 21.4 to its state topic. The broker passes it to the devices-bridge service, where the ha-discovery driver reads it. Core appends it to the log <code>/dev/greenhouse/temperature</code>, and <code>tail -f</code> and the device's page read it there. Core also publishes it on <code>dev.greenhouse.temperature</code>, and a queue that is bound to that key keeps it.</p></figure><p>Not every reading is kept. A driver passes everything it hears to EiN, and core decides:</p>
+<div class="code" data-lang="ts"><pre tabindex="0"><code><span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> decide = (<span class="hljs-attr">last</span>: <span class="hljs-title class_">Published</span> | <span class="hljs-literal">undefined</span>, <span class="hljs-attr">value</span>: <span class="hljs-title class_">DeviceValue</span>, <span class="hljs-attr">now</span>: <span class="hljs-built_in">number</span>, <span class="hljs-attr">minIntervalMs</span>: <span class="hljs-built_in">number</span>): <span class="hljs-function"><span class="hljs-params">Decision</span> =&gt;</span> {
+  <span class="hljs-keyword">if</span> (!last) <span class="hljs-keyword">return</span> { <span class="hljs-attr">publish</span>: <span class="hljs-string">&#x27;now&#x27;</span> };
+  <span class="hljs-keyword">if</span> (last.<span class="hljs-property">value</span> === value) <span class="hljs-keyword">return</span> { <span class="hljs-attr">publish</span>: <span class="hljs-string">&#x27;no&#x27;</span> };
+  <span class="hljs-keyword">if</span> (<span class="hljs-keyword">typeof</span> value !== <span class="hljs-string">&#x27;number&#x27;</span> || <span class="hljs-keyword">typeof</span> last.<span class="hljs-property">value</span> !== <span class="hljs-string">&#x27;number&#x27;</span>) <span class="hljs-keyword">return</span> { <span class="hljs-attr">publish</span>: <span class="hljs-string">&#x27;now&#x27;</span> };
+  <span class="hljs-keyword">const</span> due = last.<span class="hljs-property">at</span> + minIntervalMs;
+  <span class="hljs-keyword">return</span> now &gt;= due ? { <span class="hljs-attr">publish</span>: <span class="hljs-string">&#x27;now&#x27;</span> } : { <span class="hljs-attr">publish</span>: <span class="hljs-string">&#x27;later&#x27;</span>, <span class="hljs-attr">at</span>: due };
+};</code></pre></div>
+<ul>
+<li>A value that <strong>repeats</strong> the last one is dropped.</li>
+<li>EiN keeps a number at most once every <code>minInterval</code> seconds, which is 10 by default for the module&#39;s drivers. A number that comes sooner waits, and only the newest one is kept.</li>
+<li>On and off, words and button presses are kept as they arrive.</li>
+</ul>
+<p>So a sensor that reports every second costs about one row every ten seconds while its value changes, and none while the value stays the same.</p>
+<h2 id="finding-devices-on-the-network">Finding devices on the network<a class="anchor" href="#finding-devices-on-the-network" aria-label="Link to this section"></a></h2>
+<p>EiN also finds a device that is on the network but not yet on the broker. Every two minutes, a <strong>listener</strong> asks the network what is there. It uses mDNS, SSDP and WS-Discovery, which printers, speakers and cameras already use to make themselves known. It does not scan addresses. It hears only what announces itself.</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>devices-found                  <span class="hljs-comment"># what can become a device, and is none yet</span>
+devices-adopt a8032ab12345     <span class="hljs-comment"># point a Shelly at the broker, and restart it</span></code></pre></div>
+<p>When you adopt a Shelly, EiN sets its MQTT settings for you. A printer, a Cast speaker or an SNMP agent becomes a device whose driver asks it directly. For a camera that speaks ONVIF, EiN first asks for the camera&#39;s account.</p>
+<h2 id="the-sidecar">The sidecar<a class="anchor" href="#the-sidecar" aria-label="Link to this section"></a></h2>
+<p>Some of this does not belong inside EiN. With <code>--devices</code>, the installer runs a <strong>sidecar</strong>: one container that runs three programs under a small supervisor.</p>
+<ul>
+<li><strong>Mosquitto</strong>, the MQTT broker. It does not accept anonymous clients. EiN signs in as <code>ein</code>, and the devices sign in as <code>device</code>.</li>
+<li><strong>The listener</strong>, the discovery program described above.</li>
+<li><strong>go2rtc</strong>, a restreamer. It keeps <strong>one connection to each camera</strong>, no matter how many viewers the camera has.</li>
+</ul>
+<p>They run beside EiN for three reasons:</p>
+<ul>
+<li>mDNS and SSDP use <strong>multicast</strong>, and multicast stays on the network where it is sent. The sidecar runs on the machine&#39;s own network, but EiN&#39;s container has a separate network.</li>
+<li>The devices connect to the broker themselves, so the broker has to be there for them even while EiN is restarting.</li>
+<li>A broker and a restreamer are separate programs, and EiN stays a single TypeScript process.</li>
+</ul>
+<p>A restreamer&#39;s configuration can name commands to run. So the sidecar allows the restreamer&#39;s API to answer only the three paths that EiN uses:</p>
+<div class="code" data-lang="ts"><pre tabindex="0"><code><span class="hljs-comment">/** The API paths EiN uses (lib/cameras/restreamer.ts); go2rtc answers any other with 404. */</span>
+<span class="hljs-keyword">const</span> <span class="hljs-variable constant_">RESTREAMER_PATHS</span> = [<span class="hljs-string">&#x27;/api/streams&#x27;</span>, <span class="hljs-string">&#x27;/api/stream.ts&#x27;</span>, <span class="hljs-string">&#x27;/api/stream.mp4&#x27;</span>];</code></pre></div>
+<p>The broker speaks plain MQTT, without TLS. Keep the broker&#39;s port and the restreamer&#39;s port on the home network, and never forward them on the router. You can also use a broker that you already run. Give EiN its address under <strong>Settings → System → MQTT broker</strong>.</p>
+<h2 id="readings-kept-over-time">Readings kept over time<a class="anchor" href="#readings-kept-over-time" aria-label="Link to this section"></a></h2>
+<p>A <code>log</code> is a row in PostgreSQL, and its entries are stored in a table that all logs with the same retention share. If the retention is a duration or <code>forever</code>, that table is a <strong>TimescaleDB hypertable</strong>, which means that it is split into chunks by time. Old data is removed by dropping whole chunks. Chunks are compressed when their data is kept for 30 days or more.</p>
+<p>By default, the module&#39;s endpoints keep a year of readings. The page shows a day, a week, a month or a year, and the terminal reads the same data:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-built_in">tail</span> -f /dev/greenhouse/temperature
+log-read /dev/greenhouse/temperature --since 30d --bucket 1d --field value --agg max</code></pre></div>
+<p>Every reading is also published on a <strong>routing key</strong>, <code>dev.&lt;device&gt;.&lt;endpoint&gt;</code>. A queue or a log can be bound to keys, so that it keeps a copy of everything that matches:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># as the administrator</span>
+mkqueue -k <span class="hljs-string">&#x27;dev.porch-button.#&#x27;</span> ~/presses
+mklog -k <span class="hljs-string">&#x27;dev.*.temperature&#x27;</span> -r <span class="hljs-string">&#x27;90 day&#x27;</span> ~/temperatures</code></pre></div>
+<p>Only the administrator binds keys, because a queue that is bound to <code>dev.#</code> hears every device.</p>
+<h2 id="cameras-the-stream-type">Cameras: the stream type<a class="anchor" href="#cameras-the-stream-type" aria-label="Link to this section"></a></h2>
+<p>A camera&#39;s video is too much data to keep as entries. It is a <code>stream</code>: <strong>live bytes from one writer to any number of readers</strong>. The bytes are held in memory and nowhere else. A camera made with the <code>rtsp</code> driver gets <code>main.ts</code> and <code>main.mp4</code>. When the camera has a second stream, it also gets a smaller <code>sub</code> pair.</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>device-create <span class="hljs-string">&#x27;Front door&#x27;</span> --driver rtsp \
+  --config url=rtsp://192.0.2.30:554/main --config user=viewer --config password=<span class="hljs-string">&#x27;…&#x27;</span></code></pre></div>
+<p>The driver reads the restreamer <strong>only while someone reads the node</strong>. A new reader starts at the latest keyframe. A reader that falls 8 MiB behind is disconnected, so a slow reader never holds up the others. This means that you can record a camera with a redirect:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-built_in">cat</span> /dev/front-door/main.ts &gt; door.ts     <span class="hljs-comment"># until Ctrl+C</span>
+<span class="hljs-built_in">cat</span> /dev/front-door/sub.jpg &gt; door.jpg    <span class="hljs-comment"># one picture, taken now</span></code></pre></div>
+<p>EiN contacts a camera on the home network only after the administrator has named that network under <strong>Local networks devices are on</strong>. The <strong>Live</strong> tab on the camera&#39;s page uses the same nodes. With the <a href="../../docs/ems/index.html">media service</a> and the Archive, EiN also watches the camera for faces.</p>
+<h2 id="from-the-shell-and-who-may">From the shell, and who may<a class="anchor" href="#from-the-shell-and-who-may" aria-label="Link to this section"></a></h2>
+<p>Everything above is files and commands:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>devices                                   <span class="hljs-comment"># the devices and their main readings</span>
+device-show greenhouse                    <span class="hljs-comment"># each endpoint, with its latest value</span>
+<span class="hljs-built_in">cat</span> /dev/greenhouse/temperature           <span class="hljs-comment"># the readings</span>
+<span class="hljs-built_in">echo</span> on &gt; /dev/kettle-plug/switch-0       <span class="hljs-comment"># switch the relay</span>
+<span class="hljs-built_in">echo</span> toggle &gt; /dev/greenhouse/fan
+devices --drivers                         <span class="hljs-comment"># the drivers running now</span></code></pre></div>
+<p>Devices belong to the administrator and the <strong><code>devices</code> group</strong>. The members of this group read and switch them. Nobody else sees them, so a door sensor does not tell everyone when someone came home. A member shares a device with a person or a group. Each control is a separate node, so you can use <code>chmod</code> and an access list to keep a heater&#39;s switch from some of them, as with any file.</p>
+<p>The <a href="../../docs/automation/index.html">Automation</a> module has the rules that act by themselves on a reading or a press. It reads the same keys and writes the same controls.</p>
+<h2 id="read-more">Read more<a class="anchor" href="#read-more" aria-label="Link to this section"></a></h2>
+<ul>
+<li><a href="../../docs/devices/index.html">Devices</a>: installing the module, each driver, speakers, screens and cameras.</li>
+<li><a href="../../docs/concepts/devices.html">Devices, endpoints and drivers</a>: the model in full.</li>
+<li><a href="../../docs/admin/devices.html">Devices and their keys</a>: sharing, and keys for devices that post over HTTP.</li>
+<li><a href="../../docs/develop/drivers.html">Writing a driver</a>.</li>
+<li><a href="https://github.com/einhq/module-devices">module-devices</a> on GitHub.</li>
+</ul>
+
+      </article>
+      <footer class="docs-foot">
+        <nav class="pager" aria-label="Newer and older post"><a class="prev" href="../small-modules/" rel="prev"><span>Older</span>Recipes and Todo: what a small module is</a><a class="next" href="../automation/" rel="next"><span>Newer</span>Automation: rules on readings, presses, files and the clock</a></nav>
+        <p class="page-source"><a href="../">Every post</a> · <a href="https://github.com/einhq/einhq.github.io/blob/main/blog/devices/index.md">This post's source</a> · <a href="../feed.xml">Feed</a></p>
+      </footer>
+    </main>
+  </body>
+</html>

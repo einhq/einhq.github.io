@@ -89,7 +89,7 @@ service-start-all      # every enabled service that is not running
 
 What happens when you stop a service:
 
-- EiN sends the command the script is running a stop signal and waits for the script to end: 5 seconds by default, and up to 16 minutes for `pipeline-engine`, which lets the steps it runs finish. A script that has not ended by then is closed.
+- EiN sends the commands the script is running a stop signal, those it started in the background with `&` too, and waits for them and the script to end: 5 seconds by default, and up to 16 minutes for `pipeline-engine`, which lets the steps it runs finish. What has not ended by then is closed.
 - Work the service would do waits. A worker that is stopped, such as one of the Archive's media workers, leaves its jobs in the pool, and they run when it starts again; see [Processing and pipelines](processing.md).
 - A stopped service stays stopped until you start it, or until EiN itself starts again, which starts every enabled service.
 - With their modules installed, `ems-link` and `llm-link` add the media service's and the language model's checks to [`health`](../reference/commands-core.md#health). While one is stopped, its checks are missing from the Status page's verdict rather than failing.
@@ -305,7 +305,7 @@ The keys `config.json` takes:
 | `restartPolicy` | `never` | `on-failure` starts it again when it ends with an exit code other than 0, `always` whenever it ends, `never` not at all |
 | `maxRestarts`   | `3`     | Restarts allowed within `restartWindow` before EiN leaves it failed                                                     |
 | `restartWindow` | `60000` | That window, in milliseconds                                                                                            |
-| `stopTimeout`   | `5000`  | Milliseconds a stop waits for the script to end before closing it                                                       |
+| `stopTimeout`   | `5000`  | Milliseconds a stop waits for the script and its background commands to end before closing it                           |
 | `env`           | none    | Variables set for the script, as an object of names and values                                                          |
 | `workClass`     | none    | `background` makes its database work give way to people's, as EiN's own workers do                                      |
 | `statusCommand` | none    | A command whose first line of output is shown under the service's name, in place of its description                     |

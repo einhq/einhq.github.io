@@ -512,6 +512,12 @@ a group read the files, give the mount that <code>gid</code> and make the files 
 <li><strong>Nothing is processed.</strong> The mount is a mirror: EiN makes no thumbnails, reads no dates and finds
 no faces in it. With the Archive installed, copy photos into staging to bring them into the
 archive.</li>
+<li><strong>A file is replaced in one step.</strong> An upload over a file, and a command that changes one such as
+<code>sed -i</code>, first writes a hidden temporary file beside it (<code>.….tmp</code>) and then puts that in its place, so
+the file is never left cut short. If EiN is stopped in the middle, the temporary file stays there; EiN
+removes it when it replaces a file in the same folder a day later or more. A hard link to the file on
+the other machine keeps the old content. OpenSSH&#39;s server can do this; on one that cannot, or in a
+folder the remote user may not write in, the file is written where it is.</li>
 <li><strong>It reconnects on its own.</strong> When the other machine goes away, commands on the mount fail with
 the reason and the time of the next attempt (<code>next attempt in 8s</code>); the wait grows to at most a
 minute between attempts.</li>

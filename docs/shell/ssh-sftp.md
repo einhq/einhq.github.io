@@ -169,6 +169,9 @@ scp -P 2222 -r helen@ein.local:/archive/albums/cornwall-1968 .
 `scp` from OpenSSH 9.0 and later copies over SFTP, which EiN serves. An older `scp` uses a different
 protocol that EiN does not speak; with OpenSSH 8.7 or 8.8 add `-s`, and with anything older use `sftp`.
 
+Over a slow line, `-C` compresses the connection, with `ssh`, `sftp` and `scp` alike. It helps with
+documents and other text; photos, videos and music are compressed already and gain nothing.
+
 What you may see and change is decided by the same [permissions](../admin/permissions.md) as in the Web
 UI: a folder you cannot open in the browser cannot be opened over SFTP either.
 
@@ -267,7 +270,8 @@ agent.
 | `Permission denied (publickey)` without asking for a password    | Passwords over SSH are off, and no key of yours is in `~/.ssh/authorized_keys` or it is not used.               | Add your key from EiN's terminal in the Web UI, as in [Add a key without ssh-copy-id](#add-a-key-without-ssh-copy-id).             |
 | The key is not used and you are asked for the password           | `authorized_keys` is missing, the key line has options in front, or the modes let others write.                 | Check with `ls -la ~/.ssh` in EiN's terminal and fix with `chmod 700 ~/.ssh` and `chmod 600 ~/.ssh/authorized_keys`.               |
 | `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!`               | EiN's server key is not the one your computer remembers, as after EiN was installed again from scratch.         | Ask your administrator whether that happened. If so, forget the old key with `ssh-keygen -R "[ein.local]:2222"` and connect again. |
-| `no matching key exchange method found`                          | Your client offers only Diffie-Hellman key exchange; EiN's server speaks curve25519 and ECDH.                   | Update the client (OpenSSH since 5.7, PuTTY since 0.68 and WinSCP speak them), or turn on `curve25519-sha256` in its settings.     |
+| `no matching key exchange method found`                          | Your client offers only Diffie-Hellman key exchange; EiN's server speaks ML-KEM, curve25519 and ECDH.           | Update the client (OpenSSH since 5.7, PuTTY since 0.68 and WinSCP speak them), or turn on `curve25519-sha256` in its settings.     |
+| `connection is not using a post-quantum key exchange algorithm`  | That EiN is older than its post-quantum key exchange. The connection is encrypted all the same.                 | Update EiN.                                                                                                                        |
 | `Connection closed` before or at the password prompt             | You did not sign in within two minutes, or more than ten connections from your address were signing in at once. | Connect again. A script that opens many connections at once can share one with OpenSSH's `ControlMaster`, or open them in turn.    |
 | `ssh-copy-id` says `exec: sh: not found`                         | That EiN is older than its `sh` command.                                                                        | Update EiN, or run `ssh-copy-id` with `-s`.                                                                                        |
 | `scp` fails right away                                           | An `scp` older than OpenSSH 9.0 uses a protocol EiN does not speak.                                             | Add `-s` (OpenSSH 8.7 or 8.8), or use `sftp`.                                                                                      |

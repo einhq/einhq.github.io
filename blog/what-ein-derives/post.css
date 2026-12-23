@@ -1,0 +1,191 @@
+/* The post's figure (post.js), in the page's colours, light or dark. */
+
+.demo-fallback {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.demo-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.demo-body button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 5px;
+}
+.chips button {
+  padding: 4px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+}
+.chips button:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.chips button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.chips button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--text);
+}
+
+/* Room for the longest step, so that the figure keeps its height from step to step. */
+.wave-says {
+  min-height: 3.2em;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.wave-says strong {
+  color: var(--text);
+}
+
+/* --- the graph, a column a wave, with the lines behind the boxes --- */
+
+.canvas {
+  position: relative;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--ink);
+}
+.edges {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.edges path {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+.edges path.on {
+  stroke: var(--accent);
+  stroke-width: 1.8;
+}
+.waves {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 26px;
+}
+.wave {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+.demo-body .pipeline {
+  --c: var(--media);
+  width: 100%;
+  padding: 4px 6px;
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--c);
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  line-height: 1.5;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.demo-body .pipeline.archive,
+.key.archive {
+  --c: var(--person);
+}
+.demo-body .pipeline:not(.there) {
+  border-style: dashed;
+  border-left-style: solid;
+  color: color-mix(in srgb, var(--muted) 55%, transparent);
+}
+.demo-body .pipeline.there {
+  color: var(--text);
+}
+.demo-body .pipeline.on,
+.demo-body .pipeline.near {
+  border-color: var(--c);
+}
+.demo-body .pipeline.on {
+  background: color-mix(in srgb, var(--c) 18%, var(--ink));
+}
+.demo-body .pipeline:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-content: start;
+  gap: 2px 14px;
+  min-height: 7.2em;
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+.detail dt {
+  color: var(--muted);
+}
+.detail dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.key {
+  --c: var(--media);
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--c);
+}
+.key.archive {
+  margin-left: 10px;
+}
+
+/* A phone has no room for columns side by side: the waves go one under another, without lines. */
+@media (max-width: 640px) {
+  .waves {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .wave {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wave + .wave {
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .edges {
+    display: none;
+  }
+  .wave-says {
+    min-height: 6.4em;
+  }
+}

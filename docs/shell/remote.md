@@ -365,6 +365,12 @@ How a mount behaves:
 - **Nothing is processed.** The mount is a mirror: EiN makes no thumbnails, reads no dates and finds
   no faces in it. With the Archive installed, copy photos into staging to bring them into the
   archive.
+- **A file is replaced in one step.** An upload over a file, and a command that changes one such as
+  `sed -i`, first writes a hidden temporary file beside it (`.….tmp`) and then puts that in its place, so
+  the file is never left cut short. If EiN is stopped in the middle, the temporary file stays there; EiN
+  removes it when it replaces a file in the same folder a day later or more. A hard link to the file on
+  the other machine keeps the old content. OpenSSH's server can do this; on one that cannot, or in a
+  folder the remote user may not write in, the file is written where it is.
 - **It reconnects on its own.** When the other machine goes away, commands on the mount fail with
   the reason and the time of the next attempt (`next attempt in 8s`); the wait grows to at most a
   minute between attempts.

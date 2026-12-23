@@ -1,0 +1,144 @@
+/* The post's figure (post.js), in the page's colours, light or dark. */
+
+.demo-fallback {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.demo-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.demo-body button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.chips button {
+  padding: 4px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+}
+.chips button:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.chips button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.chips .step-number {
+  min-width: 28px;
+  padding: 4px 0;
+  text-align: center;
+}
+.chips .step-number[aria-current] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--text);
+}
+
+.folders-command {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+/* Room for the longest step, so that the figure keeps its height from step to step. */
+.folders-step {
+  min-height: 3.3em;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.folders-step strong {
+  color: var(--text);
+}
+.folders-names {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.panes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 17.5rem;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--ink);
+}
+.pane .pane-title {
+  margin: 0 0 6px;
+  padding: 0 8px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+}
+.pane .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  width: 100%;
+  padding: 2px 8px 2px calc(8px + var(--depth) * 18px);
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--album);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  text-align: left;
+}
+/* A link whose target was deleted. */
+.pane .gone {
+  color: var(--muted);
+}
+.pane .file {
+  color: var(--text);
+}
+.pane .file:hover {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.pane .file.on {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.pane .row:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.row-name {
+  overflow-wrap: anywhere;
+}
+.row-note {
+  color: var(--muted);
+  font-size: 0.92em;
+}
+
+@media (max-width: 640px) {
+  .panes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pane {
+    min-height: 0;
+  }
+  .folders-step {
+    min-height: 6.5em;
+  }
+}

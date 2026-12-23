@@ -54,8 +54,8 @@ The pipelines run in core's engine, each started by a fact
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | `media-ingest`        | `media.file.discovered`                                                                                                         | Reads a file's metadata; every other media pipeline waits on it                                          |
 | `media-reindex`       | `media.file.content-changed`                                                                                                    | Reads the metadata again when a file's bytes changed                                                     |
-| `media-stills`        | `media.metadata.extracted`, `media.renditions.stale`, a document written or moved                                               | A photo's sizes, a video's poster frames and hover clip, a recording's waveform, a document's first page |
-| `media-transcode`     | `media.metadata.extracted`, `media.file.turned`, `media.renditions.stale`                                                       | Video and audio the browser can play, a video's storyboard and chapters                                  |
+| `media-stills`        | `media.metadata.extracted`, `media.renditions.stale`, `media.renditions.combed`, a document written or moved                    | A photo's sizes, a video's poster frames and hover clip, a recording's waveform, a document's first page |
+| `media-transcode`     | `media.metadata.extracted`, `media.file.turned`, `media.renditions.stale`, `media.renditions.combed`                            | Video and audio the browser can play, a video's storyboard and chapters                                  |
 | `media-fingerprint`   | `media.metadata.extracted`, `media.fingerprints.stale`                                                                          | The fingerprints that find copies, look-alikes and photo stacks                                          |
 | `media-embed-picture` | `media.metadata.extracted`, `media.picture.stale`                                                                               | A picture vector, for search by what is in the picture                                                   |
 | `media-embed-text`    | `media.text-embedding.stale`                                                                                                    | Text vectors for a file's stored texts                                                                   |
@@ -85,8 +85,8 @@ which the viewer shows), and
 chapters, the cuts its player marks. A folder whose `processing` setting leaves out `renditions`
 gets none ([Which processing a folder wants](../concepts/pipelines.md#which-processing-a-folder-wants)).
 
-The Media module installed the file, and a newer version of it never overwrites it, so a change you
-make stays. Each rendition is named after its size (`800x800.avif`), so a size changed is a new file
+The Media module installed the file and updates it until you change it. After that a newer version
+of the module never overwrites it, so your change stays. Each rendition is named after its size (`800x800.avif`), so a size changed is a new file
 for every picture. Pages pick up the change when they are opened again.
 
 ## Renditions kept current
@@ -106,8 +106,15 @@ rendition work waits, the scan announces nothing, so it never repeats what is al
 | Announce them now, rather than at the next hour                            | `renditions-scan`                                   |
 | Make the renditions again under a folder, without the pipelines            | `regenerate --force /archive/albums/christmas-2019` |
 | Remove the renditions no role names any more                               | `regenerate --prune /archive`                       |
+| See how many old copies of tapes show combs                                | `renditions-deinterlace`                            |
+| Make those again, deinterlaced                                             | `renditions-deinterlace --apply`                    |
 
 [Media commands](commands.md) lists their options.
+
+A video that is interlaced, a tape's or a camcorder's whose picture comes in two halves, has
+`interlaced` true among its attributes, and its stills, clip and playable copy are deinterlaced as they are made.
+See [Tapes that show combs](../archive/file-types.md#tapes-that-show-combs) for those made before
+EiN did.
 
 ## Picture vectors
 

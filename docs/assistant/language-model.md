@@ -266,7 +266,7 @@ Everyone who has signed in can use the chat and the model. People who have not s
 ./setup.sh --no-llm
 ```
 
-This removes the `llm` container and restarts EiN. The model file stays in the `llm` folder of your data folder, so `--llm` later starts without downloading it again; delete the folder to free the space. With no model, the chat waits for `CFG_LLM_WAIT` seconds and then answers **Assistant unavailable**, and the search box reads sentences by its rules. To remove the chat altogether, remove the assistant module ([Modules](../admin/modules.md)).
+With the [supervisor](../admin/supervisor.md#the-services-on-settings--modules), **Remove…** in its menu in EiN does the same. This removes the `llm` container and restarts EiN. The model file stays in the `llm` folder of your data folder, so `--llm` later starts without downloading it again; delete the folder to free the space. With no model, the chat waits for `CFG_LLM_WAIT` seconds and then answers **Assistant unavailable**, and the search box reads sentences by its rules. To remove the chat altogether, remove the assistant module ([Modules](../admin/modules.md)).
 
 ## When something goes differently
 

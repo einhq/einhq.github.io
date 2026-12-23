@@ -350,6 +350,11 @@ You do not have to file a group whole.
    proposed for it: create an album, add it to one, or discard it."
 3. The rest of the group stays where it is.
 
+A day or a month includes the photos folded in its [stacks](albums.md#stacks-of-similar-photos), and so
+does the whole group, for **Set the time** and **Camera…** too. Selecting a stack's tile takes its front
+photo only; the others stay in the group. Splitting before a stack, or taking its tile out of a group
+selected whole, keeps the stack together.
+
 With pictures selected, **New group of N pictures** under the open group makes them a group of
 their own instead. The bar at the foot of the page then says, for example, "12 photos selected",
 with **Split the group here** (in a lane, **New group**), **Move to “…”** for the group above and
@@ -398,6 +403,9 @@ On a computer you can select several groups and decide them together:
   previous group;
 - or draw a box around them from an empty part of the page (hold <kbd>Shift</kbd> to add,
   <kbd>Alt</kbd> to take away, <kbd>Esc</kbd> to stop).
+
+Click a picture in a selected group to leave it out: it stays in the group when the rest is decided.
+A stack's tile left out leaves out every photo in the stack, and the count says so.
 
 With two or more groups selected, a bar at the foot of the page says how much, for example
 "3 groups · 412 photos selected", with:
@@ -486,18 +494,32 @@ The organizer's groups are suggestions. When one is wrong, change it. Every chan
 says so in a message with **Undo**, and every change is listed on the **Done** tab, where
 **Undo** takes it back.
 
-| To                            | Do this                                                                                                       | What happens                                                                                                                                                          |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Split a group                 | **Split here** on a day or month, or <kbd>S</kbd> on a picture, a day or a selection                          | That picture and the ones after it become a group of their own: "“A week in London” split in two". You cannot split before the first picture.                         |
-| Move pictures to a neighbour  | Select them, then <kbd>&lt;</kbd> or <kbd>&gt;</kbd>                                                          | They join the group above or below.                                                                                                                                   |
-| Move pictures to any group    | Select them, then <kbd>G</kbd>                                                                                | The **Move to a group** dialog: the five groups on each side, **Find a group by name**, or **New group** ("A group of their own, named by their dates").              |
-| Make a new group              | **New group of N pictures** under the open group; in a lane, **New group** on a day or <kbd>S</kbd>           | The pictures become a group of their own, named by their dates.                                                                                                       |
-| Merge groups                  | Select them, then **Merge N groups** in the bar at the foot of the page, or drag them onto the group's header | One group, the first of them in the stream, which keeps its name; dropped on a group, that group and its name.                                                        |
-| Break up a group              | **Not a group** in the card's ⋮ menu                                                                          | The **Not a group?** dialog: the photos go back to their lanes, Everyday and the like, and the organizer does not suggest them as a group again. No photo is removed. |
-| Rename                        | <kbd>E</kbd>, the pen beside the group's name, or double-click the open group's name                          | Type the name and press <kbd>Enter</kbd>; <kbd>Esc</kbd> keeps the old one.                                                                                           |
-| Keep a group exactly as it is | **Open as album page** in the card's ⋮ menu, then ⋮ → **Keep album as is**                                    | The organizer leaves the group and its files alone. **Let the organizer manage album** hands it back; **Sort in Staging** returns to the group in the stream.         |
+| To                            | Do this                                                                                                       | What happens                                                                                                                                                            |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Split a group                 | **Split here** on a day or month, or <kbd>S</kbd> on a picture, a day or a selection                          | That picture and the ones after it become a group of their own: "“A week in London” split in two". A stack goes along whole. You cannot split before the first picture. |
+| Move pictures to a neighbour  | Select them, then <kbd>&lt;</kbd> or <kbd>&gt;</kbd>                                                          | They join the group above or below.                                                                                                                                     |
+| Move pictures to any group    | Select them, then <kbd>G</kbd>                                                                                | The **Move to a group** dialog: the five groups on each side, **Find a group by name**, or **New group** ("A group of their own, named by their dates").                |
+| Make a new group              | **New group of N pictures** under the open group; in a lane, **New group** on a day or <kbd>S</kbd>           | The pictures become a group of their own, named by their dates.                                                                                                         |
+| Merge groups                  | Select them, then **Merge N groups** in the bar at the foot of the page, or drag them onto the group's header | One group, the first of them in the stream, which keeps its name; dropped on a group, that group and its name.                                                          |
+| Break up a group              | **Not a group** in the card's ⋮ menu                                                                          | The **Not a group?** dialog: the photos go back to their lanes, Everyday and the like, and the organizer does not suggest them as a group again. No photo is removed.   |
+| Rename                        | <kbd>E</kbd>, the pen beside the group's name, or double-click the open group's name                          | Type the name and press <kbd>Enter</kbd>; <kbd>Esc</kbd> keeps the old one.                                                                                             |
+| Keep a group exactly as it is | **Open as album page** in the card's ⋮ menu, then ⋮ → **Keep album as is**                                    | The organizer leaves the group and its files alone. **Let the organizer manage album** hands it back; **Sort in Staging** returns to the group in the stream.           |
 
 You can also drag pictures onto another group's header to move them there.
+
+A [stack](albums.md#stacks-of-similar-photos) you made yourself, or chose the front photo of, stays as
+you made it when all of its photos go to another group, and a photo you kept separate stays separate
+there. When only some of a stack's photos go, the ones left behind stay stacked. **Undo** gives the
+group its stacks back as they were.
+
+The same holds when the organizer moves photos itself, as when it divides a year's Everyday group into
+months. When it puts a stack's photos in different groups, those that end up together stay stacked.
+
+Your stacks also come along into the library, whether the group becomes an album of its own, joins
+others in one, or goes into an album you already have. If you left some of a stack's photos out, the
+others are a stack in the album. A [hidden](../guide/access.md#hide-something-from-your-own-sign-in)
+photo is in none of the album's stacks. If you may add photos to the album but not change it, EiN
+stacks them there as it does any [similar photos](albums.md#stacks-of-similar-photos).
 
 ## What the organizer remembers
 

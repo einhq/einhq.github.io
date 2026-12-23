@@ -28,11 +28,11 @@ The installer fetches the deployment into `~/ein` and runs `setup.sh` there. Aft
 
 The files from the deployment are replaced when `setup.sh` brings the folder up to date at the start of every run, so changes belong in `.env`, not in `compose.yaml`. `setup.sh --help` lists its options, and [Installing in detail](../admin/install.md) explains each.
 
-The database is in `data/db`, or in the folder `setup.sh --db-dir` named. [Your data: backup, moving and removing](../admin/data.md) says how to keep it.
+The database is in `data/db`, or in the folder `setup.sh --db-dir` named, and the renditions in `data/files-volatile`, or in the folder `setup.sh --volatile-dir` named. [Your data: backup, moving and removing](../admin/data.md) says how to keep it.
 
 ### .env
 
-`.env` is read in two ways. Compose reads it to fill in `compose.yaml`, EiN's container gets every line of it as its environment, and the media service's its `EMS_` lines and `TZ` alone, which `setup.sh` names to it in `compose.override.yaml`. `setup.sh` writes it once, with mode `0600`, and from then on changes only the lines its options set: `EIN_EMS`, `EIN_LLM`, `EIN_MODULES`, `EIN_SOURCE`, `EIN_SOURCE_KEY`, `EIN_SOURCE_INSECURE` and `EIN_DB_DIR`, and adds `EIN_ENGINE` to a `.env` written before it had that line. It also moves `EIN_HTTP_PORT` or `EIN_SSH_PORT` to the next free port when another program holds it, and with a Forgejo or Gitea source keeps `CFG_MODULE_SOURCES`, `CFG_MODULE_SOURCES_KEY` and, for a plain HTTP source, `CFG_MODULE_SOURCES_INSECURE` in step with `EIN_SOURCE`.
+`.env` is read in two ways. Compose reads it to fill in `compose.yaml`, EiN's container gets every line of it as its environment, and the media service's its `EMS_` lines and `TZ` alone, which `setup.sh` names to it in `compose.override.yaml`. `setup.sh` writes it once, with mode `0600`, and from then on changes only the lines its options set: `EIN_EMS`, `EIN_LLM`, `EIN_MODULES`, `EIN_SOURCE`, `EIN_SOURCE_KEY`, `EIN_SOURCE_INSECURE`, `EIN_DB_DIR` and `EIN_VOLATILE_DIR`, and adds `EIN_ENGINE` to a `.env` written before it had that line. It also moves `EIN_HTTP_PORT` or `EIN_SSH_PORT` to the next free port when another program holds it, and with a Forgejo or Gitea source keeps `CFG_MODULE_SOURCES`, `CFG_MODULE_SOURCES_KEY` and, for a plain HTTP source, `CFG_MODULE_SOURCES_INSECURE` in step with `EIN_SOURCE`.
 
 The file the installer writes looks like this, with your own values:
 
@@ -67,6 +67,7 @@ EIN_SOURCE=https://github.com/einhq
 EIN_SOURCE_KEY=
 
 EIN_DB_DIR=/home/anna/ein/data/db
+EIN_VOLATILE_DIR=
 ```
 
 | Line                                    | What it does                                                                                                                                                                                                 | Explained on                                                                            |
@@ -90,6 +91,7 @@ EIN_DB_DIR=/home/anna/ein/data/db
 | `EIN_SOURCE`                            | The organisation the sources are cloned from. `--source` sets it.                                                                                                                                            | [Installing in detail](../admin/install.md)                                             |
 | `EIN_SOURCE_KEY`                        | The token that reads the source's repositories when they are private. A `--source` on another host empties it, unless `EIN_SOURCE_KEY` in the environment gives a new one.                                   | [Installing in detail](../admin/install.md)                                             |
 | `EIN_DB_DIR`                            | The database's folder, `db` in the data folder; `--db-dir` sets another. Empty keeps it in the engine's volume `ein_db`.                                                                                     | [Installing in detail](../admin/install.md)                                             |
+| `EIN_VOLATILE_DIR`                      | The renditions' folder when it is another than `files-volatile` in the data folder. `--volatile-dir` sets it.                                                                                                | [Your data](../admin/data.md#put-the-renditions-on-a-faster-disk)                       |
 
 Lines you can add:
 
@@ -147,13 +149,13 @@ Under podman every service gets `restart: always`, the policy podman starts agai
 
 `EIN_DATA` is the folder for what is yours outside the database. `setup.sh` makes its subfolders, and the containers mount them:
 
-| Folder           | Mounted in EiN at                          | What it holds                                                               |
-| ---------------- | ------------------------------------------ | --------------------------------------------------------------------------- |
-| `files`          | `/files`                                   | The originals.                                                              |
-| `old`            | `/old`                                     | Older originals.                                                            |
-| `files-volatile` | `/files-volatile`                          | Renditions EiN can make again: thumbnails, crops, transcodes.               |
-| `modules`        | `/modules-installed`                       | The modules EiN installed, which it sees in its tree at `/var/lib/modules`. |
-| `llm`            | not in EiN; the language model's `/models` | The downloaded model.                                                       |
+| Folder           | Mounted in EiN at                          | What it holds                                                                                                 |
+| ---------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| `files`          | `/files`                                   | The originals.                                                                                                |
+| `old`            | `/old`                                     | Older originals.                                                                                              |
+| `files-volatile` | `/files-volatile`                          | Renditions EiN can make again: thumbnails, crops, transcodes. `EIN_VOLATILE_DIR` puts them in another folder. |
+| `modules`        | `/modules-installed`                       | The modules EiN installed, which it sees in its tree at `/var/lib/modules`.                                   |
+| `llm`            | not in EiN; the language model's `/models` | The downloaded model.                                                                                         |
 
 The media service, when installed, mounts none of these folders: it reaches the files of each request through EiN's `ems-files` service. [Files and storage](../concepts/files.md) explains how the tree's files map to these folders.
 
@@ -161,34 +163,35 @@ The media service, when installed, mounts none of these folders: it reaches the 
 
 These files are nodes in the tree, so they live in the database and survive a restart, an update and a new container. Read them in EiN's terminal with `cat`, and change them with [`edit`](../shell/editor.md) or the code editor on the **Nodes** page, as far as your rights allow.
 
-| Path                                      | Written by                                                                  | Read by                                             | Mode   |
-| ----------------------------------------- | --------------------------------------------------------------------------- | --------------------------------------------------- | ------ |
-| `/etc/bashrc`                             | core at the first start, then the administrator                             | every shell, when it opens                          | `0644` |
-| `/etc/bashrc.d/<group>`                   | the administrator, `mod setup`                                              | the group's members' shells, when they open         | `0644` |
-| `/etc/layout`                             | boot, at every start                                                        | `/etc/bashrc`                                       |        |
-| `/etc/environment`                        | boot, at every start                                                        | `/etc/bashrc`                                       | `0644` |
-| `/etc/config.d/<module>`                  | `mod setup`, as a link to the module's file                                 | `/etc/bashrc`                                       |        |
-| `/etc/config`                             | **Settings → System**, `config set`                                         | `/etc/bashrc`                                       | `0644` |
-| `/etc/keys`                               | **Settings → System**, `config set`, for keys                               | EiN itself, never a shell                           | `0600` |
-| `~/.config`                               | **Profile → Preferences**, `config set`                                     | `/etc/bashrc`                                       | `0600` |
-| `~/.bashrc`                               | you                                                                         | your terminal and SSH logins                        |        |
-| `~/.bash_history`                         | your shell                                                                  | your shell                                          |        |
-| `/etc/ui/nav.d/<module>.json`             | `mod setup`, as a link to the module's file                                 | the sidebar and top bar                             |        |
-| `/etc/ui/nav.json`                        | the administrator                                                           | the sidebar and top bar                             |        |
-| `/etc/ui/notice.md`                       | the administrator                                                           | the sign-in page and Home, for everyone             |        |
-| `/groups/<group>/.ui/nav.json`            | the group's members                                                         | the group's members' sidebar and top bar            |        |
-| `/groups/<group>/.ui/nav.d/<module>.json` | `mod setup`, as a link to the module's file, for a module kept to the group | the group's members' sidebar and top bar            |        |
-| `/etc/modules/<module>.groups`            | `mod groups`, `mod install --groups`, **Settings → Modules**                | `mod setup` and the shell, for who has the module   | `0644` |
-| `~/.ui/nav.json`                          | you                                                                         | your sidebar and top bar                            |        |
-| `/etc/fstab`                              | `mount --save`, `unmount --save`                                            | boot, with `mount -a`                               | `0600` |
-| `/etc/frozen-uploads`                     | core at the first start, then the administrator                             | an upload over the web or SFTP, `unzip --as-upload` | `0644` |
-| `/etc/ssh_host_key`, `.pub`               | the SSH server, at the first start                                          | the SSH server                                      | `0700` |
-| `~/.ssh/…`                                | you, `ssh-keygen`, `ssh`                                                    | the SSH server, `ssh`, `scp`, `mount`               | `0700` |
-| `/etc/users/`, `/etc/groups/`             | the account and group commands                                              | every sign-in and access check                      |        |
-| `/etc/services/`                          | `service add`, `service enable`, `mod setup`                                | `service start-all` at boot                         |        |
-| `/etc/files/`, `/etc/init/`               | boot                                                                        | boot                                                |        |
-| `/etc/assistant-prompt.md`                | `mod setup`, once; then the administrator                                   | the Assistant, when installed                       |        |
-| `/etc/assistant.d/<module>/`              | `mod setup`, as a link to the module's folder                               | the Assistant, when installed                       |        |
+| Path                                      | Written by                                                                  | Read by                                                      | Mode   |
+| ----------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------ | ------ |
+| `/etc/bashrc`                             | core at the first start, then the administrator                             | every shell, when it opens                                   | `0644` |
+| `/etc/bashrc.d/<group>`                   | the administrator, `mod setup`                                              | the group's members' shells, when they open                  | `0644` |
+| `/etc/layout`                             | boot, at every start                                                        | `/etc/bashrc`                                                |        |
+| `/etc/environment`                        | boot, at every start                                                        | `/etc/bashrc`                                                | `0644` |
+| `/etc/config.d/<module>`                  | `mod setup`, as a link to the module's file                                 | `/etc/bashrc`                                                |        |
+| `/etc/config`                             | **Settings → System**, `config set`                                         | `/etc/bashrc`                                                | `0644` |
+| `/etc/keys`                               | **Settings → System**, `config set`, for keys                               | EiN itself, never a shell                                    | `0600` |
+| `~/.config`                               | **Profile → Preferences**, `config set`                                     | `/etc/bashrc`                                                | `0600` |
+| `~/.bashrc`                               | you                                                                         | your terminal and SSH logins                                 |        |
+| `~/.bash_history`                         | your shell                                                                  | your shell                                                   |        |
+| `/etc/ui/nav.d/<module>.json`             | `mod setup`, as a link to the module's file                                 | the sidebar and top bar                                      |        |
+| `/etc/ui/nav.json`                        | the administrator                                                           | the sidebar and top bar                                      |        |
+| `/etc/ui/notice.md`                       | the administrator                                                           | the sign-in page and Home, for everyone                      |        |
+| `/groups/<group>/.ui/nav.json`            | the group's members                                                         | the group's members' sidebar and top bar                     |        |
+| `/groups/<group>/.ui/nav.d/<module>.json` | `mod setup`, as a link to the module's file, for a module kept to the group | the group's members' sidebar and top bar                     |        |
+| `/etc/modules/<module>.groups`            | `mod groups`, `mod install --groups`, **Settings → Modules**                | `mod setup` and the shell, for who has the module            | `0644` |
+| `/etc/modules/<module>.etc`               | `mod setup`                                                                 | `mod setup`, to know a file it installed that nobody changed | `0644` |
+| `~/.ui/nav.json`                          | you                                                                         | your sidebar and top bar                                     |        |
+| `/etc/fstab`                              | `mount --save`, `unmount --save`                                            | boot, with `mount -a`                                        | `0600` |
+| `/etc/frozen-uploads`                     | core at the first start, then the administrator                             | an upload over the web or SFTP, `unzip --as-upload`          | `0644` |
+| `/etc/ssh_host_key`, `.pub`               | the SSH server, at the first start                                          | the SSH server                                               | `0700` |
+| `~/.ssh/…`                                | you, `ssh-keygen`, `ssh`                                                    | the SSH server, `ssh`, `scp`, `mount`                        | `0700` |
+| `/etc/users/`, `/etc/groups/`             | the account and group commands                                              | every sign-in and access check                               |        |
+| `/etc/services/`                          | `service add`, `service enable`, `mod setup`                                | `service start-all` at boot                                  |        |
+| `/etc/files/`, `/etc/init/`               | boot                                                                        | boot                                                         |        |
+| `/etc/assistant-prompt.md`                | `mod setup`, until the administrator changes it                             | the Assistant, when installed                                |        |
+| `/etc/assistant.d/<module>/`              | `mod setup`, as a link to the module's folder                               | the Assistant, when installed                                |        |
 
 A blank mode is the default the folder gives a new file. `~` is your home, `/home/<your username>`.
 
@@ -327,31 +330,37 @@ These are kept by commands, not edited as text:
 
 With the [Assistant](../assistant/index.md) installed:
 
-| File                                   | What it is                                                                                                                                             |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `/etc/assistant-prompt.md`             | The instructions the language model is given at the start of every chat. Copied from the assistant module once and never replaced, so you can edit it. |
-| `/etc/assistant.d/<module>/prompt.md`  | What a module tells the model about its part.                                                                                                          |
-| `/etc/assistant.d/<module>/tools`      | The commands the module offers the model as tools, one a line; `#` starts a comment.                                                                   |
-| `/etc/assistant.d/<module>/examples`   | Questions the chat suggests asking, one a line.                                                                                                        |
-| `/etc/assistant.d/<module>/cards.json` | The cards an answer may carry under it, drawn from the module's own pages.                                                                             |
-| `/etc/assistant.d/<module>/eval.json`  | The questions `agent-eval` asks to test the assistant.                                                                                                 |
+| File                                   | What it is                                                                                                                                       |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `/etc/assistant-prompt.md`             | The instructions the language model is given at the start of every chat. Copied from the assistant module and updated with it until you edit it. |
+| `/etc/assistant.d/<module>/prompt.md`  | What a module tells the model about its part.                                                                                                    |
+| `/etc/assistant.d/<module>/tools`      | The commands the module offers the model as tools, one a line; `#` starts a comment.                                                             |
+| `/etc/assistant.d/<module>/examples`   | Questions the chat suggests asking, one a line.                                                                                                  |
+| `/etc/assistant.d/<module>/cards.json` | The cards an answer may carry under it, drawn from the module's own pages.                                                                       |
+| `/etc/assistant.d/<module>/eval.json`  | The questions `agent-eval` asks to test the assistant.                                                                                           |
 
-Each `/etc/assistant.d/<module>` is a link to the module's `etc/assistant.d`, so an update of the module replaces it; only `/etc/assistant-prompt.md` is yours to change. Because an update does not replace that file either, a new version of the assistant's own instructions does not reach an installation where it already exists. [Teaching the assistant](../assistant/teaching.md) describes these files for module authors.
+Each `/etc/assistant.d/<module>` is a link to the module's `etc/assistant.d`, so an update of the module replaces it; only `/etc/assistant-prompt.md` is yours to change. An update replaces that file too for as long as you have not changed it; once you have, yours is kept. [Teaching the assistant](../assistant/teaching.md) describes these files for module authors.
 
 ## What a module adds to /etc
 
 When a module is set up, at every start and after `mod install`, `mod setup` puts the module's files in place:
 
-| From the module       | In the tree                          | How                                                 |
-| --------------------- | ------------------------------------ | --------------------------------------------------- |
-| `etc/config`          | `/etc/config.d/<module>`             | Linked, and removed with the module.                |
-| `etc/<name>.d`        | `/etc/<name>.d/<module>`             | Linked, and removed with the module.                |
-| `ui/nav.json`         | `/etc/ui/nav.d/<module>.json`        | Linked, and removed with the module.                |
-| any other `etc/` file | `/etc/<file>`                        | Copied once. A file already there is left as it is. |
-| `bin/`                | a `PATH` line in `/etc/bashrc`       | Added once.                                         |
-| `services/`           | `/etc/services/available`, `enabled` | Registered; enabled when new.                       |
+| From the module       | In the tree                          | How                                                           |
+| --------------------- | ------------------------------------ | ------------------------------------------------------------- |
+| `etc/config`          | `/etc/config.d/<module>`             | Linked, and removed with the module.                          |
+| `etc/<name>.d`        | `/etc/<name>.d/<module>`             | Linked, and removed with the module.                          |
+| `ui/nav.json`         | `/etc/ui/nav.d/<module>.json`        | Linked, and removed with the module.                          |
+| any other `etc/` file | `/etc/<file>`                        | Copied, and updated with the module until someone changes it. |
+| `bin/`                | a `PATH` line in `/etc/bashrc`       | Added once.                                                   |
+| `services/`           | `/etc/services/available`, `enabled` | Registered; enabled when new.                                 |
 
-The linked files always show the module's current version. A copied file is yours after the first setup, which is why `mod setup` prints `etc/<file> already exists, skipping` for it later. [The module manifest](../develop/manifest.md) and [Writing a module](../develop/modules.md) describe a module's folders.
+The linked files always show the module's current version. A copied file is yours to change. `mod setup` records the checksum of what it copied in `/etc/modules/<module>.etc`, and a file that still has it is replaced when the module brings a new version. A file you have changed is left as it is, and when the module has a newer version than the one you changed, `mod setup` warns in EiN's log at every start:
+
+```text
+mod setup: assistant: /etc/assistant-prompt.md has been changed here and is left as it is; this version of the module has another, /usr/modules/assistant/etc/assistant-prompt.md
+```
+
+To take the module's version, move your file aside and run `mod setup <module>`. [The module manifest](../develop/manifest.md) and [Writing a module](../develop/modules.md) describe a module's folders.
 
 ## Back up and restore
 

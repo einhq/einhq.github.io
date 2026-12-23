@@ -5,14 +5,94 @@
   <link href="https://einhq.eu/blog/"/>
   <link rel="self" href="https://einhq.eu/blog/feed.xml"/>
   <id>https://einhq.eu/blog/</id>
-  <updated>2026-12-01T00:00:00Z</updated>
+  <updated>2026-12-21T00:00:00Z</updated>
   <author><name>The EiN team</name></author>
+  <entry>
+    <title>Games: WebAssembly engines in a worker, files read on demand, and hosted matches</title>
+    <link href="https://einhq.eu/blog/games/"/>
+    <id>https://einhq.eu/blog/games/</id>
+    <published>2026-12-21T00:00:00Z</published>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <summary>How Doom, Quake, Duke Nukem 3D and console games run in EiN: WebAssembly engines in a worker, files read a piece at a time, hosted matches, and a WebGL renderer for Quake.</summary>
+  </entry>
+  <entry>
+    <title>Automation: rules on readings, presses, files and the clock</title>
+    <link href="https://einhq.eu/blog/automation/"/>
+    <id>https://einhq.eu/blog/automation/</id>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+    <summary>How EiN acts on its own. A rule is a graph of nodes in a YAML file. Readings, presses, files and the clock feed it, and it runs with the rights of its owner.</summary>
+  </entry>
+  <entry>
+    <title>Devices: drivers, device nodes and the sidecar</title>
+    <link href="https://einhq.eu/blog/devices/"/>
+    <id>https://einhq.eu/blog/devices/</id>
+    <published>2026-12-18T00:00:00Z</published>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <summary>How EiN talks to sensors, plugs, screens and cameras: a device is a node, a driver turns its language into readings, and a sidecar runs the broker.</summary>
+  </entry>
+  <entry>
+    <title>Recipes and Todo: what a small module is</title>
+    <link href="https://einhq.eu/blog/small-modules/"/>
+    <id>https://einhq.eu/blog/small-modules/</id>
+    <published>2026-12-16T00:00:00Z</published>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <summary>What a small EiN module looks like: Recipes with one node type, a scraper that fills it, and Todo, whose lists are folders and Markdown files.</summary>
+  </entry>
+  <entry>
+    <title>SSH and SFTP: the server, the mounts and the ssh2-ts library</title>
+    <link href="https://einhq.eu/blog/ssh-and-sftp/"/>
+    <id>https://einhq.eu/blog/ssh-and-sftp/</id>
+    <published>2026-12-14T00:00:00Z</published>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary>EiN is an SSH server and client. It gives a shell and SFTP into its tree, and mounts folders of other machines there. The TypeScript library ssh2-ts speaks the protocol for both.</summary>
+  </entry>
+  <entry>
+    <title>EiN&apos;s bash in depth: the parser, the executor and bash&apos;s own test suite</title>
+    <link href="https://einhq.eu/blog/bash-in-depth/"/>
+    <id>https://einhq.eu/blog/bash-in-depth/</id>
+    <published>2026-12-12T00:00:00Z</published>
+    <updated>2026-12-12T00:00:00Z</updated>
+    <summary>How EiN’s bash is built: a parser, an executor and bash’s own test suite, which checks both. The executor leaves the outside world to its host.</summary>
+  </entry>
+  <entry>
+    <title>The Archive: the albums as folders on disk</title>
+    <link href="https://einhq.eu/blog/album-folders/"/>
+    <id>https://einhq.eu/blog/album-folders/</id>
+    <published>2026-12-10T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <summary>The Album folders module keeps every album as a folder on disk, with real files made from hard links. It is for file managers, shared folders and other photo programs.</summary>
+  </entry>
+  <entry>
+    <title>The Archive: search and the Assistant</title>
+    <link href="https://einhq.eu/blog/archive-search/"/>
+    <id>https://einhq.eu/blog/archive-search/</id>
+    <published>2026-12-08T00:00:00Z</published>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <summary>How EiN searches a family archive by words, pictures, people and dates, and how the Assistant answers questions by running EiN&apos;s commands as the person who asks.</summary>
+  </entry>
+  <entry>
+    <title>The Archive: what EiN derives from each file</title>
+    <link href="https://einhq.eu/blog/what-ein-derives/"/>
+    <id>https://einhq.eu/blog/what-ein-derives/</id>
+    <published>2026-12-05T00:00:00Z</published>
+    <updated>2026-12-05T00:00:00Z</updated>
+    <summary>How EiN turns a photo or a video into something you can search and play: the Media module&apos;s pipelines and pools, and the media service that holds the models.</summary>
+  </entry>
+  <entry>
+    <title>The Archive: files, albums, people and places</title>
+    <link href="https://einhq.eu/blog/the-archive/"/>
+    <id>https://einhq.eu/blog/the-archive/</id>
+    <published>2026-12-03T00:00:00Z</published>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <summary>How EiN&apos;s Archive module keeps a family&apos;s photos, people and places as nodes in one tree, and how a file gets from an upload into an album.</summary>
+  </entry>
   <entry>
     <title>EiN&apos;s core: nodes, the VFS, the shell and pipelines</title>
     <link href="https://einhq.eu/blog/meet-ein/"/>
     <id>https://einhq.eu/blog/meet-ein/</id>
     <published>2026-12-01T00:00:00Z</published>
     <updated>2026-12-01T00:00:00Z</updated>
-    <summary>EiN is a self-hosted platform for a household. It is one process, written in TypeScript on Deno, with PostgreSQL beside it. It is loosely modelled on a Unix system.</summary>
+    <summary>A technical introduction to EiN&apos;s core: a Unix-like tree of typed nodes, a VFS over several stores, a bash shell behind every interface, and pipelines that react to every change.</summary>
   </entry>
 </feed>

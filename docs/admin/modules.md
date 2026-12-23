@@ -416,6 +416,11 @@ updates them together, when it has a release that accepts it (mod outdated says)
 installs it all the same`. `mod install --force` updates anyway, leaving the modules that do not
 accept it with their setup failing, and also fetches again a commit that is installed already.
 
+Some modules put a file of their own in `/etc` for you to change, such as the assistant's
+`/etc/assistant-prompt.md`. An update replaces it when nobody has changed it, and otherwise leaves
+yours and warns that the module has another
+([What a module adds to /etc](../reference/config-files.md#what-a-module-adds-to-etc)).
+
 ## See what changed
 
 A module installed from its repository has a **Changes** tab: the commits of its repository, newest

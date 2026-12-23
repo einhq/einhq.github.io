@@ -107,7 +107,11 @@ and these take the new name with them:
 - their personal group, and their place in other groups;
 - the settings that name them, such as the default owner;
 - what modules keep by their name, such as the [todo items](../todo/index.md) they are to do or
-  have done.
+  have done, and what shows or watches something in their home folder, such as a
+  [dashboard](../dashboard/index.md)'s card or an [automation](../automation/automations.md).
+
+What still has the old name, such as a shell line of an automation that names their old home folder, is
+listed under the name, with what to do about it; in the terminal, `user-rename` prints it.
 
 Renaming signs them out everywhere, so tell them the new name. Addresses kept outside EiN that go
 through their home folder, such as an SFTP program's bookmark, need the new name too. The built-in
@@ -253,7 +257,8 @@ In a group's panel:
 - **Profile** changes its **Title** and **Description**, saved with **Save profile**.
 - **Name** changes what commands and settings call the group: type the new one and choose **Rename**.
   Its shared home moves with it, its members stay, what is shared with it stays shared, and
-  what modules keep by its name follows.
+  what modules keep by its name follows, as do the dashboards' cards and the automations that show
+  or watch something in its home. What still has the old name is listed under it.
   Built-in groups keep their names, and a personal group is renamed with its account.
 - **Members** has a box per account: tick to add, untick to remove. Whoever you tick sees everything
   shared with the group, from their next sign-in. Beside each member is **Member** or **Admin**,

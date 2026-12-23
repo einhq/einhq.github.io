@@ -188,6 +188,11 @@ Each card has an `id`, the card it is (`<module>.<name>`), its `size` in columns
 it, without your comments. What cannot be read, such as a card no module offers, is shown on the
 page while you arrange it.
 
+When an account or a group [gets a new name](../admin/accounts.md#username), its home moves, and the
+cards that show something in it, such as a todo list, follow. They do not follow a folder or a list
+you move yourself: set the card again. If a home was renamed before EiN did this, the administrator
+runs `renamed-dashboard group friends neighbours` (or `user`) with the old name and the new one.
+
 ```bash
 # in EiN's terminal
 dashboards                                            # the dashboards you can see

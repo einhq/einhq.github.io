@@ -318,7 +318,7 @@ You can do this if you may change the album.
    album's name.
 3. Follow the upload under the **Uploads** button, which appears in the top bar as soon as you
    drop or pick the files; while a large drop is still being read, it says "Reading the dropped
-   files…". It shows each upload's progress, with **Cancel** while files are going up,
+   files…". It shows each upload's progress, with **Pause** and **Cancel** while files are going up,
    **Retry failed** when some failed, and **Clear**.
 
 The files go straight into the album; they skip [staging](staging.md). They are shared as the

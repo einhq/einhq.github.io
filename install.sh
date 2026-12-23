@@ -34,9 +34,9 @@
 #   --timezone ZONE     the time zone EiN runs in, such as Europe/Stockholm (default: this machine's)
 #
 # Every other option is setup.sh's, passed on as it is (`--help` there lists them): --ems, --llm,
-# --devices, --module NAME, --db-dir DIR, --engine, --name NAME, --source URL, --insecure-source. The checks follow them: the media
-# service needs the most of the machine, the card only matters with it or the model. The secrets
-# come in the environment, kept off the command line:
+# --devices, --module NAME, --db-dir DIR, --volatile-dir DIR, --engine, --name NAME, --source URL,
+# --insecure-source. The checks follow them: the media service needs the most of the machine, the card
+# only matters with it or the model. The secrets come in the environment, kept off the command line:
 #
 #   INITIAL_ADMIN_PASSWORD  the admin's first password, instead of asking or making one
 #   EIN_SOURCE_KEY          the token for --source's repositories, when they are private
@@ -275,13 +275,13 @@ options() {
       --insecure-source) insecure=1 ;;
       --module | --source | --data | --http-port | --ssh-port | --bind | --timezone | --engine) next=${arg#--} ;;
       --restore) next=restore ;;
-      --db-dir | --only | --name) next=value ;;
+      --db-dir | --volatile-dir | --only | --name) next=value ;;
     esac
   done
   # setup.sh would take a folder as given, relative to ~/ein: it gets it whole.
   local i
   for i in "${!pass[@]}"; do
-    case ${pass[i]} in --data | --restore) [ $((i + 1)) -ge ${#pass[@]} ] || pass[i + 1]=$(absolute "${pass[i + 1]}") ;; esac
+    case ${pass[i]} in --data | --db-dir | --volatile-dir | --restore) [ $((i + 1)) -ge ${#pass[@]} ] || pass[i + 1]=$(absolute "${pass[i + 1]}") ;; esac
   done
 }
 
@@ -481,7 +481,7 @@ expand() {
   for arg in "$@"; do
     found=
     case $prev in
-      --module | --source | --only | --db-dir | --data | --http-port | --ssh-port | --bind | --timezone | --engine) ;;
+      --module | --source | --only | --db-dir | --volatile-dir | --data | --http-port | --ssh-port | --bind | --timezone | --engine) ;;
       *)
         for entry in "${MODULES[@]}"; do
           IFS='|' read -r name needs about <<<"$entry"

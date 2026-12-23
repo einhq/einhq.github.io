@@ -166,9 +166,9 @@
 </tbody></table>
 </div>
 <p>The files from the deployment are replaced when <code>setup.sh</code> brings the folder up to date at the start of every run, so changes belong in <code>.env</code>, not in <code>compose.yaml</code>. <code>setup.sh --help</code> lists its options, and <a href="../admin/install.html">Installing in detail</a> explains each.</p>
-<p>The database is in <code>data/db</code>, or in the folder <code>setup.sh --db-dir</code> named. <a href="../admin/data.html">Your data: backup, moving and removing</a> says how to keep it.</p>
+<p>The database is in <code>data/db</code>, or in the folder <code>setup.sh --db-dir</code> named, and the renditions in <code>data/files-volatile</code>, or in the folder <code>setup.sh --volatile-dir</code> named. <a href="../admin/data.html">Your data: backup, moving and removing</a> says how to keep it.</p>
 <h3 id="env">.env<a class="anchor" href="#env" aria-label="Link to this section"></a></h3>
-<p><code>.env</code> is read in two ways. Compose reads it to fill in <code>compose.yaml</code>, EiN&#39;s container gets every line of it as its environment, and the media service&#39;s its <code>EMS_</code> lines and <code>TZ</code> alone, which <code>setup.sh</code> names to it in <code>compose.override.yaml</code>. <code>setup.sh</code> writes it once, with mode <code>0600</code>, and from then on changes only the lines its options set: <code>EIN_EMS</code>, <code>EIN_LLM</code>, <code>EIN_MODULES</code>, <code>EIN_SOURCE</code>, <code>EIN_SOURCE_KEY</code>, <code>EIN_SOURCE_INSECURE</code> and <code>EIN_DB_DIR</code>, and adds <code>EIN_ENGINE</code> to a <code>.env</code> written before it had that line. It also moves <code>EIN_HTTP_PORT</code> or <code>EIN_SSH_PORT</code> to the next free port when another program holds it, and with a Forgejo or Gitea source keeps <code>CFG_MODULE_SOURCES</code>, <code>CFG_MODULE_SOURCES_KEY</code> and, for a plain HTTP source, <code>CFG_MODULE_SOURCES_INSECURE</code> in step with <code>EIN_SOURCE</code>.</p>
+<p><code>.env</code> is read in two ways. Compose reads it to fill in <code>compose.yaml</code>, EiN&#39;s container gets every line of it as its environment, and the media service&#39;s its <code>EMS_</code> lines and <code>TZ</code> alone, which <code>setup.sh</code> names to it in <code>compose.override.yaml</code>. <code>setup.sh</code> writes it once, with mode <code>0600</code>, and from then on changes only the lines its options set: <code>EIN_EMS</code>, <code>EIN_LLM</code>, <code>EIN_MODULES</code>, <code>EIN_SOURCE</code>, <code>EIN_SOURCE_KEY</code>, <code>EIN_SOURCE_INSECURE</code>, <code>EIN_DB_DIR</code> and <code>EIN_VOLATILE_DIR</code>, and adds <code>EIN_ENGINE</code> to a <code>.env</code> written before it had that line. It also moves <code>EIN_HTTP_PORT</code> or <code>EIN_SSH_PORT</code> to the next free port when another program holds it, and with a Forgejo or Gitea source keeps <code>CFG_MODULE_SOURCES</code>, <code>CFG_MODULE_SOURCES_KEY</code> and, for a plain HTTP source, <code>CFG_MODULE_SOURCES_INSECURE</code> in step with <code>EIN_SOURCE</code>.</p>
 <p>The file the installer writes looks like this, with your own values:</p>
 <div class="code" data-lang="ini"><pre tabindex="0"><code><span class="hljs-comment"># ~/ein/.env, on the machine EiN runs on</span>
 <span class="hljs-attr">COMPOSE_PROJECT_NAME</span>=ein
@@ -199,7 +199,8 @@
 <span class="hljs-attr">EIN_SOURCE</span>=https://github.com/einhq
 <span class="hljs-attr">EIN_SOURCE_KEY</span>=
 
-<span class="hljs-attr">EIN_DB_DIR</span>=/home/anna/ein/data/db</code></pre></div>
+<span class="hljs-attr">EIN_DB_DIR</span>=/home/anna/ein/data/db
+EIN_VOLATILE_DIR=</code></pre></div>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -303,6 +304,11 @@
 <td>The database&#39;s folder, <code>db</code> in the data folder; <code>--db-dir</code> sets another. Empty keeps it in the engine&#39;s volume <code>ein_db</code>.</td>
 <td><a href="../admin/install.html">Installing in detail</a></td>
 </tr>
+<tr>
+<td><code>EIN_VOLATILE_DIR</code></td>
+<td>The renditions&#39; folder when it is another than <code>files-volatile</code> in the data folder. <code>--volatile-dir</code> sets it.</td>
+<td><a href="../admin/data.html#put-the-renditions-on-a-faster-disk">Your data</a></td>
+</tr>
 </tbody></table>
 </div>
 <p>Lines you can add:</p>
@@ -402,7 +408,7 @@ podman compose up -d    <span class="hljs-comment"># or: docker compose up -d</s
 <tr>
 <td><code>files-volatile</code></td>
 <td><code>/files-volatile</code></td>
-<td>Renditions EiN can make again: thumbnails, crops, transcodes.</td>
+<td>Renditions EiN can make again: thumbnails, crops, transcodes. <code>EIN_VOLATILE_DIR</code> puts them in another folder.</td>
 </tr>
 <tr>
 <td><code>modules</code></td>
@@ -525,6 +531,12 @@ podman compose up -d    <span class="hljs-comment"># or: docker compose up -d</s
 <td><code>0644</code></td>
 </tr>
 <tr>
+<td><code>/etc/modules/&lt;module&gt;.etc</code></td>
+<td><code>mod setup</code></td>
+<td><code>mod setup</code>, to know a file it installed that nobody changed</td>
+<td><code>0644</code></td>
+</tr>
+<tr>
 <td><code>~/.ui/nav.json</code></td>
 <td>you</td>
 <td>your sidebar and top bar</td>
@@ -574,7 +586,7 @@ podman compose up -d    <span class="hljs-comment"># or: docker compose up -d</s
 </tr>
 <tr>
 <td><code>/etc/assistant-prompt.md</code></td>
-<td><code>mod setup</code>, once; then the administrator</td>
+<td><code>mod setup</code>, until the administrator changes it</td>
 <td>the Assistant, when installed</td>
 <td></td>
 </tr>
@@ -772,7 +784,7 @@ audio/*
 </thead>
 <tbody><tr>
 <td><code>/etc/assistant-prompt.md</code></td>
-<td>The instructions the language model is given at the start of every chat. Copied from the assistant module once and never replaced, so you can edit it.</td>
+<td>The instructions the language model is given at the start of every chat. Copied from the assistant module and updated with it until you edit it.</td>
 </tr>
 <tr>
 <td><code>/etc/assistant.d/&lt;module&gt;/prompt.md</code></td>
@@ -796,7 +808,7 @@ audio/*
 </tr>
 </tbody></table>
 </div>
-<p>Each <code>/etc/assistant.d/&lt;module&gt;</code> is a link to the module&#39;s <code>etc/assistant.d</code>, so an update of the module replaces it; only <code>/etc/assistant-prompt.md</code> is yours to change. Because an update does not replace that file either, a new version of the assistant&#39;s own instructions does not reach an installation where it already exists. <a href="../assistant/teaching.html">Teaching the assistant</a> describes these files for module authors.</p>
+<p>Each <code>/etc/assistant.d/&lt;module&gt;</code> is a link to the module&#39;s <code>etc/assistant.d</code>, so an update of the module replaces it; only <code>/etc/assistant-prompt.md</code> is yours to change. An update replaces that file too for as long as you have not changed it; once you have, yours is kept. <a href="../assistant/teaching.html">Teaching the assistant</a> describes these files for module authors.</p>
 <h2 id="what-a-module-adds-to-etc">What a module adds to /etc<a class="anchor" href="#what-a-module-adds-to-etc" aria-label="Link to this section"></a></h2>
 <p>When a module is set up, at every start and after <code>mod install</code>, <code>mod setup</code> puts the module&#39;s files in place:</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
@@ -825,7 +837,7 @@ audio/*
 <tr>
 <td>any other <code>etc/</code> file</td>
 <td><code>/etc/&lt;file&gt;</code></td>
-<td>Copied once. A file already there is left as it is.</td>
+<td>Copied, and updated with the module until someone changes it.</td>
 </tr>
 <tr>
 <td><code>bin/</code></td>
@@ -839,7 +851,9 @@ audio/*
 </tr>
 </tbody></table>
 </div>
-<p>The linked files always show the module&#39;s current version. A copied file is yours after the first setup, which is why <code>mod setup</code> prints <code>etc/&lt;file&gt; already exists, skipping</code> for it later. <a href="../develop/manifest.html">The module manifest</a> and <a href="../develop/modules.html">Writing a module</a> describe a module&#39;s folders.</p>
+<p>The linked files always show the module&#39;s current version. A copied file is yours to change. <code>mod setup</code> records the checksum of what it copied in <code>/etc/modules/&lt;module&gt;.etc</code>, and a file that still has it is replaced when the module brings a new version. A file you have changed is left as it is, and when the module has a newer version than the one you changed, <code>mod setup</code> warns in EiN&#39;s log at every start:</p>
+<div class="code"><pre tabindex="0"><code>mod setup: assistant: /etc/assistant-prompt.md has been changed here and is left as it is; this version of the module has another, /usr/modules/assistant/etc/assistant-prompt.md</code></pre></div>
+<p>To take the module&#39;s version, move your file aside and run <code>mod setup &lt;module&gt;</code>. <a href="../develop/manifest.html">The module manifest</a> and <a href="../develop/modules.html">Writing a module</a> describe a module&#39;s folders.</p>
 <h2 id="back-up-and-restore">Back up and restore<a class="anchor" href="#back-up-and-restore" aria-label="Link to this section"></a></h2>
 <p>The files in EiN&#39;s tree are in the database, so a backup of the database keeps them all: <code>/etc/config</code>, <code>/etc/fstab</code>, the host key, everyone&#39;s <code>~/.ssh</code> and <code>~/.bashrc</code>. <code>setup.sh --backup</code> takes the database with <code>.env</code> and the data folder beside it; <a href="../admin/data.html">Your data: backup, moving and removing</a> says how. EiN has no command that exports its configuration files on their own; copy one with <code>cat</code> or over SFTP when you want it apart.</p>
 <h2 id="when-a-file-does-not-do-what-you-expect">When a file does not do what you expect<a class="anchor" href="#when-a-file-does-not-do-what-you-expect" aria-label="Link to this section"></a></h2>

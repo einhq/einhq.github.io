@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('ein-blog-theme') || 'light'; } catch { document.documentElement.dataset.theme = 'light'; }</script>
+    <title>The Archive: the albums as folders on disk – the EiN blog</title>
+    <meta name="description" content="The Album folders module keeps every album as a folder on disk, with real files made from hard links. It is for file managers, shared folders and other photo programs.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="canonical" href="https://einhq.eu/blog/album-folders/">
+    <link rel="alternate" type="application/atom+xml" title="The EiN blog" href="https://einhq.eu/blog/feed.xml">
+    <meta property="og:title" content="The Archive: the albums as folders on disk">
+    <meta property="og:description" content="The Album folders module keeps every album as a folder on disk, with real files made from hard links. It is for file managers, shared folders and other photo programs.">
+    <meta property="og:image" content="https://einhq.eu/blog/album-folders/card.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The Archive: the albums as folders on disk, on the EiN blog">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="EiN">
+    <meta property="og:url" content="https://einhq.eu/blog/album-folders/">
+    <meta property="article:published_time" content="2026-12-10">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../assets/icon-180.png">
+    <link rel="preload" href="../../assets/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/site.css">
+    <link rel="stylesheet" href="../../assets/docs.css">
+    <link rel="stylesheet" href="../../assets/blog.css">
+    <script type="module" src="../../assets/blog.js"></script>
+    <link rel="stylesheet" href="post.css">
+    <script type="module" src="post.js"></script>
+  </head>
+  <body class="blog">
+    <a class="skip" href="#main">Skip to the content</a>
+
+    <p class="notice">
+      <strong>Work in progress</strong>
+      <span class="notice-long">EiN runs, but nothing is released yet, and what these pages describe may change.</span>
+      <span class="notice-short">Nothing is released yet.</span>
+    </p>
+
+    <header class="bar" data-strip>
+      <div class="bar-hats" aria-hidden="true"></div>
+      <a class="brand" href="../../" aria-label="EiN, the presentation page">
+        <img src="../../assets/favicon.svg" alt="" width="26" height="26">
+        <span>EiN</span>
+      </a>
+      <nav id="chapters" aria-label="Chapters">
+        <a class="ch-core" href="../../#top">Core</a>
+        <a class="ch-assistant" href="../../#assistant">Assistant</a>
+        <a class="ch-archive" href="../../#archive">Archive</a>
+        <a class="ch-screenshots" href="../../#screenshots">Screenshots</a>
+        <a class="ch-start" href="../../#start">Getting started</a>
+        <a class="ch-docs" href="../../docs/">Docs</a>
+        <a class="ch-blog" href="../../blog/" aria-current="true">Blog</a>
+      </nav>
+      <button class="bar-theme" type="button" aria-label="Dark page" hidden><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <a class="bar-source" href="https://github.com/einhq">
+        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" />
+        </svg>
+        <span class="bar-source-label">GitHub</span>
+      </a>
+      <button class="bar-menu" type="button" aria-label="Chapters" aria-controls="chapters" aria-expanded="false" hidden><span></span></button>
+    </header>
+
+    <main id="main" class="blog-main">
+      <header class="blog-head">
+        <div class="blog-band" data-head-hats aria-hidden="true"></div>
+        <p class="crumb"><a href="../">Blog</a></p>
+        <h1>The Archive: the albums as folders on disk</h1>
+        <p class="byline"><span>The EiN team</span><time datetime="2026-12-10">10 December 2026</time><span>7 min read</span></p>
+      </header>
+      <article class="prose">
+<p>The Archive is EiN&#39;s family archive. It keeps photos, videos and recordings in <strong>albums</strong> under <code>/archive/albums</code>. An album is a node in EiN&#39;s tree, and the tree lives in PostgreSQL. A file manager on the machine cannot see the tree. The <strong>Album folders</strong> module keeps a second view of the albums: ordinary folders of real files on the disk. <a href="../meet-ein/index.html">The first post</a> explains nodes, the VFS and modules. Earlier parts of this series cover the Archive&#39;s <a href="https://einhq.eu/blog/the-archive/">files, albums, people and places</a>, <a href="https://einhq.eu/blog/what-ein-derives/">what EiN derives from each file</a> and <a href="https://einhq.eu/blog/archive-search/">search and the Assistant</a>. This part covers what is in the folders, how they follow the albums, and who can read them.</p>
+<h2 id="what-the-disk-holds-without-it">What the disk holds without it<a class="anchor" href="#what-the-disk-holds-without-it" aria-label="Link to this section"></a></h2>
+<p>EiN stores a file&#39;s bytes under the file&#39;s node id, in the <code>files</code> folder of the data folder. The path ends in the id. The file is in one of many folders with two-character names:</p>
+<div class="code" data-lang="ts"><pre tabindex="0"><code><span class="hljs-comment">// Last 2 chars are from ULID&#x27;s random suffix, giving uniform distribution</span>
+<span class="hljs-keyword">const</span> bucket = id.<span class="hljs-title function_">slice</span>(-<span class="hljs-number">2</span>);
+<span class="hljs-keyword">return</span> <span class="hljs-title function_">normalize</span>(<span class="hljs-title function_">join</span>(<span class="hljs-variable language_">this</span>.<span class="hljs-property">config</span>.<span class="hljs-property">rootPath</span> <span class="hljs-keyword">as</span> <span class="hljs-built_in">string</span>, bucket, id));</code></pre></div>
+<p>Every original is there. But the path does not say which album a file belongs to, or even what kind of file it is. Names and albums are in the database.</p>
+<h2 id="folders-of-hard-links">Folders of hard links<a class="anchor" href="#folders-of-hard-links" aria-label="Link to this section"></a></h2>
+<p>When the module is installed, <code>files/albums</code> holds one folder for each album. The folders are laid out like the albums under <code>/archive/albums</code>. A folder of albums is also a folder there:</p>
+<div class="code"><pre tabindex="0"><code>~/ein/data/files/albums/
+├── cornwall-1968/
+│   └── beach.jpg
+├── sailing-2025/
+│   └── IMG_0660.HEIC
+└── summers/
+    └── cornwall-1975/
+        └── garden.jpg</code></pre></div>
+<p>Each file in a folder is a <strong>hard link</strong> to the stored original. A hard link is a second name for the same file on disk, not a copy.</p>
+<ul>
+<li>The folders take almost no room. A thousand photos cost a thousand names.</li>
+<li>Each file has the bytes, the size and the dates of the original, because it is the original.</li>
+<li>A photo in two albums has one name in each folder, but it is still stored only once.</li>
+</ul>
+<p>A folder has the same name as the album in the tree. That is the name in the album&#39;s address, not the title on its card. Each file also has the same name as in the album. A photo can be <a href="../../docs/archive/albums.html">added to an album as a link</a>, and in that album&#39;s folder it is a real file, like the others. When EiN stacks similar photos into one, the folder still holds all of them.</p>
+<figure class="shot"><a href="../../assets/shots/albums@2x.webp"><img src="../../assets/shots/albums.webp" srcset="../../assets/shots/albums.webp 1x, ../../assets/shots/albums@2x.webp 2x" alt="The Albums page in the demo. Each album has a card with a cover, a title, the years and the number of pictures" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>The albums of the demo&#39;s invented family. On disk, each album would be a folder named after its address.</figcaption></figure>
+<h2 id="what-is-left-out">What is left out<a class="anchor" href="#what-is-left-out" aria-label="Link to this section"></a></h2>
+<p>The folders hold <strong>originals and nothing else</strong>.</p>
+<ul>
+<li>Faces, people, places, descriptions and comments are nodes and attributes in EiN&#39;s database. Thumbnails and video renditions are files on another tier.</li>
+<li>A hard link cannot cross from one filesystem to another. Some files do not have their bytes on the <strong>disk tier</strong>, beside the originals. Such a file is left out and counted.</li>
+<li>Staging can suggest albums. Such an album is not there until someone files it.</li>
+<li><strong>Hidden</strong> pictures and albums are never on disk. When you hide something in EiN, every sign-in leaves it out, yours too. A sign-in shows hidden things only after you turn them on there with its password. A folder has no way to do that.</li>
+</ul>
+<h2 id="how-the-folders-follow-the-albums">How the folders follow the albums<a class="anchor" href="#how-the-folders-follow-the-albums" aria-label="Link to this section"></a></h2>
+<p>The module consists of one command, <code>album-folders</code>, and a <strong>service</strong> that runs <code>album-folders watch</code>. It uses no pipeline, and it writes nothing back to EiN.</p>
+<p>The service makes a <strong>queue</strong> node at <code>/var/queues/album-folders</code>. It binds the queue to the events that can change a folder:</p>
+<div class="code" data-lang="ts"><pre tabindex="0"><code><span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> <span class="hljs-variable constant_">ALBUM_FOLDERS_ROUTING_KEYS</span> = [
+  <span class="hljs-string">&#x27;system.vfs.album.created&#x27;</span>,
+  <span class="hljs-string">&#x27;system.vfs.album.deleted&#x27;</span>,
+  <span class="hljs-string">&#x27;system.vfs.album.moved&#x27;</span>,
+  <span class="hljs-string">&#x27;system.vfs.album.child-attached&#x27;</span>,
+  <span class="hljs-string">&#x27;system.vfs.album.child-detached&#x27;</span>,
+  <span class="hljs-string">&#x27;system.vfs.directory.moved&#x27;</span>,
+  <span class="hljs-string">&#x27;system.vfs.directory.child-detached&#x27;</span>,
+  <span class="hljs-string">&#x27;system.vfs.file.created&#x27;</span>,
+  <span class="hljs-string">&#x27;system.vfs.file.moved&#x27;</span>,
+  <span class="hljs-string">&#x27;system.vfs.file.deleted&#x27;</span>,
+];</code></pre></div>
+<p>An event only says <strong>where to look again</strong>. The service collects the albums that the events concern. It waits until two seconds pass without a change, and then it compares each folder with its album:</p>
+<ol>
+<li>It asks the Archive&#39;s <code>members-album</code> which files the album holds. This keeps the rules for that in one place.</li>
+<li>It finds where each file&#39;s bytes are on disk.</li>
+<li>It compares by <strong>inode</strong>, the number that identifies a file on disk. A name that already points to the right file is left alone.</li>
+<li>It makes the links that are missing and removes what no member wants. It makes a new link under a temporary name and then renames it into place, so a reader sees either the old file or the new one.</li>
+</ol>
+<p>Try it on a small archive:</p>
+<figure class="demo" id="folders"><p class="demo-fallback">There are two albums, and each one is a folder of hard links. When you add a photo to a second album, the same file gets a second name. When you move an album, its folder moves too. Making an album private changes nothing on disk. A hidden photo leaves the folders, and a deleted photo loses every name it had.</p></figure><p>Events alone are not enough. While the service is stopped, it misses some of them. It also deliberately does not follow a change of one file&#39;s permissions, because every processing step updates files too. So the service compares <strong>everything</strong> when it starts, and again <strong>every hour</strong>. At the latest, a hidden photo leaves the folders then.</p>
+<p>A full comparison removes files, so it has two guards. First, the module only uses a folder that is empty or that it has marked as its own. Second, it stops when it would remove more than half the files because their albums are gone. An archive that is not yet in place looks like that.</p>
+<p>In EiN&#39;s terminal, the administrator can run a comparison by hand with <code>sync</code>. With <code>--dry-run</code>, the command only counts:</p>
+<div class="code" data-lang="console"><pre tabindex="0"><code><span class="hljs-meta prompt_">$ </span><span class="language-bash">album-folders <span class="hljs-built_in">sync</span> --dry-run</span>
+5 albums: 1 linked, 2 removed, 4 in place (dry run)</code></pre></div>
+<h2 id="who-can-read-the-folders">Who can read the folders<a class="anchor" href="#who-can-read-the-folders" aria-label="Link to this section"></a></h2>
+<p><strong>Albums&#39; permissions do not carry over.</strong> A folder on disk knows nothing about EiN&#39;s users. Anyone who can read the folders sees every album in them, including a <strong>private</strong> one. In EiN, only the owner of a private album and the administrator see it. To keep something out of the folders, hide it.</p>
+<p>The folders are <strong>read-only</strong>, mode <code>0555</code>, so a file manager cannot add, rename or remove anything in them. The files in them are different:</p>
+<aside class="callout callout-warning"><p class="callout-title">Warning</p>
+<p>A file in a folder is the original. If a program saves an edit into it, the picture in EiN changes, and EiN does not know about it. Give every person and every program read-only access to the folders.</p>
+</aside>
+<p>Uploaded photos, videos and recordings are <strong>frozen</strong>, and a frozen file is read-only on disk. But not every file in an archive is frozen, so do not rely on this.</p>
+<p>The data folder belongs to one user on the machine and is closed to all others. A shared folder is one way to let the rest of the household in. This Samba share reads the files as the owner and writes nothing:</p>
+<div class="code" data-lang="ini"><pre tabindex="0"><code><span class="hljs-section">[albums]</span>
+<span class="hljs-attr">path</span> = /home/helen/ein/data/files/albums
+read <span class="hljs-attr">only</span> = <span class="hljs-literal">yes</span>
+force <span class="hljs-attr">user</span> = helen</code></pre></div>
+<p>A file manager, a media player or a television can then browse the albums, if it can open such a share. For a program on the machine itself, a bind mount that is remounted read-only does the same. <a href="../../docs/album-folders/index.html#share-them-read-only">The documentation</a> has the commands.</p>
+<h2 id="backups">Backups<a class="anchor" href="#backups" aria-label="Link to this section"></a></h2>
+<p>EiN&#39;s own <a href="../../docs/admin/data.html#back-up-ein">backup</a> leaves <code>files/albums</code> out. The backup already holds the originals, and the module makes the folders again after a restore. When a tool such as <code>rsync -a</code> copies the data folder, it writes each hard link as a separate file. Every picture in an album would then be stored twice, so exclude <code>/files/albums</code>.</p>
+<p>When a picture is deleted for good, it leaves every folder it was in. Its space is not freed until then.</p>
+<h2 id="folders-or-sftp">Folders or SFTP<a class="anchor" href="#folders-or-sftp" aria-label="Link to this section"></a></h2>
+<p>The folders are not the only way to get in from outside. EiN has its own SSH server, and <a href="../../docs/shell/ssh-sftp.html">SFTP</a> shows the whole tree, including the albums.</p>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Album folders</th>
+<th>SFTP</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Reached through</td>
+<td>the machine&#39;s disk, or a share</td>
+<td>EiN&#39;s SSH server</td>
+</tr>
+<tr>
+<td>Who sees what</td>
+<td>everyone with read access sees it all</td>
+<td>each person signs in, and EiN&#39;s permissions apply</td>
+</tr>
+<tr>
+<td>Writing</td>
+<td>none</td>
+<td>what your permissions allow</td>
+</tr>
+<tr>
+<td>A photo added to an album</td>
+<td>a real file</td>
+<td>a symbolic link to where the photo is</td>
+</tr>
+<tr>
+<td>What EiN knows of a picture</td>
+<td>not there</td>
+<td>in a hidden folder beside it, <code>beach.jpg_</code></td>
+</tr>
+<tr>
+<td>While EiN is stopped</td>
+<td>still there</td>
+<td>not available</td>
+</tr>
+</tbody></table>
+</div>
+<p>Use the folders for a program that only reads files and should see all the albums. Use SFTP to copy files in, or when each person should see only what they are allowed to see.</p>
+<h2 id="installing-it">Installing it<a class="anchor" href="#installing-it" aria-label="Link to this section"></a></h2>
+<p>The module needs the Archive. Install it from <strong>Settings → Modules</strong>, or in EiN&#39;s terminal:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>mod install album-folders</code></pre></div>
+<p>The service starts and makes the folders. <code>album-folders status</code> says where the folders are and what the last full comparison found. Two settings choose the location of the folders and how often everything is compared. The location must stay on the same filesystem as <code>files</code>.</p>
+<p><a href="../../docs/album-folders/index.html">The documentation</a> covers the module from the user&#39;s side, and the source is on <a href="https://github.com/einhq/module-album-folders">GitHub</a>.</p>
+
+      </article>
+      <footer class="docs-foot">
+        <nav class="pager" aria-label="Newer and older post"><a class="prev" href="../archive-search/" rel="prev"><span>Older</span>The Archive: search and the Assistant</a><a class="next" href="../bash-in-depth/" rel="next"><span>Newer</span>EiN's bash in depth: the parser, the executor and bash's own test suite</a></nav>
+        <p class="page-source"><a href="../">Every post</a> · <a href="https://github.com/einhq/einhq.github.io/blob/main/blog/album-folders/index.md">This post's source</a> · <a href="../feed.xml">Feed</a></p>
+      </footer>
+    </main>
+  </body>
+</html>

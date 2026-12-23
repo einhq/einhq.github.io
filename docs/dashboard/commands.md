@@ -2,9 +2,9 @@
 
 # Dashboards commands
 
-The commands the dashboards module adds. They are there once the module is installed. 9 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
+The commands the dashboards module adds. They are there once the module is installed. 10 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
 
-[dashboard-card-add](#dashboard-card-add) · [dashboard-card-remove](#dashboard-card-remove) · [dashboard-card-set](#dashboard-card-set) · [dashboard-cards](#dashboard-cards) · [dashboard-copy](#dashboard-copy) · [dashboard-create](#dashboard-create) · [dashboard-set](#dashboard-set) · [dashboard-show](#dashboard-show) · [dashboards](#dashboards)
+[dashboard-card-add](#dashboard-card-add) · [dashboard-card-remove](#dashboard-card-remove) · [dashboard-card-set](#dashboard-card-set) · [dashboard-cards](#dashboard-cards) · [dashboard-copy](#dashboard-copy) · [dashboard-create](#dashboard-create) · [dashboard-set](#dashboard-set) · [dashboard-show](#dashboard-show) · [dashboards](#dashboards) · [renamed-dashboard](#renamed-dashboard)
 
 ## D
 
@@ -234,3 +234,27 @@ dashboards
 ```
 
 With `JSON_OUTPUT=1`: One entry per dashboard: path, name, color, description, columns, its cards laid out as tiles (x, y, w, h, color), owner, modified, and whether you may change it.
+
+## R
+
+### `renamed-dashboard`
+
+Have the cards on everyone's dashboards that show something in an account's or a group's home, such as a todo list, find it under the home's new name. user-rename and group-rename run it; run it yourself when one warned that a dashboard still has the old name, or for a home renamed before.
+
+<small>administrators only · changes things</small>
+
+```text
+renamed-dashboard <kind> <from> <to>
+```
+
+| Argument | What it is                       |
+| -------- | -------------------------------- |
+| `<kind>` | user or group, what was renamed. |
+| `<from>` | the old name.                    |
+| `<to>`   | the new name.                    |
+
+```bash
+renamed-dashboard group friends neighbours
+```
+
+With `JSON_OUTPUT=1`: dashboards, the paths of those that were changed.

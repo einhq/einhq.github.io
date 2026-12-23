@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('ein-blog-theme') || 'light'; } catch { document.documentElement.dataset.theme = 'light'; }</script>
+    <title>Games: WebAssembly engines in a worker, files read on demand, and hosted matches – the EiN blog</title>
+    <meta name="description" content="How Doom, Quake, Duke Nukem 3D and console games run in EiN: WebAssembly engines in a worker, files read a piece at a time, hosted matches, and a WebGL renderer for Quake.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="canonical" href="https://einhq.eu/blog/games/">
+    <link rel="alternate" type="application/atom+xml" title="The EiN blog" href="https://einhq.eu/blog/feed.xml">
+    <meta property="og:title" content="Games: WebAssembly engines in a worker, files read on demand, and hosted matches">
+    <meta property="og:description" content="How Doom, Quake, Duke Nukem 3D and console games run in EiN: WebAssembly engines in a worker, files read a piece at a time, hosted matches, and a WebGL renderer for Quake.">
+    <meta property="og:image" content="https://einhq.eu/blog/games/card.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Games: WebAssembly engines in a worker, files read on demand, and hosted matches, on the EiN blog">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="EiN">
+    <meta property="og:url" content="https://einhq.eu/blog/games/">
+    <meta property="article:published_time" content="2026-12-21">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../assets/icon-180.png">
+    <link rel="preload" href="../../assets/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/site.css">
+    <link rel="stylesheet" href="../../assets/docs.css">
+    <link rel="stylesheet" href="../../assets/blog.css">
+    <script type="module" src="../../assets/blog.js"></script>
+    <link rel="stylesheet" href="post.css">
+    <script type="module" src="post.js"></script>
+  </head>
+  <body class="blog">
+    <a class="skip" href="#main">Skip to the content</a>
+
+    <p class="notice">
+      <strong>Work in progress</strong>
+      <span class="notice-long">EiN runs, but nothing is released yet, and what these pages describe may change.</span>
+      <span class="notice-short">Nothing is released yet.</span>
+    </p>
+
+    <header class="bar" data-strip>
+      <div class="bar-hats" aria-hidden="true"></div>
+      <a class="brand" href="../../" aria-label="EiN, the presentation page">
+        <img src="../../assets/favicon.svg" alt="" width="26" height="26">
+        <span>EiN</span>
+      </a>
+      <nav id="chapters" aria-label="Chapters">
+        <a class="ch-core" href="../../#top">Core</a>
+        <a class="ch-assistant" href="../../#assistant">Assistant</a>
+        <a class="ch-archive" href="../../#archive">Archive</a>
+        <a class="ch-screenshots" href="../../#screenshots">Screenshots</a>
+        <a class="ch-start" href="../../#start">Getting started</a>
+        <a class="ch-docs" href="../../docs/">Docs</a>
+        <a class="ch-blog" href="../../blog/" aria-current="true">Blog</a>
+      </nav>
+      <button class="bar-theme" type="button" aria-label="Dark page" hidden><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <a class="bar-source" href="https://github.com/einhq">
+        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" />
+        </svg>
+        <span class="bar-source-label">GitHub</span>
+      </a>
+      <button class="bar-menu" type="button" aria-label="Chapters" aria-controls="chapters" aria-expanded="false" hidden><span></span></button>
+    </header>
+
+    <main id="main" class="blog-main">
+      <header class="blog-head">
+        <div class="blog-band" data-head-hats aria-hidden="true"></div>
+        <p class="crumb"><a href="../">Blog</a></p>
+        <h1>Games: WebAssembly engines in a worker, files read on demand, and hosted matches</h1>
+        <p class="byline"><span>The EiN team</span><time datetime="2026-12-21">21 December 2026</time><span>20 min read</span></p>
+      </header>
+      <article class="prose">
+<p>The <a href="../../docs/games/index.html">Games</a> module gives EiN a page of games that are played in the browser. It contains <strong>no game and no engine</strong>, and it knows none by name. The games and engines come from <strong>game modules</strong>. Anyone can write one, and install it from a repository. This post uses four of them as examples, for Doom, Quake, Duke Nukem 3D and old consoles. This post covers how a game module plugs in, how an engine written for DOS or Windows runs beside a web page, how it reads its files, and how people play together. It then looks at three of the engines in turn, Doom, Quake and Duke Nukem 3D, and at what each of them needed. <a href="../meet-ein/index.html">The post about the core</a> explains nodes and modules.</p>
+<figure class="shot"><a href="four@2x.webp"><img src="four.webp" srcset="four.webp 1x, four@2x.webp 2x" alt="Four games running in the browser: a pistol pointing down a corridor, a rusty industrial hall, a rooftop behind a chain-link fence at night, and a platform game with a green squirrel." width="1080" height="611" loading="lazy" decoding="async"></a><figcaption>Freedoom, LibreQuake, Duke Nukem 3D&#39;s shareware episode and Nova the Squirrel, a homebrew NES game. Each picture is a frame from the game&#39;s page in EiN.</figcaption></figure>
+<h2 id="four-game-modules">Four game modules<a class="anchor" href="#four-game-modules" aria-label="Link to this section"></a></h2>
+<p>These modules are not EiN&#39;s own. Each one has its own repository and its own release history:</p>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Games</th>
+<th>Engines</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/fredrik/ein-module-doom">doom</a></td>
+<td>Doom, Heretic, Hexen, Strife</td>
+<td><a href="https://github.com/fabiangreffrath/crispy-doom">Crispy Doom</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/mattiasrunge/ein-module-quake">quake</a></td>
+<td>Quake, Quake II, Quake III Arena</td>
+<td><a href="https://github.com/erysdren/quakegeneric">quakegeneric</a>, <a href="https://github.com/yquake2/yquake2">Yamagi Quake II</a>, <a href="https://github.com/ioquake/ioq3">ioquake3</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/mattiasrunge/ein-module-duke3d">duke3d</a></td>
+<td>Duke Nukem 3D</td>
+<td><a href="https://www.eduke32.com/">EDuke32</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/mattiasrunge/ein-module-retro">retro</a></td>
+<td>NES, Super NES, Mega Drive, Master System</td>
+<td>The <a href="https://www.libretro.com">libretro</a> cores FCEUmm, Snes9x and Genesis Plus GX</td>
+</tr>
+</tbody></table>
+</div>
+<p>An administrator installs a module by its address, in EiN&#39;s terminal or under <strong>Settings → Modules</strong>. If Games is missing, it is installed too:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>mod install https://github.com/fredrik/ein-module-doom
+mod install https://github.com/mattiasrunge/ein-module-quake
+mod install https://github.com/mattiasrunge/ein-module-duke3d
+mod install https://github.com/mattiasrunge/ein-module-retro</code></pre></div>
+<p>The modules come <strong>without game data</strong>. Some data may be passed on freely, such as <a href="https://freedoom.github.io">Freedoom</a>, <a href="https://github.com/lavenderdotpet/LibreQuake">LibreQuake</a> and the shareware episodes of the time. The Games page offers this data under <strong>Free downloads</strong>, and the terminal offers it too:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>games-fetch doom freedoom2
+games-fetch quake librequake</code></pre></div>
+<p>For everything else, you bring <strong>the files of your own copy</strong>. Drop <code>doom2.wad</code>, a folder with Quake&#39;s paks or a console&#39;s ROM on the page, and it becomes a game.</p>
+<figure class="shot"><a href="games@2x.webp"><img src="games.webp" srcset="games.webp 1x, games@2x.webp 2x" alt="The Games page: three servers listed under Playing now, and cards for Duke Nukem 3D, Freedoom, Hexen, LibreQuake, Nova the Squirrel and Quake. Each card names its module." width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>One page with games from four modules. A module&#39;s own commands supply every card, and every server under Playing now.</figcaption></figure>
+<h2 id="how-a-game-module-plugs-in">How a game module plugs in<a class="anchor" href="#how-a-game-module-plugs-in" aria-label="Link to this section"></a></h2>
+<p>A game module describes itself in one file, <code>etc/games.d/games.json</code>. This is the start of the file in the doom module, with one of its offers:</p>
+<div class="code" data-lang="json"><pre tabindex="0"><code><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Doom&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;icon&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;skull&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;route&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/games/doom&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;list&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;doom-wads&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;fetch&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;doom-fetch&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;offers&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;freedoom2&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Freedoom: Phase 2&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;genre&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Shooter&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;download&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">24143781</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;url&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;https://github.com/freedoom/freedoom/releases/download/v0.13.0/freedoom-0.13.0.zip&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;sha256&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;3f9b264f3e3ce503b4fb7f6bdcb1f419d93c7b546f4df3e874dd878db9688f59&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;keep&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;from&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;freedoom-0.13.0/freedoom2.wad&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;to&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;freedoom2.wad&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;drops&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;place&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;new&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;label&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;a PWAD, levels for one of them&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;\\.wad$&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;magic&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;at&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;text&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;PWAD&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p><code>list</code> names the command that returns the module&#39;s games. <code>offers</code> are the free downloads, and each one is checked against its <strong>SHA-256</strong>. <code>drops</code> says which dropped files belong to the module. It goes by the file&#39;s name and its first bytes. The page tries these rules in the browser, before anything is uploaded.</p>
+<p>A game is a node of type <code>game</code> in <code>/archive/games</code>, with the module&#39;s files inside it. Its title, year and genre are attributes, so <strong>search finds a game</strong> like it finds anything else. The game&#39;s access list decides who may play it. The things that a player keeps go in their own home, in <code>~/.games/&lt;module&gt;/&lt;game&gt;/</code>. So a game saved on one computer is also there on the next one.</p>
+<p>The module only needs to supply its engine, and a page that gives the engine to Games. Games draws that page and does the rest: the cover, the keys, touch controls on a phone, screenshots, sound, saves and multiplayer.</p>
+<h2 id="an-engine-in-a-web-worker">An engine in a Web Worker<a class="anchor" href="#an-engine-in-a-web-worker" aria-label="Link to this section"></a></h2>
+<p>The engines are written in C and C++, and built to <strong>WebAssembly</strong> with Emscripten. None of them runs on the page itself. Each one runs in a <strong>Web Worker</strong>, which is a separate thread. So a slow frame in the game does not hold up the page around it.</p>
+<p>Emscripten programs usually use the browser through Emscripten&#39;s port of SDL. This port listens to the page&#39;s DOM events, but a worker has no DOM. So each engine has its own small <strong>platform layer</strong> instead of SDL: a few functions for keys, sound, network and frames. In the worker, the module wraps the engine in an object that Games drives. This is the main part of that object&#39;s type:</p>
+<div class="code" data-lang="ts"><pre tabindex="0"><code><span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">Engine</span>&lt;P = <span class="hljs-built_in">unknown</span>&gt; = {
+  <span class="hljs-comment">/** Load the engine and start the game; the page is told it started once this resolves. */</span>
+  <span class="hljs-title function_">boot</span>(<span class="hljs-attr">boot</span>: <span class="hljs-title class_">Boot</span>&lt;P&gt;): <span class="hljs-built_in">void</span> | <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-built_in">void</span>&gt;;
+  <span class="hljs-comment">/** Run the game on by a frame, or by the time since the last tick. */</span>
+  <span class="hljs-title function_">tick</span>(): <span class="hljs-built_in">void</span> | <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-built_in">void</span>&gt;;
+  <span class="hljs-comment">/** The frame drawn since the last time it was asked, as a picture to hand over; nothing when none was. */</span>
+  <span class="hljs-title function_">frame</span>(): <span class="hljs-title class_">ImageBitmap</span> | <span class="hljs-literal">undefined</span>;
+  <span class="hljs-comment">/** The next `frames` frames of sound at the page&#x27;s sample rate (`Boot.sampleRate`), interleaved 16-bit stereo. */</span>
+  sound?(<span class="hljs-attr">frames</span>: <span class="hljs-built_in">number</span>): <span class="hljs-title class_">Int16Array</span>&lt;<span class="hljs-title class_">ArrayBuffer</span>&gt; | <span class="hljs-literal">undefined</span>;
+  <span class="hljs-comment">/** A key of the engine&#x27;s own numbering went down or up. */</span>
+  key?(<span class="hljs-attr">pressed</span>: <span class="hljs-built_in">boolean</span>, <span class="hljs-attr">key</span>: <span class="hljs-built_in">number</span>): <span class="hljs-built_in">void</span>;
+};</code></pre></div>
+<p>At each animation frame, the page sends the worker a <strong>tick</strong>. The worker runs the game, and answers with the frame and the sound for the time that has passed. The page does not send a new tick until the worker has answered the last one, so a slow machine draws fewer frames instead of falling behind. Pictures and sound are <strong>transferred</strong>, not copied. There is no shared memory. A browser only gives shared memory to pages that isolate themselves with special headers.</p>
+<p><code>tick</code> expects the engine to return after each frame, and most engines could be made to do that. EDuke32 still has its own loops, and these expect to run until they are done. So EDuke32 is built with Emscripten&#39;s <strong>ASYNCIFY</strong>. It can unwind the C stack in the middle of a loop and let the worker go on. At the next tick, it restores the stack.</p>
+<p>A game has its own rate, which is not the screen&#39;s rate:</p>
+<ul>
+<li><strong>Doom</strong> counts 35 tics a second. Crispy Doom draws as often as the screen refreshes, and it draws the movement between the tics.</li>
+<li><strong>A console</strong> runs at its own speed, about 60 frames a second. The worker runs the frames that are due. On a 60 Hz screen that is one frame each time, and now and then one more or one fewer.</li>
+<li><strong>Sound</strong> has a clock of its own. The page plays it from a short queue. The retro module resamples the sound slightly faster or slower, so that the queue keeps a few frames&#39; worth waiting. This way there are no gaps, and the sound never drifts from the picture.</li>
+</ul>
+<h2 id="reading-a-file-a-piece-at-a-time">Reading a file a piece at a time<a class="anchor" href="#reading-a-file-a-piece-at-a-time" aria-label="Link to this section"></a></h2>
+<p>A game&#39;s data can be hundreds of megabytes, but a level uses only a small part of it. The engine opens its files with <code>fopen</code> and reads them with <code>fread</code>, as it always has. Behind these calls, Games puts a file whose bytes <strong>stay in EiN</strong> until they are read. For each read, Games gets the pieces that the read falls in. A piece is normally 1 MiB, and it is fetched with an HTTP range request:</p>
+<div class="code" data-lang="ts"><pre tabindex="0"><code><span class="hljs-keyword">const</span> request = <span class="hljs-keyword">new</span> <span class="hljs-title class_">XMLHttpRequest</span>();
+request.<span class="hljs-title function_">open</span>(<span class="hljs-string">&#x27;GET&#x27;</span>, url, <span class="hljs-literal">false</span>);
+request.<span class="hljs-property">responseType</span> = <span class="hljs-string">&#x27;arraybuffer&#x27;</span>;
+request.<span class="hljs-title function_">setRequestHeader</span>(<span class="hljs-string">&#x27;Range&#x27;</span>, <span class="hljs-string">`bytes=<span class="hljs-subst">${start}</span>-<span class="hljs-subst">${(total === <span class="hljs-literal">undefined</span> ? start + chunk : <span class="hljs-built_in">Math</span>.min(total, start + chunk)) - <span class="hljs-number">1</span>}</span>`</span>);
+request.<span class="hljs-title function_">send</span>();</code></pre></div>
+<p>The <code>false</code> makes the request <strong>synchronous</strong>. On a page that would be a mistake, since everything stops until the answer comes. Here that is the purpose. <code>fread</code> must not return before it has the bytes, and only the worker waits.</p>
+<p>A piece is fetched once. It is also kept in the browser&#39;s <strong>IndexedDB</strong>, so the next start reads it from there. The figure shows which pieces of LibreQuake&#39;s two paks were read, and in which order. It was recorded from a browser that had never played the game:</p>
+<figure class="demo" id="pieces"><p class="demo-fallback">LibreQuake's paks make up 48 pieces of up to 1 MiB. Starting the game on its first level fetches 30 of them. Starting it again fetches none, since the browser kept them. The second level needs 8 more. The other 10 have not been read at all.</p></figure><p>The larger the game, the more this saves. A level of the full Quake II reads about 18 MB of the game&#39;s 208.</p>
+<p>Waiting for each read is fine while a level loads. But it is not fine during play, because the wait <strong>stops the game</strong>. So two kinds of read are fetched ahead, in the background:</p>
+<ul>
+<li><strong>Streams.</strong> Some reads continue where the last one ended, with pauses between them. Music is read like this. For such reads, the next piece is fetched before it is needed.</li>
+<li><strong>What the engine knows is coming.</strong> Quake III loads the other players&#39; models the first time it shows the scores, and it used to stop for a second or two then. But the server has told the game about those players long before that. The module now fetches their models as soon as the players are named, so the game finds the models already there.</li>
+</ul>
+<h2 id="playing-together">Playing together<a class="anchor" href="#playing-together" aria-label="Link to this section"></a></h2>
+<p>Someone with an account starts a <strong>server</strong> for a game, from the game&#39;s page or in the terminal. The others then see <strong>Join</strong> on the page:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>games-host quake librequake lq_e0m1 --max 4 --mode deathmatch --bots 2 --fill 4
+games-servers     <span class="hljs-comment"># what is hosted, and who plays</span></code></pre></div>
+<p>The engines expect UDP. In the browser they get EiN&#39;s <strong>socket nodes</strong> instead, over a WebSocket, and each datagram is sent as one message. Every player has an address such as <code>10.66.0.2</code>, and every server one such as <code>10.66.1.1</code>. None of these exists on any network. Still, the games&#39; own menus work. A game searches for local games with a broadcast, and Games answers it with the servers that are running.</p>
+<p>What runs on EiN depends on how the game was built to be played:</p>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Games</th>
+<th>What runs on EiN</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Quake, Quake II, Quake III</td>
+<td>The game&#39;s own dedicated server, also built to WebAssembly</td>
+</tr>
+<tr>
+<td>Doom, Heretic, Hexen</td>
+<td>Crispy Doom&#39;s server. It passes on the players&#39; moves, and keeps them for whoever joins later</td>
+</tr>
+<tr>
+<td>Duke Nukem 3D, consoles</td>
+<td>Only a <strong>relay</strong>, which passes each player&#39;s messages to the others</td>
+</tr>
+</tbody></table>
+</div>
+<p>Each hosted game runs in a worker of its own, so it keeps its pace while EiN is busy with something else.</p>
+<p>The console games show what a relay can do. <strong>Only button presses travel</strong>. Every browser runs the same console, and a frame runs once both players&#39; buttons for it have arrived. The buttons are sent a few frames ahead, and the connection&#39;s round trip time decides how many. When someone joins, the host&#39;s browser sends them the current state of the whole machine, including its memory. Every five seconds the host&#39;s browser also sends a checksum of that state. If a browser&#39;s own checksum differs, it is sent the host&#39;s console again.</p>
+<p><strong>Bots</strong> can fill the empty seats, and they give up their seats as people join. Quake III has its own bots. Quake and Quake II came without any, and the quake module has taught Quake III&#39;s bots to play them too. A section <a href="#quake-iiis-bots-in-quake-and-quake-ii">further down</a> explains how.</p>
+<figure class="shot"><a href="match@2x.webp"><img src="match.webp" srcset="match.webp 1x, match@2x.webp 2x" alt="A LibreQuake deathmatch in the browser, with the bots Grunt, Athena and Major on the scoreboard and the line &quot;Grunt was pierced by Athena&quot; at the top." width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>This match was started by the command above. Three of its four players are Quake III&#39;s bots, playing Quake.</figcaption></figure>
+<p>With a <strong>share link</strong>, a game can also be shared with someone who has no account. The link opens only that game&#39;s page, and the visitor can join a running server. Nothing that the visitor does is kept.</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>share-link create /archive/games/librequake --page /games/quake/librequake --sockets</code></pre></div>
+<h2 id="doom-a-loop-that-returns-exact-calls-and-joining-a-game-under-way">Doom: a loop that returns, exact calls, and joining a game under way<a class="anchor" href="#doom-a-loop-that-returns-exact-calls-and-joining-a-game-under-way" aria-label="Link to this section"></a></h2>
+<p>Crispy Doom is close to the original source, and its port to the browser is small: a platform layer and three patches. Two of the patches show the problems that C code from 1993 meets in a browser. The third lets people join and leave during a game, which Doom was not made for.</p>
+<h3 id="the-loop">The loop<a class="anchor" href="#the-loop" aria-label="Link to this section"></a></h3>
+<p>Doom runs in a loop that never ends. While this loop runs in a worker, nothing else can happen there, and not even a key press arrives. The first patch hands the loop over to the worker. This is what the patch changes in the main loop:</p>
+<div class="code" data-lang="diff"><pre tabindex="0"><code>-    while (1)
+-    {
+-        D_RunFrame();
+-    }
++    // [EiN] the worker runs the frames, as the page asks for them
++    EIN_MainLoop(D_RunFrame);</code></pre></div>
+<p>The screen melt between two levels also had its own waiting loop. Now, when no tic has passed, the loop returns, and the melt continues at the next frame.</p>
+<h3 id="calls-with-too-many-arguments">Calls with too many arguments<a class="anchor" href="#calls-with-too-many-arguments" aria-label="Link to this section"></a></h3>
+<p>Everything that moves in Doom steps through a table of <strong>states</strong>, and a state can name a function to call. A monster&#39;s function takes one argument, the monster. A weapon&#39;s function takes three: the player&#39;s body, the player and the weapon&#39;s sprite. Crispy Doom lets mods mix the two, so it calls every function from the table with three arguments.</p>
+<p>That works on a PC, because the function never looks at the extra arguments. But <strong>WebAssembly checks the function&#39;s type at every call through a pointer</strong>, and stops the program when the type differs. So the second patch lists the weapons&#39; functions, and calls every other function with the one argument that it takes.</p>
+<h3 id="joining-a-game-that-has-begun">Joining a game that has begun<a class="anchor" href="#joining-a-game-that-has-begun" aria-label="Link to this section"></a></h3>
+<p>Doom&#39;s multiplayer is <strong>lockstep</strong>. No positions are sent. Each player&#39;s machine runs the whole game, and only the players&#39; <strong>commands</strong> travel: walk, turn, fire, 35 times a second. The game has no other input. Even its random numbers come from a fixed table, so the same commands always give the same game.</p>
+<p>That is why Doom does not let anyone join after the start: a newcomer&#39;s machine knows nothing of what has happened. But the same rule also gives a way in, because the commands are all that is needed to make it happen again. The server <strong>keeps every tic&#39;s commands</strong>, and anyone who joins gets them all:</p>
+<ol>
+<li>The server gives the newcomer a place in the game. The place starts at a tic that has not been sent to anyone yet, and in that tic every player&#39;s game is told about it.</li>
+<li>The newcomer&#39;s game plays the match from its first tic, in the same way as Doom plays a recorded demo. It does so <strong>silently and unseen</strong>, and it runs as many tics in each frame as fit in 30 milliseconds.</li>
+<li>At the agreed tic, the newcomer&#39;s game is where all the others are. The player appears at a start point, and the others see a message that the player has joined.</li>
+</ol>
+<p>The others wait for a moment while the newcomer catches up. With a long game, this takes a few seconds.</p>
+<p>This only works if the newcomer&#39;s game does exactly what the others&#39; games did, even in the status bar. In Heretic&#39;s status bar, the life chain wiggles by the game&#39;s own random numbers. Nobody sees the status bar of a game that is catching up. But if that game skipped the status bar, every random number after that would be a different one, and the games would drift apart. So the chain also wiggles in a game that is catching up.</p>
+<figure class="shot"><a href="join@2x.webp"><img src="join.webp" srcset="join.webp 1x, join@2x.webp 2x" alt="Freedoom with a pistol in front. Another player, in green, stands further down the corridor with their back turned." width="760" height="428" loading="lazy" decoding="async"></a><figcaption>A Freedoom game that was joined half a minute after it began. The player further ahead has been in the game from the start.</figcaption></figure>
+<h2 id="quake-a-webgl-renderer-that-draws-as-the-software-one-did">Quake: a WebGL renderer that draws as the software one did<a class="anchor" href="#quake-a-webgl-renderer-that-draws-as-the-software-one-did" aria-label="Link to this section"></a></h2>
+<p>Quake came with a renderer that ran only on the processor. Later came GLQuake, which is for graphics cards and looks different. The module builds on Quakegeneric, which has only the first renderer. That renderer works in the browser, but the processor computes every pixel, in one thread.</p>
+<p>So the module has <strong>a renderer of its own for WebGL 2</strong>. It is written to look like the software renderer, not like GLQuake. The player can switch between the software renderer and this one in the middle of a game, under <strong>Options → Video Options</strong>.</p>
+<h3 id="light-through-the-colormap">Light through the colormap<a class="anchor" href="#light-through-the-colormap" aria-label="Link to this section"></a></h3>
+<p>Quake&#39;s pictures have 256 colours. A texture holds numbers, and each number is a place in the <strong>palette</strong>. Light is not a multiplication either. Instead, it is another table, the <strong>colormap</strong>, with 64 rows of 256 numbers. Each row is one level of light, and it says which colour each colour turns into at that level. Three things in Quake&#39;s look come from this table:</p>
+<ul>
+<li><strong>Light falls in bands</strong>, because there are only 64 levels.</li>
+<li><strong>Some colours never darken.</strong> They are the same in every row, so lamps and buttons glow in a dark room.</li>
+<li><strong>Light can brighten.</strong> The brightest rows are about twice as bright as the texture itself. GLQuake multiplied the texture by the light, so it stopped at the texture&#39;s own brightness.</li>
+</ul>
+<p>The new renderer keeps all of this. To do that, it moves the tables to the graphics card. Textures are uploaded as they are, at one byte a pixel. The palette and the colormap become two small textures of their own, and the <strong>fragment shader</strong> does the lookups:</p>
+<div class="code" data-lang="glsl"><pre tabindex="0"><code>vec4 colour(int index) {
+	return vec4(texelFetch(u_palette, ivec2(index, 0), 0).rgb, 1.0);
+}
+int lit(int index, int row, int block) {
+	return int(texelFetch(u_colormap, ivec2(index, block * 64 + clamp(row, 0, 63)), 0).r * 255.0 + 0.5);
+}</code></pre></div>
+<p><code>block</code> chooses which colormap to use, since the colouring of a player&#39;s shirt and trousers is a colormap too. The processor builds the lightmaps just as the software renderer does, including flickering lamps and rocket flashes. Moving water, the two layers of the sky and the square particles also follow the original&#39;s arithmetic.</p>
+<p>Quake&#39;s own code still draws the menus, the status bar and the console, into a picture of 256 colours. The last pass lays that picture over the 3D view. It also makes the view sway under water, and tints the view when the player is hurt.</p>
+<p>In the view below, <strong>about one pixel in a hundred</strong> differs noticeably between the software renderer and WebGL with nearest filtering:</p>
+<figure class="demo compare" id="looks"></figure><figure class="shot"><a href="look-soft.webp"><img src="look-soft.webp" alt="A riveted metal wall with a glowing yellow lamp, in coarse square pixels." width="1140" height="700" loading="lazy" decoding="async"></a><figcaption>Quake&#39;s own renderer, as in 1996, at 1280 by 720.</figcaption></figure>
+<figure class="shot"><a href="look-near.webp"><img src="look-near.webp" alt="The same wall and lamp in WebGL with nearest filtering, an almost identical picture." width="1140" height="700" loading="lazy" decoding="async"></a><figcaption>The module&#39;s renderer on the graphics card, with the same texels, the same bands of light and the same glow.</figcaption></figure>
+<figure class="shot"><a href="look-lin.webp"><img src="look-lin.webp" alt="The same wall and lamp in WebGL with linear filtering, with smooth textures." width="1140" height="700" loading="lazy" decoding="async"></a><figcaption>This is the default. Textures and light are smooth, and they are as bright as in the other two pictures.</figcaption></figure>
+<p><strong>Linear</strong> filtering, the default, cannot use the colormap. The average of two colours&#39; numbers is not the colour between them. So for this filtering, the textures are first converted to real colours. They are also filtered along the slope of floors and walls. The light is smooth, but its strength still comes from the colormap: the renderer measures how bright each of the 64 rows is, and uses that curve. The texture&#39;s alpha channel marks the colours that never darken, and the light does not affect them.</p>
+<h3 id="seeing-through-the-water">Seeing through the water<a class="anchor" href="#seeing-through-the-water" aria-label="Link to this section"></a></h3>
+<p>The new renderer can draw water that is half transparent. But on id&#39;s own levels, this at first shows <strong>nothing</strong> below the surface. Quake does not work out what is visible while it draws. A tool did that when the level was made. For each small part of the level, the tool stored which other parts can be seen from there. For id&#39;s levels, that tool treated water as a wall. So the bottom of a lake is never drawn from above, and the server does not even send the monsters that are in the lake.</p>
+<p>So for a level that was made that way, the module works out the missing part itself:</p>
+<ol>
+<li>It finds every surface of water, slime or lava, and the two parts of the level on either side of it.</li>
+<li>If a part of the level can see one side of such a surface, that part also gets everything that the other side can see.</li>
+<li>The renderer and the server both use the longer list, so the monsters in the water are also visible.</li>
+</ol>
+<p>The monsters themselves still use the original list. They do not see the player any sooner than they did in 1996.</p>
+<figure class="demo compare" id="water"></figure><figure class="shot"><a href="water-opaque.webp"><img src="water-opaque.webp" alt="A cave with a wooden platform over brown water. Nothing shows through the water." width="1440" height="700" loading="lazy" decoding="async"></a><figcaption>Water as it was in 1996. The three pictures are brightened.</figcaption></figure>
+<figure class="shot"><a href="water-void.webp"><img src="water-void.webp" alt="The same cave. The water is a flat grey, with a small box floating in it." width="1440" height="700" loading="lazy" decoding="async"></a><figcaption>The level&#39;s own list says that nothing can be seen here. Behind the water there is an empty background and a box. The box lies on a bottom that is not drawn.</figcaption></figure>
+<figure class="shot"><a href="water-seen.webp"><img src="water-seen.webp" alt="The same cave. The rock walls, the bottom and the platform’s posts go on below the surface." width="1440" height="700" loading="lazy" decoding="async"></a><figcaption>The walls, the bottom and the platform&#39;s posts go on under the surface.</figcaption></figure>
+<h3 id="smoother-movement-and-newer-levels">Smoother movement, and newer levels<a class="anchor" href="#smoother-movement-and-newer-levels" aria-label="Link to this section"></a></h3>
+<p>Quake&#39;s monsters move and change pose <strong>ten times a second</strong>, whatever the screen does. The renderer blends each pose into the next, and it blends each step too. It does not blend the things that should jump: a teleport, a muzzle flash, a flame.</p>
+<p>People still make levels for Quake that are far larger than the original engine could load. Many are made for <a href="https://quakespasm.sourceforge.net/">QuakeSpasm</a>, so the module does what QuakeSpasm does. It loads the larger <strong>BSP2</strong> level format, and speaks the extended network protocol that such levels need. The WebGL renderer draws their fog, their skies, their transparent walls and doors, and their <strong>coloured light</strong>. In nearest filtering, red, green and blue each go through the colormap at their own level of light. So coloured light also falls in bands.</p>
+<h3 id="quake-iiis-bots-in-quake-and-quake-ii">Quake III&#39;s bots in Quake and Quake II<a class="anchor" href="#quake-iiis-bots-in-quake-and-quake-ii" aria-label="Link to this section"></a></h3>
+<p>A bot in Quake III is made of two parts. A library finds the way and picks the goals, and the game&#39;s code decides what to do about them. The module builds the library into the servers of Quake and Quake II. The second part goes in too, cut down and adapted to each game&#39;s weapons and items.</p>
+<ul>
+<li><strong>The way.</strong> The library needs a map of the places where a player can stand, and of how to get from one to the next. Quake III&#39;s own tool, <strong>bspc</strong>, makes this map from a level. The module also has that tool as WebAssembly, and runs it on EiN the first time a level is hosted. The tool takes up to about ten seconds for one of id&#39;s levels, and the result is kept.</li>
+<li><strong>The player.</strong> In Quake, a bot is a player without a connection. The server gives it a seat, and moves it by the same kind of command that a person&#39;s keyboard sends. Quake&#39;s game code is unchanged and does not know the difference, so the bots also work in a mod that keeps id&#39;s items.</li>
+<li><strong>The game&#39;s own ways to travel.</strong> Quake II&#39;s moving platforms, jump pads and doors work differently from Quake III&#39;s. The bots are taught to wait for a platform, ride it and step off, and to steer out of a jump. When a door stays shut, they are taught to go and press its button.</li>
+</ul>
+<p>In Quake II&#39;s cooperative games, bots fight the monsters beside the players. They follow the nearest person, and they leave it to the people to use the exit.</p>
+<h3 id="a-rounding-error-in-quake-iii">A rounding error in Quake III<a class="anchor" href="#a-rounding-error-in-quake-iii" aria-label="Link to this section"></a></h3>
+<p>Quake III needed the least work. ioquake3 has a renderer that suits WebGL 2, and the game&#39;s rules are <strong>bytecode</strong>, which ioquake3 interprets. One bug is worth describing. The graphics menu showed a screen&#39;s shape as <code>2.</code> where it should have said <code>16:9</code>. The bytecode has an instruction that turns a decimal number into a whole one. In C, that cuts the decimals off. ioquake3 does that on a PC. But on other processors, its interpreter <strong>rounded to the nearest</strong> whole number instead, and WebAssembly is one of those other processors. The menu was only the place where the bug showed, because the game&#39;s rules use the same instruction. Now the interpreter cuts the decimals off on WebAssembly too.</p>
+<h2 id="duke-nukem-3d-fewer-webgl-calls-smaller-textures">Duke Nukem 3D: fewer WebGL calls, smaller textures<a class="anchor" href="#duke-nukem-3d-fewer-webgl-calls-smaller-textures" aria-label="Link to this section"></a></h2>
+<p>EDuke32&#39;s renderer, Polymost, is written for <strong>OpenGL as it was in the 1990s</strong>. It sets a matrix, a colour and a texture, and then sends the corners of a polygon one by one. WebGL 2 has none of that. Emscripten can imitate the old calls, and the first version used that imitation. It worked, but the first level took <strong>2,800 WebGL calls a frame</strong>. A call to WebGL costs far more than a call to a native driver, because the browser checks every one.</p>
+<p>The module now has a layer of its own between Polymost and WebGL. It does two things:</p>
+<ul>
+<li><strong>State is remembered, not sent.</strong> When the renderer sets a blend mode or a texture, the layer only notes it. The layer tells WebGL about it when something is drawn, and only if it differs from what WebGL already has.</li>
+<li><strong>Polygons are merged.</strong> When polygons are drawn one after another with the same state, they are collected in one buffer and drawn with one call.</li>
+</ul>
+<p>The same level, with the same picture, takes about <strong>250 calls a frame</strong>. Polymost itself still makes the same calls as before.</p>
+<p>The second problem came with the <strong>High Resolution Pack</strong>, a set of new textures and models that fans have made for the game. With the pack, the first level took 20 seconds to load. A large part of that time was spent on building an 8-bit copy of every texture, and only the classic renderer uses these copies. Without them, and with quicker PNG decoding, loading took 4 seconds.</p>
+<p>The next problem was memory. A level held about 420 MB of textures on the graphics card. Each was stored uncompressed, and some were stored four times, once for each palette that tints them. Two changes brought this down to <strong>between 40 and 60 MB</strong>. The engine compresses each texture as it uploads it, to a format the card reads directly. The shader works out the tints, so one copy is enough.</p>
+<h2 id="read-more">Read more<a class="anchor" href="#read-more" aria-label="Link to this section"></a></h2>
+<p><a href="../../docs/games/index.html">Games</a> in the documentation covers playing, adding games and hosting them. <a href="../../docs/develop/modules.html#offer-games">Offer games</a> is the guide to writing a game module. The source of <a href="https://github.com/einhq/module-games">Games</a> has the worker, the lazy files and the relay described here, and each game module&#39;s README describes how its engine was ported.</p>
+
+      </article>
+      <footer class="docs-foot">
+        <nav class="pager" aria-label="Newer and older post"><a class="prev" href="../automation/" rel="prev"><span>Older</span>Automation: rules on readings, presses, files and the clock</a><span></span></nav>
+        <p class="page-source"><a href="../">Every post</a> · <a href="https://github.com/einhq/einhq.github.io/blob/main/blog/games/index.md">This post's source</a> · <a href="../feed.xml">Feed</a></p>
+      </footer>
+    </main>
+  </body>
+</html>

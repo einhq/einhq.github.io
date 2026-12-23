@@ -314,7 +314,7 @@ service-start-all      <span class="hljs-comment"># every enabled service that i
 <p><code>service restart metrics-sampler</code>, with a space, is the same command. Each answers with one line, such as <code>Restarted service &#39;metrics-sampler&#39;</code>.</p>
 <p>What happens when you stop a service:</p>
 <ul>
-<li>EiN sends the command the script is running a stop signal and waits for the script to end: 5 seconds by default, and up to 16 minutes for <code>pipeline-engine</code>, which lets the steps it runs finish. A script that has not ended by then is closed.</li>
+<li>EiN sends the commands the script is running a stop signal, those it started in the background with <code>&amp;</code> too, and waits for them and the script to end: 5 seconds by default, and up to 16 minutes for <code>pipeline-engine</code>, which lets the steps it runs finish. What has not ended by then is closed.</li>
 <li>Work the service would do waits. A worker that is stopped, such as one of the Archive&#39;s media workers, leaves its jobs in the pool, and they run when it starts again; see <a href="processing.html">Processing and pipelines</a>.</li>
 <li>A stopped service stays stopped until you start it, or until EiN itself starts again, which starts every enabled service.</li>
 <li>With their modules installed, <code>ems-link</code> and <code>llm-link</code> add the media service&#39;s and the language model&#39;s checks to <a href="../reference/commands-core.html#health"><code>health</code></a>. While one is stopped, its checks are missing from the Status page&#39;s verdict rather than failing.</li>
@@ -533,7 +533,7 @@ service-start disk-report</code></pre></div>
 <tr>
 <td><code>stopTimeout</code></td>
 <td><code>5000</code></td>
-<td>Milliseconds a stop waits for the script to end before closing it</td>
+<td>Milliseconds a stop waits for the script and its background commands to end before closing it</td>
 </tr>
 <tr>
 <td><code>env</code></td>

@@ -304,7 +304,7 @@ Install? [Y/n]</code></pre></div>
 </tr>
 <tr>
 <td><code>--supervisor</code></td>
-<td>Adds the <a href="supervisor.html">supervisor</a>, which installs the services and updates them when you ask in EiN, with their modules and each night. A new install from GitHub has it already. Sets <code>EIN_SUPERVISOR=1</code>.</td>
+<td>Adds the <a href="supervisor.html">supervisor</a>, which installs, updates and removes the services when you ask in EiN, with their modules and each night. A new install from GitHub has it already. Sets <code>EIN_SUPERVISOR=1</code>.</td>
 </tr>
 <tr>
 <td><code>--no-supervisor</code></td>
@@ -363,6 +363,10 @@ Install? [Y/n]</code></pre></div>
 <td>Keeps the database in this folder, an absolute path, instead of <code>db</code> in the data folder, such as on a faster disk. Sets <code>EIN_DB_DIR</code>. The folder must be empty or hold a database.</td>
 </tr>
 <tr>
+<td><code>--volatile-dir &lt;folder&gt;</code></td>
+<td>Keeps the renditions, the thumbnails and playable videos EiN makes from your originals, in this folder, an absolute path, instead of <code>files-volatile</code> in the data folder, such as on a faster disk than the originals&#39;. Sets <code>EIN_VOLATILE_DIR</code>. The folder is one of their own, outside the data folder, empty or with a copy of the renditions there are: see <a href="data.html#put-the-renditions-on-a-faster-disk">Put the renditions on a faster disk</a>.</td>
+</tr>
+<tr>
 <td><code>--backup &lt;folder&gt;</code></td>
 <td>Backs up EiN into a new folder in this one, named by the time it began: the database as a dump, <code>.env</code>, and the data folder&#39;s files, renditions, older files and modules. EiN is paused for a few seconds of it. A file the backup before holds unchanged is shared with it. Takes <code>--keep</code> beside it, and no other option. See <a href="data.html#back-up-ein">Back up EiN</a>.</td>
 </tr>
@@ -372,7 +376,7 @@ Install? [Y/n]</code></pre></div>
 </tr>
 <tr>
 <td><code>--restore &lt;folder&gt;</code></td>
-<td>Puts back the newest backup in this folder, or the backup the folder is, and starts EiN on it, replacing what the installation here holds; on a new machine it installs EiN from it, with <code>--data</code>, <code>--db-dir</code> and <code>--engine</code> as at an install. See <a href="data.html#restore-a-backup">Restore a backup</a>.</td>
+<td>Puts back the newest backup in this folder, or the backup the folder is, and starts EiN on it, replacing what the installation here holds; on a new machine it installs EiN from it, with <code>--data</code>, <code>--db-dir</code>, <code>--volatile-dir</code> and <code>--engine</code> as at an install. See <a href="data.html#restore-a-backup">Restore a backup</a>.</td>
 </tr>
 <tr>
 <td><code>-h</code>, <code>--help</code></td>
@@ -831,7 +835,7 @@ podman compose down
 <tr>
 <td><code>files-volatile</code></td>
 <td><code>/files-volatile</code></td>
-<td>thumbnails and other renditions, which EiN can make again</td>
+<td>thumbnails and other renditions, which EiN can make again, unless <code>--volatile-dir</code> put them in another folder</td>
 </tr>
 <tr>
 <td><code>llm</code></td>
@@ -862,6 +866,7 @@ podman compose down
 </div>
 <p>The data folder is its owner&#39;s alone: <code>setup.sh</code> gives it mode 700, so no other user on the machine reads your files. EiN and the sidecar run as the user <code>EIN_USER</code> in <code>.env</code> names, with no capabilities, and the folders they write, <code>files</code>, <code>files-volatile</code>, <code>modules</code> and <code>mqtt</code>, are that user&#39;s: under rootless podman, root in the container, which is your own user; under Docker, your user, or the user 65532 of EiN&#39;s images when root ran <code>setup.sh</code>. You back the files up, move and remove them as yourself.</p>
 <p>The database&#39;s folder is <code>EIN_DB_DIR</code> in <code>.env</code>: <code>db</code> in the data folder, or the folder you gave <code>--db-dir</code>. <code>setup.sh</code> gives it to the database&#39;s own user before the database starts, so under rootless podman it belongs to one of your subordinate ids, and <code>ls</code> shows it only through <code>podman unshare</code>; under Docker it belongs to the image&#39;s postgres user. An installation whose <code>EIN_DB_DIR</code> is empty, from before the database moved into the data folder, keeps it in the volume <code>ein_db</code> in the container engine&#39;s storage. <a href="data.html">Your data</a> explains what to back up and why the database and the data folder belong together.</p>
+<p>The renditions&#39; folder is <code>files-volatile</code> in the data folder, or the folder you gave <code>--volatile-dir</code>, which <code>EIN_VOLATILE_DIR</code> in <code>.env</code> then names. That one too gets mode 700, and the user EiN runs as owns it.</p>
 <h3 id="env"><code>.env</code><a class="anchor" href="#env" aria-label="Link to this section"></a></h3>
 <p><code>setup.sh</code> writes <code>~/ein/.env</code> the first time it runs, readable by your user only. It is three things at once: compose reads it for the values in the compose files, EiN gets every line of it as its environment and the media service its <code>EMS_</code> lines and <code>TZ</code> alone, and <code>setup.sh</code> keeps your options in it. A fresh one looks like this:</p>
 <div class="code" data-lang="ini"><pre tabindex="0"><code><span class="hljs-comment"># ~/ein/.env, as setup.sh writes it (without the comments it writes)</span>
@@ -892,8 +897,9 @@ podman compose down
 <span class="hljs-comment"># CFG_LLM_MODEL=</span>
 <span class="hljs-attr">EIN_SOURCE</span>=https://github.com/einhq
 <span class="hljs-attr">EIN_SOURCE_KEY</span>=
-<span class="hljs-attr">EIN_DB_DIR</span>=/home/anna/ein/data/db</code></pre></div>
-<p><code>setup.sh</code> then sets the options you gave in their own lines: <code>EIN_EMS</code>, <code>EIN_LLM</code>, <code>EIN_DEVICES</code>, <code>EIN_MODULES</code>, <code>EIN_BIND</code>, <code>EIN_HTTP_PORT</code>, <code>EIN_SSH_PORT</code>, <code>EIN_SOURCE</code>, <code>EIN_SOURCE_KEY</code>, <code>EIN_SOURCE_INSECURE</code> and <code>EIN_DB_DIR</code>. With a Forgejo or a Gitea as the source it adds <code>CFG_MODULE_SOURCES</code>, <code>CFG_MODULE_SOURCES_KEY</code> with a token, and <code>CFG_MODULE_SOURCES_INSECURE</code> for a source over plain HTTP. When a port is taken, it changes <code>EIN_HTTP_PORT</code>, <code>EIN_SSH_PORT</code> or one of the sidecar&#39;s.</p>
+<span class="hljs-attr">EIN_DB_DIR</span>=/home/anna/ein/data/db
+EIN_VOLATILE_DIR=</code></pre></div>
+<p><code>setup.sh</code> then sets the options you gave in their own lines: <code>EIN_EMS</code>, <code>EIN_LLM</code>, <code>EIN_DEVICES</code>, <code>EIN_MODULES</code>, <code>EIN_BIND</code>, <code>EIN_HTTP_PORT</code>, <code>EIN_SSH_PORT</code>, <code>EIN_SOURCE</code>, <code>EIN_SOURCE_KEY</code>, <code>EIN_SOURCE_INSECURE</code>, <code>EIN_DB_DIR</code> and <code>EIN_VOLATILE_DIR</code>. With a Forgejo or a Gitea as the source it adds <code>CFG_MODULE_SOURCES</code>, <code>CFG_MODULE_SOURCES_KEY</code> with a token, and <code>CFG_MODULE_SOURCES_INSECURE</code> for a source over plain HTTP. When a port is taken, it changes <code>EIN_HTTP_PORT</code>, <code>EIN_SSH_PORT</code> or one of the sidecar&#39;s.</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -986,6 +992,10 @@ podman compose down
 <td>the database&#39;s folder, <code>db</code> in the data folder; <code>--db-dir</code> sets another. Empty keeps it in the volume <code>ein_db</code></td>
 </tr>
 <tr>
+<td><code>EIN_VOLATILE_DIR</code></td>
+<td>the renditions&#39; folder when it is not <code>files-volatile</code> in the data folder; <code>--volatile-dir</code> sets it</td>
+</tr>
+<tr>
 <td><code>EIN_SUPERVISOR</code>, <code>EIN_UPDATE_AT</code></td>
 <td><code>1</code> when the <a href="supervisor.html">supervisor</a> runs, which <code>--supervisor</code> and <code>--no-supervisor</code> set, and the time it updates each night every service that has a newer release, <code>04:00</code>, or <code>off</code></td>
 </tr>
@@ -1068,6 +1078,7 @@ podman compose down
 </tr>
 </tbody></table>
 </div>
+<p>With the <a href="supervisor.html#the-services-on-settings--modules">supervisor</a>, <strong>Settings → Modules</strong> in EiN adds and removes these services too, and gives the address lookup server another region.</p>
 <p>When a change does not take, <code>podman compose up -d --force-recreate</code> makes every container again. With Docker, write <code>docker compose</code> for <code>podman compose</code>.</p>
 <p>Under podman-compose, a container that <code>podman compose up -d</code> makes again has no swap limit, which <code>setup.sh</code> gives each one: the media service&#39;s idle models then go to swap, and a search waits for them. <code>~/ein/setup.sh</code> makes the containers again with it.</p>
 <p>Some of EiN&#39;s environment is set by <code>compose.yaml</code> and wins over a line in <code>.env</code>: <code>POSTGRES_URL</code>, <code>CFG_HTTP_PORT</code> and <code>CFG_SSH_PORT</code> (always 8080 and 2222 inside the container), the <code>ems</code> module&#39;s <code>CFG_EMS_URL</code> and <code>CFG_EMS_KEY</code> (from <code>EMS_KEY</code>), and the folder paths. For the media service, <code>EMS_PORT</code> and <code>EMS_KEY</code> are set the same way. <code>setup.sh</code> writes the <code>ems</code> module&#39;s <code>CFG_EMS_FILES_ADDRESS</code> into <code>compose.override.yaml</code> unless <code>.env</code> names one.</p>
@@ -1091,10 +1102,14 @@ podman compose up -d             <span class="hljs-comment"># make the container
 <p>Under podman, <code>compose.override.yaml</code> gives every service <code>restart: always</code>, the policy podman&#39;s own <code>podman-restart.service</code> starts at boot. Under rootless podman that is a service of your user&#39;s, which runs at boot only when your user lingers, that is, when its services run without you being signed in. At the end of every run, <code>setup.sh</code> turns on both where your user may, and says so:</p>
 <div class="code"><pre tabindex="0"><code>Enabled podman-restart.service, which starts EiN's containers at boot
 Enabled lingering for anna, so podman-restart.service runs at boot without a login
-podman-restart.service waits at boot until the machine has its network address
+podman-restart.service waits at boot for the machine's network address, and ein-boot.service retries a container that does not start
 EiN starts again when the machine does.</code></pre></div>
-<p>The last of these is a file of its own, <code>~/.config/systemd/user/podman-restart.service.d/ein.conf</code>. Podman gives the containers the machine&#39;s network address as it is when they start, so EiN waits for the address at boot, for a minute at most, and then starts without one. A machine that is never on a network starts EiN a minute later for it.</p>
-<p>What it may not do, it lists instead. Lingering often needs an administrator:</p>
+<p>The last of these is two files in <code>~/.config/systemd/user</code>, or <code>/etc/systemd/system</code> for root&#39;s podman: <code>podman-restart.service.d/ein.conf</code> and <code>ein-boot.service</code>. Podman gives the containers the machine&#39;s network address as it is when they start, so EiN waits for the address at boot, for a minute at most, and then starts without one. A machine that is never on a network starts EiN a minute later for it.</p>
+<p>When the network comes later than that, as after a power cut with a router that is slow to start, EiN already answers on the machine itself, but the media service cannot reach its files yet. <code>ein-boot.service</code> waits for the network as long as it takes, then gives the containers the address without stopping them. When the machine has another network bridge by then, such as Docker&#39;s <code>docker0</code>, rootless podman may have given EiN that one&#39;s address: nothing outside the machine reaches EiN, and <code>ein-boot.service</code> restarts it once the network is there.</p>
+<p>A container that cannot start at boot, because the graphics card or a disk is not ready yet or another program has its port, leaves the others running and within reach. <code>ein-boot.service</code> tries it again, at growing intervals, for about ten minutes. A container that still does not start then stays down until you start it with <code>podman compose up -d</code>.</p>
+<p><code>journalctl --user -b -t ein-boot</code> says what <code>ein-boot.service</code> did since the machine started, and why a container did not start.</p>
+<p>An update from <strong>Settings</strong>, and the nightly one, cannot write these files, since it runs in a container. When they may be missing on the machine, or from an older release, <strong>Settings → Modules</strong> says <strong>Run setup.sh once on the machine</strong>, with the command to run there. The notice goes away once you have.</p>
+<p>What <code>setup.sh</code> may not do, it lists instead. Lingering often needs an administrator:</p>
 <div class="code"><pre tabindex="0"><code>EiN does not start again when the machine does until this has run:
   sudo loginctl enable-linger anna
 Until then, start it after a reboot with: cd /home/anna/ein &amp;&amp; podman compose up -d</code></pre></div>

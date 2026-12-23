@@ -282,6 +282,10 @@ editor:</p>
 <code>title</code> (or <code>false</code> for no header), and <code>with</code>, what it shows. Changing it with the commands rewrites
 it, without your comments. What cannot be read, such as a card no module offers, is shown on the
 page while you arrange it.</p>
+<p>When an account or a group <a href="../admin/accounts.html#username">gets a new name</a>, its home moves, and the
+cards that show something in it, such as a todo list, follow. They do not follow a folder or a list
+you move yourself: set the card again. If a home was renamed before EiN did this, the administrator
+runs <code>renamed-dashboard group friends neighbours</code> (or <code>user</code>) with the old name and the new one.</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
 dashboards                                            <span class="hljs-comment"># the dashboards you can see</span>
 dashboard-cards --brief                               <span class="hljs-comment"># the cards the modules offer</span>

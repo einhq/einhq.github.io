@@ -235,8 +235,11 @@ not be written is refused before it is sent in full.
 
 A `PUT` replaces a file only once its whole body has arrived, and in one step: one that breaks off
 leaves the file as it was, or no file when there was none, and whoever reads the file meanwhile gets
-the old content or the new, never a part. A file on an SFTP mount, or one with other hard links, is
-written in place instead once the body has arrived.
+the old content or the new, never a part. One that the disk has no room for is answered with an error, and
+leaves the file as it was too. If EiN is stopped in the middle, the file has the old content or
+the new once it runs again. Only a file on an SFTP mount whose server cannot replace a file in one step is
+written in place instead, once the body has arrived; see
+[Mount a folder of another machine](../shell/remote.md#mount-a-folder-of-another-machine).
 
 ### Uploads in pieces
 

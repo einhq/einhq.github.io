@@ -136,7 +136,7 @@
 </tr>
 <tr>
 <td><code>files-volatile</code></td>
-<td>the data folder</td>
+<td>the data folder, or the folder <code>EIN_VOLATILE_DIR</code> names</td>
 <td>with the Archive, the thumbnails, video renditions, face crops and the other renditions it makes from the originals</td>
 <td>Yes: EiN does not notice by itself that they are gone, and making them again takes as long as the first processing</td>
 </tr>
@@ -212,7 +212,7 @@ Removed the backup 2026-11-12-030000</code></pre></div>
 </tr>
 <tr>
 <td><code>files</code>, <code>files-volatile</code>, <code>old</code>, <code>modules</code></td>
-<td>the data folder&#39;s folders, as <a href="#what-makes-up-your-data">What makes up your data</a> says</td>
+<td>the data folder&#39;s folders, the renditions from wherever they are, as <a href="#what-makes-up-your-data">What makes up your data</a> says</td>
 </tr>
 </tbody></table>
 </div>
@@ -260,10 +260,10 @@ restic -r sftp:helen@nas.local:/backups/ein backup /mnt/backup/ein</code></pre><
 <p>On a new machine, or after reinstalling the system, the installer installs EiN from the backup. Install podman or Docker as for <a href="../start/install.html">an install</a>, make the backup reachable on the machine, and run:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># on the new machine, as your own user</span>
 curl -fsSL https://einhq.eu/install.sh | bash -s -- --restore /mnt/backup/ein</code></pre></div>
-<p>It asks only where EiN goes, checks the machine for the options and the modules of the backup, and installs EiN with them. <code>--data</code> and <code>--db-dir</code> place the data folder and the database elsewhere, as at an install. The new machine keeps its own name, graphics card and container engine.</p>
+<p>It asks only where EiN goes, checks the machine for the options and the modules of the backup, and installs EiN with them. <code>--data</code>, <code>--db-dir</code> and <code>--volatile-dir</code> place the data folder, the database and the renditions elsewhere, as at an install; without them all three are in <code>~/ein/data</code>, wherever the old machine had them. The new machine keeps its own name, graphics card and container engine.</p>
 <p>Either way, <code>setup.sh</code>:</p>
 <ol>
-<li>stops EiN, when it runs here, and puts back <code>.env</code> with this machine&#39;s own settings in it, the data folder and the database&#39;s folder of the installation here, or the ones given;</li>
+<li>stops EiN, when it runs here, and puts back <code>.env</code> with this machine&#39;s own settings in it, the data folder, the database&#39;s folder and the renditions&#39; of the installation here, or the ones given;</li>
 <li>copies the backup&#39;s files into the data folder, so that it holds exactly what the backup holds; <a href="../album-folders/index.html">Album folders</a> are made again when EiN starts;</li>
 <li>starts the database alone, replaces EiN&#39;s database with the dump, and gives it the password of <code>.env</code>;</li>
 <li>starts EiN and the other services on it, as an update does.</li>
@@ -301,7 +301,7 @@ podman unshare rsync -a ~/ein/data/ /srv/ein-data/</code></pre></div>
 <div class="code" data-lang="ini"><pre tabindex="0"><code><span class="hljs-comment"># ~/ein/.env</span>
 <span class="hljs-attr">EIN_DATA</span>=/srv/ein-data
 <span class="hljs-attr">EIN_DB_DIR</span>=/srv/ein-data/db</code></pre></div>
-<p>Leave <code>EIN_DB_DIR</code> as it is if it names a folder outside the data folder, or is empty.</p>
+<p>Leave <code>EIN_DB_DIR</code> as it is if it names a folder outside the data folder, or is empty, and <code>EIN_VOLATILE_DIR</code> too: empty, the renditions are in the data folder wherever that is.</p>
 </li>
 <li><p>Make the containers again with the new folder:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># on the machine EiN runs on, in ~/ein</span>
@@ -310,6 +310,27 @@ podman compose up -d</code></pre></div>
 </ol>
 <p>Check that your files, and with the Archive their pictures and thumbnails, show before you delete the old folder. EiN stores no path of the machine in its database, only paths inside its containers, so nothing else needs changing.</p>
 <p>To put the database on a disk of its own, such as an SSD, stop it, copy its folder as in step 2 to an empty folder, and run <code>./setup.sh --db-dir /srv/ein-db</code>. An installation whose <code>EIN_DB_DIR</code> is empty keeps the database in the volume <code>ein_db</code>, in the container engine&#39;s storage: <code>./setup.sh --db-dir ~/ein/data/db</code> moves it into the data folder, and while the database is still in the volume, <code>setup.sh</code> stops and prints the commands that copy it there first.</p>
+<h3 id="put-the-renditions-on-a-faster-disk">Put the renditions on a faster disk<a class="anchor" href="#put-the-renditions-on-a-faster-disk" aria-label="Link to this section"></a></h3>
+<p>On a machine with a small fast disk and a large slow one, such as an SSD and a pair of spinning disks, keep the originals on the large disk and the renditions on the fast one. Every page of pictures reads many small thumbnails from all over the renditions&#39; folder, which a spinning disk is slow at.</p>
+<p>At an install, <code>--volatile-dir</code> names the folder, beside <code>--data</code> for the large disk and <code>--db-dir</code> for the database:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># on the machine EiN runs on</span>
+curl -fsSL https://einhq.eu/install.sh | bash -s -- --data /srv/disk/ein --db-dir /srv/ssd/ein-db --volatile-dir /srv/ssd/ein-volatile</code></pre></div>
+<p>An installation that has renditions already moves them:</p>
+<ol>
+<li><p>Make a folder on the fast disk that your user owns, outside the data folder and with nothing else in it, such as <code>/srv/ssd/ein-volatile</code>. The disk needs room for all the renditions: <code>du -sh ~/ein/data/files-volatile</code> says how much they take.</p>
+</li>
+<li><p>Stop EiN, copy them, and give <code>setup.sh</code> the folder, which starts EiN again:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># on the machine EiN runs on, in ~/ein</span>
+podman compose stop core
+<span class="hljs-built_in">cp</span> -a data/files-volatile/. /srv/ssd/ein-volatile/
+./setup.sh --volatile-dir /srv/ssd/ein-volatile</code></pre></div>
+<p>While some of them are missing from the new folder, <code>setup.sh</code> stops, changes nothing and prints these commands with your folders in them. Like any run of <code>setup.sh</code>, this one also updates EiN.</p>
+</li>
+<li><p>Check that EiN shows your pictures&#39; thumbnails, then remove <code>~/ein/data/files-volatile</code>.</p>
+</li>
+</ol>
+<p><code>setup.sh</code> keeps the folder in <code>.env</code> as <code>EIN_VOLATILE_DIR</code>, and a backup holds the renditions from there. To move them back, copy them the same way and run <code>./setup.sh --volatile-dir ~/ein/data/files-volatile</code>.</p>
+<p>A link from <code>files-volatile</code> in the data folder to the other disk does not work: <code>setup.sh</code> runs in a container that has only the folders <code>.env</code> names.</p>
 <h2 id="get-your-files-out-without-ein">Get your files out without EiN<a class="anchor" href="#get-your-files-out-without-ein" aria-label="Link to this section"></a></h2>
 <p>The data folder holds your files under ids, not names, so copying it gives you nothing you can browse. To get files out with their names and folders, take them out through EiN:</p>
 <ul>
@@ -363,7 +384,7 @@ trash empty --all</code></pre></div>
 </tr>
 <tr>
 <td>The media service or the language model</td>
-<td><code>~/ein/setup.sh --no-ems</code> or <code>--no-llm</code> stops it and keeps its data. Then <code>podman image rm ghcr.io/einhq/ems:0.4.9</code>, the release <code>EIN_EMS_VERSION</code> names in <code>~/ein/.env</code>, frees the media service&#39;s image of about 30 GB (<code>localhost/ein-ems</code> when it was built from your own source), and removing <code>~/ein/data/llm</code> the model.</td>
+<td><strong>Remove…</strong> in its menu under <strong>Services beside EiN</strong> (<a href="supervisor.html#the-services-on-settings--modules">The supervisor</a>), or <code>~/ein/setup.sh --no-ems</code> or <code>--no-llm</code>, stops it and keeps its data. Then <code>podman image rm ghcr.io/einhq/ems:0.4.9</code>, the release <code>EIN_EMS_VERSION</code> names in <code>~/ein/.env</code>, frees the media service&#39;s image of about 30 GB (<code>localhost/ein-ems</code> when it was built from your own source), and removing <code>~/ein/data/llm</code> the model.</td>
 </tr>
 </tbody></table>
 </div>
@@ -374,7 +395,7 @@ trash empty --all</code></pre></div>
 <li><p>Stop EiN and remove its containers and its database:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># on the machine EiN runs on, in ~/ein</span>
 podman compose down</code></pre></div>
-<p>The database stays in <code>db</code> in the data folder until step 4. If <code>EIN_DB_DIR</code> in <code>.env</code> names a folder outside it, remove that folder with <code>podman unshare rm -rf</code> and its path (under Docker, <code>sudo rm -rf</code>); if it is empty, the database is the volume <code>ein_db</code>: <code>podman volume rm ein_db</code>. Either deletes the database for good: every name, album, person, account and setting.</p>
+<p>The database stays in <code>db</code> in the data folder until step 4. If <code>EIN_DB_DIR</code> in <code>.env</code> names a folder outside it, remove that folder with <code>podman unshare rm -rf</code> and its path (under Docker, <code>sudo rm -rf</code>); if it is empty, the database is the volume <code>ein_db</code>: <code>podman volume rm ein_db</code>. Either deletes the database for good: every name, album, person, account and setting. If <code>EIN_VOLATILE_DIR</code> names a folder, the renditions are there: remove it too.</p>
 </li>
 <li><p>Remove the images:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># on the machine EiN runs on</span>
@@ -461,7 +482,7 @@ podman unshare <span class="hljs-built_in">rm</span> -rf ~/ein</code></pre></div
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/admin/data.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#what-makes-up-your-data">What makes up your data</a></li><li class="nested"><a href="#why-the-database-and-the-files-belong-together">Why the database and the files belong together</a></li><li><a href="#back-up-ein">Back up EiN</a></li><li class="nested"><a href="#back-up-on-a-timer">Back up on a timer</a></li><li class="nested"><a href="#copy-the-backups-off-the-machine">Copy the backups off the machine</a></li><li class="nested"><a href="#under-docker">Under Docker</a></li><li><a href="#restore-a-backup">Restore a backup</a></li><li class="nested"><a href="#make-the-renditions-again">Make the renditions again</a></li><li><a href="#move-ein-to-another-machine">Move EiN to another machine</a></li><li><a href="#move-the-data-folder-to-another-disk">Move the data folder to another disk</a></li><li><a href="#get-your-files-out-without-ein">Get your files out without EiN</a></li><li><a href="#see-what-takes-room">See what takes room</a></li><li><a href="#delete-things-and-free-space">Delete things and free space</a></li><li><a href="#remove-ein">Remove EiN</a></li><li><a href="#when-something-goes-differently">When something goes differently</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#what-makes-up-your-data">What makes up your data</a></li><li class="nested"><a href="#why-the-database-and-the-files-belong-together">Why the database and the files belong together</a></li><li><a href="#back-up-ein">Back up EiN</a></li><li class="nested"><a href="#back-up-on-a-timer">Back up on a timer</a></li><li class="nested"><a href="#copy-the-backups-off-the-machine">Copy the backups off the machine</a></li><li class="nested"><a href="#under-docker">Under Docker</a></li><li><a href="#restore-a-backup">Restore a backup</a></li><li class="nested"><a href="#make-the-renditions-again">Make the renditions again</a></li><li><a href="#move-ein-to-another-machine">Move EiN to another machine</a></li><li><a href="#move-the-data-folder-to-another-disk">Move the data folder to another disk</a></li><li class="nested"><a href="#put-the-renditions-on-a-faster-disk">Put the renditions on a faster disk</a></li><li><a href="#get-your-files-out-without-ein">Get your files out without EiN</a></li><li><a href="#see-what-takes-room">See what takes room</a></li><li><a href="#delete-things-and-free-space">Delete things and free space</a></li><li><a href="#remove-ein">Remove EiN</a></li><li><a href="#when-something-goes-differently">When something goes differently</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
     </div>
   </body>
 </html>

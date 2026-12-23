@@ -252,8 +252,8 @@ what EiN uses, so the password cannot change its config.</li>
 (<a href="../admin/install.html#the-data-folder">The data folder</a>).</p>
 <p><code>setup.sh</code> gives EiN the broker&#39;s and the restreamer&#39;s addresses and passwords itself, and the
 <code>device</code> account a device added from the network is given: those settings say <strong>From deployment</strong>
-on the Settings page and need nothing from you. <code>./setup.sh --no-devices</code> takes the sidecar out
-again, and <code>./setup.sh --only devices</code> updates it alone.</p>
+on the Settings page and need nothing from you. <code>./setup.sh --no-devices</code>, or <strong>Remove…</strong> in its menu with the
+<a href="../admin/supervisor.html#the-services-on-settings--modules">supervisor</a>, takes the sidecar out again, and <code>./setup.sh --only devices</code> updates it alone.</p>
 <p>A restreamer of your own is set on <strong>Settings → System → Restreamer</strong>, under <strong>Set up</strong>: its address
 and the password of its account <code>ein</code>, saved together so <code>devices-bridge</code> restarts once. Under <strong>Now</strong> the page says whether the restreamer answers that
 account, with how many streams it has, or why not, such as &quot;the restreamer answered 401&quot; for a wrong

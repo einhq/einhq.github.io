@@ -245,6 +245,8 @@ scp -P 2222 harbour.jpg helen@ein.local:/home/helen/
 scp -P 2222 -r helen@ein.local:/archive/albums/cornwall-1968 .</code></pre></div>
 <p><code>scp</code> from OpenSSH 9.0 and later copies over SFTP, which EiN serves. An older <code>scp</code> uses a different
 protocol that EiN does not speak; with OpenSSH 8.7 or 8.8 add <code>-s</code>, and with anything older use <code>sftp</code>.</p>
+<p>Over a slow line, <code>-C</code> compresses the connection, with <code>ssh</code>, <code>sftp</code> and <code>scp</code> alike. It helps with
+documents and other text; photos, videos and music are compressed already and gain nothing.</p>
 <p>What you may see and change is decided by the same <a href="../admin/permissions.html">permissions</a> as in the Web
 UI: a folder you cannot open in the browser cannot be opened over SFTP either.</p>
 <h3 id="bring-in-a-large-batch-of-photos">Bring in a large batch of photos<a class="anchor" href="#bring-in-a-large-batch-of-photos" aria-label="Link to this section"></a></h3>
@@ -350,8 +352,13 @@ agent.</p>
 </tr>
 <tr>
 <td><code>no matching key exchange method found</code></td>
-<td>Your client offers only Diffie-Hellman key exchange; EiN&#39;s server speaks curve25519 and ECDH.</td>
+<td>Your client offers only Diffie-Hellman key exchange; EiN&#39;s server speaks ML-KEM, curve25519 and ECDH.</td>
 <td>Update the client (OpenSSH since 5.7, PuTTY since 0.68 and WinSCP speak them), or turn on <code>curve25519-sha256</code> in its settings.</td>
+</tr>
+<tr>
+<td><code>connection is not using a post-quantum key exchange algorithm</code></td>
+<td>That EiN is older than its post-quantum key exchange. The connection is encrypted all the same.</td>
+<td>Update EiN.</td>
 </tr>
 <tr>
 <td><code>Connection closed</code> before or at the password prompt</td>

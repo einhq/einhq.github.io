@@ -199,6 +199,14 @@ dmesg -n 50 --level=warn                       <span class="hljs-comment"># the 
 <td>Under podman, <code>podman-restart.service</code> starts it at boot, and under rootless podman only for a user who lingers. Start it with <code>podman compose up -d</code>, and see <a href="install.html#start-ein-when-the-machine-boots">Start EiN when the machine boots</a>.</td>
 </tr>
 <tr>
+<td>After the machine restarted, <code>podman compose ps</code> shows the containers <code>Up</code>, and none answers on its port</td>
+<td>One container could not start, which ended the port forwarding of all the others. In <code>~/ein</code>, run <code>podman compose down</code>, then <code>./setup.sh</code>, which also makes the next start leave the others alone; <code>podman compose restart</code> does not bring the ports back. See <a href="install.html#start-ein-when-the-machine-boots">Start EiN when the machine boots</a>.</td>
+</tr>
+<tr>
+<td>After the machine restarted, one container is not up</td>
+<td><code>journalctl --user -b -t ein-boot</code> says why it did not start. EiN tries it again for about ten minutes. After that, start it with <code>podman compose up -d</code> once the cause is gone.</td>
+</tr>
+<tr>
 <td>EiN answers on the machine itself, but not from another computer</td>
 <td>Open ports 8080 and 2222 in the machine&#39;s firewall, and try the machine&#39;s IP address instead of a name ending in <code>.local</code>. See <a href="network.html#open-the-ports-in-the-firewall">Open the ports in the firewall</a>.</td>
 </tr>

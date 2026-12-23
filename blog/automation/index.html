@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('ein-blog-theme') || 'light'; } catch { document.documentElement.dataset.theme = 'light'; }</script>
+    <title>Automation: rules on readings, presses, files and the clock – the EiN blog</title>
+    <meta name="description" content="How EiN acts on its own. A rule is a graph of nodes in a YAML file. Readings, presses, files and the clock feed it, and it runs with the rights of its owner.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="canonical" href="https://einhq.eu/blog/automation/">
+    <link rel="alternate" type="application/atom+xml" title="The EiN blog" href="https://einhq.eu/blog/feed.xml">
+    <meta property="og:title" content="Automation: rules on readings, presses, files and the clock">
+    <meta property="og:description" content="How EiN acts on its own. A rule is a graph of nodes in a YAML file. Readings, presses, files and the clock feed it, and it runs with the rights of its owner.">
+    <meta property="og:image" content="https://einhq.eu/blog/automation/card.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Automation: rules on readings, presses, files and the clock, on the EiN blog">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="EiN">
+    <meta property="og:url" content="https://einhq.eu/blog/automation/">
+    <meta property="article:published_time" content="2026-12-19">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../assets/icon-180.png">
+    <link rel="preload" href="../../assets/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/site.css">
+    <link rel="stylesheet" href="../../assets/docs.css">
+    <link rel="stylesheet" href="../../assets/blog.css">
+    <script type="module" src="../../assets/blog.js"></script>
+    <link rel="stylesheet" href="post.css">
+    <script type="module" src="post.js"></script>
+  </head>
+  <body class="blog">
+    <a class="skip" href="#main">Skip to the content</a>
+
+    <p class="notice">
+      <strong>Work in progress</strong>
+      <span class="notice-long">EiN runs, but nothing is released yet, and what these pages describe may change.</span>
+      <span class="notice-short">Nothing is released yet.</span>
+    </p>
+
+    <header class="bar" data-strip>
+      <div class="bar-hats" aria-hidden="true"></div>
+      <a class="brand" href="../../" aria-label="EiN, the presentation page">
+        <img src="../../assets/favicon.svg" alt="" width="26" height="26">
+        <span>EiN</span>
+      </a>
+      <nav id="chapters" aria-label="Chapters">
+        <a class="ch-core" href="../../#top">Core</a>
+        <a class="ch-assistant" href="../../#assistant">Assistant</a>
+        <a class="ch-archive" href="../../#archive">Archive</a>
+        <a class="ch-screenshots" href="../../#screenshots">Screenshots</a>
+        <a class="ch-start" href="../../#start">Getting started</a>
+        <a class="ch-docs" href="../../docs/">Docs</a>
+        <a class="ch-blog" href="../../blog/" aria-current="true">Blog</a>
+      </nav>
+      <button class="bar-theme" type="button" aria-label="Dark page" hidden><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <a class="bar-source" href="https://github.com/einhq">
+        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" />
+        </svg>
+        <span class="bar-source-label">GitHub</span>
+      </a>
+      <button class="bar-menu" type="button" aria-label="Chapters" aria-controls="chapters" aria-expanded="false" hidden><span></span></button>
+    </header>
+
+    <main id="main" class="blog-main">
+      <header class="blog-head">
+        <div class="blog-band" data-head-hats aria-hidden="true"></div>
+        <p class="crumb"><a href="../">Blog</a></p>
+        <h1>Automation: rules on readings, presses, files and the clock</h1>
+        <p class="byline"><span>The EiN team</span><time datetime="2026-12-19">19 December 2026</time><span>10 min read</span></p>
+      </header>
+      <article class="prose">
+<p>The <a href="../../docs/automation/index.html">Automation</a> module makes a house act on its own: a lamp comes on at motion, a plug goes off after half an hour, a scan is filed as soon as it arrives. It is built on the nodes of <a href="../meet-ein/index.html">the post about the core</a> and the devices of <a href="https://einhq.eu/blog/devices/">the first post on devices</a>. This post starts with the <strong>rule file</strong>. Then it covers what <strong>triggers</strong> a rule, what it <strong>does</strong>, the <strong>service</strong> that runs it, and <strong>virtual devices</strong>.</p>
+<h2 id="a-rule-is-a-graph-in-a-file">A rule is a graph in a file<a class="anchor" href="#a-rule-is-a-graph-in-a-file" aria-label="Link to this section"></a></h2>
+<p>A rule is called an <strong>automation</strong>. It is a YAML file, <code>/etc/automations/&lt;name&gt;.yaml</code>, that names a few <strong>nodes</strong> and wires them together. These nodes belong to the file and are not nodes of the VFS. Each node has a <code>type</code> and its settings, and it lists in <code>to</code> the nodes that it sends to. A value travels along the wires: a reading, a press, a time, a file&#39;s path, true or false.</p>
+<p>This is the module&#39;s starting point for a motion light. When it is dark, motion switches the lamp on. The lamp goes off five minutes after the motion ends:</p>
+<div class="code" data-lang="yaml"><pre tabindex="0"><code><span class="hljs-attr">description:</span> <span class="hljs-string">The</span> <span class="hljs-string">hall</span> <span class="hljs-string">lamp</span> <span class="hljs-string">on</span> <span class="hljs-string">at</span> <span class="hljs-string">motion</span> <span class="hljs-string">when</span> <span class="hljs-string">it</span> <span class="hljs-string">is</span> <span class="hljs-string">dark,</span> <span class="hljs-string">off</span> <span class="hljs-string">five</span> <span class="hljs-string">minutes</span> <span class="hljs-string">after</span> <span class="hljs-string">the</span> <span class="hljs-string">motion</span> <span class="hljs-string">ends</span>
+<span class="hljs-attr">nodes:</span>
+  <span class="hljs-attr">motion:</span> { <span class="hljs-attr">type:</span> <span class="hljs-string">device</span>, <span class="hljs-attr">endpoint:</span> <span class="hljs-string">hall-sensor/motion</span>, <span class="hljs-attr">pos:</span> [<span class="hljs-number">0</span>, <span class="hljs-number">0</span>], <span class="hljs-attr">to:</span> [<span class="hljs-string">linger</span>] }
+  <span class="hljs-attr">linger:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">timer</span>
+    <span class="hljs-attr">off-after:</span> <span class="hljs-string">5m</span>
+    <span class="hljs-attr">pos:</span> [<span class="hljs-number">240</span>, <span class="hljs-number">0</span>]
+    <span class="hljs-attr">to:</span> { <span class="hljs-attr">out:</span> [<span class="hljs-string">dark-and-moving</span>], <span class="hljs-attr">false:</span> [<span class="hljs-string">lamp-off</span>] }
+  <span class="hljs-attr">lux:</span> { <span class="hljs-attr">type:</span> <span class="hljs-string">device</span>, <span class="hljs-attr">endpoint:</span> <span class="hljs-string">hall-sensor/illuminance</span>, <span class="hljs-attr">pos:</span> [<span class="hljs-number">0</span>, <span class="hljs-number">140</span>], <span class="hljs-attr">to:</span> [<span class="hljs-string">dark</span>] }
+  <span class="hljs-attr">dark:</span> { <span class="hljs-attr">type:</span> <span class="hljs-string">compare</span>, <span class="hljs-attr">below:</span> <span class="hljs-number">30</span>, <span class="hljs-attr">pos:</span> [<span class="hljs-number">240</span>, <span class="hljs-number">140</span>], <span class="hljs-attr">to:</span> [<span class="hljs-string">dark-and-moving</span>] }
+  <span class="hljs-attr">dark-and-moving:</span> { <span class="hljs-attr">type:</span> <span class="hljs-string">and</span>, <span class="hljs-attr">pos:</span> [<span class="hljs-number">480</span>, <span class="hljs-number">60</span>], <span class="hljs-attr">to:</span> { <span class="hljs-attr">true:</span> [<span class="hljs-string">lamp-on</span>] } }
+  <span class="hljs-attr">lamp-on:</span> { <span class="hljs-attr">type:</span> <span class="hljs-string">control</span>, <span class="hljs-attr">endpoint:</span> <span class="hljs-string">hall-lamp/switch-0</span>, <span class="hljs-attr">value:</span> <span class="hljs-string">on</span>, <span class="hljs-attr">pos:</span> [<span class="hljs-number">720</span>, <span class="hljs-number">0</span>] }
+  <span class="hljs-attr">lamp-off:</span> { <span class="hljs-attr">type:</span> <span class="hljs-string">control</span>, <span class="hljs-attr">endpoint:</span> <span class="hljs-string">hall-lamp/switch-0</span>, <span class="hljs-attr">value:</span> <span class="hljs-string">off</span>, <span class="hljs-attr">pos:</span> [<span class="hljs-number">720</span>, <span class="hljs-number">140</span>] }</code></pre></div>
+<p>A starting point has <strong>slots</strong> for devices and numbers, and they are filled when the rule is made:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>automation-new hall-light --from motion-light \
+  --<span class="hljs-built_in">set</span> motion=hall-sensor/motion --<span class="hljs-built_in">set</span> lamp=hall-lamp/switch-0 \
+  --<span class="hljs-built_in">set</span> light-level=hall-sensor/illuminance</code></pre></div>
+<p>The <strong>Automations</strong> page, under <strong>System</strong>, shows the same file as cards and wires. While the rule runs, each wire shows the last value that went along it, and a card with a timer says when the timer runs out. The page and the file are two views of one thing: a change made in either one is saved to the file.</p>
+<figure class="shot"><a href="graph@2x.webp"><img src="graph.webp" srcset="graph.webp 1x, graph@2x.webp 2x" alt="The graph of a motion light. The motion and light sensors are on the left. Then come a timer and a comparison, an and node, and two cards that switch the lamp on and off. Each wire is labelled with its last value." width="516" height="148" loading="lazy" decoding="async"></a><figcaption>The motion light running on stand-in devices.</figcaption></figure>
+<h2 id="triggers">Triggers<a class="anchor" href="#triggers" aria-label="Link to this section"></a></h2>
+<p>A rule starts at an <strong>input node</strong>, which is a node with nothing wired into it:</p>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>It sends</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>device</code></td>
+<td>Each reading of an endpoint, or each press of a button</td>
+</tr>
+<tr>
+<td><code>online</code></td>
+<td>True when a device comes online, false when it goes</td>
+</tr>
+<tr>
+<td><code>clock</code></td>
+<td>The time: once a day at <code>at</code>, or at a set interval with <code>every</code></td>
+</tr>
+<tr>
+<td><code>between</code></td>
+<td>True from one time until another, false outside</td>
+</tr>
+<tr>
+<td><code>file</code></td>
+<td>The path of each file that comes into a folder</td>
+</tr>
+<tr>
+<td><code>event-in</code></td>
+<td>For an event of EiN, the path of the node that it is about</td>
+</tr>
+<tr>
+<td><code>button</code></td>
+<td>True, when it is pressed in the page or with <code>automation-trigger</code></td>
+</tr>
+<tr>
+<td><code>link-in</code></td>
+<td>What another rule sends with a <code>link-out</code> of the same name</td>
+</tr>
+</tbody></table>
+</div>
+<p>For a <strong>reading crossing a value</strong>, a <code>device</code> node is wired into a <code>compare</code>: <code>above: 21</code>, <code>below: 30</code>, <code>is: on</code>. A comparison <strong>sends only when its answer changes</strong>. A sensor that reports a hundred readings below 30 switches the lamp once.</p>
+<p>For a <strong>button press</strong>, a <code>device</code> node has <code>is: single</code>, <code>double</code> or <code>long</code>. A press is an event and not a state, so it never goes back to false by itself.</p>
+<p>The <strong>clock</strong> follows both the time of day and the sun. <code>at</code>, <code>from</code> and <code>until</code> take a time such as <code>07:30</code>. They also take <code>sunrise</code>, <code>sunset</code>, <code>dawn</code> or <code>dusk</code>, and these can have an offset, as in <code>sunset-30m</code>. A node that follows the sun says where it is with <code>location</code>.</p>
+<p>A <strong>file</strong> node waits until nothing has written to the file for two seconds. So if a scan is written in pieces, it is sent only once, when it is whole.</p>
+<p>The nodes between the inputs and the actions decide and wait: <code>and</code>, <code>or</code>, <code>not</code> and <code>switch</code>; <code>math</code> and <code>aggregate</code> over several readings; and <code>delay</code>, <code>timer</code>, <code>held</code>, <code>debounce</code> and <code>throttle</code>.</p>
+<h2 id="actions">Actions<a class="anchor" href="#actions" aria-label="Link to this section"></a></h2>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>It does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>control</code></td>
+<td>Writes a control, as <code>echo on &gt; /dev/hall-lamp/switch-0</code> does</td>
+</tr>
+<tr>
+<td><code>shell</code></td>
+<td>Runs a command line</td>
+</tr>
+<tr>
+<td><code>script</code></td>
+<td>Runs one of the rule&#39;s own scripts</td>
+</tr>
+<tr>
+<td><code>event-out</code></td>
+<td>Raises an event for <a href="../meet-ein/index.html">pipelines</a></td>
+</tr>
+<tr>
+<td><code>link-out</code></td>
+<td>Sends the value to another of the owner&#39;s rules</td>
+</tr>
+<tr>
+<td><code>debug</code></td>
+<td>Writes the value to the run log</td>
+</tr>
+</tbody></table>
+</div>
+<p>A <code>control</code> node does not repeat itself. A lamp that is already on is not told to switch on again:</p>
+<div class="code" data-lang="ts"><pre tabindex="0"><code><span class="hljs-keyword">if</span> (text !== <span class="hljs-string">&#x27;toggle&#x27;</span> &amp;&amp; current &amp;&amp; <span class="hljs-title function_">same</span>(current.<span class="hljs-property">value</span>, text)) {
+  state.<span class="hljs-property">problem</span> = <span class="hljs-literal">undefined</span>;
+  <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">send</span>(node, message, wanted);
+}</code></pre></div>
+<p>A <code>shell</code> node is how a rule reaches the rest of EiN, because its command line can be anything that can be typed in the terminal. The value arrives in <code>$VALUE</code>, and <code>$TOPIC</code> says where it came from. They are variables and <strong>never part of the line itself</strong>, so what a device says is not run as a command.</p>
+<h2 id="one-trigger-step-by-step">One trigger, step by step<a class="anchor" href="#one-trigger-step-by-step" aria-label="Link to this section"></a></h2>
+<p>Follow the motion light through a visit to the hall. Step through it, or choose a node:</p>
+<figure class="demo" id="rule"><p class="demo-fallback">The light sensor says 12. That is below 30, so the hall counts as dark. When motion starts, the timer says true. The <code>and</code> node now has two true inputs, so it says true, and the lamp is switched on. When the motion ends, the timer starts counting, and nothing else is sent. Five minutes later the timer says false, and the lamp is switched off.</p></figure><p>The timer is what makes the light comfortable. If another true value arrives while the timer is counting, it keeps the timer on. So a person who moves now and then keeps the lamp lit.</p>
+<h2 id="how-it-runs">How it runs<a class="anchor" href="#how-it-runs" aria-label="Link to this section"></a></h2>
+<p>One <strong>service</strong> of the module, <code>automation-engine</code>, runs the rules in EiN&#39;s own process. It is not a set of <a href="../meet-ein/index.html">pipelines</a>. A pipeline is work on one node, and a rule listens to many things and remembers what it heard. The two meet at events: <code>event-in</code> hears what EiN says, such as a failed pipeline run, and <code>event-out</code> raises an event that a pipeline waits for.</p>
+<p>The engine reads devices from a <strong>queue</strong> that is bound to every device&#39;s routing key:</p>
+<div class="code" data-lang="ts"><pre tabindex="0"><code><span class="hljs-comment">/** Every device&#x27;s readings, presses and coming and going, as core&#x27;s devices publish them. */</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> <span class="hljs-variable constant_">AUTOMATIONS_KEYS</span> = [<span class="hljs-string">&#x27;dev.#&#x27;</span>];</code></pre></div>
+<p>Events come on a second queue, which is bound only to the events that running rules listen for. A large import raises many events, but a button press does not wait behind them.</p>
+<p>A rule <strong>runs as the owner of its file</strong>, with that person&#39;s rights and nothing more:</p>
+<ul>
+<li>It hears only the endpoints and files its owner may read.</li>
+<li>It switches only the controls its owner may write.</li>
+<li>Its lines and scripts run as its owner.</li>
+</ul>
+<p>The engine checks those rights when it reads the file, and then every minute. If a rule has lost one of them, it is not run, and it says which one. A rule is also not run if someone other than its owner may change its file, because that person could act as the owner.</p>
+<p>Members of the <code>automation</code> group write rules. Only the administrator raises events, because pipelines run as the administrator.</p>
+<h2 id="when-ein-restarts">When EiN restarts<a class="anchor" href="#when-ein-restarts" aria-label="Link to this section"></a></h2>
+<p>A rule is often in the middle of something, such as a timer that is counting or a <code>held</code> node that is waiting. The engine saves these <strong>deadlines</strong> every few seconds, and continues with them when it starts again. A timer counts from <strong>when the reading came</strong>, not from when the engine received it. So if the motion ended four minutes before a restart, the lamp goes off one minute after the restart.</p>
+<p>Before anything runs, each rule is <strong>primed</strong> with the latest readings. Priming sets the state of every node but performs no action, with one exception. If the wait of a <code>timer</code> or <code>held</code> ran out no more than a minute before the start, that node acts now, and the log says that it is late. If someone switched a lamp on by hand an hour after the motion ended, the lamp stays on.</p>
+<p>The engine is careful with what it missed:</p>
+<ul>
+<li>If a reading or press waited in the queue for more than a minute before the start, it updates the rule&#39;s state and switches nothing. A press from an hour ago does not toggle a lamp now.</li>
+<li>A deadline more than a minute overdue is dropped. After a long stop, a lamp that should have gone off is left as it is.</li>
+<li>If a time of day passed during the stop, the rule does not make up for it. A file that arrived during the stop is not sent.</li>
+</ul>
+<h2 id="virtual-devices">Virtual devices<a class="anchor" href="#virtual-devices" aria-label="Link to this section"></a></h2>
+<p>A <strong>virtual device</strong> is a device with no hardware. A member of the <code>devices</code> group makes one, with the module&#39;s <code>virtual</code> driver. It is under <code>/dev</code> with the other devices, and it has two kinds of endpoint:</p>
+<ul>
+<li><strong>Readings</strong> that are worked out from the readings of other devices: <code>avg</code>, <code>min</code>, <code>max</code>, <code>sum</code>, <code>count</code>, <code>any</code>, <code>all</code> or <code>last</code>.</li>
+<li><strong>Controls</strong> that keep what is set on them: a switch, a number, a choice, text, or a press.</li>
+</ul>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>device-create indoors --label Indoors --class sensor --driver virtual \
+  --config <span class="hljs-string">&#x27;read=temperature=avg hall-sensor/temperature kitchen-sensor/temperature&#x27;</span> \
+  --config <span class="hljs-string">&#x27;set=away=bool; setpoint=number 5..30 0.5 °C&#x27;</span></code></pre></div>
+<p><code>/dev/indoors/temperature</code> is now the average of two rooms, and it has its own history. <code>/dev/indoors/away</code> is a switch that no hardware reacts to. The last person to leave turns it on, and rules read it like any other device.</p>
+<p>The readings are worked out with the rights of the <code>devices</code> group and no more. If access to a sensor has been limited to some people, the sensor cannot be a source. So a virtual device never shows anything that its sources would not show.</p>
+<h2 id="rules-for-a-household">Rules for a household<a class="anchor" href="#rules-for-a-household" aria-label="Link to this section"></a></h2>
+<p><strong>A porch light from sunset to sunrise.</strong> This takes one <code>between</code> node and two controls. The times change during the year:</p>
+<div class="code" data-lang="yaml"><pre tabindex="0"><code><span class="hljs-attr">description:</span> <span class="hljs-string">The</span> <span class="hljs-string">porch</span> <span class="hljs-string">lamp</span> <span class="hljs-string">on</span> <span class="hljs-string">from</span> <span class="hljs-string">sunset</span> <span class="hljs-string">until</span> <span class="hljs-string">sunrise</span>
+<span class="hljs-attr">nodes:</span>
+  <span class="hljs-attr">dark:</span> { <span class="hljs-attr">type:</span> <span class="hljs-string">between</span>, <span class="hljs-attr">from:</span> <span class="hljs-string">sunset</span>, <span class="hljs-attr">until:</span> <span class="hljs-string">sunrise</span>, <span class="hljs-attr">location:</span> <span class="hljs-string">&#x27;51.48, 0.00&#x27;</span>, <span class="hljs-attr">to:</span> { <span class="hljs-attr">true:</span> [<span class="hljs-string">lamp-on</span>], <span class="hljs-attr">false:</span> [<span class="hljs-string">lamp-off</span>] } }
+  <span class="hljs-attr">lamp-on:</span> { <span class="hljs-attr">type:</span> <span class="hljs-string">control</span>, <span class="hljs-attr">endpoint:</span> <span class="hljs-string">porch-lamp/switch-0</span>, <span class="hljs-attr">value:</span> <span class="hljs-string">on</span> }
+  <span class="hljs-attr">lamp-off:</span> { <span class="hljs-attr">type:</span> <span class="hljs-string">control</span>, <span class="hljs-attr">endpoint:</span> <span class="hljs-string">porch-lamp/switch-0</span>, <span class="hljs-attr">value:</span> <span class="hljs-string">off</span> }</code></pre></div>
+<p><strong>A chime when the camera at the door sees motion.</strong> A camera that supports ONVIF reports <code>motion</code> as a reading. A speaker or a screen plays what is written to its <code>show</code>:</p>
+<div class="code" data-lang="yaml"><pre tabindex="0"><code><span class="hljs-attr">description:</span> <span class="hljs-string">A</span> <span class="hljs-string">chime</span> <span class="hljs-string">on</span> <span class="hljs-string">the</span> <span class="hljs-string">kitchen</span> <span class="hljs-string">speaker</span> <span class="hljs-string">when</span> <span class="hljs-string">the</span> <span class="hljs-string">camera</span> <span class="hljs-string">at</span> <span class="hljs-string">the</span> <span class="hljs-string">door</span> <span class="hljs-string">sees</span> <span class="hljs-string">motion</span>
+<span class="hljs-attr">nodes:</span>
+  <span class="hljs-attr">motion:</span> { <span class="hljs-attr">type:</span> <span class="hljs-string">device</span>, <span class="hljs-attr">endpoint:</span> <span class="hljs-string">front-door/motion</span>, <span class="hljs-attr">is:</span> <span class="hljs-string">on</span>, <span class="hljs-attr">to:</span> [<span class="hljs-string">chime</span>] }
+  <span class="hljs-attr">chime:</span> { <span class="hljs-attr">type:</span> <span class="hljs-string">shell</span>, <span class="hljs-attr">run:</span> <span class="hljs-string">&#x27;echo /home/helen/chime.wav &gt; /dev/kitchen-speaker/show&#x27;</span> }</code></pre></div>
+<p>EiN sends no push messages. To tell the household something, a rule uses what is in the house: a speaker, or a <a href="../../docs/devices/index.html#play-on-a-speaker-or-a-screen">screen</a>.</p>
+<p><strong>A plug off after a time.</strong> A <code>held</code> node says true once its value has been true for the set time. It starts over if the plug is switched off before then:</p>
+<div class="code" data-lang="yaml"><pre tabindex="0"><code><span class="hljs-attr">description:</span> <span class="hljs-string">The</span> <span class="hljs-string">plug</span> <span class="hljs-string">goes</span> <span class="hljs-string">off</span> <span class="hljs-string">after</span> <span class="hljs-string">half</span> <span class="hljs-string">an</span> <span class="hljs-string">hour</span> <span class="hljs-string">on</span>
+<span class="hljs-attr">nodes:</span>
+  <span class="hljs-attr">plug:</span> { <span class="hljs-attr">type:</span> <span class="hljs-string">device</span>, <span class="hljs-attr">endpoint:</span> <span class="hljs-string">iron-plug/switch-0</span>, <span class="hljs-attr">to:</span> [<span class="hljs-string">still-on</span>] }
+  <span class="hljs-attr">still-on:</span> { <span class="hljs-attr">type:</span> <span class="hljs-string">held</span>, <span class="hljs-attr">for:</span> <span class="hljs-string">30m</span>, <span class="hljs-attr">to:</span> { <span class="hljs-attr">true:</span> [<span class="hljs-string">off</span>] } }
+  <span class="hljs-attr">off:</span> { <span class="hljs-attr">type:</span> <span class="hljs-string">control</span>, <span class="hljs-attr">endpoint:</span> <span class="hljs-string">iron-plug/switch-0</span>, <span class="hljs-attr">value:</span> <span class="hljs-string">off</span> }</code></pre></div>
+<p>Other starting points are a button that toggles a lamp, a heater that is kept between two temperatures, a lamp that goes on at half past six on weekdays, and a folder whose PDFs are moved somewhere else.</p>
+<h2 id="trying-a-rule-first">Trying a rule first<a class="anchor" href="#trying-a-rule-first" aria-label="Link to this section"></a></h2>
+<p><code>automation-check</code> runs the latest readings through a rule and says what each node would say now, without switching anything:</p>
+<div class="code"><pre tabindex="0"><code>$ automation-check hall-light
+hall-light has no problems
+  hall-sensor/motion: false
+  hall-sensor/illuminance: 12
+  hall-lamp/switch-0: false
+  motion says false
+  lux says 12
+  dark says true
+  dark-and-moving says false</code></pre></div>
+<p>The page can do more. The flask in the corner of the graph <strong>simulates</strong> the rule in the browser, with the same engine that EiN runs. In the simulation, the clock can be moved forward by an hour, and readings can be typed in by hand. No device is switched.</p>
+<p>Once the rule runs, <code>automation-status hall-light</code> says what each node last sent and what it waits for. Each rule has a run log, <code>/var/logs/automations/&lt;name&gt;</code>, that keeps 30 days of actions and errors.</p>
+<h2 id="read-more">Read more<a class="anchor" href="#read-more" aria-label="Link to this section"></a></h2>
+<ul>
+<li><a href="../../docs/automation/automations.html">Automations</a>: every node and its settings.</li>
+<li><a href="../../docs/automation/virtual-devices.html">Virtual devices</a>.</li>
+<li><a href="../../docs/devices/index.html">Devices</a>: sensors, plugs, cameras and speakers.</li>
+<li><a href="https://github.com/einhq/module-automation">module-automation</a> on GitHub.</li>
+</ul>
+
+      </article>
+      <footer class="docs-foot">
+        <nav class="pager" aria-label="Newer and older post"><a class="prev" href="../devices/" rel="prev"><span>Older</span>Devices: drivers, device nodes and the sidecar</a><a class="next" href="../games/" rel="next"><span>Newer</span>Games: WebAssembly engines in a worker, files read on demand, and hosted matches</a></nav>
+        <p class="page-source"><a href="../">Every post</a> · <a href="https://github.com/einhq/einhq.github.io/blob/main/blog/automation/index.md">This post's source</a> · <a href="../feed.xml">Feed</a></p>
+      </footer>
+    </main>
+  </body>
+</html>

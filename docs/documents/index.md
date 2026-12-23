@@ -287,10 +287,15 @@ insurance expire?", "What did we pay for electricity in October?", "The dishwash
 manual say?", or, with a document open, "What is the serial number?". The assistant finds the paper by
 what it says, in the inbox too, reads its text, and links the document it answered from under its answer,
 to check it against. It lists documents as well: "Which warranties run out next year?" goes by the
-**Expires** of those that have one, so what you filled in when filing is what it can count on.
+**Expires** of those that have one, so what you filled in when filing is what it can count on. When it
+answers from that list without opening a paper, it links those whose **Amount** it states or adds up, and
+those whose dates it gives.
 
 - It reads what EiN read off the paper. Handwriting and a faint receipt may be misread, and then so is
   the answer: open the link when it matters.
+- An amount in its answer that is in none of what it read, nor a sum or a difference of amounts there, is
+  not shown to you straight away: it is told so and reads on, or says that no paper has it. This makes a
+  guess rare, not impossible, so the linked document is still the one to trust.
 - It sees only documents you may read yourself.
 - On the model EiN runs itself, nothing leaves your machine. With a
   [hosted provider's](../assistant/language-model.md#what-a-provider-receives), the text of each paper it

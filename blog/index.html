@@ -70,12 +70,112 @@
       </header>
       <ul class="cards">
         <li class="card">
+          <a href="games/">
+            <span class="card-cover"><img src="games/four@2x.webp" alt="" loading="lazy" decoding="async"></span>
+            <span class="card-text">
+              <time datetime="2026-12-21">21 December 2026</time>
+              <strong>Games: WebAssembly engines in a worker, files read on demand, and hosted matches</strong>
+              <span class="card-summary">How Doom, Quake, Duke Nukem 3D and console games run in EiN: WebAssembly engines in a worker, files read a piece at a time, hosted matches, and a WebGL renderer for Quake.</span>
+            </span>
+          </a>
+        </li>
+        <li class="card">
+          <a href="automation/">
+            <span class="card-cover"><img src="automation/graph@2x.webp" alt="" loading="lazy" decoding="async"></span>
+            <span class="card-text">
+              <time datetime="2026-12-19">19 December 2026</time>
+              <strong>Automation: rules on readings, presses, files and the clock</strong>
+              <span class="card-summary">How EiN acts on its own. A rule is a graph of nodes in a YAML file. Readings, presses, files and the clock feed it, and it runs with the rights of its owner.</span>
+            </span>
+          </a>
+        </li>
+        <li class="card">
+          <a href="devices/">
+            <span class="card-cover"><img src="devices/devices@2x.webp" alt="" loading="lazy" decoding="async"></span>
+            <span class="card-text">
+              <time datetime="2026-12-18">18 December 2026</time>
+              <strong>Devices: drivers, device nodes and the sidecar</strong>
+              <span class="card-summary">How EiN talks to sensors, plugs, screens and cameras: a device is a node, a driver turns its language into readings, and a sidecar runs the broker.</span>
+            </span>
+          </a>
+        </li>
+        <li class="card">
+          <a href="small-modules/">
+            <span class="card-cover"><img src="small-modules/recipe@2x.webp" alt="" loading="lazy" decoding="async"></span>
+            <span class="card-text">
+              <time datetime="2026-12-16">16 December 2026</time>
+              <strong>Recipes and Todo: what a small module is</strong>
+              <span class="card-summary">What a small EiN module looks like: Recipes with one node type, a scraper that fills it, and Todo, whose lists are folders and Markdown files.</span>
+            </span>
+          </a>
+        </li>
+        <li class="card">
+          <a href="ssh-and-sftp/">
+            <span class="card-cover"><img src="ssh-and-sftp/../../assets/shots/terminal@2x.webp" alt="" loading="lazy" decoding="async"></span>
+            <span class="card-text">
+              <time datetime="2026-12-14">14 December 2026</time>
+              <strong>SSH and SFTP: the server, the mounts and the ssh2-ts library</strong>
+              <span class="card-summary">EiN is an SSH server and client. It gives a shell and SFTP into its tree, and mounts folders of other machines there. The TypeScript library ssh2-ts speaks the protocol for both.</span>
+            </span>
+          </a>
+        </li>
+        <li class="card">
+          <a href="bash-in-depth/">
+            <span class="card-cover"><img src="bash-in-depth/../../assets/shots/terminal-top@2x.webp" alt="" loading="lazy" decoding="async"></span>
+            <span class="card-text">
+              <time datetime="2026-12-12">12 December 2026</time>
+              <strong>EiN's bash in depth: the parser, the executor and bash's own test suite</strong>
+              <span class="card-summary">How EiN’s bash is built: a parser, an executor and bash’s own test suite, which checks both. The executor leaves the outside world to its host.</span>
+            </span>
+          </a>
+        </li>
+        <li class="card">
+          <a href="album-folders/">
+            <span class="card-cover"><img src="album-folders/../../assets/shots/albums@2x.webp" alt="" loading="lazy" decoding="async"></span>
+            <span class="card-text">
+              <time datetime="2026-12-10">10 December 2026</time>
+              <strong>The Archive: the albums as folders on disk</strong>
+              <span class="card-summary">The Album folders module keeps every album as a folder on disk, with real files made from hard links. It is for file managers, shared folders and other photo programs.</span>
+            </span>
+          </a>
+        </li>
+        <li class="card">
+          <a href="archive-search/">
+            <span class="card-cover"><img src="archive-search/postcard.webp" alt="" loading="lazy" decoding="async"></span>
+            <span class="card-text">
+              <time datetime="2026-12-08">8 December 2026</time>
+              <strong>The Archive: search and the Assistant</strong>
+              <span class="card-summary">How EiN searches a family archive by words, pictures, people and dates, and how the Assistant answers questions by running EiN's commands as the person who asks.</span>
+            </span>
+          </a>
+        </li>
+        <li class="card">
+          <a href="what-ein-derives/">
+            <span class="card-cover"><span class="card-hats" data-band="mixed" aria-hidden="true"></span></span>
+            <span class="card-text">
+              <time datetime="2026-12-05">5 December 2026</time>
+              <strong>The Archive: what EiN derives from each file</strong>
+              <span class="card-summary">How EiN turns a photo or a video into something you can search and play: the Media module's pipelines and pools, and the media service that holds the models.</span>
+            </span>
+          </a>
+        </li>
+        <li class="card">
+          <a href="the-archive/">
+            <span class="card-cover"><img src="the-archive/photo.webp" alt="" loading="lazy" decoding="async"></span>
+            <span class="card-text">
+              <time datetime="2026-12-03">3 December 2026</time>
+              <strong>The Archive: files, albums, people and places</strong>
+              <span class="card-summary">How EiN's Archive module keeps a family's photos, people and places as nodes in one tree, and how a file gets from an upload into an album.</span>
+            </span>
+          </a>
+        </li>
+        <li class="card">
           <a href="meet-ein/">
             <span class="card-cover"><img src="meet-ein/../../assets/shots/nodes@2x.webp" alt="" loading="lazy" decoding="async"></span>
             <span class="card-text">
               <time datetime="2026-12-01">1 December 2026</time>
               <strong>EiN's core: nodes, the VFS, the shell and pipelines</strong>
-              <span class="card-summary">EiN is a self-hosted platform for a household. It is one process, written in TypeScript on Deno, with PostgreSQL beside it. It is loosely modelled on a Unix system.</span>
+              <span class="card-summary">A technical introduction to EiN's core: a Unix-like tree of typed nodes, a VFS over several stores, a bash shell behind every interface, and pipelines that react to every change.</span>
             </span>
           </a>
         </li>

@@ -445,7 +445,7 @@ agent-eval --print-prompt</code></pre></div>
 <p>The rules every module&#39;s text follows are in <code>/etc/assistant-prompt.md</code>: how to work, the node types every EiN has, which command to use for the system&#39;s own questions, how to write the reply, and that the reply is in the language of the user&#39;s question. An administrator can edit it in EiN&#39;s terminal with the <a href="../shell/editor.html">editor</a>:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal, as the administrator</span>
 edit /etc/assistant-prompt.md</code></pre></div>
-<p>The assistant module ships this file and <code>mod setup</code> copies it only when it is not there yet (the setup log says <code>etc/assistant-prompt.md already exists, skipping</code>). Your edits are therefore kept across updates, and so are the old rules: a newer version of the module&#39;s prompt is not installed over yours. To take the module&#39;s version, move your file aside and set the module up again:</p>
+<p>The assistant module ships this file, and an update of the module updates it for as long as nobody has changed it. Your edits are kept across updates, and so are the old rules: a newer version of the module&#39;s prompt is not installed over yours, and <code>mod setup</code> warns in EiN&#39;s log that there is one. To take the module&#39;s version, move your file aside and set the module up again:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal, as the administrator</span>
 <span class="hljs-built_in">mv</span> /etc/assistant-prompt.md /etc/assistant-prompt.md.mine
 mod setup assistant</code></pre></div>

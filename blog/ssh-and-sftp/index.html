@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('ein-blog-theme') || 'light'; } catch { document.documentElement.dataset.theme = 'light'; }</script>
+    <title>SSH and SFTP: the server, the mounts and the ssh2-ts library – the EiN blog</title>
+    <meta name="description" content="EiN is an SSH server and client. It gives a shell and SFTP into its tree, and mounts folders of other machines there. The TypeScript library ssh2-ts speaks the protocol for both.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="canonical" href="https://einhq.eu/blog/ssh-and-sftp/">
+    <link rel="alternate" type="application/atom+xml" title="The EiN blog" href="https://einhq.eu/blog/feed.xml">
+    <meta property="og:title" content="SSH and SFTP: the server, the mounts and the ssh2-ts library">
+    <meta property="og:description" content="EiN is an SSH server and client. It gives a shell and SFTP into its tree, and mounts folders of other machines there. The TypeScript library ssh2-ts speaks the protocol for both.">
+    <meta property="og:image" content="https://einhq.eu/blog/ssh-and-sftp/card.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="SSH and SFTP: the server, the mounts and the ssh2-ts library, on the EiN blog">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="EiN">
+    <meta property="og:url" content="https://einhq.eu/blog/ssh-and-sftp/">
+    <meta property="article:published_time" content="2026-12-14">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../assets/icon-180.png">
+    <link rel="preload" href="../../assets/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/site.css">
+    <link rel="stylesheet" href="../../assets/docs.css">
+    <link rel="stylesheet" href="../../assets/blog.css">
+    <script type="module" src="../../assets/blog.js"></script>
+    <link rel="stylesheet" href="post.css">
+    <script type="module" src="post.js"></script>
+  </head>
+  <body class="blog">
+    <a class="skip" href="#main">Skip to the content</a>
+
+    <p class="notice">
+      <strong>Work in progress</strong>
+      <span class="notice-long">EiN runs, but nothing is released yet, and what these pages describe may change.</span>
+      <span class="notice-short">Nothing is released yet.</span>
+    </p>
+
+    <header class="bar" data-strip>
+      <div class="bar-hats" aria-hidden="true"></div>
+      <a class="brand" href="../../" aria-label="EiN, the presentation page">
+        <img src="../../assets/favicon.svg" alt="" width="26" height="26">
+        <span>EiN</span>
+      </a>
+      <nav id="chapters" aria-label="Chapters">
+        <a class="ch-core" href="../../#top">Core</a>
+        <a class="ch-assistant" href="../../#assistant">Assistant</a>
+        <a class="ch-archive" href="../../#archive">Archive</a>
+        <a class="ch-screenshots" href="../../#screenshots">Screenshots</a>
+        <a class="ch-start" href="../../#start">Getting started</a>
+        <a class="ch-docs" href="../../docs/">Docs</a>
+        <a class="ch-blog" href="../../blog/" aria-current="true">Blog</a>
+      </nav>
+      <button class="bar-theme" type="button" aria-label="Dark page" hidden><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <a class="bar-source" href="https://github.com/einhq">
+        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" />
+        </svg>
+        <span class="bar-source-label">GitHub</span>
+      </a>
+      <button class="bar-menu" type="button" aria-label="Chapters" aria-controls="chapters" aria-expanded="false" hidden><span></span></button>
+    </header>
+
+    <main id="main" class="blog-main">
+      <header class="blog-head">
+        <div class="blog-band" data-head-hats aria-hidden="true"></div>
+        <p class="crumb"><a href="../">Blog</a></p>
+        <h1>SSH and SFTP: the server, the mounts and the ssh2-ts library</h1>
+        <p class="byline"><span>The EiN team</span><time datetime="2026-12-14">14 December 2026</time><span>12 min read</span></p>
+      </header>
+      <article class="prose">
+<p>EiN speaks SSH in both directions. As a <strong>server</strong> it gives each account a shell and SFTP over EiN&#39;s tree. As a <strong>client</strong> it logs in to other machines, and can mount a folder of one of them into the tree. Both ends use the same library, <strong>ssh2-ts</strong>. It is a port of the Node.js library ssh2 to Deno. This post covers the server, the client and the library, in that order. It builds on <a href="../meet-ein/index.html">the post about the core</a>, which explains nodes, the VFS, stores and the shell.</p>
+<h2 id="the-ssh-server">The SSH server<a class="anchor" href="#the-ssh-server" aria-label="Link to this section"></a></h2>
+<p>The server is a core <strong>service</strong>, <code>ssh-server</code>. It runs inside the EiN process and listens on port 2222. It does not involve <code>sshd</code> or any account on the machine, because the users are EiN&#39;s own. At its first start, the server generates an Ed25519 host key and keeps it in the tree, as <code>/etc/ssh_host_key</code>. The key therefore survives updates and new containers.</p>
+<p>An SSH connection can carry several <strong>channels</strong>. For each channel, the client asks for a shell, a command or a subsystem such as SFTP. EiN answers three kinds of request:</p>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>You run</th>
+<th>The client asks for</th>
+<th>EiN opens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ssh -p 2222 helen@ein.example</code></td>
+<td>a terminal, <code>shell</code></td>
+<td>An interactive shell</td>
+</tr>
+<tr>
+<td><code>ssh … helen@ein.example &#39;ls&#39;</code></td>
+<td><code>exec</code></td>
+<td>A non-interactive shell, for that one command line</td>
+</tr>
+<tr>
+<td><code>sftp</code>, <code>scp</code>, a file manager</td>
+<td>the <code>sftp</code> subsystem</td>
+<td>An SFTP session on the VFS</td>
+</tr>
+</tbody></table>
+</div>
+<p>Port, X11 and agent forwarding are refused.</p>
+<h3 id="the-shell">The shell<a class="anchor" href="#the-shell" aria-label="Link to this section"></a></h3>
+<p>A login opens <strong>the same shell class</strong> as a terminal in the Web UI. The prompt, the history, <code>~/.bashrc</code>, completion and the editor are the same. The only things missing are those that a browser draws, such as the picture that <code>cat</code> shows for a photo.</p>
+<p>If a command follows the host, <code>ssh</code> runs only that command. The command&#39;s output and errors arrive on separate streams, and its exit status becomes the exit status of <code>ssh</code>. Input is passed on byte for byte. As a result, EiN&#39;s commands fit into scripts on another machine:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># on your own computer</span>
+ssh -p 2222 helen@ein.example <span class="hljs-string">&#x27;ls /archive/albums&#x27;</span>
+ssh -p 2222 helen@ein.example <span class="hljs-string">&#x27;JSON_OUTPUT=1 ls /archive/albums&#x27;</span> | jq length
+ssh -p 2222 helen@ein.example <span class="hljs-string">&#x27;cat &gt; ~/plans.pdf&#x27;</span> &lt; plans.pdf</code></pre></div>
+<p>Every shell and command gets a <strong>session node</strong> under <code>/var/sessions</code>, and the node names the account. The node is removed when the channel closes. When a client disconnects, EiN hangs up what the client was running.</p>
+<p>One detail shows how closely OpenSSH&#39;s client looks at the server on the other end. In <code>ssh host cmd | head</code>, the client can tell the server that nobody reads the output any more. It does this with the message <code>eow@openssh.com</code>, but only to a server whose version string starts with <code>OpenSSH</code>. EiN&#39;s server therefore introduces itself as <code>OpenSSH_compatible EiN</code>. As a result, the message arrives, the command&#39;s next write fails, and the command ends as it would on a closed pipe.</p>
+<h3 id="signing-in-with-a-key">Signing in with a key<a class="anchor" href="#signing-in-with-a-key" aria-label="Link to this section"></a></h3>
+<p>An account signs in with its EiN password or with a key. Keys are listed in <code>~/.ssh/authorized_keys</code> in OpenSSH&#39;s format. This file is in the account&#39;s home in EiN. <code>ssh-copy-id</code> can put a key there:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># on your own computer</span>
+ssh-copy-id -p 2222 helen@ein.example</code></pre></div>
+<p>EiN has its own version of <code>sshd</code>&#39;s <strong>StrictModes</strong>. The home, <code>~/.ssh</code> and <code>authorized_keys</code> must each belong to the user or the administrator. None of the three may allow writing by the group, by others or through an access list entry for someone else. None of them may be a link either. This matters more in EiN than on most Unix machines, because a new node is <strong>writable by its group</strong> by default. Without the check, everyone in the group could add a key and sign in as the owner.</p>
+<p>EiN skips a line that has options before the key, such as <code>command=&quot;…&quot;</code>. If it accepted the key but ignored the option, it would grant more than the line says.</p>
+<p>Wrong passwords over SSH are counted together with wrong passwords in the Web UI. After five from one address, that address has to wait. The first wait is one second, and each further failure makes the wait twice as long, up to 15 minutes. The administrator can turn off passwords over SSH altogether, and then only keys are left. When an account is disabled, its open connections end.</p>
+<h2 id="the-tree-over-sftp">The tree over SFTP<a class="anchor" href="#the-tree-over-sftp" aria-label="Link to this section"></a></h2>
+<p>SFTP is a protocol of file operations: open, read, write, list, rename. EiN&#39;s handler turns each operation into a call to the VFS, and the call carries the identity of the account that signed in. There is no second set of rules. SFTP gets the <strong>same permission check</strong> as the browser and the shell, and a node that you may not read is not listed.</p>
+<p>The tree itself needs translation. SFTP knows files, directories and symbolic links. EiN has more node types, and in EiN <strong>any node can have children</strong>, even a file.</p>
+<ul>
+<li><code>file</code>, <code>log</code> and <code>stream</code> nodes are files. A softlink is a <strong>symbolic link</strong>. Other nodes, such as albums, are directories.</li>
+<li>A file with children cannot also be a directory. Instead, its children are in a <strong>shadow directory</strong>. The directory&#39;s name is the file&#39;s name with <code>_</code> added.</li>
+<li>A shadow directory is <strong>not listed</strong>, and it is read-only. So a recursive copy of an album copies the photos, but not the thumbnails and faces of each photo.</li>
+<li>The modification time shows when the <strong>content</strong> last changed. So when a face is found in a photo, a backup tool does not see the photo as new.</li>
+</ul>
+<p>The figure shows a small tree and what <code>sftp</code> answers. Choose who signs in, and choose a node to list it:</p>
+<figure class="demo" id="tree"><p class="demo-fallback">Helen owns two albums. The group <code>family</code> can read <code>cornwall-1968</code>, and Sam is in that group. Only Helen can read <code>surprise-party</code>. When Helen runs <code>ls</code> on <code>/archive/albums</code>, she sees both albums. Sam sees only the first. In the first album, <code>beach.jpg</code> and <code>harbour.jpg</code> are files and <code>cover</code> is a symbolic link. What belongs to the photo <code>beach.jpg</code> is in <code>beach.jpg_</code>. This directory can be found by its name, but it is never listed.</p></figure><p>When Sam asks for the second album, the answer is <strong>not found</strong>, not forbidden. The answer does not reveal that the album exists.</p>
+<p>A file manager, or an SFTP app on a phone, shows the same. You give it the host, the port and an account, and it sees folders, files and links. <code>sshfs</code> mounts the whole tree as a folder on another computer. Any program there can open it:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># on your own computer</span>
+sshfs -p 2222 -o transform_symlinks helen@ein.example:/ ~/ein</code></pre></div>
+<p><code>transform_symlinks</code> makes a link such as <code>/archive/albums/…</code> point inside the mount.</p>
+<h3 id="many-requests-at-once">Many requests at once<a class="anchor" href="#many-requests-at-once" aria-label="Link to this section"></a></h3>
+<p>SFTP clients do not wait for one answer before they send the next request. OpenSSH&#39;s <code>sftp</code> keeps 64 requests in flight, so that a transfer is not limited by the round trip. The handler deals with this in three ways:</p>
+<ul>
+<li>Requests on one open file run <strong>in order</strong>, because an open file has a position. Different files are served in parallel.</li>
+<li>Once 64 requests are waiting, the channel is <strong>not read</strong>. Its window then closes, and the client has to wait.</li>
+<li>If a client is not taking its file data, at most 4 MiB of it is held for the client.</li>
+</ul>
+<p>So a slow or stubborn client costs only a limited amount of memory, whatever it asks for.</p>
+<h2 id="the-client-ssh-scp-and-mounts">The client: ssh, scp and mounts<a class="anchor" href="#the-client-ssh-scp-and-mounts" aria-label="Link to this section"></a></h2>
+<p>In the other direction, EiN&#39;s shell has <code>ssh</code>, <code>scp</code>, <code>ssh-copy-id</code> and <code>ssh-keygen</code>. They follow OpenSSH&#39;s options and files. <code>~/.ssh/config</code> and <code>~/.ssh/known_hosts</code> are in the user&#39;s home <strong>in EiN</strong>. The first three are for the administrator and the members of the group <code>ssh</code>, because the connection starts from the machine that EiN runs on. It can therefore reach everything that this machine can reach.</p>
+<p>The administrator can also <strong>mount</strong> a folder of another machine, such as a NAS. A mount logs in only with a key, because it reconnects when nobody is there to type a password:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal, as the administrator</span>
+ssh-keygen -f ~/.ssh/nas -N <span class="hljs-string">&#x27;&#x27;</span>
+ssh-copy-id -i ~/.ssh/nas.pub anna@nas.example
+mount --save /mnt/nas sftp <span class="hljs-string">&quot;host=nas.example,user=anna,path=/srv/photos,key=/home/admin/.ssh/nas&quot;</span></code></pre></div>
+<p><code>--save</code> adds a line to <code>/etc/fstab</code>. Each line in that file has a mount point, a store and the store&#39;s options:</p>
+<div class="code"><pre tabindex="0"><code>/mnt/nas sftp host=nas.example,user=anna,path=/srv/photos,key=/home/admin/.ssh/nas</code></pre></div>
+<p>From then on, <code>/mnt/nas</code> is part of the tree. It is there for every command and page, and also for a client of EiN&#39;s own SFTP server.</p>
+<h3 id="the-sftp-store">The sftp store<a class="anchor" href="#the-sftp-store" aria-label="Link to this section"></a></h3>
+<p>Like every part of the tree, a mount is a <strong>store</strong> and a file registry. The <code>sftp</code> store keeps no nodes of its own. A node&#39;s id is its path within the mount in encoded form, and its attributes are what the other machine answers. Four things follow:</p>
+<ul>
+<li><strong>Owners come from the mount.</strong> User number 1000 on the NAS is not user 1000 in EiN. Every node belongs to the <code>uid</code> and <code>gid</code> given in the options, or else to the administrator. The permission bits come from the other machine.</li>
+<li><strong>Answers are kept for two seconds.</strong> This helps because one operation in the VFS asks about the same path several times. It is not longer than that, because a longer cache would hide changes made on the other side.</li>
+<li><strong>Nothing is derived.</strong> The mount&#39;s events are not published, so no pipeline starts. The files have no thumbnails and no faces, because the mount has nowhere to keep them.</li>
+<li><strong>Reading and writing run ahead.</strong> Up to 16 requests for one file are in flight at a time.</li>
+</ul>
+<p>A machine that is switched off must not stop EiN. When EiN starts, it makes the saved mounts <strong>without waiting</strong> for the other side. Until the other side answers, a command on the mount fails and says why. The wait between attempts doubles, up to a minute:</p>
+<div class="code"><pre tabindex="0"><code>$ ls /mnt/nas
+ls: cannot access '/mnt/nas': anna@nas.example:/srv/photos: connect to host nas.example port 22: Connection refused (next attempt in 1s)</code></pre></div>
+<p>The first interactive <code>mount</code> asks about an unknown host key, as <code>ssh</code> does. A mount that is made at start has nobody to ask. It accepts only a host that is in <code>known_hosts</code>, or the fingerprint given with <code>hostkey=SHA256:…</code>.</p>
+<h2 id="the-library-ssh2-ts">The library: ssh2-ts<a class="anchor" href="#the-library-ssh2-ts" aria-label="Link to this section"></a></h2>
+<p>The protocol under all of this is handled by <a href="https://github.com/einhq/ssh2">ssh2-ts</a>. It is published on JSR as <a href="https://jsr.io/@ein/ssh2-ts"><code>@ein/ssh2-ts</code></a> under the MIT licence. It is a port of <a href="https://github.com/mscdex/ssh2">mscdex/ssh2</a>, the SSH client and server for Node.js. The original is written in JavaScript. The library knows nothing about EiN. It handles the handshake, encryption, authentication messages, channels and SFTP packets. The program that uses it decides who may enter and what a command does.</p>
+<h3 id="what-changed-in-the-port">What changed in the port<a class="anchor" href="#what-changed-in-the-port" aria-label="Link to this section"></a></h3>
+<ul>
+<li><strong>Promises instead of callbacks.</strong> <code>await conn.exec(&#39;uptime&#39;)</code> gives a channel. Incoming requests and connections are still events.</li>
+<li><strong>Web streams.</strong> A program reads a channel&#39;s data from its <code>readable</code>, not from <code>data</code> events. It writes data to a <code>writable</code>. Binary data is <code>Uint8Array</code>, not <code>Buffer</code>.</li>
+<li><strong>Web Crypto.</strong> Key exchange, signatures, AES and hashes use the runtime&#39;s own implementation. There is no native addon to compile.</li>
+<li><strong>TypeScript</strong>, with types for the whole interface.</li>
+<li><strong>Removed:</strong> DSA keys, the Windows agents (Pageant and Cygwin), the HTTP agents, and old PEM keys that are encrypted.</li>
+</ul>
+<p>One cipher did not fit this design. <code>chacha20-poly1305@openssh.com</code> is OpenSSH&#39;s first choice, and Web Crypto does not have it. The library therefore has its own implementation in <strong>WebAssembly</strong>. For larger packets, it uses <code>chacha20</code> from Deno&#39;s <code>node:crypto</code>. During a transfer, packets are encrypted in batches on up to four <strong>worker</strong> threads. The thread that runs everything else in EiN stays free.</p>
+<h3 id="a-client">A client<a class="anchor" href="#a-client" aria-label="Link to this section"></a></h3>
+<p>This runs a command and prints its output:</p>
+<div class="code" data-lang="ts"><pre tabindex="0"><code><span class="hljs-keyword">import</span> { <span class="hljs-title class_">Client</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;jsr:@ein/ssh2-ts&#x27;</span>;
+
+<span class="hljs-keyword">const</span> conn = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Client</span>();
+<span class="hljs-keyword">await</span> conn.<span class="hljs-title function_">connect</span>({
+  <span class="hljs-attr">host</span>: <span class="hljs-string">&#x27;nas.example&#x27;</span>,
+  <span class="hljs-attr">username</span>: <span class="hljs-string">&#x27;anna&#x27;</span>,
+  <span class="hljs-attr">privateKey</span>: <span class="hljs-keyword">await</span> <span class="hljs-title class_">Deno</span>.<span class="hljs-title function_">readTextFile</span>(<span class="hljs-string">&#x27;id_ed25519&#x27;</span>),
+  <span class="hljs-attr">hostHash</span>: <span class="hljs-string">&#x27;sha256&#x27;</span>,
+  <span class="hljs-attr">hostVerifier</span>: <span class="hljs-function">(<span class="hljs-params">hash</span>) =&gt;</span> hash === <span class="hljs-string">&#x27;a60e1c37d9f4…&#x27;</span>,
+});
+
+<span class="hljs-keyword">const</span> channel = <span class="hljs-keyword">await</span> conn.<span class="hljs-title function_">exec</span>(<span class="hljs-string">&#x27;uptime&#x27;</span>);
+<span class="hljs-keyword">for</span> <span class="hljs-keyword">await</span> (<span class="hljs-keyword">const</span> chunk <span class="hljs-keyword">of</span> channel.<span class="hljs-property">readable</span>) <span class="hljs-keyword">await</span> <span class="hljs-title class_">Deno</span>.<span class="hljs-property">stdout</span>.<span class="hljs-title function_">write</span>(chunk);
+conn.<span class="hljs-title function_">end</span>();</code></pre></div>
+<p>A program checks the host key in <code>hostVerifier</code>. Without one, every key is accepted, and the library prints a warning that says so. In EiN, this function reads <code>known_hosts</code>, and it may ask the person at the terminal. The connection&#39;s timeout is paused during the wait for the answer.</p>
+<p>On the same connection, <code>conn.shell()</code> opens a shell, <code>conn.forwardOut()</code> and <code>conn.forwardIn()</code> forward ports, and <code>conn.sftp()</code> starts SFTP:</p>
+<div class="code" data-lang="ts"><pre tabindex="0"><code><span class="hljs-keyword">const</span> sftp = <span class="hljs-keyword">await</span> conn.<span class="hljs-title function_">sftp</span>();
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> { filename } <span class="hljs-keyword">of</span> <span class="hljs-keyword">await</span> sftp.<span class="hljs-title function_">readdir</span>(<span class="hljs-string">&#x27;/srv/photos&#x27;</span>)) <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(filename);</code></pre></div>
+<h3 id="a-server">A server<a class="anchor" href="#a-server" aria-label="Link to this section"></a></h3>
+<p>A server gets an event for each thing a client asks for, and accepts or rejects it. This one runs nothing and only repeats the command. <code>mayEnter</code> stands for your own check of the password or the key:</p>
+<div class="code" data-lang="ts"><pre tabindex="0"><code><span class="hljs-keyword">import</span> { <span class="hljs-title class_">Server</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;jsr:@ein/ssh2-ts&#x27;</span>;
+
+<span class="hljs-keyword">const</span> server = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Server</span>({ <span class="hljs-attr">hostKeys</span>: [<span class="hljs-keyword">await</span> <span class="hljs-title class_">Deno</span>.<span class="hljs-title function_">readTextFile</span>(<span class="hljs-string">&#x27;host.key&#x27;</span>)] }, <span class="hljs-function">(<span class="hljs-params">client</span>) =&gt;</span> {
+  client.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;authentication&#x27;</span>, <span class="hljs-title function_">async</span> (ctx) =&gt; {
+    <span class="hljs-keyword">if</span> (<span class="hljs-keyword">await</span> <span class="hljs-title function_">mayEnter</span>(ctx)) ctx.<span class="hljs-title function_">accept</span>();
+    <span class="hljs-keyword">else</span> ctx.<span class="hljs-title function_">reject</span>([<span class="hljs-string">&#x27;publickey&#x27;</span>]);
+  });
+  client.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;session&#x27;</span>, <span class="hljs-function">(<span class="hljs-params">accept</span>) =&gt;</span> {
+    <span class="hljs-title function_">accept</span>()?.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;exec&#x27;</span>, <span class="hljs-title function_">async</span> (accept, _reject, info) =&gt; {
+      <span class="hljs-keyword">const</span> channel = <span class="hljs-title function_">accept</span>();
+      <span class="hljs-keyword">if</span> (!channel) <span class="hljs-keyword">return</span>;
+      <span class="hljs-keyword">await</span> channel.<span class="hljs-title function_">write</span>(<span class="hljs-string">`You asked for: <span class="hljs-subst">${info.command}</span>\n`</span>);
+      channel.<span class="hljs-title function_">exit</span>(<span class="hljs-number">0</span>);
+      channel.<span class="hljs-title function_">end</span>();
+    });
+  });
+});
+
+<span class="hljs-keyword">await</span> server.<span class="hljs-title function_">listen</span>(<span class="hljs-number">2222</span>, <span class="hljs-string">&#x27;127.0.0.1&#x27;</span>);</code></pre></div>
+<p>EiN&#39;s server has the same shape. Its <code>exec</code> handler opens a shell and connects the channel to it, and its <code>sftp</code> handler answers from the VFS.</p>
+<p><code>generateKeyPair</code> makes the host key, and it can make any other key too. EiN&#39;s <code>ssh-keygen</code> is built on it:</p>
+<div class="code" data-lang="ts"><pre tabindex="0"><code><span class="hljs-keyword">import</span> { generateKeyPair } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;jsr:@ein/ssh2-ts&#x27;</span>;
+
+<span class="hljs-keyword">const</span> keys = <span class="hljs-keyword">await</span> <span class="hljs-title function_">generateKeyPair</span>(<span class="hljs-string">&#x27;ed25519&#x27;</span>, { <span class="hljs-attr">comment</span>: <span class="hljs-string">&#x27;anna@laptop&#x27;</span> });
+<span class="hljs-keyword">await</span> <span class="hljs-title class_">Deno</span>.<span class="hljs-title function_">writeTextFile</span>(<span class="hljs-string">&#x27;id_ed25519&#x27;</span>, keys.<span class="hljs-property">private</span>, { <span class="hljs-attr">mode</span>: <span class="hljs-number">0o600</span> });
+<span class="hljs-keyword">await</span> <span class="hljs-title class_">Deno</span>.<span class="hljs-title function_">writeTextFile</span>(<span class="hljs-string">&#x27;id_ed25519.pub&#x27;</span>, keys.<span class="hljs-property">public</span>);</code></pre></div>
+<p>It makes Ed25519, ECDSA and RSA keys, with a passphrase if one is given.</p>
+<h3 id="algorithms-and-testing-against-openssh">Algorithms, and testing against OpenSSH<a class="anchor" href="#algorithms-and-testing-against-openssh" aria-label="Link to this section"></a></h3>
+<p>The defaults are the modern ones:</p>
+<ul>
+<li><strong>Key exchange:</strong> ML-KEM-768 with X25519 comes first. It is a hybrid that holds up against a quantum computer. The next choices are Curve25519, ECDH on the NIST curves, and Diffie-Hellman with SHA-2.</li>
+<li><strong>Ciphers:</strong> ChaCha20-Poly1305, AES-GCM and AES-CTR.</li>
+<li><strong>Host keys:</strong> Ed25519, ECDSA, and RSA with SHA-2. SHA-1 signatures work only if they are turned on.</li>
+</ul>
+<p>EiN&#39;s server does not offer Diffie-Hellman, because it is computed in JavaScript on the main thread. A client that has not signed in could ask for it again and again.</p>
+<p>A library that is both client and server can pass every test against itself and still be wrong at both ends. The library has more than 1,000 tests, and some of them therefore run <strong>against OpenSSH&#39;s own programs</strong>:</p>
+<ul>
+<li><code>ssh</code> signs in to the library&#39;s server with each kind of host key and cipher, and exchanges new keys in the middle of a session.</li>
+<li><code>sftp</code> uploads a file while the keys are being exchanged.</li>
+<li>The library&#39;s client signs in to a real <code>sshd</code>, runs commands, opens a terminal, and moves files larger than a channel&#39;s window.</li>
+<li><code>ssh-agent</code> signs for the client.</li>
+</ul>
+<p>The <a href="https://github.com/einhq/ssh2#readme">README</a> has the whole interface and more examples. For using EiN over SSH, see <a href="../../docs/shell/ssh-sftp.html">SSH and SFTP</a> and <a href="../../docs/shell/remote.html">Reaching other machines</a>.</p>
+
+      </article>
+      <footer class="docs-foot">
+        <nav class="pager" aria-label="Newer and older post"><a class="prev" href="../bash-in-depth/" rel="prev"><span>Older</span>EiN's bash in depth: the parser, the executor and bash's own test suite</a><a class="next" href="../small-modules/" rel="next"><span>Newer</span>Recipes and Todo: what a small module is</a></nav>
+        <p class="page-source"><a href="../">Every post</a> · <a href="https://github.com/einhq/einhq.github.io/blob/main/blog/ssh-and-sftp/index.md">This post's source</a> · <a href="../feed.xml">Feed</a></p>
+      </footer>
+    </main>
+  </body>
+</html>

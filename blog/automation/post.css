@@ -1,0 +1,128 @@
+/* The post's figure (post.js), in the page's colours, light or dark. */
+
+.demo-fallback {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.demo-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.demo-body button {
+  font: inherit;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chips button {
+  padding: 4px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.chips button:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+/* On a narrow screen the drawing keeps a size its labels read at, and scrolls sideways. */
+.figure-scroll {
+  overflow-x: auto;
+}
+@media (max-width: 640px) {
+  .figure-scroll svg {
+    width: 560px;
+  }
+}
+
+.rule-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.rule-svg .part {
+  cursor: pointer;
+}
+.rule-svg .part:hover .box {
+  stroke: var(--c);
+}
+.rule-svg .part:focus-visible {
+  outline: none;
+}
+.rule-svg .part:focus-visible .box {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+.rule-svg .box {
+  fill: var(--raised);
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+  transition: stroke 0.2s, fill 0.2s;
+}
+.rule-svg .on .box {
+  fill: color-mix(in srgb, var(--c) 14%, var(--raised));
+  stroke: var(--c);
+}
+.rule-svg text {
+  fill: var(--text);
+  font-family: var(--sans);
+  font-size: 14px;
+  text-anchor: middle;
+}
+.rule-svg text.sub {
+  fill: var(--muted);
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+.rule-svg .wire {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+}
+.rule-svg .wire.lit {
+  stroke: var(--accent);
+}
+.rule-step {
+  min-height: 3.4em;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.rule-step strong {
+  color: var(--text);
+}
+
+.rule-step code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+}
+
+.chips button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.step-numbers {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-left: 6px;
+}
+.chips .step-number {
+  min-width: 30px;
+  padding: 4px 0;
+  text-align: center;
+}
+.chips .step-number[aria-current] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--text);
+}

@@ -106,8 +106,8 @@ All three run as EiN does, as the user `EIN_USER` in `.env` names, with no capab
 
 `setup.sh` gives EiN the broker's and the restreamer's addresses and passwords itself, and the
 `device` account a device added from the network is given: those settings say **From deployment**
-on the Settings page and need nothing from you. `./setup.sh --no-devices` takes the sidecar out
-again, and `./setup.sh --only devices` updates it alone.
+on the Settings page and need nothing from you. `./setup.sh --no-devices`, or **Remove…** in its menu with the
+[supervisor](../admin/supervisor.md#the-services-on-settings--modules), takes the sidecar out again, and `./setup.sh --only devices` updates it alone.
 
 A restreamer of your own is set on **Settings → System → Restreamer**, under **Set up**: its address
 and the password of its account `ein`, saved together so `devices-bridge` restarts once. Under **Now** the page says whether the restreamer answers that

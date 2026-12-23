@@ -1,5 +1,6 @@
 ---
 date: 2026-12-01
+summary: "A technical introduction to EiN's core: a Unix-like tree of typed nodes, a VFS over several stores, a bash shell behind every interface, and pipelines that react to every change."
 cover: ../../assets/shots/nodes@2x.webp
 ---
 

@@ -668,7 +668,8 @@ any video filmed by hand. **Restore…** on a video makes a copy of it with less
    ready, the details panel says "Queued, waiting its turn" under **Restoring**.
 
 A tape's picture is drawn in two halves, a fiftieth or sixtieth of a second apart, which show as
-combs along moving edges on a computer. The copy has whole pictures, whatever you ticked.
+combs along moving edges on a computer. The copy has whole pictures, whatever you ticked, also where
+EiN's own playable version still shows combs ([Tapes that show combs](file-types.md#tapes-that-show-combs)).
 
 The copy is then under **Versions** in the details panel. Choose **Compare** to play it beside the
 original, both at the same moment; the sound is the original's. **Show this copy** makes it the video

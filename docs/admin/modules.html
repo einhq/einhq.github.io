@@ -541,6 +541,10 @@ each in place after the modules it needs. One named alone is refused when an ins
 depends on it and does not accept the new version, and the message says what to name with it, for
 example <code>letters needs archive ^0.3.0, and this is archive 0.4.0: mod install archive letters updates them together, when it has a release that accepts it (mod outdated says), and --force installs it all the same</code>. <code>mod install --force</code> updates anyway, leaving the modules that do not
 accept it with their setup failing, and also fetches again a commit that is installed already.</p>
+<p>Some modules put a file of their own in <code>/etc</code> for you to change, such as the assistant&#39;s
+<code>/etc/assistant-prompt.md</code>. An update replaces it when nobody has changed it, and otherwise leaves
+yours and warns that the module has another
+(<a href="../reference/config-files.html#what-a-module-adds-to-etc">What a module adds to /etc</a>).</p>
 <h2 id="see-what-changed">See what changed<a class="anchor" href="#see-what-changed" aria-label="Link to this section"></a></h2>
 <p>A module installed from its repository has a <strong>Changes</strong> tab: the commits of its repository, newest
 first. Under <strong>Coming with</strong> and the new version are the changes an update would bring, marked down

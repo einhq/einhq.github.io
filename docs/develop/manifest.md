@@ -55,6 +55,7 @@ A module that adds a few commands, one setting and one page needs little more th
 | `services`, `optionalServices` | the services beside EiN it needs, and those it works without    | install, `mod setup`        |
 | `config.options`               | the settings it owns                                            | `mod setup`                 |
 | `dropIns`                      | the drop-in folders its services read, and which to restart     | `mod install`, `mod remove` |
+| `etcVersions`                  | earlier versions of its `etc/` files, by checksum               | `mod setup`                 |
 | `environment`                  | environment variables it reads that are not settings            | documentation               |
 | `nodeTypes`                    | the node types it defines; with a `root`, what `@` completes to | documentation, runtime      |
 | `roots`                        | folders directly under `/archive` its content lives in          | `mod setup`                 |
@@ -250,6 +251,20 @@ A module can read a folder the other modules put files in: `mod setup` links eac
 
 The example is the Media module's: its workers take the kinds of work the modules name in `/etc/media-worker.d` and `/etc/media-models.d`. `mod install` restarts the services named that run once it has put in place a module whose drop-ins in the folder are new or changed, after every module is set up, so they find them linked; an update that leaves its drop-ins as they were leaves them running. `mod remove` restarts them when it removes a module that had some there. A drop-in changed by hand needs `service restart`. The field needs core's module contract 0.12.4 or later.
 
+## Files in /etc
+
+### `etcVersions`
+
+`mod setup` records the checksum of each `etc/` file it copies into `/etc`, and replaces the copy with a new version of the module's for as long as it still has that checksum. Before module contract 0.16.34 core kept no record. A module that shipped such a file to an older core lists the SHA-256 checksums of those versions, so that a copy nobody has changed is recognised:
+
+```json
+"etcVersions": {
+  "letters.yaml": ["1f0e6b0c5b0e7a3a4c1d9b8e2f7a6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b"]
+}
+```
+
+With `coreApi` at `^0.16.34` or later, versions shipped from then on need no entry. A copy that is neither recorded nor listed counts as changed: it is left as it is, with a warning.
+
 ## Reference
 
 These two fields describe; they do not change what EiN does, apart from `root` below. `mod setup` warns about an entry it cannot use and leaves it out of the documentation.
@@ -419,18 +434,18 @@ A node no installed module names here is shared with people and groups only. [Ac
 
 Some of what a module brings is found by where it is in the module, not by a field in `mod.json`:
 
-| In the module             | What `mod setup` does with it                                                                             |
-| ------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `bin/`                    | adds it to every shell's `PATH`; each file is a command, a shell script or `#!ts` TypeScript              |
-| `services/<name>/`        | registers and enables a service from its `start.sh`; a service the module no longer ships is retired      |
-| `pipelines/*.yaml`        | defines each pipeline; one the module no longer ships is undefined                                        |
-| `ui/nav.json`             | links it as `/etc/ui/nav.d/<name>.json`: its sidebar, top-bar and panel entries, each opening a route     |
-| `ui/index.html`           | links `ui/` as a site under `/var/www/<name>`                                                             |
-| `etc/config`              | links it as `/etc/config.d/<name>`: the module's own choice of setting values                             |
-| `etc/<x>.d/`              | links it as `/etc/<x>.d/<name>`, for whichever module reads `/etc/<x>.d/*` (`assistant.d`, `dashboard.d`) |
-| the rest of `etc/`        | copies each entry into `/etc` when it is not already there; never overwrites                              |
-| `lib/`, `types/`, `test/` | ordinary source, reached through `imports` and `exports`                                                  |
-| `deno.jsonc`              | generated from `mod.json` by `deno task sync:modules`; never edited                                       |
+| In the module             | What `mod setup` does with it                                                                                |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `bin/`                    | adds it to every shell's `PATH`; each file is a command, a shell script or `#!ts` TypeScript                 |
+| `services/<name>/`        | registers and enables a service from its `start.sh`; a service the module no longer ships is retired         |
+| `pipelines/*.yaml`        | defines each pipeline; one the module no longer ships is undefined                                           |
+| `ui/nav.json`             | links it as `/etc/ui/nav.d/<name>.json`: its sidebar, top-bar and panel entries, each opening a route        |
+| `ui/index.html`           | links `ui/` as a site under `/var/www/<name>`                                                                |
+| `etc/config`              | links it as `/etc/config.d/<name>`: the module's own choice of setting values                                |
+| `etc/<x>.d/`              | links it as `/etc/<x>.d/<name>`, for whichever module reads `/etc/<x>.d/*` (`assistant.d`, `dashboard.d`)    |
+| the rest of `etc/`        | copies each entry into `/etc`; a file nobody has changed there is updated, a changed one left with a warning |
+| `lib/`, `types/`, `test/` | ordinary source, reached through `imports` and `exports`                                                     |
+| `deno.jsonc`              | generated from `mod.json` by `deno task sync:modules`; never edited                                          |
 
 Commands are also found by name. Core runs a module's command when it is named after a role: `members-<type>` for what a node of that type holds, `subject-<kind>` for `search --subject`, `search-*` providers for the search box, `news-<x>`, `events-<x>` and `onthisday-<x>` for the home page's sections, and `renamed-<x>` for a new username or group name. [Writing a module](modules.md) gives each role's arguments and answer. [Teaching the assistant](../assistant/teaching.md) covers what a module gives the assistant through `etc/assistant.d`.
 

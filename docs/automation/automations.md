@@ -238,6 +238,14 @@ alone; after a `chmod` or a `access-set` that let others write it, `chmod 755` a
 are the way out. The same goes for its scripts and their folder: each must be the owner's, and no
 one else's to change.
 
+When an account or a group [gets a new name](../admin/accounts.md#username), its home moves, and the
+paths under it in everyone's automations (`folder`, `under`, and what an event out is about) are set to
+the new one; the rest of the file, comments too, stays as it is. A shell line, any
+other setting and a script are the owner's own text: whoever renames is told which still name the old
+home, for the owner to change. `~` in a line is the owner's home whatever it is called. If a home was
+renamed before EiN did this, the administrator runs `renamed-automation user helen helen.okafor` (or
+`group`) with the old name and the new one, which also lists what is left.
+
 What an automation's nodes say, in `automation-status <name>` and its run log, is for its owner (and
 whoever may change its file) to see: it holds the readings the owner may read.
 
@@ -472,19 +480,33 @@ waits for is kept when the engine stops. So a lamp whose motion ended four minut
 restarted still goes off five minutes after the motion ended, when EiN is up again by then, and a
 lamp someone switched on by hand an hour after the motion ended is left on.
 
-A wait that runs out while the engine is stopped is often not made up for:
+A wait that runs out while the engine is stopped is carried out as the engine starts again, when it
+came due no more than a minute before, and the automation's log says it is late. So a lamp whose five
+minutes ran out while EiN restarted goes off a little late. One that came due longer ago is dropped,
+and switches nothing: after a long stop that lamp stays on until the next motion has ended.
 
-- A `timer` or `held` that follows a device's reading starts from what the reading says by then and
-  switches nothing, however short the stop: a lamp whose five minutes ran out while EiN restarted
-  stays on.
-- A `delay`, `debounce` or `throttle`, and a `timer` or `held` set going by a button's press, is done
-  at once when it came due no more than a minute before the engine starts again, and dropped when
-  that was longer ago.
+A `timer` or `held` goes by what the device said last. With motion again while the engine was
+stopped, the lamp stays on; when that motion has ended too, its five minutes count from then.
 
-Readings and presses that come while the engine is stopped wait in its queue. Those said more than a
-minute before it starts again bring the automations up to date but switch nothing: a press from an
+A `held` waits from when what it is told first became true. A freezer that has been too warm since
+before EiN restarted is warned of when its time is up, whatever temperatures it has reported since,
+as long as each was too warm; once one was not, the wait starts anew.
+
+Readings and presses that come while the engine is stopped wait in its queue. Those said within the
+minute before it starts again do what they would have done: motion that began during a restart
+switches the lamp on. Older ones bring the automations up to date but switch nothing: a press from an
 hour ago does not toggle a lamp now. A time of day that passed meanwhile is not caught up, and a file
 that came into a folder meanwhile is not sent.
+
+### When you change one
+
+A change takes effect as soon as it is saved, and what the automation waits for goes on: a lamp due to
+go off in two minutes still does. A `held` that has sent does not send again because you changed the
+lamp or the line after it, or its `for`: you are not warned twice of the same open door. Given another
+`for` while it still waits, it counts the new one from when the door was opened.
+
+A `held` that is told something else after the change, because you picked another sensor, set another
+limit or changed the wires before it, waits anew.
 
 ## More examples
 

@@ -2,9 +2,9 @@
 
 # Archive commands
 
-The commands the archive module adds. They are there once the module is installed. 154 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
+The commands the archive module adds. They are there once the module is installed. 155 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
 
-[album](#album) · [album-cover](#album-cover) · [album-device-add](#album-device-add) · [album-device-list](#album-device-list) · [album-device-rm](#album-device-rm) · [album-profile](#album-profile) · [album-random](#album-random) · [album-span](#album-span) · [album-stack](#album-stack) · [anniversaries](#anniversaries) · [archive-bridge](#archive-bridge) · [archive-parse](#archive-parse) · [assign-faces](#assign-faces) · [assign-speakers](#assign-speakers) · [auto-album-assign](#auto-album-assign) · [auto-album-cluster](#auto-album-cluster) · [camera](#camera) · [camera-clip](#camera-clip) · [camera-cover](#camera-cover) · [camera-create](#camera-create) · [camera-device](#camera-device) · [camera-faces](#camera-faces) · [camera-info](#camera-info) · [camera-link](#camera-link) · [camera-list](#camera-list) · [camera-match](#camera-match) · [camera-relink](#camera-relink) · [camera-remove-owner](#camera-remove-owner) · [camera-scan](#camera-scan) · [camera-set-owner](#camera-set-owner) · [camera-timeline](#camera-timeline) · [camera-update](#camera-update) · [camera-usage](#camera-usage) · [cluster-faces](#cluster-faces) · [cluster-voices](#cluster-voices) · [dayinhistory](#dayinhistory) · [detect-faces](#detect-faces) · [duplicates](#duplicates) · [events-anniversaries](#events-anniversaries) · [exif-interpret](#exif-interpret) · [face-add](#face-add) · [face-confirm](#face-confirm) · [face-doubt](#face-doubt) · [face-merge](#face-merge) · [face-remove](#face-remove) · [face-reset](#face-reset) · [face-set-box](#face-set-box) · [file-set-description](#file-set-description) · [file-set-orientation](#file-set-orientation) · [file-set-photographer](#file-set-photographer) · [file-set-position](#file-set-position) · [file-set-speaker](#file-set-speaker) · [file-set-time](#file-set-time) · [find-within](#find-within) · [gedcom-import](#gedcom-import) · [gedcom-read](#gedcom-read) · [gedcom-stage](#gedcom-stage) · [geocode-files](#geocode-files) · [geocode-location](#geocode-location) · [geocode-position](#geocode-position) · [geocode-status](#geocode-status) · [gpx-info](#gpx-info) · [hello](#hello) · [label-model](#label-model) · [latest](#latest) · [location-link-media](#location-link-media) · [location-list](#location-list) · [location-locate](#location-locate) · [location-region](#location-region) · [location-timeline](#location-timeline) · [location-update](#location-update) · [media-details](#media-details) · [media-heal](#media-heal) · [media-resolve-time](#media-resolve-time) · [media-scan](#media-scan) · [media-sidecars](#media-sidecars) · [members-album](#members-album) · [merge-duplicates](#merge-duplicates) · [news-albums](#news-albums) · [onthisday-media](#onthisday-media) · [parse-eval](#parse-eval) · [person](#person) · [person-add-event](#person-add-event) · [person-check](#person-check) · [person-children](#person-children) · [person-cover](#person-cover) · [person-create](#person-create) · [person-detach](#person-detach) · [person-discard](#person-discard) · [person-faces](#person-faces) · [person-family-tree](#person-family-tree) · [person-fixup](#person-fixup) · [person-graph](#person-graph) · [person-how-related](#person-how-related) · [person-info](#person-info) · [person-list](#person-list) · [person-merge](#person-merge) · [person-name](#person-name) · [person-relatives](#person-relatives) · [person-remove](#person-remove) · [person-remove-home](#person-remove-home) · [person-rename](#person-rename) · [person-set-home](#person-set-home) · [person-set-parent](#person-set-parent) · [person-set-partner](#person-set-partner) · [person-stats](#person-stats) · [person-timeline](#person-timeline) · [person-unknown](#person-unknown) · [person-update](#person-update) · [person-voices](#person-voices) · [phone-uploads](#phone-uploads) · [raw](#raw) · [regenerate-face-crops](#regenerate-face-crops) · [search-album](#search-album) · [search-camera](#search-camera) · [search-document](#search-document) · [search-location](#search-location) · [search-media](#search-media) · [search-people](#search-people) · [search-track](#search-track) · [see-speakers](#see-speakers) · [source-add](#source-add) · [source-list](#source-list) · [source-rm](#source-rm) · [staging](#staging) · [staging-hold](#staging-hold) · [subcluster-faces](#subcluster-faces) · [subcluster-voices](#subcluster-voices) · [subject-camera](#subject-camera) · [subject-location](#subject-location) · [subject-person](#subject-person) · [subjects-in](#subjects-in) · [timeline](#timeline) · [timeline-facets](#timeline-facets) · [track-append](#track-append) · [track-home](#track-home) · [track-import](#track-import) · [track-list](#track-list) · [track-mark](#track-mark) · [track-move](#track-move) · [track-places](#track-places) · [track-read](#track-read) · [track-stage](#track-stage) · [track-trips](#track-trips) · [track-update](#track-update) · [track-weather](#track-weather) · [trip-album](#trip-album) · [trip-edit](#trip-edit) · [trip-list](#trip-list) · [user-set-person](#user-set-person) · [voiceprint-file](#voiceprint-file) · [weather](#weather) · [weather-forecast](#weather-forecast) · [weather-photo](#weather-photo)
+[album](#album) · [album-cover](#album-cover) · [album-device-add](#album-device-add) · [album-device-list](#album-device-list) · [album-device-rm](#album-device-rm) · [album-profile](#album-profile) · [album-random](#album-random) · [album-span](#album-span) · [album-stack](#album-stack) · [anniversaries](#anniversaries) · [archive-bridge](#archive-bridge) · [archive-parse](#archive-parse) · [assign-faces](#assign-faces) · [assign-speakers](#assign-speakers) · [auto-album-assign](#auto-album-assign) · [auto-album-cluster](#auto-album-cluster) · [camera](#camera) · [camera-clip](#camera-clip) · [camera-cover](#camera-cover) · [camera-create](#camera-create) · [camera-device](#camera-device) · [camera-faces](#camera-faces) · [camera-info](#camera-info) · [camera-link](#camera-link) · [camera-list](#camera-list) · [camera-match](#camera-match) · [camera-relink](#camera-relink) · [camera-remove-owner](#camera-remove-owner) · [camera-scan](#camera-scan) · [camera-set-owner](#camera-set-owner) · [camera-timeline](#camera-timeline) · [camera-update](#camera-update) · [camera-usage](#camera-usage) · [cluster-faces](#cluster-faces) · [cluster-voices](#cluster-voices) · [dayinhistory](#dayinhistory) · [detect-faces](#detect-faces) · [duplicates](#duplicates) · [events-anniversaries](#events-anniversaries) · [exif-interpret](#exif-interpret) · [face-add](#face-add) · [face-confirm](#face-confirm) · [face-doubt](#face-doubt) · [face-merge](#face-merge) · [face-rematch](#face-rematch) · [face-remove](#face-remove) · [face-reset](#face-reset) · [face-set-box](#face-set-box) · [file-set-description](#file-set-description) · [file-set-orientation](#file-set-orientation) · [file-set-photographer](#file-set-photographer) · [file-set-position](#file-set-position) · [file-set-speaker](#file-set-speaker) · [file-set-time](#file-set-time) · [find-within](#find-within) · [gedcom-import](#gedcom-import) · [gedcom-read](#gedcom-read) · [gedcom-stage](#gedcom-stage) · [geocode-files](#geocode-files) · [geocode-location](#geocode-location) · [geocode-position](#geocode-position) · [geocode-status](#geocode-status) · [gpx-info](#gpx-info) · [hello](#hello) · [label-model](#label-model) · [latest](#latest) · [location-link-media](#location-link-media) · [location-list](#location-list) · [location-locate](#location-locate) · [location-region](#location-region) · [location-timeline](#location-timeline) · [location-update](#location-update) · [media-details](#media-details) · [media-heal](#media-heal) · [media-resolve-time](#media-resolve-time) · [media-scan](#media-scan) · [media-sidecars](#media-sidecars) · [members-album](#members-album) · [merge-duplicates](#merge-duplicates) · [news-albums](#news-albums) · [onthisday-media](#onthisday-media) · [parse-eval](#parse-eval) · [person](#person) · [person-add-event](#person-add-event) · [person-check](#person-check) · [person-children](#person-children) · [person-cover](#person-cover) · [person-create](#person-create) · [person-detach](#person-detach) · [person-discard](#person-discard) · [person-faces](#person-faces) · [person-family-tree](#person-family-tree) · [person-fixup](#person-fixup) · [person-graph](#person-graph) · [person-how-related](#person-how-related) · [person-info](#person-info) · [person-list](#person-list) · [person-merge](#person-merge) · [person-name](#person-name) · [person-relatives](#person-relatives) · [person-remove](#person-remove) · [person-remove-home](#person-remove-home) · [person-rename](#person-rename) · [person-set-home](#person-set-home) · [person-set-parent](#person-set-parent) · [person-set-partner](#person-set-partner) · [person-stats](#person-stats) · [person-timeline](#person-timeline) · [person-unknown](#person-unknown) · [person-update](#person-update) · [person-voices](#person-voices) · [phone-uploads](#phone-uploads) · [raw](#raw) · [regenerate-face-crops](#regenerate-face-crops) · [search-album](#search-album) · [search-camera](#search-camera) · [search-document](#search-document) · [search-location](#search-location) · [search-media](#search-media) · [search-people](#search-people) · [search-track](#search-track) · [see-speakers](#see-speakers) · [source-add](#source-add) · [source-list](#source-list) · [source-rm](#source-rm) · [staging](#staging) · [staging-hold](#staging-hold) · [subcluster-faces](#subcluster-faces) · [subcluster-voices](#subcluster-voices) · [subject-camera](#subject-camera) · [subject-location](#subject-location) · [subject-person](#subject-person) · [subjects-in](#subjects-in) · [timeline](#timeline) · [timeline-facets](#timeline-facets) · [track-append](#track-append) · [track-home](#track-home) · [track-import](#track-import) · [track-list](#track-list) · [track-mark](#track-mark) · [track-move](#track-move) · [track-places](#track-places) · [track-read](#track-read) · [track-stage](#track-stage) · [track-trips](#track-trips) · [track-update](#track-update) · [track-weather](#track-weather) · [trip-album](#trip-album) · [trip-edit](#trip-edit) · [trip-list](#trip-list) · [user-set-person](#user-set-person) · [voiceprint-file](#voiceprint-file) · [weather](#weather) · [weather-forecast](#weather-forecast) · [weather-photo](#weather-photo)
 
 ## A
 
@@ -325,7 +325,7 @@ assign-faces [--vote-threshold=<string>] [--attach-threshold=<string>] [--margin
 | `--min-share=<string>`             | min share of the whole weighted vote the winner must hold (default 0.7)                                                                  |
 | `--auto-vote-weight=<string>`      | what a face recognition tagged itself counts for in the vote, against 1 for a person's (default 0.25)                                    |
 | `--min-attach-size=<string>`       | min face box side in px to join anyone (default 40)                                                                                      |
-| `-k <string>`                      | neighbours to consider per face (default 24)                                                                                             |
+| `-k <string>`                      | how many of the nearest faces that belong to someone vote (default 24)                                                                   |
 | `--min-create-confidence=<string>` | min detection confidence to seed a new person (default 0.7)                                                                              |
 | `--min-create-size=<string>`       | min face box side in px to seed a new person (default 48)                                                                                |
 | `--no-create`                      | attach only; never create an unnamed person.                                                                                             |
@@ -445,9 +445,9 @@ Camera and recording camera management.
 camera <subcommand>
 ```
 
-| Argument       | What it is                                                                                                           |
-| -------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `<subcommand>` | Subcommand: create, info, update, list, match, scan, link, relink, set-owner, remove-owner, cover, timeline, device. |
+| Argument       | What it is         |
+| -------------- | ------------------ |
+| `<subcommand>` | Subcommand to run. |
 
 ### `camera-clip`
 
@@ -1088,6 +1088,30 @@ face-merge /archive/albums/Exempelalbum_2019/files/IMG_0007.jpg/regions/manual-1
 
 With `JSON_OUTPUT=1`: the kept region, the removed one, its person, whether the person moved with the merge, and any unnamed person left empty and removed.
 
+### `face-rematch`
+
+Decide faces without a named person again, and put the ones that match somebody named on them.
+
+<small>changes things</small>
+
+```text
+face-rematch [--apply] [--after=<string>] [--limit=<string>] [--verbose]
+```
+
+| Option             | What it does                                                 |
+| ------------------ | ------------------------------------------------------------ |
+| `--apply`          | write; without it the command only says what it would do.    |
+| `--after=<string>` | carry on after this file, the last one an earlier run named. |
+| `--limit=<string>` | read at most this many files.                                |
+| `--verbose`        | print each face that joins somebody.                         |
+
+```bash
+face-rematch
+face-rematch --apply
+```
+
+With `JSON_OUTPUT=1`: how many faces joined, or would join, somebody with a name; exits 1 when a file could not be read.
+
 ### `face-remove`
 
 Remove a face and its person when it was the person's only unidentified face.
@@ -1483,17 +1507,18 @@ Reverse geocode a file's position node using Nominatim (OSM)
 <small>changes things</small>
 
 ```text
-geocode-position [-f] [-v] <path>
+geocode-position [-f] [--own] [-v] <path>
 ```
 
 | Argument | What it is                                     |
 | -------- | ---------------------------------------------- |
 | `<path>` | VFS path to a position node, \<file>/position. |
 
-| Option | What it does                     |
-| ------ | -------------------------------- |
-| `-f`   | Force re-geocode even if cached. |
-| `-v`   | Verbose output.                  |
+| Option  | What it does                                                                                                        |
+| ------- | ------------------------------------------------------------------------------------------------------------------- |
+| `-f`    | Force re-geocode even if cached.                                                                                    |
+| `--own` | Ask only the servers listed before OpenStreetMap's public one, and leave a point they have no address for as it is. |
+| `-v`    | Verbose output.                                                                                                     |
 
 ```bash
 geocode-position /archive/albums/Exempelalbum_2019/files/IMG_0007.jpg/position
@@ -2027,16 +2052,16 @@ People and family tree management.
 person <subcommand>
 ```
 
-| Argument       | What it is                                                                                                                                                                                           |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `<subcommand>` | Subcommand: list, create, name, rename, merge, detach, discard, unknown, faces, set-parent, set-partner, remove, add-event, info, children, family-tree, graph, timeline, how-related, check, fixup. |
+| Argument       | What it is         |
+| -------------- | ------------------ |
+| `<subcommand>` | Subcommand to run. |
 
 ```bash
 person info /archive/people/Anna_Exempel
 person create /archive/people/Cecilia_Exempel --name 'Cecilia Exempel'
 ```
 
-With `JSON_OUTPUT=1`: whatever the subcommand answers with; 'person' alone lists the subcommands.
+With `JSON_OUTPUT=1`: whatever the subcommand answers with.
 
 ### `person-add-event`
 
@@ -3155,7 +3180,7 @@ staging [--user=<string>] [--all] [--stale] [--since=<string>] [--full] [--queue
 | `--full`                  | organize: plan the whole category again, not only what changed since the last run.                                                                                                                                      |
 | `--queue`                 | organize: ask for a run rather than run one; the organizer's pipeline runs it within minutes. A user may ask for their own categories.                                                                                  |
 | `--if-pending`            | organize --queue: only for a category something waits for: changes since its last run, edits, a first run, or a week since its last full build (administrator only)                                                     |
-| `--at=<path>`             | split: the first file of the new group.                                                                                                                                                                                 |
+| `--at=<path>`             | split: the first file of the new group; the front of a stack takes the whole stack along.                                                                                                                               |
 | `--new`                   | regroup: the files make a new group of their own.                                                                                                                                                                       |
 | `--to=<string>`           | promote: the directory a new album is made in (default /archive/albums)                                                                                                                                                 |
 | `--name=<string>`         | promote: the new album's title, its path made from it (default the first group's name); split, regroup --new: the new group's name; merge: the kept group's new name.                                                   |

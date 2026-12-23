@@ -2,7 +2,7 @@
 
 # Commands
 
-Every command an EiN with all its modules has: 528 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
+Every command an EiN with all its modules has: 533 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
 
 ## Reading an entry
 
@@ -21,7 +21,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Core
 
-[All 248 in full](commands-core.md).
+[All 249 in full](commands-core.md).
 
 | Command | What it does |
 | --- | --- |
@@ -230,8 +230,9 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [stats-overview](commands-core.md#stats-overview) | Per-type archive growth: nodes and bytes added by year and month. |
 | [stream-file](commands-core.md#stream-file) | A recording, video or picture for a screen near the browser to fetch, as the caller: by the command CFG_FILE_STREAMER names; renew it to keep it. |
 | [stream-page](commands-core.md#stream-page) | A page of EiN as live video, as the caller sees it, for a screen near the browser: by the command CFG_PAGE_STREAMER names. |
-| [supervisor](commands-core.md#supervisor) | The services beside EiN, which the supervisor installs and updates. |
+| [supervisor](commands-core.md#supervisor) | The services beside EiN, which the supervisor installs, updates and removes. |
 | [supervisor-install](commands-core.md#supervisor-install) | Have the supervisor install a service beside EiN: the media service, the language model, the devices sidecar or the address lookup server. |
+| [supervisor-remove](commands-core.md#supervisor-remove) | Have the supervisor take a service beside EiN out again: its container goes, its image and its data stay on the machine. |
 | [supervisor-status](commands-core.md#supervisor-status) | The services beside EiN, as the supervisor that installs and updates them sees them. |
 | [supervisor-update](commands-core.md#supervisor-update) | Have the supervisor update services beside EiN now, EiN among them; every one with a newer release when none is named. |
 | [system-info](commands-core.md#system-info) | Which instance this is: host name, uptime, core's version and commit, the module API, each module's commit, the bundled documentation's commit, the PostgreSQL and Deno versions, and its time zone. |
@@ -276,7 +277,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Archive
 
-[All 154 in full](../archive/commands.md).
+[All 155 in full](../archive/commands.md).
 
 | Command | What it does |
 | --- | --- |
@@ -324,6 +325,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [face-confirm](../archive/commands.md#face-confirm) | Confirm that regions show the person they are assigned to. |
 | [face-doubt](../archive/commands.md#face-doubt) | Question whether regions show the person they are assigned to. |
 | [face-merge](../archive/commands.md#face-merge) | Merge two faces of one file that are the same face: keep one box, remove the other, and keep the person a human decided. |
+| [face-rematch](../archive/commands.md#face-rematch) | Decide faces without a named person again, and put the ones that match somebody named on them. |
 | [face-remove](../archive/commands.md#face-remove) | Remove a face and its person when it was the person's only unidentified face. |
 | [face-reset](../archive/commands.md#face-reset) | Undo automatic face→person assignments by provenance, leaving manual ones intact. |
 | [face-set-box](../archive/commands.md#face-set-box) | Change a region's box and regenerate its preview crop; a moved face stops voting in recognition. |
@@ -450,7 +452,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Automation
 
-[All 10 in full](../automation/commands.md).
+[All 11 in full](../automation/commands.md).
 
 | Command | What it does |
 | --- | --- |
@@ -464,10 +466,11 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [automation-status](../automation/commands.md#automation-status) | Whether the automation engine runs, how many automations it runs, the actions they took and the ones it holds back, and why; or, given one, what each of its nodes last did. |
 | [automation-trigger](../automation/commands.md#automation-trigger) | Press a button node of a running automation: what it is wired to runs now, as its owner. |
 | [automations](../automation/commands.md#automations) | The automations, whose each is, whether it runs, and what is wrong with those that do not. |
+| [renamed-automation](../automation/commands.md#renamed-automation) | Have people's automations that watch a folder in an account's or a group's home watch it under the home's new name, and say which shell lines and scripts still name the old one, which are for their owner to change. user-rename and group-rename run it; run it yourself when one warned that an automation still has the old name, or for a home renamed before. |
 
 ## Dashboards
 
-[All 9 in full](../dashboard/commands.md).
+[All 10 in full](../dashboard/commands.md).
 
 | Command | What it does |
 | --- | --- |
@@ -480,6 +483,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [dashboard-set](../dashboard/commands.md#dashboard-set) | Change a dashboard's title, colour, description, columns, look or wall. |
 | [dashboard-show](../dashboard/commands.md#dashboard-show) | Show one dashboard: its cards, each with the route it is drawn with. |
 | [dashboards](../dashboard/commands.md#dashboards) | List the dashboards you can see. |
+| [renamed-dashboard](../dashboard/commands.md#renamed-dashboard) | Have the cards on everyone's dashboards that show something in an account's or a group's home, such as a todo list, find it under the home's new name. user-rename and group-rename run it; run it yourself when one warned that a dashboard still has the old name, or for a home renamed before. |
 
 ## Devices
 
@@ -562,14 +566,14 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Media
 
-[All 24 in full](../media/commands.md).
+[All 25 in full](../media/commands.md).
 
 | Command | What it does |
 | --- | --- |
 | [compute-fingerprint](../media/commands.md#compute-fingerprint) | Compute the fingerprints that find copies of a media file: SSCD for pictures and video keyframes, chromaprint for sound. |
 | [detect-chapters](../media/commands.md#detect-chapters) | Find a video's cuts and write them as its chapters (metadata/chapters) |
 | [embed-picture](../media/commands.md#embed-picture) | Embed a photo or a video's keyframes for search by what is in the picture. |
-| [exif-extract](../media/commands.md#exif-extract) | Read a media file's metadata: the probe's dump and what it says of the file under metadata/exif, and its mimetype, dimensions, angle, duration, codec and whether it can be decoded on the file. Each module's hold command runs first, and a file it holds is not read unless forced. |
+| [exif-extract](../media/commands.md#exif-extract) | Read a media file's metadata: the probe's dump and what it says of the file under metadata/exif, and its mimetype, dimensions, angle, duration, codec, whether a video is interlaced and whether it can be decoded on the file. Each module's hold command runs first, and a file it holds is not read unless forced. |
 | [file-crop](../media/commands.md#file-crop) | Cut a part of a picture out at its own resolution, into a new file. |
 | [file-restore](../media/commands.md#file-restore) | Restore a photo into a new version beside it: faded colours back, dust and scratches filled, blur taken out, grain lessened, a black-and-white one coloured, a small one enlarged; or a video: noise lessened, shake taken out. |
 | [file-set-text](../media/commands.md#file-set-text) | Write the text in a picture by hand, in place of what was read from it. |
@@ -586,6 +590,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [promote-exif-attrs](../media/commands.md#promote-exif-attrs) | Copy width/height/duration from a file's exif node onto the file node. |
 | [read-text](../media/commands.md#read-text) | Read the text written in a picture and keep it for search. |
 | [regenerate](../media/commands.md#regenerate) | Regenerate web derivatives for media files under a path. |
+| [renditions-deinterlace](../media/commands.md#renditions-deinterlace) | Find the interlaced videos, such as digitised tapes, whose poster frames, playable copy or hover clip were made before EiN deinterlaced them, and have those made again. |
 | [renditions-scan](../media/commands.md#renditions-scan) | Announce every file whose renditions are not those the rendition table names now: its marker is missing or names another table, or a rendition was refused under a CPU budget EMS no longer runs. |
 | [text-scan](../media/commands.md#text-scan) | Announce every file whose text, transcript or text vectors are missing or not what EMS makes now, found by their markers. |
 | [transcribe-file](../media/commands.md#transcribe-file) | Transcribe audio or video into a timed WebVTT node with chunk embeddings. |

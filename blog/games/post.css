@@ -1,0 +1,139 @@
+/* The post's figures (post.js), in the page's colours, light or dark. */
+
+.demo-fallback {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.demo-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.demo-body button {
+  font: inherit;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chips button {
+  padding: 4px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.chips button:hover:enabled {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.chips button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.chips button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--text);
+}
+
+.pak {
+  display: grid;
+  gap: 6px;
+}
+.pak code {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+.pak-pieces {
+  display: grid;
+  grid-template-columns: repeat(21, minmax(0, 1fr));
+  gap: 4px;
+}
+.pak-pieces i,
+.pieces-key i {
+  aspect-ratio: 1;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+}
+.pak-pieces i {
+  transition: background-color 0.2s;
+}
+.demo-body i.fetched {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.demo-body i.kept {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line-strong));
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+}
+@media (max-width: 640px) {
+  .pak-pieces {
+    grid-template-columns: repeat(14, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pak-pieces i {
+    transition: none;
+  }
+}
+
+.pieces-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.pieces-key i {
+  width: 14px;
+}
+.pieces-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pieces-said {
+  min-height: 4.8em;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.pieces-said strong {
+  color: var(--text);
+}
+
+.compare img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.compare:empty {
+  display: none;
+}
+.compare-view {
+  display: grid;
+}
+.compare-view img {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+.compare-view img.shown {
+  visibility: visible;
+}
+.compare-said {
+  min-height: 3.2em;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}

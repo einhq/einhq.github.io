@@ -443,7 +443,7 @@ documents --field 'due>=today' --field 'due<=today+30' --sort due:asc
 documents --view "Due this month"
 ```
 
-With `JSON_OUTPUT=1`: documents (path, name, title, mimetype, inbox, correspondent, documentType, documentDate, tags, asn, note, fields, addedAt), and next when there are more.
+With `JSON_OUTPUT=1`: documents (path, name, title, mimetype, inbox, correspondent, documentType, documentDate, tags, asn, note, fields, addedAt), next when there are more, and with --type and words, otherTypes: how many documents of other types the words find, and the best of them.
 
 ## S
 

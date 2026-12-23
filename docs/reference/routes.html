@@ -614,8 +614,11 @@ track&#39;s fixes, and <code>/archive</code> one of at most 2 MB; a larger one i
 not be written is refused before it is sent in full.</p>
 <p>A <code>PUT</code> replaces a file only once its whole body has arrived, and in one step: one that breaks off
 leaves the file as it was, or no file when there was none, and whoever reads the file meanwhile gets
-the old content or the new, never a part. A file on an SFTP mount, or one with other hard links, is
-written in place instead once the body has arrived.</p>
+the old content or the new, never a part. One that the disk has no room for is answered with an error, and
+leaves the file as it was too. If EiN is stopped in the middle, the file has the old content or
+the new once it runs again. Only a file on an SFTP mount whose server cannot replace a file in one step is
+written in place instead, once the body has arrived; see
+<a href="../shell/remote.html#mount-a-folder-of-another-machine">Mount a folder of another machine</a>.</p>
 <h3 id="uploads-in-pieces">Uploads in pieces<a class="anchor" href="#uploads-in-pieces" aria-label="Link to this section"></a></h3>
 <p><code>/upload/</code> takes a file in pieces, so a long video over a slow or patchy connection still arrives:
 when a piece breaks off, the sender asks how much arrived and goes on from there instead of starting

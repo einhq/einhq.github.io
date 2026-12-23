@@ -150,7 +150,7 @@ machinery core already has. Nothing in the manifest is code.</p>
 </tr>
 <tr>
 <td><code>etc/</code> (anything else)</td>
-<td>Copies it into <code>/etc</code> when it is not there yet; never overwrites</td>
+<td>Copies it into <code>/etc</code>, and updates a file there that nobody has changed (<a href="manifest.html#etcversions"><code>etcVersions</code></a>)</td>
 </tr>
 <tr>
 <td><code>lib/</code>, <code>types/</code>, <code>test/</code></td>
@@ -425,7 +425,7 @@ are bash scripts.</p>
 </thead>
 <tbody><tr>
 <td><code>cmd.args</code></td>
-<td>The words after the command&#39;s name; read flags from them with <code>parseArgs</code></td>
+<td>The words after the command&#39;s name; read flags from them with <code>parseArgs</code>, which refuses one you do not declare</td>
 </tr>
 <tr>
 <td><code>cmd.json</code></td>
@@ -1162,12 +1162,14 @@ run. A definition the module stops shipping is removed at the next setup.</p>
 These prefixes are reserved: a command so named is asked, so do not use them for anything else.
 For the home page, each entry carries a <code>title</code>, the <code>route</code> of your own page that draws it, and the
 <code>path</code> of the node it is about.</p>
-<p>A module that keeps usernames, group names or paths under <code>/groups/&lt;group&gt;</code> in its files needs a
+<p>A module that keeps usernames, group names or paths under <code>/home/&lt;user&gt;</code> or <code>/groups/&lt;group&gt;</code> in its files needs a
 <code>renamed-&lt;x&gt;</code>, which writes the new name in them; what it keeps by uid or gid needs nothing, since
 those stay. It runs as the administrator, once the account or group, its home and the settings have
 the new name; for an account whose personal group is renamed along, first with <code>group</code> and then with
 <code>user</code>. The rename is made by then, so when the command exits with anything but 0 the administrator
-gets a warning with the line that runs it again: running it twice must be safe.</p>
+gets a warning with the line that runs it again: running it twice must be safe. What it writes on stderr
+when it succeeds reaches the administrator too, in the terminal and in Settings: say there, a line for
+each, what still has the old name and is for a person to change.</p>
 <p>Other jobs only one command may do are chosen by a setting the module sets in its <code>etc/config</code>:
 <code>CFG_SEARCH_PARSER</code> reads the words typed in the search box, <code>CFG_COMMAND_FINDER</code> finds commands
 by what they do, <code>CFG_PHONE_UPLOADS</code> answers the folder the photos of a phone go into that is let in

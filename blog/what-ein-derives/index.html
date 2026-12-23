@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('ein-blog-theme') || 'light'; } catch { document.documentElement.dataset.theme = 'light'; }</script>
+    <title>The Archive: what EiN derives from each file – the EiN blog</title>
+    <meta name="description" content="How EiN turns a photo or a video into something you can search and play: the Media module's pipelines and pools, and the media service that holds the models.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="canonical" href="https://einhq.eu/blog/what-ein-derives/">
+    <link rel="alternate" type="application/atom+xml" title="The EiN blog" href="https://einhq.eu/blog/feed.xml">
+    <meta property="og:title" content="The Archive: what EiN derives from each file">
+    <meta property="og:description" content="How EiN turns a photo or a video into something you can search and play: the Media module's pipelines and pools, and the media service that holds the models.">
+    <meta property="og:image" content="https://einhq.eu/blog/what-ein-derives/card.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The Archive: what EiN derives from each file, on the EiN blog">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="EiN">
+    <meta property="og:url" content="https://einhq.eu/blog/what-ein-derives/">
+    <meta property="article:published_time" content="2026-12-05">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../assets/icon-180.png">
+    <link rel="preload" href="../../assets/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/site.css">
+    <link rel="stylesheet" href="../../assets/docs.css">
+    <link rel="stylesheet" href="../../assets/blog.css">
+    <script type="module" src="../../assets/blog.js"></script>
+    <link rel="stylesheet" href="post.css">
+    <script type="module" src="post.js"></script>
+  </head>
+  <body class="blog">
+    <a class="skip" href="#main">Skip to the content</a>
+
+    <p class="notice">
+      <strong>Work in progress</strong>
+      <span class="notice-long">EiN runs, but nothing is released yet, and what these pages describe may change.</span>
+      <span class="notice-short">Nothing is released yet.</span>
+    </p>
+
+    <header class="bar" data-strip>
+      <div class="bar-hats" aria-hidden="true"></div>
+      <a class="brand" href="../../" aria-label="EiN, the presentation page">
+        <img src="../../assets/favicon.svg" alt="" width="26" height="26">
+        <span>EiN</span>
+      </a>
+      <nav id="chapters" aria-label="Chapters">
+        <a class="ch-core" href="../../#top">Core</a>
+        <a class="ch-assistant" href="../../#assistant">Assistant</a>
+        <a class="ch-archive" href="../../#archive">Archive</a>
+        <a class="ch-screenshots" href="../../#screenshots">Screenshots</a>
+        <a class="ch-start" href="../../#start">Getting started</a>
+        <a class="ch-docs" href="../../docs/">Docs</a>
+        <a class="ch-blog" href="../../blog/" aria-current="true">Blog</a>
+      </nav>
+      <button class="bar-theme" type="button" aria-label="Dark page" hidden><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <a class="bar-source" href="https://github.com/einhq">
+        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" />
+        </svg>
+        <span class="bar-source-label">GitHub</span>
+      </a>
+      <button class="bar-menu" type="button" aria-label="Chapters" aria-controls="chapters" aria-expanded="false" hidden><span></span></button>
+    </header>
+
+    <main id="main" class="blog-main">
+      <header class="blog-head">
+        <div class="blog-band" data-head-hats aria-hidden="true"></div>
+        <p class="crumb"><a href="../">Blog</a></p>
+        <h1>The Archive: what EiN derives from each file</h1>
+        <p class="byline"><span>The EiN team</span><time datetime="2026-12-05">5 December 2026</time><span>10 min read</span></p>
+      </header>
+      <article class="prose">
+<p>A photo is uploaded to the Archive, EiN&#39;s family archive. Soon it has thumbnails, a date, a place and names on its faces, and a search for &quot;boat at sunset&quot; can find it. This post is part of a series on the Archive, and it follows how that happens. It goes through the pipelines of the <strong>Media module</strong>, what they write, the workers that run them, and the <strong>media service</strong> that holds the models. An earlier part covers the Archive&#39;s <a href="https://einhq.eu/blog/the-archive/">files, albums, people and places</a>, and <a href="../meet-ein/index.html">the first post</a> explains nodes, events and pipelines.</p>
+<h2 id="pipelines-that-start-on-facts">Pipelines that start on facts<a class="anchor" href="#pipelines-that-start-on-facts" aria-label="Link to this section"></a></h2>
+<p>The <a href="../../docs/media/index.html">Media</a> module owns the work that describes a file, and does that work for any module that wants it. The work starts with one pipeline, <code>media-ingest</code>. The first post stepped through this pipeline:</p>
+<div class="code" data-lang="yaml"><pre tabindex="0"><code><span class="hljs-attr">trigger:</span>
+  <span class="hljs-attr">on:</span> <span class="hljs-string">media.file.discovered</span>
+  <span class="hljs-attr">skipIfExists:</span> <span class="hljs-string">$NODE_PATH/metadata/exif</span>
+
+<span class="hljs-attr">steps:</span>
+  <span class="hljs-attr">exif-extract:</span>
+    <span class="hljs-attr">command:</span> <span class="hljs-string">exif-extract</span> <span class="hljs-string">$NODE_PATH</span>
+    <span class="hljs-attr">pool:</span> <span class="hljs-string">media</span>
+    <span class="hljs-attr">kind:</span> <span class="hljs-string">ingest</span>
+    <span class="hljs-attr">priority:</span> <span class="hljs-number">100</span>
+    <span class="hljs-attr">requires:</span>
+      <span class="hljs-attr">cpu:</span> <span class="hljs-number">1</span></code></pre></div>
+<p>The pipeline has one step, which reads the file&#39;s metadata and writes it as <code>metadata/exif</code>. The step does not start the next pipeline itself. Instead, a service named <code>media-bridge</code> watches the changes and announces what they mean as <strong>facts</strong>. When <code>metadata/exif</code> is filled, the service announces <code>media.metadata.extracted</code>, and every pipeline that names that fact starts. A step only writes to the tree, so the facts can never disagree with what is stored.</p>
+<p>After that, the work splits into several pipelines:</p>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Pipeline</th>
+<th>Starts when</th>
+<th>What it makes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>media-stills</code></td>
+<td>the metadata is read</td>
+<td>Thumbnails and display sizes, posters, waveforms</td>
+</tr>
+<tr>
+<td><code>media-transcode</code></td>
+<td>the metadata is read</td>
+<td>A video or recording that the browser can play, and chapters</td>
+</tr>
+<tr>
+<td><code>media-embed-picture</code></td>
+<td>the metadata is read</td>
+<td>Vectors of a photo, or of a video&#39;s keyframes</td>
+</tr>
+<tr>
+<td><code>media-fingerprint</code></td>
+<td>the metadata is read</td>
+<td>Fingerprints that find copies</td>
+</tr>
+<tr>
+<td><code>media-ocr</code></td>
+<td>the metadata is read</td>
+<td>Text written in a picture</td>
+</tr>
+<tr>
+<td><code>media-transcribe</code></td>
+<td>the metadata is read</td>
+<td>A transcript of what is said</td>
+</tr>
+<tr>
+<td><code>document-index</code></td>
+<td>a document is written</td>
+<td>A document&#39;s text</td>
+</tr>
+</tbody></table>
+</div>
+<p>The <a href="../../docs/archive/index.html">Archive</a> adds the meaning of the results. Its pipeline <code>media-interpret</code> uses the metadata to decide when and where the file was taken. The work on faces and the camera starts only after that, on a second fact, <code>media.metadata.interpreted</code>. The work on a recording&#39;s voices waits for the recording&#39;s transcript.</p>
+<p>Step through the pipelines that follow one photo or one video. Choose a box to see what starts it and what it writes:</p>
+<figure class="demo" id="graph"><p class="demo-fallback">For a photo, <code>media-ingest</code> runs first. Then <code>media-stills</code>, <code>media-embed-picture</code>, <code>media-fingerprint</code>, <code>media-ocr</code> and <code>media-interpret</code> run side by side. When the date and the position are known, <code>media-faces</code>, <code>media-camera</code>, <code>media-geocode</code>, <code>location-link-point</code> and <code>media-weather</code> run, and <code>media-face-assign</code> runs after the faces. A video also gets <code>media-transcode</code> and <code>media-transcribe</code>, and then <code>media-voiceprint</code> and <code>media-speaker-assign</code>.</p></figure><p>A folder can turn off a family of pipelines. If a folder&#39;s <code>processing</code> setting is <code>[&quot;renditions&quot;]</code>, its files get their sizes made, but no faces, text, vectors or fingerprints. The list is in <a href="../../docs/concepts/pipelines.html">Which processing a folder wants</a>.</p>
+<h2 id="what-is-written-and-where">What is written, and where<a class="anchor" href="#what-is-written-and-where" aria-label="Link to this section"></a></h2>
+<p>Everything that EiN derives from a file is stored <strong>beneath the file</strong>, or in its attributes. Here are some attributes of a 20-second video from <a href="https://demo.einhq.eu">the demo</a>, filmed on a sailing trip:</p>
+<div class="code" data-lang="yaml"><pre tabindex="0"><code><span class="hljs-attr">codec:</span> <span class="hljs-string">hevc</span>
+<span class="hljs-attr">duration:</span> <span class="hljs-number">19.6</span>
+<span class="hljs-attr">faceCount:</span> <span class="hljs-number">1</span>
+<span class="hljs-attr">facesBy:</span> <span class="hljs-string">retinaface-r34+transface</span>
+<span class="hljs-attr">pictureVectorsBy:</span> <span class="hljs-string">ViT-SO400M-16-SigLIP2-384__webli</span>
+<span class="hljs-attr">speakerCount:</span> <span class="hljs-number">1</span>
+<span class="hljs-attr">takenAt:</span> <span class="hljs-string">&#x27;2025-08-04T12:01:30&#x27;</span>
+<span class="hljs-attr">takenAtSource:</span> <span class="hljs-string">camera</span>
+<span class="hljs-attr">textVectorsBy:</span> <span class="hljs-string">bge-m3</span>
+<span class="hljs-attr">transcriptWith:</span> <span class="hljs-string">&gt;-</span>
+  <span class="hljs-string">whisper-large-v3:vad=0.2+aed0.4/800/2000,nospeech=0.8,on=cuda:float16,lang=auto:3:sv,da@0.1,words=0</span></code></pre></div>
+<p>And these are the nodes beneath the video:</p>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>thumbnails/320x320.avif</code> … <code>1600x1600.avif</code></td>
+<td>Four still pictures, in AVIF</td>
+</tr>
+<tr>
+<td><code>thumbnails/1920x1080.mp4</code></td>
+<td>The video in AV1, which the viewer plays</td>
+</tr>
+<tr>
+<td><code>thumbnails/480x480.mp4</code></td>
+<td>A silent clip that plays under the pointer</td>
+</tr>
+<tr>
+<td><code>thumbnails/storyboard-160.avif</code></td>
+<td>Frames on one sheet, for the player&#39;s timeline</td>
+</tr>
+<tr>
+<td><code>metadata/exif</code></td>
+<td>Everything the file&#39;s metadata says</td>
+</tr>
+<tr>
+<td><code>metadata/chapters</code></td>
+<td>The cuts in the video, as WebVTT</td>
+</tr>
+<tr>
+<td><code>metadata/transcript</code></td>
+<td>What is said, as WebVTT</td>
+</tr>
+<tr>
+<td><code>metadata/picture/k0</code> … <code>k7</code></td>
+<td>A picture vector for each of eight keyframes</td>
+</tr>
+<tr>
+<td><code>metadata/sscd-video-keyframe-0</code> … <code>7</code></td>
+<td>A fingerprint for each keyframe</td>
+</tr>
+<tr>
+<td><code>position</code></td>
+<td>Where it was taken, with the address and the weather</td>
+</tr>
+<tr>
+<td><code>regions/face-0</code></td>
+<td>A face: its box, when it is on screen, and whose it is</td>
+</tr>
+</tbody></table>
+</div>
+<p>The transcript begins like this. Search finds the video by these words, and opens it at the right second:</p>
+<div class="code"><pre tabindex="0"><code>WEBVTT
+
+1
+00:00:00.000 --&gt; 00:00:04.220
+right so this is us here at the north end of the island tomorrow we go out through this channel</code></pre></div>
+<p>EiN keeps bytes in three places, called <strong>tiers</strong>:</p>
+<ul>
+<li><strong><code>disk</code></strong> holds your originals. Nothing writes over an uploaded photo.</li>
+<li><strong><code>volatile</code></strong> holds the data that can be made again: renditions and face crops. It can sit on a faster or cheaper disk.</li>
+<li><strong><code>db</code></strong> holds small text that belongs with the database, such as transcripts and the text read from pictures.</li>
+</ul>
+<p>The vectors are rows in PostgreSQL, which searches them with pgvector.</p>
+<p>The sizes of the renditions are not built in. They are listed in <code>/etc/renditions.yaml</code>, which you can edit:</p>
+<div class="code" data-lang="yaml"><pre tabindex="0"><code><span class="hljs-attr">image:</span>
+  <span class="hljs-attr">thumb:</span> { <span class="hljs-attr">width:</span> <span class="hljs-number">320</span>, <span class="hljs-attr">height:</span> <span class="hljs-number">320</span>, <span class="hljs-attr">fit:</span> <span class="hljs-string">cover</span>, <span class="hljs-attr">quality:</span> <span class="hljs-number">55</span>, <span class="hljs-attr">kinds:</span> [<span class="hljs-string">photo</span>, <span class="hljs-string">video</span>, <span class="hljs-string">audio</span>, <span class="hljs-string">document</span>] }
+  <span class="hljs-attr">grid:</span> { <span class="hljs-attr">width:</span> <span class="hljs-number">512</span>, <span class="hljs-attr">height:</span> <span class="hljs-number">512</span>, <span class="hljs-attr">fit:</span> <span class="hljs-string">contain</span>, <span class="hljs-attr">quality:</span> <span class="hljs-number">58</span>, <span class="hljs-attr">kinds:</span> [<span class="hljs-string">photo</span>, <span class="hljs-string">video</span>, <span class="hljs-string">audio</span>, <span class="hljs-string">document</span>] }
+  <span class="hljs-attr">small:</span> { <span class="hljs-attr">width:</span> <span class="hljs-number">800</span>, <span class="hljs-attr">height:</span> <span class="hljs-number">800</span>, <span class="hljs-attr">fit:</span> <span class="hljs-string">contain</span>, <span class="hljs-attr">quality:</span> <span class="hljs-number">60</span>, <span class="hljs-attr">kinds:</span> [<span class="hljs-string">photo</span>, <span class="hljs-string">video</span>, <span class="hljs-string">audio</span>, <span class="hljs-string">document</span>] }</code></pre></div>
+<h3 id="keeping-it-current">Keeping it current<a class="anchor" href="#keeping-it-current" aria-label="Link to this section"></a></h3>
+<p>Every file is <strong>marked with what made each result</strong>, as the attributes above show. Hourly services compare the marks with what is in use now. <code>renditions-heal</code> looks for files made with another size table. <code>pictures-heal</code> and <code>text-heal</code> look for results from another model or other settings. They announce those files again, and that work goes <strong>behind all other work</strong>. If you change the picture model, the whole archive is embedded again, but new uploads still go first.</p>
+<p>The same scans are also commands. With <code>-n</code>, they only count:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>renditions-scan -n -v
+pictures-scan -n -v
+text-scan -n -v</code></pre></div>
+<p>A new reading never replaces a text or a transcript that a person has corrected.</p>
+<h2 id="pools-and-workers">Pools and workers<a class="anchor" href="#pools-and-workers" aria-label="Link to this section"></a></h2>
+<p>An import of ten thousand files must not start ten thousand jobs. So a slow step goes into a <strong>pool</strong>, <code>/var/pools/media</code>, as a job. The job waits there, and it has a <strong>kind</strong>, such as <code>ingest</code>, <code>faces</code> or <code>transcribe</code>. Two workers take jobs from the pool:</p>
+<ul>
+<li><strong><code>media-worker</code></strong> runs the work that is not a model request: reading files, renditions, fingerprints, dates and places. It has a budget of processor slots, two by default, and a transcode takes both.</li>
+<li><strong><code>models</code></strong> runs the steps that need a model. By default, it keeps two requests running at the same time.</li>
+</ul>
+<p>The <code>models</code> worker stays on <strong>one kind at a time</strong>, for up to an hour. Loading a model takes a while. If the worker offered every kind at once, the media service would have to switch between them. Among jobs of the same kind, priority decides. Some of the processor slots are reserved for the work that comes after ingest, so a long import does not hold back thumbnails.</p>
+<p>The pool is made of nodes, so a restart loses no work. The <strong>Work</strong> tab of the Status page shows the pool from left to right:</p>
+<figure class="shot"><a href="../../assets/shots/system-work@2x.webp"><img src="../../assets/shots/system-work.webp" srcset="../../assets/shots/system-work.webp 1x, ../../assets/shots/system-work@2x.webp 2x" alt="The Work tab of the System status page, with the columns Not started, In line, Running in EiN, At the media service and On a model. Nothing is waiting, and two search models are loaded" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>Where the work is. You can also get every number here from a command.</figcaption></figure>
+<h2 id="the-media-service">The media service<a class="anchor" href="#the-media-service" aria-label="Link to this section"></a></h2>
+<p><strong>EiN itself runs no media tool.</strong> ffmpeg, ImageMagick, exiftool and the models are in a container of their own beside EiN. This container is the <strong>media service</strong>, or EMS. The part of it in EiN is the <a href="https://github.com/einhq/module-ems"><code>ems</code> module</a>, which has a client, the health checks and the settings.</p>
+<p>A step such as <code>detect-faces</code> sends the media service an HTTP request that names the file. The service reads the file and does the work. Then it answers, or it writes the result where EiN asked. The service <strong>keeps no data</strong> and knows nothing about the tree.</p>
+<p>The service does not mount EiN&#39;s folders either. While one request lasts, EiN serves the files of that request over SFTP, and the service mounts them with sshfs. Inputs are read-only and outputs are write-only, and nothing can be listed or removed.</p>
+<p>The image contains these models and tools:</p>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>For</th>
+<th>Model or tool</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Faces</td>
+<td>RetinaFace to find faces, TransFace to compare them</td>
+</tr>
+<tr>
+<td>Picture vectors</td>
+<td>SigLIP 2</td>
+</tr>
+<tr>
+<td>Text vectors</td>
+<td>bge-m3</td>
+</tr>
+<tr>
+<td>Transcripts</td>
+<td>Whisper large-v3</td>
+</tr>
+<tr>
+<td>Who speaks when, and voice</td>
+<td>Streaming Sortformer and TitaNet</td>
+</tr>
+<tr>
+<td>Text in pictures</td>
+<td>PP-OCRv6, and two readers for handwriting</td>
+</tr>
+<tr>
+<td>Copies</td>
+<td>SSCD for pictures, Chromaprint for sound</td>
+</tr>
+<tr>
+<td>Video, stills, metadata</td>
+<td>FFmpeg, ImageMagick, ExifTool</td>
+</tr>
+</tbody></table>
+</div>
+<p>The <a href="../../docs/ems/index.html">documentation</a> lists every one of them with its licence.</p>
+<p>Keeping the media service separate from EiN has practical effects:</p>
+<ul>
+<li>EiN&#39;s own image stays small, and it runs without the media service.</li>
+<li>The models have their own memory. When the process that holds them grows too large, it restarts itself, and the service stays up.</li>
+<li>The media service can run on <strong>another machine</strong>, such as one with a graphics card. A <a href="../../docs/ems/instances.html">second one</a> can do part of the work.</li>
+</ul>
+<p>None of this needs a hosted model. The media service generates no text, and no processing step calls the Assistant&#39;s language model. That model can be a hosted one. <strong>No picture, recording or text leaves your machines to be processed.</strong> There is one small exception to keeping everything at home. The Archive asks outside services for <a href="../../docs/archive/dates-places.html">addresses and weather</a>, using the position and the date.</p>
+<p>Without the media service, EiN still takes in, keeps and shares files. The steps that need the service wait, and they run when it answers.</p>
+<h2 id="with-or-without-a-graphics-card">With or without a graphics card<a class="anchor" href="#with-or-without-a-graphics-card" aria-label="Link to this section"></a></h2>
+<p>If the media service has an <strong>NVIDIA card</strong>, it uses the card. Otherwise it uses the processor. <strong>Every output is made either way.</strong> A card changes how long the work takes.</p>
+<ul>
+<li>A model that does not fit on the card runs on the processor, with the same weights.</li>
+<li>Video is encoded in AV1. The card does the encoding if it can, and otherwise the processor does it.</li>
+<li>Transcripts from the card and from the processor differ slightly, so a machine with a card always transcribes on the card.</li>
+<li>On the processor, the slow tasks are transcription, handwriting and video encoding.</li>
+</ul>
+<p>When there is no indexing work, search gets the card. The models that read your query move onto the card, and they leave it again when work arrives.</p>
+<figure class="shot"><a href="../../assets/shots/system-ems@2x.webp"><img src="../../assets/shots/system-ems.webp" srcset="../../assets/shots/system-ems.webp 1x, ../../assets/shots/system-ems@2x.webp 2x" alt="The Media service tab: it is healthy and shows its version and graphics card, how the card's memory is split between the search models and the chat model, and which models it holds" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>The Media service tab shows which model is where. Here the card is idle, so search runs on it.</figcaption></figure>
+<p>The image is about <strong>30 GB</strong>, since it carries every model. The installer adds it with <code>--ems</code>. With the media service, the installer asks for <strong>16 GB of memory</strong>, and 32 GB is recommended. A first import of a large archive takes a long time. It runs in the background, and what you upload meanwhile can go first. For that, put the import&#39;s folder in the <strong>bulk lane</strong> with <code>attrs -s lane=bulk &lt;folder&gt;</code>.</p>
+<h2 id="when-a-step-fails">When a step fails<a class="anchor" href="#when-a-step-fails" aria-label="Link to this section"></a></h2>
+<p>A step uses its exit status to report how it failed. The pool handles the three cases differently:</p>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Exit status</th>
+<th>Means</th>
+<th>What EiN does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>75</code></td>
+<td>The service that the step needs cannot do the work now</td>
+<td>The job waits, for 30 seconds at first and up to 10 minutes. It uses up no attempt</td>
+</tr>
+<tr>
+<td><code>65</code></td>
+<td>The file is the problem</td>
+<td>The step fails at once and is not tried again</td>
+</tr>
+<tr>
+<td>other</td>
+<td>The step failed</td>
+<td>It uses up one attempt, usually one of three</td>
+</tr>
+</tbody></table>
+</div>
+<p>So if a media service is down for an hour, nothing fails. A damaged file is not retried in a loop.</p>
+<p>When an instance has used up its attempts, EiN runs it again by itself: after an hour, then after six hours, then after a day. If it still fails, it is <strong>marked as needing a person</strong>, and the Status page says so. Commands give the same facts:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>health                        <span class="hljs-comment"># the verdict, and the checks behind it</span>
+pool-stat                     <span class="hljs-comment"># each line: what is left, how fast</span>
+pipeline-instances -s failed  <span class="hljs-comment"># what failed</span>
+pipeline-heal                 <span class="hljs-comment"># what would be run again</span>
+ems-status --brief            <span class="hljs-comment"># the media service, in one line</span></code></pre></div>
+<p>This is what the commands print on the demo when nothing is waiting:</p>
+<div class="code" data-lang="console"><pre tabindex="0"><code><span class="hljs-meta prompt_">$ </span><span class="language-bash">health</span>
+healthy: nothing waiting
+<span class="hljs-meta prompt_">$ </span><span class="language-bash">pipeline-heal</span>
+would rerun 0, would mark 0 for a person; 0 waiting, 0 failed on their input</code></pre></div>
+<h2 id="where-to-read-more">Where to read more<a class="anchor" href="#where-to-read-more" aria-label="Link to this section"></a></h2>
+<p><a href="https://demo.einhq.eu">The demo</a> holds the archive of the invented Wrenfield family. The documentation covers the <a href="../../docs/media/index.html">Media module</a>, the <a href="../../docs/ems/index.html">media service</a>, the <a href="../../docs/ems/gpu.html">graphics card</a> and <a href="../../docs/admin/processing.html">failed work</a>. The source of <a href="https://github.com/einhq/module-media">the Media module</a> and <a href="https://github.com/einhq/ems">the media service</a> is on GitHub.</p>
+
+      </article>
+      <footer class="docs-foot">
+        <nav class="pager" aria-label="Newer and older post"><a class="prev" href="../the-archive/" rel="prev"><span>Older</span>The Archive: files, albums, people and places</a><a class="next" href="../archive-search/" rel="next"><span>Newer</span>The Archive: search and the Assistant</a></nav>
+        <p class="page-source"><a href="../">Every post</a> · <a href="https://github.com/einhq/einhq.github.io/blob/main/blog/what-ein-derives/index.md">This post's source</a> · <a href="../feed.xml">Feed</a></p>
+      </footer>
+    </main>
+  </body>
+</html>

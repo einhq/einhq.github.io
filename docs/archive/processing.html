@@ -237,7 +237,7 @@ transcripts, are listed on <a href="../media/index.html#its-pipelines">its page<
 <td><code>media-geocode</code></td>
 <td><code>media.position.available</code></td>
 <td>Looks up the address of a file&#39;s GPS position</td>
-<td><code>geocode</code></td>
+<td><code>geocode-own</code>, <code>geocode</code></td>
 </tr>
 <tr>
 <td><code>media-weather</code></td>
@@ -380,10 +380,13 @@ and <code>damage</code>, beside the Media module&#39;s <code>shots</code>, <code
 and <code>restore</code>,
 and <code>models-second</code> the same kinds in the reverse order. How much of it runs at once is set there,
 in <a href="../media/index.html#how-much-runs-at-once">How much runs at once</a>.</p>
-<p>The Archive&#39;s own <code>geocoder</code> takes <code>geocode</code> and <code>track-places</code>, four at a time. They wait for an answer
-from the internet rather than work on this machine, and OpenStreetMap&#39;s public address service is asked
-at its own slow pace (<a href="places.html#where-the-maps-and-addresses-come-from">Where the maps and addresses come from</a>),
-so they hold up none of the other work.</p>
+<p>The Archive&#39;s own <code>geocoder</code> takes <code>geocode-own</code>, four at a time, and beside it <code>geocode</code> and
+<code>track-places</code>, four at a time. They wait for an answer from an address server rather than work on this
+machine, and OpenStreetMap&#39;s public one is asked at its own slow pace
+(<a href="places.html#where-the-maps-and-addresses-come-from">Where the maps and addresses come from</a>), so they
+hold up none of the other work. <code>geocode-own</code> asks <a href="places.html#look-addresses-up-on-a-server-of-your-own">a server of your own</a>,
+when you have one, and never the public one. Only a picture it has no address for goes on to <code>geocode</code>,
+so pictures that wait for the public server do not hold up those yours can answer.</p>
 <h2 id="run-work-again-on-purpose">Run work again on purpose<a class="anchor" href="#run-work-again-on-purpose" aria-label="Link to this section"></a></h2>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>

@@ -249,7 +249,7 @@ EiN is up at http://ein:8080/
 Sign in as admin with the password 5e0c9a2f71b3d846 and change it, then delete the line INITIAL_ADMIN_PASSWORD from /home/anna/ein/.env.
 Enabled podman-restart.service, which starts EiN's containers at boot
 Enabled lingering for anna, so podman-restart.service runs at boot without a login
-podman-restart.service waits at boot until the machine has its network address
+podman-restart.service waits at boot for the machine's network address, and ein-boot.service retries a container that does not start
 EiN starts again when the machine does.
 The modules installed:
   archive 0.3.1 (v0.3.1)

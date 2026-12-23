@@ -194,10 +194,18 @@ Pictures shared to EiN from a phone&#39;s gallery go into the Inbox the same way
 <h3 id="follow-an-upload">Follow an upload<a class="anchor" href="#follow-an-upload" aria-label="Link to this section"></a></h3>
 <p>While files upload, an <strong>Uploads</strong> button with a progress ring appears in the top bar. Its panel
 shows how far the whole upload is (&quot;1,204 of 3,000&quot; and the bytes), the progress of each place the
-files go (a category or an album), the files being sent, and the last failures with their reasons.</p>
+files go (a category or an album), every file not sent yet, and the last failures with their reasons.
+The files being sent come first, each with its own progress, then the waiting ones with their sizes,
+in the order they go; scroll the list to see them all.</p>
 <ul>
+<li><strong>Pause</strong> stops sending, and <strong>Resume</strong> goes on where it stopped, also in the middle of a long
+video. Keep the browser tab open meanwhile. EiN keeps the first part of a file for 24 hours after
+the last of it arrived (<a href="../reference/settings.html#cfg_upload_expires_hours"><code>CFG_UPLOAD_EXPIRES_HOURS</code></a>),
+and the panel counts down to when the first of those parts is removed. You can still resume after
+that: those files are then sent from the start.</li>
 <li><strong>Cancel</strong> stops the upload: the files being sent are stopped and the waiting ones dropped.</li>
-<li><strong>Retry failed</strong> sends the failed files again.</li>
+<li><strong>Retry failed</strong> sends the failed files again, each from where it stopped if EiN still has its first
+part.</li>
 <li><strong>Clear</strong> forgets the finished files; the button goes away until the next upload.</li>
 </ul>
 <p>Dropped files are read before the first of them is sent, and a dropped folder with thousands of

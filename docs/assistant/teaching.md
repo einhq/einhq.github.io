@@ -315,7 +315,7 @@ The rules every module's text follows are in `/etc/assistant-prompt.md`: how to 
 edit /etc/assistant-prompt.md
 ```
 
-The assistant module ships this file and `mod setup` copies it only when it is not there yet (the setup log says `etc/assistant-prompt.md already exists, skipping`). Your edits are therefore kept across updates, and so are the old rules: a newer version of the module's prompt is not installed over yours. To take the module's version, move your file aside and set the module up again:
+The assistant module ships this file, and an update of the module updates it for as long as nobody has changed it. Your edits are kept across updates, and so are the old rules: a newer version of the module's prompt is not installed over yours, and `mod setup` warns in EiN's log that there is one. To take the module's version, move your file aside and set the module up again:
 
 ```bash
 # in EiN's terminal, as the administrator
