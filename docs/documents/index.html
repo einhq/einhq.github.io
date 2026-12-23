@@ -355,6 +355,21 @@ is about: <code>home insurance renewal</code> finds the insurer&#39;s letter wha
 bar finds documents the same three ways, among the photos: a document whose text is close to what you
 asked comes before them, so <code>dishwasher error code</code> puts the dishwasher&#39;s manual first, while one
 that is only loosely about it stays behind the photos that match.</p>
+<h2 id="ask-about-a-document">Ask about a document<a class="anchor" href="#ask-about-a-document" aria-label="Link to this section"></a></h2>
+<p>With the <a href="../assistant/index.html">Assistant</a> installed, ask in the chat instead: &quot;When does the home
+insurance expire?&quot;, &quot;What did we pay for electricity in October?&quot;, &quot;The dishwasher shows E2, what does the
+manual say?&quot;, or, with a document open, &quot;What is the serial number?&quot;. The assistant finds the paper by
+what it says, in the inbox too, reads its text, and links the document it answered from under its answer,
+to check it against. It lists documents as well: &quot;Which warranties run out next year?&quot; goes by the
+<strong>Expires</strong> of those that have one, so what you filled in when filing is what it can count on.</p>
+<ul>
+<li>It reads what EiN read off the paper. Handwriting and a faint receipt may be misread, and then so is
+the answer: open the link when it matters.</li>
+<li>It sees only documents you may read yourself.</li>
+<li>On the model EiN runs itself, nothing leaves your machine. With a
+<a href="../assistant/language-model.html#what-a-provider-receives">hosted provider&#39;s</a>, the text of each paper it
+opens to answer you is sent to the provider, which the chat says above the question box.</li>
+</ul>
 <h2 id="correspondents-and-types">Correspondents and types<a class="anchor" href="#correspondents-and-types" aria-label="Link to this section"></a></h2>
 <p>Each correspondent is a file in <code>/archive/documents/correspondents/</code>, named after it
 (<code>thamesway-energy.yaml</code>), and each type one in <code>/archive/documents/types/</code>:</p>
@@ -401,9 +416,9 @@ comes before a name in the text and before what the filed documents suggest:</p>
 <p>A rule a file gets wrong is left out, and <code>correspondents</code> and <code>document-types</code> say what is wrong
 with it.</p>
 <h2 id="from-the-terminal">From the terminal<a class="anchor" href="#from-the-terminal" aria-label="Link to this section"></a></h2>
-<p>The <a href="commands.html">Documents commands</a> do the same from EiN&#39;s terminal: <code>documents</code> lists the inbox
-or the library, <code>document-set</code> describes a document, <code>document-file</code> files it, <code>document-show</code>
-says what is known about one, <code>document-suggest</code> says what its text suggests,
+<p>The <a href="commands.html">Documents commands</a> do the same from EiN&#39;s terminal: <code>documents</code> lists what
+is filed and what waits, or with <code>--filed</code> or <code>--inbox</code> either alone, <code>document-set</code> describes a document, <code>document-file</code> files it, <code>document-show</code>
+says what is known about one, <code>document-text</code> prints what one says, <code>document-suggest</code> says what its text suggests,
 <code>document-fields</code> and <code>document-field</code> list and define fields, <code>document-views</code> and
 <code>document-view</code> list, save and pin views, <code>document-scan</code> makes photos of a paper a document, <code>document-split</code> cuts a scan of several
 letters into them, <code>document-pages</code> turns, removes and reorders pages, <code>document-merge</code> makes one
@@ -413,6 +428,8 @@ document of several, <code>document-searchable</code> makes a scan&#39;s searcha
 document-set /archive/documents/inbox/scan.pdf --correspondent <span class="hljs-string">&#x27;Thamesway Energy&#x27;</span> --<span class="hljs-built_in">type</span> Invoice --<span class="hljs-built_in">date</span> 2025-09-04
 document-file /archive/documents/inbox/scan.pdf
 documents --correspondent <span class="hljs-string">&#x27;Thamesway Energy&#x27;</span> --from 2025
+documents <span class="hljs-string">&#x27;home insurance renewal&#x27;</span>
+document-text <span class="hljs-string">&#x27;/archive/documents/2025/Kestrel Mutual Insurance/policy.pdf&#x27;</span>
 document-scan /archive/documents/inbox/IMG_4001.HEIC /archive/documents/inbox/IMG_4002.HEIC --to <span class="hljs-string">&#x27;/archive/documents/inbox/Housing association notice.pdf&#x27;</span>
 document-split /archive/documents/inbox/scan.pdf --at 3,5
 document-pages /archive/documents/inbox/scan.pdf --rotate 2:90 --delete 3 --order 4,1,2
@@ -427,7 +444,7 @@ document-view <span class="hljs-string">&#x27;Due this month&#x27;</span> --<spa
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/documents/index.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#install-it">Install it</a></li><li><a href="#where-documents-are">Where documents are</a></li><li><a href="#get-documents-into-the-inbox">Get documents into the inbox</a></li><li><a href="#photos-of-a-paper">Photos of a paper</a></li><li><a href="#a-stack-of-letters-in-one-scan">A stack of letters in one scan</a></li><li><a href="#describe-and-file-a-document">Describe and file a document</a></li><li class="nested"><a href="#what-ein-suggests">What EiN suggests</a></li><li><a href="#a-searchable-copy-of-a-scan">A searchable copy of a scan</a></li><li><a href="#change-a-documents-pages">Change a document's pages</a></li><li><a href="#fields-of-a-document">Fields of a document</a></li><li><a href="#saved-views">Saved views</a></li><li><a href="#find-a-document">Find a document</a></li><li><a href="#correspondents-and-types">Correspondents and types</a></li><li><a href="#from-the-terminal">From the terminal</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#install-it">Install it</a></li><li><a href="#where-documents-are">Where documents are</a></li><li><a href="#get-documents-into-the-inbox">Get documents into the inbox</a></li><li><a href="#photos-of-a-paper">Photos of a paper</a></li><li><a href="#a-stack-of-letters-in-one-scan">A stack of letters in one scan</a></li><li><a href="#describe-and-file-a-document">Describe and file a document</a></li><li class="nested"><a href="#what-ein-suggests">What EiN suggests</a></li><li><a href="#a-searchable-copy-of-a-scan">A searchable copy of a scan</a></li><li><a href="#change-a-documents-pages">Change a document's pages</a></li><li><a href="#fields-of-a-document">Fields of a document</a></li><li><a href="#saved-views">Saved views</a></li><li><a href="#find-a-document">Find a document</a></li><li><a href="#ask-about-a-document">Ask about a document</a></li><li><a href="#correspondents-and-types">Correspondents and types</a></li><li><a href="#from-the-terminal">From the terminal</a></li></ul></aside>
     </div>
   </body>
 </html>

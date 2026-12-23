@@ -594,9 +594,13 @@ recordings are never sent to them.
 Without an internet connection, the maps have no background, while pins, thumbnails and tracks are
 still drawn, and addresses cannot be looked up.
 
-For administrators: the public Nominatim service answers one request a second, and EiN paces its
-own requests to that, and its Overpass requests to one every 1.1 seconds. The next section puts a
-Nominatim server of your own in its place. `OVERPASS_URL` lists the Overpass servers, separated by
+For administrators: the public Nominatim service allows one request a second, and four a minute from a
+program that keeps asking for days. EiN looks up the first 300 at one a second and goes on at four a
+minute, 240 an hour; after a while without lookups, about an hour and a quarter, it may ask 300 quickly
+again. A place typed in the search or an address given to a location goes before the pictures', and waits
+a second or two at most. While pictures wait for more than an hour's lookups, the **Status** page says how
+many are left and how long they can take. The next section puts a Nominatim server of your own in its place,
+which has no such limit. EiN's Overpass requests go out one every 1.1 seconds. `OVERPASS_URL` lists the Overpass servers, separated by
 spaces, which EiN takes in turn when one is busy. SMHI and Open-Meteo are asked at most once a second
 each; `SMHI_METOBS_URL` and `OPEN_METEO_ARCHIVE_URL` point the weather lookups at other servers. See
 [Environment variables](../reference/environment.md#options-you-set).
@@ -604,9 +608,15 @@ each; `SMHI_METOBS_URL` and `OPEN_METEO_ARCHIVE_URL` point the weather lookups a
 ### Look addresses up on a server of your own
 
 The public Nominatim service is meant for a few questions, and blocks an installation that asks it
-about a large archive. An administrator can run one beside EiN, with the map of one region: a country,
+too many. EiN keeps to its limit of four a minute, so an archive with 10,000 places to look up is not
+done for almost two days. An administrator can run one beside EiN, with the map of one region: a country,
 or a part of one. The coordinates of the pictures taken there then stay on your machine, and EiN asks
 as fast as it answers.
+
+With the [supervisor](../admin/supervisor.md), which an installation from GitHub has, open **Settings →
+Modules**, choose the Archive, and under **Services beside EiN** choose **Install** beside **The address lookup
+server**. Give the region, and EiN restarts with it. In EiN's terminal `supervisor install nominatim
+europe/sweden` does the same, and on the machine:
 
 ```bash
 # on the machine EiN runs on
@@ -620,10 +630,11 @@ without its country.
 
 - **The first start takes a while.** The server downloads the region and imports it, an hour or more for
   a country, and answers once that is done. The lookups wait until then: a picture shows its street
-  address later, and nothing fails. `podman compose logs -f nominatim` in `~/ein` shows how far it is.
+  address later, and nothing fails. The server's row in **Settings → Modules** says while it does not
+  answer yet, and `podman compose logs -f nominatim` in `~/ein` shows how far it is.
 - **The import needs memory**, about twice the size Geofabrik gives for the region's `.osm.pbf` file.
   `NOMINATIM_MEMORY` in `~/ein/.env` is the limit, `4g` unless set, which is enough for a file of up to
-  1.5 GB. `NOMINATIM_THREADS` there gives it more of the processor than two threads.
+  1.5 GB. Installed from EiN, a region whose import would not fit is refused. `NOMINATIM_THREADS` there gives it more of the processor than two threads.
 - **The map is in the data folder**, in `nominatim`, unless `EIN_NOMINATIM_DIR` in `~/ein/.env` names
   another folder. Put it on an SSD. Sweden, a file of 1.1 GB, took 47 minutes on six threads and 20 GB
   of disk to import, and 5 GB of disk after that.
@@ -636,7 +647,7 @@ Which servers EiN asks is **Address lookup servers** (`CFG_NOMINATIM_URL`) in **
 under **Places**: their addresses, separated by spaces, from the one that covers least to the one
 that covers most. `setup.sh --nominatim` sets it to your server and the public one. To use a server that
 runs elsewhere, give its address there; leave the public one out, and no coordinates go to it, and a
-point outside your region gets no address.
+point outside your region gets at most the name of its country.
 
 ## In the terminal
 

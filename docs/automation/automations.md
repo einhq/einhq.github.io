@@ -154,7 +154,7 @@ lamp is switched on; when the timer says false, it is switched off.
    hall-light has no problems
      hall-sensor/motion: false
      hall-sensor/illuminance: 12
-     hall-lamp/switch-0: "off"
+     hall-lamp/switch-0: false
      motion says false
      lux says 12
      dark says true
@@ -469,8 +469,17 @@ so two cannot set each other off for ever.
 
 Timers count from when a reading came, not from when the engine heard it, and what an automation
 waits for is kept when the engine stops. So a lamp whose motion ended four minutes before EiN
-restarted still goes off a minute after it starts again, and a lamp someone switched on by hand an
-hour after the motion ended is left on.
+restarted still goes off five minutes after the motion ended, when EiN is up again by then, and a
+lamp someone switched on by hand an hour after the motion ended is left on.
+
+A wait that runs out while the engine is stopped is often not made up for:
+
+- A `timer` or `held` that follows a device's reading starts from what the reading says by then and
+  switches nothing, however short the stop: a lamp whose five minutes ran out while EiN restarted
+  stays on.
+- A `delay`, `debounce` or `throttle`, and a `timer` or `held` set going by a button's press, is done
+  at once when it came due no more than a minute before the engine starts again, and dropped when
+  that was longer ago.
 
 Readings and presses that come while the engine is stopped wait in its queue. Those said more than a
 minute before it starts again bring the automations up to date but switch nothing: a press from an

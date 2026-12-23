@@ -231,9 +231,10 @@ EiN works out the time zone of a picture from:
   the picture was taken in.
 
 A picture none of these places carries no time zone. It is shown at the camera's time without a
-"your time" line, and EiN reads it in the archive's own time zone, which is the time zone of the
-machine EiN runs on (`TZ`, under
-[Environment variables](../reference/environment.md#set-by-the-deployment)).
+"your time" line, and EiN reads it in the archive's own time zone, which is the time zone EiN
+runs in, shown under **Settings → Language and time**. When it is not yours, pictures from such a
+camera sort hours apart from those a phone took beside them:
+[Change the time zone](../admin/configuration.md#change-the-time-zone) puts it right.
 
 When a camera's pictures come out hours off:
 
@@ -275,8 +276,9 @@ sidecar alike, and **Set location** refuses it.
 **Street addresses.** EiN looks up each picture's position once in OpenStreetMap's Nominatim
 service, which turns coordinates into a street address. Only the coordinates are sent, never the
 picture. The address shows in the place section of the details panel, and in the viewer's bar when
-the picture is linked to no location. It can arrive a while after the picture: Nominatim answers
-one question a second, and a lookup it cannot answer now waits and is asked again. An administrator
+the picture is linked to no location. It can arrive a while after the picture: Nominatim takes
+one question a second at most, and four a minute after the first few hundred, so a large import's
+addresses can take days; a lookup it cannot answer now waits and is asked again. An administrator
 can [run a Nominatim server beside EiN](places.md#look-addresses-up-on-a-server-of-your-own), which
 answers faster and keeps the coordinates on the machine. Pictures taken within about
 ten metres of each other share one lookup, so an album shot in one place costs one question.
@@ -369,6 +371,9 @@ Set location 50.153,-5.066 on /archive/albums/Peggy's Falmouth/P1000413.JPG
   phone's videos turn on **Video times in UTC**, as described under
   [Time zones](#time-zones). A clock that was simply wrong, by a day or some minutes, takes
   **Clock is off by**.
+- **Pictures from cameras sort hours apart from a phone's of the same moment.** EiN runs in another
+  time zone than the cameras' clocks were set to, often UTC on a server:
+  [change the time zone](../admin/configuration.md#change-the-time-zone).
 - **Set time is not in the selection bar.** You may not change every selected picture: select only
   pictures you may change, or ask whoever owns the others. Your favourites and the pictures behind a
   pile on the map do not offer **Set time** at all; select the pictures in their album instead.
@@ -378,8 +383,9 @@ Set location 50.153,-5.066 on /archive/albums/Peggy's Falmouth/P1000413.JPG
 - **The street address still names the old street after you moved the point.** EiN looks up an
   address once per picture and does not look again when the point moves. An administrator can look
   it up again in the terminal with `geocode-position -f '<file>/position'`.
-- **A picture is on the map but has no street address.** The lookup has not run yet, or the machine
-  EiN runs on cannot reach `nominatim.openstreetmap.org`. The lookup waits, and is asked again every
+- **A picture is on the map but has no street address.** The lookup has not run yet, since the public
+  Nominatim is asked four a minute while many wait (**address lookups** on the **Status** page says how
+  many), or the machine EiN runs on cannot reach `nominatim.openstreetmap.org`. The lookup waits, and is asked again every
   few minutes.
 - **Many pictures wait for their street address with "nominatim has blocked this installation".**
   Nominatim refused EiN with 403 "Access blocked", which it does to an address that has asked it

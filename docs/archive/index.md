@@ -130,8 +130,9 @@ Removing the module never removes the folders under `/archive`, since they hold 
    which <kbd>Enter</kbd> accepts on a computer; or choose **Create album…** in the group's ⋯ menu,
    check the **Name** and choose **Create album**. The pictures leave staging for the album, which is now under **Albums**. Every
    decision can be undone. See [Sorting in staging](staging.md).
-3. **Share an album.** Open the album and choose **Access** in its header. Under **Who can see it**,
-   **Default** lets everyone with an account see it, and **Private** only its owner; for someone
+3. **Share an album.** Open the album and choose **Access** in its header. A new album is
+   seen only by you unless the administrator has chosen a group to share with. Under **People with
+   access**, choose **Everyone with an account**, a group or a person, then **Save**; for someone
    without an account, choose **Create link** under **Share with a link**. See
    [Access](../guide/access.md).
 

@@ -171,7 +171,7 @@ holding its endpoints, and has a page under **Devices**. A driver finds it, or a
 ### Device key
 
 The key a device carries to write to EiN without signing in, as a phone posting its position does:
-it opens `/file/dev/<device>` and its endpoints, such as a phone's track `/file/dev/<phone>/position`, of that one device for writing, and nothing else. `device-key` and the
+it lets that one device report to `/file/dev/<device>`, its logs and its tracks, such as a phone's `/file/dev/<phone>/position`, and opens nothing else, none of the device's controls either. `device-key` and the
 device's **Info** tab make, show and take it away. See
 [Devices and their keys](../admin/devices.md#device-keys).
 
@@ -642,5 +642,5 @@ A service that takes long jobs from a pool when it has room. The [Media](../medi
 brings three, all on `/var/pools/media`: `media-worker`, for work done on this machine such as
 thumbnails and transcoding, and `models`, for work done by a model in the media service such as
 finding faces, with `models-second`, off unless `CFG_MODEL_SECOND_SLOTS` is set above 0, beside it.
-See [The workers](../media/index.md#the-workers),
+The Archive adds `geocoder`, for the address lookups. See [The workers](../media/index.md#the-workers),
 and [Processing and pipelines](../admin/processing.md) for workers in general.

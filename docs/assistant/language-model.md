@@ -178,10 +178,10 @@ The same settings are also, one by one, in the **Assistant** category of **Setti
 Once `CFG_LLM_PROVIDER` is set, the chat shows a line above the question box, with a globe icon:
 
 ```text
-Answered by OpenAI: your questions, and the names, places and search results used to answer them, leave this server.
+Answered by OpenAI: your questions, and what is read to answer them, names, places, search results and the text of documents, leave this server.
 ```
 
-What goes to the provider is each question, the page the person is on, their name, and everything the commands print while the assistant looks things up: names, dates, places, captions, and the text of files it reads. Sentences typed into the search box go there too, since the search parser asks the same model. Pictures, videos and recordings are never sent. Tell the people who use your EiN before you switch.
+What goes to the provider is each question, the page the person is on, their name, and everything the commands print while the assistant looks things up: names, dates, places, captions, and the text of files it reads. With [Documents](../documents/index.md) installed, that is also the text of the household's papers it opens to answer a question: an insurance policy, a payslip, a tax decision. A paper only you may read is opened only for your own questions, but its text goes to the provider then. Sentences typed into the search box go there too, since the search parser asks the same model. Pictures, videos and recordings are never sent. Tell the people who use your EiN before you switch.
 
 ### How the key is kept
 

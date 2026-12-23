@@ -45,6 +45,26 @@ staging area as an exact copy of one its owner already has
 | Read a file again, also one held or marked `undecodable` | `exif-extract -f /archive/albums/christmas-2019/IMG_0042.jpg`     |
 | See everything its metadata says                         | `attrs /archive/albums/christmas-2019/IMG_0042.jpg/metadata/exif` |
 
+## Its pipelines
+
+The pipelines run in core's engine, each started by a fact
+([Changes and pipelines](../concepts/pipelines.md)). The sections below say what they make.
+
+| Pipeline              | Starts on                                                                                                                       | What it does                                                                                             |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `media-ingest`        | `media.file.discovered`                                                                                                         | Reads a file's metadata; every other media pipeline waits on it                                          |
+| `media-reindex`       | `media.file.content-changed`                                                                                                    | Reads the metadata again when a file's bytes changed                                                     |
+| `media-stills`        | `media.metadata.extracted`, `media.renditions.stale`, a document written or moved                                               | A photo's sizes, a video's poster frames and hover clip, a recording's waveform, a document's first page |
+| `media-transcode`     | `media.metadata.extracted`, `media.file.turned`, `media.renditions.stale`                                                       | Video and audio the browser can play, a video's storyboard and chapters                                  |
+| `media-fingerprint`   | `media.metadata.extracted`, `media.fingerprints.stale`                                                                          | The fingerprints that find copies, look-alikes and photo stacks                                          |
+| `media-embed-picture` | `media.metadata.extracted`, `media.picture.stale`                                                                               | A picture vector, for search by what is in the picture                                                   |
+| `media-embed-text`    | `media.text-embedding.stale`                                                                                                    | Text vectors for a file's stored texts                                                                   |
+| `media-ocr`           | `media.metadata.extracted` or a file `moved`, for a picture, `media.text.missing`, `media.text.language-set`, `media.ocr.stale` | Reads the text written in a picture                                                                      |
+| `media-transcribe`    | `media.metadata.extracted`, `media.transcript.stale`                                                                            | Transcribes a video or recording                                                                         |
+| `media-restore`       | `media.restore.requested`                                                                                                       | A restoration asked for in the background, into a copy among the versions                                |
+| `media-restore-video` | `media.restore.requested`                                                                                                       | The same for a video, its noise lessened or its shake taken out                                          |
+| `document-index`      | a file `updated` or `moved`, `media.text.missing`                                                                               | Extracts the text of PDFs, text and word-processor files for search                                      |
+
 ## The renditions it makes
 
 The thumbnails, display sizes, video and sound copies are listed in `/etc/renditions.yaml`, each
@@ -182,7 +202,9 @@ hours of background work: only a file with no mark is asked about, and what it h
 The Media module makes a picture's restored copies, through the [media service](../ems/index.md):
 `file-restore` restores one while someone waits, and `file-restore --queue` many in the background,
 each picture's request kept on it until `media-restore` has made its copy, as the `restore` kind of
-the `models` worker. `find-damage` reads how faded, dusty, scratched, blurred and shaken a picture
+the `models` worker. A video has two steps, `--grain` and `--steady`, made in one encode by the media
+service's `video.transcode`; `media-restore-video` runs a queued one as the `transcode` kind of
+`media-worker`, since it takes as long as one. `find-damage` reads how faded, dusty, scratched, blurred and shaken a picture
 is and keeps it on the file, where `search --has damage=faded` finds it; the Archive runs it on its scans
 ([Find the scans worth restoring](../archive/viewer.md#find-the-scans-worth-restoring)).
 

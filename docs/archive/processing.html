@@ -127,6 +127,10 @@ start to finish.</p>
 <td><code>media-heal</code></td>
 <td>Starts a pass of the <code>media-heal</code> pipeline when one is due (see <a href="#close-gaps-the-pipelines-missed">Close gaps the pipelines missed</a>)</td>
 </tr>
+<tr>
+<td><code>geocoder</code></td>
+<td>Looks up the street addresses of pictures and the names of the places tracks stayed at (see <a href="#the-workers">The workers</a>)</td>
+</tr>
 </tbody></table>
 </div>
 <p>The steps themselves are run by the <a href="../media/index.html">Media</a> module&#39;s workers, which take the
@@ -140,131 +144,170 @@ are listed in <a href="../admin/services-logs.html">Services and logs</a>. Most 
 the media work are calls into the media service: without it, those steps wait, and their kinds
 show <strong>waiting for EMS</strong> on the <strong>Status</strong>.</p>
 <h2 id="the-archives-pipelines">The Archive&#39;s pipelines<a class="anchor" href="#the-archives-pipelines" aria-label="Link to this section"></a></h2>
+<p>The Media module&#39;s own, which read a file and make its renditions, vectors, fingerprints, text and
+transcripts, are listed on <a href="../media/index.html#its-pipelines">its page</a>.</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>Pipeline</th>
+<th>Starts on</th>
 <th>What it does</th>
 <th>Kind of work</th>
 </tr>
 </thead>
 <tbody><tr>
 <td><code>media-interpret</code></td>
+<td><code>media.metadata.extracted</code></td>
 <td>When a photo, video or recording was taken and where, from its metadata, a sidecar and its name</td>
 <td><code>interpret</code></td>
 </tr>
 <tr>
+<td><code>media-raw</code></td>
+<td><code>media.file.discovered</code>, for a camera RAW</td>
+<td>Files a camera RAW as a version of the JPEG of the same shot</td>
+<td>run by the engine</td>
+</tr>
+<tr>
 <td><code>media-faces</code></td>
+<td><code>media.metadata.interpreted</code>, for a picture</td>
 <td>Finds the faces in a photo and crops each one</td>
 <td><code>faces</code>, <code>face-crops</code></td>
 </tr>
 <tr>
 <td><code>media-video-faces</code></td>
+<td><code>media.metadata.interpreted</code>, for a video</td>
 <td>Finds the faces in a video and when each is on screen, and crops each one</td>
 <td><code>faces</code>, <code>face-crops</code></td>
 </tr>
 <tr>
+<td><code>media-faces-stale</code></td>
+<td><code>media.faces.stale</code></td>
+<td>Finds the faces again when other face models found them, keeping who each one is</td>
+<td><code>faces</code>, <code>face-crops</code></td>
+</tr>
+<tr>
 <td><code>media-face-assign</code></td>
+<td><code>media.face.detected</code></td>
 <td>Matches a found face to a person</td>
 <td><code>face-assign</code></td>
 </tr>
 <tr>
 <td><code>media-voiceprint</code></td>
+<td><code>media.transcript.generated</code>, <code>media.speakers.missing</code></td>
 <td>Who speaks when in a recording, with a voiceprint per voice</td>
 <td><code>diarize</code></td>
 </tr>
 <tr>
 <td><code>media-voiceprint-stale</code></td>
+<td><code>media.speakers.stale</code></td>
 <td>Finds a recording&#39;s voices again when the media service runs other voice models, keeping the names given</td>
 <td><code>diarize</code></td>
 </tr>
 <tr>
 <td><code>media-speaker-assign</code></td>
+<td><code>media.speakers.detected</code>, <code>media.speakers.face-changed</code></td>
 <td>Decides which person each voice is</td>
 <td><code>speaker-assign</code></td>
 </tr>
 <tr>
 <td><code>media-speaker-faces</code></td>
+<td><code>media.faces.completed</code>, for a video with voices</td>
 <td>Ties a video&#39;s voices to the faces seen speaking them, once its faces are found</td>
 <td><code>diarize</code>, <code>speaker-assign</code></td>
 </tr>
 <tr>
 <td><code>media-camera</code></td>
+<td><code>media.metadata.interpreted</code>, with a camera in it</td>
 <td>Links a file to the camera or phone that took it</td>
 <td>run by the engine</td>
 </tr>
 <tr>
 <td><code>media-camera-cover</code></td>
+<td><code>media.renditions.made</code>, for a video</td>
 <td>Offers a video&#39;s poster frame to the camera that took it, once its renditions are made</td>
 <td>run by the engine</td>
 </tr>
 <tr>
+<td><code>media-damage</code></td>
+<td><code>media.metadata.interpreted</code>, for a scan, and <code>media.damage.missing</code></td>
+<td>How faded, dusty, scratched, blurred and shaken a scan is</td>
+<td><code>damage</code></td>
+</tr>
+<tr>
 <td><code>media-geocode</code></td>
+<td><code>media.position.available</code></td>
 <td>Looks up the address of a file&#39;s GPS position</td>
-<td>run by the engine</td>
+<td><code>geocode</code></td>
 </tr>
 <tr>
 <td><code>media-weather</code></td>
+<td><code>location.point.changed</code>, <code>media.weather.owed</code></td>
 <td>Looks up the weather a photo was taken in, at its GPS position and its date</td>
 <td>run by the engine</td>
 </tr>
 <tr>
 <td><code>media-album</code></td>
+<td><code>media.album.members-changed</code></td>
 <td>An album&#39;s stacks, time span, missing cover and profile, when its members change</td>
 <td>run by the engine</td>
 </tr>
 <tr>
 <td><code>media-duplicates</code></td>
+<td><code>media.duplicates.stale</code></td>
 <td>Decides the duplicate findings of a staged file again, or once its fingerprints are in</td>
 <td><code>dedupe</code></td>
 </tr>
 <tr>
 <td><code>location-link-point</code></td>
+<td><code>location.point.changed</code></td>
 <td>Links a photo to the location that contains its GPS point</td>
 <td>run by the engine</td>
 </tr>
 <tr>
 <td><code>location-upkeep</code></td>
+<td><code>location.changed</code></td>
 <td>Redraws a location and relinks the photos inside it when it or its photos change</td>
 <td>run by the engine</td>
 </tr>
 <tr>
-<td><code>document-index</code></td>
-<td>Extracts the text of a document and makes it searchable</td>
-<td>run by the engine</td>
-</tr>
-<tr>
 <td><code>staging-unzip</code></td>
+<td>a file <code>updated</code> in a staging category</td>
 <td>Expands a zip that lands in a staging category, then removes the zip</td>
 <td><code>unzip</code></td>
 </tr>
 <tr>
 <td><code>staging-sidecars</code></td>
+<td><code>staging.sidecars.arrived</code></td>
 <td>Pairs Takeout and XMP sidecars with their files</td>
 <td><code>sidecars</code></td>
 </tr>
 <tr>
 <td><code>staging-organize</code></td>
+<td><code>staging.category.changed</code></td>
 <td>Plans a staging category&#39;s suggested groups again</td>
 <td><code>organize</code></td>
 </tr>
 <tr>
 <td><code>track-stage</code></td>
+<td>a file <code>updated</code> in staging</td>
 <td>Gives a GPX file dropped in staging to the device it was recorded on</td>
 <td>run by the engine</td>
 </tr>
 <tr>
 <td><code>track-trips</code></td>
+<td><code>track.changed</code></td>
 <td>Finds a track&#39;s trips again after points arrive, names the places it stayed, and looks up their weather</td>
-<td>run by the engine</td>
+<td><code>track-places</code>, and run by the engine</td>
 </tr>
 <tr>
 <td><code>gedcom-stage</code></td>
+<td>a file <code>updated</code> in staging, a <code>.ged</code></td>
 <td>Moves a GEDCOM file dropped in staging to <code>genealogy/</code>, to be looked over and imported</td>
 <td>run by the engine</td>
 </tr>
 <tr>
 <td><code>media-heal</code></td>
+<td><code>media.heal.due</code></td>
 <td>Goes through the albums or a staging area and announces the files missing work the other pipelines should have done</td>
 <td>run by the engine</td>
 </tr>
@@ -337,6 +380,10 @@ and <code>damage</code>, beside the Media module&#39;s <code>shots</code>, <code
 and <code>restore</code>,
 and <code>models-second</code> the same kinds in the reverse order. How much of it runs at once is set there,
 in <a href="../media/index.html#how-much-runs-at-once">How much runs at once</a>.</p>
+<p>The Archive&#39;s own <code>geocoder</code> takes <code>geocode</code> and <code>track-places</code>, four at a time. They wait for an answer
+from the internet rather than work on this machine, and OpenStreetMap&#39;s public address service is asked
+at its own slow pace (<a href="places.html#where-the-maps-and-addresses-come-from">Where the maps and addresses come from</a>),
+so they hold up none of the other work.</p>
 <h2 id="run-work-again-on-purpose">Run work again on purpose<a class="anchor" href="#run-work-again-on-purpose" aria-label="Link to this section"></a></h2>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>

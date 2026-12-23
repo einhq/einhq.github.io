@@ -466,6 +466,10 @@ installed, with **Install**. Without
 it, the row names the option of `setup.sh` that installs the service on the machine, such as
 `./setup.sh --ems`.
 
+A service marked **Optional** is one the module works without and does more with, such as the
+[address lookup server](../archive/places.md#look-addresses-up-on-a-server-of-your-own) of the Archive.
+It is installed the same way, and the overview does not list it as missing.
+
 ## Keep a module to some groups
 
 A module is everyone's until you keep it to some groups. Then only the members of those groups,

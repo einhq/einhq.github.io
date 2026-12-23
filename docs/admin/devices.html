@@ -212,13 +212,15 @@ instead, made with the device&#39;s <strong>Info</strong> tab or <code>device-ke
 device-key ruby-phone --new --origin https://ein.wrenfield.example</code></pre></div>
 <div class="code"><pre tabindex="0"><code>https://ein.wrenfield.example/file/dev/ruby-phone/position?key=Zt2v…</code></pre></div>
 <ul>
-<li><strong>What it opens.</strong> Writes to <code>/file/dev/&lt;device&gt;</code> and <code>/file/dev/&lt;device&gt;/&lt;endpoint&gt;</code> of that one
-device, and nothing else: no other device, no reading, no other address. The address it is shown
+<li><strong>What it opens.</strong> What that one device reports, written to <code>/file/dev/&lt;device&gt;</code> and to its logs and
+tracks at <code>/file/dev/&lt;device&gt;/&lt;endpoint&gt;</code>, and nothing else: no other device, no reading, no other
+address, and none of the device&#39;s controls. A switch or a screen&#39;s <code>show</code> is written signed in, so
+whoever finds a display&#39;s address can report as that display but not choose what it shows. The address it is shown
 with is the device&#39;s track, <code>position</code>, when it has one, which a phone posts to, else the device
 itself, which a webhook device posts to. A <code>GET</code> with the key is the device talking, for a tracker
-that sends only <code>GET</code>s, such as OsmAnd. A write with the
-key is made as the device&#39;s owner, the administrator, limited to the device&#39;s folder, and the
-device&#39;s driver is told it came from the device (<code>device:ruby-phone</code>).</li>
+that sends only <code>GET</code>s, such as OsmAnd. The device&#39;s
+driver is told that what came is the device&#39;s own (<code>device:ruby-phone</code>), and reads nothing of anyone&#39;s
+for it.</li>
 <li><strong>How it is sent.</strong> As <code>Authorization: Bearer &lt;key&gt;</code>, or as <code>key=</code> in the address for a client that
 takes only an address, such as Traccar Client.</li>
 <li><strong>Who sees it.</strong> Whoever may change the device: the members of <code>devices</code>, someone it is shared with
@@ -229,7 +231,8 @@ working at once. <code>--off</code>, or <strong>Take the key away</strong>, remo
 without signing in.</li>
 </ul>
 <p>A request with a wrong key, a key for another device, or a device whose owner&#39;s account is disabled
-is answered <code>403 Forbidden</code>, the same for each, and logged in the system log as <code>device write refused</code>
+is answered <code>403 Forbidden</code>, the same for each; a control written with the key is answered 403 too,
+saying that a key never writes one. Each is logged in the system log as <code>device write refused</code>
 with the reason and the client&#39;s address:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal, as the administrator</span>
 dmesg | grep <span class="hljs-string">&#x27;device write refused&#x27;</span></code></pre></div>
@@ -267,7 +270,7 @@ the <strong>Activity</strong> tab.</li>
 </ul>
 <h2 id="what-reaches-ein-without-signing-in">What reaches EiN without signing in<a class="anchor" href="#what-reaches-ein-without-signing-in" aria-label="Link to this section"></a></h2>
 <ul>
-<li><strong>A device with its key</strong>, writing to <code>/file/dev/&lt;device&gt;</code> and its endpoints as above. Any other write there needs a
+<li><strong>A device with its key</strong>, reporting to <code>/file/dev/&lt;device&gt;</code> and its logs and tracks as above. Any other write there needs a
 signed-in session.</li>
 <li><strong>The EiN app with its key</strong>, as the account that paired it, as above.</li>
 <li><strong>Nothing else of the devices.</strong> A visitor reads no device, reading or track and switches nothing,

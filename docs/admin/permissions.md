@@ -131,7 +131,7 @@ user-groups helen
    the arrow means you may not list what it holds.
 3. Choose **Properties** in the node's context menu, or press <kbd>Alt</kbd>+<kbd>Enter</kbd>.
 
-![The Nodes page at /archive/people/peggy-wrenfield: folders cameras, children, events, homes and partners, each rwxrwx--x, owned by admin, group users, and a link to her cover picture; the tool pane shows Peggy Wrenfield's picture with her mode, owner and group](../../assets/shots/nodes.webp "The Nodes page shows every node's mode, owner and group, and the properties dialog changes them.")
+![The Nodes page at /archive/people/Peggy_Wrenfield: folders cameras, children, events, homes and partners, each rwxrwx--x+, owned by admin, group users, and a link to her cover picture; the tool pane shows Peggy Wrenfield's picture with her mode, owner and group](../../assets/shots/nodes.webp "The Nodes page shows every node's mode, owner and group, and the properties dialog changes them.")
 
 The properties dialog has three tabs:
 
@@ -310,7 +310,7 @@ A pinned node keeps its access when a change comes from further up. A recursive 
 writes the node it was aimed at, but passes over a pinned node and everything below it. With the
 Archive, this is what **Access** in an album's selection bar does when you give chosen photos access of their own, and how
 one photo stays private in a shared album; see
-[Keep some photos private in a shared album](../guide/access.md#keep-some-photos-private-in-a-shared-album).
+[Keep some photos private in a shared album](../archive/albums.md#keep-some-photos-private-in-a-shared-album).
 
 ```bash
 # in EiN's terminal
@@ -325,7 +325,8 @@ the album as the album is, which is what **All with the album's access** in the 
 
 ## What a recursive change does
 
-`chmod -r`, `chown -r`, `acl -r` and `access-set` walk the subtree the same way:
+`chmod -r`, `chown -r`, `acl -r` and `access-set` walk the subtree the same way (`-R`, as Linux
+writes it, does the same as `-r`):
 
 - **It reads the whole subtree first and writes the folder you named last.** A change can take away
   the access the walk needs to get through, so nothing is written until everything has been
@@ -376,20 +377,23 @@ administrator sets under **Settings → Permissions**, on the **Access** card. *
 new album, made in the Web UI or with `album create`, and what staging publishes start with
 it.
 
-![The Permissions tab of Settings: the New users card with Users (users) chosen under Groups, the Visitors card with Visitors may browse on and an empty Public address, the Access card saying "Shared with Users: the owner can change it, members can see it, anyone else can't see it", with Owner empty (the person who creates it), Group Users and Permissions Owner Edit, Group "users" View, Everyone else None, as 0750](../../assets/shots/settings-permissions.webp "The Access card sets what every new album starts with, and says in a sentence what that comes to.")
+![The Permissions tab of Settings: the New users card with Users (users) chosen under Groups, the Visitors card with Visitors may browse on and an empty Public address, the Access card saying "Shared with Users: the owner can change it, members can see it, anyone else can't see it", with Owner empty (the person who creates it), Group set to Users and Permissions Owner Edit, Group "users" View, Everyone else None, as 0750](../../assets/shots/settings-permissions.webp "The Access card sets what every new album starts with, and says in a sentence what that comes to. Here the group is set to Users; on a new install it is empty.")
 
-| Setting                                                                         | On the card                                                                        | Default                   |
-| ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------- |
-| [`CFG_DEFAULT_ACCESS_OWNER`](../reference/settings.md#cfg_default_access_owner) | **Owner**                                                                          | empty: whoever creates it |
-| [`CFG_DEFAULT_ACCESS_GROUP`](../reference/settings.md#cfg_default_access_group) | **Group**                                                                          | `users`                   |
-| [`CFG_DEFAULT_ACCESS_MODE`](../reference/settings.md#cfg_default_access_mode)   | **Permissions**: **None**, **View** or **Edit** for owner, group and everyone else | `0750`                    |
+| Setting                                                                         | On the card                                                                        | Default                            |
+| ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------- |
+| [`CFG_DEFAULT_ACCESS_OWNER`](../reference/settings.md#cfg_default_access_owner) | **Owner**                                                                          | empty: whoever creates it          |
+| [`CFG_DEFAULT_ACCESS_GROUP`](../reference/settings.md#cfg_default_access_group) | **Group**                                                                          | empty: the creator's primary group |
+| [`CFG_DEFAULT_ACCESS_MODE`](../reference/settings.md#cfg_default_access_mode)   | **Permissions**: **None**, **View** or **Edit** for owner, group and everyone else | `0750`                             |
 
-With the defaults, a new album is therefore owned by its creator, seen by everyone with an
-account and changed only by its owner. Each person narrows or widens that for what they create with
+With the defaults, a new album is therefore owned by its creator and in the creator's primary group,
+which for most accounts is their own group with nobody else in it: nobody else sees the album until
+it is shared. Where the primary group is one with other members, they see it too. To let everyone
+with an account see what is created, set the group to `users`. Each person narrows or widens that for what they create with
 **Who has access to what you create** on their profile
 ([`CFG_USER_DEFAULT_ACCESS`](../reference/settings.md#cfg_user_default_access)); see
 [Your profile](../guide/profile.md#who-has-access-to-what-you-create). With the defaults,
-**Default** in the **Access** dialog lets everyone with an account see a node.
+**Default** in the **Access** dialog leaves a node its owner and group, with View for the
+group, and takes every other person and group away.
 
 The same settings in the terminal, in the octal form:
 

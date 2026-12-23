@@ -287,7 +287,7 @@ screen is given. It may answer <code>{ message }</code>, which the writer gets b
 append what the device reports back, which is what reading the control gives. Until then the
 control&#39;s <code>requested</code> attribute holds what was asked, by whom and when, and its page shows it as
 waiting for the device. A <code>write</code> that throws puts back the <code>requested</code> there was before it. One that
-has not returned after 10 seconds is answered <code>&lt;device&gt; did not answer within 10 s</code>, and its
+has not returned after 45 seconds is answered <code>&lt;device&gt; did not answer within 45 s</code>, and its
 <code>requested</code> stays, since the device may still take it.</p>
 <h2 id="writing-devices-and-endpoints">Writing devices and endpoints<a class="anchor" href="#writing-devices-and-endpoints" aria-label="Link to this section"></a></h2>
 <p>What a driver hears it writes through the same <code>ModuleDevices</code>:</p>

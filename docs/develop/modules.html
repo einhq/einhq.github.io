@@ -461,6 +461,15 @@ are bash scripts.</p>
 </tr>
 </tbody></table>
 </div>
+<p>To change a file by what it says, such as one entry of a list, use <code>cmd.sys.vfs.rewrite</code>:</p>
+<div class="code" data-lang="ts"><pre tabindex="0"><code><span class="hljs-keyword">await</span> cmd.<span class="hljs-property">sys</span>.<span class="hljs-property">vfs</span>.<span class="hljs-title function_">rewrite</span>(cmd.<span class="hljs-property">access</span>, <span class="hljs-string">&#x27;/archive/recipes/shopping.txt&#x27;</span>, <span class="hljs-function">(<span class="hljs-params">text</span>) =&gt;</span> <span class="hljs-string">`<span class="hljs-subst">${text}</span>milk\n`</span>);</code></pre></div>
+<p>It hands your function the file&#39;s text and puts the answer in its place in one step. Changes to one
+file wait for each other, so two people adding a line at the same moment both keep theirs. Nobody
+reads the file empty in between, as they can when it is opened with <code>mode: &#39;w&#39;</code> and then written.
+The file must exist: make it first with <code>cmd.sys.vfs.ensure</code>. Answer <code>undefined</code> to leave it as it
+is. Do not rewrite the same file again from inside the function, which would wait forever. Everyone
+who changes the file has to use <code>rewrite</code>: a plain write does not wait for it. A module that uses it needs <code>&quot;coreApi&quot;: &quot;^0.16.20&quot;</code>.</p>
+<p>Write a small text file whole the same way, with a function that answers the new text: <code>rewrite(cmd.access, path, () =&gt; text)</code>.</p>
 <p>And the parts of <code>spec</code>:</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
@@ -875,7 +884,7 @@ disables it keeps it disabled. EiN starts the enabled services when it starts, a
 </tr>
 <tr>
 <td><code>checkCommand</code></td>
-<td>A command answering checks for <code>health</code>, as JSON <code>[{ name, state, reason }]</code> with <code>ok</code>, <code>warn</code> or <code>fail</code></td>
+<td>A command answering checks for <code>health</code>, as JSON <code>[{ name, state, reason, docs? }]</code> with <code>ok</code>, <code>warn</code> or <code>fail</code>; <code>docs</code> is the page of this documentation that tells more, as <code>/docs/archive/places#…</code></td>
 </tr>
 <tr>
 <td><code>gaugeCommand</code></td>
@@ -1143,15 +1152,26 @@ run. A definition the module stops shipping is removed at the next setup.</p>
 <td><code>subject-&lt;kind&gt;</code></td>
 <td>The media a subject has, for <code>search --subject &lt;kind&gt;:&lt;ref&gt;</code></td>
 </tr>
+<tr>
+<td><code>renamed-&lt;x&gt;</code></td>
+<td>After <code>user-rename</code> and <code>group-rename</code>: <code>user &lt;from&gt; &lt;to&gt;</code> or <code>group &lt;from&gt; &lt;to&gt;</code></td>
+</tr>
 </tbody></table>
 </div>
-<p>Each is run with <code>JSON_OUTPUT=1</code> and answers a shape that <code>@ein/api</code> or <code>@ein/client</code> declares.
+<p>Each but <code>renamed-&lt;x&gt;</code> is run with <code>JSON_OUTPUT=1</code> and answers a shape that <code>@ein/api</code> or <code>@ein/client</code> declares.
 These prefixes are reserved: a command so named is asked, so do not use them for anything else.
 For the home page, each entry carries a <code>title</code>, the <code>route</code> of your own page that draws it, and the
 <code>path</code> of the node it is about.</p>
+<p>A module that keeps usernames, group names or paths under <code>/groups/&lt;group&gt;</code> in its files needs a
+<code>renamed-&lt;x&gt;</code>, which writes the new name in them; what it keeps by uid or gid needs nothing, since
+those stay. It runs as the administrator, once the account or group, its home and the settings have
+the new name; for an account whose personal group is renamed along, first with <code>group</code> and then with
+<code>user</code>. The rename is made by then, so when the command exits with anything but 0 the administrator
+gets a warning with the line that runs it again: running it twice must be safe.</p>
 <p>Other jobs only one command may do are chosen by a setting the module sets in its <code>etc/config</code>:
 <code>CFG_SEARCH_PARSER</code> reads the words typed in the search box, <code>CFG_COMMAND_FINDER</code> finds commands
-by what they do, and <code>CFG_LANGUAGE_MODEL</code> and <code>CFG_TEXT_EMBEDDER</code> name the commands a module runs
+by what they do, <code>CFG_PHONE_UPLOADS</code> answers the folder the photos of a phone go into that is let in
+with <a href="../guide/phone.html#with-the-nextcloud-app">Nextcloud&#39;s app</a>, and <code>CFG_LANGUAGE_MODEL</code> and <code>CFG_TEXT_EMBEDDER</code> name the commands a module runs
 for a language model or text vectors. The settings are in
 <a href="../reference/settings.html">the settings reference</a>.</p>
 <p>With the Assistant installed, what the assistant knows about your module&#39;s commands, and how to

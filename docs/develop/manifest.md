@@ -42,26 +42,27 @@ A module that adds a few commands, one setting and one page needs little more th
 
 ## The fields at a glance
 
-| Field               | What it is                                                      | When it matters             |
-| ------------------- | --------------------------------------------------------------- | --------------------------- |
-| `name`              | the module's name, its directory and its alias prefix           | always                      |
-| `version`           | its semver version, checked against dependents' ranges          | `mod setup`                 |
-| `description`       | one sentence shown wherever the module is listed                | display                     |
-| `author`, `license` | free text                                                       | display                     |
-| `coreApi`           | the range of core's module contract it is written against       | `mod setup`                 |
-| `exports`           | the files other modules may import                              | loading, type checks        |
-| `imports`           | its own private aliases and external packages                   | loading, type checks        |
-| `dependencies`      | the modules it needs, with version ranges                       | `mod setup`                 |
-| `config.options`    | the settings it owns                                            | `mod setup`                 |
-| `dropIns`           | the drop-in folders its services read, and which to restart     | `mod install`, `mod remove` |
-| `environment`       | environment variables it reads that are not settings            | documentation               |
-| `nodeTypes`         | the node types it defines; with a `root`, what `@` completes to | documentation, runtime      |
-| `roots`             | folders directly under `/archive` its content lives in          | `mod setup`                 |
-| `indexes`           | database indexes on node attrs its queries need                 | `mod setup`                 |
-| `ui.routes`         | its pages, by route                                             | `ui-build`                  |
-| `ui.open`           | which route opens a node of a type                              | `ui-build`, browser         |
-| `ui.shareLinks`     | which nodes the Access dialog offers a link for                 | browser                     |
-| `ui.workers`        | Web Workers its pages start, by name                            | `ui-build`                  |
+| Field                          | What it is                                                      | When it matters             |
+| ------------------------------ | --------------------------------------------------------------- | --------------------------- |
+| `name`                         | the module's name, its directory and its alias prefix           | always                      |
+| `version`                      | its semver version, checked against dependents' ranges          | `mod setup`                 |
+| `description`                  | one sentence shown wherever the module is listed                | display                     |
+| `author`, `license`            | free text                                                       | display                     |
+| `coreApi`                      | the range of core's module contract it is written against       | `mod setup`                 |
+| `exports`                      | the files other modules may import                              | loading, type checks        |
+| `imports`                      | its own private aliases and external packages                   | loading, type checks        |
+| `dependencies`                 | the modules it needs, with version ranges                       | `mod setup`                 |
+| `services`, `optionalServices` | the services beside EiN it needs, and those it works without    | install, `mod setup`        |
+| `config.options`               | the settings it owns                                            | `mod setup`                 |
+| `dropIns`                      | the drop-in folders its services read, and which to restart     | `mod install`, `mod remove` |
+| `environment`                  | environment variables it reads that are not settings            | documentation               |
+| `nodeTypes`                    | the node types it defines; with a `root`, what `@` completes to | documentation, runtime      |
+| `roots`                        | folders directly under `/archive` its content lives in          | `mod setup`                 |
+| `indexes`                      | database indexes on node attrs its queries need                 | `mod setup`                 |
+| `ui.routes`                    | its pages, by route                                             | `ui-build`                  |
+| `ui.open`                      | which route opens a node of a type                              | `ui-build`, browser         |
+| `ui.shareLinks`                | which nodes the Access dialog offers a link for                 | browser                     |
+| `ui.workers`                   | Web Workers its pages start, by name                            | `ui-build`                  |
 
 EiN runs `mod setup --all` at every start, for every installed module in dependency order, so a field read by `mod setup` takes effect the next time EiN starts or the next time you run `mod setup <name>`. "Loading, type checks" means the field is read when the module's TypeScript is loaded, and by `deno task check` through the module's generated `deno.jsonc`. `ui-build` bundles the modules' pages; `mod setup` runs it after it has set modules up.
 
@@ -161,6 +162,21 @@ The other modules this one needs, as name and semver range: `"dependencies": { "
 
 An import of another module's file gets a message of its own when the module runs or is checked: `… imports '@archive/paths' but does not list 'archive' in its dependencies`, or `… '@archive/x' is not exported by 'archive' (exports: …)`, which lists what it does export.
 
+### `services` and `optionalServices`
+
+The services that run beside EiN, each in a container of its own, which the module talks to:
+
+```json
+"services": { "ems": "^0.6.1" },
+"optionalServices": { "nominatim": "Looks addresses up on this machine." }
+```
+
+`services` names what the module needs, each with a caret range of the version it takes: the installation
+runs the newest release in that range, and EiN lists one that is not installed as missing.
+`optionalServices` names what the module works without and does more with, each with a sentence on what the
+service does for it, which **Settings → Modules** shows with **Install** beside it. See
+[Services a module needs](../admin/modules.md#services-a-module-needs).
+
 ## Settings
 
 ### `config.options`
@@ -212,6 +228,9 @@ A module that wants a setting, its own or core's, to have a value of its choosin
 ```bash
 # Read what is typed into the search box as filters: people, locations, years, kinds.
 export CFG_SEARCH_PARSER='archive-parse'
+
+# Give a phone that signs in with Nextcloud's app a staging category of its own for its photos.
+export CFG_PHONE_UPLOADS='phone-uploads'
 ```
 
 The file is read before the administrator's `/etc/config`, so a value set on the Settings page wins, and the Settings page shows a value that came from the file as the module's.
@@ -413,7 +432,7 @@ Some of what a module brings is found by where it is in the module, not by a fie
 | `lib/`, `types/`, `test/` | ordinary source, reached through `imports` and `exports`                                                  |
 | `deno.jsonc`              | generated from `mod.json` by `deno task sync:modules`; never edited                                       |
 
-Commands are also found by name. Core runs a module's command when it is named after a role: `members-<type>` for what a node of that type holds, `subject-<kind>` for `search --subject`, `search-*` providers for the search box, and `news-<x>`, `events-<x>` and `onthisday-<x>` for the home page's sections. [Writing a module](modules.md) gives each role's arguments and answer. [Teaching the assistant](../assistant/teaching.md) covers what a module gives the assistant through `etc/assistant.d`.
+Commands are also found by name. Core runs a module's command when it is named after a role: `members-<type>` for what a node of that type holds, `subject-<kind>` for `search --subject`, `search-*` providers for the search box, `news-<x>`, `events-<x>` and `onthisday-<x>` for the home page's sections, and `renamed-<x>` for a new username or group name. [Writing a module](modules.md) gives each role's arguments and answer. [Teaching the assistant](../assistant/teaching.md) covers what a module gives the assistant through `etc/assistant.d`.
 
 ## Check a manifest
 

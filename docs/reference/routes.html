@@ -578,7 +578,7 @@ You meet them in links to files, in scripts, and in a reverse proxy&#39;s config
 <tr>
 <td><code>/file/dev/&lt;device&gt;/&lt;endpoint&gt;</code></td>
 <td><code>PUT</code>, <code>POST</code></td>
-<td>A value appended to a log or written to a control, such as a screen&#39;s <code>show</code>; fixes for a track in whatever form a tracker sends them, such as a phone&#39;s position or a GPX file</td>
+<td>A value appended to a log or, signed in, written to a control, such as a screen&#39;s <code>show</code>; fixes for a track in whatever form a tracker sends them, such as a phone&#39;s position or a GPX file</td>
 </tr>
 <tr>
 <td><code>/file/dev/&lt;device&gt;/&lt;track&gt;?key=&lt;key&gt;&amp;…</code></td>
@@ -600,6 +600,11 @@ You meet them in links to files, in scripts, and in a reverse proxy&#39;s config
 <td>WebDAV&#39;s</td>
 <td>The tree over WebDAV, for programs that sign in with a username and password; see <a href="../guide/webdav.html">WebDAV</a></td>
 </tr>
+<tr>
+<td><code>/remote.php/dav/…</code>, <code>/status.php</code>, <code>/ocs/…</code>, <code>/index.php/…</code></td>
+<td>WebDAV&#39;s, <code>GET</code>, <code>POST</code></td>
+<td>What Nextcloud&#39;s apps on phones ask of their server, answered by EiN; see <a href="../guide/phone.html#with-the-nextcloud-app">With the Nextcloud app</a></td>
+</tr>
 </tbody></table>
 </div>
 <p>Any other path that is not a file of the Web UI returns the interface itself, which then
@@ -607,8 +612,10 @@ shows the page or <strong>Nothing here</strong>. A visitor who is not signed in 
 gets <code>sign in first</code> from <code>/file/</code> and <code>/archive/</code>. A write to <code>/file/dev/</code> takes a body of at most 4 MB, 64 MB for a
 track&#39;s fixes, and <code>/archive</code> one of at most 2 MB; a larger one is answered <code>413</code>, and one that may
 not be written is refused before it is sent in full.</p>
-<p>A <code>PUT</code> replaces a file only once its whole body has arrived: one that breaks off leaves the file as
-it was, or no file when there was none.</p>
+<p>A <code>PUT</code> replaces a file only once its whole body has arrived, and in one step: one that breaks off
+leaves the file as it was, or no file when there was none, and whoever reads the file meanwhile gets
+the old content or the new, never a part. A file on an SFTP mount, or one with other hard links, is
+written in place instead once the body has arrived.</p>
 <h3 id="uploads-in-pieces">Uploads in pieces<a class="anchor" href="#uploads-in-pieces" aria-label="Link to this section"></a></h3>
 <p><code>/upload/</code> takes a file in pieces, so a long video over a slow or patchy connection still arrives:
 when a piece breaks off, the sender asks how much arrived and goes on from there instead of starting

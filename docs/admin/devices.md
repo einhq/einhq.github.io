@@ -99,13 +99,15 @@ device-key ruby-phone --new --origin https://ein.wrenfield.example
 https://ein.wrenfield.example/file/dev/ruby-phone/position?key=Zt2v…
 ```
 
-- **What it opens.** Writes to `/file/dev/<device>` and `/file/dev/<device>/<endpoint>` of that one
-  device, and nothing else: no other device, no reading, no other address. The address it is shown
+- **What it opens.** What that one device reports, written to `/file/dev/<device>` and to its logs and
+  tracks at `/file/dev/<device>/<endpoint>`, and nothing else: no other device, no reading, no other
+  address, and none of the device's controls. A switch or a screen's `show` is written signed in, so
+  whoever finds a display's address can report as that display but not choose what it shows. The address it is shown
   with is the device's track, `position`, when it has one, which a phone posts to, else the device
   itself, which a webhook device posts to. A `GET` with the key is the device talking, for a tracker
-  that sends only `GET`s, such as OsmAnd. A write with the
-  key is made as the device's owner, the administrator, limited to the device's folder, and the
-  device's driver is told it came from the device (`device:ruby-phone`).
+  that sends only `GET`s, such as OsmAnd. The device's
+  driver is told that what came is the device's own (`device:ruby-phone`), and reads nothing of anyone's
+  for it.
 - **How it is sent.** As `Authorization: Bearer <key>`, or as `key=` in the address for a client that
   takes only an address, such as Traccar Client.
 - **Who sees it.** Whoever may change the device: the members of `devices`, someone it is shared with
@@ -116,7 +118,8 @@ https://ein.wrenfield.example/file/dev/ruby-phone/position?key=Zt2v…
   without signing in.
 
 A request with a wrong key, a key for another device, or a device whose owner's account is disabled
-is answered `403 Forbidden`, the same for each, and logged in the system log as `device write refused`
+is answered `403 Forbidden`, the same for each; a control written with the key is answered 403 too,
+saying that a key never writes one. Each is logged in the system log as `device write refused`
 with the reason and the client's address:
 
 ```bash
@@ -160,7 +163,7 @@ holds a key of its own instead of an account's password.
 
 ## What reaches EiN without signing in
 
-- **A device with its key**, writing to `/file/dev/<device>` and its endpoints as above. Any other write there needs a
+- **A device with its key**, reporting to `/file/dev/<device>` and its logs and tracks as above. Any other write there needs a
   signed-in session.
 - **The EiN app with its key**, as the account that paired it, as above.
 - **Nothing else of the devices.** A visitor reads no device, reading or track and switches nothing,

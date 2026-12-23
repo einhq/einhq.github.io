@@ -44,6 +44,25 @@ A module that is installed adds its own pages there, and they are also on its **
 
 The time zone is the one setting on **Language and time** that is not saved there: the installation sets it, as `TZ` in `.env`, and the page only shows it.
 
+### Change the time zone
+
+EiN takes the machine's time zone when it is installed, or the one `--timezone` names. It shows times in it, and with the Archive it reads the clock of a camera that writes no zone in it. A server is often left on UTC: the times on such pictures look right, but beside pictures dated by GPS or by a phone that writes its zone they sort some hours too late or too early. `setup.sh` says which zone EiN runs in at the end of each run.
+
+1. On the machine EiN runs on, give it your zone, by its name:
+
+   ```bash
+   cd ~/ein && ./setup.sh --timezone Europe/London
+   ```
+
+   It updates EiN as every run does, and restarts it.
+2. With the Archive, date the pictures already in it again. In EiN's shell, as an administrator, see how many change:
+
+   ```bash
+   media-resolve-time --dry-run
+   ```
+
+3. Then run it without `--dry-run`. It works from what is stored about each picture and reads none of the files. Dates set by hand stay as you wrote them. On a home server it changes around a thousand pictures a minute, so a large archive takes an hour or more. If it is cut short, run it again: it passes over what it has already dated.
+
 ## Change a setting on the Settings page
 
 1. Sign in as an administrator. [Accounts and groups](accounts.md) explains who that is.
@@ -195,7 +214,7 @@ Running `./setup.sh` applies `.env` too, but it also downloads the newest images
 A value in `.env` does not always win:
 
 - **A value set here wins over it.** If the setting shows **Set here**, the line in `.env` has no visible effect. Choose **Restore inherited value**, or run `config unset`, to let it through.
-- **A module's choice wins over it.** An installed module may name commands for the **Search** and **Devices** settings: the Archive names `CFG_SEARCH_PARSER`, the Assistant `CFG_LANGUAGE_MODEL` and `CFG_COMMAND_FINDER`, the `ems` module `CFG_TEXT_EMBEDDER`, `CFG_PAGE_STREAMER` and `CFG_PAGE_CONTROL`, and the Devices module `CFG_FILE_STREAMER`. To use another one, set it on the Settings page.
+- **A module's choice wins over it.** An installed module may name commands for the **Search**, **Devices** and **Users and access** settings: the Archive names `CFG_SEARCH_PARSER` and `CFG_PHONE_UPLOADS`, the Assistant `CFG_LANGUAGE_MODEL` and `CFG_COMMAND_FINDER`, the `ems` module `CFG_TEXT_EMBEDDER`, `CFG_PAGE_STREAMER` and `CFG_PAGE_CONTROL`, and the Devices module `CFG_FILE_STREAMER`. To use another one, set it on the Settings page.
 - **Some variables are fixed by the installation's `compose.yaml`**, which wins over `.env`: `CFG_HTTP_PORT` and `CFG_SSH_PORT`, the ports EiN listens on inside its container, which are not settings, and the `ems` module's settings `CFG_EMS_URL` and `CFG_EMS_KEY`. A line for them in `.env` changes nothing. The published ports are `EIN_HTTP_PORT` and `EIN_SSH_PORT` instead, and the media service's key is `EMS_KEY`, which goes to both sides. The Assistant's `CFG_LLM_URL` is read from `.env` and defaults to the language model the installer adds, whose key, `LLM_KEY`, the installer gives that model and EiN alike, as `CFG_LLM_KEY` unless `.env` names a hosted model.
 - **An empty line sets nothing.** `CFG_LANGUAGE_MODEL=` in `.env` is the same as leaving the line out.
 

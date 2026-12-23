@@ -172,10 +172,9 @@ computer with <code>ssh-keygen</code> and accept the defaults.</p>
 <ol>
 <li><p>Give EiN the public half of your key, once:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># on your own computer</span>
-ssh-copy-id -s -p 2222 helen@ein.local</code></pre></div>
-<p>It asks for your EiN password this one time. The <code>-s</code> matters: it makes <code>ssh-copy-id</code> copy the
-key over SFTP. Without it, <code>ssh-copy-id</code> sends a script of Unix shell commands, which EiN&#39;s shell
-does not run. Where the administrator has turned passwords over SSH off, <code>ssh-copy-id</code> cannot
+ssh-copy-id -p 2222 helen@ein.local</code></pre></div>
+<p>It asks for your EiN password this one time. With <code>-s</code> it copies the key over SFTP instead of
+running a script in EiN&#39;s shell, which comes to the same. Where the administrator has turned passwords over SSH off, <code>ssh-copy-id</code> cannot
 sign in: add the key from EiN&#39;s terminal instead, as below.</p>
 </li>
 <li><p>Log in as before. <code>ssh</code> and <code>sftp</code> now use the key and do not ask for the password.</p>
@@ -189,7 +188,7 @@ skipped entirely.</p>
 <p>EiN trusts the file only while nobody but you can change it, since anyone who could write to it could
 sign in as you. Your home, <code>~/.ssh</code> and <code>authorized_keys</code> must each be owned by you (or the
 administrator), writable by neither group nor others nor by anyone else through an access list, and
-none of them may be a link. <code>ssh-copy-id -s</code> sets the modes for you.</p>
+none of them may be a link. <code>ssh-copy-id</code> sets the modes for you.</p>
 <h3 id="add-a-key-without-ssh-copy-id">Add a key without ssh-copy-id<a class="anchor" href="#add-a-key-without-ssh-copy-id" aria-label="Link to this section"></a></h3>
 <p>Where <code>ssh-copy-id</code> is missing, as on Windows, or passwords over SSH are off, add the key from EiN&#39;s
 terminal in the Web UI. Copy the contents of
@@ -360,9 +359,9 @@ agent.</p>
 <td>Connect again. A script that opens many connections at once can share one with OpenSSH&#39;s <code>ControlMaster</code>, or open them in turn.</td>
 </tr>
 <tr>
-<td><code>ssh-copy-id</code> fails without <code>-s</code></td>
-<td>Without <code>-s</code> it runs Unix shell commands on EiN&#39;s side.</td>
-<td>Run it with <code>-s</code>.</td>
+<td><code>ssh-copy-id</code> says <code>exec: sh: not found</code></td>
+<td>That EiN is older than its <code>sh</code> command.</td>
+<td>Update EiN, or run <code>ssh-copy-id</code> with <code>-s</code>.</td>
 </tr>
 <tr>
 <td><code>scp</code> fails right away</td>

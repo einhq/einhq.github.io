@@ -13,9 +13,9 @@ program.
 | ------------ | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | The address  | `https://ein.wrenfield.example/dav/` | The address you open EiN at, with `/dav/` after it. Most apps take only one that begins with `https://`; see [Ports, HTTPS and remote access](../admin/network.md#put-ein-behind-https). |
 | Your account | `helen`                              | Your EiN username. Your e-mail address works too, where your account has one.                                                                                                            |
-| Your secret  | your password                        | The password you sign in to the Web UI with.                                                                                                                                             |
+| Your secret  | an app password                      | Make one for the program on your profile's **Security** tab, under [Phones and apps](profile.md#phones-and-apps). The password you sign in to the Web UI with works too.                 |
 
-The program sends your password with every request it makes. Over an `https://` address that is
+The program sends the password with every request it makes. Over an `https://` address that is
 encrypted on its way; over a plain `http://` one, on your home network, anyone on that network who
 listens can read it, as with the Web UI's sign-in there.
 
@@ -67,8 +67,12 @@ document you were saving again, that file stays as it was until the new one has 
 
 ## Signing in
 
-A program signs in with your username and password on each request, so there is nothing to sign
-out of. EiN remembers a password that was right for up to an hour, so a program sending thousands
+A program signs in with your username and a password on each request, so there is nothing to sign
+out of. Give each program an [app password](profile.md#phones-and-apps) of its own: it opens your files
+and nothing else, it goes on working when you change your own password, and removing it stops that one
+program at its next request.
+
+Your own password works as well. EiN remembers a password that was right for up to an hour, so a program sending thousands
 of files is not slowed down by checking it each time, but it notices at once when the password is
 changed or the account disabled: the next request is refused.
 
@@ -90,6 +94,7 @@ WebDAV are recorded in the access log with the way in `dav`.
 ## Related pages
 
 - [EiN on a phone](phone.md): backing up a phone's photos with an app.
+- [Phones and apps](profile.md#phones-and-apps): the passwords you make for programs, and taking them back.
 - [SSH and SFTP](../shell/ssh-sftp.md): the shell and file transfers over SSH, with what WebDAV leaves out.
 - [Getting your photos in](../archive/importing.md): every way files get into EiN.
 - [Ports, HTTPS and remote access](../admin/network.md): HTTPS and reaching EiN from outside the home, for administrators.

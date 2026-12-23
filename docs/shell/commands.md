@@ -267,19 +267,20 @@ Connecting to EiN from your own computer is described in [SSH and SFTP](ssh-sftp
 
 These work on text files, logs and the output of other commands, as their GNU namesakes do. Run `<command> --help` for the options each has.
 
-| Task                                 | Command                                                           | Reference                                                                                                                                              |
-| ------------------------------------ | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Pick fields from JSON                | `JSON_OUTPUT=1 ls -l /archive/albums \| jq -r '.[].name'`         | [jq](../reference/commands-core.md#jq)                                                                                                                 |
-| Find lines matching a pattern        | `grep -i -c christmas ~/notes.md`                                 | [grep](../reference/commands-core.md#grep)                                                                                                             |
-| Replace text in a stream             | `sed 's/Wrenfeld/Wrenfield/g' ~/notes.md`                         | [sed](../reference/commands-core.md#sed)                                                                                                               |
-| Work with columns                    | `awk -F'\t' '{ print $1 }'`, `cut -f1`                            | [awk](../reference/commands-core.md#awk), [cut](../reference/commands-core.md#cut)                                                                     |
-| Sort, count and remove repeats       | `sort`, `uniq -c`, `wc -l`                                        | [sort](../reference/commands-core.md#sort), [uniq](../reference/commands-core.md#uniq), [wc](../reference/commands-core.md#wc)                         |
-| Run a command for each line of input | `ls /archive/people \| xargs -I {} info /archive/people/{}`       | [xargs](../reference/commands-core.md#xargs)                                                                                                           |
-| Change or delete characters          | `tr 'a-z' 'A-Z'`                                                  | [tr](../reference/commands-core.md#tr)                                                                                                                 |
-| Encode or decode base64              | `echo <base64> \| base64 -d > notes.txt`, `base64 -w 0 photo.jpg` | [base64](../reference/commands-core.md#base64)                                                                                                         |
-| Dates, numbers, waiting              | `date -I`, `seq 1 10`, `sleep 5`                                  | [date](../reference/commands-core.md#date), [seq](../reference/commands-core.md#seq), [sleep](../reference/commands-core.md#sleep)                     |
-| Parts of a path                      | `basename <path>`, `dirname <path>`, `abspath <path>`             | [basename](../reference/commands-core.md#basename), [dirname](../reference/commands-core.md#dirname), [abspath](../reference/commands-core.md#abspath) |
-| The environment of your shell        | `env`, `docs env`                                                 | [env](../reference/commands-core.md#env), [docs-env](../reference/commands-core.md#docs-env)                                                           |
+| Task                                 | Command                                                                                     | Reference                                                                                                                                              |
+| ------------------------------------ | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Pick fields from JSON                | `JSON_OUTPUT=1 ls -l /archive/albums \| jq -r '.[].name'`                                   | [jq](../reference/commands-core.md#jq)                                                                                                                 |
+| Find lines matching a pattern        | `grep -i -c christmas ~/notes.md`                                                           | [grep](../reference/commands-core.md#grep)                                                                                                             |
+| Replace text in a stream             | `sed 's/Wrenfeld/Wrenfield/g' ~/notes.md`                                                   | [sed](../reference/commands-core.md#sed)                                                                                                               |
+| Change text in a file                | `sed -i 's/Wrenfeld/Wrenfield/g' ~/notes.md`; `-i.bak` keeps the original as `notes.md.bak` | [sed](../reference/commands-core.md#sed)                                                                                                               |
+| Work with columns                    | `awk -F'\t' '{ print $1 }'`, `cut -f1`                                                      | [awk](../reference/commands-core.md#awk), [cut](../reference/commands-core.md#cut)                                                                     |
+| Sort, count and remove repeats       | `sort`, `uniq -c`, `wc -l`                                                                  | [sort](../reference/commands-core.md#sort), [uniq](../reference/commands-core.md#uniq), [wc](../reference/commands-core.md#wc)                         |
+| Run a command for each line of input | `ls /archive/people \| xargs -I {} info /archive/people/{}`                                 | [xargs](../reference/commands-core.md#xargs)                                                                                                           |
+| Change or delete characters          | `tr 'a-z' 'A-Z'`                                                                            | [tr](../reference/commands-core.md#tr)                                                                                                                 |
+| Encode or decode base64              | `echo <base64> \| base64 -d > notes.txt`, `base64 -w 0 photo.jpg`                           | [base64](../reference/commands-core.md#base64)                                                                                                         |
+| Dates, numbers, waiting              | `date -I`, `seq 1 10`, `sleep 5`                                                            | [date](../reference/commands-core.md#date), [seq](../reference/commands-core.md#seq), [sleep](../reference/commands-core.md#sleep)                     |
+| Parts of a path                      | `basename <path>`, `dirname <path>`, `abspath <path>`                                       | [basename](../reference/commands-core.md#basename), [dirname](../reference/commands-core.md#dirname), [abspath](../reference/commands-core.md#abspath) |
+| The environment of your shell        | `env`, `docs env`                                                                           | [env](../reference/commands-core.md#env), [docs-env](../reference/commands-core.md#docs-env)                                                           |
 
 ## Unix commands EiN does not have
 
@@ -298,7 +299,7 @@ EiN's commands are its own, so some familiar names are missing. Use these instea
 | `getfacl`, `setfacl`           | `acl`                                                                                                 |
 | `rsync`, `wget`, `diff`, `tee` | none in EiN; `scp` copies over SSH, and administrators download with `curl`                           |
 
-There is also no `sh` or `bash` command: a script is run by its path, or with `source`. [The shell language](bash.md) explains scripts.
+`sh` and `bash` run a script, from `-c`, a file or stdin, but do not open a shell to type in. [The shell language](bash.md) explains scripts.
 
 ## When a command is refused or missing
 

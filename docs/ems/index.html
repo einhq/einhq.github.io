@@ -202,7 +202,7 @@ retries, and runs once the media service answers again.</p>
 also downloads and carries models and tools made by others, each under its own licence. None of
 their own licences forbids commercial use, and two state no licence for their weights
 (<a href="#using-ein-commercially">Using EiN commercially</a>). This is what the image carries, all of it used
-by the Archive; LaMa, the scratch detector, SCUNet, Restormer and DDColor run when someone restores a photo
+by the Archive; LaMa, the scratch detector, SCUNet, Restormer, DDColor and Real-ESRGAN run when someone restores a photo
 (<a href="../archive/viewer.html#restore-a-faded-or-damaged-photo">Restore a faded or damaged photo</a>), and
 the scratch detector also when a scan arrives, to tell how dusty and scratched it is
 (<a href="../archive/viewer.html#find-the-scans-worth-restoring">Find the scans worth restoring</a>):</p>
@@ -342,6 +342,12 @@ the scratch detector also when a scan arrives, to tell how dusty and scratched i
 <td>Trained on ImageNet&#39;s pictures</td>
 </tr>
 <tr>
+<td>Larger copies of small photos</td>
+<td><a href="https://github.com/xinntao/Real-ESRGAN">Real-ESRGAN</a>, its weights <code>RealESRNet_x4plus</code> from its <a href="https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.1.1">v0.1.1 release</a></td>
+<td><a href="https://opensource.org/license/bsd-3-clause">BSD-3-Clause</a> / <a href="https://opensource.org/license/bsd-3-clause">BSD-3-Clause</a></td>
+<td>Trained on DIV2K, Flickr2K and OutdoorSceneTraining</td>
+</tr>
+<tr>
 <td>Shot boundaries: chapters in a video</td>
 <td><a href="https://github.com/soCzech/TransNetV2">TransNetV2</a>, its weights <a href="https://huggingface.co/Sn4kehead/TransNetV2">converted to PyTorch</a></td>
 <td><a href="https://opensource.org/license/mit">MIT</a> / <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a></td>
@@ -446,8 +452,11 @@ photographs whose licence is stated nowhere; those for a shaken camera on GoPro,
 <p>DDColor, which colours a black-and-white photo when someone asks for it, and its weights are under
 Apache-2.0. The weights were trained on ImageNet, a collection of other people&#39;s pictures that its
 keepers hand out for non-commercial research and education.</p>
+<p>Real-ESRGAN, which enlarges a small photo when someone asks for it, and its weights are under the BSD
+3-Clause licence. Its authors trained it on DIV2K, Flickr2K and OutdoorSceneTraining, collections of
+other people&#39;s pictures; DIV2K&#39;s keepers hand theirs out for academic research only.</p>
 <p>The licences in the table set conditions on passing a model or tool on: CC BY 4.0 a credit to its
-maker and a link to the licence, Apache-2.0 a copy of the licence and MIT its
+maker and a link to the licence, Apache-2.0 a copy of the licence, MIT and BSD their
 copyright notice, which this page and the image&#39;s notice give; GPL and LGPL conditions on passing the software and its
 source on. Check each licence for what it asks of your installation.</p>
 <h2 id="add-the-media-service">Add the media service<a class="anchor" href="#add-the-media-service" aria-label="Link to this section"></a></h2>
@@ -542,11 +551,12 @@ is there. Run <code>./setup.sh</code> after changing either. The caller names th
 (<a href="#how-the-media-service-reaches-your-files">How the media service reaches your files</a>).</p>
 <h3 id="how-the-media-service-reaches-your-files">How the media service reaches your files<a class="anchor" href="#how-the-media-service-reaches-your-files" aria-label="Link to this section"></a></h3>
 <p>The media service mounts none of EiN&#39;s folders. It reaches the files of each request through EiN&#39;s
-<code>ems-files</code> service, on the port <code>CFG_EMS_FILES_PORT</code> (2224), at the address
-<code>CFG_EMS_FILES_ADDRESS</code> names: EiN&#39;s name on the compose network, or, when EiN has a network of its
-own under rootless podman, the machine&#39;s own address, where <code>setup.sh</code> publishes the port. Every
-request EiN sends names it, and the media service mounts it with sshfs, reads the request&#39;s files
-through the mount, and writes what it made back through it before it answers:</p>
+<code>ems-files</code> service, on the port <code>CFG_EMS_FILES_PORT</code> (2224), at the address <code>CFG_EMS_FILES_ADDRESS</code>
+names: EiN&#39;s name on the compose network, or, when EiN has a network of its own under rootless
+podman, the machine&#39;s own address, where <code>setup.sh</code> publishes the port. There <code>setup.sh</code> also writes
+<code>CFG_EMS_PAGE_ADDRESS</code>, where the media service opens EiN&#39;s pages to <a href="../dashboard/screens.html">stream one to a screen</a>: the same host at <code>EIN_HTTP_PORT</code>, unless <code>.env</code> names one. Every
+request EiN sends names the files&#39; address, and the media service mounts it with sshfs, reads the
+request&#39;s files through the mount, and writes what it made back through it before it answers:</p>
 <ul>
 <li>Each request has a folder of its own there, and each file in it a name of its own: a number and
 the file&#39;s name in EiN, such as <code>0-IMG_0001.JPG</code>. The media service never sees where a file is in
@@ -828,7 +838,9 @@ and <a href="gpu.html#be-told-when-the-card-goes-missing">being told when the ca
 </ol>
 <p>Any change restarts the media service, and EiN with it. Requests in flight fail and are retried; see
 <a href="#when-the-media-service-restarts">When the media service restarts</a>.</p>
-<p>These are the settings an administrator is most likely to need:</p>
+<p>These are the settings an administrator is most likely to need. Those that size the media service, its
+memory limit (<code>EMS_MEMORY</code>) and how much it runs at once (<code>EMS_LIMIT_MODELS</code> and the like), are on
+<a href="../admin/performance.html#how-processing-is-paced">Performance and sizing</a>.</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -838,11 +850,6 @@ and <a href="gpu.html#be-told-when-the-card-goes-missing">being told when the ca
 </tr>
 </thead>
 <tbody><tr>
-<td><code>EMS_MEMORY</code></td>
-<td><code>16g</code></td>
-<td>The most memory the container may use. Compose reads it, not the media service.</td>
-</tr>
-<tr>
 <td><code>EMS_WHISPER_LANGUAGES</code></td>
 <td>empty</td>
 <td>The languages spoken in your recordings, as codes separated by commas, the most common first. Detection is biased towards them; empty lets detection alone decide.</td>
@@ -883,31 +890,6 @@ and <a href="gpu.html#be-told-when-the-card-goes-missing">being told when the ca
 <td>The batch worker&#39;s memory ceiling, such as <code>10g</code>. At the ceiling the worker finishes its requests and starts again; <code>0</code> turns the ceiling off.</td>
 </tr>
 <tr>
-<td><code>EMS_LIMIT_MODELS</code></td>
-<td><code>8</code></td>
-<td>Model requests admitted at once.</td>
-</tr>
-<tr>
-<td><code>EMS_LIMIT_TOOLS</code></td>
-<td><code>4</code></td>
-<td>Tool requests at once: metadata, thumbnails, fingerprints, document text. Each tool uses one core, so this is a number of cores.</td>
-</tr>
-<tr>
-<td><code>EMS_LIMIT_ENCODES</code></td>
-<td><code>2</code></td>
-<td>Transcodes and other whole-file decodes at once.</td>
-</tr>
-<tr>
-<td><code>EMS_QUEUE_DEPTH</code></td>
-<td><code>64</code></td>
-<td>Requests of one system that may wait before a new one of its own is answered <code>busy</code>.</td>
-</tr>
-<tr>
-<td><code>EMS_WATCHES</code></td>
-<td><code>4</code></td>
-<td>Cameras watched for faces at once: each holds a decode of its stream, and asks for faces a few times a second while it moves.</td>
-</tr>
-<tr>
 <td><code>EMS_STREAMS</code></td>
 <td><code>2</code></td>
 <td>Videos streamed as H.264 at once: each holds an encoder for as long as someone watches, and a card has few encoder sessions, shared with the transcodes.</td>
@@ -926,11 +908,6 @@ and <a href="gpu.html#be-told-when-the-card-goes-missing">being told when the ca
 <td><code>EMS_AFFINITY_WAIT</code></td>
 <td><code>300</code></td>
 <td>Seconds a model request may wait while requests for a model already working go before it.</td>
-</tr>
-<tr>
-<td><code>EMS_INTERACTIVE_RESERVE</code></td>
-<td><code>1</code></td>
-<td>Slots more for a request a person is waiting on, so a person never waits behind indexing.</td>
 </tr>
 <tr>
 <td><code>EMS_VIDEO_ENCODER</code></td>
@@ -1065,7 +1042,7 @@ whole procedure.</p>
 <p><strong>It answers, but the badge says model worker down.</strong> The model process stopped; the media service
 starts it again by itself. If it keeps stopping, the count after <code>×</code> beside <strong>batch worker</strong> climbs:
 <code>podman compose logs ems</code> says why. When it ran out of memory, give the container more with
-<code>EMS_MEMORY</code> in <code>.env</code>.</p>
+<code>EMS_MEMORY</code> in <code>.env</code> (<a href="../admin/performance.html#set-the-memory-limits">Set the memory limits</a>).</p>
 <p><strong>Work waits for the media service although it answers and runs nothing.</strong> <code>health</code> says <code>… waiting for EMS, which could not run it yet</code> again and again, while the <strong>Media service</strong> tab shows no
 request executing. What the media service answered the last step that could not run ends the
 kind&#39;s line in <code>health</code>, after <code>it said:</code> or <code>the last could not run … ago:</code>, and on the Status page

@@ -170,7 +170,7 @@
 <tr>
 <td><code>TZ</code></td>
 <td><code>the host&#39;s zone</code></td>
-<td>Time zone for log lines, &quot;today&quot;, and which year a date late on New Year&#39;s Eve belongs to.</td>
+<td>Time zone for log lines, &quot;today&quot;, which year a date late on New Year&#39;s Eve belongs to, and a time that names no zone, such as a camera clock&#39;s.</td>
 </tr>
 <tr>
 <td><code>LOG_LEVEL</code></td>
@@ -589,16 +589,6 @@
 <td><code>CFG_PASSWORD_HASH_LOGN</code></td>
 <td><code>16</code></td>
 <td>The scrypt work factor for new password hashes, as a power of two. Lowered by the test tier, where the passwords protect nothing; leave it unset anywhere else.</td>
-</tr>
-<tr>
-<td><code>NOMINATIM_SEARCH_URL</code></td>
-<td><code>https://nominatim.openstreetmap.org/search</code></td>
-<td>Where geocoding asks Nominatim for an address, as geocode-location and location-region do. Point it at your own server to avoid the public one&#39;s rate limit. From the archive module.</td>
-</tr>
-<tr>
-<td><code>NOMINATIM_REVERSE_URL</code></td>
-<td><code>https://nominatim.openstreetmap.org/reverse</code></td>
-<td>Where Nominatim is asked for the address at a point: a picture&#39;s street address (geocode-position), and the town around a stay that has no harbour, island or bay nearby (track-places). From the archive module.</td>
 </tr>
 <tr>
 <td><code>OVERPASS_URL</code></td>

@@ -116,8 +116,13 @@ control is on in scripts as well, so `fg` works there (`set -m`). `shopt -u glob
 write `du -sh`. A value that starts with a minus goes after an equals sign, `--lng=-3.7`; on its
 own `-3.7` would be read as another option.
 
-**There is no `sh` or `bash` command.** Run a script by its path, or read it into the shell you are
-in with `source`. See [Write a script](#write-a-script).
+**`sh` and `bash` run scripts, not a shell to type in.** `sh -c 'echo hi'`, `bash script.sh` and
+`bash -s < script` run a script in a shell of its own; `bash` alone at the prompt is refused, since the
+terminal is a shell already. See [Write a script](#write-a-script).
+
+**`umask` only takes away.** A new node gets its permissions from the folder it is made in. A
+`umask` you set, such as `umask 077`, removes its bits from what the shell makes from then on; the
+`022` every shell starts with removes nothing, so a group's shared folder stays the group's to write.
 
 **<kbd>Ctrl</kbd>+<kbd>Z</kbd> does not pause a command.** Start a long one with `&` instead; see
 [Run a long job in the background](#run-a-long-job-in-the-background).
@@ -267,7 +272,9 @@ a bash script.
 A script run like this is a process of its own: its `cd`, variables and functions end with it, and
 `exit` ends the script, not your shell. `$1`, `$2`, `$@` and `$#` are its arguments, and `$0` is its
 path. `source ~/bin/album-sizes` (or `. ~/bin/album-sizes`) runs the same lines in the shell you are
-in instead, so what they change stays; a sourced file needs no execute permission.
+in instead, so what they change stays; a sourced file needs no execute permission. `bash
+~/bin/album-sizes` needs none either, and runs it apart from your shell: the script sees your
+variables, but not your functions, aliases or options. `sh` does the same in bash's POSIX mode.
 
 Pick a name that is not already a command: a name such as `ls` or `cp` always runs EiN's own
 command, whatever is on your `PATH`. `type album-sizes` shows what a name runs.

@@ -258,7 +258,7 @@ podman compose up -d   <span class="hljs-comment"># or: docker compose up -d</sp
 </tr>
 <tr>
 <td>Passes every method and header as the client sent it</td>
-<td><a href="../guide/webdav.html">WebDAV</a> at <code>/dav/</code> uses methods besides GET and POST, such as PROPFIND, PUT, MKCOL and MOVE, and the headers <code>Authorization</code>, <code>Depth</code>, <code>Destination</code> and <code>Overwrite</code>. <a href="../reference/routes.html#uploads-in-pieces">Uploads in pieces</a> at <code>/upload/</code> use <code>PATCH</code> and <code>HEAD</code> and the <code>Upload-…</code> and <code>Tus-…</code> headers. A proxy passes them unless it is told not to.</td>
+<td><a href="../guide/webdav.html">WebDAV</a> at <code>/dav/</code> uses methods besides GET and POST, such as PROPFIND, PUT, MKCOL and MOVE, and the headers <code>Authorization</code>, <code>Depth</code>, <code>Destination</code> and <code>Overwrite</code>. <a href="../reference/routes.html#uploads-in-pieces">Uploads in pieces</a> at <code>/upload/</code> use <code>PATCH</code> and <code>HEAD</code> and the <code>Upload-…</code> and <code>Tus-…</code> headers. <a href="../guide/phone.html#with-the-nextcloud-app">Nextcloud&#39;s apps</a> use the same methods under <code>/remote.php/</code>, and also <code>/status.php</code>, <code>/ocs/</code> and <code>/index.php/</code>. A proxy passes them unless it is told not to.</td>
 </tr>
 <tr>
 <td>Has no limit on the size of a request</td>

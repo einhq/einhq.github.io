@@ -25,6 +25,7 @@ The Archive runs these services for its processing:
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | `archive-bridge` | Turns changes into the events the Archive's pipelines wait for                                                                       |
 | `media-heal`     | Starts a pass of the `media-heal` pipeline when one is due (see [Close gaps the pipelines missed](#close-gaps-the-pipelines-missed)) |
+| `geocoder`       | Looks up the street addresses of pictures and the names of the places tracks stayed at (see [The workers](#the-workers))             |
 
 The steps themselves are run by the [Media](../media/index.md) module's workers, which take the
 kinds of work the Archive names for them: `media-worker` the rest, such as dating and placing
@@ -40,32 +41,37 @@ show **waiting for EMS** on the **Status**.
 
 ## The Archive's pipelines
 
-| Pipeline                 | What it does                                                                                                        | Kind of work                |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------- | --------------------------- |
-| `media-interpret`        | When a photo, video or recording was taken and where, from its metadata, a sidecar and its name                     | `interpret`                 |
-| `media-faces`            | Finds the faces in a photo and crops each one                                                                       | `faces`, `face-crops`       |
-| `media-video-faces`      | Finds the faces in a video and when each is on screen, and crops each one                                           | `faces`, `face-crops`       |
-| `media-face-assign`      | Matches a found face to a person                                                                                    | `face-assign`               |
-| `media-voiceprint`       | Who speaks when in a recording, with a voiceprint per voice                                                         | `diarize`                   |
-| `media-voiceprint-stale` | Finds a recording's voices again when the media service runs other voice models, keeping the names given            | `diarize`                   |
-| `media-speaker-assign`   | Decides which person each voice is                                                                                  | `speaker-assign`            |
-| `media-speaker-faces`    | Ties a video's voices to the faces seen speaking them, once its faces are found                                     | `diarize`, `speaker-assign` |
-| `media-camera`           | Links a file to the camera or phone that took it                                                                    | run by the engine           |
-| `media-camera-cover`     | Offers a video's poster frame to the camera that took it, once its renditions are made                              | run by the engine           |
-| `media-geocode`          | Looks up the address of a file's GPS position                                                                       | run by the engine           |
-| `media-weather`          | Looks up the weather a photo was taken in, at its GPS position and its date                                         | run by the engine           |
-| `media-album`            | An album's stacks, time span, missing cover and profile, when its members change                                    | run by the engine           |
-| `media-duplicates`       | Decides the duplicate findings of a staged file again, or once its fingerprints are in                              | `dedupe`                    |
-| `location-link-point`    | Links a photo to the location that contains its GPS point                                                           | run by the engine           |
-| `location-upkeep`        | Redraws a location and relinks the photos inside it when it or its photos change                                    | run by the engine           |
-| `document-index`         | Extracts the text of a document and makes it searchable                                                             | run by the engine           |
-| `staging-unzip`          | Expands a zip that lands in a staging category, then removes the zip                                                | `unzip`                     |
-| `staging-sidecars`       | Pairs Takeout and XMP sidecars with their files                                                                     | `sidecars`                  |
-| `staging-organize`       | Plans a staging category's suggested groups again                                                                   | `organize`                  |
-| `track-stage`            | Gives a GPX file dropped in staging to the device it was recorded on                                                | run by the engine           |
-| `track-trips`            | Finds a track's trips again after points arrive, names the places it stayed, and looks up their weather             | run by the engine           |
-| `gedcom-stage`           | Moves a GEDCOM file dropped in staging to `genealogy/`, to be looked over and imported                              | run by the engine           |
-| `media-heal`             | Goes through the albums or a staging area and announces the files missing work the other pipelines should have done | run by the engine           |
+The Media module's own, which read a file and make its renditions, vectors, fingerprints, text and
+transcripts, are listed on [its page](../media/index.md#its-pipelines).
+
+| Pipeline                 | Starts on                                                            | What it does                                                                                                        | Kind of work                          |
+| ------------------------ | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| `media-interpret`        | `media.metadata.extracted`                                           | When a photo, video or recording was taken and where, from its metadata, a sidecar and its name                     | `interpret`                           |
+| `media-raw`              | `media.file.discovered`, for a camera RAW                            | Files a camera RAW as a version of the JPEG of the same shot                                                        | run by the engine                     |
+| `media-faces`            | `media.metadata.interpreted`, for a picture                          | Finds the faces in a photo and crops each one                                                                       | `faces`, `face-crops`                 |
+| `media-video-faces`      | `media.metadata.interpreted`, for a video                            | Finds the faces in a video and when each is on screen, and crops each one                                           | `faces`, `face-crops`                 |
+| `media-faces-stale`      | `media.faces.stale`                                                  | Finds the faces again when other face models found them, keeping who each one is                                    | `faces`, `face-crops`                 |
+| `media-face-assign`      | `media.face.detected`                                                | Matches a found face to a person                                                                                    | `face-assign`                         |
+| `media-voiceprint`       | `media.transcript.generated`, `media.speakers.missing`               | Who speaks when in a recording, with a voiceprint per voice                                                         | `diarize`                             |
+| `media-voiceprint-stale` | `media.speakers.stale`                                               | Finds a recording's voices again when the media service runs other voice models, keeping the names given            | `diarize`                             |
+| `media-speaker-assign`   | `media.speakers.detected`, `media.speakers.face-changed`             | Decides which person each voice is                                                                                  | `speaker-assign`                      |
+| `media-speaker-faces`    | `media.faces.completed`, for a video with voices                     | Ties a video's voices to the faces seen speaking them, once its faces are found                                     | `diarize`, `speaker-assign`           |
+| `media-camera`           | `media.metadata.interpreted`, with a camera in it                    | Links a file to the camera or phone that took it                                                                    | run by the engine                     |
+| `media-camera-cover`     | `media.renditions.made`, for a video                                 | Offers a video's poster frame to the camera that took it, once its renditions are made                              | run by the engine                     |
+| `media-damage`           | `media.metadata.interpreted`, for a scan, and `media.damage.missing` | How faded, dusty, scratched, blurred and shaken a scan is                                                           | `damage`                              |
+| `media-geocode`          | `media.position.available`                                           | Looks up the address of a file's GPS position                                                                       | `geocode`                             |
+| `media-weather`          | `location.point.changed`, `media.weather.owed`                       | Looks up the weather a photo was taken in, at its GPS position and its date                                         | run by the engine                     |
+| `media-album`            | `media.album.members-changed`                                        | An album's stacks, time span, missing cover and profile, when its members change                                    | run by the engine                     |
+| `media-duplicates`       | `media.duplicates.stale`                                             | Decides the duplicate findings of a staged file again, or once its fingerprints are in                              | `dedupe`                              |
+| `location-link-point`    | `location.point.changed`                                             | Links a photo to the location that contains its GPS point                                                           | run by the engine                     |
+| `location-upkeep`        | `location.changed`                                                   | Redraws a location and relinks the photos inside it when it or its photos change                                    | run by the engine                     |
+| `staging-unzip`          | a file `updated` in a staging category                               | Expands a zip that lands in a staging category, then removes the zip                                                | `unzip`                               |
+| `staging-sidecars`       | `staging.sidecars.arrived`                                           | Pairs Takeout and XMP sidecars with their files                                                                     | `sidecars`                            |
+| `staging-organize`       | `staging.category.changed`                                           | Plans a staging category's suggested groups again                                                                   | `organize`                            |
+| `track-stage`            | a file `updated` in staging                                          | Gives a GPX file dropped in staging to the device it was recorded on                                                | run by the engine                     |
+| `track-trips`            | `track.changed`                                                      | Finds a track's trips again after points arrive, names the places it stayed, and looks up their weather             | `track-places`, and run by the engine |
+| `gedcom-stage`           | a file `updated` in staging, a `.ged`                                | Moves a GEDCOM file dropped in staging to `genealogy/`, to be looked over and imported                              | run by the engine                     |
+| `media-heal`             | `media.heal.due`                                                     | Goes through the albums or a staging area and announces the files missing work the other pipelines should have done | run by the engine                     |
 
 ## Which processing a folder gets
 
@@ -109,6 +115,11 @@ and `damage`, beside the Media module's `shots`, `embed-picture`, `ocr`, `embed-
 and `restore`,
 and `models-second` the same kinds in the reverse order. How much of it runs at once is set there,
 in [How much runs at once](../media/index.md#how-much-runs-at-once).
+
+The Archive's own `geocoder` takes `geocode` and `track-places`, four at a time. They wait for an answer
+from the internet rather than work on this machine, and OpenStreetMap's public address service is asked
+at its own slow pace ([Where the maps and addresses come from](places.md#where-the-maps-and-addresses-come-from)),
+so they hold up none of the other work.
 
 ## Run work again on purpose
 

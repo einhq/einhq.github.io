@@ -57,7 +57,7 @@ administrators.
 2. Go to the node, by its folders or by typing its path in the address bar.
 3. Choose **Properties** in the node's context menu, or press <kbd>Alt</kbd>+<kbd>Enter</kbd>.
 
-![The Nodes page open on /archive/people/peggy-wrenfield: her cameras, children, events, homes and partners folders, each with its mode, owner and group, and her picture in the pane beside](../../assets/shots/nodes.webp "A person is a node like any other, with folders of her own beneath her.")
+![The Nodes page open on /archive/people/Peggy_Wrenfield: her cameras, children, events, homes and partners folders, each with its mode, owner and group, and her picture in the pane beside](../../assets/shots/nodes.webp "A person is a node like any other, with folders of her own beneath her.")
 
 The properties dialog has three tabs:
 

@@ -270,7 +270,7 @@ The same check fails, with the error, when the card's CUDA context is lost while
 
 ## Run without a card
 
-Without a card, or with `EIN_GPU=0`, the media service and the language model run on the processor. Nothing else changes: every output is made, the same models are used, and transcripts are made on the processor at about twice the length of the recording. The media service then needs the processor and memory the installer asks for with `--ems`: 4 cores, 6 or more recommended, and 16 GB of memory, 32 GB recommended ([Install EiN](../start/install.md#what-you-need)).
+Without a card, or with `EIN_GPU=0`, the media service and the language model run on the processor. Nothing else changes: every output is made, the same models are used, and transcripts are made on the processor at about twice the length of the recording. [Performance and sizing](../admin/performance.md#choose-a-machine) says how big a machine that takes.
 
 ## When something goes differently
 

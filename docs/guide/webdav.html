@@ -123,12 +123,12 @@ program.</p>
 </tr>
 <tr>
 <td>Your secret</td>
-<td>your password</td>
-<td>The password you sign in to the Web UI with.</td>
+<td>an app password</td>
+<td>Make one for the program on your profile&#39;s <strong>Security</strong> tab, under <a href="profile.html#phones-and-apps">Phones and apps</a>. The password you sign in to the Web UI with works too.</td>
 </tr>
 </tbody></table>
 </div>
-<p>The program sends your password with every request it makes. Over an <code>https://</code> address that is
+<p>The program sends the password with every request it makes. Over an <code>https://</code> address that is
 encrypted on its way; over a plain <code>http://</code> one, on your home network, anyone on that network who
 listens can read it, as with the Web UI&#39;s sign-in there.</p>
 <p>The examples below use Helen Okafor&#39;s account <code>helen</code> and the address <code>https://ein.wrenfield.example</code>.
@@ -197,8 +197,11 @@ up to your administrator, in <code>/etc/frozen-uploads</code>.</p>
 program sends it again from the start next time. When it was sent over a file already there, a
 document you were saving again, that file stays as it was until the new one has arrived whole.</p>
 <h2 id="signing-in">Signing in<a class="anchor" href="#signing-in" aria-label="Link to this section"></a></h2>
-<p>A program signs in with your username and password on each request, so there is nothing to sign
-out of. EiN remembers a password that was right for up to an hour, so a program sending thousands
+<p>A program signs in with your username and a password on each request, so there is nothing to sign
+out of. Give each program an <a href="profile.html#phones-and-apps">app password</a> of its own: it opens your files
+and nothing else, it goes on working when you change your own password, and removing it stops that one
+program at its next request.</p>
+<p>Your own password works as well. EiN remembers a password that was right for up to an hour, so a program sending thousands
 of files is not slowed down by checking it each time, but it notices at once when the password is
 changed or the account disabled: the next request is refused.</p>
 <p>Wrong passwords count as failed sign-ins, in the Web UI, over SSH and over WebDAV alike, and many of
@@ -248,6 +251,7 @@ WebDAV are recorded in the access log with the way in <code>dav</code>.</p>
 <h2 id="related-pages">Related pages<a class="anchor" href="#related-pages" aria-label="Link to this section"></a></h2>
 <ul>
 <li><a href="phone.html">EiN on a phone</a>: backing up a phone&#39;s photos with an app.</li>
+<li><a href="profile.html#phones-and-apps">Phones and apps</a>: the passwords you make for programs, and taking them back.</li>
 <li><a href="../shell/ssh-sftp.html">SSH and SFTP</a>: the shell and file transfers over SSH, with what WebDAV leaves out.</li>
 <li><a href="../archive/importing.html">Getting your photos in</a>: every way files get into EiN.</li>
 <li><a href="../admin/network.html">Ports, HTTPS and remote access</a>: HTTPS and reaching EiN from outside the home, for administrators.</li>

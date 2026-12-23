@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>The supervisor – EiN documentation</title>
-    <meta name="description" content="This page is for the person who runs EiN on their own machine. It covers the supervisor: the small container beside EiN that installs the media service, the language model and the Devices module's sidecar when you ask for them in EiN, and keeps every service up to date, so that after the install you need no shell on the machine for either.">
+    <meta name="description" content="This page is for the person who runs EiN on their own machine. It covers the supervisor: the small container beside EiN that installs the media service, the language model, the Devices module's sidecar and the address lookup server when you ask for them in EiN, and keeps every service up to date, so that after the install you need no shell on the machine for either.">
     <meta name="theme-color" content="#12151c">
     <meta name="color-scheme" content="dark">
     <link rel="canonical" href="https://einhq.eu/docs/admin/supervisor.html">
     <meta property="og:title" content="The supervisor – EiN documentation">
-    <meta property="og:description" content="This page is for the person who runs EiN on their own machine. It covers the supervisor: the small container beside EiN that installs the media service, the language model and the Devices module's sidecar when you ask for them in EiN, and keeps every service up to date, so that after the install you need no shell on the machine for either.">
+    <meta property="og:description" content="This page is for the person who runs EiN on their own machine. It covers the supervisor: the small container beside EiN that installs the media service, the language model, the Devices module's sidecar and the address lookup server when you ask for them in EiN, and keeps every service up to date, so that after the install you need no shell on the machine for either.">
     <meta property="og:image" content="https://einhq.eu/assets/og.jpg">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="EiN">
@@ -97,19 +97,20 @@
         </header>
         <article class="prose">
 <p>This page is for the person who runs EiN on their own machine. It covers the supervisor: the small
-container beside EiN that installs the media service, the language model and the Devices
-module&#39;s sidecar when you ask for them in EiN, and keeps every service up to date, so that after the
+container beside EiN that installs the media service, the language model, the Devices module&#39;s
+sidecar and the address lookup server when you ask for them in EiN, and keeps every service up to date, so that after the
 install you need no shell on the machine for either.</p>
 <h2 id="what-it-is">What it is<a class="anchor" href="#what-it-is" aria-label="Link to this section"></a></h2>
-<p>The services beside EiN — the media service, the language model, the sidecar, and EiN and its
+<p>The services beside EiN — the media service, the language model, the sidecar, the address lookup server, and EiN and its
 database themselves — are containers, which only the container engine can start, stop and update.
 The supervisor is the one container that may talk to the engine. EiN never can: the engine&#39;s socket
 is root on the machine under Docker, and the whole account under rootless podman, while EiN faces
 the network and runs the code of the modules you install. So EiN asks the supervisor, and the
 supervisor does only what it knows:</p>
 <ul>
-<li><strong>install</strong> the media service (<code>ems</code>), the language model (<code>llm</code>) or the sidecar (<code>devices</code>);</li>
-<li><strong>update</strong> any of <code>core</code>, <code>db</code>, <code>ems</code>, <code>llm</code>, <code>devices</code> and itself (<code>supervisor</code>);</li>
+<li><strong>install</strong> the media service (<code>ems</code>), the language model (<code>llm</code>), the sidecar (<code>devices</code>), or the
+address lookup server (<code>nominatim</code>) with the map of the region you name;</li>
+<li><strong>update</strong> any of <code>core</code>, <code>db</code>, <code>ems</code>, <code>llm</code>, <code>devices</code>, <code>nominatim</code> and itself (<code>supervisor</code>);</li>
 <li><strong>report</strong> each one&#39;s state, the image it runs and the version of what it offers EiN.</li>
 </ul>
 <p>It never takes an image name, a mount or a capability from EiN: what each service is and what it is
@@ -146,7 +147,8 @@ updates every one that has; a service that runs its newest release has no button
 the list says when the releases were last checked.</p>
 <p>A module&#39;s panel shows the services it talks to under <strong>Services beside EiN</strong> on its <strong>Overview</strong>,
 each with the versions it takes and whether it is installed, with <strong>Install</strong> beside one that is
-not. When an installed module talks to a service that is not installed, the tab&#39;s <strong>Overview</strong> lists
+not. The Archive&#39;s lists the address lookup server too, as <strong>Optional</strong>: the Archive works without
+it. When an installed module talks to a service that is not installed, the tab&#39;s <strong>Overview</strong> lists
 it, as <strong>The media service</strong>, with what needs it and <strong>Install</strong> beside it: install the Archive, and
 the media service it needs is one choice away. The overview also lists every service with a newer
 release beside the modules that have one, with <strong>Update all services</strong> (see
@@ -172,8 +174,19 @@ container, such as:</p>
 <td>the devices sidecar</td>
 <td>the machine&#39;s own network, which it listens on for devices, and the ports 1883 and 1984 for the devices&#39; MQTT broker and the cameras&#39; streams</td>
 </tr>
+<tr>
+<td>the address lookup server</td>
+<td>up to 4 GB of memory</td>
+</tr>
 </tbody></table>
 </div>
+<p>For the address lookup server it also asks for the <strong>Region</strong> whose map it is to hold, by its path on
+<a href="https://download.geofabrik.de">download.geofabrik.de</a>, such as <code>europe/sweden</code>, and says what importing
+it costs in time and memory. A region Geofabrik has no map of is refused, and so is one whose import, about twice
+the map&#39;s file, does not fit in the server&#39;s memory limit, 4 GB unless <code>NOMINATIM_MEMORY</code> in <code>~/ein/.env</code>
+raises it. While the server imports its map, its row says that it does not answer yet
+(<a href="../archive/places.html#look-addresses-up-on-a-server-of-your-own">Look addresses up on a server of your own</a>).
+Another region is chosen on the machine, with <code>~/ein/setup.sh --nominatim &lt;region&gt;</code>.</p>
 <p>While a job runs, a notice at the foot of the screen says what it does and its last line; when it
 ends, whether it did, and when it failed <strong>Details</strong> opens the overview, which shows its last lines. Installing a service makes every container
 again, as <code>setup.sh --ems</code> does, so EiN is away for a minute or two, and the page comes back with
@@ -183,8 +196,9 @@ it. An update of EiN does the same; an update of another service leaves EiN runn
 <p>Once an hour it reads which releases GitHub has of each service, and a service with a newer
 release than the one it runs has an update: the newest release its modules take for the media
 service and the sidecar, the newest of all for EiN and the database, and deploy&#39;s newest
-release for the supervisor. The language model has one when <code>compose.llm.yaml</code> names another image
-than it runs, as after an update of deploy. It updates them by itself in two ways:</p>
+release for the supervisor. The language model and the address lookup server have one when
+<code>compose.llm.yaml</code> or <code>compose.nominatim.yaml</code> names another image than they run, as after an update
+of deploy. It updates them by itself in two ways:</p>
 <ul>
 <li><strong>With their modules.</strong> When an installed module asks for a version of the media service or the
 sidecar that the one that runs is not, another line or a newer release of its line (<code>^0.6.3</code>
@@ -211,6 +225,7 @@ describes.</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal, as the administrator</span>
 supervisor status            <span class="hljs-comment"># each service, the newer release it has, and the job that runs or ran last</span>
 supervisor install ems       <span class="hljs-comment"># install the media service; llm and devices the same way</span>
+supervisor install nominatim europe/sweden   <span class="hljs-comment"># the address lookup server, with a region&#x27;s map</span>
 supervisor update            <span class="hljs-comment"># update every service that has a newer release now</span>
 supervisor update core db    <span class="hljs-comment"># update these</span></code></pre></div>
 <div class="code"><pre tabindex="0"><code>db          running, healthy · ghcr.io/einhq/db:0.1.0
@@ -218,6 +233,7 @@ core        running · ghcr.io/einhq/core:0.1.1 · update to 0.1.2
 ems         not installed · asked for by ems ^0.4.4
 devices     running · ghcr.io/einhq/devices:0.1.1 · asked for by devices ^0.1.0
 llm         not installed
+nominatim   not installed
 supervisor  running · ghcr.io/einhq/supervisor:0.1.2
 Every service with an update is updated each night at 04:00.
 Last: setup.sh --only core, asked by the supervisor: the nightly update at 2026-11-16T04:00:12+0100: done</code></pre></div>
@@ -242,6 +258,10 @@ Last: setup.sh --only core, asked by the supervisor: the nightly update at 2026-
 <tr>
 <td><strong>The supervisor does not answer</strong> on <strong>Services beside EiN</strong></td>
 <td>On the machine, <code>podman compose ps supervisor</code> and <code>podman compose logs supervisor</code> in <code>~/ein</code>. <code>~/ein/setup.sh --only supervisor</code> makes it again.</td>
+</tr>
+<tr>
+<td><code>https://download.geofabrik.de has no map of …</code></td>
+<td>The region is written as its page there names it, the continent first: <code>europe/sweden</code>, <code>north-america/us/california</code>.</td>
 </tr>
 <tr>
 <td><code>an install or update is running</code></td>

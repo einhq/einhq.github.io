@@ -2,7 +2,7 @@
 
 # Commands
 
-Every command an EiN with all its modules has: 520 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
+Every command an EiN with all its modules has: 528 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
 
 ## Reading an entry
 
@@ -21,7 +21,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Core
 
-[All 244 in full](commands-core.md).
+[All 248 in full](commands-core.md).
 
 | Command | What it does |
 | --- | --- |
@@ -33,11 +33,14 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [access-set](commands-core.md#access-set) | Set who has access to nodes and everything below them. |
 | [acl](commands-core.md#acl) | Display or modify a node access control list. |
 | [admin](commands-core.md#admin) | Become the administrator in this terminal, for a member of the sudo group (user-elevate) |
+| [app-password](commands-core.md#app-password) | The app passwords an account has: each signs one app or phone in over WebDAV or as Nextcloud's apps do, never to the Web UI or a shell, so none needs the account's own; made (--new), listed, or taken back (--remove) |
+| [app-sign-in](commands-core.md#app-sign-in) | The app that waits at /connect/\<token> to act as you, which is how Nextcloud's apps sign in: which it is and where it asked from; let in (--allow) or refused (--refuse) |
 | [attrs](commands-core.md#attrs) | Display or set node attributes. |
 | [audit](commands-core.md#audit) | Show who created, changed, moved, linked or removed which node, and when (administrators only). Reads the last 14 days unless given --all, a time range, or a record, node, session or cause to find. |
 | [awk](commands-core.md#awk) | Pattern scanning and text processing language (fields, patterns, arrays, printf) |
 | [base64](commands-core.md#base64) | Encode bytes as base64 text, or decode it with -d. |
 | [basename](commands-core.md#basename) | Strip directory and suffix from filenames. |
+| [bash](commands-core.md#bash) | Run a script in a shell of its own. |
 | [cat](commands-core.md#cat) | Print nodes' contents, one after the other: a text file, a log (one JSON entry a line), a position or an embedding (JSON), a stream (its bytes from now on, to a file); a picture, video or recording is a preview on a terminal and its bytes to a file or a pipe. |
 | [chmod](commands-core.md#chmod) | Change file mode bits. |
 | [chown](commands-core.md#chown) | Change file owner and group. |
@@ -67,7 +70,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [device-create](commands-core.md#device-create) | Make a device by hand, which no driver announces: a phone or GPS logger (--driver tracker), something that posts its readings to a webhook (--driver webhook) |
 | [device-forget](commands-core.md#device-forget) | Remove a device and everything under it, its history included; for members of the devices group. |
 | [device-history](commands-core.md#device-history) | An endpoint's history, oldest first: a log's or control's values, or with --bucket summed up per interval; a track's fixes. |
-| [device-key](commands-core.md#device-key) | The key that lets a device write to /file/dev/\<device> and its endpoints without signing in, and the URL a phone or tracker is given (its track's, /file/dev/\<device>/position): shown, made new (--new) or taken away (--off) |
+| [device-key](commands-core.md#device-key) | The key that lets a device report to /file/dev/\<device>, its logs and its tracks without signing in, never write a control, and the URL a phone or tracker is given (its track's, /file/dev/\<device>/position): shown, made new (--new) or taken away (--off) |
 | [device-label](commands-core.md#device-label) | Name a device or one of its endpoints, as its page and cards show it; for members of the devices group. |
 | [device-show](commands-core.md#device-show) | A device and each of its endpoints: a log's or control's latest value, a track's fixes, a stream's size and codec, and whether you may write a control. |
 | [devices](commands-core.md#devices) | Every device under /dev you may see, or those a word names: its name, label, whether it answers and its main value; or the drivers. |
@@ -104,7 +107,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [group-list](commands-core.md#group-list) | List the groups; as JSON with each one's description, built-in role and whether it has a home. |
 | [group-members](commands-core.md#group-members) | List members of a group, each a member or an admin: the administrator's, and the group's members'. |
 | [group-remove-member](commands-core.md#group-remove-member) | Remove a user from a group, and its admin role there; from users (everyone), take the account out of what is shared with every account. The administrator's, and a group's admins' where its membership is not the administrator's alone, who never remove its last admin. |
-| [group-rename](commands-core.md#group-rename) | Change a group's name: its home, its members, the links into them, the settings that name it and the modules kept to it follow, and what is shared with it stays shared with it. |
+| [group-rename](commands-core.md#group-rename) | Change a group's name: its home, its members, the links into them, the settings that name it, the modules kept to it and what modules keep by its name follow, and what is shared with it stays shared with it. |
 | [group-resolve](commands-core.md#group-resolve) | Resolve group name to GID or vice versa. |
 | [group-set-role](commands-core.md#group-set-role) | Make a member of a group an admin of it, or a member only. The administrator's, and a group's admins' where its membership is not the administrator's alone, who never take the role from its last admin. |
 | [group-update](commands-core.md#group-update) | Update a group's title or description; its gid is fixed when it is created. |
@@ -213,6 +216,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [service-stop](commands-core.md#service-stop) | Stop a service. |
 | [service-stop-all](commands-core.md#service-stop-all) | Stop all running services. |
 | [session-reap](commands-core.md#session-reap) | Remove session and tty nodes left behind by dead shells. |
+| [sh](commands-core.md#sh) | Run a script in a shell of its own, in POSIX mode. |
 | [share-link](commands-core.md#share-link) | Make, list, change and turn off links that open a node without signing in. |
 | [show-as](commands-core.md#show-as) | Run a command line showing things as one of your groups sees them: only what that group may read, and you too, and no writes. For a slideshow or a cast that leaves out what the group was never given. With --session, the whole sign-in shows things so until --off, which asks for your password. |
 | [sleep](commands-core.md#sleep) | Delay for a specified amount of time. |
@@ -227,10 +231,10 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [stream-file](commands-core.md#stream-file) | A recording, video or picture for a screen near the browser to fetch, as the caller: by the command CFG_FILE_STREAMER names; renew it to keep it. |
 | [stream-page](commands-core.md#stream-page) | A page of EiN as live video, as the caller sees it, for a screen near the browser: by the command CFG_PAGE_STREAMER names. |
 | [supervisor](commands-core.md#supervisor) | The services beside EiN, which the supervisor installs and updates. |
-| [supervisor-install](commands-core.md#supervisor-install) | Have the supervisor install a service beside EiN: the media service, the language model or the devices sidecar. |
+| [supervisor-install](commands-core.md#supervisor-install) | Have the supervisor install a service beside EiN: the media service, the language model, the devices sidecar or the address lookup server. |
 | [supervisor-status](commands-core.md#supervisor-status) | The services beside EiN, as the supervisor that installs and updates them sees them. |
 | [supervisor-update](commands-core.md#supervisor-update) | Have the supervisor update services beside EiN now, EiN among them; every one with a newer release when none is named. |
-| [system-info](commands-core.md#system-info) | Which instance this is: host name, uptime, core's version and commit, the module API, each module's commit, the PostgreSQL and Deno versions, and its time zone. |
+| [system-info](commands-core.md#system-info) | Which instance this is: host name, uptime, core's version and commit, the module API, each module's commit, the bundled documentation's commit, the PostgreSQL and Deno versions, and its time zone. |
 | [tail](commands-core.md#tail) | Output the last part of files, logs, or stdin (with -f to follow) |
 | [tar](commands-core.md#tar) | List (-t) or expand (-x) a tar archive, gzip-compressed or not, streaming each entry. Expanding refuses an archive with an entry that would land outside the directory, or whose files would not leave a tenth of their size free. A softlink below the directory is not followed. A file already there at its entry’s size is left as it is, so a run that stopped can be run again. Softlinks and hard links are made as links; devices and fifos are not expanded. |
 | [top](commands-core.md#top) | Watch the system live: CPU graph, memory and event-loop lag, disks, pipeline work, running commands, sessions, services and recent problems. Keys: q quits, arrows scroll, s sorts, + and - change the interval, p pauses. |
@@ -259,7 +263,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [user-invite-accept](commands-core.md#user-invite-accept) | Which account a sign-in link is for, and with --password, choose its password with it, which spends the link, ends the account's other sign-ins and signs in. |
 | [user-list](commands-core.md#user-list) | List the user accounts; as JSON with each one's primary group, e-mail address, description, person and built-in role, and for an administrator whether a password is set. |
 | [user-passwd](commands-core.md#user-passwd) | Change user password; the account's other sign-ins end. |
-| [user-rename](commands-core.md#user-rename) | Change an account's username: its home, its own group, its memberships, the links to them and the settings that name it follow, what it owns and made stays its own, and its open sessions end. |
+| [user-rename](commands-core.md#user-rename) | Change an account's username: its home, its own group, its memberships, the links to them, the settings that name it and what modules keep by its name follow, what it owns and made stays its own, and its open sessions end. |
 | [user-resolve](commands-core.md#user-resolve) | Resolve username to UID or vice versa. |
 | [user-set-primary-group](commands-core.md#user-set-primary-group) | Set a user's primary group. |
 | [user-update](commands-core.md#user-update) | Update an account's display name, description and (an administrator only) e-mail address; anyone may update their own name and description. |
@@ -272,7 +276,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Archive
 
-[All 152 in full](../archive/commands.md).
+[All 154 in full](../archive/commands.md).
 
 | Command | What it does |
 | --- | --- |
@@ -304,7 +308,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [camera-match](../archive/commands.md#camera-match) | Match a camera by serial number or make/model. |
 | [camera-relink](../archive/commands.md#camera-relink) | Link existing media to a registered camera by its fingerprint. |
 | [camera-remove-owner](../archive/commands.md#camera-remove-owner) | Unlink a person from a camera (removes both halves) |
-| [camera-scan](../archive/commands.md#camera-scan) | Propose cameras seen in media but not registered. |
+| [camera-scan](../archive/commands.md#camera-scan) | Propose cameras seen in media but not registered; with --within, also list the pictures and videos of a folder that name no camera. |
 | [camera-set-owner](../archive/commands.md#camera-set-owner) | Link a person as owner of a camera (dated relation pair) |
 | [camera-timeline](../archive/commands.md#camera-timeline) | One camera's history as a chronological feed: owners getting and giving it up, its events and the albums with photos it took. |
 | [camera-update](../archive/commands.md#camera-update) | Change a camera's settings. |
@@ -336,6 +340,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [geocode-files](../archive/commands.md#geocode-files) | Batch reverse geocode the position nodes of the files under a directory. |
 | [geocode-location](../archive/commands.md#geocode-location) | Resolve a location's written address to coordinates (Nominatim forward geocoding) |
 | [geocode-position](../archive/commands.md#geocode-position) | Reverse geocode a file's position node using Nominatim (OSM) |
+| [geocode-status](../archive/commands.md#geocode-status) | Say whether many pictures wait for their street address at OpenStreetMap's public server. |
 | [gpx-info](../archive/commands.md#gpx-info) | Say what GPX files hold without importing them: size, name, description, time, creator, tracks, points and their time span, and the tracks of the devices each names. |
 | [hello](../archive/commands.md#hello) | Say hello (example TypeScript module command) |
 | [label-model](../archive/commands.md#label-model) | Learn labels from their pictures, so search --like /archive/tags/\<label> can suggest where else they belong. |
@@ -348,7 +353,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [location-update](../archive/commands.md#location-update) | Change a location's name, address, description, city or country. |
 | [media-details](../archive/commands.md#media-details) | Read description, time, location, camera with owners, albums, tagged people (with age), comments and versions for a media file. |
 | [media-heal](../archive/commands.md#media-heal) | Start a pass of media-scan over the albums or a staging area when one is due, and none while a pass runs. |
-| [media-resolve-time](../archive/commands.md#media-resolve-time) | Re-resolve media originals' capture times from their stored exif and manual sources. |
+| [media-resolve-time](../archive/commands.md#media-resolve-time) | Re-resolve media originals' capture times from their stored exif, sidecar and manual sources. |
 | [media-scan](../archive/commands.md#media-scan) | Emit media events for files the bridge never saw (backfill / gap recovery) |
 | [media-sidecars](../archive/commands.md#media-sidecars) | Pair the Google Photos Takeout JSON and XMP sidecars in a folder with their files, as \<file>/sidecar, carry over their dates, places, captions and favourites, and file the files an XMP names as made from under \<file>/versions. |
 | [members-album](../archive/commands.md#members-album) | List an album's media by the album's own rules: an imported album's files/ folder, links followed, the cover left out, stacks of similar photos folded. |
@@ -385,6 +390,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [person-unknown](../archive/commands.md#person-unknown) | List auto-created people nobody has named yet, with face counts and crops. |
 | [person-update](../archive/commands.md#person-update) | Change a person's profile: names, birth and death dates, gender, allergies, description, contact details, details. An empty value clears the field. |
 | [person-voices](../archive/commands.md#person-voices) | Every recording a person is heard in, with how long they speak and a moment to hear them. |
+| [phone-uploads](../archive/commands.md#phone-uploads) | The staging category a phone's photo backup goes into: yours called what the phone is, made when there is none. |
 | [raw](../archive/commands.md#raw) | Detect RAW image files and report (or --sort) the non-RAW file(s) they are related to. |
 | [regenerate-face-crops](../archive/commands.md#regenerate-face-crops) | Re-encode a bounded, resumable batch of existing face crops without re-detecting faces, or with --missing cut the ones that have no bytes. |
 | [search-album](../archive/commands.md#search-album) | Search albums by name, description and what their pictures show. |
@@ -491,7 +497,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Documents
 
-[All 18 in full](../documents/commands.md).
+[All 19 in full](../documents/commands.md).
 
 | Command | What it does |
 | --- | --- |
@@ -504,14 +510,15 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [document-scan](../documents/commands.md#document-scan) | Make photos of a paper a document: each page found in its photo, flattened, stood up and evenly lit, one PDF of them in their order, the photos kept until it is filed. With --inbox, as the documents inbox does with a photo put in it: one loose in the inbox becomes a document of its own, and those in a folder of the inbox one together once no photo has come into it for a minute. |
 | [document-searchable](../documents/commands.md#document-searchable) | Make scanned documents' searchable PDFs: a scanned PDF's or a photographed page's text read and laid invisibly over the words, kept beside the original as searchable.pdf. |
 | [document-set](../documents/commands.md#document-set) | Say what a document is: its title, correspondent, type, date, tags, archive serial number, note and its fields' values; one given empty is taken away. |
-| [document-show](../documents/commands.md#document-show) | Say what is known about a document: its title, correspondent, type, date, tags, archive serial number and note. |
+| [document-show](../documents/commands.md#document-show) | Say what is known about a document: its title, correspondent, type, date, tags, archive serial number, note and fields, such as what it costs and when it is due or expires; document-text prints what it says. |
 | [document-split](../documents/commands.md#document-split) | Cut a batch scan into the documents it holds, each a PDF beside it, the scan kept until they are all filed. Its pages are read for separator sheets, as Separator sheets (CFG_DOCUMENTS_SEPARATOR) says, and blank pages are left out; or it is cut at the pages --at names, or before those --before names. One cut by hand outside the inbox goes to the trash at once, its parts keeping whom it is from, its type, date and tags. A barcode ASN\<number> on a document gives it its archive serial number. |
 | [document-suggest](../documents/commands.md#document-suggest) | Say what documents' texts suggest they are: the correspondent and type by the rules and names in the labels' files and by the filed documents most like them, and the date the text gives as its own. |
 | [document-tags](../documents/commands.md#document-tags) | List the tags the documents in /archive/documents carry, the most used first. |
+| [document-text](../documents/commands.md#document-text) | Print what a document says: a PDF's or a Word file's own text, or what was read off a scan or a photographed page. |
 | [document-types](../documents/commands.md#document-types) | List the kinds of document there are: the files in /archive/documents/types, a name and other names each. |
 | [document-view](../documents/commands.md#document-view) | Save a view of the library under a name, the household's or one's own (--mine), replacing the one of that name: what it narrows to, what it is sorted by and the fields it shows. Named alone, an existing view is pinned to one's own sidebar, unpinned or removed. |
 | [document-views](../documents/commands.md#document-views) | List the saved views of the library: one's own in ~/.documents/views, and the household's in /archive/documents/views that one's own do not shadow. |
-| [documents](../documents/commands.md#documents) | List the documents in /archive/documents: what waits in the inbox, or the library by date or a field, narrowed by fields' values and found by words, or as a saved view shows them. |
+| [documents](../documents/commands.md#documents) | List the documents in /archive/documents, those filed and those waiting in the inbox, by date or a field, narrowed by fields' values and found by words, or as a saved view shows them. |
 | [search-paperwork](../documents/commands.md#search-paperwork) | Search the documents of /archive/documents by title, file name or note, by the words their text holds, and by what it is about. |
 
 ## Media service
@@ -564,7 +571,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [embed-picture](../media/commands.md#embed-picture) | Embed a photo or a video's keyframes for search by what is in the picture. |
 | [exif-extract](../media/commands.md#exif-extract) | Read a media file's metadata: the probe's dump and what it says of the file under metadata/exif, and its mimetype, dimensions, angle, duration, codec and whether it can be decoded on the file. Each module's hold command runs first, and a file it holds is not read unless forced. |
 | [file-crop](../media/commands.md#file-crop) | Cut a part of a picture out at its own resolution, into a new file. |
-| [file-restore](../media/commands.md#file-restore) | Restore a photo into a new version beside it: faded colours back, dust and scratches filled, blur taken out, grain lessened, a black-and-white one coloured. |
+| [file-restore](../media/commands.md#file-restore) | Restore a photo into a new version beside it: faded colours back, dust and scratches filled, blur taken out, grain lessened, a black-and-white one coloured, a small one enlarged; or a video: noise lessened, shake taken out. |
 | [file-set-text](../media/commands.md#file-set-text) | Write the text in a picture by hand, in place of what was read from it. |
 | [file-set-text-language](../media/commands.md#file-set-text-language) | Set the language the text in a picture is written in (or auto), and read the picture again in it. |
 | [file-set-transcript](../media/commands.md#file-set-transcript) | Write what is said in a video or a recording by hand, in place of the transcript, from WebVTT on stdin. |
@@ -600,11 +607,12 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Todo
 
-[All 18 in full](../todo/commands.md).
+[All 19 in full](../todo/commands.md).
 
 | Command | What it does |
 | --- | --- |
 | [events-todo](../todo/commands.md#events-todo) | Home's events from the todo lists: open items due around a day that are yours, given to you or to nobody. |
+| [renamed-todo](../todo/commands.md#renamed-todo) | Write an account's new username in the todo items it is to do or has done, in everyone's lists. user-rename runs it; run it yourself only when it warned that the items still have the old name. |
 | [todo-about](../todo/commands.md#todo-about) | List the items not done, on every list you can see, that are about a path: that link to it, such as a picture, an album or a person. With no path, every item that links to anything; with --done the done ones too. |
 | [todo-add](../todo/commands.md#todo-add) | Add an item to a todo list, a markdown file named for when it was added, with the day it is due, who is to do it, its kind and the item it sits under if you like. On a list with a key it gets the next number, such as ABC-42, or the one --number gives when that is free, and is named for it. |
 | [todo-archive](../todo/commands.md#todo-archive) | Put done todo items away in their list's archived/, which is no column of the board. todo-move or todo-done --undo takes one out again. |

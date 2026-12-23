@@ -68,12 +68,11 @@ computer with `ssh-keygen` and accept the defaults.
 
    ```bash
    # on your own computer
-   ssh-copy-id -s -p 2222 helen@ein.local
+   ssh-copy-id -p 2222 helen@ein.local
    ```
 
-   It asks for your EiN password this one time. The `-s` matters: it makes `ssh-copy-id` copy the
-   key over SFTP. Without it, `ssh-copy-id` sends a script of Unix shell commands, which EiN's shell
-   does not run. Where the administrator has turned passwords over SSH off, `ssh-copy-id` cannot
+   It asks for your EiN password this one time. With `-s` it copies the key over SFTP instead of
+   running a script in EiN's shell, which comes to the same. Where the administrator has turned passwords over SSH off, `ssh-copy-id` cannot
    sign in: add the key from EiN's terminal instead, as below.
 
 2. Log in as before. `ssh` and `sftp` now use the key and do not ask for the password.
@@ -87,7 +86,7 @@ skipped entirely.
 EiN trusts the file only while nobody but you can change it, since anyone who could write to it could
 sign in as you. Your home, `~/.ssh` and `authorized_keys` must each be owned by you (or the
 administrator), writable by neither group nor others nor by anyone else through an access list, and
-none of them may be a link. `ssh-copy-id -s` sets the modes for you.
+none of them may be a link. `ssh-copy-id` sets the modes for you.
 
 ### Add a key without ssh-copy-id
 
@@ -270,7 +269,7 @@ agent.
 | `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!`               | EiN's server key is not the one your computer remembers, as after EiN was installed again from scratch.         | Ask your administrator whether that happened. If so, forget the old key with `ssh-keygen -R "[ein.local]:2222"` and connect again. |
 | `no matching key exchange method found`                          | Your client offers only Diffie-Hellman key exchange; EiN's server speaks curve25519 and ECDH.                   | Update the client (OpenSSH since 5.7, PuTTY since 0.68 and WinSCP speak them), or turn on `curve25519-sha256` in its settings.     |
 | `Connection closed` before or at the password prompt             | You did not sign in within two minutes, or more than ten connections from your address were signing in at once. | Connect again. A script that opens many connections at once can share one with OpenSSH's `ControlMaster`, or open them in turn.    |
-| `ssh-copy-id` fails without `-s`                                 | Without `-s` it runs Unix shell commands on EiN's side.                                                         | Run it with `-s`.                                                                                                                  |
+| `ssh-copy-id` says `exec: sh: not found`                         | That EiN is older than its `sh` command.                                                                        | Update EiN, or run `ssh-copy-id` with `-s`.                                                                                        |
 | `scp` fails right away                                           | An `scp` older than OpenSSH 9.0 uses a protocol EiN does not speak.                                             | Add `-s` (OpenSSH 8.7 or 8.8), or use `sftp`.                                                                                      |
 | `edit: not a terminal`                                           | The command was sent along on the `ssh` line, without a shell.                                                  | Log in with `ssh -p 2222 helen@ein.local` and run it there.                                                                        |
 | A copied folder lacks faces, EXIF and thumbnails                 | What belongs to a photo is in its hidden `_` folder, which recursive copies skip.                               | Go into `beach.jpg_` by name to fetch it; the photos themselves are complete.                                                      |

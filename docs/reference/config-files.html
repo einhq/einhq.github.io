@@ -260,7 +260,7 @@
 </tr>
 <tr>
 <td><code>TZ</code></td>
-<td>The time zone, taken from the machine at the install.</td>
+<td>The time zone, taken from the machine at the install. <code>setup.sh --timezone</code> changes it.</td>
 <td><a href="environment.html#set-by-the-deployment">Environment variables</a></td>
 </tr>
 <tr>
@@ -605,7 +605,7 @@ podman compose up -d    <span class="hljs-comment"># or: docker compose up -d</s
 </tr>
 <tr>
 <td><code>/etc/config.d/&lt;module&gt;</code></td>
-<td>A module&#39;s own choice of values: a link to the module&#39;s <code>etc/config</code>, made by <code>mod setup</code> and removed with the module. The Archive&#39;s names <code>CFG_SEARCH_PARSER</code>, the assistant&#39;s <code>CFG_LANGUAGE_MODEL</code> and <code>CFG_COMMAND_FINDER</code>, the media service&#39;s <code>CFG_TEXT_EMBEDDER</code>.</td>
+<td>A module&#39;s own choice of values: a link to the module&#39;s <code>etc/config</code>, made by <code>mod setup</code> and removed with the module. The Archive&#39;s names <code>CFG_SEARCH_PARSER</code> and <code>CFG_PHONE_UPLOADS</code>, the assistant&#39;s <code>CFG_LANGUAGE_MODEL</code> and <code>CFG_COMMAND_FINDER</code>, the media service&#39;s <code>CFG_TEXT_EMBEDDER</code>.</td>
 </tr>
 <tr>
 <td><code>/etc/config</code></td>

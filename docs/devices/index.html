@@ -1020,7 +1020,9 @@ or in its DLNA renderer. A Cast device refuses an original it cannot play when i
 renderer says which formats it plays, so it is given what it plays, and a list with something it
 plays none of is refused at once, as in <code>/archive/music/a.flac: it plays none of audio/mp4, audio/flac</code>. It fetches a file with a link for that one file, made as you and good only while it
 plays, and a video or page made for it at an address of its own, so only what you may read is
-played.</p>
+played. Nothing is played or shown as the administrator, or as a member of the <strong>admin</strong> group, who
+may read everything: do it signed in as a member. A sign-in made an administrator&#39;s for a while
+gives a speaker or screen only what its account reads without that.</p>
 <p>A speaker or screen is heard and seen by whoever is near it, so it is given what you read with
 <a href="../admin/accounts.html#hidden-things">hidden things</a> hidden, even while your sign-in shows them. A
 list naming something hidden is refused, as in <code>/archive/albums/Summer-2025/IMG_0042.jpg: hidden media is not played or shown on a device</code>, and a page shows what it shows with them hidden.
@@ -1110,8 +1112,9 @@ corner. The pointer hides after a few seconds.</p>
 the same screen. It is the screen while the page is open: closed, it is <strong>offline</strong> in <strong>Show on</strong>
 within a minute. <strong>Sign out</strong>, at the bottom right when the pointer moves, lets the screen go and
 forgets the address in that browser.</p>
-<p>The address holds the display&#39;s key, so anyone who has it can show the page as that screen, which
-shows only what someone chooses to show on it. The screen&#39;s device page has the address on its
+<p>The address holds the display&#39;s key, so anyone who has it can show the page as that screen, and is
+given what someone chooses to show on it while it plays. The key itself chooses nothing: what a screen
+shows is written signed in, never with the key. The screen&#39;s device page has the address on its
 <strong>Display</strong> tab, with <strong>New address</strong>, which makes a new key: a browser showing the old address
 stops, and says so. <code>device-forget</code> removes the screen.</p>
 <p>A computer that only ever shows EiN can open it at start in kiosk mode, full screen and with sound
@@ -1238,19 +1241,13 @@ devices-snmp 192.0.2.40            <span class="hljs-comment"># what a NAS answe
 <td><code>CFG_DEVICES_STREAMS_URL</code></td>
 <td><strong>Restreamer</strong></td>
 <td>empty; <code>--devices</code> sets it</td>
-<td>The restreamer cameras are given to, go2rtc&#39;s API as <code>http://host:1984</code>. Empty, a camera has no live view, and its picture is asked of the camera itself</td>
+<td>The restreamer cameras are given to, go2rtc&#39;s API as <code>http://host:1984</code>. Empty, a camera has no live view and is not watched for faces, and its picture is asked of the camera itself</td>
 </tr>
 <tr>
 <td><code>CFG_DEVICES_STREAMS_KEY</code></td>
 <td><strong>Restreamer password</strong></td>
 <td>none; <code>--devices</code> sets it</td>
 <td>The password of the restreamer&#39;s account <code>ein</code>, a key nobody can read back</td>
-</tr>
-<tr>
-<td><code>CFG_DEVICES_STREAMS_RTSP</code></td>
-<td><strong>Restreamer for the media service</strong></td>
-<td>empty; <code>--devices</code> sets it</td>
-<td>The restreamer&#39;s RTSP as the media service reaches it, <code>rtsp://host:8554</code>. Empty, no camera is watched for faces</td>
 </tr>
 <tr>
 <td><code>CFG_DEVICES_SOURCES</code></td>
@@ -1373,8 +1370,8 @@ attrs -J minInterval=60 /dev/heater-plug/switch-0-power</code></pre></div>
 <td>Set <code>video=original</code> for a screen that plays the original, or see <a href="../ems/index.html#check-that-it-is-running">Check that it is running</a></td>
 </tr>
 <tr>
-<td><code>… a page is never shown as the administrator</code> when showing a page</td>
-<td>The page is written by the administrator, and the media service would read it as the administrator</td>
+<td><code>nothing is played or shown on a device as the administrator</code></td>
+<td>It was written by the administrator, or by a member of the <strong>admin</strong> group</td>
 <td>Write it signed in as a member</td>
 </tr>
 <tr>

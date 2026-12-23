@@ -237,7 +237,8 @@ the pipeline&#39;s page.</p>
 because a service they need was busy, loading a model, restarting or unreachable; for the
 Archive&#39;s steps that service is the media service. The jobs are not failed. The line rests for
 30 seconds, then twice as long each time it rests again, up to 10 minutes; hover over the badge
-for the next try. A worker that turned to other work for the rest comes back to this line when
+for the next try. A line that asks another service, such as the address lookups, says <strong>waiting for a
+service</strong>. A worker that turned to other work for the rest comes back to this line when
 the rest ends.</li>
 <li><strong>no worker</strong>: no running worker serves this line, so its jobs will never run.</li>
 </ul>
@@ -416,7 +417,7 @@ and <code>health</code> (as a failed check <code>kind &lt;name&gt;</code>) both 
 service is stopped:</p>
 <ol>
 <li>Open the <strong>Services</strong> tab of the <strong>Status</strong>, or run <code>service-list</code>, and look at the workers;
-with the Archive installed, they are <code>media-worker</code> and <code>models</code>.</li>
+with the Archive installed, they are <code>media-worker</code>, <code>models</code> and <code>geocoder</code>.</li>
 <li>Start the one that is stopped, or read its log if it keeps stopping.
 <a href="services-logs.html">Services and logs</a> shows how.</li>
 </ol>

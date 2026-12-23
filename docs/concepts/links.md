@@ -150,7 +150,7 @@ EiN has no `readlink` command, and nothing lists the links that point at a node.
 Select it and choose **Properties** (<kbd>Alt</kbd>+<kbd>Enter</kbd>) to see **Link to** with the
 target and **Links** with the count of names.
 
-![The Nodes explorer open at /archive/people/peggy-wrenfield: the folders cameras, children, events, homes and partners, and a softlink of type softlink with an arrow to a path under /archive/albums](../../assets/shots/nodes.webp "A person's folder holds folders of relation links and a cover link; the arrow shows where the link points.")
+![The Nodes explorer open at /archive/people/Peggy_Wrenfield: the folders cameras, children, events, homes and partners, and a softlink of type softlink with an arrow to a path under /archive/albums](../../assets/shots/nodes.webp "A person's folder holds folders of relation links and a cover link; the arrow shows where the link points.")
 
 **Over SFTP.** Softlinks are symbolic links: `ls -l` in `sftp` shows them as links, following one
 takes you to the target, and `ln -s` makes one. How a recursive copy treats a link depends on your

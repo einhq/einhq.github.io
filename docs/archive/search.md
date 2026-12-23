@@ -129,9 +129,10 @@ Search page puts it as **No person or location matched … — searched as plain
 the note with its ×.
 
 > [!TIP]
-> Write a place the way it is named in EiN, or pick it with `@`. A word that is only part of a
-> location's name, such as `cottage` alone, is not taken as that location; the model may then look
-> it up as an area on the map instead. The [Interpreted filter](#see-what-the-box-understood) shows
+> Write a place by its whole name in EiN, or pick it with `@`. Only a `The` in front can be left
+> out: `cottage at Malpas` is `@The cottage at Malpas`. One word from inside the name, such as
+> `Malpas` alone, is not taken as that location; the model may then look it up as an area on the
+> map instead. The [Interpreted filter](#see-what-the-box-understood) shows
 > what happened.
 
 A second search adds to the chips already there rather than replacing them. To widen a search,

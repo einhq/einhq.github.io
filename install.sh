@@ -9,8 +9,8 @@
 #   curl -fsSL https://einhq.eu/install.sh | bash -s -- archive assistant  these modules, asking the rest
 #
 # A first install asks, at a terminal: where EiN goes, the folder for your files, the admin's
-# password, which official modules to install, the web interface's and SSH's ports, and whether
-# other machines reach it. Enter takes the default in brackets, and an option given answers its
+# password, which official modules to install, your time zone when the machine is on UTC, the web
+# interface's and SSH's ports, and whether other machines reach it. Enter takes the default in brackets, and an option given answers its
 # question. Without a terminal, or with --yes, it takes the defaults. Run again where EiN is, it
 # updates it with the settings it has, and asks nothing.
 #
@@ -31,6 +31,7 @@
 #   --ssh-port N        SSH and SFTP's port (default: 2222, or the next free one)
 #   --bind ADDRESS      0.0.0.0, every address of this machine (default), or 127.0.0.1, this machine
 #                       alone, behind an HTTPS proxy of your own
+#   --timezone ZONE     the time zone EiN runs in, such as Europe/Stockholm (default: this machine's)
 #
 # Every other option is setup.sh's, passed on as it is (`--help` there lists them): --ems, --llm,
 # --devices, --module NAME, --db-dir DIR, --engine, --name NAME, --source URL, --insecure-source. The checks follow them: the media
@@ -66,7 +67,7 @@ MODULES=(
 main() {
   local home= yes=0 check=0 interactive=0 pass=() installed= installed_key=
   key=${EIN_SOURCE_KEY:-}
-  source= insecure=0 data= data_given=0 http_port= ssh_port= bind= modules= named=0 ems=0 llm=0
+  source= insecure=0 data= data_given=0 http_port= ssh_port= bind= timezone= modules= named=0 ems=0 llm=0
   container= container_version= engine_choice= restore=
   # install.sh's own options taken out; the rest are setup.sh's, passed on.
   while [ $# -gt 0 ]; do
@@ -79,7 +80,7 @@ main() {
       --yes | -y) yes=1 ;;
       --check) check=1 ;;
       -h | --help)
-        echo "How it is used is the head of the script: curl -fsSL https://einhq.eu/install.sh | head -45"
+        echo "How it is used is the head of the script: curl -fsSL https://einhq.eu/install.sh | head -52"
         return
         ;;
       *) pass+=("$1") ;;
@@ -116,6 +117,7 @@ main() {
     installed=$(sed -n 's/^EIN_SOURCE=//p' "$home/.env")
     installed_key=$(sed -n 's/^EIN_SOURCE_KEY=//p' "$home/.env")
     engine_choice=$(sed -n 's/^EIN_ENGINE=//p' "$home/.env")
+    timezone=$(sed -n 's/^TZ=//p' "$home/.env" | tail -1)
     [ "$interactive" = 0 ] || echo "EiN is installed in $home: updating it, with the settings it has."
   fi
   expanded=()
@@ -156,6 +158,14 @@ main() {
   for tool in git curl; do
     if command -v "$tool" >/dev/null; then say "$tool" ok ""; else need "$tool" "install $tool"; fi
   done
+
+  # --- time zone: what EiN shows times in, and reads a camera's clock in when a picture names none ---
+  timezone=${timezone:-$(machine_timezone)}
+  if is_utc "$timezone"; then
+    short "time zone" "$timezone, as a server often is: unless it is yours, give yours with --timezone, such as --timezone Europe/Stockholm, or the times EiN shows and the order of your pictures are hours off"
+  else
+    say "time zone" ok "$timezone"
+  fi
 
   # --- processor and memory: the media service is what needs them, and memory the language model too ---
   local cores threads
@@ -249,6 +259,7 @@ options() {
       http-port) http_port=$arg ;;
       ssh-port) ssh_port=$arg ;;
       bind) bind=$arg ;;
+      timezone) timezone=$arg ;;
       engine) engine_choice=$arg ;;
       restore) restore=$(absolute "$arg") ;;
     esac
@@ -262,7 +273,7 @@ options() {
       --llm) llm=1 ;;
       --no-llm) llm=0 ;;
       --insecure-source) insecure=1 ;;
-      --module | --source | --data | --http-port | --ssh-port | --bind | --engine) next=${arg#--} ;;
+      --module | --source | --data | --http-port | --ssh-port | --bind | --timezone | --engine) next=${arg#--} ;;
       --restore) next=restore ;;
       --db-dir | --only | --name) next=value ;;
     esac
@@ -284,6 +295,7 @@ restored_settings() {
   grep -qx 'EIN_EMS=1' "$env" && ems=1
   grep -qx 'EIN_LLM=1' "$env" && llm=1
   modules=$(sed -n 's/^EIN_MODULES=//p' "$env" | tr -d '"')
+  timezone=$(sed -n 's/^TZ=//p' "$env" | tail -1)
   [ -n "$installed" ] || {
     installed=$(sed -n 's/^EIN_SOURCE=//p' "$env")
     installed_key=$(sed -n 's/^EIN_SOURCE_KEY=//p' "$env")
@@ -323,6 +335,11 @@ questions() {
     options "${expanded[@]}"
   fi
 
+  if [ -z "$timezone" ] && is_utc "$(machine_timezone)"; then
+    timezone=$(ask_timezone "$(machine_timezone)")
+    pass+=(--timezone "$timezone")
+  fi
+
   if [ -z "$http_port" ]; then
     port=$(free_port 8080)
     http_port=$(ask_port "The web interface's port" "$port" "$([ "$port" = 8080 ] || echo '8080 is taken')")
@@ -347,6 +364,7 @@ questions() {
   printf '  %-15s %s\n' folder "$home" "your files" "$data" \
     "admin password" "$([ -n "${INITIAL_ADMIN_PASSWORD:-}" ] && echo 'the one you chose' || echo 'one made for you, shown at the end')" \
     modules "$(services)" \
+    "time zone" "${timezone:-$(machine_timezone)}" \
     "web interface" "port $http_port$([ "$bind" = 127.0.0.1 ] && echo ', this machine alone' || echo ', every address of this machine')" \
     "SSH and SFTP" "port $ssh_port"
   yes_no "Install?" y || { echo "Nothing was installed."; return 1; }
@@ -394,6 +412,34 @@ ask_port() {
   done
 }
 
+# The time zone, asked until the time zone database has the one given, where this machine has it.
+ask_timezone() {
+  local answer
+  while true; do
+    read -rp "Your time zone, such as Europe/Stockholm, for the times EiN shows and your pictures' order; this machine is on UTC [$1]: " answer </dev/tty
+    answer=${answer:-$1}
+    if [[ $answer =~ ^[A-Za-z][A-Za-z0-9_+-]*(/[A-Za-z0-9_+-]+)*$ ]] &&
+      { [ ! -d /usr/share/zoneinfo ] || [ -f "/usr/share/zoneinfo/$answer" ]; }; then
+      echo "$answer"
+      return
+    fi
+    echo "  A time zone is named by its region and a city, such as Europe/Stockholm or America/New_York; timedatectl list-timezones lists them." >/dev/tty
+  done
+}
+
+# This machine's time zone, by its name, as setup.sh takes it.
+machine_timezone() {
+  local zone
+  zone=$(timedatectl show -p Timezone --value 2>/dev/null)
+  [ -n "$zone" ] || zone=$(cat /etc/timezone 2>/dev/null)
+  echo "${zone:-UTC}"
+}
+
+# Whether a time zone is UTC, under any of its names.
+is_utc() {
+  case $1 in UTC | Etc/UTC | UCT | Etc/UCT | Universal | Etc/Universal | Zulu | Etc/Zulu | GMT | Etc/GMT) return 0 ;; *) return 1 ;; esac
+}
+
 # The first port from $1 on that nothing on this machine listens on, as setup.sh would take.
 free_port() {
   local port=$1
@@ -435,7 +481,7 @@ expand() {
   for arg in "$@"; do
     found=
     case $prev in
-      --module | --source | --only | --db-dir | --data | --http-port | --ssh-port | --bind | --engine) ;;
+      --module | --source | --only | --db-dir | --data | --http-port | --ssh-port | --bind | --timezone | --engine) ;;
       *)
         for entry in "${MODULES[@]}"; do
           IFS='|' read -r name needs about <<<"$entry"

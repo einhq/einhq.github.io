@@ -256,7 +256,7 @@ podman compose up -d</code></pre></div>
 <tr>
 <td><code>EMS_LIMIT_TOOLS</code></td>
 <td><code>4</code></td>
-<td>Tool work at once: reading metadata, thumbnails, fingerprints</td>
+<td>Tool work at once: reading metadata, thumbnails, fingerprints, document text. Each uses one core</td>
 </tr>
 <tr>
 <td><code>EMS_LIMIT_ENCODES</code></td>
@@ -271,7 +271,7 @@ podman compose up -d</code></pre></div>
 <tr>
 <td><code>EMS_WATCHES</code></td>
 <td><code>4</code></td>
-<td>Cameras watched for faces at once; past it a camera is not watched</td>
+<td>Cameras watched for faces at once, each decoding its stream; past it a camera is not watched</td>
 </tr>
 <tr>
 <td><code>EMS_INTERACTIVE_RESERVE</code></td>

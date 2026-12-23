@@ -143,31 +143,33 @@ With `JSON_OUTPUT=1`: The file written, its size, and the size of the picture as
 
 ### `file-restore`
 
-Restore a photo into a new version beside it: faded colours back, dust and scratches filled, blur taken out, grain lessened, a black-and-white one coloured.
+Restore a photo into a new version beside it: faded colours back, dust and scratches filled, blur taken out, grain lessened, a black-and-white one coloured, a small one enlarged; or a video: noise lessened, shake taken out.
 
 <small>changes things</small>
 
 ```text
-file-restore [--unfade] [--dust] [--dark] [--fill=<string>] [--mask=<path>] [--blur=<string>] [--grain=<string>] [--colorize] [--queue] [--requested] [-v] <file>
+file-restore [--unfade] [--dust] [--dark] [--fill=<string>] [--mask=<path>] [--blur=<string>] [--grain=<string>] [--steady] [--colorize] [--enlarge=<string>] [--queue] [--requested] [-v] <file>
 ```
 
-| Argument | What it is                                                                                              |
-| -------- | ------------------------------------------------------------------------------------------------------- |
-| `<file>` | The picture to restore (JPEG, PNG, TIFF, WebP or BMP), or with --queue any number; it is never written. |
+| Argument | What it is                                                                                                       |
+| -------- | ---------------------------------------------------------------------------------------------------------------- |
+| `<file>` | The picture (JPEG, PNG, TIFF, WebP or BMP) or video to restore, or with --queue any number; it is never written. |
 
-| Option             | What it does                                                                                                                                                         |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--unfade`         | Give a faded colour print its colours back: each channel stretched, the neutral tones made grey.                                                                     |
-| `--dust`           | Find dust, scratches and cracks and fill them from what surrounds them.                                                                                              |
-| `--dark`           | With --dust, look for damage darker than the picture too.                                                                                                            |
-| `--fill=<string>`  | With --dust or --mask, how the damage is filled: ns (the default) or telea for dust and thin scratches, lama for creases and tears.                                  |
-| `--mask=<path>`    | Fill what this mask marks instead of finding the damage: a one-channel PNG the size of the picture as stored, nonzero where marked. It is copied beside the version. |
-| `--blur=<string>`  | Take out blur: focus for a picture out of focus, motion for one blurred by a moving camera.                                                                          |
-| `--grain=<string>` | Lessen grain and noise, at this strength (above 0, at most 1; 0.5 keeps about half the grain)                                                                        |
-| `--colorize`       | Give a black-and-white picture colours a model guesses: likely ones, not the real ones; the picture's own light and detail are kept                                  |
-| `--queue`          | Restore the pictures named in the media pool, nobody waiting: each gets its steps as restoreRequest, and a version when its turn comes.                              |
-| `--requested`      | Run the steps a picture's restoreRequest asks for, and clear it (what the media pool runs)                                                                           |
-| `-v`               | Say each step as it runs.                                                                                                                                            |
+| Option               | What it does                                                                                                                                                                   |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `--unfade`           | Give a faded colour print its colours back: each channel stretched, the neutral tones made grey.                                                                               |
+| `--dust`             | Find dust, scratches and cracks and fill them from what surrounds them.                                                                                                        |
+| `--dark`             | With --dust, look for damage darker than the picture too.                                                                                                                      |
+| `--fill=<string>`    | With --dust or --mask, how the damage is filled: ns (the default) or telea for dust and thin scratches, lama for creases and tears.                                            |
+| `--mask=<path>`      | Fill what this mask marks instead of finding the damage: a one-channel PNG the size of the picture as stored, nonzero where marked. It is copied beside the version.           |
+| `--blur=<string>`    | Take out blur: focus for a picture out of focus, motion for one blurred by a moving camera.                                                                                    |
+| `--grain=<string>`   | Lessen grain and noise, at this strength (above 0, at most 1; 0.5 keeps about half the grain)                                                                                  |
+| `--steady`           | Take the shake out of a video, such as 8 mm film or a hand-held tape: the picture is enlarged by up to a tenth, so its edges fall outside. With --grain, a video's only steps. |
+| `--colorize`         | Give a black-and-white picture colours a model guesses: likely ones, not the real ones; the picture's own light and detail are kept.                                           |
+| `--enlarge=<string>` | Make a small picture larger, 2 or 4 times as wide and high: a model firms up its edges and clears what JPEG left. For pictures of at most 2048 pixels a side.                  |
+| `--queue`            | Restore the files named in the media pool, nobody waiting: each gets its steps as restoreRequest, and a version when its turn comes.                                           |
+| `--requested`        | Run the steps a file's restoreRequest asks for, and clear it (what the media pool runs)                                                                                        |
+| `-v`                 | Say each step as it runs.                                                                                                                                                      |
 
 ```bash
 file-restore /archive/scans/1974/print-07.jpg --unfade --dust
@@ -175,10 +177,12 @@ file-restore /archive/scans/1952/portrait.tif --dust --dark --fill lama --grain 
 file-restore /archive/scans/1974/print-07.jpg --unfade --mask /archive/scans/1974/print-07-mask.png
 file-restore /archive/scans/1968/party.jpg --blur motion
 file-restore /archive/scans/1938/wedding.jpg --dust --colorize
+file-restore /archive/photos/1999/beach.jpg --enlarge 4
+file-restore /archive/films/1971/skiing.mov --grain 0.5 --steady
 file-restore --queue --unfade --dust /archive/scans/1974/*.jpg
 ```
 
-With `JSON_OUTPUT=1`: The version written, with the steps that made it and, with --dust or --mask, its mask and marks; with --queue the pictures queued and those refused, and why.
+With `JSON_OUTPUT=1`: The version written, with the steps that made it and, with --dust or --mask, its mask and marks; with --queue the files queued and those refused, and why.
 
 ### `file-set-text`
 

@@ -96,7 +96,8 @@ Below the table, **Lines** lists each line with work: **In line**, **Running**, 
   because a service they need was busy, loading a model, restarting or unreachable; for the
   Archive's steps that service is the media service. The jobs are not failed. The line rests for
   30 seconds, then twice as long each time it rests again, up to 10 minutes; hover over the badge
-  for the next try. A worker that turned to other work for the rest comes back to this line when
+  for the next try. A line that asks another service, such as the address lookups, says **waiting for a
+  service**. A worker that turned to other work for the rest comes back to this line when
   the rest ends.
 - **no worker**: no running worker serves this line, so its jobs will never run.
 
@@ -250,7 +251,7 @@ and `health` (as a failed check `kind <name>`) both say so. The usual cause is t
 service is stopped:
 
 1. Open the **Services** tab of the **Status**, or run `service-list`, and look at the workers;
-   with the Archive installed, they are `media-worker` and `models`.
+   with the Archive installed, they are `media-worker`, `models` and `geocoder`.
 2. Start the one that is stopped, or read its log if it keeps stopping.
    [Services and logs](services-logs.md) shows how.
 

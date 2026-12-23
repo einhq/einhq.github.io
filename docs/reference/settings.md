@@ -2,7 +2,7 @@
 
 # Settings
 
-Every setting of an EiN with all its modules: 126 of them, in the groups the Settings page shows. [Configuration](../admin/configuration.md) says where each value comes from and how to change it.
+Every setting of an EiN with all its modules: 128 of them, in the groups the Settings page shows. [Configuration](../admin/configuration.md) says where each value comes from and how to change it.
 
 - **Who it is for**: _everyone_ is a system setting, which only an administrator changes, on Settings → System or with `config set`; _each person_ is a preference everyone sets for themselves, on Profile → Preferences.
 - **Default**: the value until someone changes it. A deployment can set another in `.env`, and a module can choose one.
@@ -777,7 +777,7 @@ Every setting of an EiN with all its modules: 126 of them, in the groups the Set
 
 ### `CFG_SUPERVISOR_URL`
 
-**Supervisor**. The address of the supervisor beside EiN, which installs the services modules talk to — the media service, the language model, the devices sidecar — when the administrator asks, and updates them and EiN itself. setup.sh sets it in an installation from GitHub's einhq.
+**Supervisor**. The address of the supervisor beside EiN, which installs the services modules talk to — the media service, the language model, the devices sidecar, the address lookup server — when the administrator asks, and updates them and EiN itself. setup.sh sets it in an installation from GitHub's einhq.
 
 | | |
 | --- | --- |
@@ -806,6 +806,18 @@ Every setting of an EiN with all its modules: 126 of them, in the groups the Set
 | Kind | a key: never readable, in no shell |
 
 ## Places
+
+### `CFG_NOMINATIM_URL`
+
+**Address lookup servers**. The Nominatim servers EiN asks for addresses and places, separated by spaces, from the one that covers least to the one that covers most. A picture's position, or an address in a country, is asked of each in turn until one knows it; a place name that can be anywhere is asked of the last. OpenStreetMap's own server is shared by everyone and blocks an installation that asks too much, so after a few hundred questions EiN asks it four a minute: for a large archive, put a server of your own first.
+
+| | |
+| --- | --- |
+| Who it is for | Everyone (an administrator sets it) |
+| Default | `https://nominatim.openstreetmap.org` |
+| Kind | string |
+| Restarts | `geocoder`, `pipeline-engine` |
+| From the module | Archive |
 
 ### `CFG_WEATHER`
 
@@ -1325,6 +1337,16 @@ Every setting of an EiN with all its modules: 126 of them, in the groups the Set
 | Who it is for | Everyone (an administrator sets it) |
 | Default | `0750` |
 | Kind | mode |
+
+### `CFG_PHONE_UPLOADS`
+
+**Phones' upload folder**. The command that answers where the photos of a phone signing in with Nextcloud's app go, called with what the phone is called. Empty leaves them in a folder of the app's own in the account's home. Archive sets its staging categories here when it is installed.
+
+| | |
+| --- | --- |
+| Who it is for | Everyone (an administrator sets it) |
+| Default | empty, which means the app's own folder in the home |
+| Kind | string |
 
 ### `CFG_PUBLIC_URL`
 

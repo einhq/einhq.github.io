@@ -214,7 +214,7 @@ holding its endpoints, and has a page under <strong>Devices</strong>. A driver f
 <code>devices</code> group makes it. See <a href="../guide/devices.html">Devices</a>.</p>
 <h3 id="device-key">Device key<a class="anchor" href="#device-key" aria-label="Link to this section"></a></h3>
 <p>The key a device carries to write to EiN without signing in, as a phone posting its position does:
-it opens <code>/file/dev/&lt;device&gt;</code> and its endpoints, such as a phone&#39;s track <code>/file/dev/&lt;phone&gt;/position</code>, of that one device for writing, and nothing else. <code>device-key</code> and the
+it lets that one device report to <code>/file/dev/&lt;device&gt;</code>, its logs and its tracks, such as a phone&#39;s <code>/file/dev/&lt;phone&gt;/position</code>, and opens nothing else, none of the device&#39;s controls either. <code>device-key</code> and the
 device&#39;s <strong>Info</strong> tab make, show and take it away. See
 <a href="../admin/devices.html#device-keys">Devices and their keys</a>.</p>
 <h3 id="discard">Discard<a class="anchor" href="#discard" aria-label="Link to this section"></a></h3>
@@ -521,7 +521,7 @@ see what is granted to the <code>guest</code> group. It is off unless set. See <
 brings three, all on <code>/var/pools/media</code>: <code>media-worker</code>, for work done on this machine such as
 thumbnails and transcoding, and <code>models</code>, for work done by a model in the media service such as
 finding faces, with <code>models-second</code>, off unless <code>CFG_MODEL_SECOND_SLOTS</code> is set above 0, beside it.
-See <a href="../media/index.html#the-workers">The workers</a>,
+The Archive adds <code>geocoder</code>, for the address lookups. See <a href="../media/index.html#the-workers">The workers</a>,
 and <a href="../admin/processing.html">Processing and pipelines</a> for workers in general.</p>
 
         </article>

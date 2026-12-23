@@ -14,7 +14,7 @@ The next photo of the same stranger finds the first one, sees that it already be
 
 Two faces in the same photo are never made the same person automatically, and nobody is recognised in a photo taken before they were born: once a person has a birth date, a look-alike in an older photo, such as an older brother or sister, is somebody else. Voices work the same way across recordings and the sound of videos: a voice that matches nobody starts an unidentified person when it speaks for at least 10 seconds in all in one recording, and two voices in one recording are never made the same person. In a video, a face seen speaking in step with a voice counts as evidence of who is speaking.
 
-A face in a photo or video that is [hidden](../guide/access.md#hide-something-from-your-own-sign-in) decides nothing outside it: no other face, a camera's included, is recognised by it, and it starts no unidentified person. It can still join someone recognised from other photos, which only those who see the hidden photo see, and you can name it yourself while hidden things show. Once the photo is shown again, its faces count like any others, and one that matched nobody can start an unidentified person.
+A face in a photo or video that is [hidden](../guide/access.md#hide-something-from-your-own-sign-in) decides nothing outside it: no other face, a camera's included, is recognised by it, and it starts no unidentified person. It can still join someone recognised from other photos, which only those who see the hidden photo see, and you can name it yourself while hidden things show. Once the photo is shown again, its faces count like any others, and one that matched nobody can start an unidentified person. The voices in a hidden recording or video are treated the same way.
 
 ![A detected face with three outcomes: it joins a person it clearly matches, named or not, when it is at least 40 px across; it starts an unidentified person when it matches nobody but is clear and at least 48 px across; or it stays unknown, marked Unidentified; below them the actions a person can take: Name or Add to someone, Split off as someone new or Move to…, and Not a person or Not a face](../diagrams/faces.svg "Recognition decides on its own, and anything a person decides afterwards is kept.")
 
@@ -217,6 +217,39 @@ On the **Media** tab you can select pictures as in an album. If you may change t
 On a phone, the tabs show only their icons, except the one that is open, and the header's buttons fold into ⋮.
 
 ![Helen Okafor's page on a phone: her picture across the top, "Born 1958 · 68", Crouch End and "40 photos · 1968–2025", a row with the Timeline tab and six tab icons, and her timeline of albums by year](../../assets/shots/phone-person.webp "On a phone the same page fits one column; the tab icons are in the same order as on a computer.")
+
+## Your picture and the person you are
+
+An account's picture is the person in the archive that it is linked to. Helen Okafor's account, for example, can be
+linked to her page among the **People**, and then:
+
+- your picture in the top bar and on your profile is her cover photo;
+- the account menu has **Me** above **Favourites**, which opens her page;
+- **News** on **Home** shows her picture beside the albums you add;
+- her picture is beside your name on the comments you write on a picture;
+- an event or note you add to an album starts with her under **Written by**;
+- staging uses her homes to tell a trip from days at home when it suggests albums; see
+  [Sorting in staging](staging.md).
+
+Without a link, the picture is the initials of the account's name ([Your profile](../guide/profile.md#your-picture-and-the-person-you-are)).
+
+There is no button to link an account to a person. An administrator makes the link in the terminal
+with `user set-person`, giving the account and the person. For the account `helen` and the person
+whose page is at `/people/Helen_Okafor`:
+
+```bash
+# in EiN's terminal, as the administrator
+user set-person helen /archive/people/Helen_Okafor
+```
+
+Helen sees her picture and **Me** the next time her page loads. Running it again with another
+person moves the link; a person can be linked to one account only, and the command refuses one that
+another account already has. `user set-person helen --none` takes the link away again; removing a
+link never removes the person it points at.
+
+The link is a softlink named `person` in the account's folder under `/etc/users`, so
+`ls -l /etc/users/helen/person` shows it, and `user-list --json` gives each account's as
+`personPath`.
 
 ## Correct a person's faces
 

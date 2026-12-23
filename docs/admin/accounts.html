@@ -214,7 +214,7 @@ their profile (see <a href="../guide/profile.html#change-your-name-and-descripti
 administrator sets the e-mail address. Empty the field and save to remove it. <strong>Save profile</strong> stays
 greyed out while <strong>Display name</strong> is empty: every account has a name.</p>
 <p>The account&#39;s picture is not set here: with the <a href="../archive/index.html">Archive</a> installed, it is the
-cover photo of the person in the archive that the account is linked to. <a href="../guide/profile.html#your-picture-and-the-person-you-are">Your picture and the person you are</a>
+cover photo of the person in the archive that the account is linked to. <a href="../archive/people.html#your-picture-and-the-person-you-are">Your picture and the person you are</a>
 shows how to make that link in the terminal.</p>
 <h3 id="username">Username<a class="anchor" href="#username" aria-label="Link to this section"></a></h3>
 <p>Type a new username and choose <strong>Rename</strong>. It follows the same rules as a new account&#39;s, and no
@@ -224,7 +224,9 @@ and these take the new name with them:</p>
 <ul>
 <li>their home folder, such as <code>/home/helen</code>, with every link in EiN to something in it;</li>
 <li>their personal group, and their place in other groups;</li>
-<li>the settings that name them, such as the default owner.</li>
+<li>the settings that name them, such as the default owner;</li>
+<li>what modules keep by their name, such as the <a href="../todo/index.html">todo items</a> they are to do or
+have done.</li>
 </ul>
 <p>Renaming signs them out everywhere, so tell them the new name. Addresses kept outside EiN that go
 through their home folder, such as an SFTP program&#39;s bookmark, need the new name too. The built-in
@@ -255,8 +257,8 @@ once, sign them out everywhere with <strong>Disable sign-in</strong> and then <s
 beside it. Their current password stops working at once, in the browser, over SSH and SFTP and
 over WebDAV, and they are signed out wherever they were signed in: browsers, terminals, SSH
 connections and the app. Setting your own password signs you out everywhere but where you set it. A
-program using <a href="../guide/webdav.html">WebDAV</a>, such as a phone&#39;s backup app, sends the password with
-every request, so it needs the new one at once.</p>
+program using <a href="../guide/webdav.html">WebDAV</a> with their password sends it with every request, so it needs
+the new one at once. The <a href="#phones-and-apps">phones and apps</a> with a password of their own go on working.</p>
 <p>EiN has no rules for passwords: it takes any password that is not empty. It sends no e-mail, so it
 has no &quot;forgot password&quot; of its own, and cannot make someone choose a new password at their next
 sign-in. When someone has forgotten theirs, or has never had one, send them a
@@ -283,12 +285,18 @@ then, anyone who has the link can choose the account&#39;s password, so send it 
 disabled account gets no link: choose <strong>Enable sign-in</strong> first, and a link made before it was
 disabled works again once it is enabled, if it has not expired. In the terminal,
 <code>user-invite &lt;username&gt; --new --days 30</code> makes one that works longer, up to 90 days.</p>
+<h3 id="phones-and-apps">Phones and apps<a class="anchor" href="#phones-and-apps" aria-label="Link to this section"></a></h3>
+<p>The phones and programs that reach their files with a password of their own: a phone let in with
+<a href="../guide/phone.html#with-the-nextcloud-app">Nextcloud&#39;s app</a>, or a program they made a password for. Each says
+when it was last used and from where. <strong>Remove</strong> stops one at its next request, for example when a
+phone is lost and its owner cannot do it. Only the person can make one, on
+<a href="../guide/profile.html#phones-and-apps">their profile</a>.</p>
 <h3 id="sign-in-and-removal">Sign-in and removal<a class="anchor" href="#sign-in-and-removal" aria-label="Link to this section"></a></h3>
 <p><strong>Signed in now</strong> lists where the person is signed in: <strong>In the browser</strong>, <strong>Over SSH</strong> or <strong>In a
 terminal</strong>, each with the address it comes from and since when. Earlier sign-ins, failed ones
 included, are on the Status page&#39;s <a href="monitoring.html#the-activity-tab">Activity tab</a>.</p>
 <p><strong>Disable sign-in</strong> signs them out everywhere at once, ends what they have running, and keeps them
-out of the browser, SSH, SFTP and WebDAV alike. Nothing they own is changed, but a home folder with
+out of the browser, SSH, SFTP, WebDAV and their phones&#39; apps alike. Nothing they own is changed, but a home folder with
 nothing in it but empty folders, as someone who never used EiN leaves it, is removed: a disabled
 account then leaves nothing behind. The button then reads <strong>Enable sign-in</strong>, which lets them sign
 in again with their password and makes their home folder again, empty, if it was removed. A disabled account is
@@ -334,13 +342,17 @@ anyone later, here or on their own page.</li>
 <li>Choose <strong>Create group</strong>. EiN says &quot;Created family.&quot; and opens it.</li>
 </ol>
 <p>The Groups list shows each group&#39;s title and name, and up to four of its members&#39; faces with a
-count of the rest. <code>users</code> reads <strong>Everyone</strong>. Personal groups are hidden until you switch on
-<strong>Show personal groups</strong> at the foot of the list, which is there only when there are some.</p>
+count of the rest. <code>users</code> reads <strong>Everyone</strong>. Groups that open a feature rather than name people to
+share with come last, under <strong>Feature groups</strong>: <code>ssh</code>, <code>sudo</code>, <code>devices</code> and every group a module is
+<a href="modules.html#keep-a-module-to-some-groups">kept to</a>. The Access dialog offers them last too. Personal
+groups are hidden until you switch on <strong>Show personal groups</strong> at the foot of the list, which is there
+only when there are some.</p>
 <p>In a group&#39;s panel:</p>
 <ul>
 <li><strong>Profile</strong> changes its <strong>Title</strong> and <strong>Description</strong>, saved with <strong>Save profile</strong>.</li>
 <li><strong>Name</strong> changes what commands and settings call the group: type the new one and choose <strong>Rename</strong>.
-Its shared home moves with it, its members stay, and what is shared with it stays shared.
+Its shared home moves with it, its members stay, what is shared with it stays shared, and
+what modules keep by its name follows.
 Built-in groups keep their names, and a personal group is renamed with its account.</li>
 <li><strong>Members</strong> has a box per account: tick to add, untick to remove. Whoever you tick sees everything
 shared with the group, from their next sign-in. Beside each member is <strong>Member</strong> or <strong>Admin</strong>,
@@ -441,7 +453,7 @@ failed try.</p>
 hidden things. Work EiN does for someone in the background, such as sorting their inbox, sees what
 they see with hidden things hidden. EiN&#39;s own work — making renditions, recognising faces, the
 hourly sweeps — sees them, but what it works out for everyone, an album&#39;s cover or count or who a
-face elsewhere is, leaves them out.</p>
+face or voice elsewhere belongs to, leaves them out.</p>
 <h2 id="what-new-accounts-start-with">What new accounts start with<a class="anchor" href="#what-new-accounts-start-with" aria-label="Link to this section"></a></h2>
 <p>The <strong>Permissions</strong> tab has three cards. Each says in a sentence what its saved values come to, and
 each setting on it is saved on its own with <strong>Save change</strong>, as on the <strong>System</strong> tab. A value
@@ -477,7 +489,7 @@ changed here is marked <strong>Set here</strong>, and <strong>Restore inherited 
 <td><strong>Access</strong></td>
 <td><strong>Owner</strong>, <strong>Group</strong>, <strong>Permissions</strong></td>
 <td>Who owns anything created as shared, such as a new album with the Archive, which group it is shared with, and what the owner, the group and everyone else may do with it.</td>
-<td>creator, <code>users</code>, <code>0750</code></td>
+<td>creator, the creator&#39;s primary group, <code>0750</code></td>
 </tr>
 </tbody></table>
 </div>
@@ -491,7 +503,7 @@ explains what visitors see when it is on.</p>
 <a href="../reference/settings.html#cfg_default_access_group"><code>CFG_DEFAULT_ACCESS_GROUP</code></a> and
 <a href="../reference/settings.html#cfg_default_access_mode"><code>CFG_DEFAULT_ACCESS_MODE</code></a>. They apply to what is
 created after you change them; <a href="../start/first-steps.html#decide-who-sees-what">First steps</a> suggests
-values for common households, and <a href="../guide/access.html#how-new-albums-start-out">How new albums start out</a>
+values for common households, and <a href="../archive/albums.html#how-new-albums-start-out">How new albums start out</a>
 shows how each person can narrow them.</p>
 <figure class="shot"><a href="../../assets/shots/settings-permissions@2x.webp"><img src="../../assets/shots/settings-permissions.webp" srcset="../../assets/shots/settings-permissions.webp 1x, ../../assets/shots/settings-permissions@2x.webp 2x" alt="The Permissions tab: the New users, Visitors and Access cards, each with a sentence saying what its values come to" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>Each card says in plain words what new accounts, visitors and new albums get</figcaption></figure>
 <h2 id="let-a-second-person-administer">Let a second person administer<a class="anchor" href="#let-a-second-person-administer" aria-label="Link to this section"></a></h2>
@@ -679,7 +691,7 @@ list every option.</p>
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/admin/accounts.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#where-accounts-are-managed">Where accounts are managed</a></li><li><a href="#the-accounts-and-groups-ein-starts-with">The accounts and groups EiN starts with</a></li><li><a href="#create-an-account">Create an account</a></li><li><a href="#change-an-account">Change an account</a></li><li class="nested"><a href="#profile">Profile</a></li><li class="nested"><a href="#username">Username</a></li><li class="nested"><a href="#groups">Groups</a></li><li class="nested"><a href="#password">Password</a></li><li class="nested"><a href="#sign-in-link">Sign-in link</a></li><li class="nested"><a href="#sign-in-and-removal">Sign-in and removal</a></li><li><a href="#delete-an-account">Delete an account</a></li><li><a href="#create-and-change-groups">Create and change groups</a></li><li class="nested"><a href="#a-groups-shared-home">A group's shared home</a></li><li class="nested"><a href="#delete-a-group">Delete a group</a></li><li class="nested"><a href="#a-groups-admins">A group's admins</a></li><li class="nested"><a href="#hidden-things">Hidden things</a></li><li><a href="#what-new-accounts-start-with">What new accounts start with</a></li><li><a href="#let-a-second-person-administer">Let a second person administer</a></li><li><a href="#signing-in-and-why-it-fails">Signing in and why it fails</a></li><li><a href="#from-the-terminal">From the terminal</a></li><li><a href="#when-something-goes-differently">When something goes differently</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#where-accounts-are-managed">Where accounts are managed</a></li><li><a href="#the-accounts-and-groups-ein-starts-with">The accounts and groups EiN starts with</a></li><li><a href="#create-an-account">Create an account</a></li><li><a href="#change-an-account">Change an account</a></li><li class="nested"><a href="#profile">Profile</a></li><li class="nested"><a href="#username">Username</a></li><li class="nested"><a href="#groups">Groups</a></li><li class="nested"><a href="#password">Password</a></li><li class="nested"><a href="#sign-in-link">Sign-in link</a></li><li class="nested"><a href="#phones-and-apps">Phones and apps</a></li><li class="nested"><a href="#sign-in-and-removal">Sign-in and removal</a></li><li><a href="#delete-an-account">Delete an account</a></li><li><a href="#create-and-change-groups">Create and change groups</a></li><li class="nested"><a href="#a-groups-shared-home">A group's shared home</a></li><li class="nested"><a href="#delete-a-group">Delete a group</a></li><li class="nested"><a href="#a-groups-admins">A group's admins</a></li><li class="nested"><a href="#hidden-things">Hidden things</a></li><li><a href="#what-new-accounts-start-with">What new accounts start with</a></li><li><a href="#let-a-second-person-administer">Let a second person administer</a></li><li><a href="#signing-in-and-why-it-fails">Signing in and why it fails</a></li><li><a href="#from-the-terminal">From the terminal</a></li><li><a href="#when-something-goes-differently">When something goes differently</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
     </div>
   </body>
 </html>

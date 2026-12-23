@@ -15,13 +15,13 @@ An album, and everything in it, can be seen by:
 
 - **its owner**, usually whoever made it, who can always see and change it;
 - **the people and groups it is shared with**, each with **Can view** or **Can edit**;
-- **everyone with an account**, when it is shared with them, as most albums are;
+- **everyone with an account**, when it is shared with them;
 - **visitors who are not signed in**, only when the administrator lets visitors browse and the
   album is shared with them;
 - **anyone with its link**, a link you send to someone without an account.
 
-On a standard installation a new album starts out seen by everyone with an account and changed only
-by you. [How new albums start out](#how-new-albums-start-out) has the details.
+Unless the administrator has chosen a group to share new albums with, a new album starts out seen
+only by you, until you share it. [How new albums start out](../archive/albums.md#how-new-albums-start-out) has the details.
 
 > [!NOTE]
 > The administrator sees and can change everything, private albums included, once they show
@@ -47,7 +47,7 @@ With the Archive installed, its pages offer **Access** as well:
 - **One photo, video or recording**: open it in the viewer and choose **Access** on its toolbar
   (see [Viewing photos, videos and recordings](../archive/viewer.md#change-a-file-from-the-toolbar)).
 - **Several photos of an album**: select them and choose **Access** in the selection bar; see
-  [Keep some photos private in a shared album](#keep-some-photos-private-in-a-shared-album).
+  [Keep some photos private in a shared album](../archive/albums.md#keep-some-photos-private-in-a-shared-album).
 
 The chip under an album's title, and the one in the viewer's details panel, both the Archive's,
 open the same dialog; see [The visibility chip](#the-visibility-chip). Opened by someone who may
@@ -91,8 +91,9 @@ The button that matches the list is highlighted. A preset only fills the list; *
 it.
 
 **Default** is the sharing your administrator chose for what is created as shared, under
-**Settings → Permissions → Access**; resting the pointer on it says whom it shares with. On a
-standard installation that is everyone with an account, who can view it. Where the administrator
+**Settings → Permissions → Access**; resting the pointer on it says whom it shares with. Until
+the administrator chooses a group, the album keeps the group it has, which can view it, and every
+other person and group is taken away: an album you made yourself is then usually seen only by you. Where the administrator
 also named an owner, **Default** gives the album to that person, and the dialog shows them as its
 owner before you save; you then keep only the access the default sharing gives you. It is not
 **Who has access to what you create** on your profile, which is yours alone.
@@ -102,7 +103,7 @@ the link until you choose **Delete link** under **Share with a link**.
 
 On a photo that has its own access there is a third button, **Same access as the album**. It gives the
 photo the album's access, and lets the album's later changes reach it again. See
-[Give photos the album's access again](#give-photos-the-albums-access-again).
+[Give photos the album's access again](../archive/albums.md#give-photos-the-albums-access-again).
 
 ### People with access
 
@@ -160,7 +161,7 @@ person without an account see an album, send them a link instead.
 inside are left as they are:
 
 - photos that have their own access (see
-  [Keep some photos private in a shared album](#keep-some-photos-private-in-a-shared-album));
+  [Keep some photos private in a shared album](../archive/albums.md#keep-some-photos-private-in-a-shared-album));
 - what you may not change, or may not even see.
 
 The dialog says what happened under the list: "Saved.", followed by "2 items inside have their own
@@ -272,54 +273,9 @@ links, which it does every hour by default. While it is still listed, choose a n
 
 ## Keep some photos private in a shared album
 
-With the Archive installed, you can keep a few photos of a shared album to yourself, or show them
-to fewer people, without moving them out of the album.
-
-![An album with a day's photos selected and the selection bar at the bottom: 24 selected and its Actions menu open, with Favourite, Download, Add to album, Move to album, Set time, the rotate and mirror actions, Stack, Set as cover, Access, Make private, Hide, Set location, Label and Delete](../../assets/shots/selection.webp "Access in the selection bar gives the chosen photos access of their own, apart from the album's.")
-
-1. In the album, select the photos: tick the round box in a picture's top-left corner,
-   <kbd>Ctrl</kbd>-click (<kbd>⌘</kbd>-click on a Mac) to add more, or <kbd>Shift</kbd>-click to add
-   a range. On a phone, press and hold a picture. [Albums](../archive/albums.md) has every way to select.
-2. Choose **Access** in the selection bar at the bottom. The dialog is headed **Access to 3 photos**,
-   with "In “Christmas at the cottage”" under it.
-3. Choose **Their own access**: "Only those you choose below. They keep this when the album's
-   access changes, and the album's link does not open them."
-4. Under **People with access**, the photos start with nobody but their owner ("Each keeps its
-   owner, who can always see and change it."). Leave it so to keep them to yourself, or add the
-   people or groups who should still see them.
-5. Choose **Save**. EiN says "3 photos now have their own access".
-
-Everyone else no longer sees those photos in the album at all, and the album's link does not open
-them. When the album's sharing changes later, they keep theirs.
-
-If you may change the album, a pin in the corner of a picture marks one that has its own
-access; resting the pointer on it says "Has its own access". A folder inside an album can carry
-the pin too. People who may only look at the album do not see it.
-
-**Access** in the selection bar is greyed out when the selection includes a picture that is only
-linked into this album from another album. Such a picture has the sharing of the album it lives
-in; change it there.
-
-Selecting only photos that already have their own access opens the dialog on
-**Their own access**, with the first photo's people, so you can change who sees them.
-
-### Give photos the album's access again
-
-There are three ways:
-
-- **From the selection bar.** Select the photos, choose **Access**, then **Same access as the album**:
-  "Whoever can see “Christmas at the cottage” can see them. When the album's access changes, they
-  change with it." Choose **Save**. EiN says "3 photos now have the same access as the album".
-- **From the album's Access dialog.** **With their own access**, with a count beside it, lists the
-  photos that have their own access: "These have their own access: changes to the album's access,
-  and its link, do not reach them." Each row shows the photo, its name and **Private**,
-  **Different access** or **Open to visitors**. **Same access as the album** on a row puts that photo
-  back at once, and **All with the album's access** puts every one of them back, listed or not. The
-  first five are listed; **Show all 12** lists the rest. The list stops at 50, and "And 7 more."
-  under it counts the others.
-- **From the viewer.** Open the photo, choose **Access** on its toolbar, and the dialog says "It
-  has its own access: changes to that of the album “Christmas at the cottage” do not reach it." Choose
-  **Same access as the album**, then **Save**.
+With the Archive installed, photos of a shared album can have access of their own, so that only you, or fewer
+people, see them, without moving them out of the album:
+[Keep some photos private in a shared album](../archive/albums.md#keep-some-photos-private-in-a-shared-album).
 
 ## Hide something from your own sign-in
 
@@ -340,7 +296,8 @@ With the Archive installed:
   **Make private**. When every selected photo is hidden it says **Unhide**.
 - **A photo, an album or a folder:** open **Access** and turn on **Hidden** under **Who can see it**
   ("Seen only while hidden things are shown, by whoever may see it, with everything in it."), then
-  **Save**. An album or folder is hidden with everything in it.
+  **Save**. An album or folder is hidden with everything in it, and so is what you add to it later,
+  for as long as it lies there.
 
 Only the owner, or the administrator, hides something or shows it again; the switch is there for
 them alone. No password is needed. While your sign-in does not show hidden things, what you hid is
@@ -354,7 +311,7 @@ brings every link back.
 
 What EiN works out for everyone leaves it out as well: an album's stacks, time span, count and cover,
 and a duplicate in a staging area, which no longer names it as its original. Nobody is
-[recognised](../archive/people.md#how-faces-become-people) elsewhere by a face in it either. A
+[recognised](../archive/people.md#how-faces-become-people) elsewhere by a face or voice in it either. A
 speaker or screen plays none of it, and a screen's `show` keeps only the line it is on, not what it
 showed before.
 
@@ -395,7 +352,7 @@ changes to how its album is shared do not reach them." An album made private is 
 nobody else gets to what it holds, which keeps its own access for when the album is shared again.
 It stays in your sight; hide it as well to keep it out of your own sign-in. **Make not private**, in
 the same places, shares a photo like its album again, and an album the way new albums start out
-(see [How new albums start out](#how-new-albums-start-out)).
+(see [How new albums start out](../archive/albums.md#how-new-albums-start-out)).
 
 ### From the terminal
 
@@ -504,36 +461,9 @@ show-as --off --session                # asks for your password; shows everythin
 
 ## How new albums start out
 
-Albums come with the Archive. **Create → Album** asks only for a name and a description. The new
-album gets the sharing your new albums start with, which comes from two places, both EiN's own
-settings.
-
-**The administrator's default access**, under **Settings → Permissions → Access**, sets who may
-see and change anything created as shared, which group it is shared with, and, if they choose, an
-account that owns it instead of its creator. On a standard installation the group is `users`, so
-a new album is seen by everyone with an account and changed only by you. See
-[Permissions in depth](../admin/permissions.md).
-
-**Your own preference** narrows or widens that. Choose your picture at the right of the top bar,
-then **Profile**, the **Preferences** tab, and **Who has access to what you create**:
-
-| Choice     | A new album starts out                                                                                                                                             |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `default`  | As the administrator set it. This is the choice until you change it.                                                                                               |
-| `private`  | Seen by you alone, and yours even where the administrator chose another owner. Its chip says **Private**.                                                          |
-| `shared`   | Seen by the administrator's default group. On a standard installation that is everyone with an account; with a narrower group, such as `family`, only its members. |
-| `everyone` | Seen by the default group and by everyone with an account. It never includes visitors who are not signed in.                                                       |
-
-Change the choice and **Save change** appears under it. [Your profile, favourites and trash](profile.md) has more on preferences.
-
-The preference applies to albums you create with **Create → Album**, and to new albums you make
-when you file pictures from your staging area with **Create album**. Pictures filed there into an
-existing album take that album's sharing; see
-[Sorting in staging](../archive/staging.md#file-a-group). Anything else you create, such as a person or a
-location, or a picture you upload into an album, takes the sharing of where it is created.
-
-Changing the preference changes no album you already have. To change one, use its **Access**
-dialog.
+Albums come with the Archive. A new one is shared as the administrator's default access says, which your own
+**Who has access to what you create** narrows or widens:
+[How new albums start out](../archive/albums.md#how-new-albums-start-out).
 
 ## What you cannot see
 

@@ -289,6 +289,9 @@ from the page, and the EiN app can keep sending the new ones by itself; see <a h
 <p>On the Media page, <strong>Search with a picture</strong> can take a photo with the camera and find what looks
 like it; see <a href="../archive/search.html#search-with-a-picture">Search with a picture</a>.</p>
 <h2 id="back-up-your-phone-automatically">Back up your phone automatically<a class="anchor" href="#back-up-your-phone-automatically" aria-label="Link to this section"></a></h2>
+<p>A phone can send every new photo and video to EiN by itself, in one of three ways: with
+<a href="#with-the-nextcloud-app">Nextcloud&#39;s app</a> from the phone&#39;s store, on an iPhone or Android; with the
+EiN app, on Android, as follows; or with <a href="#with-another-backup-app">another app</a> that knows WebDAV.</p>
 <p>With the Archive installed, the <a href="#the-ein-app">EiN app</a> on an Android phone sends every new photo
 and video into your staging area by itself, the way Google Photos backs up a phone, at home or away.
 It needs no password and no address of its own: it sends as you, to the EiN it is paired with.</p>
@@ -331,8 +334,55 @@ stopped if it did.</li>
 hours for a full camera roll: leave the phone on Wi-Fi and charging. The photos arrive in the
 category as an upload does: they are prepared, frozen and grouped, and wait in <strong>Sort</strong> until you
 file them; see <a href="../archive/staging.html">Sorting in staging</a>.</p>
+<h3 id="with-the-nextcloud-app">With the Nextcloud app<a class="anchor" href="#with-the-nextcloud-app" aria-label="Link to this section"></a></h3>
+<p>On an iPhone, or an Android phone that gets its apps only from Google Play, use the app of
+<a href="https://nextcloud.com">Nextcloud</a>, a server of the same kind as EiN. EiN answers the app as a Nextcloud
+server would, so there is nothing to set up on it, but it must have an address that begins with
+<code>https://</code> for the phone to reach it away from home; see <a href="../admin/network.html#put-ein-behind-https">Put EiN behind HTTPS</a>.</p>
+<ol>
+<li><strong>Install Nextcloud</strong> from Google Play or the App Store, open it and choose <strong>Log in</strong>.</li>
+<li><strong>Type your EiN&#39;s address</strong>, such as <code>https://ein.wrenfield.example</code>. The phone&#39;s browser opens
+EiN. Sign in there if it asks you to.</li>
+<li><strong>Let the app in.</strong> EiN asks <strong>Let Nextcloud for Android in?</strong>, or for iPhone and iPad. Under
+<strong>Call this phone</strong> give it a name you know it by, such as <code>Helen&#39;s phone</code>, choose <strong>Allow</strong>, and
+go back to the app.</li>
+<li><strong>Turn on its automatic upload.</strong><ul>
+<li>On Android, open the app&#39;s menu, then <strong>Settings</strong> and <strong>Auto upload</strong>. <strong>Camera</strong> is listed
+twice, once for photos and once for videos: for each, choose <strong>Configure</strong> in its menu, turn it
+on and choose <strong>Save</strong>. <strong>Only upload on unmetered Wi-Fi</strong> is on at first. Then choose <strong>Allow
+background activity</strong> at the top, or Android may hold photos back for hours.</li>
+<li>On an iPhone, open <strong>More</strong>, <strong>Settings</strong> and <strong>Auto upload</strong>, choose the albums, and turn on
+<strong>Auto upload photos</strong> and <strong>Auto upload videos</strong>. An iPhone lets an app work in the
+background only now and then, so open Nextcloud once in a while.</li>
+</ul>
+</li>
+<li><strong>Leave the folder it uploads to as it is.</strong> EiN knows it and sends what arrives there to staging.</li>
+</ol>
+<p>The photos go into a <a href="../archive/staging.html#categories">category</a> of your staging area called what you
+called the phone, made when you let the app in, and wait there in <strong>Sort</strong> until you file them. A phone
+you let in again under the same name goes on in the same category. The app shows it as its own upload
+folder, <strong>InstantUpload</strong> on Android and <strong>Photos</strong> on an iPhone, beside the rest of your home folder.</p>
+<p>What the app does then:</p>
+<ul>
+<li><strong>It sends what is new</strong>, on Wi-Fi alone if you choose so. On Android, <strong>Also upload existing files</strong>, on at first, sends the photos already on the phone too; on an iPhone, <strong>All photos and videos</strong> does.</li>
+<li><strong>A long video goes in pieces.</strong> When the connection drops, it goes on where it stopped at the app&#39;s next round, within about a quarter of an hour on Android.</li>
+<li><strong>A photo you file or discard is not sent again.</strong> The app keeps its own list of what it has sent.
+If you install it anew and have it send everything again, photos you already have wait on the
+category&#39;s <strong>Duplicates</strong> tab, where you take them away in one go; see
+<a href="../archive/duplicates.html">Duplicates</a>.</li>
+<li><strong>Nothing you delete on the phone is deleted in EiN.</strong> Deleting a file inside the Nextcloud app
+does delete it in EiN, into your <a href="profile.html#the-trash">trash</a>.</li>
+</ul>
+<p>The app never learns your password. EiN gives it one of its own, which opens your files and nothing
+else, and lists it on your profile&#39;s <strong>Security</strong> tab under <strong>Phones and apps</strong>. Removing it there
+signs the app out, for example when the phone is lost; see
+<a href="profile.html#phones-and-apps">Phones and apps</a>.</p>
+<p>The app is made for Nextcloud, so some of what it offers does nothing here: sharing, comments, tags,
+its search and its notifications. Its <strong>Media</strong>, <strong>Favorites</strong> and <strong>Albums</strong> tabs stay empty, whatever
+you have in EiN: look at your photos in EiN itself, in the phone&#39;s browser. Nextcloud&#39;s program for computers cannot sync with EiN yet, and EiN
+refuses it when it signs in.</p>
 <h3 id="with-another-backup-app">With another backup app<a class="anchor" href="#with-another-backup-app" aria-label="Link to this section"></a></h3>
-<p>A phone without the EiN app can send its photos with an app that copies a folder one way to EiN&#39;s
+<p>A phone with neither app can send its photos with any app that copies a folder one way to EiN&#39;s
 <a href="webdav.html">WebDAV</a> address, which needs EiN at an address that begins with <code>https://</code>. The steps
 below use FolderSync, which is free, with ads, on Google Play; another app that copies a folder one
 way to a WebDAV server, and never deletes there, can do the same. The names of its settings differ
@@ -344,8 +394,7 @@ call it after the phone, for example <code>Helen&#39;s phone</code>, and choose 
 the folder to give the app, each with a button that copies it.</p>
 </li>
 <li><p><strong>Add an account in the app.</strong> In FolderSync, add a <strong>WebDAV</strong> account with EiN&#39;s address and
-<code>/dav</code> after it, for example <code>https://ein.wrenfield.example/dav</code>, and your EiN username and
-password.</p>
+<code>/dav</code> after it, for example <code>https://ein.wrenfield.example/dav</code>, your EiN username, and an <a href="profile.html#phones-and-apps">app password</a> you make for it.</p>
 </li>
 <li><p><strong>Add a folder pair</strong> from the phone to EiN, one way:</p>
 <ul>
@@ -740,7 +789,7 @@ home, for administrators.</li>
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/guide/phone.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#open-ein-on-your-phone">Open EiN on your phone</a></li><li><a href="#what-changes-on-a-small-screen">What changes on a small screen</a></li><li class="nested"><a href="#page-headers-on-a-phone">Page headers on a phone</a></li><li><a href="#open-the-menu">Open the menu</a></li><li><a href="#pinch-press-and-tap-in-a-grid">Pinch, press and tap in a grid</a></li><li><a href="#the-viewer-on-a-phone">The viewer on a phone</a></li><li><a href="#upload-from-your-phone">Upload from your phone</a></li><li><a href="#back-up-your-phone-automatically">Back up your phone automatically</a></li><li class="nested"><a href="#with-another-backup-app">With another backup app</a></li><li><a href="#report-where-your-phone-is">Report where your phone is</a></li><li><a href="#the-ein-app">The EiN app</a></li><li><a href="#put-ein-on-your-home-screen">Put EiN on your home screen</a></li><li><a href="#share-pictures-to-ein">Share pictures to EiN</a></li><li><a href="#without-a-connection">Without a connection</a></li><li><a href="#what-a-phone-does-not-have">What a phone does not have</a></li><li><a href="#when-something-goes-differently">When something goes differently</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#open-ein-on-your-phone">Open EiN on your phone</a></li><li><a href="#what-changes-on-a-small-screen">What changes on a small screen</a></li><li class="nested"><a href="#page-headers-on-a-phone">Page headers on a phone</a></li><li><a href="#open-the-menu">Open the menu</a></li><li><a href="#pinch-press-and-tap-in-a-grid">Pinch, press and tap in a grid</a></li><li><a href="#the-viewer-on-a-phone">The viewer on a phone</a></li><li><a href="#upload-from-your-phone">Upload from your phone</a></li><li><a href="#back-up-your-phone-automatically">Back up your phone automatically</a></li><li class="nested"><a href="#with-the-nextcloud-app">With the Nextcloud app</a></li><li class="nested"><a href="#with-another-backup-app">With another backup app</a></li><li><a href="#report-where-your-phone-is">Report where your phone is</a></li><li><a href="#the-ein-app">The EiN app</a></li><li><a href="#put-ein-on-your-home-screen">Put EiN on your home screen</a></li><li><a href="#share-pictures-to-ein">Share pictures to EiN</a></li><li><a href="#without-a-connection">Without a connection</a></li><li><a href="#what-a-phone-does-not-have">What a phone does not have</a></li><li><a href="#when-something-goes-differently">When something goes differently</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
     </div>
   </body>
 </html>

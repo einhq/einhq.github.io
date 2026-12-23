@@ -214,7 +214,7 @@ Usually the language model runs on the same machine as EiN, and nothing you ask 
 Your administrator can choose a hosted provider's model instead. The chat then shows a line above the question box, with a globe icon, naming the provider, for example:
 
 ```text
-Answered by OpenAI: your questions, and the names, places and search results used to answer them, leave this server.
+Answered by OpenAI: your questions, and what is read to answer them, names, places, search results and the text of documents, leave this server.
 ```
 
 With a provider, what goes there is your questions, what is on your screen (the page's name and the path of the thing or picture it shows), your name, and what the commands printed: names, dates, places, captions, and the text of files the assistant read. Pictures, videos and recordings themselves are never sent. Searches you type as sentences are read by the same model, so they go to the provider too. [The language model](language-model.md) has the details for administrators.

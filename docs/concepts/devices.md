@@ -94,6 +94,7 @@ What a control takes is its schema:
 | `number`    | A number, within the control's least and greatest and in its steps                       | a thermostat's 21.5 |
 | `enum`      | One of the control's options                                                             | a heat pump's `eco` |
 | `text`      | Any line                                                                                 | a display's message |
+| `color`     | A colour, `#rrggbb` or `r,g,b`                                                           | a lamp's `#ff8000`  |
 | `momentary` | `press`: something the device does once, with no state                                   | a restart, a chime  |
 
 `toggle` needs a state the device has reported; before the first, it is refused. A value the schema
@@ -292,8 +293,8 @@ administrator may do.
 
 Over HTTP the device's file in the tree takes the same writes at `/file/dev/<device>` and
 `/file/dev/<device>/<endpoint>`, where a body of a bare value, such as `21.4`, is kept as
-`{"value": 21.4}`, and a phone posts its position to its track, `/file/dev/<phone>/position`. A device cannot sign in, so it sends its **device key** with them, which opens its
-own folder for these writes and nothing else; see
+`{"value": 21.4}`, and a phone posts its position to its track, `/file/dev/<phone>/position`. A device cannot sign in, so it sends its **device key** with them, which lets it
+report to itself, its logs and its tracks and nothing else, not write a control; see
 [Devices and their keys](../admin/devices.md#device-keys).
 
 ## Readings on the bus

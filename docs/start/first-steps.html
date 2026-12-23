@@ -259,7 +259,7 @@ Each setting says what it does and which module brought it, and is saved on its 
 <strong>Save change</strong>. <a href="../admin/configuration.html">Configuration</a> explains the page and the same settings
 in the terminal. Start with who sees what.</p>
 <p>Open <strong>Settings → Permissions</strong>. Its cards each say in a sentence what their settings come to.</p>
-<figure class="shot"><a href="../../assets/shots/settings-permissions@2x.webp"><img src="../../assets/shots/settings-permissions.webp" srcset="../../assets/shots/settings-permissions.webp 1x, ../../assets/shots/settings-permissions@2x.webp 2x" alt="Settings → Permissions with the New users, Visitors and Access cards" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>The demo shown here lets visitors browse; a family&#39;s own EiN keeps that off</figcaption></figure>
+<figure class="shot"><a href="../../assets/shots/settings-permissions@2x.webp"><img src="../../assets/shots/settings-permissions.webp" srcset="../../assets/shots/settings-permissions.webp 1x, ../../assets/shots/settings-permissions@2x.webp 2x" alt="Settings → Permissions with the New users, Visitors and Access cards" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>The demo shown here lets visitors browse and shares new albums with Users; a new install does neither</figcaption></figure>
 <p><strong>Visitors.</strong> <strong>Visitors may browse</strong> is <strong>Off</strong> on a new install, and the setting itself advises
 keeping it off for a family&#39;s own archive. Off, anyone who has not signed in is asked to sign in.
 A share link still opens what it was made for (see <a href="../guide/access.html">Access</a>). Turn it on only
@@ -282,18 +282,20 @@ this step speaks of albums for that reason. Its rows:</p>
 </tr>
 <tr>
 <td><strong>Group</strong></td>
-<td>Users, which is everyone with an account</td>
+<td>empty: the creator&#39;s primary group</td>
 <td>the group it is shared with</td>
 </tr>
 <tr>
 <td><strong>Permissions</strong></td>
-<td><strong>Owner</strong> Edit, <strong>Group “users”</strong> View, <strong>Everyone else</strong> None (<code>as 0750</code>)</td>
+<td><strong>Owner</strong> Edit, <strong>Group</strong> View, <strong>Everyone else</strong> None (<code>as 0750</code>)</td>
 <td>what the owner, the group and anyone else may do with it</td>
 </tr>
 </tbody></table>
 </div>
-<p>So on a new install the card reads: &quot;Shared with Users: the owner can change it, members can see
-it, anyone else can&#39;t see it.&quot; Some common choices:</p>
+<p>So on a new install the card reads: &quot;Shared with the creator&#39;s primary group: the owner can change
+it, members can see it, anyone else can&#39;t see it.&quot; An account&#39;s primary group is its own, with nobody
+else in it, unless you change it, so a new album is seen only by the person who made it until they
+share it. Some common choices:</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -302,12 +304,16 @@ it, anyone else can&#39;t see it.&quot; Some common choices:</p>
 </tr>
 </thead>
 <tbody><tr>
-<td>Everyone with an account sees every album, and only its owner changes it</td>
+<td>Each person decides, album by album, who sees it</td>
 <td>nothing: the defaults do this</td>
 </tr>
 <tr>
+<td>Everyone with an account sees every new album, and only its owner changes it</td>
+<td><strong>Users</strong> as <strong>Group</strong></td>
+</tr>
+<tr>
 <td>The family adds to and changes each other&#39;s albums</td>
-<td><strong>Group “users”</strong> to <strong>Edit</strong></td>
+<td><strong>Users</strong> as <strong>Group</strong>, and <strong>Group “users”</strong> to <strong>Edit</strong></td>
 </tr>
 <tr>
 <td>Some accounts are not family, such as friends you share a single album with</td>

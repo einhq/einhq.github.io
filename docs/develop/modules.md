@@ -209,6 +209,21 @@ Module code imports from core only `@ein/client`, the module API. What a command
 | `cmd.env`, `cmd.cwd`                             | The caller's environment, settings included, and working folder                                               |
 | `cmd.interrupted`, `cmd.onInterrupt`             | Whether the person pressed <kbd>Ctrl</kbd>+<kbd>C</kbd>, and a handler for it                                 |
 
+To change a file by what it says, such as one entry of a list, use `cmd.sys.vfs.rewrite`:
+
+```ts
+await cmd.sys.vfs.rewrite(cmd.access, '/archive/recipes/shopping.txt', (text) => `${text}milk\n`);
+```
+
+It hands your function the file's text and puts the answer in its place in one step. Changes to one
+file wait for each other, so two people adding a line at the same moment both keep theirs. Nobody
+reads the file empty in between, as they can when it is opened with `mode: 'w'` and then written.
+The file must exist: make it first with `cmd.sys.vfs.ensure`. Answer `undefined` to leave it as it
+is. Do not rewrite the same file again from inside the function, which would wait forever. Everyone
+who changes the file has to use `rewrite`: a plain write does not wait for it. A module that uses it needs `"coreApi": "^0.16.20"`.
+
+Write a small text file whole the same way, with a function that answers the new text: `rewrite(cmd.access, path, () => text)`.
+
 And the parts of `spec`:
 
 | Field         | What it says                                                                                                                      |
@@ -558,18 +573,18 @@ while true; do
 done
 ```
 
-| Key             | What it does                                                                                                      |
-| --------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `description`   | One line for the **Status**'s services and `service list`                                                         |
-| `restartPolicy` | `on-failure`, `always` or `never`; with a restart policy EiN starts a failed service again                        |
-| `maxRestarts`   | How many restarts within `restartWindow` before the service stays failed; 3 by default                            |
-| `restartWindow` | That window, in milliseconds; 60000 by default                                                                    |
-| `stopTimeout`   | How long a stopping script may take before it is closed, in milliseconds; 5000 by default                         |
-| `env`           | Environment variables for the script                                                                              |
-| `statusCommand` | A command answering the service's health in one line, shown beside its status                                     |
-| `checkCommand`  | A command answering checks for `health`, as JSON `[{ name, state, reason }]` with `ok`, `warn` or `fail`          |
-| `gaugeCommand`  | A command answering meters for `top` and the **Status**, as JSON `[{ label, percent?, value }]`                   |
-| `workClass`     | `background` for a service whose work may wait behind people's: its database connections leave some free for them |
+| Key             | What it does                                                                                                                                                                                           |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `description`   | One line for the **Status**'s services and `service list`                                                                                                                                              |
+| `restartPolicy` | `on-failure`, `always` or `never`; with a restart policy EiN starts a failed service again                                                                                                             |
+| `maxRestarts`   | How many restarts within `restartWindow` before the service stays failed; 3 by default                                                                                                                 |
+| `restartWindow` | That window, in milliseconds; 60000 by default                                                                                                                                                         |
+| `stopTimeout`   | How long a stopping script may take before it is closed, in milliseconds; 5000 by default                                                                                                              |
+| `env`           | Environment variables for the script                                                                                                                                                                   |
+| `statusCommand` | A command answering the service's health in one line, shown beside its status                                                                                                                          |
+| `checkCommand`  | A command answering checks for `health`, as JSON `[{ name, state, reason, docs? }]` with `ok`, `warn` or `fail`; `docs` is the page of this documentation that tells more, as `/docs/archive/places#…` |
+| `gaugeCommand`  | A command answering meters for `top` and the **Status**, as JSON `[{ label, percent?, value }]`                                                                                                        |
+| `workClass`     | `background` for a service whose work may wait behind people's: its database connections leave some free for them                                                                                      |
 
 Module services use `"restartPolicy": "on-failure"`. A service whose name the module stops
 shipping is stopped and removed at the next setup. [Services and logs](../admin/services-logs.md)
@@ -790,15 +805,24 @@ Core asks for some things by a command's name, so a module provides them by nami
 | `onthisday-<x>`  | The home page's "on this day", `MM-DD --limit N`                                               |
 | `members-<type>` | How a node of that type lists its members, for `search --under` and `members`                  |
 | `subject-<kind>` | The media a subject has, for `search --subject <kind>:<ref>`                                   |
+| `renamed-<x>`    | After `user-rename` and `group-rename`: `user <from> <to>` or `group <from> <to>`              |
 
-Each is run with `JSON_OUTPUT=1` and answers a shape that `@ein/api` or `@ein/client` declares.
+Each but `renamed-<x>` is run with `JSON_OUTPUT=1` and answers a shape that `@ein/api` or `@ein/client` declares.
 These prefixes are reserved: a command so named is asked, so do not use them for anything else.
 For the home page, each entry carries a `title`, the `route` of your own page that draws it, and the
 `path` of the node it is about.
 
+A module that keeps usernames, group names or paths under `/groups/<group>` in its files needs a
+`renamed-<x>`, which writes the new name in them; what it keeps by uid or gid needs nothing, since
+those stay. It runs as the administrator, once the account or group, its home and the settings have
+the new name; for an account whose personal group is renamed along, first with `group` and then with
+`user`. The rename is made by then, so when the command exits with anything but 0 the administrator
+gets a warning with the line that runs it again: running it twice must be safe.
+
 Other jobs only one command may do are chosen by a setting the module sets in its `etc/config`:
 `CFG_SEARCH_PARSER` reads the words typed in the search box, `CFG_COMMAND_FINDER` finds commands
-by what they do, and `CFG_LANGUAGE_MODEL` and `CFG_TEXT_EMBEDDER` name the commands a module runs
+by what they do, `CFG_PHONE_UPLOADS` answers the folder the photos of a phone go into that is let in
+with [Nextcloud's app](../guide/phone.md#with-the-nextcloud-app), and `CFG_LANGUAGE_MODEL` and `CFG_TEXT_EMBEDDER` name the commands a module runs
 for a language model or text vectors. The settings are in
 [the settings reference](../reference/settings.md).
 

@@ -2,9 +2,9 @@
 
 # Todo commands
 
-The commands the todo module adds. They are there once the module is installed. 18 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
+The commands the todo module adds. They are there once the module is installed. 19 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
 
-[events-todo](#events-todo) · [todo-about](#todo-about) · [todo-add](#todo-add) · [todo-archive](#todo-archive) · [todo-comment](#todo-comment) · [todo-comments](#todo-comments) · [todo-done](#todo-done) · [todo-history](#todo-history) · [todo-item](#todo-item) · [todo-items](#todo-items) · [todo-link](#todo-link) · [todo-list-create](#todo-list-create) · [todo-list-set](#todo-list-set) · [todo-lists](#todo-lists) · [todo-members](#todo-members) · [todo-mine](#todo-mine) · [todo-move](#todo-move) · [todo-set](#todo-set)
+[events-todo](#events-todo) · [renamed-todo](#renamed-todo) · [todo-about](#todo-about) · [todo-add](#todo-add) · [todo-archive](#todo-archive) · [todo-comment](#todo-comment) · [todo-comments](#todo-comments) · [todo-done](#todo-done) · [todo-history](#todo-history) · [todo-item](#todo-item) · [todo-items](#todo-items) · [todo-link](#todo-link) · [todo-list-create](#todo-list-create) · [todo-list-set](#todo-list-set) · [todo-lists](#todo-lists) · [todo-members](#todo-members) · [todo-mine](#todo-mine) · [todo-move](#todo-move) · [todo-set](#todo-set)
 
 ## E
 
@@ -30,6 +30,30 @@ events-todo --today 2026-11-04
 ```
 
 With `JSON_OUTPUT=1`: One events entry per item: title, route, path and date.
+
+## R
+
+### `renamed-todo`
+
+Write an account's new username in the todo items it is to do or has done, in everyone's lists. user-rename runs it; run it yourself only when it warned that the items still have the old name.
+
+<small>administrators only · changes things</small>
+
+```text
+renamed-todo <kind> <from> <to>
+```
+
+| Argument | What it is                                              |
+| -------- | ------------------------------------------------------- |
+| `<kind>` | user or group, what was renamed; a group is in no item. |
+| `<from>` | the old name.                                           |
+| `<to>`   | the new name.                                           |
+
+```bash
+renamed-todo user peggy peggy.wren
+```
+
+With `JSON_OUTPUT=1`: items, how many were changed.
 
 ## T
 

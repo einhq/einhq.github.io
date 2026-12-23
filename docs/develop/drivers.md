@@ -130,7 +130,7 @@ Send it, and return once the device or its broker has taken it. Do not append th
 append what the device reports back, which is what reading the control gives. Until then the
 control's `requested` attribute holds what was asked, by whom and when, and its page shows it as
 waiting for the device. A `write` that throws puts back the `requested` there was before it. One that
-has not returned after 10 seconds is answered `<device> did not answer within 10 s`, and its
+has not returned after 45 seconds is answered `<device> did not answer within 45 s`, and its
 `requested` stays, since the device may still take it.
 
 ## Writing devices and endpoints

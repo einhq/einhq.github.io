@@ -280,6 +280,22 @@ bar finds documents the same three ways, among the photos: a document whose text
 asked comes before them, so `dishwasher error code` puts the dishwasher's manual first, while one
 that is only loosely about it stays behind the photos that match.
 
+## Ask about a document
+
+With the [Assistant](../assistant/index.md) installed, ask in the chat instead: "When does the home
+insurance expire?", "What did we pay for electricity in October?", "The dishwasher shows E2, what does the
+manual say?", or, with a document open, "What is the serial number?". The assistant finds the paper by
+what it says, in the inbox too, reads its text, and links the document it answered from under its answer,
+to check it against. It lists documents as well: "Which warranties run out next year?" goes by the
+**Expires** of those that have one, so what you filled in when filing is what it can count on.
+
+- It reads what EiN read off the paper. Handwriting and a faint receipt may be misread, and then so is
+  the answer: open the link when it matters.
+- It sees only documents you may read yourself.
+- On the model EiN runs itself, nothing leaves your machine. With a
+  [hosted provider's](../assistant/language-model.md#what-a-provider-receives), the text of each paper it
+  opens to answer you is sent to the provider, which the chat says above the question box.
+
 ## Correspondents and types
 
 Each correspondent is a file in `/archive/documents/correspondents/`, named after it
@@ -317,9 +333,9 @@ with it.
 
 ## From the terminal
 
-The [Documents commands](commands.md) do the same from EiN's terminal: `documents` lists the inbox
-or the library, `document-set` describes a document, `document-file` files it, `document-show`
-says what is known about one, `document-suggest` says what its text suggests,
+The [Documents commands](commands.md) do the same from EiN's terminal: `documents` lists what
+is filed and what waits, or with `--filed` or `--inbox` either alone, `document-set` describes a document, `document-file` files it, `document-show`
+says what is known about one, `document-text` prints what one says, `document-suggest` says what its text suggests,
 `document-fields` and `document-field` list and define fields, `document-views` and
 `document-view` list, save and pin views, `document-scan` makes photos of a paper a document, `document-split` cuts a scan of several
 letters into them, `document-pages` turns, removes and reorders pages, `document-merge` makes one
@@ -331,6 +347,8 @@ documents --inbox
 document-set /archive/documents/inbox/scan.pdf --correspondent 'Thamesway Energy' --type Invoice --date 2025-09-04
 document-file /archive/documents/inbox/scan.pdf
 documents --correspondent 'Thamesway Energy' --from 2025
+documents 'home insurance renewal'
+document-text '/archive/documents/2025/Kestrel Mutual Insurance/policy.pdf'
 document-scan /archive/documents/inbox/IMG_4001.HEIC /archive/documents/inbox/IMG_4002.HEIC --to '/archive/documents/inbox/Housing association notice.pdf'
 document-split /archive/documents/inbox/scan.pdf --at 3,5
 document-pages /archive/documents/inbox/scan.pdf --rotate 2:90 --delete 3 --order 4,1,2

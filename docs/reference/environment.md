@@ -22,7 +22,7 @@ Read once, from EiN's own environment, when it starts: `.env` in an installation
 | `MODULE_INSTALL_PATH` | `./modules-installed` | Host directory `mod install` puts modules in, mounted read-write at /var/lib/modules. A folder of the host mounted into the container keeps the installed modules when the container is replaced. |
 | `INSTALL_MODULES` |  | Modules boot installs with `mod install` when they are not installed: names or repository addresses, separated by spaces. One installed already is left as it is, unless this core cannot run it: at each boot an installed module written for another module API is replaced by the newest release this core runs. `mod install` and the settings page update them. |
 | `INITIAL_ADMIN_PASSWORD` |  | The admin account's first password, set at the first start of a new instance. Without it that start sets a random one and prints it to the log once. Changing it later does nothing; the account's password is changed in Settings or with `user-passwd`. |
-| `TZ` | `the host's zone` | Time zone for log lines, "today", and which year a date late on New Year's Eve belongs to. |
+| `TZ` | `the host's zone` | Time zone for log lines, "today", which year a date late on New Year's Eve belongs to, and a time that names no zone, such as a camera clock's. |
 | `LOG_LEVEL` | `INFO` | How much the process logs: DEBUG, INFO, WARN or ERROR. |
 | `LOG_MODULES` |  | Per-component log levels over LOG_LEVEL, such as ssh-server:DEBUG,pipeline:WARN. |
 | `EXTERNAL_COMMANDS_CONFIG` | `external-commands.json` | File listing the host programs shell commands may run. |
@@ -125,8 +125,6 @@ Nobody sets these for you. Export one in a shell, or put it in front of a comman
 | `MEDIA_LINES` | `20` | How many text lines tall `cat` draws a picture in a terminal. |
 | `SEARCH_TRACE` |  | Set to 1 and `search` reports how long each of its sources took. |
 | `CFG_PASSWORD_HASH_LOGN` | `16` | The scrypt work factor for new password hashes, as a power of two. Lowered by the test tier, where the passwords protect nothing; leave it unset anywhere else. |
-| `NOMINATIM_SEARCH_URL` | `https://nominatim.openstreetmap.org/search` | Where geocoding asks Nominatim for an address, as geocode-location and location-region do. Point it at your own server to avoid the public one's rate limit. From the archive module. |
-| `NOMINATIM_REVERSE_URL` | `https://nominatim.openstreetmap.org/reverse` | Where Nominatim is asked for the address at a point: a picture's street address (geocode-position), and the town around a stay that has no harbour, island or bay nearby (track-places). From the archive module. |
 | `OVERPASS_URL` | `https://overpass-api.de/api/interpreter https://overpass.private.coffee/api/interpreter` | Where track-places asks OpenStreetMap's Overpass API for the harbours, islands and bays a track stayed at: one or more endpoints, separated by spaces, tried in turn. Point it at your own server to avoid the public ones' rate limit. From the archive module. |
 | `SMHI_METOBS_URL` | `https://opendata-download-metobs.smhi.se/api/version/1.0` | Where weather asks SMHI's meteorological observations for the weather stations and their hourly values. From the archive module. |
 | `OPEN_METEO_ARCHIVE_URL` | `https://archive-api.open-meteo.com/v1/archive` | Where weather asks Open-Meteo's historical weather API for the hourly weather of places with no SMHI station near them. From the archive module. |

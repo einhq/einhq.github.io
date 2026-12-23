@@ -93,7 +93,7 @@ administrator sets the e-mail address. Empty the field and save to remove it. **
 greyed out while **Display name** is empty: every account has a name.
 
 The account's picture is not set here: with the [Archive](../archive/index.md) installed, it is the
-cover photo of the person in the archive that the account is linked to. [Your picture and the person you are](../guide/profile.md#your-picture-and-the-person-you-are)
+cover photo of the person in the archive that the account is linked to. [Your picture and the person you are](../archive/people.md#your-picture-and-the-person-you-are)
 shows how to make that link in the terminal.
 
 ### Username
@@ -105,7 +105,9 @@ and these take the new name with them:
 
 - their home folder, such as `/home/helen`, with every link in EiN to something in it;
 - their personal group, and their place in other groups;
-- the settings that name them, such as the default owner.
+- the settings that name them, such as the default owner;
+- what modules keep by their name, such as the [todo items](../todo/index.md) they are to do or
+  have done.
 
 Renaming signs them out everywhere, so tell them the new name. Addresses kept outside EiN that go
 through their home folder, such as an SFTP program's bookmark, need the new name too. The built-in
@@ -141,8 +143,8 @@ Type a **New password**, **Repeat** it, and choose **Set password**. **Password 
 beside it. Their current password stops working at once, in the browser, over SSH and SFTP and
 over WebDAV, and they are signed out wherever they were signed in: browsers, terminals, SSH
 connections and the app. Setting your own password signs you out everywhere but where you set it. A
-program using [WebDAV](../guide/webdav.md), such as a phone's backup app, sends the password with
-every request, so it needs the new one at once.
+program using [WebDAV](../guide/webdav.md) with their password sends it with every request, so it needs
+the new one at once. The [phones and apps](#phones-and-apps) with a password of their own go on working.
 
 EiN has no rules for passwords: it takes any password that is not empty. It sends no e-mail, so it
 has no "forgot password" of its own, and cannot make someone choose a new password at their next
@@ -174,6 +176,14 @@ disabled account gets no link: choose **Enable sign-in** first, and a link made 
 disabled works again once it is enabled, if it has not expired. In the terminal,
 `user-invite <username> --new --days 30` makes one that works longer, up to 90 days.
 
+### Phones and apps
+
+The phones and programs that reach their files with a password of their own: a phone let in with
+[Nextcloud's app](../guide/phone.md#with-the-nextcloud-app), or a program they made a password for. Each says
+when it was last used and from where. **Remove** stops one at its next request, for example when a
+phone is lost and its owner cannot do it. Only the person can make one, on
+[their profile](../guide/profile.md#phones-and-apps).
+
 ### Sign-in and removal
 
 **Signed in now** lists where the person is signed in: **In the browser**, **Over SSH** or **In a
@@ -181,7 +191,7 @@ terminal**, each with the address it comes from and since when. Earlier sign-ins
 included, are on the Status page's [Activity tab](monitoring.md#the-activity-tab).
 
 **Disable sign-in** signs them out everywhere at once, ends what they have running, and keeps them
-out of the browser, SSH, SFTP and WebDAV alike. Nothing they own is changed, but a home folder with
+out of the browser, SSH, SFTP, WebDAV and their phones' apps alike. Nothing they own is changed, but a home folder with
 nothing in it but empty folders, as someone who never used EiN leaves it, is removed: a disabled
 account then leaves nothing behind. The button then reads **Enable sign-in**, which lets them sign
 in again with their password and makes their home folder again, empty, if it was removed. A disabled account is
@@ -232,14 +242,18 @@ something, such as a `family` group when friends also have accounts.
 5. Choose **Create group**. EiN says "Created family." and opens it.
 
 The Groups list shows each group's title and name, and up to four of its members' faces with a
-count of the rest. `users` reads **Everyone**. Personal groups are hidden until you switch on
-**Show personal groups** at the foot of the list, which is there only when there are some.
+count of the rest. `users` reads **Everyone**. Groups that open a feature rather than name people to
+share with come last, under **Feature groups**: `ssh`, `sudo`, `devices` and every group a module is
+[kept to](modules.md#keep-a-module-to-some-groups). The Access dialog offers them last too. Personal
+groups are hidden until you switch on **Show personal groups** at the foot of the list, which is there
+only when there are some.
 
 In a group's panel:
 
 - **Profile** changes its **Title** and **Description**, saved with **Save profile**.
 - **Name** changes what commands and settings call the group: type the new one and choose **Rename**.
-  Its shared home moves with it, its members stay, and what is shared with it stays shared.
+  Its shared home moves with it, its members stay, what is shared with it stays shared, and
+  what modules keep by its name follows.
   Built-in groups keep their names, and a personal group is renamed with its account.
 - **Members** has a box per account: tick to add, untick to remove. Whoever you tick sees everything
   shared with the group, from their next sign-in. Beside each member is **Member** or **Admin**,
@@ -365,7 +379,7 @@ A share link, a visitor, a page shown on a screen and a sign-in showing things a
 hidden things. Work EiN does for someone in the background, such as sorting their inbox, sees what
 they see with hidden things hidden. EiN's own work — making renditions, recognising faces, the
 hourly sweeps — sees them, but what it works out for everyone, an album's cover or count or who a
-face elsewhere is, leaves them out.
+face or voice elsewhere belongs to, leaves them out.
 
 ## What new accounts start with
 
@@ -373,12 +387,12 @@ The **Permissions** tab has three cards. Each says in a sentence what its saved 
 each setting on it is saved on its own with **Save change**, as on the **System** tab. A value
 changed here is marked **Set here**, and **Restore inherited value** clears it again.
 
-| Card          | Setting                                                                                       | What it decides                                                                                                                                                           | Default                      |
-| ------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
-| **New users** | **Groups** ([`CFG_DEFAULT_USER_GROUPS`](../reference/settings.md#cfg_default_user_groups))    | The groups ticked on the New user form, besides the account's own. Empty means none.                                                                                      | `users`                      |
-| **Visitors**  | **Visitors may browse** ([`CFG_GUEST_BROWSING`](../reference/settings.md#cfg_guest_browsing)) | Whether someone who has not signed in browses as `guest`, seeing what is shared with visitors, instead of being asked to sign in.                                         | off                          |
-| **Visitors**  | **Public address** ([`CFG_PUBLIC_URL`](../reference/settings.md#cfg_public_url))              | The address people outside reach EiN at, such as `https://ein.example.org`. A share link is made with it, so one copied on the home network opens elsewhere too.          | the address EiN is opened at |
-| **Access**    | **Owner**, **Group**, **Permissions**                                                         | Who owns anything created as shared, such as a new album with the Archive, which group it is shared with, and what the owner, the group and everyone else may do with it. | creator, `users`, `0750`     |
+| Card          | Setting                                                                                       | What it decides                                                                                                                                                           | Default                                      |
+| ------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| **New users** | **Groups** ([`CFG_DEFAULT_USER_GROUPS`](../reference/settings.md#cfg_default_user_groups))    | The groups ticked on the New user form, besides the account's own. Empty means none.                                                                                      | `users`                                      |
+| **Visitors**  | **Visitors may browse** ([`CFG_GUEST_BROWSING`](../reference/settings.md#cfg_guest_browsing)) | Whether someone who has not signed in browses as `guest`, seeing what is shared with visitors, instead of being asked to sign in.                                         | off                                          |
+| **Visitors**  | **Public address** ([`CFG_PUBLIC_URL`](../reference/settings.md#cfg_public_url))              | The address people outside reach EiN at, such as `https://ein.example.org`. A share link is made with it, so one copied on the home network opens elsewhere too.          | the address EiN is opened at                 |
+| **Access**    | **Owner**, **Group**, **Permissions**                                                         | Who owns anything created as shared, such as a new album with the Archive, which group it is shared with, and what the owner, the group and everyone else may do with it. | creator, the creator's primary group, `0750` |
 
 How long a sign-in lasts is set on **Settings → System → Sign-in**, under **Set up**:
 [Configuration](configuration.md#set-up-one-thing-at-a-time) lists it.
@@ -392,7 +406,7 @@ The **Access** card's settings are
 [`CFG_DEFAULT_ACCESS_GROUP`](../reference/settings.md#cfg_default_access_group) and
 [`CFG_DEFAULT_ACCESS_MODE`](../reference/settings.md#cfg_default_access_mode). They apply to what is
 created after you change them; [First steps](../start/first-steps.md#decide-who-sees-what) suggests
-values for common households, and [How new albums start out](../guide/access.md#how-new-albums-start-out)
+values for common households, and [How new albums start out](../archive/albums.md#how-new-albums-start-out)
 shows how each person can narrow them.
 
 ![The Permissions tab: the New users, Visitors and Access cards, each with a sentence saying what its values come to](../../assets/shots/settings-permissions.webp "Each card says in plain words what new accounts, visitors and new albums get")

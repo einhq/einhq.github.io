@@ -1,21 +1,22 @@
 # The supervisor
 
 This page is for the person who runs EiN on their own machine. It covers the supervisor: the small
-container beside EiN that installs the media service, the language model and the Devices
-module's sidecar when you ask for them in EiN, and keeps every service up to date, so that after the
+container beside EiN that installs the media service, the language model, the Devices module's
+sidecar and the address lookup server when you ask for them in EiN, and keeps every service up to date, so that after the
 install you need no shell on the machine for either.
 
 ## What it is
 
-The services beside EiN — the media service, the language model, the sidecar, and EiN and its
+The services beside EiN — the media service, the language model, the sidecar, the address lookup server, and EiN and its
 database themselves — are containers, which only the container engine can start, stop and update.
 The supervisor is the one container that may talk to the engine. EiN never can: the engine's socket
 is root on the machine under Docker, and the whole account under rootless podman, while EiN faces
 the network and runs the code of the modules you install. So EiN asks the supervisor, and the
 supervisor does only what it knows:
 
-- **install** the media service (`ems`), the language model (`llm`) or the sidecar (`devices`);
-- **update** any of `core`, `db`, `ems`, `llm`, `devices` and itself (`supervisor`);
+- **install** the media service (`ems`), the language model (`llm`), the sidecar (`devices`), or the
+  address lookup server (`nominatim`) with the map of the region you name;
+- **update** any of `core`, `db`, `ems`, `llm`, `devices`, `nominatim` and itself (`supervisor`);
 - **report** each one's state, the image it runs and the version of what it offers EiN.
 
 It never takes an image name, a mount or a capability from EiN: what each service is and what it is
@@ -64,7 +65,8 @@ the list says when the releases were last checked.
 
 A module's panel shows the services it talks to under **Services beside EiN** on its **Overview**,
 each with the versions it takes and whether it is installed, with **Install** beside one that is
-not. When an installed module talks to a service that is not installed, the tab's **Overview** lists
+not. The Archive's lists the address lookup server too, as **Optional**: the Archive works without
+it. When an installed module talks to a service that is not installed, the tab's **Overview** lists
 it, as **The media service**, with what needs it and **Install** beside it: install the Archive, and
 the media service it needs is one choice away. The overview also lists every service with a newer
 release beside the modules that have one, with **Update all services** (see
@@ -73,11 +75,20 @@ release beside the modules that have one, with **Update all services** (see
 Installing a service asks first, saying what it downloads and what it is given beyond an ordinary
 container, such as:
 
-| Service             | It is given                                                                                                                                                                                                                                                                          |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| the media service   | the graphics card, when the machine has one; `/dev/fuse` and the `SYS_ADMIN` capability without an AppArmor profile, to mount the files of each request from EiN, and no other capability but those it needs to start as root and run on as a user of its own; up to 16 GB of memory |
-| the language model  | the graphics card, when the machine has one; up to 10 GB of memory                                                                                                                                                                                                                   |
-| the devices sidecar | the machine's own network, which it listens on for devices, and the ports 1883 and 1984 for the devices' MQTT broker and the cameras' streams                                                                                                                                        |
+| Service                   | It is given                                                                                                                                                                                                                                                                          |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| the media service         | the graphics card, when the machine has one; `/dev/fuse` and the `SYS_ADMIN` capability without an AppArmor profile, to mount the files of each request from EiN, and no other capability but those it needs to start as root and run on as a user of its own; up to 16 GB of memory |
+| the language model        | the graphics card, when the machine has one; up to 10 GB of memory                                                                                                                                                                                                                   |
+| the devices sidecar       | the machine's own network, which it listens on for devices, and the ports 1883 and 1984 for the devices' MQTT broker and the cameras' streams                                                                                                                                        |
+| the address lookup server | up to 4 GB of memory                                                                                                                                                                                                                                                                 |
+
+For the address lookup server it also asks for the **Region** whose map it is to hold, by its path on
+[download.geofabrik.de](https://download.geofabrik.de), such as `europe/sweden`, and says what importing
+it costs in time and memory. A region Geofabrik has no map of is refused, and so is one whose import, about twice
+the map's file, does not fit in the server's memory limit, 4 GB unless `NOMINATIM_MEMORY` in `~/ein/.env`
+raises it. While the server imports its map, its row says that it does not answer yet
+([Look addresses up on a server of your own](../archive/places.md#look-addresses-up-on-a-server-of-your-own)).
+Another region is chosen on the machine, with `~/ein/setup.sh --nominatim <region>`.
 
 While a job runs, a notice at the foot of the screen says what it does and its last line; when it
 ends, whether it did, and when it failed **Details** opens the overview, which shows its last lines. Installing a service makes every container
@@ -91,8 +102,9 @@ The supervisor updates the services by itself in two ways:
 Once an hour it reads which releases GitHub has of each service, and a service with a newer
 release than the one it runs has an update: the newest release its modules take for the media
 service and the sidecar, the newest of all for EiN and the database, and deploy's newest
-release for the supervisor. The language model has one when `compose.llm.yaml` names another image
-than it runs, as after an update of deploy. It updates them by itself in two ways:
+release for the supervisor. The language model and the address lookup server have one when
+`compose.llm.yaml` or `compose.nominatim.yaml` names another image than they run, as after an update
+of deploy. It updates them by itself in two ways:
 
 - **With their modules.** When an installed module asks for a version of the media service or the
   sidecar that the one that runs is not, another line or a newer release of its line (`^0.6.3`
@@ -124,6 +136,7 @@ The same, as the administrator:
 # in EiN's terminal, as the administrator
 supervisor status            # each service, the newer release it has, and the job that runs or ran last
 supervisor install ems       # install the media service; llm and devices the same way
+supervisor install nominatim europe/sweden   # the address lookup server, with a region's map
 supervisor update            # update every service that has a newer release now
 supervisor update core db    # update these
 ```
@@ -134,6 +147,7 @@ core        running · ghcr.io/einhq/core:0.1.1 · update to 0.1.2
 ems         not installed · asked for by ems ^0.4.4
 devices     running · ghcr.io/einhq/devices:0.1.1 · asked for by devices ^0.1.0
 llm         not installed
+nominatim   not installed
 supervisor  running · ghcr.io/einhq/supervisor:0.1.2
 Every service with an update is updated each night at 04:00.
 Last: setup.sh --only core, asked by the supervisor: the nightly update at 2026-11-16T04:00:12+0100: done
@@ -149,6 +163,7 @@ In an installation without a supervisor, `supervisor status` says so. The
 | `The supervisor's image, ghcr.io/einhq/supervisor:0.1.2, could not be pulled` | `setup.sh` goes on without it and sets `EIN_SUPERVISOR=0`. Check the machine reaches `ghcr.io`, and run `~/ein/setup.sh --supervisor` again.              |
 | `The supervisor needs podman's socket, which does not answer at …`            | Turn it on with `systemctl --user enable --now podman.socket`, then `~/ein/setup.sh --supervisor`.                                                        |
 | **The supervisor does not answer** on **Services beside EiN**                 | On the machine, `podman compose ps supervisor` and `podman compose logs supervisor` in `~/ein`. `~/ein/setup.sh --only supervisor` makes it again.        |
+| `https://download.geofabrik.de has no map of …`                               | The region is written as its page there names it, the continent first: `europe/sweden`, `north-america/us/california`.                                    |
 | `an install or update is running`                                             | One job runs at a time, and a `setup.sh` run on the machine counts as one. Wait for it to end.                                                            |
 | A job failed                                                                  | Its last lines are on the tab; the whole output is `supervisor/job.log` in the data folder. A failed update has put the service back on the image it ran. |
 

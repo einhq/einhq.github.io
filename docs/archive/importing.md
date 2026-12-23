@@ -11,15 +11,16 @@ can see. EiN reads each file there, checks whether you have it already and sugge
 Nobody else sees the files, and they stay out of the shared library, until you file them into an
 album. The usual way past staging is to upload straight into an album that already exists.
 
-| Way in                                            | Where the files go                                      | Folders kept |
-| ------------------------------------------------- | ------------------------------------------------------- | ------------ |
-| **Upload** on a staging category's page           | that category                                           | no           |
-| Dropping files or folders on a staging category   | that category                                           | yes          |
-| **Share** to EiN from a phone's gallery           | your **Inbox** in staging                               | no           |
-| **Upload**, or dropping files, on an album's page | that album, in the library                              | no           |
-| Copying over SFTP or `scp`                        | the folder you copy into, normally a staging category   | yes          |
-| The EiN app's photo backup                        | the category chosen for it, normally one for the phone  | no           |
-| A phone's backup app, over WebDAV                 | the folder it sends into, normally the phone's category | yes          |
+| Way in                                                                 | Where the files go                                      | Folders kept |
+| ---------------------------------------------------------------------- | ------------------------------------------------------- | ------------ |
+| **Upload** on a staging category's page                                | that category                                           | no           |
+| Dropping files or folders on a staging category                        | that category                                           | yes          |
+| **Share** to EiN from a phone's gallery                                | your **Inbox** in staging                               | no           |
+| **Upload**, or dropping files, on an album's page                      | that album, in the library                              | no           |
+| Copying over SFTP or `scp`                                             | the folder you copy into, normally a staging category   | yes          |
+| The EiN app's photo backup                                             | the category chosen for it, normally one for the phone  | no           |
+| [Nextcloud's app](../guide/phone.md#with-the-nextcloud-app) on a phone | a category called what the phone is, made for it        | no           |
+| A phone's backup app, over WebDAV                                      | the folder it sends into, normally the phone's category | yes          |
 
 Your staging area is divided into **categories**. The **Inbox** is always there and takes
 everything you do not put elsewhere; you can add others, one per source: a Google Photos export, a

@@ -90,6 +90,27 @@ family tree (a GEDCOM file) waits; its **Review and import** opens it (see
 [Look over a family tree before it is imported](family.md#look-over-a-family-tree-before-it-is-imported)).
 The count on the Sort tab includes them.
 
+### Pictures without a camera
+
+When a category has pictures or videos that no [camera](cameras.md) is linked to, a card at the head
+of its **Sort** tab says so, for example **23 pictures without a camera**. A camera tells EiN whose
+pictures they are and how its clock was set, so it is worth answering before you sort them.
+Screenshots are left out, and the count on the Sort tab does not include the card. It has a row for:
+
+- each camera the pictures name that is **not registered**. **Register…** opens the
+  **Register Camera** dialog with what the files say filled in
+  ([Register a camera EiN has already seen](cameras.md#register-a-camera-ein-has-already-seen)).
+  A camera registered under that name without a make and model says "registered as …, but
+  unmatchable"; **Add fingerprint** gives it what the files say. Either way the pictures are
+  linked, and the row goes.
+- each folder with pictures **naming no camera**, with where they seem to come from, such as "from a
+  messenger". **Camera…** at the top right says which registered camera took them
+  ([Say which camera took a picture](cameras.md#say-which-camera-took-a-picture)): all of them, or
+  those of the rows you tick. A folder's name opens it on the **Files** tab.
+
+The ✕ of a row ("Leave them without a camera, stop asking") puts its pictures aside for good; the
+message that follows has **Undo**.
+
 ## Categories
 
 A category keeps one source together: a Google Photos export in one, a box of scanned prints in
@@ -202,7 +223,8 @@ In its top right corner every card has:
   **Add to existing** alone.
 - **Create album** (<kbd>N</kbd>), which opens the **Create album** dialog with the suggested name
   filled in: a new album from the group. On a phone it is the button under the group's pictures.
-- a ⋮ menu with **Open as album page**, **Not a group**, **Set the time** (<kbd>T</kbd>) and
+- a ⋮ menu with **Open as album page**, **Not a group**, **Set the time** (<kbd>T</kbd>), **Camera…**
+  (see [Say which camera took a picture](cameras.md#say-which-camera-took-a-picture)) and
   **Discard** (<kbd>X</kbd>).
 - the chevron that shows the group's pictures by day, or in one grid again.
 
@@ -577,7 +599,7 @@ this visit; the Done tab lists every decision."
 On a phone the Sort tab has no keys and no selecting of several groups. Tap a group to open it.
 Each closed group has its proposal (or **Create album…**) as a button under its pictures. Its
 header has the pen to rename it, the [Add to existing](#add-to-existing) button, and the ⋮ menu with
-**Open as album page**, **Not a group**, **Set the time** and **Discard**. More on
+**Open as album page**, **Not a group**, **Set the time**, **Camera…** and **Discard**. More on
 [EiN on a phone](../guide/phone.md).
 
 ## If something goes differently

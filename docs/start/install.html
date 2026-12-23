@@ -187,6 +187,7 @@ EiN is to be installed with:
   your files      /mnt/photos/ein
   admin password  one made for you, shown at the end
   modules         archive assistant, with the media service, the language model
+  time zone       Europe/London
   web interface   port 8080, every address of this machine
   SSH and SFTP    port 2222
 Install? [Y/n]</code></pre></div>
@@ -219,6 +220,11 @@ Install? [Y/n]</code></pre></div>
 <td>Each module on a line of its own: <code>y</code> and <kbd>Enter</kbd> installs it, <kbd>Enter</kbd> alone leaves it out. Leave them all out for <strong>EiN Core</strong>: EiN and its database, the tree, the Web UI, the shell, SSH and SFTP.</td>
 </tr>
 <tr>
+<td>Your time zone</td>
+<td>the machine&#39;s</td>
+<td>Asked only on a machine whose own time zone is UTC, as a server&#39;s often is: the zone you live in, by its name, such as <code>Europe/Stockholm</code>. EiN shows times in it, and reads the clock of a camera that writes no zone in it.</td>
+</tr>
+<tr>
 <td>The web interface&#39;s port</td>
 <td>8080, or the next free one</td>
 <td>The port of the machine the Web UI is reached on. When something else has 8080, the question offers the next free port and says <code>(8080 is taken)</code>.</td>
@@ -239,7 +245,7 @@ Install? [Y/n]</code></pre></div>
 <p><strong>Name the modules.</strong> The modules you name after <code>bash -s --</code> are installed without the question about modules; the installer still asks the others. For <strong>EiN Archive</strong>, the full Archive installation, that is the <a href="../archive/index.html">Archive</a> and the <a href="../assistant/index.html">assistant</a>:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># on the machine that will run EiN, as your own user</span>
 curl -fsSL https://einhq.eu/install.sh | bash -s -- archive assistant</code></pre></div>
-<p><strong>Take the defaults.</strong> <code>--yes</code>, or <code>-y</code>, asks nothing: EiN goes in <code>~/ein</code>, your files in <code>~/ein/data</code>, a password is made for the admin, the ports are 8080 and 2222, or the next free ones, on every address of the machine, and the modules are those you name. Run without a terminal, such as from a script, the installer does the same and says <code>No terminal to ask on: installing with the defaults and the options given, as --yes does.</code></p>
+<p><strong>Take the defaults.</strong> <code>--yes</code>, or <code>-y</code>, asks nothing: EiN goes in <code>~/ein</code>, your files in <code>~/ein/data</code>, a password is made for the admin, the ports are 8080 and 2222, or the next free ones, on every address of the machine, the time zone is the machine&#39;s, and the modules are those you name. Run without a terminal, such as from a script, the installer does the same and says <code>No terminal to ask on: installing with the defaults and the options given, as --yes does.</code></p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># on the machine that will run EiN, as your own user</span>
 curl -fsSL https://einhq.eu/install.sh | bash -s -- --<span class="hljs-built_in">yes</span> archive assistant</code></pre></div>
 <p>A module&#39;s name brings the services it needs:</p>
@@ -309,6 +315,10 @@ curl -fsSL https://einhq.eu/install.sh | bash -s -- --<span class="hljs-built_in
 <td><code>--bind &lt;address&gt;</code></td>
 <td>Whether other machines reach EiN: <code>0.0.0.0</code> for every address of the machine, <code>127.0.0.1</code> for it alone.</td>
 </tr>
+<tr>
+<td><code>--timezone &lt;zone&gt;</code></td>
+<td>Your time zone, such as <code>Europe/Stockholm</code>, instead of the machine&#39;s.</td>
+</tr>
 </tbody></table>
 </div>
 <p>The admin password is not an option, so that it stays off the command line: the installer takes it from <code>INITIAL_ADMIN_PASSWORD</code> in its environment instead of asking. <a href="../admin/install.html#the-variables">Installing in detail</a> shows how.</p>
@@ -372,6 +382,7 @@ curl -fsSL https://einhq.eu/install.sh | bash -s -- --data /mnt/photos/ein archi
   compose          ok       podman compose, with podman-compose
   git              ok
   curl             ok
+  time zone        ok       Europe/London
   processor        ok       8 cores
   memory           ok       31 GB
   disk             ok       870 GB free under /home/anna/ein/data (not made yet; measured on /home/anna), plus room for your own files
@@ -552,6 +563,7 @@ EiN is up at http://ein:8080/
 Sign in as admin with the password 5e0c9a2f71b3d846 and change it, then delete the line INITIAL_ADMIN_PASSWORD from /home/anna/ein/.env.
 Enabled podman-restart.service, which starts EiN's containers at boot
 Enabled lingering for anna, so podman-restart.service runs at boot without a login
+podman-restart.service waits at boot until the machine has its network address
 EiN starts again when the machine does.
 The modules installed:
   archive 0.3.1 (v0.3.1)

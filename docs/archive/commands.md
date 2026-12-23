@@ -2,9 +2,9 @@
 
 # Archive commands
 
-The commands the archive module adds. They are there once the module is installed. 152 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
+The commands the archive module adds. They are there once the module is installed. 154 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
 
-[album](#album) · [album-cover](#album-cover) · [album-device-add](#album-device-add) · [album-device-list](#album-device-list) · [album-device-rm](#album-device-rm) · [album-profile](#album-profile) · [album-random](#album-random) · [album-span](#album-span) · [album-stack](#album-stack) · [anniversaries](#anniversaries) · [archive-bridge](#archive-bridge) · [archive-parse](#archive-parse) · [assign-faces](#assign-faces) · [assign-speakers](#assign-speakers) · [auto-album-assign](#auto-album-assign) · [auto-album-cluster](#auto-album-cluster) · [camera](#camera) · [camera-clip](#camera-clip) · [camera-cover](#camera-cover) · [camera-create](#camera-create) · [camera-device](#camera-device) · [camera-faces](#camera-faces) · [camera-info](#camera-info) · [camera-link](#camera-link) · [camera-list](#camera-list) · [camera-match](#camera-match) · [camera-relink](#camera-relink) · [camera-remove-owner](#camera-remove-owner) · [camera-scan](#camera-scan) · [camera-set-owner](#camera-set-owner) · [camera-timeline](#camera-timeline) · [camera-update](#camera-update) · [camera-usage](#camera-usage) · [cluster-faces](#cluster-faces) · [cluster-voices](#cluster-voices) · [dayinhistory](#dayinhistory) · [detect-faces](#detect-faces) · [duplicates](#duplicates) · [events-anniversaries](#events-anniversaries) · [exif-interpret](#exif-interpret) · [face-add](#face-add) · [face-confirm](#face-confirm) · [face-doubt](#face-doubt) · [face-merge](#face-merge) · [face-remove](#face-remove) · [face-reset](#face-reset) · [face-set-box](#face-set-box) · [file-set-description](#file-set-description) · [file-set-orientation](#file-set-orientation) · [file-set-photographer](#file-set-photographer) · [file-set-position](#file-set-position) · [file-set-speaker](#file-set-speaker) · [file-set-time](#file-set-time) · [find-within](#find-within) · [gedcom-import](#gedcom-import) · [gedcom-read](#gedcom-read) · [gedcom-stage](#gedcom-stage) · [geocode-files](#geocode-files) · [geocode-location](#geocode-location) · [geocode-position](#geocode-position) · [gpx-info](#gpx-info) · [hello](#hello) · [label-model](#label-model) · [latest](#latest) · [location-link-media](#location-link-media) · [location-list](#location-list) · [location-locate](#location-locate) · [location-region](#location-region) · [location-timeline](#location-timeline) · [location-update](#location-update) · [media-details](#media-details) · [media-heal](#media-heal) · [media-resolve-time](#media-resolve-time) · [media-scan](#media-scan) · [media-sidecars](#media-sidecars) · [members-album](#members-album) · [merge-duplicates](#merge-duplicates) · [news-albums](#news-albums) · [onthisday-media](#onthisday-media) · [parse-eval](#parse-eval) · [person](#person) · [person-add-event](#person-add-event) · [person-check](#person-check) · [person-children](#person-children) · [person-cover](#person-cover) · [person-create](#person-create) · [person-detach](#person-detach) · [person-discard](#person-discard) · [person-faces](#person-faces) · [person-family-tree](#person-family-tree) · [person-fixup](#person-fixup) · [person-graph](#person-graph) · [person-how-related](#person-how-related) · [person-info](#person-info) · [person-list](#person-list) · [person-merge](#person-merge) · [person-name](#person-name) · [person-relatives](#person-relatives) · [person-remove](#person-remove) · [person-remove-home](#person-remove-home) · [person-rename](#person-rename) · [person-set-home](#person-set-home) · [person-set-parent](#person-set-parent) · [person-set-partner](#person-set-partner) · [person-stats](#person-stats) · [person-timeline](#person-timeline) · [person-unknown](#person-unknown) · [person-update](#person-update) · [person-voices](#person-voices) · [raw](#raw) · [regenerate-face-crops](#regenerate-face-crops) · [search-album](#search-album) · [search-camera](#search-camera) · [search-document](#search-document) · [search-location](#search-location) · [search-media](#search-media) · [search-people](#search-people) · [search-track](#search-track) · [see-speakers](#see-speakers) · [source-add](#source-add) · [source-list](#source-list) · [source-rm](#source-rm) · [staging](#staging) · [staging-hold](#staging-hold) · [subcluster-faces](#subcluster-faces) · [subcluster-voices](#subcluster-voices) · [subject-camera](#subject-camera) · [subject-location](#subject-location) · [subject-person](#subject-person) · [subjects-in](#subjects-in) · [timeline](#timeline) · [timeline-facets](#timeline-facets) · [track-append](#track-append) · [track-home](#track-home) · [track-import](#track-import) · [track-list](#track-list) · [track-mark](#track-mark) · [track-move](#track-move) · [track-places](#track-places) · [track-read](#track-read) · [track-stage](#track-stage) · [track-trips](#track-trips) · [track-update](#track-update) · [track-weather](#track-weather) · [trip-album](#trip-album) · [trip-edit](#trip-edit) · [trip-list](#trip-list) · [user-set-person](#user-set-person) · [voiceprint-file](#voiceprint-file) · [weather](#weather) · [weather-forecast](#weather-forecast) · [weather-photo](#weather-photo)
+[album](#album) · [album-cover](#album-cover) · [album-device-add](#album-device-add) · [album-device-list](#album-device-list) · [album-device-rm](#album-device-rm) · [album-profile](#album-profile) · [album-random](#album-random) · [album-span](#album-span) · [album-stack](#album-stack) · [anniversaries](#anniversaries) · [archive-bridge](#archive-bridge) · [archive-parse](#archive-parse) · [assign-faces](#assign-faces) · [assign-speakers](#assign-speakers) · [auto-album-assign](#auto-album-assign) · [auto-album-cluster](#auto-album-cluster) · [camera](#camera) · [camera-clip](#camera-clip) · [camera-cover](#camera-cover) · [camera-create](#camera-create) · [camera-device](#camera-device) · [camera-faces](#camera-faces) · [camera-info](#camera-info) · [camera-link](#camera-link) · [camera-list](#camera-list) · [camera-match](#camera-match) · [camera-relink](#camera-relink) · [camera-remove-owner](#camera-remove-owner) · [camera-scan](#camera-scan) · [camera-set-owner](#camera-set-owner) · [camera-timeline](#camera-timeline) · [camera-update](#camera-update) · [camera-usage](#camera-usage) · [cluster-faces](#cluster-faces) · [cluster-voices](#cluster-voices) · [dayinhistory](#dayinhistory) · [detect-faces](#detect-faces) · [duplicates](#duplicates) · [events-anniversaries](#events-anniversaries) · [exif-interpret](#exif-interpret) · [face-add](#face-add) · [face-confirm](#face-confirm) · [face-doubt](#face-doubt) · [face-merge](#face-merge) · [face-remove](#face-remove) · [face-reset](#face-reset) · [face-set-box](#face-set-box) · [file-set-description](#file-set-description) · [file-set-orientation](#file-set-orientation) · [file-set-photographer](#file-set-photographer) · [file-set-position](#file-set-position) · [file-set-speaker](#file-set-speaker) · [file-set-time](#file-set-time) · [find-within](#find-within) · [gedcom-import](#gedcom-import) · [gedcom-read](#gedcom-read) · [gedcom-stage](#gedcom-stage) · [geocode-files](#geocode-files) · [geocode-location](#geocode-location) · [geocode-position](#geocode-position) · [geocode-status](#geocode-status) · [gpx-info](#gpx-info) · [hello](#hello) · [label-model](#label-model) · [latest](#latest) · [location-link-media](#location-link-media) · [location-list](#location-list) · [location-locate](#location-locate) · [location-region](#location-region) · [location-timeline](#location-timeline) · [location-update](#location-update) · [media-details](#media-details) · [media-heal](#media-heal) · [media-resolve-time](#media-resolve-time) · [media-scan](#media-scan) · [media-sidecars](#media-sidecars) · [members-album](#members-album) · [merge-duplicates](#merge-duplicates) · [news-albums](#news-albums) · [onthisday-media](#onthisday-media) · [parse-eval](#parse-eval) · [person](#person) · [person-add-event](#person-add-event) · [person-check](#person-check) · [person-children](#person-children) · [person-cover](#person-cover) · [person-create](#person-create) · [person-detach](#person-detach) · [person-discard](#person-discard) · [person-faces](#person-faces) · [person-family-tree](#person-family-tree) · [person-fixup](#person-fixup) · [person-graph](#person-graph) · [person-how-related](#person-how-related) · [person-info](#person-info) · [person-list](#person-list) · [person-merge](#person-merge) · [person-name](#person-name) · [person-relatives](#person-relatives) · [person-remove](#person-remove) · [person-remove-home](#person-remove-home) · [person-rename](#person-rename) · [person-set-home](#person-set-home) · [person-set-parent](#person-set-parent) · [person-set-partner](#person-set-partner) · [person-stats](#person-stats) · [person-timeline](#person-timeline) · [person-unknown](#person-unknown) · [person-update](#person-update) · [person-voices](#person-voices) · [phone-uploads](#phone-uploads) · [raw](#raw) · [regenerate-face-crops](#regenerate-face-crops) · [search-album](#search-album) · [search-camera](#search-camera) · [search-document](#search-document) · [search-location](#search-location) · [search-media](#search-media) · [search-people](#search-people) · [search-track](#search-track) · [see-speakers](#see-speakers) · [source-add](#source-add) · [source-list](#source-list) · [source-rm](#source-rm) · [staging](#staging) · [staging-hold](#staging-hold) · [subcluster-faces](#subcluster-faces) · [subcluster-voices](#subcluster-voices) · [subject-camera](#subject-camera) · [subject-location](#subject-location) · [subject-person](#subject-person) · [subjects-in](#subjects-in) · [timeline](#timeline) · [timeline-facets](#timeline-facets) · [track-append](#track-append) · [track-home](#track-home) · [track-import](#track-import) · [track-list](#track-list) · [track-mark](#track-mark) · [track-move](#track-move) · [track-places](#track-places) · [track-read](#track-read) · [track-stage](#track-stage) · [track-trips](#track-trips) · [track-update](#track-update) · [track-weather](#track-weather) · [trip-album](#trip-album) · [trip-edit](#trip-edit) · [trip-list](#trip-list) · [user-set-person](#user-set-person) · [voiceprint-file](#voiceprint-file) · [weather](#weather) · [weather-forecast](#weather-forecast) · [weather-photo](#weather-photo)
 
 ## A
 
@@ -585,17 +585,19 @@ Link a file to its capture camera using extracted exif, or to a camera named by 
 <small>changes things</small>
 
 ```text
-camera-link [--camera=<path>] [-v] <input>
+camera-link [--camera=<path>] [--none] [--clear] [-v] <input>
 ```
 
-| Argument  | What it is                                                               |
-| --------- | ------------------------------------------------------------------------ |
-| `<input>` | VFS path to media file; with --camera, files or directories (repeatable) |
+| Argument  | What it is                                                                                  |
+| --------- | ------------------------------------------------------------------------------------------- |
+| `<input>` | VFS path to media file; with --camera, --none or --clear, files or directories (repeatable) |
 
-| Option            | What it does                                                                                   |
-| ----------------- | ---------------------------------------------------------------------------------------------- |
-| `--camera=<path>` | link to this camera instead of matching the exif (directories link the files directly in them) |
-| `-v`              | Verbose output.                                                                                |
+| Option            | What it does                                                                                                                          |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `--camera=<path>` | link to this camera instead of matching the exif (directories link the files directly in them), and keep it when matching runs again. |
+| `--none`          | none of the registered cameras took them: unlink them, and keep it so when matching runs again.                                       |
+| `--clear`         | forget a camera, or none, said by hand, and match the exif again.                                                                     |
+| `-v`              | Verbose output.                                                                                                                       |
 
 ### `camera-list`
 
@@ -645,7 +647,7 @@ camera-relink [--all] [--force] [--dry-run] [--reapply] <camera>
 | Option      | What it does                                                                        |
 | ----------- | ----------------------------------------------------------------------------------- |
 | `--all`     | sweep every registered camera that has a fingerprint.                               |
-| `--force`   | relink files already claimed by another camera.                                     |
+| `--force`   | relink files already claimed by another camera, or said by hand to be from none.    |
 | `--dry-run` | report what would change without writing.                                           |
 | `--reapply` | link nothing; only re-date the files already linked (after a clock setting changed) |
 
@@ -666,17 +668,18 @@ camera-remove-owner <camera> <person>
 
 ### `camera-scan`
 
-Propose cameras seen in media but not registered.
+Propose cameras seen in media but not registered; with --within, also list the pictures and videos of a folder that name no camera.
 
 <small>reads only</small>
 
 ```text
-camera-scan [--limit=<string>]
+camera-scan [--limit=<string>] [--within=<path>]
 ```
 
-| Option             | What it does                          |
-| ------------------ | ------------------------------------- |
-| `--limit=<string>` | max proposals to report (default 100) |
+| Option             | What it does                                                                               |
+| ------------------ | ------------------------------------------------------------------------------------------ |
+| `--limit=<string>` | max proposals to report (default 100); not with --within.                                  |
+| `--within=<path>`  | only the pictures and videos in this folder that no camera is linked to, every one listed. |
 
 ### `camera-set-owner`
 
@@ -1321,7 +1324,7 @@ find-within [--north=<string>] [--south=<string>] [--east=<string>] [--west=<str
 | `--south=<string>`    | south edge latitude.                                                         |
 | `--east=<string>`     | east edge longitude.                                                         |
 | `--west=<string>`     | west edge longitude.                                                         |
-| `--limit=<string>`    | page size (default: 100; with --cell, max points scanned, default 200000)    |
+| `--limit=<string>`    | page size (default: 100); not with --cell.                                   |
 | `--cursor=<string>`   | resume after this row, from a previous answer's cursor.                      |
 | `--from=<string>`     | taken at/after this date (2020, 2020-05, 2020-05-01)                         |
 | `--to=<string>`       | taken before this date, exclusive (--to 2000 includes all of 2000)           |
@@ -1447,7 +1450,7 @@ Resolve a location's written address to coordinates (Nominatim forward geocoding
 <small>changes things</small>
 
 ```text
-geocode-location [--force] [--dry-run] [--radius=<string>] [--countrycodes=<string>] [--query=<string>] [--verbose] [--accept=<number>] [--drawn] <path>
+geocode-location [--force] [--dry-run] [--radius=<string>] [--countrycodes=<string>] [--query=<string>] [--verbose] [--background] [--accept=<number>] [--drawn] <path>
 ```
 
 | Argument | What it is                                               |
@@ -1462,6 +1465,7 @@ geocode-location [--force] [--dry-run] [--radius=<string>] [--countrycodes=<stri
 | `--countrycodes=<string>` | Restrict to these ISO country codes (default: se; empty to disable)                                                              |
 | `--query=<string>`        | Override the address text to look up.                                                                                            |
 | `--verbose`               | Print skipped locations too.                                                                                                     |
+| `--background`            | Let lookups someone waits for go first at OpenStreetMap's own server, and keep to its limit for long runs.                       |
 | `--accept=<number>`       | Take the geocoder's suggestion with this index (from the location's geocodeCandidates) instead of looking up; --radius sizes it. |
 | `--drawn`                 | Record that the location's shape was drawn by hand, answering any pending review.                                                |
 
@@ -1496,6 +1500,18 @@ geocode-position /archive/albums/Exempelalbum_2019/files/IMG_0007.jpg/position
 ```
 
 With `JSON_OUTPUT=1`: the address the coordinates resolved to.
+
+### `geocode-status`
+
+Say whether many pictures wait for their street address at OpenStreetMap's public server.
+
+<small>reads only</small>
+
+```text
+geocode-status
+```
+
+With `JSON_OUTPUT=1`: HealthCheck[]: a warning while they do, with how many are left and how long they can take; empty otherwise.
 
 ### `gpx-info`
 
@@ -1791,7 +1807,7 @@ With `JSON_OUTPUT=1`: whether a pass was announced, and why or why not.
 
 ### `media-resolve-time`
 
-Re-resolve media originals' capture times from their stored exif and manual sources.
+Re-resolve media originals' capture times from their stored exif, sidecar and manual sources.
 
 <small>changes things</small>
 
@@ -2752,6 +2768,26 @@ person-voices /archive/people/Anna_Exempel
 ```
 
 With `JSON_OUTPUT=1`: every recording voice assigned to the person, with its talk time and the moment to play.
+
+### `phone-uploads`
+
+The staging category a phone's photo backup goes into: yours called what the phone is, made when there is none.
+
+<small>changes things</small>
+
+```text
+phone-uploads <phone>...
+```
+
+| Argument     | What it is                |
+| ------------ | ------------------------- |
+| `<phone>...` | What the phone is called. |
+
+```bash
+phone-uploads 'Pixel 9'
+```
+
+With `JSON_OUTPUT=1`: PhoneUploads.
 
 ## R
 

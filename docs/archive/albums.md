@@ -80,8 +80,43 @@ into an album of its own makes one.
 
 An album you create starts out shared the way your albums are by default. An administrator sets
 that for everyone, and you can change it for yourself with **Who has access to what you create**
-under **Profile → Preferences**. [Access](../guide/access.md) explains both, and how to share one album
-differently with **Access**.
+under **Profile → Preferences**: [How new albums start out](#how-new-albums-start-out) explains both.
+[Access](../guide/access.md) covers sharing one album differently.
+
+## How new albums start out
+
+**Create → Album** asks only for a name and a description. The new
+album gets the sharing your new albums start with, which comes from two places, both EiN's own
+settings.
+
+**The administrator's default access**, under **Settings → Permissions → Access**, sets who may
+see and change anything created as shared, which group it is shared with, and, if they choose, an
+account that owns it instead of its creator. On a new installation no group is chosen: a new
+album is then in your own primary group, which usually has nobody else in it, so only you see it until
+you share it. Where the administrator has chosen `users`, everyone with an account sees it and only you
+change it. See
+[Permissions in depth](../admin/permissions.md).
+
+**Your own preference** narrows or widens that. Choose your picture at the right of the top bar,
+then **Profile**, the **Preferences** tab, and **Who has access to what you create**:
+
+| Choice     | A new album starts out                                                                                                                                                                          |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `default`  | As the administrator set it. This is the choice until you change it.                                                                                                                            |
+| `private`  | Seen by you alone, and yours even where the administrator chose another owner. Its chip says **Private**.                                                                                       |
+| `shared`   | Seen by the administrator's default group. With `users` that is everyone with an account, with `family` only its members; with no group chosen it is your own primary group, usually you alone. |
+| `everyone` | Seen by the default group and by everyone with an account. It never includes visitors who are not signed in.                                                                                    |
+
+Change the choice and **Save change** appears under it. [Your profile, favourites and trash](../guide/profile.md) has more on preferences.
+
+The preference applies to albums you create with **Create → Album**, and to new albums you make
+when you file pictures from your staging area with **Create album**. Pictures filed there into an
+existing album take that album's sharing; see
+[Sorting in staging](staging.md#file-a-group). Anything else you create, such as a person or a
+location, or a picture you upload into an album, takes the sharing of where it is created.
+
+Changing the preference changes no album you already have. To change one, use its **Access**
+dialog.
 
 ## What an album page shows
 
@@ -106,9 +141,9 @@ they are with the cast icon after them, **Show on a screen near you**
 is narrowed and ordered, with the sound of its videos, and step through it or pause it from the
 cast icon's controls; and to a
 speaker or screen in the house with **Show on** under **⋮**
-([From the app](../devices/index.md#from-the-app)). With the default sharing, everyone with an account
-sees every album and only its owner changes it, so on someone else's album you usually have none of
-these buttons.
+([From the app](../devices/index.md#from-the-app)). You may change
+your own albums and those shared with you at **Can edit**, so on someone else's album you often have
+none of the buttons that change it.
 
 Below the header are three tabs: **Media**, where the album opens, **Map** and **Info**. An album
 made of a trip has a fourth, **Trip**, after **Media**. The tab you choose goes into the page's
@@ -491,11 +526,63 @@ Which buttons you see depends on the page and on what you may change. On an albu
 | **Set as cover**                                           | Makes the picture the album's cover. Needs exactly one.                                                                                                                                                                                                                                                                                             | On an album you may change                                         |
 | **Access**                                                 | Shares the pictures **Same access as the album**, or gives them **Their own access**, for example to keep a few private in a shared album. [Access](../guide/access.md) covers the dialog. Greyed out when the selection holds a picture only added here from elsewhere: that picture has the sharing of the place it lives.                        | On an album you may change                                         |
 | **Set location**                                           | Says where the pictures were taken. [Dates and places of pictures](dates-places.md) covers it.                                                                                                                                                                                                                                                      | When you may change every selected picture                         |
+| **Camera…**                                                | Says which camera took the pictures. [Cameras](cameras.md#say-which-camera-took-a-picture) covers it.                                                                                                                                                                                                                                               |                                                                    |
 | **Label**                                                  | Adds labels to the pictures, in **Add labels**. [Media, Year and labels](media.md) covers labels.                                                                                                                                                                                                                                                   | When you may change every selected picture                         |
 | **Delete** (red) or **Remove** (orange)                    | Takes the pictures out of this album, as the next section explains.                                                                                                                                                                                                                                                                                 | When you may change every selected picture that lives in the album |
 
 Other pages have most of the same buttons. The rotate and mirror buttons, **Stack**,
 **Set as cover** and **Access** are the album's own; a person's page has **Set as cover** too.
+
+## Keep some photos private in a shared album
+
+You can keep a few photos of a shared album to yourself, or show them
+to fewer people, without moving them out of the album.
+
+![An album with a day's photos selected and the selection bar at the bottom: 24 selected and its Actions menu open, with Favourite, Download, Add to album, Move to album, Set time, the rotate and mirror actions, Stack, Set as cover, Access, Make private, Hide, Set location, Label and Delete](../../assets/shots/selection.webp "Access in the selection bar gives the chosen photos access of their own, apart from the album's.")
+
+1. In the album, select the photos: tick the round box in a picture's top-left corner,
+   <kbd>Ctrl</kbd>-click (<kbd>⌘</kbd>-click on a Mac) to add more, or <kbd>Shift</kbd>-click to add
+   a range. On a phone, press and hold a picture. [Select pictures](#select-pictures) has every way to select.
+2. Choose **Access** in the selection bar at the bottom. The dialog is headed **Access to 3 photos**,
+   with "In “Christmas at the cottage”" under it.
+3. Choose **Their own access**: "Only those you choose below. They keep this when the album's
+   access changes, and the album's link does not open them."
+4. Under **People with access**, the photos start with nobody but their owner ("Each keeps its
+   owner, who can always see and change it."). Leave it so to keep them to yourself, or add the
+   people or groups who should still see them.
+5. Choose **Save**. EiN says "3 photos now have their own access".
+
+Everyone else no longer sees those photos in the album at all, and the album's link does not open
+them. When the album's sharing changes later, they keep theirs.
+
+If you may change the album, a pin in the corner of a picture marks one that has its own
+access; resting the pointer on it says "Has its own access". A folder inside an album can carry
+the pin too. People who may only look at the album do not see it.
+
+**Access** in the selection bar is greyed out when the selection includes a picture that is only
+linked into this album from another album. Such a picture has the sharing of the album it lives
+in; change it there.
+
+Selecting only photos that already have their own access opens the dialog on
+**Their own access**, with the first photo's people, so you can change who sees them.
+
+### Give photos the album's access again
+
+There are three ways:
+
+- **From the selection bar.** Select the photos, choose **Access**, then **Same access as the album**:
+  "Whoever can see “Christmas at the cottage” can see them. When the album's access changes, they
+  change with it." Choose **Save**. EiN says "3 photos now have the same access as the album".
+- **From the album's Access dialog.** **With their own access**, with a count beside it, lists the
+  photos that have their own access: "These have their own access: changes to the album's access,
+  and its link, do not reach them." Each row shows the photo, its name and **Private**,
+  **Different access** or **Open to visitors**. **Same access as the album** on a row puts that photo
+  back at once, and **All with the album's access** puts every one of them back, listed or not. The
+  first five are listed; **Show all 12** lists the rest. The list stops at 50, and "And 7 more."
+  under it counts the others.
+- **From the viewer.** Open the photo, choose **Access** on its toolbar, and the dialog says "It
+  has its own access: changes to that of the album “Christmas at the cottage” do not reach it." Choose
+  **Same access as the album**, then **Save**.
 
 ## Delete or remove pictures
 

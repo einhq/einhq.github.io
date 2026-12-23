@@ -72,20 +72,22 @@ EiN is to be installed with:
   your files      /mnt/photos/ein
   admin password  one made for you, shown at the end
   modules         archive assistant, with the media service, the language model
+  time zone       Europe/London
   web interface   port 8080, every address of this machine
   SSH and SFTP    port 2222
 Install? [Y/n]
 ```
 
-| Question                     | Default                    | What it decides                                                                                                                                                                                                         |
-| ---------------------------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Where EiN goes               | `~/ein`                    | The folder for `setup.sh`, the compose files and `.env`.                                                                                                                                                                |
-| The folder for your files    | `~/ein/data`               | Your originals, their thumbnails, the installed modules and the database. Put it on a disk with room for your originals, in a folder your user can write to. It is chosen once: later runs keep it.                     |
-| The admin account's password | one made for you           | The `admin` account's first password: 8 characters or more, without `'` or `\`. It is not shown as you type, and asked twice. <kbd>Enter</kbd> alone makes one, which is shown at the end.                              |
-| The official modules         | none                       | Each module on a line of its own: `y` and <kbd>Enter</kbd> installs it, <kbd>Enter</kbd> alone leaves it out. Leave them all out for **EiN Core**: EiN and its database, the tree, the Web UI, the shell, SSH and SFTP. |
-| The web interface's port     | 8080, or the next free one | The port of the machine the Web UI is reached on. When something else has 8080, the question offers the next free port and says `(8080 is taken)`.                                                                      |
-| SSH and SFTP's port          | 2222, or the next free one | The port of the machine SSH and SFTP are reached on.                                                                                                                                                                    |
-| Can other machines reach EiN | yes                        | `n` keeps EiN to the machine itself, for an HTTPS proxy of your own on the same machine; see [Ports, HTTPS and remote access](../admin/network.md).                                                                     |
+| Question                     | Default                    | What it decides                                                                                                                                                                                                              |
+| ---------------------------- | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Where EiN goes               | `~/ein`                    | The folder for `setup.sh`, the compose files and `.env`.                                                                                                                                                                     |
+| The folder for your files    | `~/ein/data`               | Your originals, their thumbnails, the installed modules and the database. Put it on a disk with room for your originals, in a folder your user can write to. It is chosen once: later runs keep it.                          |
+| The admin account's password | one made for you           | The `admin` account's first password: 8 characters or more, without `'` or `\`. It is not shown as you type, and asked twice. <kbd>Enter</kbd> alone makes one, which is shown at the end.                                   |
+| The official modules         | none                       | Each module on a line of its own: `y` and <kbd>Enter</kbd> installs it, <kbd>Enter</kbd> alone leaves it out. Leave them all out for **EiN Core**: EiN and its database, the tree, the Web UI, the shell, SSH and SFTP.      |
+| Your time zone               | the machine's              | Asked only on a machine whose own time zone is UTC, as a server's often is: the zone you live in, by its name, such as `Europe/Stockholm`. EiN shows times in it, and reads the clock of a camera that writes no zone in it. |
+| The web interface's port     | 8080, or the next free one | The port of the machine the Web UI is reached on. When something else has 8080, the question offers the next free port and says `(8080 is taken)`.                                                                           |
+| SSH and SFTP's port          | 2222, or the next free one | The port of the machine SSH and SFTP are reached on.                                                                                                                                                                         |
+| Can other machines reach EiN | yes                        | `n` keeps EiN to the machine itself, for an HTTPS proxy of your own on the same machine; see [Ports, HTTPS and remote access](../admin/network.md).                                                                          |
 
 Then it shows what the answers add up to and asks `Install? [Y/n]`. <kbd>Enter</kbd> installs; `n` stops with `Nothing was installed.`
 
@@ -96,7 +98,7 @@ Then it shows what the answers add up to and asks `Install? [Y/n]`. <kbd>Enter</
 curl -fsSL https://einhq.eu/install.sh | bash -s -- archive assistant
 ```
 
-**Take the defaults.** `--yes`, or `-y`, asks nothing: EiN goes in `~/ein`, your files in `~/ein/data`, a password is made for the admin, the ports are 8080 and 2222, or the next free ones, on every address of the machine, and the modules are those you name. Run without a terminal, such as from a script, the installer does the same and says `No terminal to ask on: installing with the defaults and the options given, as --yes does.`
+**Take the defaults.** `--yes`, or `-y`, asks nothing: EiN goes in `~/ein`, your files in `~/ein/data`, a password is made for the admin, the ports are 8080 and 2222, or the next free ones, on every address of the machine, the time zone is the machine's, and the modules are those you name. Run without a terminal, such as from a script, the installer does the same and says `No terminal to ask on: installing with the defaults and the options given, as --yes does.`
 
 ```bash
 # on the machine that will run EiN, as your own user
@@ -126,6 +128,7 @@ An option answers its question, which the installer then does not ask:
 | A module's name, or `--module <name>`     | Which modules to install.                                                                               |
 | `--http-port <port>`, `--ssh-port <port>` | The ports.                                                                                              |
 | `--bind <address>`                        | Whether other machines reach EiN: `0.0.0.0` for every address of the machine, `127.0.0.1` for it alone. |
+| `--timezone <zone>`                       | Your time zone, such as `Europe/Stockholm`, instead of the machine's.                                   |
 
 The admin password is not an option, so that it stays off the command line: the installer takes it from `INITIAL_ADMIN_PASSWORD` in its environment instead of asking. [Installing in detail](../admin/install.md#the-variables) shows how.
 
@@ -179,6 +182,7 @@ EiN: checking this machine against the system requirements
   compose          ok       podman compose, with podman-compose
   git              ok
   curl             ok
+  time zone        ok       Europe/London
   processor        ok       8 cores
   memory           ok       31 GB
   disk             ok       870 GB free under /home/anna/ein/data (not made yet; measured on /home/anna), plus room for your own files
@@ -245,6 +249,7 @@ EiN is up at http://ein:8080/
 Sign in as admin with the password 5e0c9a2f71b3d846 and change it, then delete the line INITIAL_ADMIN_PASSWORD from /home/anna/ein/.env.
 Enabled podman-restart.service, which starts EiN's containers at boot
 Enabled lingering for anna, so podman-restart.service runs at boot without a login
+podman-restart.service waits at boot until the machine has its network address
 EiN starts again when the machine does.
 The modules installed:
   archive 0.3.1 (v0.3.1)

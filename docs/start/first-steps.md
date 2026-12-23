@@ -160,7 +160,7 @@ in the terminal. Start with who sees what.
 
 Open **Settings → Permissions**. Its cards each say in a sentence what their settings come to.
 
-![Settings → Permissions with the New users, Visitors and Access cards](../../assets/shots/settings-permissions.webp "The demo shown here lets visitors browse; a family's own EiN keeps that off")
+![Settings → Permissions with the New users, Visitors and Access cards](../../assets/shots/settings-permissions.webp "The demo shown here lets visitors browse and shares new albums with Users; a new install does neither")
 
 **Visitors.** **Visitors may browse** is **Off** on a new install, and the setting itself advises
 keeping it off for a family's own archive. Off, anyone who has not signed in is asked to sign in.
@@ -171,20 +171,23 @@ for an archive meant to be public. The setting is [`CFG_GUEST_BROWSING`](../refe
 an album made with **Create → Album**, and a group filed from staging into a new album; the rest of
 this step speaks of albums for that reason. Its rows:
 
-| Row             | New install                                                                | What it decides                                          |
-| --------------- | -------------------------------------------------------------------------- | -------------------------------------------------------- |
-| **Owner**       | empty: whoever creates it                                                  | who owns what is created                                 |
-| **Group**       | Users, which is everyone with an account                                   | the group it is shared with                              |
-| **Permissions** | **Owner** Edit, **Group “users”** View, **Everyone else** None (`as 0750`) | what the owner, the group and anyone else may do with it |
+| Row             | New install                                                        | What it decides                                          |
+| --------------- | ------------------------------------------------------------------ | -------------------------------------------------------- |
+| **Owner**       | empty: whoever creates it                                          | who owns what is created                                 |
+| **Group**       | empty: the creator's primary group                                 | the group it is shared with                              |
+| **Permissions** | **Owner** Edit, **Group** View, **Everyone else** None (`as 0750`) | what the owner, the group and anyone else may do with it |
 
-So on a new install the card reads: "Shared with Users: the owner can change it, members can see
-it, anyone else can't see it." Some common choices:
+So on a new install the card reads: "Shared with the creator's primary group: the owner can change
+it, members can see it, anyone else can't see it." An account's primary group is its own, with nobody
+else in it, unless you change it, so a new album is seen only by the person who made it until they
+share it. Some common choices:
 
-| You want                                                                    | Set                                                                          |
-| --------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| Everyone with an account sees every album, and only its owner changes it    | nothing: the defaults do this                                                |
-| The family adds to and changes each other's albums                          | **Group “users”** to **Edit**                                                |
-| Some accounts are not family, such as friends you share a single album with | a family group as **Group** (see step 5), with **Everyone else** at **None** |
+| You want                                                                     | Set                                                                          |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Each person decides, album by album, who sees it                             | nothing: the defaults do this                                                |
+| Everyone with an account sees every new album, and only its owner changes it | **Users** as **Group**                                                       |
+| The family adds to and changes each other's albums                           | **Users** as **Group**, and **Group “users”** to **Edit**                    |
+| Some accounts are not family, such as friends you share a single album with  | a family group as **Group** (see step 5), with **Everyone else** at **None** |
 
 Each row is saved on its own with **Save change**. A change applies to what is created afterwards;
 albums that exist keep their sharing, which you change with **Access**, as

@@ -18,8 +18,8 @@ own, use an account made for screens, so a screen sees only what it should:
 2. Put it in the groups whose things the screen shows, such as your household's group for its todo
    lists, and **devices** for the devices.
 3. Take it out of the **Users** group: on the account, untick **Users** under **Groups**. Every
-   account is in it, and it sees what is shared with everyone with an account, such as most albums
-   and people. Left in, so does the screen. The **Access** dialog says so when the account you choose
+   account is in it, and it sees what is shared with everyone with an account, such as people
+   and the albums shared with **Users**. Left in, so does the screen. The **Access** dialog says so when the account you choose
    is still in it.
 
 A card showing something the account may not read, such as a device outside its groups, says so on

@@ -286,7 +286,7 @@
     fill="#7d8697">Warnings, such as a kind waiting for EMS or failed work still being run again, never change the verdict.</text>
 </svg><figcaption>A busy service only makes work wait; a person is asked for only when work fails through every retry and heal, or a check fails.</figcaption></figure>
 <h2 id="read-the-checks">Read the checks<a class="anchor" href="#read-the-checks" aria-label="Link to this section"></a></h2>
-<p>On <strong>Overview</strong>, a card above the tiles lists every check that is not fine, failed ones first, each with its reason; a red edge marks a failed check, a yellow one a warning. When every check is fine the card is not there. <code>health</code> in the terminal lists them all, the fine ones too.</p>
+<p>On <strong>Overview</strong>, a card above the tiles lists every check that is not fine, failed ones first, each with its reason; a red edge marks a failed check, a yellow one a warning, and <strong>Read more</strong> opens the page of this documentation a check points to. When every check is fine the card is not there. <code>health</code> in the terminal lists them all, the fine ones too.</p>
 <p>These are the checks core makes about EiN&#39;s own work, with or without modules:</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
@@ -326,6 +326,12 @@
 <td>warn</td>
 <td><code>340 waiting: EMS has not been able to run it for 42m00s. See EMS on the Services tab; the Work tab shows what it answered</code></td>
 <td>With the Archive: the media service has turned this work away for half an hour. Look at it on <strong>Services</strong>; what it answered is under <strong>Where the work is</strong> on <strong>Work</strong>. See <a href="../ems/index.html">The media service</a>.</td>
+</tr>
+<tr>
+<td><code>kind &lt;name&gt;</code></td>
+<td>warn</td>
+<td><code>340 waiting: the service it asks has not been able to answer for 42m00s. The Work tab shows why</code></td>
+<td>The same for work that asks another service, such as the address lookups&#39; <code>geocode</code>: it is away, or has blocked this installation. The work goes on by itself once it answers.</td>
 </tr>
 <tr>
 <td><code>kind &lt;name&gt;</code></td>
@@ -402,6 +408,11 @@
 <td>Failed while the installer&#39;s sidecar is a version the Devices module does not speak, saying which to update; none while it is one it speaks, or no sidecar is heard. See <a href="updating.html#the-media-service-and-the-sidecar-follow-their-modules">The media service and the sidecar follow their modules</a>.</td>
 </tr>
 <tr>
+<td><code>address lookups</code></td>
+<td>the <a href="../archive/index.html">Archive</a>&#39;s <code>geocoder</code> service (<code>geocode-status</code>)</td>
+<td>A warning while pictures wait for more than an hour&#39;s lookups at OpenStreetMap&#39;s public address service: how many, how long they can take, and a link to <a href="../archive/places.html#look-addresses-up-on-a-server-of-your-own">running a server of your own</a>; none otherwise.</td>
+</tr>
+<tr>
 <td>the service&#39;s name</td>
 <td>any service whose check does not answer</td>
 <td><code>its check did not answer</code>, as a warning.</td>
@@ -433,7 +444,7 @@
 <ul>
 <li><strong>Where the work is</strong> draws the work left to right as it moves: <strong>Not started</strong> (changes noticed, work not made yet, by pipeline), <strong>In line</strong> (made, waiting for a worker; each line of work under the workers that serve it, the one a worker is on now outlined), and <strong>Running in EiN</strong> (each worker, its slots and the line it is on, with how much of its turn is left). With the <code>ems</code> module installed, the media service&#39;s lanes and the models it holds follow. Under it, each line that is not moving says why. <a href="processing.html#watch-the-work-on-the-status-page">Processing and pipelines</a> explains it.</li>
 <li>The pipeline table has a row for each pipeline doing something, with <strong>Workload</strong>, <strong>Not started</strong>, <strong>In line</strong>, <strong>Running</strong>, <strong>Failed</strong>, <strong>Done</strong> and <strong>Cancelled</strong>; the idle ones fold into one row that <strong>show</strong> opens. <strong>In</strong> is the work arriving for it per hour, <strong>Out</strong> what it finished in the last hour, and <strong>Finishes in</strong> the work not started divided by <strong>Out</strong>; <strong>no rate</strong> when nothing finished recently, <code>—</code> when nothing waits. When queue entries were dropped after their delivery attempts, a red <strong>N dropped</strong> stands above the table. Choose a row to see that pipeline&#39;s instances.</li>
-<li><strong>Lines</strong> lists each line of work in the work pools that has something in it or was done lately: <strong>In line</strong>, <strong>Running</strong>, <strong>In</strong>, <strong>Out</strong>, <strong>Finishes in</strong> and <strong>Oldest in line</strong>. A red <strong>no worker</strong> badge marks a line nothing serves; with the Archive, a yellow <strong>waiting for EMS</strong> badge marks a line resting because the media service refused several of its jobs in a row, with the next try and what the media service answered in its tooltip. <strong>EMS could not run one</strong> marks a line whose last job the media service refused, with its answer in the tooltip, until one of the line&#39;s jobs is done.</li>
+<li><strong>Lines</strong> lists each line of work in the work pools that has something in it or was done lately: <strong>In line</strong>, <strong>Running</strong>, <strong>In</strong>, <strong>Out</strong>, <strong>Finishes in</strong> and <strong>Oldest in line</strong>. A red <strong>no worker</strong> badge marks a line nothing serves; with the Archive, a yellow <strong>waiting for EMS</strong> badge marks a line resting because the media service refused several of its jobs in a row, with the next try and what the media service answered in its tooltip. <strong>EMS could not run one</strong> marks a line whose last job the media service refused, with its answer in the tooltip, until one of the line&#39;s jobs is done. For a line that asks another service, such as the address lookups, they read <strong>waiting for a service</strong> and <strong>a service could not answer one</strong>.</li>
 <li><strong>Ongoing</strong> lists the instances running now, with how far the running step has come, for a step that says, and how long each has run. Steps that have written nothing and moved no progress for the quiet time are listed above it in a yellow box.</li>
 </ul>
 <h3 id="work-that-nothing-will-run">Work that nothing will run<a class="anchor" href="#work-that-nothing-will-run" aria-label="Link to this section"></a></h3>

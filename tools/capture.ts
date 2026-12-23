@@ -136,9 +136,9 @@ const SHOTS: Shot[] = [
   },
   { id: 'albums', run: (page) => open(page, '/albums') },
   { id: 'album', run: (page) => open(page, album('sailing-2025'), 5000) },
-  { id: 'faces', run: (page) => open(page, '/people/helen-okafor?tab=faces', 5000) },
-  { id: 'family', run: (page) => open(page, '/people/peggy-wrenfield?tab=family', 5000) },
-  { id: 'person', run: (page) => open(page, '/people/peggy-wrenfield', 5000) },
+  { id: 'faces', run: (page) => open(page, '/people/Helen_Okafor?tab=faces', 5000) },
+  { id: 'family', run: (page) => open(page, '/people/Peggy_Wrenfield?tab=family', 5000) },
+  { id: 'person', run: (page) => open(page, '/people/Peggy_Wrenfield', 5000) },
   { id: 'place', run: (page) => open(page, '/locations/The_cottage_at_Malpas', 5000) },
   { id: 'place-map', run: (page) => open(page, '/locations/The_cottage_at_Malpas?tab=map', 6000) },
   { id: 'map', run: (page) => open(page, '/map?c=59.2898%2C18.7502&z=11', 6000) },
@@ -197,7 +197,7 @@ const SHOTS: Shot[] = [
       await terminalLine(page, 'ls /archive');
       // -maxdepth 1: the people found but not yet named are person nodes too, one folder down.
       await terminalLine(page, 'find /archive/people -maxdepth 1 -type person | wc -l');
-      await terminalLine(page, 'person-info /archive/people/peggy-wrenfield');
+      await terminalLine(page, 'person-info /archive/people/Peggy_Wrenfield');
       await terminalLine(page, 'cd /archive/albums/christmas-2019 && cat 20191225_155434.jpg', 5000);
     },
   },
@@ -216,7 +216,7 @@ const SHOTS: Shot[] = [
       await settle(page, 1500);
     },
   },
-  { id: 'nodes', run: (page) => open(page, `/system/nodes?path=${encodeURIComponent('/archive/people/peggy-wrenfield')}`, 4000) },
+  { id: 'nodes', run: (page) => open(page, `/system/nodes?path=${encodeURIComponent('/archive/people/Peggy_Wrenfield')}`, 4000) },
   { id: 'system-work', run: (page) => open(page, '/system?tab=work', 6000) },
   { id: 'system-ems', run: (page) => open(page, '/system?tab=ems.media-service', 6000) },
   {
@@ -291,7 +291,7 @@ const SHOTS: Shot[] = [
     },
   },
   { id: 'phone-home', phone: true, run: (page) => home(page) },
-  { id: 'phone-person', phone: true, run: (page) => open(page, '/people/helen-okafor', 5000) },
+  { id: 'phone-person', phone: true, run: (page) => open(page, '/people/Helen_Okafor', 5000) },
   // The documentation's (docs/): the dialogs, menus and pages its guides walk through.
   {
     id: 'share',

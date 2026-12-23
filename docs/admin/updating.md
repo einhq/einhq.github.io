@@ -255,7 +255,8 @@ tile shows core's version, and below it the commit EiN was built from and that c
 the pointer over it for the full time. The **Module API** tile shows the version modules build on,
 and **Services** shows what installed modules add, such as the media service's version and commit with the `ems` module and the media service installed.
 
-In the terminal, `system-info` prints the same, with each module's commit, here on an EiN with every module installed:
+In the terminal, `system-info` prints the same, with each module's commit and, on its `docs` line, which version of this documentation
+EiN's image bundles, here on an EiN with every module installed:
 
 ```bash
 # in EiN's terminal
@@ -266,6 +267,7 @@ system-info
 host      4e1d7c9b2a60
 uptime    4m
 core      0.1.0 (3f2a9c1, 2026-10-24)
+docs      8b2e61c04
 api       0.7.0
 modules   archive 5d81b2e04, assistant 1c9e7a352, ems 77f0ad913
 postgres  18.1

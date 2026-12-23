@@ -17,21 +17,21 @@ makes them: the same face models, picture and text embedders, text reader, way o
 and transcription settings. A result made otherwise would look stale to EiN, or would be a vector in another space
 than the ones stored, so such a kind stays with the primary.
 
-| Kind            | Worker         | Operations                                                                                                                                 |
-| --------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `ingest`        | `media-worker` | `media.probe`                                                                                                                              |
-| `stills`        | `media-worker` | `image.renditions`, `video.poster`, `audio.waveform`, `video.storyboard`                                                                   |
-| `transcode`     | `media-worker` | `video.transcode`, `audio.transcode`                                                                                                       |
-| `fingerprint`   | `media-worker` | `fingerprint.compute`                                                                                                                      |
-| `shots`         | `models`       | `video.shots`                                                                                                                              |
-| `embed-picture` | `models`       | `vision.embed`                                                                                                                             |
-| `ocr`           | `models`       | `ocr.read`, `text.embed`                                                                                                                   |
-| `embed-text`    | `models`       | `text.embed`                                                                                                                               |
-| `transcribe`    | `models`       | `speech.transcribe`, `text.embed`                                                                                                          |
-| `faces`         | `models`       | `faces.detect`, `faces.detect_video`, `image.renditions`, `video.poster`                                                                   |
-| `diarize`       | `models`       | `speech.voiceprint`, `speech.active_speakers`                                                                                              |
-| `damage`        | `models`       | `image.damage`                                                                                                                             |
-| `restore`       | `models`       | `image.unfade`, `image.defects`, `image.inpaint`, `image.deblur`, `image.denoise`, `image.colorize`, `image.copy_tags`, `image.renditions` |
+| Kind            | Worker         | Operations                                                                                                                                                  |
+| --------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ingest`        | `media-worker` | `media.probe`                                                                                                                                               |
+| `stills`        | `media-worker` | `image.renditions`, `video.poster`, `audio.waveform`, `video.storyboard`                                                                                    |
+| `transcode`     | `media-worker` | `video.transcode`, `audio.transcode`, `video.poster`                                                                                                        |
+| `fingerprint`   | `media-worker` | `fingerprint.compute`                                                                                                                                       |
+| `shots`         | `models`       | `video.shots`                                                                                                                                               |
+| `embed-picture` | `models`       | `vision.embed`                                                                                                                                              |
+| `ocr`           | `models`       | `ocr.read`, `text.embed`                                                                                                                                    |
+| `embed-text`    | `models`       | `text.embed`                                                                                                                                                |
+| `transcribe`    | `models`       | `speech.transcribe`, `text.embed`                                                                                                                           |
+| `faces`         | `models`       | `faces.detect`, `faces.detect_video`, `image.renditions`, `video.poster`                                                                                    |
+| `diarize`       | `models`       | `speech.voiceprint`, `speech.active_speakers`                                                                                                               |
+| `damage`        | `models`       | `image.damage`                                                                                                                                              |
+| `restore`       | `models`       | `image.unfade`, `image.defects`, `image.inpaint`, `image.deblur`, `image.denoise`, `image.colorize`, `image.upscale`, `image.copy_tags`, `image.renditions` |
 
 The other kinds of the media pool run in EiN alone and stay with the primary. A search a person is
 waiting on goes to the primary too; when it does not answer, the search goes to an instance that

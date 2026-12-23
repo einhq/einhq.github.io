@@ -52,38 +52,10 @@ Three things about your account are not on this tab:
 
 ### Your picture and the person you are
 
-EiN has no way to upload a picture for an account. With the Archive installed, your picture is the
-person in the archive that your account is linked to. Helen Okafor's account, for example, can be
-linked to her page among the **People**, and then:
-
-- your picture in the top bar and on your profile is her cover photo;
-- the account menu has **Me** above **Favourites**, which opens her page;
-- **News** on **Home** shows her picture beside the albums you add;
-- her picture is beside your name on the comments you write on a picture;
-- an event or note you add to an album starts with her under **Written by**;
-- staging uses her homes to tell a trip from days at home when it suggests albums; see
-  [Sorting in staging](../archive/staging.md).
-
-Without a link, your picture is the initials of your name in a colour of your account's own, drawn
-by EiN itself.
-
-There is no button to link an account to a person. An administrator makes the link in the terminal
-with `user set-person`, giving the account and the person. For the account `helen` and the person
-whose page is at `/people/Helen_Okafor`:
-
-```bash
-# in EiN's terminal, as the administrator
-user set-person helen /archive/people/Helen_Okafor
-```
-
-Helen sees her picture and **Me** the next time her page loads. Running it again with another
-person moves the link; a person can be linked to one account only, and the command refuses one that
-another account already has. `user set-person helen --none` takes the link away again; removing a
-link never removes the person it points at.
-
-The link is a softlink named `person` in the account's folder under `/etc/users`, so
-`ls -l /etc/users/helen/person` shows it, and `user-list --json` gives each account's as
-`personPath`.
+EiN has no way to upload a picture for an account. Without the Archive, or without a link to a person, your
+picture is the initials of your name in a colour of your account's own, drawn by EiN itself. With the
+Archive, an administrator can link your account to the person in the archive that you are, whose cover
+photo then is your picture: [Your picture and the person you are](../archive/people.md#your-picture-and-the-person-you-are).
 
 ## Set your preferences
 
@@ -219,12 +191,12 @@ This preference decides how an album you create starts out: one made with **Crea
 that exist already; to change who sees one of those, use its **Access** button. Albums come with the
 Archive; without it, nothing you create follows this preference.
 
-| Choice     | A new album starts out                                                                                                                                              |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `default`  | As the administrator's default sharing says, under **Settings → Permissions**. Unless the administrator has changed it, everyone with an account can see the album. |
-| `private`  | Seen only by you, and yours even where the administrator chose another owner.                                                                                       |
-| `shared`   | Seen by the members of the default group the administrator chose. Unless the administrator has changed it, that group is everyone with an account.                  |
-| `everyone` | Seen by everyone with an account, even where the administrator's default group is a smaller one.                                                                    |
+| Choice     | A new album starts out                                                                                                                                                        |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `default`  | As the administrator's default sharing says, under **Settings → Permissions**. Unless the administrator has chosen a group there, only you see the album until you share it.  |
+| `private`  | Seen only by you, and yours even where the administrator chose another owner.                                                                                                 |
+| `shared`   | Seen by the members of the default group the administrator chose. Unless the administrator has chosen one, it is your own primary group, which usually has nobody else in it. |
+| `everyone` | Seen by everyone with an account, even where the administrator's default group is a smaller one, or none is chosen.                                                           |
 
 None of them shows an album to visitors who are not signed in, unless you keep `default` and the
 administrator's default sharing lets everyone else view; otherwise you grant that yourself in the
@@ -308,13 +280,15 @@ The eye at the right of each field shows what you typed. EiN has no rules for pa
 any password that is not empty, so how strong yours is is up to you.
 
 The new password is the one you sign in with from then on, in the browser, over SSH and SFTP and
-over [WebDAV](webdav.md), where a program such as a phone's backup app needs it at its next request.
-A key you added for SSH keeps working; see [SSH and SFTP](../shell/ssh-sftp.md).
+over [WebDAV](webdav.md), where a program that signs in with it needs it at its next request. A key you
+added for SSH keeps working (see [SSH and SFTP](../shell/ssh-sftp.md)), and so do the
+[phones and apps](#phones-and-apps) that have a password of their own.
 
 Changing your password signs your account out everywhere else: other browsers, terminals, SSH
 connections and the app are signed out and have to sign in again. Where you changed it stays signed
 in. So if you change it because someone else may know it, whatever they signed in with ends with it;
-look over your SSH keys too, which a password change keeps.
+look over your SSH keys and your [phones and apps](#phones-and-apps) too, which a password change
+keeps.
 
 If the password is not changed, the reason shows in a red box above the fields:
 
@@ -337,6 +311,31 @@ in with the one they give you, then change it on the **Security** tab to one tha
 An account that an administrator made without a password, and an account marked as needing one
 (`mustResetPassword`), cannot sign in at all until a password is set, by an administrator or with a
 sign-in link. [Accounts and groups](../admin/accounts.md) covers this from the administrator's side.
+
+## Phones and apps
+
+Under **Phones and apps**, the **Security** tab lists the phones and apps that reach your files with a
+password of their own: each phone you let in with [Nextcloud's app](phone.md#with-the-nextcloud-app), and
+each program you made a password for. An entry says when it was last used and from which address, and for
+a phone where its photos go.
+
+An app password opens your files over [WebDAV](webdav.md) and to Nextcloud's apps, as you and with what
+you may see and change. It does not sign in to the Web UI, a terminal or SSH.
+
+**Make one** for a program that asks for a username and password, such as FolderSync:
+
+1. Under **New app password**, type what you call the program, and choose **Make**.
+2. Copy the password that appears into the program, with your username. It is shown only this once:
+   EiN keeps nothing it could show again. If you lose it, remove it and make another.
+
+**Remove** one to stop that phone or program at its next request. What it has sent stays. A lost phone,
+or a program you no longer use, needs nothing more.
+
+Changing your own password leaves these working. If you change it because someone else may have known
+it, look through the list too, and remove what you do not recognise.
+
+In the terminal, `app-password` lists yours, `app-password --new FolderSync` makes one and
+`app-password --remove <id>` removes one.
 
 ## Favourites
 

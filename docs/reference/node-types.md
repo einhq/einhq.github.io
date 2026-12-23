@@ -2,7 +2,7 @@
 
 # Node types
 
-Every node has a type, which decides what it holds and how it behaves. These are the 33 types of an EiN with all its modules. [Nodes and node types](../concepts/nodes.md) explains what a node is.
+Every node has a type, which decides what it holds and how it behaves. These are the 34 types of an EiN with all its modules. [Nodes and node types](../concepts/nodes.md) explains what a node is.
 
 ## Content
 
@@ -40,6 +40,7 @@ How EiN runs: its commands, logs, queues and the other parts of the system that 
 
 | Type | What it is | Lives under | Module |
 | --- | --- | --- | --- |
+| `app-password` App password | A password of its own for one app or phone of an account, kept as its SHA-256 with what the app is called, when it was last used and where a phone's photos go: a child of the account's .apps, readable by the administrator alone. `app-password` makes, lists and takes them back. |  | Core |
 | `command` Command | A built-in shell command, carrying its own description, arguments and flags. Commands a module adds are files in the module's bin directory instead. |  | Core |
 | `control` Control | An endpoint of a device that is written to change it: a switch, a dimmer, a setpoint. What is written goes to the device's driver; what is read are the states the device reported. |  | Core |
 | `device` Device | Something that reports or can be switched, under /dev: a phone, a sensor, a plug, a camera. Its endpoints are its children, logs, tracks, controls and streams, and what is written to the device itself goes to its driver, which reads it into them. |  | Core |

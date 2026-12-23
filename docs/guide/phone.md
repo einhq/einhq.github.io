@@ -176,6 +176,10 @@ like it; see [Search with a picture](../archive/search.md#search-with-a-picture)
 
 ## Back up your phone automatically
 
+A phone can send every new photo and video to EiN by itself, in one of three ways: with
+[Nextcloud's app](#with-the-nextcloud-app) from the phone's store, on an iPhone or Android; with the
+EiN app, on Android, as follows; or with [another app](#with-another-backup-app) that knows WebDAV.
+
 With the Archive installed, the [EiN app](#the-ein-app) on an Android phone sends every new photo
 and video into your staging area by itself, the way Google Photos backs up a phone, at home or away.
 It needs no password and no address of its own: it sends as you, to the EiN it is paired with.
@@ -219,9 +223,58 @@ hours for a full camera roll: leave the phone on Wi-Fi and charging. The photos 
 category as an upload does: they are prepared, frozen and grouped, and wait in **Sort** until you
 file them; see [Sorting in staging](../archive/staging.md).
 
+### With the Nextcloud app
+
+On an iPhone, or an Android phone that gets its apps only from Google Play, use the app of
+[Nextcloud](https://nextcloud.com), a server of the same kind as EiN. EiN answers the app as a Nextcloud
+server would, so there is nothing to set up on it, but it must have an address that begins with
+`https://` for the phone to reach it away from home; see [Put EiN behind HTTPS](../admin/network.md#put-ein-behind-https).
+
+1. **Install Nextcloud** from Google Play or the App Store, open it and choose **Log in**.
+2. **Type your EiN's address**, such as `https://ein.wrenfield.example`. The phone's browser opens
+   EiN. Sign in there if it asks you to.
+3. **Let the app in.** EiN asks **Let Nextcloud for Android in?**, or for iPhone and iPad. Under
+   **Call this phone** give it a name you know it by, such as `Helen's phone`, choose **Allow**, and
+   go back to the app.
+4. **Turn on its automatic upload.**
+   - On Android, open the app's menu, then **Settings** and **Auto upload**. **Camera** is listed
+     twice, once for photos and once for videos: for each, choose **Configure** in its menu, turn it
+     on and choose **Save**. **Only upload on unmetered Wi-Fi** is on at first. Then choose **Allow
+     background activity** at the top, or Android may hold photos back for hours.
+   - On an iPhone, open **More**, **Settings** and **Auto upload**, choose the albums, and turn on
+     **Auto upload photos** and **Auto upload videos**. An iPhone lets an app work in the
+     background only now and then, so open Nextcloud once in a while.
+5. **Leave the folder it uploads to as it is.** EiN knows it and sends what arrives there to staging.
+
+The photos go into a [category](../archive/staging.md#categories) of your staging area called what you
+called the phone, made when you let the app in, and wait there in **Sort** until you file them. A phone
+you let in again under the same name goes on in the same category. The app shows it as its own upload
+folder, **InstantUpload** on Android and **Photos** on an iPhone, beside the rest of your home folder.
+
+What the app does then:
+
+- **It sends what is new**, on Wi-Fi alone if you choose so. On Android, **Also upload existing files**, on at first, sends the photos already on the phone too; on an iPhone, **All photos and videos** does.
+- **A long video goes in pieces.** When the connection drops, it goes on where it stopped at the app's next round, within about a quarter of an hour on Android.
+- **A photo you file or discard is not sent again.** The app keeps its own list of what it has sent.
+  If you install it anew and have it send everything again, photos you already have wait on the
+  category's **Duplicates** tab, where you take them away in one go; see
+  [Duplicates](../archive/duplicates.md).
+- **Nothing you delete on the phone is deleted in EiN.** Deleting a file inside the Nextcloud app
+  does delete it in EiN, into your [trash](profile.md#the-trash).
+
+The app never learns your password. EiN gives it one of its own, which opens your files and nothing
+else, and lists it on your profile's **Security** tab under **Phones and apps**. Removing it there
+signs the app out, for example when the phone is lost; see
+[Phones and apps](profile.md#phones-and-apps).
+
+The app is made for Nextcloud, so some of what it offers does nothing here: sharing, comments, tags,
+its search and its notifications. Its **Media**, **Favorites** and **Albums** tabs stay empty, whatever
+you have in EiN: look at your photos in EiN itself, in the phone's browser. Nextcloud's program for computers cannot sync with EiN yet, and EiN
+refuses it when it signs in.
+
 ### With another backup app
 
-A phone without the EiN app can send its photos with an app that copies a folder one way to EiN's
+A phone with neither app can send its photos with any app that copies a folder one way to EiN's
 [WebDAV](webdav.md) address, which needs EiN at an address that begins with `https://`. The steps
 below use FolderSync, which is free, with ads, on Google Play; another app that copies a folder one
 way to a WebDAV server, and never deletes there, can do the same. The names of its settings differ
@@ -232,8 +285,7 @@ between versions; what each is for is said with it.
    [Make a category](../archive/staging.md#make-a-category). Its **Info** tab shows the address and
    the folder to give the app, each with a button that copies it.
 2. **Add an account in the app.** In FolderSync, add a **WebDAV** account with EiN's address and
-   `/dav` after it, for example `https://ein.wrenfield.example/dav`, and your EiN username and
-   password.
+   `/dav` after it, for example `https://ein.wrenfield.example/dav`, your EiN username, and an [app password](profile.md#phones-and-apps) you make for it.
 3. **Add a folder pair** from the phone to EiN, one way:
    - the phone's folder: the camera's, `/DCIM/Camera`, not all of `/DCIM`, which also holds the
      thumbnails the phone makes;

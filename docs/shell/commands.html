@@ -1012,6 +1012,11 @@ queue. Use <code>queue-peek</code> to look.</p>
 <td><a href="../reference/commands-core.html#sed">sed</a></td>
 </tr>
 <tr>
+<td>Change text in a file</td>
+<td><code>sed -i &#39;s/Wrenfeld/Wrenfield/g&#39; ~/notes.md</code>; <code>-i.bak</code> keeps the original as <code>notes.md.bak</code></td>
+<td><a href="../reference/commands-core.html#sed">sed</a></td>
+</tr>
+<tr>
 <td>Work with columns</td>
 <td><code>awk -F&#39;\t&#39; &#39;{ print $1 }&#39;</code>, <code>cut -f1</code></td>
 <td><a href="../reference/commands-core.html#awk">awk</a>, <a href="../reference/commands-core.html#cut">cut</a></td>
@@ -1104,7 +1109,7 @@ queue. Use <code>queue-peek</code> to look.</p>
 </tr>
 </tbody></table>
 </div>
-<p>There is also no <code>sh</code> or <code>bash</code> command: a script is run by its path, or with <code>source</code>. <a href="bash.html">The shell language</a> explains scripts.</p>
+<p><code>sh</code> and <code>bash</code> run a script, from <code>-c</code>, a file or stdin, but do not open a shell to type in. <a href="bash.html">The shell language</a> explains scripts.</p>
 <h2 id="when-a-command-is-refused-or-missing">When a command is refused or missing<a class="anchor" href="#when-a-command-is-refused-or-missing" aria-label="Link to this section"></a></h2>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>

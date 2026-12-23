@@ -262,6 +262,11 @@ nothing, leaves the page&#39;s &quot;pressed … by …&quot; as it was.</p>
 <td>a display&#39;s message</td>
 </tr>
 <tr>
+<td><code>color</code></td>
+<td>A colour, <code>#rrggbb</code> or <code>r,g,b</code></td>
+<td>a lamp&#39;s <code>#ff8000</code></td>
+</tr>
+<tr>
 <td><code>momentary</code></td>
 <td><code>press</code>: something the device does once, with no state</td>
 <td>a restart, a chime</td>
@@ -590,8 +595,8 @@ neither throttled nor published on the bus: only what a driver appends is. A con
 administrator may do.</p>
 <p>Over HTTP the device&#39;s file in the tree takes the same writes at <code>/file/dev/&lt;device&gt;</code> and
 <code>/file/dev/&lt;device&gt;/&lt;endpoint&gt;</code>, where a body of a bare value, such as <code>21.4</code>, is kept as
-<code>{&quot;value&quot;: 21.4}</code>, and a phone posts its position to its track, <code>/file/dev/&lt;phone&gt;/position</code>. A device cannot sign in, so it sends its <strong>device key</strong> with them, which opens its
-own folder for these writes and nothing else; see
+<code>{&quot;value&quot;: 21.4}</code>, and a phone posts its position to its track, <code>/file/dev/&lt;phone&gt;/position</code>. A device cannot sign in, so it sends its <strong>device key</strong> with them, which lets it
+report to itself, its logs and its tracks and nothing else, not write a control; see
 <a href="../admin/devices.html#device-keys">Devices and their keys</a>.</p>
 <h2 id="readings-on-the-bus">Readings on the bus<a class="anchor" href="#readings-on-the-bus" aria-label="Link to this section"></a></h2>
 <p>Every reading a driver keeps is also published on a routing key, a name a message goes out under,

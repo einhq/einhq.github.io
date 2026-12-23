@@ -67,7 +67,7 @@ The media service's own code is under the MIT licence, as [The licence](../devel
 also downloads and carries models and tools made by others, each under its own licence. None of
 their own licences forbids commercial use, and two state no licence for their weights
 ([Using EiN commercially](#using-ein-commercially)). This is what the image carries, all of it used
-by the Archive; LaMa, the scratch detector, SCUNet, Restormer and DDColor run when someone restores a photo
+by the Archive; LaMa, the scratch detector, SCUNet, Restormer, DDColor and Real-ESRGAN run when someone restores a photo
 ([Restore a faded or damaged photo](../archive/viewer.md#restore-a-faded-or-damaged-photo)), and
 the scratch detector also when a scan arrives, to tell how dusty and scratched it is
 ([Find the scans worth restoring](../archive/viewer.md#find-the-scans-worth-restoring)):
@@ -95,6 +95,7 @@ the scratch detector also when a scan arrives, to tell how dusty and scratched i
 | Less noise in scanned photos                            | [SCUNet](https://github.com/cszn/SCUNet), its weights `scunet_color_15`, `_25` and `_real_psnr` from [KAIR's v1.0 release](https://github.com/cszn/KAIR/releases/tag/v1.0)                                                         | [Apache-2.0][apache] / [Apache-2.0][apache]                                                                    |                                                         |
 | Sharper scanned photos, out of focus or shaken          | [Restormer](https://github.com/swz30/Restormer), its weights `single_image_defocus_deblurring` and `motion_deblurring` from its [v1.0 release](https://github.com/swz30/Restormer/releases/tag/v1.0)                               | [MIT][mit] / [MIT][mit]                                                                                        | Trained on DPDD, whose licence is not stated, and GoPro |
 | Colours for black-and-white photos                      | [DDColor](https://github.com/piddnad/DDColor), its weights [`ddcolor_modelscope`](https://huggingface.co/piddnad/ddcolor_modelscope)                                                                                               | [Apache-2.0][apache] / [Apache-2.0][apache]                                                                    | Trained on ImageNet's pictures                          |
+| Larger copies of small photos                           | [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN), its weights `RealESRNet_x4plus` from its [v0.1.1 release](https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.1.1)                                                       | [BSD-3-Clause][bsd-3] / [BSD-3-Clause][bsd-3]                                                                  | Trained on DIV2K, Flickr2K and OutdoorSceneTraining     |
 | Shot boundaries: chapters in a video                    | [TransNetV2](https://github.com/soCzech/TransNetV2), its weights [converted to PyTorch](https://huggingface.co/Sn4kehead/TransNetV2)                                                                                               | [MIT][mit] / [Apache-2.0][apache]                                                                              | The authors' own weights are in their MIT repository    |
 | Video and audio: renditions, stills, waveforms          | [FFmpeg](https://github.com/BtbN/FFmpeg-Builds#package-list) 9.0, BtbN's `lgpl` build                                                                                                                                              | [LGPL-3.0][lgpl-3.0], as built                                                                                 |                                                         |
 | Pictures: turning, sizes, AVIF                          | [ImageMagick](https://imagemagick.org/) with [libheif](https://github.com/strukturag/libheif) and [aom](https://aomedia.googlesource.com/aom)                                                                                      | [ImageMagick License][imagemagick]; [LGPL-3.0][lgpl-3.0]; [BSD-2-Clause][bsd-2]                                |                                                         |
@@ -168,8 +169,12 @@ DDColor, which colours a black-and-white photo when someone asks for it, and its
 Apache-2.0. The weights were trained on ImageNet, a collection of other people's pictures that its
 keepers hand out for non-commercial research and education.
 
+Real-ESRGAN, which enlarges a small photo when someone asks for it, and its weights are under the BSD
+3-Clause licence. Its authors trained it on DIV2K, Flickr2K and OutdoorSceneTraining, collections of
+other people's pictures; DIV2K's keepers hand theirs out for academic research only.
+
 The licences in the table set conditions on passing a model or tool on: CC BY 4.0 a credit to its
-maker and a link to the licence, Apache-2.0 a copy of the licence and MIT its
+maker and a link to the licence, Apache-2.0 a copy of the licence, MIT and BSD their
 copyright notice, which this page and the image's notice give; GPL and LGPL conditions on passing the software and its
 source on. Check each licence for what it asks of your installation.
 
@@ -269,11 +274,12 @@ is there. Run `./setup.sh` after changing either. The caller names the media ser
 ### How the media service reaches your files
 
 The media service mounts none of EiN's folders. It reaches the files of each request through EiN's
-`ems-files` service, on the port `CFG_EMS_FILES_PORT` (2224), at the address
-`CFG_EMS_FILES_ADDRESS` names: EiN's name on the compose network, or, when EiN has a network of its
-own under rootless podman, the machine's own address, where `setup.sh` publishes the port. Every
-request EiN sends names it, and the media service mounts it with sshfs, reads the request's files
-through the mount, and writes what it made back through it before it answers:
+`ems-files` service, on the port `CFG_EMS_FILES_PORT` (2224), at the address `CFG_EMS_FILES_ADDRESS`
+names: EiN's name on the compose network, or, when EiN has a network of its own under rootless
+podman, the machine's own address, where `setup.sh` publishes the port. There `setup.sh` also writes
+`CFG_EMS_PAGE_ADDRESS`, where the media service opens EiN's pages to [stream one to a screen](../dashboard/screens.md): the same host at `EIN_HTTP_PORT`, unless `.env` names one. Every
+request EiN sends names the files' address, and the media service mounts it with sshfs, reads the
+request's files through the mount, and writes what it made back through it before it answers:
 
 - Each request has a folder of its own there, and each file in it a name of its own: a number and
   the file's name in EiN, such as `0-IMG_0001.JPG`. The media service never sees where a file is in
@@ -519,32 +525,27 @@ The media service is configured by its environment alone: the `EMS_` lines of `~
 Any change restarts the media service, and EiN with it. Requests in flight fail and are retried; see
 [When the media service restarts](#when-the-media-service-restarts).
 
-These are the settings an administrator is most likely to need:
+These are the settings an administrator is most likely to need. Those that size the media service, its
+memory limit (`EMS_MEMORY`) and how much it runs at once (`EMS_LIMIT_MODELS` and the like), are on
+[Performance and sizing](../admin/performance.md#how-processing-is-paced).
 
-| Setting                   | Default                       | What it does                                                                                                                                                                                                                                   |
-| ------------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `EMS_MEMORY`              | `16g`                         | The most memory the container may use. Compose reads it, not the media service.                                                                                                                                                                |
-| `EMS_WHISPER_LANGUAGES`   | empty                         | The languages spoken in your recordings, as codes separated by commas, the most common first. Detection is biased towards them; empty lets detection alone decide.                                                                             |
-| `EMS_WHISPER_LANGUAGE`    | empty                         | One language every recording is transcribed as; detection never runs. Right only when every recording is in that language.                                                                                                                     |
-| `EMS_EXPECT_GPU`          | empty                         | `1`: the machine is meant to have a card, and the `ems gpu` check fails when none is visible.                                                                                                                                                  |
-| `EMS_CARD_SHARE_MB`       | empty                         | The most of the card the media service holds when it starts, in MB, until EiN's `CFG_EMS_CARD_SHARE_MB` gives it another; empty is all of it, `0` none. [Share one card](gpu.md#share-one-card-with-the-language-model).                       |
-| `EMS_CARD_QUIET_AFTER`    | `600`                         | Seconds without indexing work before search gets the card; `0` keeps search on the CPU.                                                                                                                                                        |
-| `EMS_MODEL_IDLE_EVICT`    | `21600`                       | Seconds a model may sit unused before it is unloaded.                                                                                                                                                                                          |
-| `EMS_MODEL_PINNED`        | `text-query`                  | Models loaded at start and never unloaded, separated by commas. The search models, `text-query` and `siglip-text`, are pinned in the query worker whatever this says, and only there, so the default pins nothing unless `EMS_QUERY_WORKER=0`. |
-| `EMS_MODEL_MAX_RSS`       | 0.6 of the container's memory | The batch worker's memory ceiling, such as `10g`. At the ceiling the worker finishes its requests and starts again; `0` turns the ceiling off.                                                                                                 |
-| `EMS_LIMIT_MODELS`        | `8`                           | Model requests admitted at once.                                                                                                                                                                                                               |
-| `EMS_LIMIT_TOOLS`         | `4`                           | Tool requests at once: metadata, thumbnails, fingerprints, document text. Each tool uses one core, so this is a number of cores.                                                                                                               |
-| `EMS_LIMIT_ENCODES`       | `2`                           | Transcodes and other whole-file decodes at once.                                                                                                                                                                                               |
-| `EMS_QUEUE_DEPTH`         | `64`                          | Requests of one system that may wait before a new one of its own is answered `busy`.                                                                                                                                                           |
-| `EMS_WATCHES`             | `4`                           | Cameras watched for faces at once: each holds a decode of its stream, and asks for faces a few times a second while it moves.                                                                                                                  |
-| `EMS_STREAMS`             | `2`                           | Videos streamed as H.264 at once: each holds an encoder for as long as someone watches, and a card has few encoder sessions, shared with the transcodes.                                                                                       |
-| `EMS_PAGES`               | `2`                           | Pages of EiN rendered into live video at once: each holds a browser, about two processor cores while the page moves, and an encoder session.                                                                                                   |
-| `EMS_PAGE_MEMORY_MB`      | `2048`                        | The most one page's browser may hold before its stream is stopped.                                                                                                                                                                             |
-| `EMS_AFFINITY_WAIT`       | `300`                         | Seconds a model request may wait while requests for a model already working go before it.                                                                                                                                                      |
-| `EMS_INTERACTIVE_RESERVE` | `1`                           | Slots more for a request a person is waiting on, so a person never waits behind indexing.                                                                                                                                                      |
-| `EMS_VIDEO_ENCODER`       | empty                         | The video encoder: empty picks `av1_nvenc` on a card that offers it and `libsvtav1` otherwise.                                                                                                                                                 |
-| `EMS_CPU_ENCODE_MAX_MB`   | `4000`                        | Memory one video decode on the CPU may grow to. A long video is encoded in pieces within it; one that cannot be is refused. `0` turns the CPU encode off.                                                                                      |
-| `EMS_TOOL_STALL`          | `900`                         | Seconds a tool may go without using the CPU or moving a byte before it is stopped as stuck. Not a limit on how long it may take.                                                                                                               |
+| Setting                 | Default                       | What it does                                                                                                                                                                                                                                   |
+| ----------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `EMS_WHISPER_LANGUAGES` | empty                         | The languages spoken in your recordings, as codes separated by commas, the most common first. Detection is biased towards them; empty lets detection alone decide.                                                                             |
+| `EMS_WHISPER_LANGUAGE`  | empty                         | One language every recording is transcribed as; detection never runs. Right only when every recording is in that language.                                                                                                                     |
+| `EMS_EXPECT_GPU`        | empty                         | `1`: the machine is meant to have a card, and the `ems gpu` check fails when none is visible.                                                                                                                                                  |
+| `EMS_CARD_SHARE_MB`     | empty                         | The most of the card the media service holds when it starts, in MB, until EiN's `CFG_EMS_CARD_SHARE_MB` gives it another; empty is all of it, `0` none. [Share one card](gpu.md#share-one-card-with-the-language-model).                       |
+| `EMS_CARD_QUIET_AFTER`  | `600`                         | Seconds without indexing work before search gets the card; `0` keeps search on the CPU.                                                                                                                                                        |
+| `EMS_MODEL_IDLE_EVICT`  | `21600`                       | Seconds a model may sit unused before it is unloaded.                                                                                                                                                                                          |
+| `EMS_MODEL_PINNED`      | `text-query`                  | Models loaded at start and never unloaded, separated by commas. The search models, `text-query` and `siglip-text`, are pinned in the query worker whatever this says, and only there, so the default pins nothing unless `EMS_QUERY_WORKER=0`. |
+| `EMS_MODEL_MAX_RSS`     | 0.6 of the container's memory | The batch worker's memory ceiling, such as `10g`. At the ceiling the worker finishes its requests and starts again; `0` turns the ceiling off.                                                                                                 |
+| `EMS_STREAMS`           | `2`                           | Videos streamed as H.264 at once: each holds an encoder for as long as someone watches, and a card has few encoder sessions, shared with the transcodes.                                                                                       |
+| `EMS_PAGES`             | `2`                           | Pages of EiN rendered into live video at once: each holds a browser, about two processor cores while the page moves, and an encoder session.                                                                                                   |
+| `EMS_PAGE_MEMORY_MB`    | `2048`                        | The most one page's browser may hold before its stream is stopped.                                                                                                                                                                             |
+| `EMS_AFFINITY_WAIT`     | `300`                         | Seconds a model request may wait while requests for a model already working go before it.                                                                                                                                                      |
+| `EMS_VIDEO_ENCODER`     | empty                         | The video encoder: empty picks `av1_nvenc` on a card that offers it and `libsvtav1` otherwise.                                                                                                                                                 |
+| `EMS_CPU_ENCODE_MAX_MB` | `4000`                        | Memory one video decode on the CPU may grow to. A long video is encoded in pieces within it; one that cannot be is refused. `0` turns the CPU encode off.                                                                                      |
+| `EMS_TOOL_STALL`        | `900`                         | Seconds a tool may go without using the CPU or moving a byte before it is stopped as stuck. Not a limit on how long it may take.                                                                                                               |
 
 > [!WARNING]
 > Leave `EMS_WHISPER_MODEL` as it is (`large-v3`). It must match the model built into the image;
@@ -618,7 +619,7 @@ whole procedure.
 **It answers, but the badge says model worker down.** The model process stopped; the media service
 starts it again by itself. If it keeps stopping, the count after `×` beside **batch worker** climbs:
 `podman compose logs ems` says why. When it ran out of memory, give the container more with
-`EMS_MEMORY` in `.env`.
+`EMS_MEMORY` in `.env` ([Set the memory limits](../admin/performance.md#set-the-memory-limits)).
 
 **Work waits for the media service although it answers and runs nothing.** `health` says `… waiting
 for EMS, which could not run it yet` again and again, while the **Media service** tab shows no

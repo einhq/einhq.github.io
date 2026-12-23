@@ -2,9 +2,9 @@
 
 # Core commands
 
-The commands every EiN has, whatever modules it runs. 244 of them, by name. Every command also says this with `--help`; [Commands](commands.md) explains how to read an entry.
+The commands every EiN has, whatever modules it runs. 248 of them, by name. Every command also says this with `--help`; [Commands](commands.md) explains how to read an entry.
 
-[abspath](#abspath) · [access](#access) · [access-info](#access-info) · [access-log](#access-log) · [access-log-purge](#access-log-purge) · [access-set](#access-set) · [acl](#acl) · [admin](#admin) · [attrs](#attrs) · [audit](#audit) · [awk](#awk) · [base64](#base64) · [basename](#basename) · [cat](#cat) · [chmod](#chmod) · [chown](#chown) · [clear](#clear) · [comment](#comment) · [completion](#completion) · [completion-arg](#completion-arg) · [completion-commands](#completion-commands) · [completion-entity](#completion-entity) · [completion-group](#completion-group) · [completion-path](#completion-path) · [completion-subcommand](#completion-subcommand) · [completion-user](#completion-user) · [config](#config) · [config-get](#config-get) · [config-list](#config-list) · [config-publish](#config-publish) · [config-set](#config-set) · [config-unset](#config-unset) · [cp](#cp) · [curl](#curl) · [cut](#cut) · [date](#date) · [detach](#detach) · [device-app](#device-app) · [device-config](#device-config) · [device-create](#device-create) · [device-forget](#device-forget) · [device-history](#device-history) · [device-key](#device-key) · [device-label](#device-label) · [device-show](#device-show) · [devices](#devices) · [df](#df) · [dirname](#dirname) · [dmesg](#dmesg) · [docs](#docs) · [docs-commands](#docs-commands) · [docs-env](#docs-env) · [docs-find](#docs-find) · [docs-node-types](#docs-node-types) · [du](#du) · [edit](#edit) · [env](#env) · [events](#events) · [facets](#facets) · [file-stat](#file-stat) · [file-sync](#file-sync) · [find](#find) · [find-containing](#find-containing) · [find-nearby](#find-nearby) · [find-similar](#find-similar) · [fold](#fold) · [gauges](#gauges) · [grep](#grep) · [group](#group) · [group-add-member](#group-add-member) · [group-create](#group-create) · [group-delete](#group-delete) · [group-exists](#group-exists) · [group-home](#group-home) · [group-info](#group-info) · [group-is-member](#group-is-member) · [group-list](#group-list) · [group-members](#group-members) · [group-remove-member](#group-remove-member) · [group-rename](#group-rename) · [group-resolve](#group-resolve) · [group-set-role](#group-set-role) · [group-update](#group-update) · [gunzip](#gunzip) · [gzip](#gzip) · [head](#head) · [health](#health) · [hidden](#hidden) · [host-metrics](#host-metrics) · [http-server](#http-server) · [info](#info) · [jq](#jq) · [label](#label) · [labels](#labels) · [ln](#ln) · [log-append](#log-append) · [log-read](#log-read) · [login](#login) · [logout](#logout) · [ls](#ls) · [members](#members) · [metrics-sampler](#metrics-sampler) · [mime](#mime) · [mkbuf](#mkbuf) · [mkdir](#mkdir) · [mkfile](#mkfile) · [mklog](#mklog) · [mknode](#mknode) · [mkpool](#mkpool) · [mkqueue](#mkqueue) · [mkrouter](#mkrouter) · [mod](#mod) · [mod-cache](#mod-cache) · [mod-changelog](#mod-changelog) · [mod-groups](#mod-groups) · [mod-info](#mod-info) · [mod-install](#mod-install) · [mod-list](#mod-list) · [mod-outdated](#mod-outdated) · [mod-remove](#mod-remove) · [mod-search](#mod-search) · [mod-setup](#mod-setup) · [mod-status](#mod-status) · [mount](#mount) · [mv](#mv) · [news](#news) · [nohup](#nohup) · [onthisday](#onthisday) · [parse-search](#parse-search) · [pipeline](#pipeline) · [pipeline-cancel](#pipeline-cancel) · [pipeline-define](#pipeline-define) · [pipeline-engine](#pipeline-engine) · [pipeline-heal](#pipeline-heal) · [pipeline-instances](#pipeline-instances) · [pipeline-list](#pipeline-list) · [pipeline-overview](#pipeline-overview) · [pipeline-prune](#pipeline-prune) · [pipeline-remove](#pipeline-remove) · [pipeline-repair](#pipeline-repair) · [pipeline-rerun](#pipeline-rerun) · [pipeline-restart](#pipeline-restart) · [pipeline-start](#pipeline-start) · [pipeline-status](#pipeline-status) · [pipeline-step-restart](#pipeline-step-restart) · [pipeline-undefine](#pipeline-undefine) · [pipeline-worker](#pipeline-worker) · [pool](#pool) · [pool-add](#pool-add) · [pool-cancel](#pool-cancel) · [pool-claim](#pool-claim) · [pool-list](#pool-list) · [pool-purge](#pool-purge) · [pool-retry](#pool-retry) · [pool-stat](#pool-stat) · [pool-wake](#pool-wake) · [position-get](#position-get) · [position-set](#position-set) · [props](#props) · [ps](#ps) · [queue-dead](#queue-dead) · [queue-peek](#queue-peek) · [reach-check](#reach-check) · [relate](#relate) · [relations-guard](#relations-guard) · [renditions](#renditions) · [resolve-id](#resolve-id) · [rev](#rev) · [rm](#rm) · [rmdir](#rmdir) · [runas](#runas) · [scp](#scp) · [search](#search) · [sed](#sed) · [seq](#seq) · [service](#service) · [service-add](#service-add) · [service-disable](#service-disable) · [service-enable](#service-enable) · [service-list](#service-list) · [service-remove](#service-remove) · [service-restart](#service-restart) · [service-start](#service-start) · [service-start-all](#service-start-all) · [service-status](#service-status) · [service-stop](#service-stop) · [service-stop-all](#service-stop-all) · [session-reap](#session-reap) · [share-link](#share-link) · [show-as](#show-as) · [sleep](#sleep) · [sort](#sort) · [ssh](#ssh) · [ssh-copy-id](#ssh-copy-id) · [ssh-keygen](#ssh-keygen) · [ssh-server](#ssh-server) · [star](#star) · [stat](#stat) · [stats-overview](#stats-overview) · [stream-file](#stream-file) · [stream-page](#stream-page) · [supervisor](#supervisor) · [supervisor-install](#supervisor-install) · [supervisor-status](#supervisor-status) · [supervisor-update](#supervisor-update) · [system-info](#system-info) · [tail](#tail) · [tar](#tar) · [top](#top) · [tr](#tr) · [trash](#trash) · [truncate](#truncate) · [ui-build](#ui-build) · [ui-icons](#ui-icons) · [ui-nav](#ui-nav) · [ui-notice](#ui-notice) · [uniq](#uniq) · [unmount](#unmount) · [unrelate](#unrelate) · [unzip](#unzip) · [user](#user) · [user-create](#user-create) · [user-delete](#user-delete) · [user-disable](#user-disable) · [user-elevate](#user-elevate) · [user-enable](#user-enable) · [user-exists](#user-exists) · [user-groups](#user-groups) · [user-id](#user-id) · [user-info](#user-info) · [user-invite](#user-invite) · [user-invite-accept](#user-invite-accept) · [user-list](#user-list) · [user-passwd](#user-passwd) · [user-rename](#user-rename) · [user-resolve](#user-resolve) · [user-set-primary-group](#user-set-primary-group) · [user-update](#user-update) · [user-whoami](#user-whoami) · [uuid](#uuid) · [wc](#wc) · [who](#who) · [www](#www) · [xargs](#xargs)
+[abspath](#abspath) · [access](#access) · [access-info](#access-info) · [access-log](#access-log) · [access-log-purge](#access-log-purge) · [access-set](#access-set) · [acl](#acl) · [admin](#admin) · [app-password](#app-password) · [app-sign-in](#app-sign-in) · [attrs](#attrs) · [audit](#audit) · [awk](#awk) · [base64](#base64) · [basename](#basename) · [bash](#bash) · [cat](#cat) · [chmod](#chmod) · [chown](#chown) · [clear](#clear) · [comment](#comment) · [completion](#completion) · [completion-arg](#completion-arg) · [completion-commands](#completion-commands) · [completion-entity](#completion-entity) · [completion-group](#completion-group) · [completion-path](#completion-path) · [completion-subcommand](#completion-subcommand) · [completion-user](#completion-user) · [config](#config) · [config-get](#config-get) · [config-list](#config-list) · [config-publish](#config-publish) · [config-set](#config-set) · [config-unset](#config-unset) · [cp](#cp) · [curl](#curl) · [cut](#cut) · [date](#date) · [detach](#detach) · [device-app](#device-app) · [device-config](#device-config) · [device-create](#device-create) · [device-forget](#device-forget) · [device-history](#device-history) · [device-key](#device-key) · [device-label](#device-label) · [device-show](#device-show) · [devices](#devices) · [df](#df) · [dirname](#dirname) · [dmesg](#dmesg) · [docs](#docs) · [docs-commands](#docs-commands) · [docs-env](#docs-env) · [docs-find](#docs-find) · [docs-node-types](#docs-node-types) · [du](#du) · [edit](#edit) · [env](#env) · [events](#events) · [facets](#facets) · [file-stat](#file-stat) · [file-sync](#file-sync) · [find](#find) · [find-containing](#find-containing) · [find-nearby](#find-nearby) · [find-similar](#find-similar) · [fold](#fold) · [gauges](#gauges) · [grep](#grep) · [group](#group) · [group-add-member](#group-add-member) · [group-create](#group-create) · [group-delete](#group-delete) · [group-exists](#group-exists) · [group-home](#group-home) · [group-info](#group-info) · [group-is-member](#group-is-member) · [group-list](#group-list) · [group-members](#group-members) · [group-remove-member](#group-remove-member) · [group-rename](#group-rename) · [group-resolve](#group-resolve) · [group-set-role](#group-set-role) · [group-update](#group-update) · [gunzip](#gunzip) · [gzip](#gzip) · [head](#head) · [health](#health) · [hidden](#hidden) · [host-metrics](#host-metrics) · [http-server](#http-server) · [info](#info) · [jq](#jq) · [label](#label) · [labels](#labels) · [ln](#ln) · [log-append](#log-append) · [log-read](#log-read) · [login](#login) · [logout](#logout) · [ls](#ls) · [members](#members) · [metrics-sampler](#metrics-sampler) · [mime](#mime) · [mkbuf](#mkbuf) · [mkdir](#mkdir) · [mkfile](#mkfile) · [mklog](#mklog) · [mknode](#mknode) · [mkpool](#mkpool) · [mkqueue](#mkqueue) · [mkrouter](#mkrouter) · [mod](#mod) · [mod-cache](#mod-cache) · [mod-changelog](#mod-changelog) · [mod-groups](#mod-groups) · [mod-info](#mod-info) · [mod-install](#mod-install) · [mod-list](#mod-list) · [mod-outdated](#mod-outdated) · [mod-remove](#mod-remove) · [mod-search](#mod-search) · [mod-setup](#mod-setup) · [mod-status](#mod-status) · [mount](#mount) · [mv](#mv) · [news](#news) · [nohup](#nohup) · [onthisday](#onthisday) · [parse-search](#parse-search) · [pipeline](#pipeline) · [pipeline-cancel](#pipeline-cancel) · [pipeline-define](#pipeline-define) · [pipeline-engine](#pipeline-engine) · [pipeline-heal](#pipeline-heal) · [pipeline-instances](#pipeline-instances) · [pipeline-list](#pipeline-list) · [pipeline-overview](#pipeline-overview) · [pipeline-prune](#pipeline-prune) · [pipeline-remove](#pipeline-remove) · [pipeline-repair](#pipeline-repair) · [pipeline-rerun](#pipeline-rerun) · [pipeline-restart](#pipeline-restart) · [pipeline-start](#pipeline-start) · [pipeline-status](#pipeline-status) · [pipeline-step-restart](#pipeline-step-restart) · [pipeline-undefine](#pipeline-undefine) · [pipeline-worker](#pipeline-worker) · [pool](#pool) · [pool-add](#pool-add) · [pool-cancel](#pool-cancel) · [pool-claim](#pool-claim) · [pool-list](#pool-list) · [pool-purge](#pool-purge) · [pool-retry](#pool-retry) · [pool-stat](#pool-stat) · [pool-wake](#pool-wake) · [position-get](#position-get) · [position-set](#position-set) · [props](#props) · [ps](#ps) · [queue-dead](#queue-dead) · [queue-peek](#queue-peek) · [reach-check](#reach-check) · [relate](#relate) · [relations-guard](#relations-guard) · [renditions](#renditions) · [resolve-id](#resolve-id) · [rev](#rev) · [rm](#rm) · [rmdir](#rmdir) · [runas](#runas) · [scp](#scp) · [search](#search) · [sed](#sed) · [seq](#seq) · [service](#service) · [service-add](#service-add) · [service-disable](#service-disable) · [service-enable](#service-enable) · [service-list](#service-list) · [service-remove](#service-remove) · [service-restart](#service-restart) · [service-start](#service-start) · [service-start-all](#service-start-all) · [service-status](#service-status) · [service-stop](#service-stop) · [service-stop-all](#service-stop-all) · [session-reap](#session-reap) · [sh](#sh) · [share-link](#share-link) · [show-as](#show-as) · [sleep](#sleep) · [sort](#sort) · [ssh](#ssh) · [ssh-copy-id](#ssh-copy-id) · [ssh-keygen](#ssh-keygen) · [ssh-server](#ssh-server) · [star](#star) · [stat](#stat) · [stats-overview](#stats-overview) · [stream-file](#stream-file) · [stream-page](#stream-page) · [supervisor](#supervisor) · [supervisor-install](#supervisor-install) · [supervisor-status](#supervisor-status) · [supervisor-update](#supervisor-update) · [system-info](#system-info) · [tail](#tail) · [tar](#tar) · [top](#top) · [tr](#tr) · [trash](#trash) · [truncate](#truncate) · [ui-build](#ui-build) · [ui-icons](#ui-icons) · [ui-nav](#ui-nav) · [ui-notice](#ui-notice) · [uniq](#uniq) · [unmount](#unmount) · [unrelate](#unrelate) · [unzip](#unzip) · [user](#user) · [user-create](#user-create) · [user-delete](#user-delete) · [user-disable](#user-disable) · [user-elevate](#user-elevate) · [user-enable](#user-enable) · [user-exists](#user-exists) · [user-groups](#user-groups) · [user-id](#user-id) · [user-info](#user-info) · [user-invite](#user-invite) · [user-invite-accept](#user-invite-accept) · [user-list](#user-list) · [user-passwd](#user-passwd) · [user-rename](#user-rename) · [user-resolve](#user-resolve) · [user-set-primary-group](#user-set-primary-group) · [user-update](#user-update) · [user-whoami](#user-whoami) · [uuid](#uuid) · [wc](#wc) · [who](#who) · [www](#www) · [xargs](#xargs)
 
 ## A
 
@@ -176,6 +176,56 @@ admin --off
 
 With `JSON_OUTPUT=1`: nothing; this terminal acts as the administrator until admin --off or signing out.
 
+### `app-password`
+
+The app passwords an account has: each signs one app or phone in over WebDAV or as Nextcloud's apps do, never to the Web UI or a shell, so none needs the account's own; made (--new), listed, or taken back (--remove)
+
+<small>reads only</small>
+
+```text
+app-password [--user=<user>] [--new=<string>] [--remove=<string>]
+```
+
+| Option | What it does |
+| --- | --- |
+| `--user=<user>` | another account, for an administrator. |
+| `--new=<string>` | make one for the app or phone called this; the password is shown this once. |
+| `--remove=<string>` | take the one with this id back, which signs the app out. |
+
+```bash
+app-password
+app-password --new 'FolderSync'
+app-password --remove 01KD3Z8Q4T7M2V5X9B1C6F0GHJ
+```
+
+With `JSON_OUTPUT=1`: AppPassword[].
+
+### `app-sign-in`
+
+The app that waits at /connect/\<token> to act as you, which is how Nextcloud's apps sign in: which it is and where it asked from; let in (--allow) or refused (--refuse)
+
+<small>reads only</small>
+
+```text
+app-sign-in [--allow=<string>] [--refuse] <token>
+```
+
+| Argument | What it is |
+| --- | --- |
+| `<token>` | the token after /connect/ in the address the app opened. |
+
+| Option | What it does |
+| --- | --- |
+| `--allow=<string>` | let the app act as you, called this among your app passwords; a phone gets a folder of its own for its photos. |
+| `--refuse` | do not let it in. |
+
+```bash
+app-sign-in AbCdEfGhIjKlMnOpQrStUv
+app-sign-in AbCdEfGhIjKlMnOpQrStUv --allow 'Pixel 9'
+```
+
+With `JSON_OUTPUT=1`: AppSignIn.
+
 ### `attrs`
 
 Display or set node attributes.
@@ -305,6 +355,33 @@ basename [-s <string>] [-a] [-z] <NAME> [<SUFFIX>]
 | `-s <string>` | remove a trailing SUFFIX. |
 | `-a` | support multiple arguments. |
 | `-z` | end each output line with NUL, not newline. |
+
+### `bash`
+
+Run a script in a shell of its own.
+
+<small>changes things</small>
+
+```text
+bash [-c] [-s] [-e] [-o <string>] [<script>] [<argument>]
+```
+
+| Argument | What it is |
+| --- | --- |
+| `[<script>]` | with -c the script itself, else the file it is in; from stdin if omitted. |
+| `[<argument>]` | the script's $1, $2 and on; with -c the first is its $0. |
+
+| Option | What it does |
+| --- | --- |
+| `-c` | run the first argument as the script. |
+| `-s` | read the script from stdin, every argument being one of its own. |
+| `-e` | end at the first command that fails; the other letters of set work too (-u, -x, -n) |
+| `-o <string>` | turn on an option of set by its name, such as pipefail. |
+
+```bash
+bash -c 'echo "$1"' bash hello
+bash -e ~/sweep.sh
+```
 
 ## C
 
@@ -874,7 +951,7 @@ With `JSON_OUTPUT=1`: DeviceHistory.
 
 ### `device-key`
 
-The key that lets a device write to /file/dev/\<device> and its endpoints without signing in, and the URL a phone or tracker is given (its track's, /file/dev/\<device>/position): shown, made new (--new) or taken away (--off)
+The key that lets a device report to /file/dev/\<device>, its logs and its tracks without signing in, never write a control, and the URL a phone or tracker is given (its track's, /file/dev/\<device>/position): shown, made new (--new) or taken away (--off)
 
 <small>changes things</small>
 
@@ -1586,7 +1663,7 @@ group-remove-member <group> <user>
 
 ### `group-rename`
 
-Change a group's name: its home, its members, the links into them, the settings that name it and the modules kept to it follow, and what is shared with it stays shared with it.
+Change a group's name: its home, its members, the links into them, the settings that name it, the modules kept to it and what modules keep by its name follow, and what is shared with it stays shared with it.
 
 <small>administrators only · changes things</small>
 
@@ -3441,7 +3518,7 @@ Stream editor for filtering and transforming text.
 <small>reads only</small>
 
 ```text
-sed [-n] [-e <string>] [-E] [-r] <SCRIPT> <FILE>...
+sed [-n] [-e <string>] [-E] [-r] [-i] <SCRIPT> <FILE>...
 ```
 
 | Argument | What it is |
@@ -3455,6 +3532,13 @@ sed [-n] [-e <string>] [-E] [-r] <SCRIPT> <FILE>...
 | `-e <string>` | add the script to the commands to be executed (repeatable) |
 | `-E` | use extended regular expressions (patterns are JS regex) |
 | `-r` | alias for -E. |
+| `-i` | edit each FILE in place instead of printing it; a suffix attached to it (-i.bak) keeps the original under its name and that suffix. |
+
+```bash
+sed -n '/christmas/p' ~/notes.md
+sed -i 's/Exempel/Exempelsson/g' ~/notes.md
+sed -i.bak '/^#/d' ~/list.txt
+```
 
 ### `seq`
 
@@ -3652,6 +3736,33 @@ session-reap [--path=<string>] [--max=<string>] [--stale=<string>] [--dry-run]
 | `--max=<string>` | Stop after removing this many nodes (default 1000) |
 | `--stale=<string>` | Age at which an unstamped session is collectable (default 24h) |
 | `--dry-run` | Report what would be removed without removing it. |
+
+### `sh`
+
+Run a script in a shell of its own, in POSIX mode.
+
+<small>changes things</small>
+
+```text
+sh [-c] [-s] [-e] [-o <string>] [<script>] [<argument>]
+```
+
+| Argument | What it is |
+| --- | --- |
+| `[<script>]` | with -c the script itself, else the file it is in; from stdin if omitted. |
+| `[<argument>]` | the script's $1, $2 and on; with -c the first is its $0. |
+
+| Option | What it does |
+| --- | --- |
+| `-c` | run the first argument as the script. |
+| `-s` | read the script from stdin, every argument being one of its own. |
+| `-e` | end at the first command that fails; the other letters of set work too (-u, -x, -n) |
+| `-o <string>` | turn on an option of set by its name, such as pipefail. |
+
+```bash
+sh -c 'echo "$1"' sh hello
+sh -e ~/sweep.sh
+```
 
 ### `share-link`
 
@@ -3983,20 +4094,22 @@ supervisor <subcommand>
 
 ### `supervisor-install`
 
-Have the supervisor install a service beside EiN: the media service, the language model or the devices sidecar.
+Have the supervisor install a service beside EiN: the media service, the language model, the devices sidecar or the address lookup server.
 
 <small>administrators only · changes things</small>
 
 ```text
-supervisor-install <service>
+supervisor-install <service> [<region>]
 ```
 
 | Argument | What it is |
 | --- | --- |
-| `<service>` | ems, llm or devices. |
+| `<service>` | ems, llm, devices or nominatim. |
+| `[<region>]` | The region whose map nominatim holds, by its path on https://download.geofabrik.de, such as europe/sweden; the others take none. |
 
 ```bash
 supervisor install ems
+supervisor install nominatim europe/sweden
 ```
 
 ### `supervisor-status`
@@ -4021,7 +4134,7 @@ supervisor-update <services>...
 
 | Argument | What it is |
 | --- | --- |
-| `<services>...` | core, db, ems, llm, devices or supervisor. |
+| `<services>...` | core, db, ems, llm, devices, nominatim or supervisor. |
 
 ```bash
 supervisor update
@@ -4030,7 +4143,7 @@ supervisor update core db
 
 ### `system-info`
 
-Which instance this is: host name, uptime, core's version and commit, the module API, each module's commit, the PostgreSQL and Deno versions, and its time zone.
+Which instance this is: host name, uptime, core's version and commit, the module API, each module's commit, the bundled documentation's commit, the PostgreSQL and Deno versions, and its time zone.
 
 <small>reads only</small>
 
@@ -4569,7 +4682,7 @@ user-passwd [--username=<user>] [--old-password=<string>] [--new-password=<strin
 
 ### `user-rename`
 
-Change an account's username: its home, its own group, its memberships, the links to them and the settings that name it follow, what it owns and made stays its own, and its open sessions end.
+Change an account's username: its home, its own group, its memberships, the links to them, the settings that name it and what modules keep by its name follow, what it owns and made stays its own, and its open sessions end.
 
 <small>administrators only · changes things</small>
 

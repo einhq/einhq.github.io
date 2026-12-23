@@ -32,6 +32,10 @@ then reads a sentence typed into it with the assistant's language model too
 With [Todo](../todo/index.md) installed, it reads your todo lists and what is left for you to do, and
 proposes adding, ticking off and moving their items.
 
+With [Documents](../documents/index.md) installed, it answers from the household's papers, such as when
+the insurance runs out, what a bill came to or what the dishwasher's manual says of an error, and
+links the paper it read.
+
 With [Dashboards](../dashboard/index.md) installed, it reads your dashboards and proposes making
 them, putting cards on them and changing them.
 

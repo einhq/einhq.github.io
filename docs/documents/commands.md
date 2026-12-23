@@ -2,9 +2,9 @@
 
 # Documents commands
 
-The commands the documents module adds. They are there once the module is installed. 18 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
+The commands the documents module adds. They are there once the module is installed. 19 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
 
-[correspondents](#correspondents) · [document-field](#document-field) · [document-fields](#document-fields) · [document-file](#document-file) · [document-merge](#document-merge) · [document-pages](#document-pages) · [document-scan](#document-scan) · [document-searchable](#document-searchable) · [document-set](#document-set) · [document-show](#document-show) · [document-split](#document-split) · [document-suggest](#document-suggest) · [document-tags](#document-tags) · [document-types](#document-types) · [document-view](#document-view) · [document-views](#document-views) · [documents](#documents) · [search-paperwork](#search-paperwork)
+[correspondents](#correspondents) · [document-field](#document-field) · [document-fields](#document-fields) · [document-file](#document-file) · [document-merge](#document-merge) · [document-pages](#document-pages) · [document-scan](#document-scan) · [document-searchable](#document-searchable) · [document-set](#document-set) · [document-show](#document-show) · [document-split](#document-split) · [document-suggest](#document-suggest) · [document-tags](#document-tags) · [document-text](#document-text) · [document-types](#document-types) · [document-view](#document-view) · [document-views](#document-views) · [documents](#documents) · [search-paperwork](#search-paperwork)
 
 ## C
 
@@ -227,7 +227,7 @@ With `JSON_OUTPUT=1`: The document as it is now.
 
 ### `document-show`
 
-Say what is known about a document: its title, correspondent, type, date, tags, archive serial number and note.
+Say what is known about a document: its title, correspondent, type, date, tags, archive serial number, note and fields, such as what it costs and when it is due or expires; document-text prints what it says.
 
 <small>reads only</small>
 
@@ -243,7 +243,7 @@ document-show <document>
 document-show /archive/documents/inbox/scan.pdf
 ```
 
-With `JSON_OUTPUT=1`: The document: path, name, title, mimetype, inbox, correspondent, documentType, documentDate, tags, asn, note, addedAt.
+With `JSON_OUTPUT=1`: The document: path, name, title, mimetype, inbox, correspondent, documentType, documentDate, tags, asn, note, fields, addedAt.
 
 ### `document-split`
 
@@ -312,6 +312,27 @@ document-tags
 ```
 
 With `JSON_OUTPUT=1`: Each tag: name and how many documents carry it.
+
+### `document-text`
+
+Print what a document says: a PDF's or a Word file's own text, or what was read off a scan or a photographed page.
+
+<small>reads only</small>
+
+```text
+document-text <document>
+```
+
+| Argument     | What it is         |
+| ------------ | ------------------ |
+| `<document>` | the document file. |
+
+```bash
+document-text '/archive/documents/2025/Kowhai Energy/bill.pdf'
+document-text manual.pdf | grep -i filter
+```
+
+With `JSON_OUTPUT=1`: The text, as it was read.
 
 ### `document-types`
 
@@ -386,28 +407,29 @@ With `JSON_OUTPUT=1`: Each view: slug, path, name, mine, filter, sort, columns, 
 
 ### `documents`
 
-List the documents in /archive/documents: what waits in the inbox, or the library by date or a field, narrowed by fields' values and found by words, or as a saved view shows them.
+List the documents in /archive/documents, those filed and those waiting in the inbox, by date or a field, narrowed by fields' values and found by words, or as a saved view shows them.
 
 <small>reads only</small>
 
 ```text
-documents [--inbox] [--correspondent=<string>] [--type=<string>] [--tag=<string>] [--from=<string>] [--to=<string>] [--field=<string>] [--sort=<string>] [--view=<string>] [--limit=<number>] [--after=<string>] <words>
+documents [--inbox] [--filed] [--correspondent=<string>] [--type=<string>] [--tag=<string>] [--from=<string>] [--to=<string>] [--field=<string>] [--sort=<string>] [--view=<string>] [--limit=<number>] [--after=<string>] <words>
 ```
 
-| Argument  | What it is                                                                      |
-| --------- | ------------------------------------------------------------------------------- |
-| `<words>` | words its title, file name or note holds, or its text is about; the best first. |
+| Argument  | What it is                                                                                                       |
+| --------- | ---------------------------------------------------------------------------------------------------------------- |
+| `<words>` | words its title, file name or note holds, or its text is about, the best first; none to list by the flags alone. |
 
 | Option                     | What it does                                                                                                                                                                                      |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--inbox`                  | the documents waiting in the inbox, the oldest first.                                                                                                                                             |
-| `--correspondent=<string>` | only those of this correspondent, by name or slug.                                                                                                                                                |
-| `--type=<string>`          | only those of this type, by name or slug.                                                                                                                                                         |
+| `--inbox`                  | only those waiting in the inbox, the oldest first.                                                                                                                                                |
+| `--filed`                  | only those filed, without what waits in the inbox.                                                                                                                                                |
+| `--correspondent=<string>` | only those of this correspondent, by name, a part of it or slug.                                                                                                                                  |
+| `--type=<string>`          | only those of this type, by name, a part of it or slug: document-types lists them.                                                                                                                |
 | `--tag=<string>`           | only those with this tag.                                                                                                                                                                         |
 | `--from=<string>`          | only those dated on or after this day or month (YYYY-MM-DD, YYYY-MM)                                                                                                                              |
 | `--to=<string>`            | only those dated on or before this day or month.                                                                                                                                                  |
 | `--field=<string>`         | only those whose field compares so, again for each: due<2026-12-31, amount>=1000, paid=no; a date may be today, today+30 or today-7; a field alone, those that have it, !field those that do not. |
-| `--sort=<string>`          | the library by date or a field's values, :asc or :desc (the default): due:asc.                                                                                                                    |
+| `--sort=<string>`          | by date or a field's values, :asc or :desc (the default): due:asc.                                                                                                                                |
 | `--view=<string>`          | as a saved view shows them, by its name or slug; the other flags narrow it further.                                                                                                               |
 | `--limit=<number>`         | how many to list, 50 unless said.                                                                                                                                                                 |
 | `--after=<string>`         | the next page, as the previous page answered it.                                                                                                                                                  |
@@ -416,6 +438,7 @@ documents [--inbox] [--correspondent=<string>] [--type=<string>] [--tag=<string>
 documents --inbox
 documents --correspondent "Kowhai Energy" --from 2025
 documents electricity bill --type Invoice
+documents 'home insurance renewal'
 documents --field 'due>=today' --field 'due<=today+30' --sort due:asc
 documents --view "Due this month"
 ```
