@@ -108,9 +108,21 @@ menu. It brings the <a href="../media/index.html">Media</a> module, which reads 
 their thumbnails through the <a href="../ems/index.html">media service</a>; the Archive is not needed.
 <a href="../admin/modules.html">Modules</a> covers installing and removing modules.</p>
 <h2 id="where-recipes-are">Where recipes are<a class="anchor" href="#where-recipes-are" aria-label="Link to this section"></a></h2>
-<p>Every recipe is in <code>/archive/recipes</code>, one node of type <code>recipe</code> each, named after its title:
-Wrenfield apple cake is <code>/archive/recipes/wrenfield-apple-cake</code>. Everyone signed in can read the
-recipes, and everyone with an account can add and change them.</p>
+<p>Every recipe is in <code>/archive/recipes</code>, one node of type <code>recipe</code> each. Everyone signed in can read
+the recipes, and everyone with an account can add and change them.</p>
+<p>A recipe&#39;s address is made from its title: the words with a capital each and <code>_</code> between them,
+accented letters written without the accent, and signs left out. Wrenfield apple cake is
+<code>/archive/recipes/Wrenfield_Apple_Cake</code>. A second recipe with that title gets a number after it,
+<code>Wrenfield_Apple_Cake-2</code>, and a long title is cut after a whole word.</p>
+<p><strong>When you change the title, the address follows</strong>, in the dialog or in the terminal, and links to
+the recipe and its pictures follow with it. A bookmark to the old address, or one you sent somebody,
+stops working. To give a recipe an address other than its title&#39;s, use <code>recipe-rename</code>:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
+recipe-rename Wrenfield_Apple_Cake --slug Sunday_Cake</code></pre></div>
+<p>Without <code>--slug</code>, the recipe gets the address of its title again.</p>
+<p>Recipes added by an older EiN have addresses in lower case with hyphens, such as
+<code>wrenfield-apple-cake</code>. They go on working until you change the title. <code>recipe-rename --all</code> writes
+them all as above; see what it would do with <code>--dry-run</code> first.</p>
 <p>A recipe&#39;s pictures are files in its <code>pictures/</code> folder, and one of them is its cover. They are not
 part of the library: <code>/archive/recipes</code> is marked unlisted, so the library&#39;s own views (the Media
 page, the map, On this day, search&#39;s pictures) leave them out, and it
@@ -141,7 +153,9 @@ stay in yours; a recipe&#39;s amounts are written the way its language writes nu
 <li><p><strong>Taken from</strong>: the address of the page the recipe came from. Its page links back to it.</p>
 </li>
 </ul>
-<p>Choose <strong>Create</strong>. <strong>Edit</strong> on a recipe&#39;s page opens the same form; a field you empty is taken away.</p>
+<p>The <strong>Access</strong> tab says who sees the recipe and may change it; left alone, everyone with an account
+may do both, as with the others.</p>
+<p>Choose <strong>Create</strong>. <strong>Edit</strong> on a recipe&#39;s page opens the same dialog; a field you empty is taken away.</p>
 <h2 id="cook-from-a-recipe">Cook from a recipe<a class="anchor" href="#cook-from-a-recipe" aria-label="Link to this section"></a></h2>
 <p>Open <strong>Recipes</strong> in the sidebar and pick a recipe. Type in <strong>Filter recipes…</strong> to narrow them by
 title, and use <strong>Category</strong> and <strong>Sort</strong> beside it.</p>
@@ -157,11 +171,11 @@ recipe&#39;s cover; under the recipe, the star on another makes it the cover ins
 </ul>
 <h2 id="from-the-terminal">From the terminal<a class="anchor" href="#from-the-terminal" aria-label="Link to this section"></a></h2>
 <p>The <a href="commands.html">Recipes commands</a> do the same from EiN&#39;s terminal: <code>recipe-create</code>, <code>recipe-set</code>,
-<code>recipe-show</code>, <code>recipe-list</code>, <code>recipe-categories</code> and <code>recipe-cover</code>.</p>
+<code>recipe-show</code>, <code>recipe-list</code>, <code>recipe-categories</code>, <code>recipe-cover</code> and <code>recipe-rename</code>.</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>recipe-create <span class="hljs-string">&#x27;Wrenfield apple cake&#x27;</span> --serves 8 --categories <span class="hljs-string">&#x27;Baking, Dessert&#x27;</span> \
   --ingredients $<span class="hljs-string">&#x27;4 apples\n2 dl sugar\n100 g butter&#x27;</span> --steps $<span class="hljs-string">&#x27;Slice the apples.\nBake for 40 minutes.&#x27;</span>
 recipe-list --category Baking
-recipe-show wrenfield-apple-cake</code></pre></div>
+recipe-show Wrenfield_Apple_Cake</code></pre></div>
 
         </article>
         <footer class="docs-foot">

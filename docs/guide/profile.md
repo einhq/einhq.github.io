@@ -187,8 +187,9 @@ export CFG_USER_MAP_STYLE='ui.dark-map'
 ### Who has access to what you create
 
 This preference decides how an album you create starts out: one made with **Create → Album**, with
-**New album “…”** in **Add to an album**, or with **Create album** in staging. It does not change albums
-that exist already; to change who sees one of those, use its **Access** button. Albums come with the
+**New album “…”** in **Add to an album**, or with **Create album** in staging. The **Access** tab of the dialog that makes the
+album starts from it, and you can choose otherwise there. It does not change albums
+that exist already; to change who sees one of those, use the **Access** tab under its **Edit**. Albums come with the
 Archive; without it, nothing you create follows this preference.
 
 | Choice     | A new album starts out                                                                                                                                                        |
@@ -199,8 +200,8 @@ Archive; without it, nothing you create follows this preference.
 | `everyone` | Seen by everyone with an account, even where the administrator's default group is a smaller one, or none is chosen.                                                           |
 
 None of them shows an album to visitors who are not signed in, unless you keep `default` and the
-administrator's default sharing lets everyone else view; otherwise you grant that yourself in the
-**Access** dialog. An administrator can see every album, whatever you choose.
+administrator's default sharing lets everyone else view; otherwise you grant that yourself on its
+**Access** tab. An administrator can see every album, whatever you choose.
 [Access](access.md) explains the default sharing and the **Access** dialog.
 
 ### When a change takes effect
@@ -438,7 +439,8 @@ and a transcript, and comes back with all of it when you restore it.
 A restored thing goes back where it came from, and the links to it work again: a restored picture is
 back in the albums it was added to, and in your favourites if it was one. If something else has
 taken its name there in the meantime, it comes back beside it with a number, such as
-`IMG_0412 (2).jpg`.
+`IMG_0412 (2).jpg`. If its album or folder has another name since, it goes back into it there. If the
+folder is gone, EiN says so and leaves it in the trash; restore the folder first.
 
 A row that holds several things opens with <kbd>Enter</kbd>, or the arrow at its left. In a row of
 things deleted together, you can select one of them and restore it alone. Something inside a

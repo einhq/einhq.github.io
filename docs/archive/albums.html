@@ -164,23 +164,31 @@ what their pictures show.</p>
 album</strong> does the same.</li>
 <li><strong>Create Album</strong> opens. In <strong>Name</strong>, type what the album is called, for example
 <code>Sailing in the archipelago</code>.</li>
-<li>If you like, write a <strong>Description</strong>. It takes Markdown, so you can use headings, lists and
-links.</li>
-<li>Choose <strong>Create</strong>.</li>
+<li>The rest is optional. <strong>Details</strong> has the same fields as
+<a href="#change-an-albums-name-description-and-dates"><strong>Edit album</strong></a>: <strong>Description</strong>, <strong>Labels</strong>, the days the album <strong>Starts</strong> and
+<strong>Ends</strong>, and the <strong>Previous album</strong> and <strong>Next album</strong> in a series.</li>
+<li><strong>Access</strong>, the second tab, says who will see the album. It starts as your new albums do (see
+<a href="#how-new-albums-start-out">How new albums start out</a>); choose <strong>Private</strong>, add people or groups,
+turn on <strong>Hidden</strong>, or turn on <strong>Make a link for someone without an account</strong> and pick how long it
+works.</li>
+<li>Choose <strong>Create album</strong>.</li>
 </ol>
-<p>EiN makes the album and opens it, empty. Add pictures to it as
+<p>EiN makes the album and opens it, empty. When you asked for a link, a message at the foot of the page
+has <strong>Copy link</strong>; you find the link again on the <strong>Access</strong> tab of the album&#39;s <strong>Edit</strong> dialog. If something could not be
+set, the album is there all the same, and a red message says what failed. Add pictures to it as
 <a href="#add-pictures-to-an-album">Add pictures to an album</a> describes.</p>
-<p>The name is also the album&#39;s folder in the tree, <code>/archive/albums/&lt;name&gt;</code>, so two albums cannot
-share a name. If one is taken, the dialog shows an error in red and makes nothing.</p>
+<p>The album&#39;s page and its folder in the tree are named after it, such as
+<code>/archive/albums/Sailing_In_The_Archipelago</code>; a second album of the same name gets a number after
+it. See <a href="index.html#addresses">Addresses</a>.</p>
 <p>You can also make an album while adding pictures to it: in <strong>Add to an album</strong>, type a name no album
 has and choose <strong>New album “<name>”</strong>. And when you sort your uploads in staging, filing a group
 into an album of its own makes one.</p>
 <p>An album you create starts out shared the way your albums are by default. An administrator sets
 that for everyone, and you can change it for yourself with <strong>Who has access to what you create</strong>
 under <strong>Profile → Preferences</strong>: <a href="#how-new-albums-start-out">How new albums start out</a> explains both.
-<a href="../guide/access.html">Access</a> covers sharing one album differently.</p>
+<a href="../guide/access.html">Access</a> covers what the choices under <strong>Access</strong> mean, and changing them later.</p>
 <h2 id="how-new-albums-start-out">How new albums start out<a class="anchor" href="#how-new-albums-start-out" aria-label="Link to this section"></a></h2>
-<p><strong>Create → Album</strong> asks only for a name and a description. The new
+<p>Unless you choose otherwise on the <strong>Access</strong> tab of <strong>Create Album</strong>, a new
 album gets the sharing your new albums start with, which comes from two places, both EiN&#39;s own
 settings.</p>
 <p><strong>The administrator&#39;s default access</strong>, under <strong>Settings → Permissions → Access</strong>, sets who may
@@ -223,10 +231,10 @@ when you file pictures from your staging area with <strong>Create album</strong>
 existing album take that album&#39;s sharing; see
 <a href="staging.html#file-a-group">Sorting in staging</a>. Anything else you create, such as a person or a
 location, or a picture you upload into an album, takes the sharing of where it is created.</p>
-<p>Changing the preference changes no album you already have. To change one, use its <strong>Access</strong>
-dialog.</p>
+<p>Changing the preference changes no album you already have. To change one, use the <strong>Access</strong>
+tab of its <strong>Edit</strong> dialog.</p>
 <h2 id="what-an-album-page-shows">What an album page shows<a class="anchor" href="#what-an-album-page-shows" aria-label="Link to this section"></a></h2>
-<figure class="shot"><a href="../../assets/shots/album@2x.webp"><img src="../../assets/shots/album.webp" srcset="../../assets/shots/album.webp 1x, ../../assets/shots/album@2x.webp 2x" alt="An album page, Sailing in the archipelago: dates, title and &quot;All logged-in users&quot; over the cover, the Upload, Access and Edit buttons, the Search the album box with All, Images, Video and Oldest first at its right, the Media, Map and Info tabs under it, and the pictures of 4 August 2025" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>An album opens on its pictures, one section for each day they were taken.</figcaption></figure>
+<figure class="shot"><a href="../../assets/shots/album@2x.webp"><img src="../../assets/shots/album.webp" srcset="../../assets/shots/album.webp 1x, ../../assets/shots/album@2x.webp 2x" alt="An album page, Sailing in the archipelago: dates, title and &quot;All logged-in users&quot; over the cover, the Upload and Edit buttons, the Search the album box with All, Images, Video and Oldest first at its right, the Media, Map and Info tabs under it, and the pictures of 4 August 2025" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>An album opens on its pictures, one section for each day they were taken.</figcaption></figure>
 <p>The header holds, from the top:</p>
 <ul>
 <li>links to the previous and next album, when the album is part of a series;</li>
@@ -237,7 +245,7 @@ dialog.</p>
 the colours);</li>
 <li>its labels. Choosing one searches for everything that carries it.</li>
 </ul>
-<p>If you may change the album, the header also has <strong>Upload</strong>, <strong>Access</strong> and <strong>Edit</strong>, and under
+<p>If you may change the album, the header also has <strong>Upload</strong> and <strong>Edit</strong>, and under
 <strong>⋮</strong> the items <strong>Add event</strong> and <strong>Move to trash</strong>, and <strong>Hide RAW files</strong> while the album has
 camera RAW files that a picture of the same name can take (<a href="#hide-raw-files">Hide RAW files</a>). On a phone they are all under <strong>⋮</strong>, but for the cast icon, which stays beside it. If you may
 only look at the album, none of them is there. Anyone may give the album&#39;s slideshow to a TV where
@@ -471,7 +479,8 @@ picture can be in several albums at once. A date, a place, a name on a face or a
 shows in every album it is in. The one exception is a file from your staging area: it moves into
 the album, and the message adds <strong>N moved out of staging</strong>.</p>
 <h2 id="change-an-albums-name-description-and-dates">Change an album&#39;s name, description and dates<a class="anchor" href="#change-an-albums-name-description-and-dates" aria-label="Link to this section"></a></h2>
-<p>Choose <strong>Edit</strong> in the album&#39;s header. <strong>Edit album</strong> opens.</p>
+<p>Choose <strong>Edit</strong> in the album&#39;s header. <strong>Edit album</strong> opens, with two tabs: <strong>Details</strong>, below, and
+<strong>Access</strong>, for who sees the album (<a href="../guide/access.html">Access</a>). <strong>Save</strong> saves both.</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -502,8 +511,10 @@ the album, and the message adds <strong>N moved out of staging</strong>.</p>
 </tbody></table>
 </div>
 <p>Choose <strong>Save</strong>. EiN says <strong>Album saved</strong>.</p>
-<p>Renaming changes the name on every page. The album&#39;s folder in the tree keeps its first name, so
-links to the album, and to the pictures in it, keep working.</p>
+<p>Renaming changes the name on every page, and the address of the album&#39;s page and its folder with it.
+The links to the album and to the pictures in it follow, and so does a link you made for someone
+without an account; a bookmark to the old address stops working. See
+<a href="index.html#addresses">Addresses</a>.</p>
 <p><strong>The span.</strong> An album&#39;s dates are those of its first and last picture. <strong>Starts</strong> and <strong>Ends</strong> let
 you reach out past them, to cover the journey there and back: the dates show on the card and over
 the title, the Albums page sorts by them, and the Map tab draws the routes recorded within them.
@@ -734,7 +745,7 @@ buttons than the window has room for, they fold into one <strong>Actions</strong
 <h2 id="keep-some-photos-private-in-a-shared-album">Keep some photos private in a shared album<a class="anchor" href="#keep-some-photos-private-in-a-shared-album" aria-label="Link to this section"></a></h2>
 <p>You can keep a few photos of a shared album to yourself, or show them
 to fewer people, without moving them out of the album.</p>
-<figure class="shot"><a href="../../assets/shots/selection@2x.webp"><img src="../../assets/shots/selection.webp" srcset="../../assets/shots/selection.webp 1x, ../../assets/shots/selection@2x.webp 2x" alt="An album with a day's photos selected and the selection bar at the bottom: 24 selected and its Actions menu open, with Favourite, Download, Add to album, Move to album, Set time, the rotate and mirror actions, Stack, Set as cover, Access, Make private, Hide, Set location, Label and Delete" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>Access in the selection bar gives the chosen photos access of their own, apart from the album&#39;s.</figcaption></figure>
+<figure class="shot"><a href="../../assets/shots/selection@2x.webp"><img src="../../assets/shots/selection.webp" srcset="../../assets/shots/selection.webp 1x, ../../assets/shots/selection@2x.webp 2x" alt="An album with a day's photos selected and the selection bar at the bottom: 24 selected and its Actions menu open, with Favourite, Download, Add to album, Move to album, Set time, the rotate and mirror actions, Stack, Set as cover, Access, Make private, Hide, Set location, Camera…, Label and Delete" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>Access in the selection bar gives the chosen photos access of their own, apart from the album&#39;s.</figcaption></figure>
 <ol>
 <li>In the album, select the photos: tick the round box in a picture&#39;s top-left corner,
 <kbd>Ctrl</kbd>-click (<kbd>⌘</kbd>-click on a Mac) to add more, or <kbd>Shift</kbd>-click to add
@@ -985,7 +996,7 @@ covers all of it.</p>
 </tr>
 </thead>
 <tbody><tr>
-<td>No <strong>Upload</strong>, <strong>Access</strong> or <strong>Edit</strong> on an album</td>
+<td>No <strong>Upload</strong> or <strong>Edit</strong> on an album</td>
 <td>You may look at the album but not change it.</td>
 <td>Ask its owner, or an administrator, to share it with you so that you can edit it. See <a href="../guide/access.html">Access</a>.</td>
 </tr>
@@ -1055,18 +1066,19 @@ covers all of it.</p>
 <p>Everything on this page is a command underneath, and the <a href="../shell/terminal.html">terminal</a> runs the
 same commands. A few of them:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
-album create <span class="hljs-string">&quot;/archive/albums/Christmas in Wellington&quot;</span> --description <span class="hljs-string">&quot;Christmas with Helen and the children&quot;</span>
-album add <span class="hljs-string">&quot;/archive/albums/Christmas in Wellington&quot;</span> <span class="hljs-string">&quot;/archive/albums/Ruby&#x27;s Wellington/IMG_2231.jpg&quot;</span>
-album <span class="hljs-built_in">set</span> <span class="hljs-string">&quot;/archive/albums/Christmas in Wellington&quot;</span> spanStart 2025-12-18
-album <span class="hljs-built_in">set</span> <span class="hljs-string">&quot;/archive/albums/Christmas in Wellington&quot;</span> next <span class="hljs-string">&quot;/archive/albums/Ruby&#x27;s Wellington&quot;</span>
-album-stack refresh <span class="hljs-string">&quot;/archive/albums/Christmas in Wellington&quot;</span> --dry-run -v
-album-device-list <span class="hljs-string">&quot;/archive/albums/Christmas in Wellington&quot;</span>
-album-device-add <span class="hljs-string">&quot;/archive/albums/Christmas in Wellington&quot;</span> gps-tracker
-album-device-rm <span class="hljs-string">&quot;/archive/albums/Christmas in Wellington&quot;</span> ruby-phone
+<span class="hljs-built_in">cd</span> /archive/albums
+album create Christmas_In_Wellington --name <span class="hljs-string">&quot;Christmas in Wellington&quot;</span> --description <span class="hljs-string">&quot;Christmas with Helen and the children&quot;</span>
+album add Christmas_In_Wellington Ruby_Wellington/IMG_2231.jpg
+album <span class="hljs-built_in">set</span> Christmas_In_Wellington spanStart 2025-12-18
+album <span class="hljs-built_in">set</span> Christmas_In_Wellington next Ruby_Wellington
+album-stack refresh Christmas_In_Wellington --dry-run -v
+album-device-list Christmas_In_Wellington
+album-device-add Christmas_In_Wellington gps-tracker
+album-device-rm Christmas_In_Wellington ruby-phone
 album-random</code></pre></div>
-<p>An album&#39;s path is its folder, <code>/archive/albums/</code> and the name it was created with; renaming it
-does not change the path. A device is its name, its path under <code>/dev</code>, or a track of it.
-<a href="commands.html#album"><code>album</code></a>, <a href="commands.html#album-stack"><code>album-stack</code></a>,
+<p>An album&#39;s path is its folder under <code>/archive/albums</code>. <code>album set &lt;album&gt; name</code> moves it to the
+address the new name gives, and prints where it is. A device is its name, its path under <code>/dev</code>, or a track of it.
+<a href="commands.html#album"><code>album</code></a>, <a href="commands.html#album-rename"><code>album-rename</code></a>, <a href="commands.html#album-stack"><code>album-stack</code></a>,
 <a href="commands.html#album-device-list"><code>album-device-list</code></a>, <a href="commands.html#album-device-add"><code>album-device-add</code></a>, <a href="commands.html#album-device-rm"><code>album-device-rm</code></a>
 and <a href="commands.html#album-random"><code>album-random</code></a> have every option in the
 <a href="commands.html">archive&#39;s commands</a>.</p>

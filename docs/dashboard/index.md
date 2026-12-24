@@ -26,9 +26,8 @@ menu. [Modules](../admin/modules.md) covers installing and removing modules.
 3. Choose its **Colour**: what its page and its wall are drawn in. **Every colour** runs all of
    EiN's colours across it; the others are the colours of what EiN holds, such as **People violet**
    or **Devices orange**.
-4. Choose **Who sees it**: as you share new things, only you, or everyone with an account. The
-   **Access** button on its page changes that later, as for an album; see
-   [Access](../guide/access.md).
+4. The rest is optional, and as under [**Edit**](#arrange-it) later. The **Access** tab says who sees
+   it, starting as you share new things; see [Access](../guide/access.md).
 5. Choose **Create dashboard**. It opens, empty, ready to arrange.
 
 The **Dashboards** page shows every dashboard you can see as a tile. Its picture is the dashboard's
@@ -75,7 +74,7 @@ the pointer over a card holds it still for a few seconds, and where the computer
 reduced motion, the rows fade from one to the next instead of gliding. A **Note** too long for its
 tile scrolls; make it larger.
 
-![The Kitchen dashboard's page, By the fridge, with Access, Full screen, Arrange and the ⋮ menu at the top right, and its cards: a clock, the weather at Home, a picture of an elderly woman in a lilac coat and hat, Birthdays, a Todo list, Coming up with a todo, birthdays and a wedding anniversary ahead, and a Device card with Erik's iPhone's position on a map](../../assets/shots/dashboard.webp "Cards from Dashboards, the Archive and Todo side by side on one page.")
+![The Kitchen dashboard's page, By the fridge, with Edit, Full screen, Arrange and the ⋮ menu at the top right, and its cards: a clock, the weather at Home, a picture of a red-haired woman holding a camera to her eye, Birthdays, a Todo list, Coming up with a todo, birthdays and a wedding anniversary ahead, and a Device card with Erik's iPhone's position on a map](../../assets/shots/dashboard.webp "Cards from Dashboards, the Archive and Todo side by side on one page.")
 
 ### The Map card
 
@@ -114,8 +113,8 @@ sized. Choose **Done** when it is as you want it. Cards are laid out in their or
 left, each in the first place it fits, so a small card fills the gap a large one leaves. On a phone
 the cards stand in two columns.
 
-**⋮ → Settings** changes its title, description, colour, how many **Columns** wide it is (6, 8 or
-12; more columns size the cards more finely), how its **Cards** look and how its wall looks. **⋮ →
+**Edit** changes its title, description, colour, how many **Columns** wide it is (6, 8 or
+12; more columns size the cards more finely), how its **Cards** look and how its wall looks, and on its **Access** tab who sees it. **⋮ →
 Make a copy** makes another dashboard laid out the same, and **⋮ → Move to trash** removes it.
 
 **Cards** is **Apart, with rounded corners**, as above, or **Pieces of the hat tiling, edge to
@@ -142,7 +141,7 @@ address in the browser now opens it full screen, so you can bookmark it.
 - The pointer and the buttons go after three seconds without moving the pointer.
 - The screen is kept awake where the browser allows it, which over plain HTTP most do not; see
   [Show a dashboard on a screen](screens.md).
-- **⋮ → Settings → On the wall**: **Plain tiles, for a slow screen** leaves out the blur behind the
+- **Edit → On the wall**: **Plain tiles, for a slow screen** leaves out the blur behind the
   tiles. **Dim from** and **until** dim the wall between two times, such as 22:30 and 06:30, to the
   **Brightness while dimmed**.
 
@@ -188,10 +187,13 @@ Each card has an `id`, the card it is (`<module>.<name>`), its `size` in columns
 it, without your comments. What cannot be read, such as a card no module offers, is shown on the
 page while you arrange it.
 
-When an account or a group [gets a new name](../admin/accounts.md#username), its home moves, and the
-cards that show something in it, such as a todo list, follow. They do not follow a folder or a list
-you move yourself: set the card again. If a home was renamed before EiN did this, the administrator
-runs `renamed-dashboard group friends neighbours` (or `user`) with the old name and the new one.
+When something a card shows gets another path, the card follows within half a minute: an album with a new
+name, a picture in it, a todo list or a folder you move, and the home of an account or a group that
+[gets a new name](../admin/accounts.md#username). A card whose path still leads somewhere is left as
+it is, so when you move something aside and put another in its place within a few seconds, the card shows the new one;
+later than that it has followed the old one, and you set it again. A card is left as it is too when its picture goes to the trash, which shows it again once it is restored. If something was moved before
+EiN did this, set the card again, or the administrator runs `moved-dashboard` with the old path and
+the new one, or `renamed-dashboard group friends neighbours` (or `user`) for a home.
 
 ```bash
 # in EiN's terminal

@@ -2,9 +2,9 @@
 
 # Dashboards commands
 
-The commands the dashboards module adds. They are there once the module is installed. 10 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
+The commands the dashboards module adds. They are there once the module is installed. 11 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
 
-[dashboard-card-add](#dashboard-card-add) · [dashboard-card-remove](#dashboard-card-remove) · [dashboard-card-set](#dashboard-card-set) · [dashboard-cards](#dashboard-cards) · [dashboard-copy](#dashboard-copy) · [dashboard-create](#dashboard-create) · [dashboard-set](#dashboard-set) · [dashboard-show](#dashboard-show) · [dashboards](#dashboards) · [renamed-dashboard](#renamed-dashboard)
+[dashboard-card-add](#dashboard-card-add) · [dashboard-card-remove](#dashboard-card-remove) · [dashboard-card-set](#dashboard-card-set) · [dashboard-cards](#dashboard-cards) · [dashboard-copy](#dashboard-copy) · [dashboard-create](#dashboard-create) · [dashboard-set](#dashboard-set) · [dashboard-show](#dashboard-show) · [dashboards](#dashboards) · [moved-dashboard](#moved-dashboard) · [renamed-dashboard](#renamed-dashboard)
 
 ## D
 
@@ -234,6 +234,29 @@ dashboards
 ```
 
 With `JSON_OUTPUT=1`: One entry per dashboard: path, name, color, description, columns, its cards laid out as tiles (x, y, w, h, color), owner, modified, and whether you may change it.
+
+## M
+
+### `moved-dashboard`
+
+Have the cards on everyone's dashboards that show something that was moved, such as an album with a new name or a picture in it, find it at its new path. EiN runs it after every move; run it yourself for something moved before it did. A card whose path still leads somewhere is left as it is.
+
+<small>administrators only · changes things</small>
+
+```text
+moved-dashboard <from> [<to>]
+```
+
+| Argument | What it is                                                                                         |
+| -------- | -------------------------------------------------------------------------------------------------- |
+| `<from>` | the path it had; or - to read moves from stdin, a line of JSON for each: {"from": "…", "to": "…"}. |
+| `[<to>]` | the path it has now.                                                                               |
+
+```bash
+moved-dashboard /archive/albums/Sommar_2020 /archive/albums/Sommaren_I_Exempelby
+```
+
+With `JSON_OUTPUT=1`: dashboards, the paths of those that were changed.
 
 ## R
 

@@ -165,7 +165,7 @@ The same lists are in the terminal, for administrators only:
 ```bash
 # in EiN's terminal
 access-log --event sign-in-failed --since 2026-11-01
-access-log /archive/albums/wrenfield-summer-1987 --event download --event download-archive
+access-log /archive/albums/Wrenfield_Summer_1987 --event download --event download-archive
 audit --sid session-01JC4ZK3E2 --no-pipeline
 ```
 

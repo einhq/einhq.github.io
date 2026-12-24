@@ -397,11 +397,11 @@ so pictures that wait for the public server do not hold up those yours can answe
 </thead>
 <tbody><tr>
 <td>Run one pipeline on one file</td>
-<td><code>pipeline-start media-faces /archive/albums/christmas-2019/IMG_2041.jpg</code></td>
+<td><code>pipeline-start media-faces /archive/albums/Christmas_2019/IMG_2041.jpg</code></td>
 </tr>
 <tr>
 <td>Transcode a video again although it has renditions</td>
-<td><code>pipeline-start --var FORCE=-f media-transcode /archive/albums/christmas-2019/MVI_0412.mp4</code></td>
+<td><code>pipeline-start --var FORCE=-f media-transcode /archive/albums/Christmas_2019/MVI_0412.mp4</code></td>
 </tr>
 <tr>
 <td>Announce files the Archive never saw, or that are missing work</td>
@@ -462,8 +462,8 @@ goes on and names the kinds of gap it could not check; scan for those again with
 <p>Run it by hand after installing the Archive on files that were already there, or to look at one
 folder:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
-media-scan -n /archive/albums/christmas-2019    <span class="hljs-comment"># only report what it would announce</span>
-media-scan /archive/albums/christmas-2019</code></pre></div>
+media-scan -n /archive/albums/Christmas_2019    <span class="hljs-comment"># only report what it would announce</span>
+media-scan /archive/albums/Christmas_2019</code></pre></div>
 <p>A run examines up to 20000 files (<code>--scan-limit</code>) and announces up to 1000 (<code>--limit</code>), and
 remembers where it stopped, so the next run goes on from there; <code>--restart</code> starts from the top. It
 announces fewer as running <code>media-ingest</code> instances and waiting triggers add up, and nothing once they reach 500

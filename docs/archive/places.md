@@ -75,17 +75,19 @@ You need to be signed in.
 2. The **Create Location** dialog opens with a map beside the fields. Type a **Name**, for example
    `The cottage at Malpas`. It is the only field you must fill in.
 3. If the place has an address, type it under **Address** as it was written down: street and
-   number, postcode and town. The hint reads "Looked up on the map when no coordinates are given,
-   and again whenever it is edited."
-4. If you know exactly where it is, click the map under **Coordinates**, or type **Latitude** and
-   **Longitude**. A marker shows the spot.
-5. Press **Create**. The location's page opens.
+   number, postcode and town. The hint reads "As it was written down. It is
+   looked up on the map when no place is marked there."
+4. If you know exactly where it is, click the map under **On the map**, as a **Circle** or a
+   **Polygon**, the same as when you
+   [edit a location](#change-a-locations-name-address-or-description).
+5. **City**, **Country**, **Description** and **Labels** are optional. The **Access** tab says who will see the location.
+6. Press **Create**. The location's page opens.
 
 What happens next depends on what you gave:
 
-- **Coordinates** make the location a point, set by hand. An address you typed is kept as written
+- **A place on the map** is kept as you drew it, set by hand. An address you typed is kept as written
   and not looked up.
-- **An address and no coordinates**: EiN looks the address up in the background, a few seconds after
+- **An address and no place on the map**: EiN looks the address up in the background, a few seconds after
   you press **Create**. Reload the location's page to see the answer: a circle with a radius of
   50 m on the building, a list of suggestions to choose from, or still "No location set yet." when
   nothing matched. See
@@ -99,9 +101,8 @@ What happens next depends on what you gave:
 > A point can be turned into a circle there too.
 
 If the dialog says "Give both latitude and longitude, or neither.", fill in the other half or
-empty both. The page's web address is made from the name, `/locations/the-cottage-at-malpas` for
-the example, so two locations whose names give the same web address cannot both exist. When the
-dialog reports an error for that reason, choose another name.
+empty both. The page's web address is made from the name ([Addresses](index.md#addresses)), so when
+a location has the address already, the dialog reports an error. Choose another name.
 
 ## Where a location's position comes from
 
@@ -160,7 +161,7 @@ A new location gets a circle with a radius of 150 m, so the pictures taken insid
 pictures join any location (see [How pictures join a location](#how-pictures-join-a-location)).
 
 When you rename such a location in **Edit location**, your name stays, whatever track stays
-there later. Out at sea, where nothing has a name, a stay gets no location. When a lookup fails,
+there later, and the page's address follows it. Out at sea, where nothing has a name, a stay gets no location. When a lookup fails,
 because OpenStreetMap's services are busy or out of reach, the stay is looked up again the next time
 the track's trips are found again.
 
@@ -240,11 +241,11 @@ weather-forecast --lat=48.85 --lng=-3.01
 ## A location's page
 
 The header shows the location's name and address, the people who live there, and its labels. If
-you may change the location, it also has **Access**, **Edit** and a ⋮ menu with **Add event** and
-**Move to trash**. On a phone all of these are in the ⋮ menu. Access to a location works as for
-anything else; see [Access](../guide/access.md).
+you may change the location, it also has **Edit** and a ⋮ menu with **Add event** and
+**Move to trash**. On a phone all of these are in the ⋮ menu. Who sees the location is on the
+**Access** tab of the **Edit** dialog; see [Access](../guide/access.md).
 
-![The location page of The cottage at Malpas: its map across the header, Freya Wrenfield under the name, Access and Edit at the top right, and the tabs Info, Map and Media; on the Info tab its timeline of Arthur, Peggy and Freya Wrenfield moving in and out from 1999 to 2021 on the left, and on the right Place with the position 50.24400, -5.02700, "Set by hand" and "Circle, radius 300 m", and Residents listing Freya Wrenfield since 2021 as current, Arthur Wrenfield 1999 – 2014 and Peggy Wrenfield 1999 – 2021](../../assets/shots/place.webp "The Info tab puts who lived here, and when, beside where the place lies and the shape that decides which pictures belong to it.")
+![The location page of The cottage at Malpas: its map across the header, Freya Wrenfield under the name, Edit at the top right, and the tabs Info, Map and Media; on the Info tab its timeline of Arthur, Peggy and Freya Wrenfield moving in and out from 1999 to 2021 on the left, and on the right Place with the position 50.24400, -5.02700, "Set by hand" and "Circle, radius 300 m", and Residents listing Freya Wrenfield since 2021 as current, Arthur Wrenfield 1999 – 2014 and Peggy Wrenfield 1999 – 2021](../../assets/shots/place.webp "The Info tab puts who lived here, and when, beside where the place lies and the shape that decides which pictures belong to it.")
 
 | Tab       | What it shows                                                                                                            |
 | --------- | ------------------------------------------------------------------------------------------------------------------------ |
@@ -252,7 +253,7 @@ anything else; see [Access](../guide/access.md).
 | **Map**   | The location's shape and the pictures linked to it, on a map that fills the window                                       |
 | **Media** | The pictures linked to the location, newest first, in month sections                                                     |
 
-The page's web address keeps the tab, for example `/locations/the-cottage-at-malpas?tab=media`, so
+The page's web address keeps the tab, for example `/locations/The_Cottage_At_Malpas?tab=media`, so
 you can link straight to it.
 
 ### The Info tab
@@ -365,11 +366,12 @@ or "a location needs a name".
 
 ## Change a location's name, address or description
 
-Press **Edit** on the location. The **Edit location** dialog has these fields beside the map:
+Press **Edit** on the location. The **Edit location** dialog has a tab for who sees
+it, **Access**, and under **Details** these fields beside the map:
 
 | Field           | Notes                                                                                                           |
 | --------------- | --------------------------------------------------------------------------------------------------------------- |
-| **Name**        | Required. A changed name shows everywhere; the page's web address stays the same.                               |
+| **Name**        | Required. A changed name shows everywhere, and the page's [address](index.md#addresses) follows it.             |
 | **Address**     | "As it was written down. A changed address is looked up on the map again, unless the location was set by hand." |
 | **City**        | Filled in when EiN places the location from its address by itself. You can type it yourself.                    |
 | **Country**     | As for **City**.                                                                                                |
@@ -672,6 +674,7 @@ Locations are ordinary nodes, and these commands work on them in the
 | Look an address up again, even for a placed location            | `geocode-location --force <location>`                                                                           |
 | Place a location again from its pictures or its address         | [`location-locate`](commands.md#location-locate) `--force <location>`                                           |
 | Change the name, address, city, country or description          | [`location-update`](commands.md#location-update)                                                                |
+| Give a location another address than its name's                 | [`location-rename`](commands.md#location-rename) `<location> --slug <slug>`                                     |
 | Link the pictures inside a location's shape at once             | [`location-link-media`](commands.md#location-link-media) `--location <location>`                                |
 | Put a track's stays at locations, and name the new ones         | [`track-places`](commands.md#track-places) `<track>`, `--dry-run` to see them first                             |
 | Look the names of a track's stay locations up again             | `track-places <track> --rename`, which asks the services again; names changed by hand are kept                  |
@@ -713,7 +716,7 @@ link one picture to a location by hand is in [Dates and places of pictures](date
 - **The page shows the old position after you changed the address.** The lookup runs in the
   background. Reload the page after a few seconds. A location set by hand does not move for an
   address.
-- **Edit, Access and the ⋮ menu are missing.** You may not change this location. Ask whoever owns it
+- **Edit and the ⋮ menu are missing.** You may not change this location. Ask whoever owns it
   to share it with you; see [Access](../guide/access.md).
 - **The map is grey, with thumbnails and pins but no streets.** Your browser cannot reach the tile
   servers: you are offline, or a network filter blocks `tile.openstreetmap.org` or

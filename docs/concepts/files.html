@@ -100,7 +100,7 @@
 where the bytes are kept on the machine, and what copying, moving and deleting do to them. It is for
 anyone who wants to know where their photos are, and for the administrator who looks after the disk.</p>
 <p>Files and their storage are core&#39;s. The examples use a photo in an album,
-<code>/archive/albums/christmas-2019</code>, a path that exists with the <a href="../archive/index.html">Archive</a>
+<code>/archive/albums/Christmas_2019</code>, a path that exists with the <a href="../archive/index.html">Archive</a>
 installed, and what the Archive makes from a file is marked as such.</p>
 <h2 id="a-file-is-a-node-with-bytes">A file is a node with bytes<a class="anchor" href="#a-file-is-a-node-with-bytes" aria-label="Link to this section"></a></h2>
 <p>A photo, a video, a recording, a scanned letter and a text you write in the editor are all nodes of
@@ -154,7 +154,7 @@ Renaming a file or moving it to another folder changes the tree and leaves the b
 however large the file is.</p>
 <p>To see a file&#39;s attributes, ask for the node in JSON and pick them out:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
-JSON_OUTPUT=1 <span class="hljs-built_in">stat</span> /archive/albums/christmas-2019/20191225_155434.jpg | jq <span class="hljs-string">&#x27;.attrs | {name, mimetype, size, sha256, writtenAt}&#x27;</span></code></pre></div>
+JSON_OUTPUT=1 <span class="hljs-built_in">stat</span> /archive/albums/Christmas_2019/20191225_155434.jpg | jq <span class="hljs-string">&#x27;.attrs | {name, mimetype, size, sha256, writtenAt}&#x27;</span></code></pre></div>
 <div class="code" data-lang="json"><pre tabindex="0"><code><span class="hljs-punctuation">{</span>
   <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;20191225_155434.jpg&quot;</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;mimetype&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;image/jpeg&quot;</span><span class="hljs-punctuation">,</span>
@@ -287,7 +287,7 @@ after the id&#39;s last two characters:</p>
 <p>There are no file names, albums or folders here; they are in the database. To find where one file&#39;s
 bytes are, ask <code>file-stat</code> for its path:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
-JSON_OUTPUT=1 file-stat /archive/albums/christmas-2019/20191225_155434.jpg | jq -r .path</code></pre></div>
+JSON_OUTPUT=1 file-stat /archive/albums/Christmas_2019/20191225_155434.jpg | jq -r .path</code></pre></div>
 <div class="code"><pre tabindex="0"><code>/files/1C/01JFX7Q2M8K4T6V9B3N5R0WD1C</code></pre></div>
 <p>The path is the one inside EiN&#39;s container; on the machine it is the same file under the data
 folder, here <code>~/ein/data/files/1C/01JFX7Q2M8K4T6V9B3N5R0WD1C</code>. A file on the <code>db</code> tier has no path.</p>
@@ -432,7 +432,7 @@ An empty file freezes no upload. <a href="../reference/config-files.html#etcfroz
 says more.</p>
 <p>To change a frozen file, lift the mark first. Only someone who may change the file can:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
-attrs -d frozen /archive/albums/christmas-2019/20191225_155434.jpg</code></pre></div>
+attrs -d frozen /archive/albums/Christmas_2019/20191225_155434.jpg</code></pre></div>
 <p>On the disk, a frozen file&#39;s bytes lose their write permissions, <code>0644</code> becoming <code>0444</code>, and
 lifting the mark gives the owner&#39;s back. A file whose bytes are kept elsewhere, behind a link, such
 as files kept from an older installation in <code>old</code>, is left as it is.</p>
@@ -562,8 +562,8 @@ as its thumbnails. It counts a file reached by two names once and does not follo
 picture added to an album from elsewhere is counted where it lives. It counts only what you may
 read.</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
-<span class="hljs-built_in">du</span> -sh /archive/albums/christmas-2019</code></pre></div>
-<div class="code"><pre tabindex="0"><code>1.8 GB	/archive/albums/christmas-2019</code></pre></div>
+<span class="hljs-built_in">du</span> -sh /archive/albums/Christmas_2019</code></pre></div>
+<div class="code"><pre tabindex="0"><code>1.8 GB	/archive/albums/Christmas_2019</code></pre></div>
 <p><a href="../admin/data.html#see-what-takes-room">Your data</a> shows how to measure the data folder from the
 machine itself, and <a href="../admin/data.html#delete-things-and-free-space">Delete things and free space</a>
 how to make room.</p>

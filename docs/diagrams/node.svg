@@ -9,14 +9,14 @@
 
   <!-- The folder that holds it, and the name on the edge -->
   <rect x="24" y="24" width="240" height="56" rx="10" fill="#339af0" fill-opacity="0.12" stroke="#339af0" stroke-width="1.25" />
-  <text x="44" y="57" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600" fill="#eceff4">christmas-2019</text>
+  <text x="44" y="57" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600" fill="#eceff4">Christmas_2019</text>
   <text x="244" y="57" text-anchor="end" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#7d8697">album</text>
   <line x1="96" y1="80" x2="96" y2="142" stroke="#a2abbb" stroke-width="1.5" marker-end="url(#node-arrow)" />
   <text x="112" y="108" font-family="Fragment Mono, ui-monospace, monospace" font-size="14" fill="#eceff4">20191225_155434.jpg</text>
   <text x="112" y="129" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#a2abbb">its name, kept by the folder</text>
   <text x="362" y="57" text-anchor="end" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#7d8697">its path</text>
   <text x="776" y="57" text-anchor="end" font-family="Fragment Mono, ui-monospace, monospace" font-size="13"
-    fill="#a2abbb">/archive/albums/christmas-2019/20191225_155434.jpg</text>
+    fill="#a2abbb">/archive/albums/Christmas_2019/20191225_155434.jpg</text>
 
   <!-- The node -->
   <rect x="24" y="144" width="752" height="280" rx="12" fill="#748ffc" fill-opacity="0.08" stroke="#748ffc" stroke-opacity="0.7" stroke-width="1.25" />

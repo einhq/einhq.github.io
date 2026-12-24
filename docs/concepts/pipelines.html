@@ -245,7 +245,7 @@ of the administrator&#39;s raises one with an
 <a href="../automation/automations.html#eins-events">event out node</a>, and anyone&#39;s automation hears those
 about the nodes its owner may read:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal, as an administrator</span>
-<span class="hljs-built_in">echo</span> <span class="hljs-string">&#x27;{&quot;id&quot;:&quot;e1&quot;,&quot;type&quot;:&quot;media.file.discovered&quot;,&quot;subject&quot;:&quot;/archive/albums/wrenfield-summer-1987/IMG_0042.jpg&quot;,&quot;time&quot;:1790000000000,&quot;data&quot;:{&quot;mimetype&quot;:&quot;image/jpeg&quot;}}&#x27;</span> &gt; /dev/events</code></pre></div>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&#x27;{&quot;id&quot;:&quot;e1&quot;,&quot;type&quot;:&quot;media.file.discovered&quot;,&quot;subject&quot;:&quot;/archive/albums/Wrenfield_Summer_1987/IMG_0042.jpg&quot;,&quot;time&quot;:1790000000000,&quot;data&quot;:{&quot;mimetype&quot;:&quot;image/jpeg&quot;}}&#x27;</span> &gt; /dev/events</code></pre></div>
 <p><code>subject</code> is the node the fact is about, and <code>data</code> carries whatever a pipeline needs to decide
 whether it applies, such as the file&#39;s type. Core announces no facts of its own; without a module
 the only events are the raw ones.</p>
@@ -500,6 +500,10 @@ records where it came from. Such a derived file starts no pipeline unless the tr
 <p>If the subject is deleted while its run is going, the run is cancelled: its remaining steps are
 skipped and their pool jobs dropped. A step that was running when it went, and failed for want of
 it, is skipped too, not failed or retried.</p>
+<p>If the subject is moved or renamed instead, or a folder above it is, its unfinished run is replaced by
+one that starts over at the new path. So the work waiting for an album&#39;s photos is still done when the
+album gets another name. The run is only cancelled when the pipeline does not take what lies in the
+new place: a file taken out of a pipeline&#39;s inbox is not worked on where it went.</p>
 <h3 id="what-a-runs-state-means">What a run&#39;s state means<a class="anchor" href="#what-a-runs-state-means" aria-label="Link to this section"></a></h3>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
@@ -526,7 +530,7 @@ it, is skipped too, not failed or retried.</p>
 </tr>
 <tr>
 <td><code>cancelled</code></td>
-<td>Stopped by an administrator, or because its subject was deleted</td>
+<td>Stopped by an administrator, or because its subject was deleted or moved away</td>
 </tr>
 </tbody></table>
 </div>
@@ -809,7 +813,7 @@ pipeline overview                          <span class="hljs-comment"># counts, 
 pipeline instances -s failed media-faces   <span class="hljs-comment"># failed runs of one pipeline, newest first</span>
 pipeline status media-faces/&lt;<span class="hljs-built_in">id</span>&gt;           <span class="hljs-comment"># one run: its subject, its steps and their state</span></code></pre></div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal, as an administrator</span>
-pipeline start media-faces /archive/albums/wrenfield-summer-1987/IMG_0042.jpg
+pipeline start media-faces /archive/albums/Wrenfield_Summer_1987/IMG_0042.jpg
 pipeline rerun media-faces/&lt;<span class="hljs-built_in">id</span>&gt;            <span class="hljs-comment"># a fresh run from the current definition</span>
 pipeline restart media-faces/&lt;<span class="hljs-built_in">id</span>&gt;          <span class="hljs-comment"># run only the failed steps again</span>
 pipeline cancel media-faces/&lt;<span class="hljs-built_in">id</span>&gt;</code></pre></div>
@@ -830,7 +834,7 @@ one marks every photo that arrives in the Wrenfield albums as not yet reviewed:<
 <span class="hljs-attr">trigger:</span>
   <span class="hljs-attr">on:</span> <span class="hljs-string">media.metadata.extracted</span>
   <span class="hljs-attr">match:</span>
-    <span class="hljs-attr">nodePath:</span> <span class="hljs-string">&#x27;/archive/albums/wrenfield-*/**&#x27;</span>
+    <span class="hljs-attr">nodePath:</span> <span class="hljs-string">&#x27;/archive/albums/Wrenfield_*/**&#x27;</span>
     <span class="hljs-attr">mimetype:</span> <span class="hljs-string">&#x27;image/*&#x27;</span>
   <span class="hljs-attr">skipIfAttr:</span> <span class="hljs-string">reviewed</span>
 
@@ -865,7 +869,7 @@ shows how to ship pipelines with a module.</p>
 started it. So from any thumbnail, face or transcript you can find the change that caused it, and
 from a change everything it set off. Reading the trail is for administrators:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal, as an administrator: what changed under a photo, with details</span>
-audit -v /archive/albums/wrenfield-summer-1987/IMG_0042.jpg</code></pre></div>
+audit -v /archive/albums/Wrenfield_Summer_1987/IMG_0042.jpg</code></pre></div>
 <p>With <code>-v</code>, each record shows its id, the session or pipeline run it came from (<code>sid pipeline:media-faces/&lt;id&gt;</code>), its <code>cause</code>, and each value it changed as <code>from → to</code>. Pass a record&#39;s
 id to <code>audit --cause=&lt;id&gt;</code> to list every write its pipelines made. Writes under <code>/var</code>, where
 instances, queues and pools live, are not recorded, nor are session and terminal writes.</p>
@@ -879,7 +883,7 @@ records older than 14 days are compressed, to about a seventh of their size. <co
 (<code>--sid</code>) are found in the whole trail, and as quickly. Reading older records only by path or user
 takes longer: the trail has to be read through for them.</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal, as an administrator: every change under an album, however old</span>
-audit --all /archive/albums/wrenfield-summer-1987</code></pre></div>
+audit --all /archive/albums/Wrenfield_Summer_1987</code></pre></div>
 <h2 id="what-pipelines-do-not-do">What pipelines do not do<a class="anchor" href="#what-pipelines-do-not-do" aria-label="Link to this section"></a></h2>
 <ul>
 <li>Core brings no pipelines. Without a module, EiN keeps what you give it and works nothing out.</li>

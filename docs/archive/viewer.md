@@ -346,7 +346,7 @@ you click its icon, and then stays open for the next picture and the next visit,
 
 | Row                       | What it shows                                                                                                                                                                                                                                 |
 | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Path**                  | Where the file is in EiN's tree, such as `/archive/albums/cornwall-1968/img20120303_133900582.jpg`. Click it to open a terminal tab at the file ([The terminal](../shell/terminal.md)). Visitors who are not signed in see the path as text.  |
+| **Path**                  | Where the file is in EiN's tree, such as `/archive/albums/Cornwall_1968/img20120303_133900582.jpg`. Click it to open a terminal tab at the file ([The terminal](../shell/terminal.md)). Visitors who are not signed in see the path as text.  |
 | **Text in image**         | The text read from the picture.                                                                                                                                                                                                               |
 | **Text language**         | The language the text was read in, and how sure the reading was. If you may change the file, a menu to choose another; see [Read the text in a picture](#read-the-text-in-a-picture).                                                         |
 | **Type**                  | The kind of file, such as `image/heic`.                                                                                                                                                                                                       |
@@ -1073,6 +1073,6 @@ What the viewer shows and changes can also be done in [EiN's terminal](../shell/
 
 ```bash
 # in EiN's terminal
-media-details /archive/albums/cornwall-1968/img20120303_133900582.jpg
-file-set-text-language /archive/albums/cornwall-1968/img20120303_133900582.jpg en
+media-details /archive/albums/Cornwall_1968/img20120303_133900582.jpg
+file-set-text-language /archive/albums/Cornwall_1968/img20120303_133900582.jpg en
 ```

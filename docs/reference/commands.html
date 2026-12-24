@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Commands – EiN documentation</title>
-    <meta name="description" content="Every command an EiN with all its modules has: 536 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.">
+    <meta name="description" content="Every command an EiN with all its modules has: 541 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.">
     <meta name="theme-color" content="#12151c">
     <meta name="color-scheme" content="dark">
     <link rel="canonical" href="https://einhq.eu/docs/reference/commands.html">
     <meta property="og:title" content="Commands – EiN documentation">
-    <meta property="og:description" content="Every command an EiN with all its modules has: 536 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.">
+    <meta property="og:description" content="Every command an EiN with all its modules has: 541 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.">
     <meta property="og:image" content="https://einhq.eu/assets/og.jpg">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="EiN">
@@ -96,7 +96,7 @@
           <h1>Commands</h1>
         </header>
         <article class="prose">
-<!-- Written by tools/reference.ts from `docs commands` on a running EiN: make reference, never by hand. --><p>Every command an EiN with all its modules has: 536 of them. Each module&#39;s page describes its commands in full; this page lists them by what they are for, in a line each.</p>
+<!-- Written by tools/reference.ts from `docs commands` on a running EiN: make reference, never by hand. --><p>Every command an EiN with all its modules has: 541 of them. Each module&#39;s page describes its commands in full; this page lists them by what they are for, in a line each.</p>
 <h2 id="reading-an-entry">Reading an entry<a class="anchor" href="#reading-an-entry" aria-label="Link to this section"></a></h2>
 <p>Each command is shown with how it is typed:</p>
 <div class="code"><pre tabindex="0"><code>share-link [--expires=&lt;string&gt;] [--never] [--session] &lt;subcommand&gt; &lt;target&gt;</code></pre></div>
@@ -108,7 +108,7 @@
 </ul>
 <p>A command of a family, such as <code>mod-install</code> or <code>user-passwd</code>, can be typed as two words where the family has a command of its own: <code>mod install archive</code>. In the shell, <code>&lt;command&gt; --help</code> says the same as these pages, for what is installed there; the documentation page in the Web UI has them too.</p>
 <h2 id="core">Core<a class="anchor" href="#core" aria-label="Link to this section"></a></h2>
-<p><a href="commands-core.html">All 249 in full</a>.</p>
+<p><a href="commands-core.html">All 251 in full</a>.</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -643,6 +643,14 @@
 <tr>
 <td><a href="commands-core.html#parse-search">parse-search</a></td>
 <td>A search&#39;s words read as filters — subjects, an area, years, kinds — by the command CFG_SEARCH_PARSER names, or as words when it names none.</td>
+</tr>
+<tr>
+<td><a href="commands-core.html#path-follower">path-follower</a></td>
+<td>Have paths written into files, as a dashboard&#39;s cards and an automation&#39;s folders are, follow the nodes that are moved (long-running)</td>
+</tr>
+<tr>
+<td><a href="commands-core.html#path-moved">path-moved</a></td>
+<td>Have what people wrote into files by path, such as a dashboard&#39;s cards and an automation&#39;s folders, follow a node that was moved: each module&#39;s moved-* command writes the new path in its own files. The path-follower service runs it after every move; run it yourself for one made while that was stopped or before EiN did this. A path that still leads somewhere is left as it is.</td>
 </tr>
 <tr>
 <td><a href="commands-core.html#pipeline">pipeline</a></td>
@@ -1793,7 +1801,7 @@
 </tbody></table>
 </div>
 <h2 id="automation">Automation<a class="anchor" href="#automation" aria-label="Link to this section"></a></h2>
-<p><a href="../automation/commands.html">All 11 in full</a>.</p>
+<p><a href="../automation/commands.html">All 12 in full</a>.</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -1842,13 +1850,17 @@
 <td>The automations, whose each is, whether it runs, and what is wrong with those that do not.</td>
 </tr>
 <tr>
+<td><a href="../automation/commands.html#moved-automation">moved-automation</a></td>
+<td>Have people&#39;s automations that watch a folder that was moved, such as one in an album with a new name, watch it at its new path, and say which shell lines and scripts still name the old one, which are for their owner to change. EiN runs it after every move; run it yourself for something moved before it did. A folder whose path still leads somewhere is left as it is.</td>
+</tr>
+<tr>
 <td><a href="../automation/commands.html#renamed-automation">renamed-automation</a></td>
 <td>Have people&#39;s automations that watch a folder in an account&#39;s or a group&#39;s home watch it under the home&#39;s new name, and say which shell lines and scripts still name the old one, which are for their owner to change. user-rename and group-rename run it; run it yourself when one warned that an automation still has the old name, or for a home renamed before.</td>
 </tr>
 </tbody></table>
 </div>
 <h2 id="dashboards">Dashboards<a class="anchor" href="#dashboards" aria-label="Link to this section"></a></h2>
-<p><a href="../dashboard/commands.html">All 10 in full</a>.</p>
+<p><a href="../dashboard/commands.html">All 11 in full</a>.</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -1891,6 +1903,10 @@
 <tr>
 <td><a href="../dashboard/commands.html#dashboards">dashboards</a></td>
 <td>List the dashboards you can see.</td>
+</tr>
+<tr>
+<td><a href="../dashboard/commands.html#moved-dashboard">moved-dashboard</a></td>
+<td>Have the cards on everyone&#39;s dashboards that show something that was moved, such as an album with a new name or a picture in it, find it at its new path. EiN runs it after every move; run it yourself for something moved before it did. A card whose path still leads somewhere is left as it is.</td>
 </tr>
 <tr>
 <td><a href="../dashboard/commands.html#renamed-dashboard">renamed-dashboard</a></td>
@@ -2106,7 +2122,7 @@
 </tr>
 <tr>
 <td><a href="../games/commands.html#games-fetch">games-fetch</a></td>
-<td>Fetch a free game a game module offers, as Download on the Games page does: its release is fetched, checked against its SHA-256 and, a zip, unpacked, and what the module keeps of it moved into a new game named as the offer in /archive/games, whose module&#39;s description is kept on it, or, for what is no game but what the module&#39;s games play on, into the module&#39;s data folder in /var/lib/games; readable by everyone when the offer is public. A game whose module fetches it itself is fetched with the module&#39;s own command.</td>
+<td>Fetch a free game a game module offers, as Download on the Games page does: its release is fetched, checked against its SHA-256 and, a zip, unpacked, and what the module keeps of it moved into a new game in /archive/games, named as the offer or, when another game has that name, as the module and the offer (rover-demo), whose module&#39;s description is kept on it, or, for what is no game but what the module&#39;s games play on, into the module&#39;s data folder in /var/lib/games; readable by everyone when the offer is public. A game whose module fetches it itself is fetched with the module&#39;s own command, which names it as the offer.</td>
 </tr>
 <tr>
 <td><a href="../games/commands.html#games-host">games-host</a></td>
@@ -2258,7 +2274,7 @@
 </tbody></table>
 </div>
 <h2 id="recipes">Recipes<a class="anchor" href="#recipes" aria-label="Link to this section"></a></h2>
-<p><a href="../recipes/commands.html">All 7 in full</a>.</p>
+<p><a href="../recipes/commands.html">All 8 in full</a>.</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -2283,8 +2299,12 @@
 <td>List the recipes, by title or the newest first, in a category or with words in their title.</td>
 </tr>
 <tr>
+<td><a href="../recipes/commands.html#recipe-rename">recipe-rename</a></td>
+<td>Give recipes the address their title gives now, or another, moving every link to them along. recipe-set does it by itself when the title changes.</td>
+</tr>
+<tr>
 <td><a href="../recipes/commands.html#recipe-set">recipe-set</a></td>
-<td>Change what a recipe says; a field given empty is taken away.</td>
+<td>Change what a recipe says; a field given empty is taken away, and a new title gives it a new address.</td>
 </tr>
 <tr>
 <td><a href="../recipes/commands.html#recipe-show">recipe-show</a></td>

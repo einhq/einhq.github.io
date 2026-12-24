@@ -396,9 +396,9 @@ track keeps its own.
 A trip EiN finds is only a proposal until you make it an album. Those who may change the track see,
 on each trip's card:
 
-- **New album…**, which opens **Create Album** to ask what the album is called. The name starts as
+- **New album…**, which opens **Create Album** to ask what the album is called, and anything else you want to set about it. The name starts as
   the farthest place the trip stayed at when that place has a name; the trip's dates are the
-  album's span, not part of its name. **Create** makes the album in `/archive/albums` and opens it.
+  album's span, not part of its name. **Create album** makes the album in `/archive/albums` and opens it.
 - **Put in an album…**, which opens **Put the trip in an album**. Before you type, it offers the
   albums whose dates overlap the trip and whose map draws this device's track (see
   [Choose which devices the map shows](albums.md#choose-which-devices-the-map-shows));

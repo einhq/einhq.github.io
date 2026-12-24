@@ -164,6 +164,10 @@ Dashboards installed, the menu has these rows:
 | **Device**    | **New Device**, for members of the `devices` group           | [Devices](devices.md)                             |
 | **Dashboard** | **New dashboard**, with Dashboards                           | [Dashboards](../dashboard/index.md)               |
 
+The dialog for an album, a person, a location, a recipe, a camera, a device or a dashboard has two
+tabs at its top: **Details**, with what its **Edit** dialog has, and **Access**, for who may see and
+change it ([Access](access.md)). Left alone, **Access** gives it what such a thing usually gets.
+
 ### The account menu
 
 Choose your picture at the right end of the top bar. The menu is headed **Account**.
@@ -268,10 +272,12 @@ choose the EiN mark or swipe right: see [EiN on a phone](phone.md).
 Most pages open with a header: a band in EiN's coloured pattern with the page's title, a line
 under it, and often counts.
 
-- **Actions** stand at the header's right: **Upload**, **Access** and **Edit** as buttons, in that
+- **Actions** stand at the header's right: **Upload** and **Edit** as buttons, in that
   order, on the pages that offer them, then <kbd>⋮</kbd> (**More actions**) with the page's other
   actions and **Move to trash** last. Where the header is narrow the buttons fold into
   <kbd>⋮</kbd> too. Actions that change something are offered only on what you may change.
+  **Edit** opens a dialog with the thing's own fields under **Details** and, for what can be shared,
+  who sees it under **Access**.
 - **Tabs** sit along the header's foot, such as **Media**, **Map** and **Info** on the Archive's
   album pages. The chosen tab is part of the page's address (`?tab=`), so a link can open a given
   tab; see [Addresses in the Web UI](../reference/routes.md).

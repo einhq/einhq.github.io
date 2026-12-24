@@ -112,7 +112,7 @@ own, use an account made for screens, so a screen sees only what it should:</p>
 lists, and <strong>devices</strong> for the devices.</li>
 <li>Take it out of the <strong>Users</strong> group: on the account, untick <strong>Users</strong> under <strong>Groups</strong>. Every
 account is in it, and it sees what is shared with everyone with an account, such as people
-and the albums shared with <strong>Users</strong>. Left in, so does the screen. The <strong>Access</strong> dialog says so when the account you choose
+and the albums shared with <strong>Users</strong>. Left in, so does the screen. The <strong>Access</strong> tab says so when the account you choose
 is still in it.</li>
 </ol>
 <p>A card showing something the account may not read, such as a device outside its groups, says so on
@@ -122,7 +122,7 @@ the screen instead.</p>
 administrator makes one as another account.</p>
 <h2 id="make-the-display-link">Make the display link<a class="anchor" href="#make-the-display-link" aria-label="Link to this section"></a></h2>
 <ol>
-<li>Open the dashboard and choose <strong>Access</strong>.</li>
+<li>Open the dashboard, choose <strong>Edit</strong>, and then the <strong>Access</strong> tab.</li>
 <li>Under <strong>Show it on a screen</strong>, choose <strong>Shows it as</strong>: the account for screens. Choosing
 yourself warns that anyone with the link can read everything you can.</li>
 <li>Choose how long it <strong>Works for</strong>. A screen wants <strong>No end date</strong>, which the dialog offers first.</li>
@@ -167,16 +167,18 @@ streams in EiN&#39;s tree, yours alone: <code>/tmp/page-streams/&lt;id&gt;.mp4</
 ending in <code>.ts</code>, for a DLNA TV, which you read signed in, such as
 <code>http://ein.local:8080/file/tmp/page-streams/page-3f2a….mp4</code> in a browser, and a TV given the page
 with <strong>Show on</strong> reads with a ticket of its own. Whoever starts reading one starts at its latest
-keyframe. Two more addresses, one ending in <code>screen.mp4</code>, the video saying it lasts a day, which
-Chrome hands a TV near it, and one ending in <code>index.m3u8</code>, a live HLS playlist, for a player that
-takes HLS (Safari, VLC, an Apple TV), anyone with the address can watch without signing in: put
+keyframe. Three more addresses anyone who has them can watch without signing in: one ending in
+<code>live.mp4</code>, the video as it comes, which Chrome gives a TV near it with Google&#39;s Cast script; one
+ending in <code>screen.mp4</code>, the same saying it lasts a day, which Chrome hands a TV without the script;
+and one ending in <code>index.m3u8</code>, a live HLS playlist, for a player that takes HLS (Safari, VLC, an
+Apple TV). Put
 EiN&#39;s address in front, such as <code>http://ein.local:8080/live/3f2a…9c/index.m3u8</code>, and play it in
 anything that plays a stream from an address, until the stream stops.</p>
 <ul>
 <li>The media service&#39;s browser reads what your account reads, so the administrator&#39;s account, or
-one in the <strong>admin</strong> group, cannot stream a page and is told
-<code>a page is never shown as the administrator; show it as a member</code>. Stream it signed in as a
-member, such as yourself or <a href="#an-account-for-screens">an account for screens</a>. It is signed in,
+one in the <strong>admin</strong> group, cannot stream a page as itself and is told <code>a page is never shown as the administrator; show it as a member, or as a group (show-as)</code>. Stream it signed in as a member,
+such as yourself or <a href="#an-account-for-screens">an account for screens</a>, or as a
+group sees it: <code>show-as family page-stream start /dashboard-wall/Kitchen</code>. It is signed in,
 read-only, only while the stream runs: when the stream stops, or EiN restarts, its sign-in ends.</li>
 <li>The video is a few seconds behind the dashboard, and a moving dashboard looks as it does in a
 browser, at 30 frames a second, 1920×1080 unless you give <code>--width</code>, <code>--height</code> or <code>--fps</code>.</li>
@@ -204,7 +206,7 @@ moves on. <code>page-stream state &lt;id&gt;</code> says what the page shows, wh
 <h3 id="on-a-tv-where-your-phone-is">On a TV where your phone is<a class="anchor" href="#on-a-tv-where-your-phone-is" aria-label="Link to this section"></a></h3>
 <p>When you reach EiN over the internet, away from home, the cast icon, <strong>Show on a screen near you</strong>,
 gives a TV where you are a dashboard&#39;s wall, an album&#39;s slideshow or the slideshow of what the
-<strong>Media</strong> page found, from the header&#39;s corner after <strong>Access</strong> and <strong>Edit</strong> (beside <strong>⋮</strong> on a
+<strong>Media</strong> page found, from the header&#39;s corner after <strong>Edit</strong> (beside <strong>⋮</strong> on a
 phone), and the file open in the <a href="../archive/viewer.html">viewer</a>, from the bar under the picture, or
 on a phone from the viewer&#39;s top right corner. EiN cannot see the TV in the room you are in, but
 your browser can: EiN makes something the TV can fetch, and the browser hands its address to the TV
@@ -281,7 +283,7 @@ video, by the command the setting <code>CFG_PAGE_CONTROL</code> names, <code>pag
 is installed, which names <code>devices-nearby</code> as the setting <code>CFG_FILE_STREAMER</code>; <code>stream-file &lt;path&gt;</code>
 answers the address, <code>stream-file --renew &lt;id&gt;</code> keeps it five minutes more and <code>stream-file --stop &lt;id&gt;</code> lets go of it.</p>
 <h2 id="turn-it-off">Turn it off<a class="anchor" href="#turn-it-off" aria-label="Link to this section"></a></h2>
-<p>Choose <strong>Delete link</strong> in the dashboard&#39;s <strong>Access</strong> dialog. Every screen showing it goes to <strong>This
+<p>Choose <strong>Delete link</strong> on the <strong>Access</strong> tab of the dashboard&#39;s <strong>Edit</strong> dialog. Every screen showing it goes to <strong>This
 link no longer works</strong> at once. Deleting the account does the same for every link shown as it.</p>
 <h2 id="from-the-terminal">From the terminal<a class="anchor" href="#from-the-terminal" aria-label="Link to this section"></a></h2>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal: a link shown as the account display, with no end date</span>

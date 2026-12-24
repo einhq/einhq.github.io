@@ -19,7 +19,7 @@ own, use an account made for screens, so a screen sees only what it should:
    lists, and **devices** for the devices.
 3. Take it out of the **Users** group: on the account, untick **Users** under **Groups**. Every
    account is in it, and it sees what is shared with everyone with an account, such as people
-   and the albums shared with **Users**. Left in, so does the screen. The **Access** dialog says so when the account you choose
+   and the albums shared with **Users**. Left in, so does the screen. The **Access** tab says so when the account you choose
    is still in it.
 
 A card showing something the account may not read, such as a device outside its groups, says so on
@@ -31,7 +31,7 @@ administrator makes one as another account.
 
 ## Make the display link
 
-1. Open the dashboard and choose **Access**.
+1. Open the dashboard, choose **Edit**, and then the **Access** tab.
 2. Under **Show it on a screen**, choose **Shows it as**: the account for screens. Choosing
    yourself warns that anyone with the link can read everything you can.
 3. Choose how long it **Works for**. A screen wants **No end date**, which the dialog offers first.
@@ -83,16 +83,19 @@ streams in EiN's tree, yours alone: `/tmp/page-streams/<id>.mp4`, for a Cast dev
 ending in `.ts`, for a DLNA TV, which you read signed in, such as
 `http://ein.local:8080/file/tmp/page-streams/page-3f2a….mp4` in a browser, and a TV given the page
 with **Show on** reads with a ticket of its own. Whoever starts reading one starts at its latest
-keyframe. Two more addresses, one ending in `screen.mp4`, the video saying it lasts a day, which
-Chrome hands a TV near it, and one ending in `index.m3u8`, a live HLS playlist, for a player that
-takes HLS (Safari, VLC, an Apple TV), anyone with the address can watch without signing in: put
+keyframe. Three more addresses anyone who has them can watch without signing in: one ending in
+`live.mp4`, the video as it comes, which Chrome gives a TV near it with Google's Cast script; one
+ending in `screen.mp4`, the same saying it lasts a day, which Chrome hands a TV without the script;
+and one ending in `index.m3u8`, a live HLS playlist, for a player that takes HLS (Safari, VLC, an
+Apple TV). Put
 EiN's address in front, such as `http://ein.local:8080/live/3f2a…9c/index.m3u8`, and play it in
 anything that plays a stream from an address, until the stream stops.
 
 - The media service's browser reads what your account reads, so the administrator's account, or
-  one in the **admin** group, cannot stream a page and is told
-  `a page is never shown as the administrator; show it as a member`. Stream it signed in as a
-  member, such as yourself or [an account for screens](#an-account-for-screens). It is signed in,
+  one in the **admin** group, cannot stream a page as itself and is told `a page is never shown as
+  the administrator; show it as a member, or as a group (show-as)`. Stream it signed in as a member,
+  such as yourself or [an account for screens](#an-account-for-screens), or as a
+  group sees it: `show-as family page-stream start /dashboard-wall/Kitchen`. It is signed in,
   read-only, only while the stream runs: when the stream stops, or EiN restarts, its sign-in ends.
 - The video is a few seconds behind the dashboard, and a moving dashboard looks as it does in a
   browser, at 30 frames a second, 1920×1080 unless you give `--width`, `--height` or `--fps`.
@@ -124,7 +127,7 @@ message <id> '{"seek":80}'` moves the slideshow's video to 1:20.
 
 When you reach EiN over the internet, away from home, the cast icon, **Show on a screen near you**,
 gives a TV where you are a dashboard's wall, an album's slideshow or the slideshow of what the
-**Media** page found, from the header's corner after **Access** and **Edit** (beside **⋮** on a
+**Media** page found, from the header's corner after **Edit** (beside **⋮** on a
 phone), and the file open in the [viewer](../archive/viewer.md), from the bar under the picture, or
 on a phone from the viewer's top right corner. EiN cannot see the TV in the room you are in, but
 your browser can: EiN makes something the TV can fetch, and the browser hands its address to the TV
@@ -205,7 +208,7 @@ answers the address, `stream-file --renew <id>` keeps it five minutes more and `
 
 ## Turn it off
 
-Choose **Delete link** in the dashboard's **Access** dialog. Every screen showing it goes to **This
+Choose **Delete link** on the **Access** tab of the dashboard's **Edit** dialog. Every screen showing it goes to **This
 link no longer works** at once. Deleting the account does the same for every link shown as it.
 
 ## From the terminal

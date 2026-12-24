@@ -274,6 +274,57 @@ and the Archive keeps the trips, home bases and GPX files of each under it (see
 <p>Removing the module never removes the folders under <code>/archive</code>, since they hold the content.
 <a href="../concepts/tree.html#archive-the-content">The tree</a> describes them, and the labels in
 <code>/archive/tags</code>, which are EiN&#39;s own.</p>
+<h3 id="addresses">Addresses<a class="anchor" href="#addresses" aria-label="Link to this section"></a></h3>
+<p>A person, an album, a location and a camera each have a page and a folder, both named after them:
+the words of the name with a capital each and <code>_</code> between them, accented letters written without the
+accent, and signs left out.</p>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Its folder</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Helen Okafor</td>
+<td><code>/archive/people/Helen_Okafor</code></td>
+</tr>
+<tr>
+<td>Åsa Öberg-Lind</td>
+<td><code>/archive/people/Asa_Oberg-Lind</code></td>
+</tr>
+<tr>
+<td>Christmas in Wellington 2025</td>
+<td><code>/archive/albums/Christmas_In_Wellington_2025</code></td>
+</tr>
+<tr>
+<td>The cottage at Malpas</td>
+<td><code>/archive/locations/The_Cottage_At_Malpas</code></td>
+</tr>
+<tr>
+<td>Jon&#39;s X-Pro1</td>
+<td><code>/archive/cameras/Jons_X-Pro1</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>A double name keeps its hyphen, and a camera the capitals of its model. When the address is taken,
+the next one gets a number after it, such as <code>Helen_Okafor-2</code>. The dialogs that create a person, a
+location or a camera say that it exists already instead, since it may be the same one.</p>
+<p><strong>When you change the name, the address follows</strong>, whether you do it in the <strong>Edit</strong> dialog or in the
+<a href="../shell/terminal.html">terminal</a>. Everything that refers to it follows in the same step: photos,
+relatives, homes, covers, albums in a series, links from other albums. A link made for someone
+without an account goes on working. A bookmark to the old address, or one you sent somebody, stops
+working.</p>
+<p>To give one an address other than its name&#39;s, use <code>person-rename</code>, <code>album-rename</code>, <code>location-rename</code>
+or <code>camera-rename</code>:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
+album-rename --dry-run <span class="hljs-string">&quot;/archive/albums/Summer 1987&quot;</span> --slug Falmouth_1987
+album-rename <span class="hljs-string">&quot;/archive/albums/Summer 1987&quot;</span> --slug Falmouth_1987</code></pre></div>
+<p><code>--dry-run</code> shows how many links follow without changing anything, and <code>--verbose</code> lists them.
+Without <code>--slug</code> it gets the address its name gives now.</p>
+<p>Albums, people, locations and cameras added by an older EiN may have addresses written otherwise,
+with spaces or in lower case. They go on working. <code>album-rename --all</code>, and the same for the other
+three, writes them all as above; try it with <code>--dry-run</code> first.</p>
 <h2 id="start-using-it">Start using it<a class="anchor" href="#start-using-it" aria-label="Link to this section"></a></h2>
 <ol>
 <li><strong>Upload.</strong> Open <strong>Staging</strong> in the sidebar (or <strong>Create</strong>, the plus, then <strong>Upload</strong>), click
@@ -283,9 +334,9 @@ For more than about 10,000 files, copy them over SFTP instead. See
 <li><strong>Sort in staging.</strong> A few minutes after the files are prepared, open <strong>Staging</strong> in the sidebar,
 then the category, then <strong>Sort</strong>. Each group shows its proposal, such as <strong>Create album “…”</strong>,
 which <kbd>Enter</kbd> accepts on a computer; or choose <strong>Create album…</strong> in the group&#39;s ⋯ menu,
-check the <strong>Name</strong> and choose <strong>Create album</strong>. The pictures leave staging for the album, which is now under <strong>Albums</strong>. Every
+check the <strong>Name</strong> (and, if you like, the rest, and who sees it under <strong>Access</strong>) and choose <strong>Create album</strong>. The pictures leave staging for the album, which is now under <strong>Albums</strong>. Every
 decision can be undone. See <a href="staging.html">Sorting in staging</a>.</li>
-<li><strong>Share an album.</strong> Open the album and choose <strong>Access</strong> in its header. A new album is
+<li><strong>Share an album.</strong> Open the album, choose <strong>Edit</strong> in its header, then the <strong>Access</strong> tab. A new album is
 seen only by you unless the administrator has chosen a group to share with. Under <strong>People with
 access</strong>, choose <strong>Everyone with an account</strong>, a group or a person, then <strong>Save</strong>; for someone
 without an account, choose <strong>Create link</strong> under <strong>Share with a link</strong>. See
@@ -324,7 +375,7 @@ setting them right.</li>
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/archive/index.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#what-it-is-for">What it is for</a></li><li><a href="#what-it-needs">What it needs</a></li><li><a href="#install-it">Install it</a></li><li><a href="#what-it-adds-to-the-interface">What it adds to the interface</a></li><li><a href="#where-its-content-lives">Where its content lives</a></li><li><a href="#start-using-it">Start using it</a></li><li><a href="#pages-in-this-section">Pages in this section</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#what-it-is-for">What it is for</a></li><li><a href="#what-it-needs">What it needs</a></li><li><a href="#install-it">Install it</a></li><li><a href="#what-it-adds-to-the-interface">What it adds to the interface</a></li><li><a href="#where-its-content-lives">Where its content lives</a></li><li class="nested"><a href="#addresses">Addresses</a></li><li><a href="#start-using-it">Start using it</a></li><li><a href="#pages-in-this-section">Pages in this section</a></li></ul></aside>
     </div>
   </body>
 </html>

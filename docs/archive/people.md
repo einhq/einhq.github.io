@@ -178,7 +178,7 @@ You can also name people while you look at a picture. The [viewer](viewer.md) de
 Someone who is in no picture yet, a great-grandparent for the family tree for example, can be added by hand:
 
 1. Open **Create** (the plus in the top bar) and choose **Person**, or press **New person** on an empty People page.
-2. In **Create Person**, fill in **Name** (required), and if you like **Full name** and **Gender** (**Female**, **Male**, **Other** or **Unknown**).
+2. In **Create Person**, fill in **Name** (required), and whatever else you know: the dialog has the same fields as [**Edit person**](#edit-a-person). The **Access** tab says who will see the person; left alone, they are shared as people usually are.
 3. Press **Create**. The new person's page opens.
 
 Look on the People page first, so that you do not add someone who is already there: the dialog does not look for someone of the same name. The [address](#a-persons-address) of the new page is made from the name, and if a person already has that address the dialog shows an error instead; give the new person a name that tells the two apart.
@@ -189,7 +189,7 @@ Later faces only join a person through faces that already belong to them, so a p
 
 Click a person on the People page, a name in the viewer, or a person in search results.
 
-![Peggy Wrenfield's page: her cover picture, the names "Peggy Wrenfield" and "Margaret Wrenfield", "1934 – 2021 · died aged 86" and "37 photos · 1956–2020", Access and Edit buttons, the tabs Timeline, Info, Media, Faces, Heard in, Family and Homes, and the Timeline tab listing her death, a move and albums by year](../../assets/shots/person.webp "The header places a person in time; the tabs hold everything else.")
+![Peggy Wrenfield's page: her cover picture, the names "Peggy Wrenfield" and "Margaret Wrenfield", "1934 – 2021 · died aged 86" and "37 photos · 1956–2020", an Edit button, the tabs Timeline, Info, Media, Faces, Heard in, Family and Homes, and the Timeline tab listing her death, a move and albums by year](../../assets/shots/person.webp "The header places a person in time; the tabs hold everything else.")
 
 The header shows:
 
@@ -198,7 +198,7 @@ The header shows:
 - where they live now, linking to the location, their contact details (not on a phone; the Info tab lists them), and how many photos they are in, over which years ("34 photos · 1968–2025");
 - allergies, marked with a warning sign, their labels, and the description.
 
-If you may change the person, the header has **Access** and **Edit**, and under ⋮ **Add event**, **Split faces…** (administrators only) and **Move to trash**. **Access** shares the person's page and what hangs off it, not the photos they are in; see [Access](../guide/access.md). **Move to trash** returns you to the People page with "&lt;name&gt; moved to the trash" and **Undo**.
+If you may change the person, the header has **Edit**, and under ⋮ **Add event**, **Split faces…** (administrators only) and **Move to trash**. The **Access** tab of the **Edit** dialog shares the person's page and what hangs off it, not the photos they are in; see [Access](../guide/access.md). **Move to trash** returns you to the People page with "&lt;name&gt; moved to the trash" and **Undo**.
 
 | Tab          | What it shows                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -257,7 +257,7 @@ The link is a softlink named `person` in the account's folder under `/etc/users`
 
 The **Faces** tab shows every face assigned to the person, as crops in a grid, newest first under a heading for each month. Click a crop to open the photo it came from in the viewer; the arrows step through the photos in the order of the grid. With more than a hundred or so faces from different months, a time slider stands at the side, as on the **Media** tab: drag it to go straight to another month or year. While there are more faces than are loaded, a note says "N of M loaded", and more load as you scroll up or down. Selecting covers the faces loaded, and going to a date that is not loaded starts the list again there.
 
-![Helen Okafor's Faces tab: crops of her face in rows by month, November 2026, December 2025 and June 2023, under her header with Access and Edit and the tabs](../../assets/shots/faces.webp "A wrong face stands out among the right ones; select it and say who it really is.")
+![Helen Okafor's Faces tab: crops of her face in rows by month, November 2026, December 2025 and June 2023, under her header with Edit and the tabs](../../assets/shots/faces.webp "A wrong face stands out among the right ones; select it and say who it really is.")
 
 Select faces as you select pictures in an album: hover a crop and tick its box, <kbd>Shift</kbd>+click for a range, or long-press on a phone. The selection bar then offers:
 
@@ -314,7 +314,7 @@ At least one group has to stay: moving all of them is a rename, not a split. Onl
 
 ## Edit a person
 
-Press **Edit** on the person's page to open **Edit person**. Leave an optional field empty to remove it.
+Press **Edit** on the person's page to open **Edit person**. Its **Access** tab says who sees the person; **Details** has the fields below. Leave an optional field empty to remove it.
 
 | Field                   | What to enter                                                                                                                                                                                                                   |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -353,27 +353,11 @@ choice beside it; in the terminal, `person-update --born` alone makes the date e
 
 ### A person's address
 
-A person's page, and their folder under `/archive/people`, are named after them: the words of the name
-with a capital each and `_` between them, a double name keeping its hyphen, and accented letters
-written without the accent. Helen Okafor is `Helen_Okafor`, and Åsa Öberg-Lind would be `Asa_Oberg-Lind`.
-EiN adds a number, such as `Helen_Okafor-2`, when it names a second person of the same name itself, as
-when you name a face or bring in a GEDCOM file.
-
-Changing the **Name** in **Edit person** keeps the address, so links to the page go on working. To give a
-person the address of the name they have now, or one you choose with `--slug`, use `person-rename` in the
-[terminal](../shell/terminal.md):
-
-```bash
-# in EiN's terminal
-person-rename --dry-run /archive/people/Helen_Okafor --slug Helen_Cole
-person-rename /archive/people/Helen_Okafor --slug Helen_Cole
-```
-
-Everything that refers to the person follows in the same step: the photos they are in or took, their
-relatives, homes, cameras and account. `--dry-run` shows how many links that is without changing anything,
-and `--verbose` lists them. `person-rename --all` does it for everyone whose address is not written as above, such as people added when EiN
-wrote addresses in lower case. A bookmark to the old address stops working. See
-[`person-rename`](commands.md#person-rename) in the command reference.
+A person's page, and their folder under `/archive/people`, are named after them: Helen Okafor is
+`Helen_Okafor`, and a second person of the same name `Helen_Okafor-2`. When you change the **Name** in
+**Edit person**, the address follows, and so does everything that refers to the person: the photos they
+are in or took, their relatives, homes, cameras and account. [Addresses](index.md#addresses) has the
+whole rule, and how to give someone an address of your own choosing.
 
 ## Cover pictures
 

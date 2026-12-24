@@ -306,7 +306,7 @@ owner, group, size and time, and `find` searches under a path:
 cd /archive/people
 ls -l
 find /archive/people -maxdepth 1 -type person | wc -l
-du -chs /archive/albums/christmas-2019
+du -chs /archive/albums/Christmas_2019
 ```
 
 [The terminal](../shell/terminal.md) has more commands for getting around, and [The shell language](../shell/bash.md)

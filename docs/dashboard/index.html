@@ -115,9 +115,8 @@ fridge&quot;.</li>
 <li>Choose its <strong>Colour</strong>: what its page and its wall are drawn in. <strong>Every colour</strong> runs all of
 EiN&#39;s colours across it; the others are the colours of what EiN holds, such as <strong>People violet</strong>
 or <strong>Devices orange</strong>.</li>
-<li>Choose <strong>Who sees it</strong>: as you share new things, only you, or everyone with an account. The
-<strong>Access</strong> button on its page changes that later, as for an album; see
-<a href="../guide/access.html">Access</a>.</li>
+<li>The rest is optional, and as under <a href="#arrange-it"><strong>Edit</strong></a> later. The <strong>Access</strong> tab says who sees
+it, starting as you share new things; see <a href="../guide/access.html">Access</a>.</li>
 <li>Choose <strong>Create dashboard</strong>. It opens, empty, ready to arrange.</li>
 </ol>
 <p>The <strong>Dashboards</strong> page shows every dashboard you can see as a tile. Its picture is the dashboard&#39;s
@@ -188,7 +187,7 @@ below a thin line. <strong>On this day</strong> moves sideways in the same way. 
 the pointer over a card holds it still for a few seconds, and where the computer or phone asks for
 reduced motion, the rows fade from one to the next instead of gliding. A <strong>Note</strong> too long for its
 tile scrolls; make it larger.</p>
-<figure class="shot"><a href="../../assets/shots/dashboard@2x.webp"><img src="../../assets/shots/dashboard.webp" srcset="../../assets/shots/dashboard.webp 1x, ../../assets/shots/dashboard@2x.webp 2x" alt="The Kitchen dashboard's page, By the fridge, with Access, Full screen, Arrange and the ⋮ menu at the top right, and its cards: a clock, the weather at Home, a picture of an elderly woman in a lilac coat and hat, Birthdays, a Todo list, Coming up with a todo, birthdays and a wedding anniversary ahead, and a Device card with Erik's iPhone's position on a map" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>Cards from Dashboards, the Archive and Todo side by side on one page.</figcaption></figure>
+<figure class="shot"><a href="../../assets/shots/dashboard@2x.webp"><img src="../../assets/shots/dashboard.webp" srcset="../../assets/shots/dashboard.webp 1x, ../../assets/shots/dashboard@2x.webp 2x" alt="The Kitchen dashboard's page, By the fridge, with Edit, Full screen, Arrange and the ⋮ menu at the top right, and its cards: a clock, the weather at Home, a picture of a red-haired woman holding a camera to her eye, Birthdays, a Todo list, Coming up with a todo, birthdays and a wedding anniversary ahead, and a Device card with Erik's iPhone's position on a map" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>Cards from Dashboards, the Archive and Todo side by side on one page.</figcaption></figure>
 <h3 id="the-map-card">The Map card<a class="anchor" href="#the-map-card" aria-label="Link to this section"></a></h3>
 <p>The <strong>Map</strong> card is a map like the <a href="../archive/places.html#choose-the-style-and-the-layers">Map page</a>:
 a style, and the layers the installed modules offer drawn on it. Its settings:</p>
@@ -222,8 +221,8 @@ as it is when you let go. A card is never made smaller than it can be drawn in.<
 sized. Choose <strong>Done</strong> when it is as you want it. Cards are laid out in their order from the top
 left, each in the first place it fits, so a small card fills the gap a large one leaves. On a phone
 the cards stand in two columns.</p>
-<p><strong>⋮ → Settings</strong> changes its title, description, colour, how many <strong>Columns</strong> wide it is (6, 8 or
-12; more columns size the cards more finely), how its <strong>Cards</strong> look and how its wall looks. <strong>⋮ →
+<p><strong>Edit</strong> changes its title, description, colour, how many <strong>Columns</strong> wide it is (6, 8 or
+12; more columns size the cards more finely), how its <strong>Cards</strong> look and how its wall looks, and on its <strong>Access</strong> tab who sees it. <strong>⋮ →
 Make a copy</strong> makes another dashboard laid out the same, and <strong>⋮ → Move to trash</strong> removes it.</p>
 <p><strong>Cards</strong> is <strong>Apart, with rounded corners</strong>, as above, or <strong>Pieces of the hat tiling, edge to
 edge</strong>: each card is cut along the hats of EiN&#39;s pattern, the same size as those behind the page&#39;s
@@ -245,7 +244,7 @@ address in the browser now opens it full screen, so you can bookmark it.</p>
 <li>The pointer and the buttons go after three seconds without moving the pointer.</li>
 <li>The screen is kept awake where the browser allows it, which over plain HTTP most do not; see
 <a href="screens.html">Show a dashboard on a screen</a>.</li>
-<li><strong>⋮ → Settings → On the wall</strong>: <strong>Plain tiles, for a slow screen</strong> leaves out the blur behind the
+<li><strong>Edit → On the wall</strong>: <strong>Plain tiles, for a slow screen</strong> leaves out the blur behind the
 tiles. <strong>Dim from</strong> and <strong>until</strong> dim the wall between two times, such as 22:30 and 06:30, to the
 <strong>Brightness while dimmed</strong>.</li>
 </ul>
@@ -282,10 +281,13 @@ editor:</p>
 <code>title</code> (or <code>false</code> for no header), and <code>with</code>, what it shows. Changing it with the commands rewrites
 it, without your comments. What cannot be read, such as a card no module offers, is shown on the
 page while you arrange it.</p>
-<p>When an account or a group <a href="../admin/accounts.html#username">gets a new name</a>, its home moves, and the
-cards that show something in it, such as a todo list, follow. They do not follow a folder or a list
-you move yourself: set the card again. If a home was renamed before EiN did this, the administrator
-runs <code>renamed-dashboard group friends neighbours</code> (or <code>user</code>) with the old name and the new one.</p>
+<p>When something a card shows gets another path, the card follows within half a minute: an album with a new
+name, a picture in it, a todo list or a folder you move, and the home of an account or a group that
+<a href="../admin/accounts.html#username">gets a new name</a>. A card whose path still leads somewhere is left as
+it is, so when you move something aside and put another in its place within a few seconds, the card shows the new one;
+later than that it has followed the old one, and you set it again. A card is left as it is too when its picture goes to the trash, which shows it again once it is restored. If something was moved before
+EiN did this, set the card again, or the administrator runs <code>moved-dashboard</code> with the old path and
+the new one, or <code>renamed-dashboard group friends neighbours</code> (or <code>user</code>) for a home.</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
 dashboards                                            <span class="hljs-comment"># the dashboards you can see</span>
 dashboard-cards --brief                               <span class="hljs-comment"># the cards the modules offer</span>

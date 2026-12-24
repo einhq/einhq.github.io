@@ -436,7 +436,7 @@ the owner may do. `chown` changes it. See [Permissions in depth](../admin/permis
 
 ### Path
 
-Where a node is in the tree, from `/`, as a file has: `/archive/albums/christmas-2019`. See
+Where a node is in the tree, from `/`, as a file has: `/archive/albums/Christmas_2019`. See
 [The tree](../concepts/tree.md).
 
 ### Person

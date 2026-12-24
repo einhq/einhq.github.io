@@ -221,7 +221,7 @@ Copy out to another machine:
 
 ```bash
 # in EiN's terminal
-scp -r /archive/albums/christmas-2019 anna@nas.local:backup/
+scp -r /archive/albums/Christmas_2019 anna@nas.local:backup/
 ```
 
 Copying a folder out carries its files and folders only. What EiN keeps beside a photo (its

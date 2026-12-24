@@ -14,8 +14,8 @@ the system's settings. Each has a path from `/`, as a file does:
 
 | What                                       | Path                                                 | Type       |
 | ------------------------------------------ | ---------------------------------------------------- | ---------- |
-| A photo                                    | `/archive/albums/christmas-2019/20191225_155434.jpg` | `file`     |
-| The album it is in                         | `/archive/albums/christmas-2019`                     | `album`    |
+| A photo                                    | `/archive/albums/Christmas_2019/20191225_155434.jpg` | `file`     |
+| The album it is in                         | `/archive/albums/Christmas_2019`                     | `album`    |
 | A person                                   | `/archive/people/Peggy_Wrenfield`                    | `person`   |
 | A place she lived                          | `/archive/locations/Highbury`                        | `location` |
 | An account                                 | `/etc/users/admin`                                   | `user`     |
@@ -124,7 +124,7 @@ What you cannot see in the browser you cannot see in the shell, over SFTP or Web
 either, and a command only an administrator may run is refused to anyone else whichever interface they
 use.
 
-![The terminal panel filling the window: ls /archive, a find that counts the people, person-info printing Peggy Wrenfield's relations, homes and events, and cat drawing a photo from the christmas-2019 album](../../assets/shots/terminal.webp "The terminal works on the tree the pages show: people, albums and photos are paths.")
+![The terminal panel filling the window: ls /archive, a find that counts the people, person-info printing Peggy Wrenfield's relations, homes and events, and cat drawing a photo from the Christmas_2019 album](../../assets/shots/terminal.webp "The terminal works on the tree the pages show: people, albums and photos are paths.")
 
 [The terminal](../shell/terminal.md), [SSH and SFTP](../shell/ssh-sftp.md) and
 [Chatting with the assistant](../assistant/chat.md) describe each interface, and

@@ -387,7 +387,7 @@ page-stream stop page-3f2a9c41d07b5e18
 page-stream press page-3f2a9c41d07b5e18 ArrowRight
 page-stream state page-3f2a9c41d07b5e18
 page-stream message page-3f2a9c41d07b5e18 <span class="hljs-string">&#x27;{&quot;seek&quot;:80}&#x27;</span></code></pre></div>
-<p>With <code>JSON_OUTPUT=1</code>: start: id, path (its stream nodes &lt;path&gt;.mp4 and &lt;path&gt;.ts), remote (the MP4 for a screen near a browser), hls (the live HLS playlist), route, uid and startedAt; list: those with state, readers (of its stream nodes) and encoder; stop, press: ok; state: what the page says it shows, or null; message: ok and whether the page took it.</p>
+<p>With <code>JSON_OUTPUT=1</code>: start: id, path (its stream nodes &lt;path&gt;.mp4 and &lt;path&gt;.ts), remote (the MP4 for a screen near a browser), hls (the live HLS playlist), live (the endless MP4 for a Cast screen), route, uid and startedAt; list: those with state, readers (of its stream nodes) and encoder; stop, press: ok; state: what the page says it shows, or null; message: ok and whether the page took it.</p>
 <h2 id="s">S<a class="anchor" href="#s" aria-label="Link to this section"></a></h2>
 <h3 id="stream-transcode"><code>stream-transcode</code><a class="anchor" href="#stream-transcode" aria-label="Link to this section"></a></h3>
 <p>Transcode a live stream (a camera) into another as H.264, by the media service, for a browser or a screen that cannot play it as it comes.</p>

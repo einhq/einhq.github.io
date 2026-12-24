@@ -1160,9 +1160,13 @@ run. A definition the module stops shipping is removed at the next setup.</p>
 <td><code>renamed-&lt;x&gt;</code></td>
 <td>After <code>user-rename</code> and <code>group-rename</code>: <code>user &lt;from&gt; &lt;to&gt;</code> or <code>group &lt;from&gt; &lt;to&gt;</code></td>
 </tr>
+<tr>
+<td><code>moved-&lt;x&gt;</code></td>
+<td>After nodes were moved: <code>-</code>, with a line of JSON on stdin for each move</td>
+</tr>
 </tbody></table>
 </div>
-<p>Each but <code>renamed-&lt;x&gt;</code> is run with <code>JSON_OUTPUT=1</code> and answers a shape that <code>@ein/api</code> or <code>@ein/client</code> declares.
+<p>Each but <code>renamed-&lt;x&gt;</code> and <code>moved-&lt;x&gt;</code> is run with <code>JSON_OUTPUT=1</code> and answers a shape that <code>@ein/api</code> or <code>@ein/client</code> declares.
 These prefixes are reserved: a command so named is asked, so do not use them for anything else.
 For the home page, each entry carries a <code>title</code>, the <code>route</code> of your own page that draws it, and the
 <code>path</code> of the node it is about.</p>
@@ -1174,6 +1178,17 @@ the new name; for an account whose personal group is renamed along, first with <
 gets a warning with the line that runs it again: running it twice must be safe. What it writes on stderr
 when it succeeds reaches the administrator too, in the terminal and in Settings: say there, a line for
 each, what still has the old name and is for a person to change.</p>
+<p>A module that keeps the path of any other node in a file&#39;s text, where a softlink would have followed the
+node, needs a <code>moved-&lt;x&gt;</code>. It runs as the administrator five seconds or more after nodes were moved, whatever moved them,
+with all the moves of that time: a line of JSON for each on stdin, in the order they were made.</p>
+<div class="code" data-lang="ts"><pre tabindex="0"><code><span class="hljs-keyword">import</span> { followMoves, readPathMoves } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@ein/client&#x27;</span>;
+
+<span class="hljs-keyword">const</span> moves = <span class="hljs-keyword">await</span> <span class="hljs-title function_">readPathMoves</span>(cmd); <span class="hljs-comment">// from stdin with `-`, or the arguments &lt;from&gt; &lt;to&gt;</span>
+<span class="hljs-keyword">const</span> now = <span class="hljs-keyword">await</span> <span class="hljs-title function_">followMoves</span>(cmd.<span class="hljs-property">sys</span>.<span class="hljs-property">vfs</span>, pathsInMyFile, moves); <span class="hljs-comment">// old path → new path</span></code></pre></div>
+<p><code>followMoves</code> answers only the paths that moved, on their own or with a folder they are in. One that leads
+somewhere still is left out: a program that saves a file by moving the old one aside has put a new one
+there. A command that fails is run again with the same moves, twice at most, and what it writes on stderr goes to the log of
+the <code>path-follower</code> service.</p>
 <p>Other jobs only one command may do are chosen by a setting the module sets in its <code>etc/config</code>:
 <code>CFG_SEARCH_PARSER</code> reads the words typed in the search box, <code>CFG_COMMAND_FINDER</code> finds commands
 by what they do, <code>CFG_PHONE_UPLOADS</code> answers the folder the photos of a phone go into that is let in
@@ -1408,7 +1423,8 @@ game&#39;s entry says it (<a href="#the-list-command">The list command</a>); and
 to fetch it, the release&#39;s <code>url</code> (https) and its <code>sha256</code>, and what of it is kept (<code>keep</code>): each a
 file or a folder by its path in the game made of it (<code>to</code>) and, from a zip, its path in the zip
 (<code>from</code>), or, with one <code>to</code> alone, the release itself, whole. The game is a new game node named as
-the offer&#39;s <code>id</code>. <strong>Download</strong>, an administrator&#39;s, runs <code>games-fetch &lt;module&gt; &lt;id&gt;</code>: it fetches
+the offer&#39;s <code>id</code>, or <code>&lt;module&gt;-&lt;id&gt;</code> while another game has that name, since another module may offer
+one by the same <code>id</code>; the node keeps the offer&#39;s <code>id</code> as its attribute <code>offer</code>. <strong>Download</strong>, an administrator&#39;s, runs <code>games-fetch &lt;module&gt; &lt;id&gt;</code>: it fetches
 the release into a hidden folder in <code>/var/lib/games</code>, checks its SHA-256, unpacks a zip there, makes
 the game and moves each kept path into it, then removes the hidden folder and keeps on the game
 what the module says of it. An offer with <code>&quot;data&quot;: true</code> is no game but what the module&#39;s games
@@ -1416,9 +1432,10 @@ play on: it is kept by the same paths in the module&#39;s data folder. With <cod
 kept is readable by everyone, and the folders it is in, for something every game plays on that a
 share link&#39;s visitor reads beside the game. An offer without <code>url</code> is fetched by the module&#39;s own
 <code>fetch</code> command, given its id, for a release that is no zip; that command makes the game itself,
-with <code>games-new</code>.</p>
-<p>The module&#39;s list command answers its offers too, each while there is no game by its name, or for
-data, while the first of its <code>keep</code> is not in the data folder: <code>offeredGames(cmd, module)</code> from
+with <code>games-new</code>, named as the offer&#39;s <code>id</code>.</p>
+<p>The module&#39;s list command answers its offers too, each while the module has no game
+fetched as it, by the attribute <code>offer</code> or by its name, or for data, while the first of its <code>keep</code> is
+not in the data folder: <code>offeredGames(cmd, module)</code> from
 <code>@games/offers</code> reads them from the drop-in and answers those not there yet as offered entries.</p>
 <p>A drop-in with one wrong part is wrong as a whole: <code>games-list</code> leaves the module out and says why
 among its problems, which the Games page shows its administrator.</p>

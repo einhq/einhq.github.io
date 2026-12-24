@@ -811,8 +811,9 @@ Core asks for some things by a command's name, so a module provides them by nami
 | `members-<type>` | How a node of that type lists its members, for `search --under` and `members`                  |
 | `subject-<kind>` | The media a subject has, for `search --subject <kind>:<ref>`                                   |
 | `renamed-<x>`    | After `user-rename` and `group-rename`: `user <from> <to>` or `group <from> <to>`              |
+| `moved-<x>`      | After nodes were moved: `-`, with a line of JSON on stdin for each move                        |
 
-Each but `renamed-<x>` is run with `JSON_OUTPUT=1` and answers a shape that `@ein/api` or `@ein/client` declares.
+Each but `renamed-<x>` and `moved-<x>` is run with `JSON_OUTPUT=1` and answers a shape that `@ein/api` or `@ein/client` declares.
 These prefixes are reserved: a command so named is asked, so do not use them for anything else.
 For the home page, each entry carries a `title`, the `route` of your own page that draws it, and the
 `path` of the node it is about.
@@ -825,6 +826,22 @@ the new name; for an account whose personal group is renamed along, first with `
 gets a warning with the line that runs it again: running it twice must be safe. What it writes on stderr
 when it succeeds reaches the administrator too, in the terminal and in Settings: say there, a line for
 each, what still has the old name and is for a person to change.
+
+A module that keeps the path of any other node in a file's text, where a softlink would have followed the
+node, needs a `moved-<x>`. It runs as the administrator five seconds or more after nodes were moved, whatever moved them,
+with all the moves of that time: a line of JSON for each on stdin, in the order they were made.
+
+```ts
+import { followMoves, readPathMoves } from '@ein/client';
+
+const moves = await readPathMoves(cmd); // from stdin with `-`, or the arguments <from> <to>
+const now = await followMoves(cmd.sys.vfs, pathsInMyFile, moves); // old path → new path
+```
+
+`followMoves` answers only the paths that moved, on their own or with a folder they are in. One that leads
+somewhere still is left out: a program that saves a file by moving the old one aside has put a new one
+there. A command that fails is run again with the same moves, twice at most, and what it writes on stderr goes to the log of
+the `path-follower` service.
 
 Other jobs only one command may do are chosen by a setting the module sets in its `etc/config`:
 `CFG_SEARCH_PARSER` reads the words typed in the search box, `CFG_COMMAND_FINDER` finds commands
@@ -1011,7 +1028,8 @@ game's entry says it ([The list command](#the-list-command)); and, for `games-fe
 to fetch it, the release's `url` (https) and its `sha256`, and what of it is kept (`keep`): each a
 file or a folder by its path in the game made of it (`to`) and, from a zip, its path in the zip
 (`from`), or, with one `to` alone, the release itself, whole. The game is a new game node named as
-the offer's `id`. **Download**, an administrator's, runs `games-fetch <module> <id>`: it fetches
+the offer's `id`, or `<module>-<id>` while another game has that name, since another module may offer
+one by the same `id`; the node keeps the offer's `id` as its attribute `offer`. **Download**, an administrator's, runs `games-fetch <module> <id>`: it fetches
 the release into a hidden folder in `/var/lib/games`, checks its SHA-256, unpacks a zip there, makes
 the game and moves each kept path into it, then removes the hidden folder and keeps on the game
 what the module says of it. An offer with `"data": true` is no game but what the module's games
@@ -1019,10 +1037,11 @@ play on: it is kept by the same paths in the module's data folder. With `"public
 kept is readable by everyone, and the folders it is in, for something every game plays on that a
 share link's visitor reads beside the game. An offer without `url` is fetched by the module's own
 `fetch` command, given its id, for a release that is no zip; that command makes the game itself,
-with `games-new`.
+with `games-new`, named as the offer's `id`.
 
-The module's list command answers its offers too, each while there is no game by its name, or for
-data, while the first of its `keep` is not in the data folder: `offeredGames(cmd, module)` from
+The module's list command answers its offers too, each while the module has no game
+fetched as it, by the attribute `offer` or by its name, or for data, while the first of its `keep` is
+not in the data folder: `offeredGames(cmd, module)` from
 `@games/offers` reads them from the drop-in and answers those not there yet as offered entries.
 
 A drop-in with one wrong part is wrong as a whole: `games-list` leaves the module out and says why

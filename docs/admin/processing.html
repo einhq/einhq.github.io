@@ -458,8 +458,8 @@ pool-wake transcribe    <span class="hljs-comment"># one line</span></code></pre
 <h2 id="run-work-again-on-purpose">Run work again on purpose<a class="anchor" href="#run-work-again-on-purpose" aria-label="Link to this section"></a></h2>
 <p><code>pipeline-start</code> runs one pipeline on one node:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
-pipeline-start media-faces /archive/albums/christmas-2019/IMG_2041.jpg
-pipeline-start --var FORCE=-f media-transcode /archive/albums/christmas-2019/MVI_0412.mp4</code></pre></div>
+pipeline-start media-faces /archive/albums/Christmas_2019/IMG_2041.jpg
+pipeline-start --var FORCE=-f media-transcode /archive/albums/Christmas_2019/MVI_0412.mp4</code></pre></div>
 <p>It starts the run at once, in the normal lane, and skips the checks a trigger makes. <code>--var</code> sets a
 variable the pipeline declares; the second line makes the Media module&#39;s <code>media-transcode</code> redo a video
 that already has its renditions. A pipeline that reads its starting event has nothing to read when

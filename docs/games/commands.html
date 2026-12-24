@@ -179,7 +179,7 @@ games-adopt rover /groups/users/rover/STAR star --<span class="hljs-built_in">id
 <div class="code" data-lang="bash"><pre tabindex="0"><code>games-describe <span class="hljs-string">&#x27;/archive/games/Star Rover&#x27;</span></code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: One entry per game: its path and the attributes written, or why none were.</p>
 <h3 id="games-fetch"><code>games-fetch</code><a class="anchor" href="#games-fetch" aria-label="Link to this section"></a></h3>
-<p>Fetch a free game a game module offers, as Download on the Games page does: its release is fetched, checked against its SHA-256 and, a zip, unpacked, and what the module keeps of it moved into a new game named as the offer in /archive/games, whose module&#39;s description is kept on it, or, for what is no game but what the module&#39;s games play on, into the module&#39;s data folder in /var/lib/games; readable by everyone when the offer is public. A game whose module fetches it itself is fetched with the module&#39;s own command.</p>
+<p>Fetch a free game a game module offers, as Download on the Games page does: its release is fetched, checked against its SHA-256 and, a zip, unpacked, and what the module keeps of it moved into a new game in /archive/games, named as the offer or, when another game has that name, as the module and the offer (rover-demo), whose module&#39;s description is kept on it, or, for what is no game but what the module&#39;s games play on, into the module&#39;s data folder in /var/lib/games; readable by everyone when the offer is public. A game whose module fetches it itself is fetched with the module&#39;s own command, which names it as the offer.</p>
 <p><small>administrators only · changes things</small></p>
 <div class="code"><pre tabindex="0"><code>games-fetch &lt;module&gt; &lt;game&gt;</code></pre></div>
 <div class="table-scroll" role="region" tabindex="0"><table>
@@ -200,6 +200,7 @@ games-adopt rover /groups/users/rover/STAR star --<span class="hljs-built_in">id
 </tbody></table>
 </div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>games-fetch rover demo</code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: Where the game is, its path; for what is no game, the module&#39;s data folder.</p>
 <h3 id="games-host"><code>games-host</code><a class="anchor" href="#games-host" aria-label="Link to this section"></a></h3>
 <p>Host a game that others here join, and whoever holds a share link to the game made with --sockets: its module&#39;s service runs it until you stop it with games-stop or nobody has played for five minutes. A game may be hosted many times over, up to 3 at once by one person and 8 at once in all.</p>
 <p><small>changes things</small></p>

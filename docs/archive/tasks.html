@@ -145,12 +145,12 @@
 </tr>
 <tr>
 <td>Pictures that look like one picture</td>
-<td><code>search --like /archive/albums/christmas-2019/20191224_141841.jpg</code></td>
+<td><code>search --like /archive/albums/Christmas_2019/20191224_141841.jpg</code></td>
 <td><a href="../reference/commands-core.html#search">search</a></td>
 </tr>
 <tr>
 <td>Search inside one album</td>
-<td><code>search --under /archive/albums/christmas-2019 tree</code></td>
+<td><code>search --under /archive/albums/Christmas_2019 tree</code></td>
 <td><a href="../reference/commands-core.html#search">search</a></td>
 </tr>
 <tr>
@@ -181,52 +181,57 @@
 </tr>
 <tr>
 <td>An album&#39;s name, description, cover and size</td>
-<td><code>album info /archive/albums/christmas-2019</code></td>
+<td><code>album info /archive/albums/Christmas_2019</code></td>
 <td><a href="commands.html#album">album</a></td>
 </tr>
 <tr>
 <td>Make an album</td>
-<td><code>album create /archive/albums/malpas-summer --name &#39;Summer at Malpas&#39;</code></td>
+<td><code>album create --name &#39;Summer at Malpas&#39;</code></td>
 <td><a href="commands.html#album">album</a></td>
 </tr>
 <tr>
 <td>Make a private album</td>
-<td><code>album create /archive/albums/malpas-summer --name &#39;Summer at Malpas&#39; --access private</code></td>
+<td><code>album create --name &#39;Summer at Malpas&#39; --access private</code></td>
 <td><a href="commands.html#album">album</a></td>
 </tr>
 <tr>
 <td>Put pictures in an album</td>
-<td><code>album add /archive/albums/malpas-summer &lt;file&gt;...</code></td>
+<td><code>album add /archive/albums/Summer_At_Malpas &lt;file&gt;...</code></td>
 <td><a href="commands.html#album">album</a></td>
 </tr>
 <tr>
 <td>Rename an album, describe it</td>
-<td><code>album set /archive/albums/christmas-2019 name &#39;Christmas 2019&#39;</code>, <code>... description &#39;&lt;text&gt;&#39;</code></td>
+<td><code>album set /archive/albums/Christmas_2019 name &#39;Christmas 2019&#39;</code>, <code>... description &#39;&lt;text&gt;&#39;</code></td>
 <td><a href="commands.html#album">album</a></td>
 </tr>
 <tr>
+<td>Give an album another address</td>
+<td><code>album-rename /archive/albums/Christmas_2019 --slug Christmas_In_Malpas</code></td>
+<td><a href="commands.html#album-rename">album-rename</a></td>
+</tr>
+<tr>
 <td>Choose an album&#39;s cover</td>
-<td><code>album set /archive/albums/christmas-2019 cover &lt;file&gt;</code></td>
+<td><code>album set /archive/albums/Christmas_2019 cover &lt;file&gt;</code></td>
 <td><a href="commands.html#album">album</a></td>
 </tr>
 <tr>
 <td>Widen an album&#39;s span by hand</td>
-<td><code>album set /archive/albums/christmas-2019 spanStart 2019-12-20</code></td>
+<td><code>album set /archive/albums/Christmas_2019 spanStart 2019-12-20</code></td>
 <td><a href="commands.html#album">album</a></td>
 </tr>
 <tr>
 <td>Link albums as a series</td>
-<td><code>album set /archive/albums/christmas-2019 next /archive/albums/lockdown-2020</code></td>
+<td><code>album set /archive/albums/Christmas_2019 next /archive/albums/Lockdown_2020</code></td>
 <td><a href="commands.html#album">album</a></td>
 </tr>
 <tr>
 <td>List an album&#39;s pictures</td>
-<td><code>members-album /archive/albums/christmas-2019</code></td>
+<td><code>members-album /archive/albums/Christmas_2019</code></td>
 <td><a href="commands.html#members-album">members-album</a></td>
 </tr>
 <tr>
 <td>Who and what an album&#39;s pictures show</td>
-<td><code>subjects-in /archive/albums/christmas-2019</code></td>
+<td><code>subjects-in /archive/albums/Christmas_2019</code></td>
 <td><a href="commands.html#subjects-in">subjects-in</a></td>
 </tr>
 <tr>
@@ -241,12 +246,12 @@
 </tr>
 <tr>
 <td>Write an album&#39;s span again</td>
-<td><code>album-span /archive/albums/christmas-2019</code>, <code>album-span --all --stale</code></td>
+<td><code>album-span /archive/albums/Christmas_2019</code>, <code>album-span --all --stale</code></td>
 <td><a href="commands.html#album-span">album-span</a></td>
 </tr>
 <tr>
 <td>Find stacks of similar photos taken in a row</td>
-<td><code>album-stack refresh /archive/albums/christmas-2019 --dry-run --verbose</code></td>
+<td><code>album-stack refresh /archive/albums/Christmas_2019 --dry-run --verbose</code></td>
 <td><a href="commands.html#album-stack">album-stack</a></td>
 </tr>
 </tbody></table>
@@ -262,7 +267,7 @@
 </thead>
 <tbody><tr>
 <td>Everything about one file</td>
-<td><code>media-details /archive/albums/christmas-2019/20191224_141841.jpg</code></td>
+<td><code>media-details /archive/albums/Christmas_2019/20191224_141841.jpg</code></td>
 <td><a href="commands.html#media-details">media-details</a></td>
 </tr>
 <tr>
@@ -507,6 +512,11 @@
 <td><a href="commands.html#location-update">location-update</a></td>
 </tr>
 <tr>
+<td>Give a location another address</td>
+<td><code>location-rename /archive/locations/Highbury --slug Highbury_London</code></td>
+<td><a href="commands.html#location-rename">location-rename</a></td>
+</tr>
+<tr>
 <td>What happened at a location</td>
 <td><code>location-timeline /archive/locations/Highbury</code></td>
 <td><a href="commands.html#location-timeline">location-timeline</a></td>
@@ -518,8 +528,13 @@
 </tr>
 <tr>
 <td>A camera&#39;s details and owners</td>
-<td><code>camera-info /archive/cameras/peggy-lumix</code></td>
+<td><code>camera-info /archive/cameras/Peggy_Lumix</code></td>
 <td><a href="commands.html#camera-info">camera-info</a></td>
+</tr>
+<tr>
+<td>Give a camera another address</td>
+<td><code>camera-rename /archive/cameras/Peggy_Lumix --slug Peggys_Lumix</code></td>
+<td><a href="commands.html#camera-rename">camera-rename</a></td>
 </tr>
 <tr>
 <td>Cameras seen in pictures but not registered</td>
@@ -528,22 +543,22 @@
 </tr>
 <tr>
 <td>Say which camera took pictures that name none</td>
-<td><code>camera-link --camera /archive/cameras/ruby-iphone &lt;file&gt;…</code></td>
+<td><code>camera-link --camera /archive/cameras/Ruby_Iphone &lt;file&gt;…</code></td>
 <td><a href="commands.html#camera-link">camera-link</a></td>
 </tr>
 <tr>
 <td>Register a camera</td>
-<td><code>camera-create /archive/cameras/ada-camera --name &quot;Ada&#39;s camera&quot; --make &lt;make&gt; --model &lt;model&gt;</code></td>
+<td><code>camera-create /archive/cameras/Adas_Camera --name &quot;Ada&#39;s camera&quot; --make &lt;make&gt; --model &lt;model&gt;</code></td>
 <td><a href="commands.html#camera-create">camera-create</a></td>
 </tr>
 <tr>
 <td>Say who owned a camera, and when</td>
-<td><code>camera-set-owner --from 2019 /archive/cameras/ruby-iphone /archive/people/Ruby_Wrenfield</code></td>
+<td><code>camera-set-owner --from 2019 /archive/cameras/Ruby_Iphone /archive/people/Ruby_Wrenfield</code></td>
 <td><a href="commands.html#camera-set-owner">camera-set-owner</a></td>
 </tr>
 <tr>
 <td>A camera&#39;s history</td>
-<td><code>camera-timeline /archive/cameras/ruby-iphone</code></td>
+<td><code>camera-timeline /archive/cameras/Ruby_Iphone</code></td>
 <td><a href="commands.html#camera-timeline">camera-timeline</a></td>
 </tr>
 <tr>
@@ -558,7 +573,7 @@
 </tr>
 <tr>
 <td>Link a phone&#39;s camera to its device</td>
-<td><code>camera-device ruby-iphone ruby-phone</code></td>
+<td><code>camera-device Ruby_Iphone ruby-phone</code></td>
 <td><a href="commands.html#camera-device">camera-device</a></td>
 </tr>
 <tr>
@@ -626,7 +641,7 @@
 </thead>
 <tbody><tr>
 <td>Exact copies in an album or below a folder</td>
-<td><code>duplicates /archive/albums/christmas-2019</code></td>
+<td><code>duplicates /archive/albums/Christmas_2019</code></td>
 <td><a href="commands.html#duplicates">duplicates</a></td>
 </tr>
 <tr>

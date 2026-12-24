@@ -292,7 +292,7 @@ together:</p>
 <ul>
 <li>Removing a relation with <code>unrelate</code>, or with the Archive&#39;s pages and <code>person-remove</code>, removes both halves.</li>
 <li>When one side is deleted for good, the <code>relations-guard</code> service removes the other half.</li>
-<li>With the Archive, when a person is moved, given another address with <code>person-rename</code>, or merged into another with <code>person-merge</code>, the pairs follow.</li>
+<li>With the Archive, when a person, a location or a camera is moved or gets another name, or a person is merged into another with <code>person-merge</code>, the pairs follow.</li>
 </ul>
 <p>You can make a pair of your own between any two nodes with <code>relate</code>. It puts the links in a
 <code>relations/</code> folder of each node, named <code>&lt;label&gt;-&lt;name of the other&gt;</code>:</p>
@@ -354,7 +354,7 @@ the softlinks under a folder. Commands follow softlinks unless you ask them not 
 <p><code>-L</code> means &quot;do not follow&quot; in EiN, which is the opposite of GNU <code>ls -L</code>.</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
 <span class="hljs-built_in">ls</span> -l /archive/tags/sailing
-<span class="hljs-built_in">stat</span> -L /archive/albums/christmas-2019/coverPhoto</code></pre></div>
+<span class="hljs-built_in">stat</span> -L /archive/albums/Christmas_2019/coverPhoto</code></pre></div>
 <p>EiN has no <code>readlink</code> command, and nothing lists the links that point at a node.</p>
 <p><strong>In the Nodes explorer.</strong> A softlink shows a link icon, with <code>→</code> and its target after its name.
 Select it and choose <strong>Properties</strong> (<kbd>Alt</kbd>+<kbd>Enter</kbd>) to see <strong>Link to</strong> with the
@@ -367,10 +367,10 @@ SFTP client. <a href="../shell/ssh-sftp.html#what-the-tree-looks-like-over-sftp"
 <ol>
 <li><p>Make a softlink with <code>ln -s</code>, the target first:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
-<span class="hljs-built_in">ln</span> -s /archive/albums/christmas-2019/20191225_155434.jpg /home/helen/favourite.jpg</code></pre></div>
+<span class="hljs-built_in">ln</span> -s /archive/albums/Christmas_2019/20191225_155434.jpg /home/helen/favourite.jpg</code></pre></div>
 </li>
 <li><p>Check it with <code>ls -l /home/helen</code>. The line for <code>favourite.jpg</code> ends with
-<code>-&gt; /archive/albums/christmas-2019/20191225_155434.jpg</code>.</p>
+<code>-&gt; /archive/albums/Christmas_2019/20191225_155434.jpg</code>.</p>
 </li>
 <li><p>Remove it with <code>rm /home/helen/favourite.jpg</code>. That removes the link only; the picture stays.</p>
 </li>
@@ -428,8 +428,11 @@ album. Merging people or duplicates moves the links to the one that is kept.</p>
 <p>One <code>mv</code> re-points at most 100,000 links. A move that more links point into is refused with
 <code>more than 100000 links point into the moved paths; move fewer at a time</code>.</p>
 <p><code>mv</code> says nothing about the links on success. Run as <code>JSON_OUTPUT=1 mv …</code>, its answer counts them in <code>relinked</code>.</p>
-<p>With the Archive, renaming an album in <strong>Edit album</strong> changes only its name on the page; its folder keeps its first
-name, so no link needs to change.</p>
+<p>With the Archive, an album, a person, a location or a camera that gets a new name gets a new path with it, and the
+links follow in the same way. See <a href="../archive/index.html#addresses">Addresses</a>.</p>
+<p>A path written into a file is not a link, and is not re-pointed with the move. Those in dashboards and
+automations are written again within half a minute, by the <code>path-follower</code> service, which tells each module what was
+moved. A path that still leads somewhere is left as it is.</p>
 <h2 id="deleting-the-trash-and-links">Deleting, the trash and links<a class="anchor" href="#deleting-the-trash-and-links" aria-label="Link to this section"></a></h2>
 <p>What happens to links depends on how a node goes. <a href="../guide/profile.html#the-trash">Your profile, favourites and trash</a> lists which actions use the trash.</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
@@ -498,6 +501,11 @@ reachable by its other name.</p>
 <td>The other half of a family tie is missing</td>
 <td>One half was removed while <code>relations-guard</code> was not running</td>
 <td>With the Archive, <code>person-check /archive/people</code> reports broken ties; remove the tie and add it again</td>
+</tr>
+<tr>
+<td>A dashboard&#39;s card or an automation keeps the old path of something moved</td>
+<td>The <code>path-follower</code> service is stopped, or it was moved before EiN did this</td>
+<td>An administrator starts it with <code>service start path-follower</code>, or runs <code>path-moved</code> with the old path and the new one</td>
 </tr>
 <tr>
 <td>Labels or relation halves stay after something is deleted for good</td>

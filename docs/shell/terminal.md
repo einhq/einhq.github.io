@@ -39,7 +39,7 @@ with a keyboard attached. From your own computer you can also reach the same she
 Administrators have one more way in: in the **Nodes** explorer, right-click a folder and choose
 **Open terminal here**. EiN opens a new tab and types `cd` to that folder for you.
 
-![The terminal filling the window: ls /archive lists albums, cameras, dashboards, locations, people, recipes, sources, tags and tracks; a find counts 19 people; person-info prints Peggy Wrenfield's names, dates, relations, homes and events; and cat draws a photo from the christmas-2019 album](../../assets/shots/terminal.webp "The terminal works on the same tree the pages show: people, albums and photos are paths you can list, read and open.")
+![The terminal filling the window: ls /archive lists albums, cameras, dashboards, locations, people, recipes, sources, tags and tracks; a find counts 19 people; person-info prints Peggy Wrenfield's names, dates, relations, homes and events; and cat draws a photo from the Christmas_2019 album](../../assets/shots/terminal.webp "The terminal works on the same tree the pages show: people, albums and photos are paths you can list, read and open.")
 
 ### Read the prompt
 
@@ -53,7 +53,7 @@ helen@:~$
 - Between `@` and `:` stands the host name, which is empty unless you set one, for example with
   `export HOSTNAME=ein` in your `~/.bashrc`.
 - `~` is the folder you are in. `~` stands for your home folder, `/home/helen`; elsewhere you see the
-  path, such as `/archive/albums/christmas-2019`.
+  path, such as `/archive/albums/Christmas_2019`.
 - `$` becomes `#` when the shell acts as an administrator.
 
 Folders and files are nodes of EiN's tree: paths start at `/`, `..` is the folder above, and `cd`
@@ -69,7 +69,7 @@ folder, its own variables and whatever is running in it; switching tabs does not
   **Session 2** closed, the next is **Session 2** again. If the terminal is hidden,
   <kbd>Alt</kbd>+<kbd>N</kbd> adds the tab without showing it.
 - **Know which is which**: once a tab's shell has reported its folder, the tab shows that path
-  instead of its name, such as `/home/helen` or `/archive/albums/christmas-2019`.
+  instead of its name, such as `/home/helen` or `/archive/albums/Christmas_2019`.
 - **Switch**: click a tab, or press <kbd>Alt</kbd>+<kbd>←</kbd> and <kbd>Alt</kbd>+<kbd>→</kbd>.
 - **Close a tab**: choose its **×**, or press <kbd>Alt</kbd>+<kbd>W</kbd> while you are typing in it.
   Closing a tab ends its shell and everything running in it. The last tab has no **×** and cannot be
@@ -165,7 +165,7 @@ the tree. Here it draws a photo in one of the Archive's albums:
 
 ```bash
 # in EiN's terminal
-cd /archive/albums/christmas-2019 && cat 20191225_155434.jpg
+cd /archive/albums/Christmas_2019 && cat 20191225_155434.jpg
 ```
 
 - `cat -s` draws it half as tall, `cat -l` twice as tall.

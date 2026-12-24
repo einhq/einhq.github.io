@@ -64,15 +64,23 @@ You need to be signed in.
    album** does the same.
 2. **Create Album** opens. In **Name**, type what the album is called, for example
    `Sailing in the archipelago`.
-3. If you like, write a **Description**. It takes Markdown, so you can use headings, lists and
-   links.
-4. Choose **Create**.
+3. The rest is optional. **Details** has the same fields as
+   [**Edit album**](#change-an-albums-name-description-and-dates): **Description**, **Labels**, the days the album **Starts** and
+   **Ends**, and the **Previous album** and **Next album** in a series.
+4. **Access**, the second tab, says who will see the album. It starts as your new albums do (see
+   [How new albums start out](#how-new-albums-start-out)); choose **Private**, add people or groups,
+   turn on **Hidden**, or turn on **Make a link for someone without an account** and pick how long it
+   works.
+5. Choose **Create album**.
 
-EiN makes the album and opens it, empty. Add pictures to it as
+EiN makes the album and opens it, empty. When you asked for a link, a message at the foot of the page
+has **Copy link**; you find the link again on the **Access** tab of the album's **Edit** dialog. If something could not be
+set, the album is there all the same, and a red message says what failed. Add pictures to it as
 [Add pictures to an album](#add-pictures-to-an-album) describes.
 
-The name is also the album's folder in the tree, `/archive/albums/<name>`, so two albums cannot
-share a name. If one is taken, the dialog shows an error in red and makes nothing.
+The album's page and its folder in the tree are named after it, such as
+`/archive/albums/Sailing_In_The_Archipelago`; a second album of the same name gets a number after
+it. See [Addresses](index.md#addresses).
 
 You can also make an album while adding pictures to it: in **Add to an album**, type a name no album
 has and choose **New album “<name>”**. And when you sort your uploads in staging, filing a group
@@ -81,11 +89,11 @@ into an album of its own makes one.
 An album you create starts out shared the way your albums are by default. An administrator sets
 that for everyone, and you can change it for yourself with **Who has access to what you create**
 under **Profile → Preferences**: [How new albums start out](#how-new-albums-start-out) explains both.
-[Access](../guide/access.md) covers sharing one album differently.
+[Access](../guide/access.md) covers what the choices under **Access** mean, and changing them later.
 
 ## How new albums start out
 
-**Create → Album** asks only for a name and a description. The new
+Unless you choose otherwise on the **Access** tab of **Create Album**, a new
 album gets the sharing your new albums start with, which comes from two places, both EiN's own
 settings.
 
@@ -115,12 +123,12 @@ existing album take that album's sharing; see
 [Sorting in staging](staging.md#file-a-group). Anything else you create, such as a person or a
 location, or a picture you upload into an album, takes the sharing of where it is created.
 
-Changing the preference changes no album you already have. To change one, use its **Access**
-dialog.
+Changing the preference changes no album you already have. To change one, use the **Access**
+tab of its **Edit** dialog.
 
 ## What an album page shows
 
-![An album page, Sailing in the archipelago: dates, title and "All logged-in users" over the cover, the Upload, Access and Edit buttons, the Search the album box with All, Images, Video and Oldest first at its right, the Media, Map and Info tabs under it, and the pictures of 4 August 2025](../../assets/shots/album.webp "An album opens on its pictures, one section for each day they were taken.")
+![An album page, Sailing in the archipelago: dates, title and "All logged-in users" over the cover, the Upload and Edit buttons, the Search the album box with All, Images, Video and Oldest first at its right, the Media, Map and Info tabs under it, and the pictures of 4 August 2025](../../assets/shots/album.webp "An album opens on its pictures, one section for each day they were taken.")
 
 The header holds, from the top:
 
@@ -132,7 +140,7 @@ The header holds, from the top:
   the colours);
 - its labels. Choosing one searches for everything that carries it.
 
-If you may change the album, the header also has **Upload**, **Access** and **Edit**, and under
+If you may change the album, the header also has **Upload** and **Edit**, and under
 **⋮** the items **Add event** and **Move to trash**, and **Hide RAW files** while the album has
 camera RAW files that a picture of the same name can take ([Hide RAW files](#hide-raw-files)). On a phone they are all under **⋮**, but for the cast icon, which stays beside it. If you may
 only look at the album, none of them is there. Anyone may give the album's slideshow to a TV where
@@ -361,7 +369,8 @@ the album, and the message adds **N moved out of staging**.
 
 ## Change an album's name, description and dates
 
-Choose **Edit** in the album's header. **Edit album** opens.
+Choose **Edit** in the album's header. **Edit album** opens, with two tabs: **Details**, below, and
+**Access**, for who sees the album ([Access](../guide/access.md)). **Save** saves both.
 
 | Field                                 | What it does                                                                                       |
 | ------------------------------------- | -------------------------------------------------------------------------------------------------- |
@@ -373,8 +382,10 @@ Choose **Edit** in the album's header. **Edit album** opens.
 
 Choose **Save**. EiN says **Album saved**.
 
-Renaming changes the name on every page. The album's folder in the tree keeps its first name, so
-links to the album, and to the pictures in it, keep working.
+Renaming changes the name on every page, and the address of the album's page and its folder with it.
+The links to the album and to the pictures in it follow, and so does a link you made for someone
+without an account; a bookmark to the old address stops working. See
+[Addresses](index.md#addresses).
 
 **The span.** An album's dates are those of its first and last picture. **Starts** and **Ends** let
 you reach out past them, to cover the journey there and back: the dates show on the card and over
@@ -538,7 +549,7 @@ Other pages have most of the same buttons. The rotate and mirror buttons, **Stac
 You can keep a few photos of a shared album to yourself, or show them
 to fewer people, without moving them out of the album.
 
-![An album with a day's photos selected and the selection bar at the bottom: 24 selected and its Actions menu open, with Favourite, Download, Add to album, Move to album, Set time, the rotate and mirror actions, Stack, Set as cover, Access, Make private, Hide, Set location, Label and Delete](../../assets/shots/selection.webp "Access in the selection bar gives the chosen photos access of their own, apart from the album's.")
+![An album with a day's photos selected and the selection bar at the bottom: 24 selected and its Actions menu open, with Favourite, Download, Add to album, Move to album, Set time, the rotate and mirror actions, Stack, Set as cover, Access, Make private, Hide, Set location, Camera…, Label and Delete](../../assets/shots/selection.webp "Access in the selection bar gives the chosen photos access of their own, apart from the album's.")
 
 1. In the album, select the photos: tick the round box in a picture's top-left corner,
    <kbd>Ctrl</kbd>-click (<kbd>⌘</kbd>-click on a Mac) to add more, or <kbd>Shift</kbd>-click to add
@@ -710,7 +721,7 @@ covers all of it.
 
 | What you see                                                                                         | Why                                                                                                        | What to do                                                                                                                                                                                                                                                  |
 | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| No **Upload**, **Access** or **Edit** on an album                                                    | You may look at the album but not change it.                                                               | Ask its owner, or an administrator, to share it with you so that you can edit it. See [Access](../guide/access.md).                                                                                                                                         |
+| No **Upload** or **Edit** on an album                                                                | You may look at the album but not change it.                                                               | Ask its owner, or an administrator, to share it with you so that you can edit it. See [Access](../guide/access.md).                                                                                                                                         |
 | A placeholder where a picture should be, after an upload                                             | Its thumbnail is not made yet. The media service makes it, after the pictures uploaded before it.          | Wait. [Getting your photos in](importing.md) explains why it takes time.                                                                                                                                                                                    |
 | Uploaded pictures are not on their day yet                                                           | Their dates have not been read yet.                                                                        | Reload the page a little later.                                                                                                                                                                                                                             |
 | An album has no dates on its card                                                                    | None of its pictures has a date, no span is set, and it is not a trip's.                                   | Set **Starts** and **Ends** in **Edit album**, or give the pictures a time with **Set time**.                                                                                                                                                               |
@@ -731,20 +742,21 @@ same commands. A few of them:
 
 ```bash
 # in EiN's terminal
-album create "/archive/albums/Christmas in Wellington" --description "Christmas with Helen and the children"
-album add "/archive/albums/Christmas in Wellington" "/archive/albums/Ruby's Wellington/IMG_2231.jpg"
-album set "/archive/albums/Christmas in Wellington" spanStart 2025-12-18
-album set "/archive/albums/Christmas in Wellington" next "/archive/albums/Ruby's Wellington"
-album-stack refresh "/archive/albums/Christmas in Wellington" --dry-run -v
-album-device-list "/archive/albums/Christmas in Wellington"
-album-device-add "/archive/albums/Christmas in Wellington" gps-tracker
-album-device-rm "/archive/albums/Christmas in Wellington" ruby-phone
+cd /archive/albums
+album create Christmas_In_Wellington --name "Christmas in Wellington" --description "Christmas with Helen and the children"
+album add Christmas_In_Wellington Ruby_Wellington/IMG_2231.jpg
+album set Christmas_In_Wellington spanStart 2025-12-18
+album set Christmas_In_Wellington next Ruby_Wellington
+album-stack refresh Christmas_In_Wellington --dry-run -v
+album-device-list Christmas_In_Wellington
+album-device-add Christmas_In_Wellington gps-tracker
+album-device-rm Christmas_In_Wellington ruby-phone
 album-random
 ```
 
-An album's path is its folder, `/archive/albums/` and the name it was created with; renaming it
-does not change the path. A device is its name, its path under `/dev`, or a track of it.
-[`album`](commands.md#album), [`album-stack`](commands.md#album-stack),
+An album's path is its folder under `/archive/albums`. `album set <album> name` moves it to the
+address the new name gives, and prints where it is. A device is its name, its path under `/dev`, or a track of it.
+[`album`](commands.md#album), [`album-rename`](commands.md#album-rename), [`album-stack`](commands.md#album-stack),
 [`album-device-list`](commands.md#album-device-list), [`album-device-add`](commands.md#album-device-add), [`album-device-rm`](commands.md#album-device-rm)
 and [`album-random`](commands.md#album-random) have every option in the
 [archive's commands](commands.md).

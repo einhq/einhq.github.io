@@ -769,7 +769,8 @@ plays none of is refused at once, as in `/archive/music/a.flac: it plays none of
 audio/flac`. It fetches a file with a link for that one file, made as you and good only while it
 plays, and a video or page made for it at an address of its own, so only what you may read is
 played. Nothing is played or shown as the administrator, or as a member of the **admin** group, who
-may read everything: do it signed in as a member. A sign-in made an administrator's for a while
+may read everything: do it signed in as a member, or choose a group under **Show as**,
+whose view is then given (`show-as` in the terminal). A sign-in made an administrator's for a while
 gives a speaker or screen only what its account reads without that.
 
 A speaker or screen is heard and seen by whoever is near it, so it is given what you read with
@@ -815,7 +816,7 @@ what one of your groups may see, such as **Family**, and is kept in the browser 
 see [Show pictures only as a group sees them](../guide/access.md#show-pictures-only-as-a-group-sees-them).
 
 A TV where your phone is, which EiN does not reach itself, has a button of its own, the cast icon
-**Show on a screen near you**, beside **Access** and **Edit**, and in the viewer under the picture
+**Show on a screen near you**, beside **Edit**, and in the viewer under the picture
 or, on a phone, in its top right corner ([On a TV where your phone is](../dashboard/screens.md#on-a-tv-where-your-phone-is)).
 
 `player` and `playing` say what it plays, `pause`, `play` and `stop` act on it, and a number of
@@ -1003,7 +1004,7 @@ attrs -J minInterval=60 /dev/heater-plug/switch-0-power
 | A camera is not found on the network                                | ONVIF is off on the camera, or it is on another network                                         | Turn ONVIF on in its web page, or make it in the terminal ([An ONVIF camera](#an-onvif-camera))                                                                                          |
 | A camera's page has no **Live** tab                                 | No restreamer is set, or `devices-bridge` is stopped                                            | Set the **Restreamer** ([The installer's sidecar](#the-installers-sidecar)), or `service start devices-bridge`                                                                           |
 | `… which is not there` when showing a video or a page               | The [media service](../ems/index.md) is not installed, or does not answer                       | Set `video=original` for a screen that plays the original, or see [Check that it is running](../ems/index.md#check-that-it-is-running)                                                   |
-| `nothing is played or shown on a device as the administrator`       | It was written by the administrator, or by a member of the **admin** group                      | Write it signed in as a member                                                                                                                                                           |
+| `nothing is played or shown on a device as the administrator`       | It was written by the administrator, or by a member of the **admin** group                      | Write it signed in as a member, or as a group: `show-as family '…'`                                                                                                                      |
 | A screen is greyed in **Show on**                                   | It does not answer: it is off, or off the network                                               | Turn it on; it can be chosen once EiN hears it again                                                                                                                                     |
 | The **Live** tab stays at **Connecting…**, or says the stream ended | As above, the sidecar is not running, or the camera does not answer                             | `podman compose ps` on the machine; `./setup.sh --only devices` starts it again. `service logs devices-bridge` says what the restreamer answered                                         |
 | The **Live** tab says the browser does not play the camera's video  | The browser does not play its codec, often H.265, and the media service could not make it H.264 | Check the [media service](../ems/index.md#check-that-it-is-running), watch the smaller stream, which is often H.264, or set the camera to send H.264                                     |

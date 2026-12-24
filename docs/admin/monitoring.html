@@ -513,7 +513,7 @@ pool cancel /var/pools/media --kind gpu-describe</code></pre></div>
 <p>The same lists are in the terminal, for administrators only:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
 access-log --event sign-in-failed --since 2026-11-01
-access-log /archive/albums/wrenfield-summer-1987 --event download --event download-archive
+access-log /archive/albums/Wrenfield_Summer_1987 --event download --event download-archive
 audit --sid session-01JC4ZK3E2 --no-pipeline</code></pre></div>
 <p>EiN keeps sign-ins and downloads for a year: the <code>access-log-purger</code> service removes older ones, after <strong>Days the access log keeps sign-ins and downloads</strong> (<a href="../reference/settings.html#cfg_access_log_retention_days"><code>CFG_ACCESS_LOG_RETENTION_DAYS</code></a>, 0 keeps them for good). Changes are kept for good, as <a href="../concepts/pipelines.html#trace-a-result-back-to-its-cause">Trace a result back to its cause</a> describes.</p>
 <h2 id="ask-in-the-terminal">Ask in the terminal<a class="anchor" href="#ask-in-the-terminal" aria-label="Link to this section"></a></h2>

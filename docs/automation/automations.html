@@ -321,6 +321,13 @@ other setting and a script are the owner&#39;s own text: whoever renames is told
 home, for the owner to change. <code>~</code> in a line is the owner&#39;s home whatever it is called. If a home was
 renamed before EiN did this, the administrator runs <code>renamed-automation user helen helen.okafor</code> (or
 <code>group</code>) with the old name and the new one, which also lists what is left.</p>
+<p>The same paths follow any other folder that is moved, such as one in an album that gets a new name, within half a
+minute. A path that still leads somewhere is left as it is, and so is that of a folder in the trash. If you move a
+watched folder aside to start an empty one, make the new one at once: after a few seconds the automation
+has followed the old folder, and you set it again. Which
+shell lines and scripts still name the old path is in the log of the <code>path-follower</code> service,
+<code>/var/logs/services/path-follower/stdout.log</code>. For a folder moved before EiN did this, the
+administrator runs <code>moved-automation</code> with the old path and the new one, which lists them too.</p>
 <p>What an automation&#39;s nodes say, in <code>automation-status &lt;name&gt;</code> and its run log, is for its owner (and
 whoever may change its file) to see: it holds the readings the owner may read.</p>
 <h2 id="what-an-automation-says">What an automation says<a class="anchor" href="#what-an-automation-says" aria-label="Link to this section"></a></h2>
@@ -666,7 +673,7 @@ own, for a pipeline that waits for it.</p>
   <span class="hljs-attr">failed:</span>
     <span class="hljs-attr">type:</span> <span class="hljs-string">event-in</span>
     <span class="hljs-attr">event:</span> <span class="hljs-string">pipeline.instance.failed</span>
-    <span class="hljs-attr">under:</span> <span class="hljs-string">/archive/albums/wrenfield-summer-1987</span>
+    <span class="hljs-attr">under:</span> <span class="hljs-string">/archive/albums/Wrenfield_Summer_1987</span>
     <span class="hljs-attr">with:</span> <span class="hljs-string">pipeline=place-upkeep</span>
     <span class="hljs-attr">to:</span> [<span class="hljs-string">note</span>]
   <span class="hljs-attr">note:</span> { <span class="hljs-attr">type:</span> <span class="hljs-string">shell</span>, <span class="hljs-attr">run:</span> <span class="hljs-string">&#x27;echo &quot;$VALUE&quot; &gt;&gt; ~/failed-places.txt&#x27;</span> }</code></pre></div>
@@ -703,10 +710,19 @@ came due no more than a minute before, and the automation&#39;s log says it is l
 minutes ran out while EiN restarted goes off a little late. One that came due longer ago is dropped,
 and switches nothing: after a long stop that lamp stays on until the next motion has ended.</p>
 <p>A <code>timer</code> or <code>held</code> goes by what the device said last. With motion again while the engine was
-stopped, the lamp stays on; when that motion has ended too, its five minutes count from then.</p>
+stopped, the lamp stays on; when that motion has ended too, its five minutes count from then. What was
+said before the wait began does not shorten it: a lamp kept on by a press after the motion ended goes
+off five minutes after the press.</p>
 <p>A <code>held</code> waits from when what it is told first became true. A freezer that has been too warm since
 before EiN restarted is warned of when its time is up, whatever temperatures it has reported since,
 as long as each was too warm; once one was not, the wait starts anew.</p>
+<p>A sensor that repeats itself starts nothing again. When what comes before a <code>delay</code>, <code>debounce</code> or
+<code>timer</code> says no more than it had said before EiN restarted, what had been done is not done a second
+time, and a wait that was going on ends when it would have. A restart does not make a node that
+sends only changes, such as <code>compare</code>, forget what it last sent.</p>
+<p>A <code>throttle</code> still knows when it last sent, so a restart makes it send neither sooner nor later. The
+nodes after one that waits (<code>delay</code>, <code>debounce</code>, <code>throttle</code>, <code>timer</code>, <code>held</code>) still know what it last
+sent: an <code>and</code> goes by that until something new comes.</p>
 <p>Readings and presses that come while the engine is stopped wait in its queue. Those said within the
 minute before it starts again do what they would have done: motion that began during a restart
 switches the lamp on. Older ones bring the automations up to date but switch nothing: a press from an
@@ -715,10 +731,24 @@ that came into a folder meanwhile is not sent.</p>
 <h3 id="when-you-change-one">When you change one<a class="anchor" href="#when-you-change-one" aria-label="Link to this section"></a></h3>
 <p>A change takes effect as soon as it is saved, and what the automation waits for goes on: a lamp due to
 go off in two minutes still does. A <code>held</code> that has sent does not send again because you changed the
-lamp or the line after it, or its <code>for</code>: you are not warned twice of the same open door. Given another
-<code>for</code> while it still waits, it counts the new one from when the door was opened.</p>
+lamp or the line after it, or its <code>for</code>: you are not warned twice of the same open door. Nor does a
+<code>delay</code>, <code>debounce</code> or <code>timer</code> run again when what comes before it has nothing new to say. Given
+another time to wait while they still do, these four count the new one from when the wait began, and
+one that is over by then ends at once. A <code>throttle</code> counts from when it last sent, also when you give it
+another sensor.</p>
 <p>A <code>held</code> that is told something else after the change, because you picked another sensor, set another
 limit or changed the wires before it, waits anew.</p>
+<p>A <code>timer</code> that is told something else waits on for the time it had left, unless what you changed now
+says true, a new sensor that sees motion say: then the wait ends, also one a press began, and the lamp
+stays on until the timer is told false again and has waited its time. It is the same with a
+<code>delay</code>, <code>debounce</code> or <code>throttle</code> between the sensor and the timer, once the sensor has said true for
+long enough to be sent on.</p>
+<p>The same goes for one that changed while the engine was stopped, as a module&#39;s can when the module is
+updated: what it waited for and had sent is judged by the change as the engine starts again.</p>
+<p>Turning an automation off forgets what it waited for and had sent, and so does removing it or
+leaving it with something wrong, whether the engine runs then or not. Turned on again, it starts
+anew from what its devices said last: a <code>held</code> on a freezer that is too warm waits from the latest
+temperature, and warns again even if it had warned before.</p>
 <h2 id="more-examples">More examples<a class="anchor" href="#more-examples" aria-label="Link to this section"></a></h2>
 <h3 id="a-tour-of-every-kind-of-node">A tour of every kind of node<a class="anchor" href="#a-tour-of-every-kind-of-node" aria-label="Link to this section"></a></h3>
 <p><strong>automation/tour</strong>, under System → Automations, is the Automation module&#39;s own: nine small flows

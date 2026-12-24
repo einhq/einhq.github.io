@@ -5,7 +5,7 @@ where the bytes are kept on the machine, and what copying, moving and deleting d
 anyone who wants to know where their photos are, and for the administrator who looks after the disk.
 
 Files and their storage are core's. The examples use a photo in an album,
-`/archive/albums/christmas-2019`, a path that exists with the [Archive](../archive/index.md)
+`/archive/albums/Christmas_2019`, a path that exists with the [Archive](../archive/index.md)
 installed, and what the Archive makes from a file is marked as such.
 
 ## A file is a node with bytes
@@ -36,7 +36,7 @@ To see a file's attributes, ask for the node in JSON and pick them out:
 
 ```bash
 # in EiN's terminal
-JSON_OUTPUT=1 stat /archive/albums/christmas-2019/20191225_155434.jpg | jq '.attrs | {name, mimetype, size, sha256, writtenAt}'
+JSON_OUTPUT=1 stat /archive/albums/Christmas_2019/20191225_155434.jpg | jq '.attrs | {name, mimetype, size, sha256, writtenAt}'
 ```
 
 ```json
@@ -136,7 +136,7 @@ bytes are, ask `file-stat` for its path:
 
 ```bash
 # in EiN's terminal
-JSON_OUTPUT=1 file-stat /archive/albums/christmas-2019/20191225_155434.jpg | jq -r .path
+JSON_OUTPUT=1 file-stat /archive/albums/Christmas_2019/20191225_155434.jpg | jq -r .path
 ```
 
 ```text
@@ -250,7 +250,7 @@ To change a frozen file, lift the mark first. Only someone who may change the fi
 
 ```bash
 # in EiN's terminal
-attrs -d frozen /archive/albums/christmas-2019/20191225_155434.jpg
+attrs -d frozen /archive/albums/Christmas_2019/20191225_155434.jpg
 ```
 
 On the disk, a frozen file's bytes lose their write permissions, `0644` becoming `0444`, and
@@ -339,11 +339,11 @@ read.
 
 ```bash
 # in EiN's terminal
-du -sh /archive/albums/christmas-2019
+du -sh /archive/albums/Christmas_2019
 ```
 
 ```text
-1.8 GB	/archive/albums/christmas-2019
+1.8 GB	/archive/albums/Christmas_2019
 ```
 
 [Your data](../admin/data.md#see-what-takes-room) shows how to measure the data folder from the

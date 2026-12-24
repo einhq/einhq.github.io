@@ -128,8 +128,8 @@ so pictures that wait for the public server do not hold up those yours can answe
 
 | You want to                                                    | Run                                                                                         |
 | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Run one pipeline on one file                                   | `pipeline-start media-faces /archive/albums/christmas-2019/IMG_2041.jpg`                    |
-| Transcode a video again although it has renditions             | `pipeline-start --var FORCE=-f media-transcode /archive/albums/christmas-2019/MVI_0412.mp4` |
+| Run one pipeline on one file                                   | `pipeline-start media-faces /archive/albums/Christmas_2019/IMG_2041.jpg`                    |
+| Transcode a video again although it has renditions             | `pipeline-start --var FORCE=-f media-transcode /archive/albums/Christmas_2019/MVI_0412.mp4` |
 | Announce files the Archive never saw, or that are missing work | `media-scan /archive/albums`                                                                |
 | Embed the stored texts and transcripts again, as they are      | `media-reembed`                                                                             |
 | Encode the face crops again without finding the faces again    | `regenerate-face-crops --limit 200`                                                         |
@@ -185,8 +185,8 @@ folder:
 
 ```bash
 # in EiN's terminal
-media-scan -n /archive/albums/christmas-2019    # only report what it would announce
-media-scan /archive/albums/christmas-2019
+media-scan -n /archive/albums/Christmas_2019    # only report what it would announce
+media-scan /archive/albums/Christmas_2019
 ```
 
 A run examines up to 20000 files (`--scan-limit`) and announces up to 1000 (`--limit`), and

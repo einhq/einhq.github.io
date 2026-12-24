@@ -246,6 +246,14 @@ home, for the owner to change. `~` in a line is the owner's home whatever it is 
 renamed before EiN did this, the administrator runs `renamed-automation user helen helen.okafor` (or
 `group`) with the old name and the new one, which also lists what is left.
 
+The same paths follow any other folder that is moved, such as one in an album that gets a new name, within half a
+minute. A path that still leads somewhere is left as it is, and so is that of a folder in the trash. If you move a
+watched folder aside to start an empty one, make the new one at once: after a few seconds the automation
+has followed the old folder, and you set it again. Which
+shell lines and scripts still name the old path is in the log of the `path-follower` service,
+`/var/logs/services/path-follower/stdout.log`. For a folder moved before EiN did this, the
+administrator runs `moved-automation` with the old path and the new one, which lists them too.
+
 What an automation's nodes say, in `automation-status <name>` and its run log, is for its owner (and
 whoever may change its file) to see: it holds the readings the owner may read.
 
@@ -444,7 +452,7 @@ nodes:
   failed:
     type: event-in
     event: pipeline.instance.failed
-    under: /archive/albums/wrenfield-summer-1987
+    under: /archive/albums/Wrenfield_Summer_1987
     with: pipeline=place-upkeep
     to: [note]
   note: { type: shell, run: 'echo "$VALUE" >> ~/failed-places.txt' }
@@ -486,11 +494,22 @@ minutes ran out while EiN restarted goes off a little late. One that came due lo
 and switches nothing: after a long stop that lamp stays on until the next motion has ended.
 
 A `timer` or `held` goes by what the device said last. With motion again while the engine was
-stopped, the lamp stays on; when that motion has ended too, its five minutes count from then.
+stopped, the lamp stays on; when that motion has ended too, its five minutes count from then. What was
+said before the wait began does not shorten it: a lamp kept on by a press after the motion ended goes
+off five minutes after the press.
 
 A `held` waits from when what it is told first became true. A freezer that has been too warm since
 before EiN restarted is warned of when its time is up, whatever temperatures it has reported since,
 as long as each was too warm; once one was not, the wait starts anew.
+
+A sensor that repeats itself starts nothing again. When what comes before a `delay`, `debounce` or
+`timer` says no more than it had said before EiN restarted, what had been done is not done a second
+time, and a wait that was going on ends when it would have. A restart does not make a node that
+sends only changes, such as `compare`, forget what it last sent.
+
+A `throttle` still knows when it last sent, so a restart makes it send neither sooner nor later. The
+nodes after one that waits (`delay`, `debounce`, `throttle`, `timer`, `held`) still know what it last
+sent: an `and` goes by that until something new comes.
 
 Readings and presses that come while the engine is stopped wait in its queue. Those said within the
 minute before it starts again do what they would have done: motion that began during a restart
@@ -502,11 +521,28 @@ that came into a folder meanwhile is not sent.
 
 A change takes effect as soon as it is saved, and what the automation waits for goes on: a lamp due to
 go off in two minutes still does. A `held` that has sent does not send again because you changed the
-lamp or the line after it, or its `for`: you are not warned twice of the same open door. Given another
-`for` while it still waits, it counts the new one from when the door was opened.
+lamp or the line after it, or its `for`: you are not warned twice of the same open door. Nor does a
+`delay`, `debounce` or `timer` run again when what comes before it has nothing new to say. Given
+another time to wait while they still do, these four count the new one from when the wait began, and
+one that is over by then ends at once. A `throttle` counts from when it last sent, also when you give it
+another sensor.
 
 A `held` that is told something else after the change, because you picked another sensor, set another
 limit or changed the wires before it, waits anew.
+
+A `timer` that is told something else waits on for the time it had left, unless what you changed now
+says true, a new sensor that sees motion say: then the wait ends, also one a press began, and the lamp
+stays on until the timer is told false again and has waited its time. It is the same with a
+`delay`, `debounce` or `throttle` between the sensor and the timer, once the sensor has said true for
+long enough to be sent on.
+
+The same goes for one that changed while the engine was stopped, as a module's can when the module is
+updated: what it waited for and had sent is judged by the change as the engine starts again.
+
+Turning an automation off forgets what it waited for and had sent, and so does removing it or
+leaving it with something wrong, whether the engine runs then or not. Turned on again, it starts
+anew from what its devices said last: a `held` on a freezer that is too warm waits from the latest
+temperature, and warns again even if it had warned before.
 
 ## More examples
 

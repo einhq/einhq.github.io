@@ -83,7 +83,7 @@ about the nodes its owner may read:
 
 ```bash
 # in EiN's terminal, as an administrator
-echo '{"id":"e1","type":"media.file.discovered","subject":"/archive/albums/wrenfield-summer-1987/IMG_0042.jpg","time":1790000000000,"data":{"mimetype":"image/jpeg"}}' > /dev/events
+echo '{"id":"e1","type":"media.file.discovered","subject":"/archive/albums/Wrenfield_Summer_1987/IMG_0042.jpg","time":1790000000000,"data":{"mimetype":"image/jpeg"}}' > /dev/events
 ```
 
 `subject` is the node the fact is about, and `data` carries whatever a pipeline needs to decide
@@ -268,6 +268,11 @@ If the subject is deleted while its run is going, the run is cancelled: its rema
 skipped and their pool jobs dropped. A step that was running when it went, and failed for want of
 it, is skipped too, not failed or retried.
 
+If the subject is moved or renamed instead, or a folder above it is, its unfinished run is replaced by
+one that starts over at the new path. So the work waiting for an album's photos is still done when the
+album gets another name. The run is only cancelled when the pipeline does not take what lies in the
+new place: a file taken out of a pipeline's inbox is not worked on where it went.
+
 ### What a run's state means
 
 | Instance    | Meaning                                                                        |
@@ -276,7 +281,7 @@ it, is skipped too, not failed or retried.
 | `running`   | At least one of its steps is executing right now                               |
 | `completed` | Every step completed or was skipped                                            |
 | `failed`    | A step ran out of attempts, or failed on its input                             |
-| `cancelled` | Stopped by an administrator, or because its subject was deleted                |
+| `cancelled` | Stopped by an administrator, or because its subject was deleted or moved away  |
 
 | Step        | Meaning                                           |
 | ----------- | ------------------------------------------------- |
@@ -410,7 +415,7 @@ pipeline status media-faces/<id>           # one run: its subject, its steps and
 
 ```bash
 # in EiN's terminal, as an administrator
-pipeline start media-faces /archive/albums/wrenfield-summer-1987/IMG_0042.jpg
+pipeline start media-faces /archive/albums/Wrenfield_Summer_1987/IMG_0042.jpg
 pipeline rerun media-faces/<id>            # a fresh run from the current definition
 pipeline restart media-faces/<id>          # run only the failed steps again
 pipeline cancel media-faces/<id>
@@ -438,7 +443,7 @@ description: Mark each new photo in the Wrenfield albums as not reviewed
 trigger:
   on: media.metadata.extracted
   match:
-    nodePath: '/archive/albums/wrenfield-*/**'
+    nodePath: '/archive/albums/Wrenfield_*/**'
     mimetype: 'image/*'
   skipIfAttr: reviewed
 
@@ -483,7 +488,7 @@ from a change everything it set off. Reading the trail is for administrators:
 
 ```bash
 # in EiN's terminal, as an administrator: what changed under a photo, with details
-audit -v /archive/albums/wrenfield-summer-1987/IMG_0042.jpg
+audit -v /archive/albums/Wrenfield_Summer_1987/IMG_0042.jpg
 ```
 
 With `-v`, each record shows its id, the session or pipeline run it came from (`sid
@@ -504,7 +509,7 @@ takes longer: the trail has to be read through for them.
 
 ```bash
 # in EiN's terminal, as an administrator: every change under an album, however old
-audit --all /archive/albums/wrenfield-summer-1987
+audit --all /archive/albums/Wrenfield_Summer_1987
 ```
 
 ## What pipelines do not do

@@ -142,7 +142,7 @@ yet</strong>: &quot;Devices appear here when a driver finds them, or when someon
 <h2 id="a-devices-page">A device&#39;s page<a class="anchor" href="#a-devices-page" aria-label="Link to this section"></a></h2>
 <p>The header names the device, its manufacturer and model, whether it is online, what it is, and how
 long ago its last value came. Under it are three tabs, and any that modules add:</p>
-<figure class="shot"><a href="../../assets/shots/device@2x.webp"><img src="../../assets/shots/device.webp" srcset="../../assets/shots/device.webp 1x, ../../assets/shots/device@2x.webp 2x" alt="The device page of Erik's iPhone: the tracker badge and &quot;last value 499 d ago&quot; under the name, Access and Edit at the top right, and the tabs Overview, History, Info and Trips; on Overview a Position tile with a small map of the track up to its pin, the coordinates 59.28599° N, 18.69303° E, &quot;10 Aug 2025, 14:10, 499 d ago&quot; and Over time" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>A tracker&#39;s Overview is its last position, with the way it came that day.</figcaption></figure>
+<figure class="shot"><a href="../../assets/shots/device@2x.webp"><img src="../../assets/shots/device.webp" srcset="../../assets/shots/device.webp 1x, ../../assets/shots/device@2x.webp 2x" alt="The device page of Erik's iPhone: the tracker badge and &quot;last value 500 d ago&quot; under the name, Edit at the top right, and the tabs Overview, History, Info and Trips; on Overview a Position tile with a small map of the track up to its pin, the coordinates 59.28599° N, 18.69303° E, &quot;10 Aug 2025, 14:10, 500 d ago&quot; and Over time" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>A tracker&#39;s Overview is its last position, with the way it came that day.</figcaption></figure>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -172,9 +172,10 @@ long ago its last value came. Under it are three tabs, and any that modules add:
 </tr>
 </tbody></table>
 </div>
-<p>The header&#39;s corner has <strong>Access</strong>, which decides who sees the device (<a href="access.html">Access</a>).
-Members of the <code>devices</code> group also have <strong>Edit</strong> beside it, and <strong>Forget</strong> under ⋮ (see
-<a href="#rename-or-forget-a-device">Rename or forget a device</a>); on a phone they are all under ⋮.</p>
+<p>For members of the <code>devices</code> group the header&#39;s corner has <strong>Edit</strong>, whose <strong>Access</strong> tab decides who
+sees the device (<a href="access.html">Access</a>), and <strong>Forget</strong> under ⋮ (see
+<a href="#rename-or-forget-a-device">Rename or forget a device</a>); on a phone both are under ⋮. Anyone else the
+device is shared with has <strong>Access</strong> there instead.</p>
 <p>The address is <code>/devices/</code> and the device&#39;s name, such as <code>/devices/hall-plug</code>, and the tab is in
 <code>?tab=</code> (<a href="../reference/routes.html#eins-own-pages">Addresses in the Web UI</a>). A device opened from the
 <strong>Nodes</strong> page opens here, and so does any of its endpoints.</p>
@@ -407,7 +408,8 @@ post them to a <code>webhook</code> device for that.</p>
 <h2 id="rename-or-forget-a-device">Rename or forget a device<a class="anchor" href="#rename-or-forget-a-device" aria-label="Link to this section"></a></h2>
 <p>Members of the <code>devices</code> group rename a device on its page with <strong>Edit</strong>: <strong>Name</strong>, what its pages
 and cards call it, and under <strong>Endpoints</strong> a name for each endpoint it announces, each field headed
-by the endpoint&#39;s name in <code>/dev</code>. <strong>Save</strong> writes what changed. <strong>Forget</strong>, under ⋮, removes the
+by the endpoint&#39;s name in <code>/dev</code>. The <strong>Access</strong> tab says who sees
+the device. <strong>Save</strong> writes what changed. <strong>Forget</strong>, under ⋮, removes the
 device and everything it kept after asking &quot;Forget &lt;device&gt; and all it has kept? A driver that
 finds it again makes it again.&quot; A sensor that is still on comes back when it next announces itself,
 without its old history.</p>

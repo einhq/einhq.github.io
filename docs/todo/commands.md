@@ -18,12 +18,12 @@ Home's events from the todo lists: open items due around a day that are yours, g
 events-todo [--today=<string>] [--days-ahead=<number>] [--days-past=<number>] [--limit=<number>]
 ```
 
-| Option                  | What it does                                       |
-| ----------------------- | -------------------------------------------------- |
-| `--today=<string>`      | the day to look around, YYYY-MM-DD (default today) |
-| `--days-ahead=<number>` | how many days ahead (default 30)                   |
-| `--days-past=<number>`  | how many days back (default 7)                     |
-| `--limit=<number>`      | at most this many (default 16)                     |
+| Option                  | What it does                                                          |
+| ----------------------- | --------------------------------------------------------------------- |
+| `--today=<string>`      | the day to look around, YYYY-MM-DD (default today in EiN's time zone) |
+| `--days-ahead=<number>` | how many days ahead (default 30)                                      |
+| `--days-past=<number>`  | how many days back (default 7)                                        |
+| `--limit=<number>`      | at most this many (default 16)                                        |
 
 ```bash
 events-todo --today 2026-11-04

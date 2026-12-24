@@ -53,7 +53,7 @@ yet**: "Devices appear here when a driver finds them, or when someone makes one 
 The header names the device, its manufacturer and model, whether it is online, what it is, and how
 long ago its last value came. Under it are three tabs, and any that modules add:
 
-![The device page of Erik's iPhone: the tracker badge and "last value 499 d ago" under the name, Access and Edit at the top right, and the tabs Overview, History, Info and Trips; on Overview a Position tile with a small map of the track up to its pin, the coordinates 59.28599° N, 18.69303° E, "10 Aug 2025, 14:10, 499 d ago" and Over time](../../assets/shots/device.webp "A tracker's Overview is its last position, with the way it came that day.")
+![The device page of Erik's iPhone: the tracker badge and "last value 500 d ago" under the name, Edit at the top right, and the tabs Overview, History, Info and Trips; on Overview a Position tile with a small map of the track up to its pin, the coordinates 59.28599° N, 18.69303° E, "10 Aug 2025, 14:10, 500 d ago" and Over time](../../assets/shots/device.webp "A tracker's Overview is its last position, with the way it came that day.")
 
 | Tab          | What it shows                                                                                            |
 | ------------ | -------------------------------------------------------------------------------------------------------- |
@@ -63,9 +63,10 @@ long ago its last value came. Under it are three tabs, and any that modules add:
 | **Trips**    | With the [Archive](../archive/index.md), on a device that has a track: [its trips](../archive/tracks.md) |
 | **Live**     | With the [Devices](../devices/index.md) module, on a camera watched live: its picture as it comes        |
 
-The header's corner has **Access**, which decides who sees the device ([Access](access.md)).
-Members of the `devices` group also have **Edit** beside it, and **Forget** under ⋮ (see
-[Rename or forget a device](#rename-or-forget-a-device)); on a phone they are all under ⋮.
+For members of the `devices` group the header's corner has **Edit**, whose **Access** tab decides who
+sees the device ([Access](access.md)), and **Forget** under ⋮ (see
+[Rename or forget a device](#rename-or-forget-a-device)); on a phone both are under ⋮. Anyone else the
+device is shared with has **Access** there instead.
 
 The address is `/devices/` and the device's name, such as `/devices/hall-plug`, and the tab is in
 `?tab=` ([Addresses in the Web UI](../reference/routes.md#eins-own-pages)). A device opened from the
@@ -361,7 +362,8 @@ post them to a `webhook` device for that.
 
 Members of the `devices` group rename a device on its page with **Edit**: **Name**, what its pages
 and cards call it, and under **Endpoints** a name for each endpoint it announces, each field headed
-by the endpoint's name in `/dev`. **Save** writes what changed. **Forget**, under ⋮, removes the
+by the endpoint's name in `/dev`. The **Access** tab says who sees
+the device. **Save** writes what changed. **Forget**, under ⋮, removes the
 device and everything it kept after asking "Forget &lt;device&gt; and all it has kept? A driver that
 finds it again makes it again." A sensor that is still on comes back when it next announces itself,
 without its old history.

@@ -142,7 +142,7 @@ installed; what the page says about nodes is core&#39;s and holds for every type
 </div>
 <p>Some types also hold <strong>content</strong>: a file its bytes, a log its lines, a queue its messages, a
 position its shape on the map. And any node can hold <strong>children</strong>, a file included.</p>
-<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 552" role="img" aria-label="One node taken apart: the album christmas-2019 holds it under the name 20191225_155434.jpg, which gives its path; the node has the id 01JA7Q3M5X8R2C4V6B9N0P1T2W, the type file and the tier disk, properties (owner helen, group users, mode rwxr-x---, no access list, who created, changed and modified it and when, and 1 link) and attributes (name, mimetype image/jpeg, size, sha256, takenAt and labels), and beneath it its content, the bytes on disk in files/2W/, and its children thumbnails/, metadata/, regions/ and position">
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 552" role="img" aria-label="One node taken apart: the album Christmas_2019 holds it under the name 20191225_155434.jpg, which gives its path; the node has the id 01JA7Q3M5X8R2C4V6B9N0P1T2W, the type file and the tier disk, properties (owner helen, group users, mode rwxr-x---, no access list, who created, changed and modified it and when, and 1 link) and attributes (name, mimetype image/jpeg, size, sha256, takenAt and labels), and beneath it its content, the bytes on disk in files/2W/, and its children thumbnails/, metadata/, regions/ and position">
   <title>One node, taken apart</title>
   <defs>
     <marker id="concepts-nodes-md-1-node-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -153,14 +153,14 @@ position its shape on the map. And any node can hold <strong>children</strong>, 
 
   
   <rect x="24" y="24" width="240" height="56" rx="10" fill="#339af0" fill-opacity="0.12" stroke="#339af0" stroke-width="1.25" />
-  <text x="44" y="57" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600" fill="#eceff4">christmas-2019</text>
+  <text x="44" y="57" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600" fill="#eceff4">Christmas_2019</text>
   <text x="244" y="57" text-anchor="end" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#7d8697">album</text>
   <line x1="96" y1="80" x2="96" y2="142" stroke="#a2abbb" stroke-width="1.5" marker-end="url(#concepts-nodes-md-1-node-arrow)" />
   <text x="112" y="108" font-family="Fragment Mono, ui-monospace, monospace" font-size="14" fill="#eceff4">20191225_155434.jpg</text>
   <text x="112" y="129" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#a2abbb">its name, kept by the folder</text>
   <text x="362" y="57" text-anchor="end" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#7d8697">its path</text>
   <text x="776" y="57" text-anchor="end" font-family="Fragment Mono, ui-monospace, monospace" font-size="13"
-    fill="#a2abbb">/archive/albums/christmas-2019/20191225_155434.jpg</text>
+    fill="#a2abbb">/archive/albums/Christmas_2019/20191225_155434.jpg</text>
 
   
   <rect x="24" y="144" width="752" height="280" rx="12" fill="#748ffc" fill-opacity="0.08" stroke="#748ffc" stroke-opacity="0.7" stroke-width="1.25" />
@@ -234,7 +234,7 @@ position its shape on the map. And any node can hold <strong>children</strong>, 
 </svg><figcaption>A node keeps its id, type, properties and attributes; its name belongs to the folder that holds it.</figcaption></figure>
 <p>Take a photo from the Wrenfield family&#39;s album:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
-info /archive/albums/christmas-2019/20191225_155434.jpg</code></pre></div>
+info /archive/albums/Christmas_2019/20191225_155434.jpg</code></pre></div>
 <div class="code"><pre tabindex="0"><code>id: 01JA7Q3M5X8R2C4V6B9N0P1T2W
 type: file</code></pre></div>
 <p>The path names the photo; the id names the node behind it. <code>resolve-id</code> goes the other way, from an
@@ -418,7 +418,7 @@ type has its own:</p>
 </tr>
 </tbody></table>
 </div>
-<p>So <code>/archive/albums/christmas-2019</code> is the album&#39;s path, and <em>Christmas at the cottage</em>, the
+<p>So <code>/archive/albums/Christmas_2019</code> is the album&#39;s path, and <em>Christmas at the cottage</em>, the
 title on its page, is its <code>name</code> attribute.</p>
 <h3 id="change-an-attribute">Change an attribute<a class="anchor" href="#change-an-attribute" aria-label="Link to this section"></a></h3>
 <p>Change what a node means through the command or page made for it, when there is one: with the
@@ -516,7 +516,7 @@ or reads it into the device&#39;s endpoints (<a href="devices.html">Devices, end
 </tbody></table>
 </div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
-<span class="hljs-built_in">ls</span> /archive/albums/christmas-2019/20191225_155434.jpg</code></pre></div>
+<span class="hljs-built_in">ls</span> /archive/albums/Christmas_2019/20191225_155434.jpg</code></pre></div>
 <p>Deleting a node deletes its children with it: <code>rm</code> refuses a node that has children unless you
 add <code>-r</code>. Names are unique within a folder, so a folder cannot
 hold two children of the same name. How the tree is laid out, folder by folder, is in

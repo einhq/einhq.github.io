@@ -205,7 +205,7 @@ check the modes with <code>ls -la ~/.ssh</code>: the folder should show <code>rw
 command&#39;s exit status. That is what a script on your own computer wants:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># on your own computer</span>
 ssh -p 2222 helen@ein.local <span class="hljs-string">&#x27;ls /archive/albums&#x27;</span>
-ssh -p 2222 helen@ein.local <span class="hljs-string">&#x27;JSON_OUTPUT=1 ls -l /archive/albums/cornwall-1968&#x27;</span> | jq .</code></pre></div>
+ssh -p 2222 helen@ein.local <span class="hljs-string">&#x27;JSON_OUTPUT=1 ls -l /archive/albums/Cornwall_1968&#x27;</span> | jq .</code></pre></div>
 <p>The examples on this page use the <a href="../archive/index.html">Archive</a>&#39;s albums, which are there once it is
 installed; any folder you may read works the same way.</p>
 <ul>
@@ -235,14 +235,14 @@ with your password or key.</p>
 sftp -P 2222 helen@ein.local</code></pre></div>
 <p>Note the capital <code>-P</code> for the port in <code>sftp</code> and <code>scp</code>, where <code>ssh</code> takes a lowercase <code>-p</code>. You start
 in your home folder. Then move around and copy as on any server:</p>
-<div class="code"><pre tabindex="0"><code>sftp&gt; cd /archive/albums/cornwall-1968
+<div class="code"><pre tabindex="0"><code>sftp&gt; cd /archive/albums/Cornwall_1968
 sftp&gt; get beach.jpg
 sftp&gt; put harbour.jpg
 sftp&gt; bye</code></pre></div>
 <p><code>scp</code> works the same way, one command at a time:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># on your own computer</span>
 scp -P 2222 harbour.jpg helen@ein.local:/home/helen/
-scp -P 2222 -r helen@ein.local:/archive/albums/cornwall-1968 .</code></pre></div>
+scp -P 2222 -r helen@ein.local:/archive/albums/Cornwall_1968 .</code></pre></div>
 <p><code>scp</code> from OpenSSH 9.0 and later copies over SFTP, which EiN serves. An older <code>scp</code> uses a different
 protocol that EiN does not speak; with OpenSSH 8.7 or 8.8 add <code>-s</code>, and with anything older use <code>sftp</code>.</p>
 <p>Over a slow line, <code>-C</code> compresses the connection, with <code>ssh</code>, <code>sftp</code> and <code>scp</code> alike. It helps with

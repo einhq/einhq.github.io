@@ -650,7 +650,7 @@ flags after them: placed before the people, a flag's value is taken for a person
 | [`person-family-tree`](commands.md#person-family-tree) | Prints ancestors and descendants as text.                                                                    |
 | [`person-how-related`](commands.md#person-how-related) | Names how two people are related.                                                                            |
 | [`person-timeline`](commands.md#person-timeline)       | Prints a person's timeline.                                                                                  |
-| [`person-rename`](commands.md#person-rename)           | Gives a person another address, with every link to them; see [People](people.md#a-persons-address).          |
+| [`person-rename`](commands.md#person-rename)           | Gives a person another address, with every link to them; see [Addresses](index.md#addresses).                |
 | [`person-check`](commands.md#person-check)             | Looks for broken ties, impossible dates and loops in the tree: `person-check /archive/people`.               |
 | [`gedcom-read`](commands.md#gedcom-read)               | Says who each person in a GEDCOM file would be, and who else could be them.                                  |
 | [`gedcom-import`](commands.md#gedcom-import)           | Brings in a GEDCOM file: people, relations, events and their sources, and homes. `--dry-run` writes nothing. |

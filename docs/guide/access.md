@@ -39,11 +39,14 @@ You do not need to know how this is stored. The **Access** dialog says it in wor
   is under **System** in an administrator's sidebar; anyone signed in can open it at
   `/system/nodes`.
 
-With the Archive installed, its pages offer **Access** as well:
+**A thing with a page of its own** has the same choices on the **Access** tab of its **Edit** dialog, beside
+**Details**: an album, a person, a location, a camera, a recipe, a device or a dashboard. Choose **Edit** in
+the page's header, then **Access** at the top of the dialog; on a phone **Edit** is under **⋮**. **Save**
+saves both tabs. Sharing a person shares their page, not the photos they are in. The dialog that
+makes such a thing has the tab too, so you can choose who sees it before it is there.
 
-- **An album**: **Access** in the album's header. On a phone the header's buttons are under **⋮**.
-- **A person, a location or a camera**: **Access** in its header. Sharing a person shares their page,
-  not the photos they are in.
+With the Archive installed, its pictures offer **Access** as well:
+
 - **One photo, video or recording**: open it in the viewer and choose **Access** on its toolbar
   (see [Viewing photos, videos and recordings](../archive/viewer.md#change-a-file-from-the-toolbar)).
 - **Several photos of an album**: select them and choose **Access** in the selection bar; see
@@ -62,7 +65,7 @@ and **With their own access** (when some photos have access of their own).
 
 ## Share an album with people
 
-1. Open the album and choose **Access**.
+1. Open the album, choose **Edit**, and then the **Access** tab.
 2. Under **People with access**, click **Add people or groups** and type a name. The list offers
    **Everyone with an account** first, then groups, such as **Family (group)**, then people, such as
    **Jon Wrenfield (jon)**. Choose one. The new row starts at **Can view**.
@@ -71,8 +74,7 @@ and **With their own access** (when some photos have access of their own).
 4. To take someone away, open the same menu and choose **Remove access**.
 5. Choose **Save**.
 
-Nothing changes until you choose **Save**. Until then the button at the left says **Cancel**, and
-closing the dialog drops your changes. Once nothing is left to save it says **Close**.
+Nothing changes until you choose **Save**, and closing the dialog drops your changes.
 
 ### Who can see it, and the two presets
 
@@ -202,7 +204,7 @@ for what a module offers them for: albums, which come with the Archive, and dash
 **display links** show them on a screen that never signs in; see
 [Show a dashboard on a screen](../dashboard/screens.md).
 
-1. Open the album and choose **Access**.
+1. Open the album, choose **Edit**, and then the **Access** tab.
 2. Under **Share with a link**, next to "Send a link to someone without an account", choose
    **Create link**. The link is made at once; it does not wait for **Save**.
 3. Click the address, your EiN's address followed by `/s/` and a code, or the copy button at its
@@ -294,7 +296,7 @@ With the Archive installed:
 
 - **Photos in an album:** select them and choose **Hide** in the selection bar's **Actions**, beside
   **Make private**. When every selected photo is hidden it says **Unhide**.
-- **A photo, an album or a folder:** open **Access** and turn on **Hidden** under **Who can see it**
+- **A photo, an album or a folder:** open its **Access** (an album's is a tab under **Edit**) and turn on **Hidden** under **Who can see it**
   ("Seen only while hidden things are shown, by whoever may see it, with everything in it."), then
   **Save**. An album or folder is hidden with everything in it, and so is what you add to it later,
   for as long as it lies there.
@@ -345,13 +347,15 @@ or turn **Hidden** off in its Access dialog and **Save**.
 - **Photos in an album:** select them and choose **Make private** (the lock) in the selection bar's
   **Actions**.
 - **One photo:** open it and choose **Make private** on the viewer's toolbar.
-- **A whole album:** choose **Make private…** in the album's menu, beside **Access**.
+- **A whole album:** choose **Edit**, then on the **Access** tab **Private**, and **Save**. Its pictures
+  become yours alone with it, but for those with their own access. A share link the album has still
+  opens it: delete the link on the same tab.
 
-The dialog, headed **Make 3 photos private**, says: "Only you see them. No link opens them, and
-changes to how its album is shared do not reach them." An album made private is changed alone:
-nobody else gets to what it holds, which keeps its own access for when the album is shared again.
-It stays in your sight; hide it as well to keep it out of your own sign-in. **Make not private**, in
-the same places, shares a photo like its album again, and an album the way new albums start out
+For photos a dialog, headed **Make 3 photos private**, says: "Only you see them. No link opens them, and
+changes to how its album is shared do not reach them."
+What is private stays in your sight; hide it as well to keep it out of your own sign-in. **Make not
+private**, in the same places, shares a photo like its album again. An album is shared again on its
+**Access** tab: **Default** shares it the way new albums start out
 (see [How new albums start out](../archive/albums.md#how-new-albums-start-out)).
 
 ### From the terminal
@@ -415,6 +419,10 @@ Your own groups are offered, but not the administrators', a group that opens a
 feature rather than naming people (`ssh`, `sudo`, one a module is kept to) or your account's own
 group. The choice is kept in this browser for your account until you choose **Me: all I may see**
 again.
+
+The administrator's account, or one in the **admin** group, gives a screen nothing as itself, since
+it sees everything: **Show as** has no **Me** for it, and asks for a group the first time. The
+administrator's account may choose any group, without being in it.
 
 In the terminal, `show-as` runs a command as one of your groups sees things:
 
@@ -496,7 +504,7 @@ If something behaves as though it holds more than you see, ask its owner or the 
 
 ## When something goes differently
 
-**There is no Access button.** You may not change the album, person or file. Ask its owner to give
+**There is no Edit or Access button.** You may not change the album, person or file. Ask its owner to give
 you **Can edit**, or to share it for you.
 
 **Someone you did not give Can edit changes the album.** They are an admin of a group the album is

@@ -222,7 +222,7 @@ In its top right corner every card has:
   [Add to existing](#add-to-existing)). Before the group is compared with the library it says
   **Add to existing** alone.
 - **Create album** (<kbd>N</kbd>), which opens the **Create album** dialog with the suggested name
-  filled in: a new album from the group. On a phone it is the button under the group's pictures.
+  and the pictures' days filled in: a new album from the group. On a phone it is the button under the group's pictures.
 - a ⋮ menu with **Open as album page**, **Not a group**, **Set the time** (<kbd>T</kbd>), **Camera…**
   (see [Say which camera took a picture](cameras.md#say-which-camera-took-a-picture)) and
   **Discard** (<kbd>X</kbd>).
@@ -316,8 +316,10 @@ Nothing is ever filed by a match on its own: you decide every time.
 3. Press <kbd>Enter</kbd> or click the button.
    - For an existing album, the photos are filed at once.
    - For a new album, the **Create album** dialog opens with the suggested name under **Name**,
-     without the dates the group's name ends with.
-     Change it if you like, and choose **Create album**.
+     without the dates the group's name ends with, and the days of its first and last picture under
+     **Starts** and **Ends**. Change what you like: it has every field of
+     [**Edit album**](albums.md#change-an-albums-name-description-and-dates), and an **Access** tab for who sees the album, which
+     starts as your new albums do. Then choose **Create album**.
 4. The group leaves the stream and the next one opens in its place. A green message says, for
    example, "86 photos filed in “Christmas at the cottage”", with **Undo**.
 
@@ -325,7 +327,7 @@ Instead of the proposal you can choose another way, with a button of the card or
 
 | Choice              | Key                                    | What it does                                                                                                                                                                              |
 | ------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Create album**    | <kbd>N</kbd>                           | The **Create album** dialog, with the suggested name filled in: a new album from the group, shared as your new albums are.                                                                |
+| **Create album**    | <kbd>N</kbd>                           | The **Create album** dialog, with the suggested name and days filled in: a new album from the group, shared as your new albums are unless you choose otherwise under **Access**.          |
 | **Add to existing** | <kbd>A</kbd>                           | The albums EiN found for the group, with some of their pictures, and a search for any other album you may add to; **Move here** files into one (see [Add to existing](#add-to-existing)). |
 | A suggestion        | <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> | Files the group at once into the first, second or third album of its **Add to existing**.                                                                                                 |
 
@@ -421,7 +423,7 @@ Its ✕ clears the selection. The keys decide on them too:
 
 - <kbd>Enter</kbd> accepts each group's proposal, after the **Accept the proposals?** dialog has
   asked which to take (**Every proposal**, **Likely and sure** or **Only sure**);
-- <kbd>N</kbd> makes one album of everything selected;
+- <kbd>N</kbd> makes one album of everything selected, in the same **Create album** dialog;
 - <kbd>A</kbd> files it into an album you find by name, in the **Add to an album** dialog;
 - <kbd>X</kbd> discards it after asking.
 

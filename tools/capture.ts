@@ -127,7 +127,7 @@ const SHOTS: Shot[] = [
   {
     id: 'lightbox',
     run: async (page) => {
-      await viewer(page, 'wellington-christmas-2025', 'IMG_0660.HEIC');
+      await viewer(page, 'Wellington_Christmas_2025', 'IMG_0660.HEIC');
       // Every face named on the picture, and the pointer out of the way.
       await page.mouse.move(2, 450);
       await page.keyboard.press('f');
@@ -135,12 +135,12 @@ const SHOTS: Shot[] = [
     },
   },
   { id: 'albums', run: (page) => open(page, '/albums') },
-  { id: 'album', run: (page) => open(page, album('sailing-2025'), 5000) },
+  { id: 'album', run: (page) => open(page, album('Sailing_2025'), 5000) },
   { id: 'faces', run: (page) => open(page, '/people/Helen_Okafor?tab=faces', 5000) },
   { id: 'family', run: (page) => open(page, '/people/Peggy_Wrenfield?tab=family', 5000) },
   { id: 'person', run: (page) => open(page, '/people/Peggy_Wrenfield', 5000) },
-  { id: 'place', run: (page) => open(page, '/locations/The_cottage_at_Malpas', 5000) },
-  { id: 'place-map', run: (page) => open(page, '/locations/The_cottage_at_Malpas?tab=map', 6000) },
+  { id: 'place', run: (page) => open(page, '/locations/The_Cottage_At_Malpas', 5000) },
+  { id: 'place-map', run: (page) => open(page, '/locations/The_Cottage_At_Malpas?tab=map', 6000) },
   { id: 'map', run: (page) => open(page, '/map?c=59.2898%2C18.7502&z=11', 6000) },
   { id: 'year', run: (page) => open(page, '/year?year=2025', 5000) },
   { id: 'cameras', run: (page) => open(page, '/cameras', 5000) },
@@ -152,17 +152,17 @@ const SHOTS: Shot[] = [
     id: 'recording',
     clip: { x: 0, y: 0, width: 1440, height: 640 },
     run: async (page) => {
-      await viewer(page, 'christmas-2019', 'Voice 001.m4a');
+      await viewer(page, 'Christmas_2019', 'Voice 001.m4a');
       // Each transcript line is a button that seeks to it; the line under the playhead is marked.
-      await page.getByRole('dialog').getByRole('button', { name: /^0:41/ }).click();
+      await page.getByRole('dialog').getByRole('button', { name: /all we could afford/ }).click();
       await settle(page, 1500);
     },
   },
-  { id: 'scan', run: (page) => viewer(page, 'wedding-1956', 'img20120303_120600551.jpg') },
+  { id: 'scan', run: (page) => viewer(page, 'Wedding_1956', 'img20120303_120600551.jpg') },
   {
     id: 'postcard',
     run: async (page) => {
-      await viewer(page, 'cornwall-1968', 'img20120303_133900582.jpg');
+      await viewer(page, 'Cornwall_1968', 'img20120303_133900582.jpg');
       await page.keyboard.press('t');
       await settle(page, 2500);
     },
@@ -177,7 +177,7 @@ const SHOTS: Shot[] = [
     id: 'chat',
     clip: { x: 580, y: 0, width: 860, height: 900 },
     run: async (page) => {
-      await viewer(page, 'wellington-christmas-2025', 'IMG_0660.HEIC');
+      await viewer(page, 'Wellington_Christmas_2025', 'IMG_0660.HEIC');
       // The viewer has a chat button of its own, over the page's: the top bar's drawer entry.
       await page.getByRole('dialog').getByRole('button', { name: 'Chat', exact: true }).click();
       await settle(page, 1500);
@@ -188,7 +188,7 @@ const SHOTS: Shot[] = [
     id: 'terminal',
     clip: { x: 0, y: 0, width: 840, height: 780 },
     run: async (page) => {
-      await open(page, album('christmas-2019'));
+      await open(page, album('Christmas_2019'));
       await page.keyboard.press('Alt+t');
       await settle(page, 2500);
       // Maximized, so every line stays on screen.
@@ -198,7 +198,7 @@ const SHOTS: Shot[] = [
       // -maxdepth 1: the people found but not yet named are person nodes too, one folder down.
       await terminalLine(page, 'find /archive/people -maxdepth 1 -type person | wc -l');
       await terminalLine(page, 'person-info /archive/people/Peggy_Wrenfield');
-      await terminalLine(page, 'cd /archive/albums/christmas-2019 && cat 20191225_155434.jpg', 5000);
+      await terminalLine(page, 'cd /archive/albums/Christmas_2019 && cat 20191225_155434.jpg', 5000);
     },
   },
   // The gallery: one view of each page, the core's and the modules', as it opens.
@@ -260,7 +260,7 @@ const SHOTS: Shot[] = [
   { id: 'people', run: (page) => open(page, '/people', 5000) },
   { id: 'people-unknown', run: (page) => open(page, '/people/unknown', 5000) },
   { id: 'locations', run: (page) => open(page, '/locations', 5000) },
-  { id: 'camera', run: (page) => open(page, '/cameras/ruby-iphone', 5000) },
+  { id: 'camera', run: (page) => open(page, '/cameras/Ruby_Iphone', 5000) },
   // Erik's iPhone is a tracker as well as a camera: its device has a track, so the Trips tab.
   { id: 'devices', run: (page) => open(page, '/devices', 5000) },
   { id: 'device', run: (page) => open(page, '/devices/erik-iphone', 5000) },
@@ -297,15 +297,17 @@ const SHOTS: Shot[] = [
     id: 'share',
     clip: { x: 350, y: 100, width: 740, height: 700 },
     run: async (page) => {
-      await open(page, album('sailing-2025'));
-      await page.getByRole('button', { name: 'Access', exact: true }).first().click();
+      await open(page, album('Sailing_2025'));
+      // The chip under the title says who sees the album, and its popover links to the dialog.
+      await page.getByText('All logged-in users', { exact: true }).first().click();
+      await page.getByText('Open access settings', { exact: true }).click();
       await settle(page, 1500);
     },
   },
   {
     id: 'selection',
     run: async (page) => {
-      await open(page, album('sailing-2025'), 5000);
+      await open(page, album('Sailing_2025'), 5000);
       await page.getByRole('button', { name: /^Select everything from/ }).first().click();
       await settle(page, 1500);
       // The bar folds its buttons into one menu when they do not all fit: opened, so they show.
@@ -316,8 +318,8 @@ const SHOTS: Shot[] = [
   },
   // Staging's Inbox, where Upload puts what it brings.
   { id: 'staging', run: (page) => open(page, '/staging', 5000) },
-  { id: 'album-info', run: (page) => open(page, `${album('sailing-2025')}?tab=info`, 5000) },
-  { id: 'album-map', run: (page) => open(page, `${album('sailing-2025')}?tab=map`, 6000) },
+  { id: 'album-info', run: (page) => open(page, `${album('Sailing_2025')}?tab=info`, 5000) },
+  { id: 'album-map', run: (page) => open(page, `${album('Sailing_2025')}?tab=map`, 6000) },
   {
     id: 'create-menu',
     clip: { x: 840, y: 0, width: 600, height: 400 },
@@ -376,7 +378,7 @@ const SHOTS: Shot[] = [
     id: 'phone-lightbox',
     phone: true,
     run: async (page) => {
-      await viewer(page, 'wellington-christmas-2025', 'IMG_0661.HEIC');
+      await viewer(page, 'Wellington_Christmas_2025', 'IMG_0661.HEIC');
       // Swipe up for the details sheet.
       await swipe(page, 195, 600, 0, -380);
       await settle(page, 2000);

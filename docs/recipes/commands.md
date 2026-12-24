@@ -2,9 +2,9 @@
 
 # Recipes commands
 
-The commands the recipes module adds. They are there once the module is installed. 7 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
+The commands the recipes module adds. They are there once the module is installed. 8 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
 
-[recipe-categories](#recipe-categories) · [recipe-cover](#recipe-cover) · [recipe-create](#recipe-create) · [recipe-list](#recipe-list) · [recipe-set](#recipe-set) · [recipe-show](#recipe-show) · [search-recipe](#search-recipe)
+[recipe-categories](#recipe-categories) · [recipe-cover](#recipe-cover) · [recipe-create](#recipe-create) · [recipe-list](#recipe-list) · [recipe-rename](#recipe-rename) · [recipe-set](#recipe-set) · [recipe-show](#recipe-show) · [search-recipe](#search-recipe)
 
 ## R
 
@@ -40,8 +40,8 @@ recipe-cover <recipe> <picture>
 | `<picture>` | one of its pictures, by its path or its name.            |
 
 ```bash
-recipe-cover apple-cake
-recipe-cover apple-cake baked.jpg
+recipe-cover Apple_Cake
+recipe-cover Apple_Cake baked.jpg
 ```
 
 With `JSON_OUTPUT=1`: The recipe.
@@ -109,9 +109,36 @@ recipe-list cake --sort newest
 
 With `JSON_OUTPUT=1`: recipes (path, title, description, serves, totalMinutes, difficulty, rating, categories, lang, site), and next when there are more.
 
+### `recipe-rename`
+
+Give recipes the address their title gives now, or another, moving every link to them along. recipe-set does it by itself when the title changes.
+
+<small>changes things</small>
+
+```text
+recipe-rename [--slug=<string>] [--all] [--dry-run] [<recipe...>]
+```
+
+| Argument        | What it is                                                     |
+| --------------- | -------------------------------------------------------------- |
+| `[<recipe...>]` | the recipes, each by its path or its name in /archive/recipes. |
+
+| Option            | What it does                                                                        |
+| ----------------- | ----------------------------------------------------------------------------------- |
+| `--slug=<string>` | the new address, written as Capital_Underscore (default: from the title it has now) |
+| `--all`           | every recipe whose address is not Capital_Underscore, instead of the recipes named. |
+| `--dry-run`       | report what would change without changing anything.                                 |
+
+```bash
+recipe-rename Apple_Cake --slug Sunday_Apple_Cake
+recipe-rename --all --dry-run
+```
+
+With `JSON_OUTPUT=1`: Each recipe renamed: its title, its old and its new path; and those that could not be, with why.
+
 ### `recipe-set`
 
-Change what a recipe says; a field given empty is taken away.
+Change what a recipe says; a field given empty is taken away, and a new title gives it a new address.
 
 <small>changes things</small>
 
@@ -139,11 +166,11 @@ recipe-set [--title=<string>] [--description=<string>] [--serves=<number>] [--mi
 | `--steps=<string>`       | the steps, one per line; a line starting with # names a section.       |
 
 ```bash
-recipe-set apple-cake --serves 6 --rating 5
-recipe-set apple-cake --description ''
+recipe-set Apple_Cake --serves 6 --rating 5
+recipe-set Apple_Cake --description ''
 ```
 
-With `JSON_OUTPUT=1`: The recipe as it is now.
+With `JSON_OUTPUT=1`: The recipe as it is now, with its path.
 
 ### `recipe-show`
 
@@ -160,7 +187,7 @@ recipe-show <recipe>
 | `<recipe>` | the recipe, by its path or its name in /archive/recipes. |
 
 ```bash
-recipe-show apple-cake
+recipe-show Apple_Cake
 ```
 
 With `JSON_OUTPUT=1`: The recipe: path, title, description, serves, totalMinutes, difficulty, rating, categories, lang, site, source, allergyInfo, ingredients, steps and pictures.

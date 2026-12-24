@@ -42,8 +42,8 @@ staging area as an exact copy of one its owner already has
 
 | You want to                                              | Run                                                               |
 | -------------------------------------------------------- | ----------------------------------------------------------------- |
-| Read a file again, also one held or marked `undecodable` | `exif-extract -f /archive/albums/christmas-2019/IMG_0042.jpg`     |
-| See everything its metadata says                         | `attrs /archive/albums/christmas-2019/IMG_0042.jpg/metadata/exif` |
+| Read a file again, also one held or marked `undecodable` | `exif-extract -f /archive/albums/Christmas_2019/IMG_0042.jpg`     |
+| See everything its metadata says                         | `attrs /archive/albums/Christmas_2019/IMG_0042.jpg/metadata/exif` |
 
 ## Its pipelines
 
@@ -104,7 +104,7 @@ rendition work waits, the scan announces nothing, so it never repeats what is al
 | -------------------------------------------------------------------------- | --------------------------------------------------- |
 | See which files lack renditions the table names, without changing anything | `renditions-scan -n -v`                             |
 | Announce them now, rather than at the next hour                            | `renditions-scan`                                   |
-| Make the renditions again under a folder, without the pipelines            | `regenerate --force /archive/albums/christmas-2019` |
+| Make the renditions again under a folder, without the pipelines            | `regenerate --force /archive/albums/Christmas_2019` |
 | Remove the renditions no role names any more                               | `regenerate --prune /archive`                       |
 | See how many old copies of tapes show combs                                | `renditions-deinterlace`                            |
 | Make those again, deinterlaced                                             | `renditions-deinterlace --apply`                    |
@@ -136,7 +136,7 @@ scan announces nothing.
 | ------------------------------------------------------------- | -------------------------------------------------------------- |
 | See which files lack picture vectors from the model in use    | `pictures-scan -n -v`                                          |
 | Announce them now, rather than at the next hour               | `pictures-scan`                                                |
-| Make a file's picture vectors again, whatever model made them | `embed-picture -f /archive/albums/christmas-2019/IMG_0042.jpg` |
+| Make a file's picture vectors again, whatever model made them | `embed-picture -f /archive/albums/Christmas_2019/IMG_0042.jpg` |
 
 ## Fingerprints
 
@@ -158,7 +158,7 @@ While fingerprint work waits, the scan announces nothing.
 | --------------------------------------------------- | -------------------------------------------------------------------- |
 | See which files were never fingerprinted to the end | `fingerprints-scan -n -v`                                            |
 | Announce them now, rather than at the next hour     | `fingerprints-scan`                                                  |
-| Fingerprint a file again                            | `compute-fingerprint -f /archive/albums/christmas-2019/IMG_0042.jpg` |
+| Fingerprint a file again                            | `compute-fingerprint -f /archive/albums/Christmas_2019/IMG_0042.jpg` |
 
 ## Text and transcripts
 
@@ -199,9 +199,9 @@ hours of background work: only a file with no mark is asked about, and what it h
 | -------------------------------------------------------------- | ---------------------------------------------------------------- |
 | See which files have text, transcripts or vectors to catch up  | `text-scan -n -v`                                                |
 | Announce them now, rather than at the next hour                | `text-scan`                                                      |
-| Read the text in a picture again                               | `read-text -f /archive/albums/christmas-2019/IMG_0042.jpg`       |
+| Read the text in a picture again                               | `read-text -f /archive/albums/Christmas_2019/IMG_0042.jpg`       |
 | Read a document's text again                                   | `index-document -f /home/helen/letters/1962.pdf`                 |
-| Transcribe a video or recording again, whatever made its words | `transcribe-file -f /archive/albums/christmas-2019/MVI_0412.mp4` |
+| Transcribe a video or recording again, whatever made its words | `transcribe-file -f /archive/albums/Christmas_2019/MVI_0412.mp4` |
 | Embed every stored text and transcript again, as they are      | `media-reembed`                                                  |
 
 ## Restoring and reading damage

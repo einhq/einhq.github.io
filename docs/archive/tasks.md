@@ -17,8 +17,8 @@ EiN runs most of the analysis by itself after an upload; the commands here are f
 | Pictures taken in a period             | `search --from 1968 --to 1970 --kind photo`                             | [search](../reference/commands-core.md#search)                                                   |
 | Pictures from a town or an area        | `search --bbox=$(location-region Truro --bbox-only)`                    | [search](../reference/commands-core.md#search), [location-region](commands.md#location-region)   |
 | Pictures with a label                  | `search --tag sailing`, or `members /archive/tags/sailing`              | [search](../reference/commands-core.md#search), [members](../reference/commands-core.md#members) |
-| Pictures that look like one picture    | `search --like /archive/albums/christmas-2019/20191224_141841.jpg`      | [search](../reference/commands-core.md#search)                                                   |
-| Search inside one album                | `search --under /archive/albums/christmas-2019 tree`                    | [search](../reference/commands-core.md#search)                                                   |
+| Pictures that look like one picture    | `search --like /archive/albums/Christmas_2019/20191224_141841.jpg`      | [search](../reference/commands-core.md#search)                                                   |
+| Search inside one album                | `search --under /archive/albums/Christmas_2019 tree`                    | [search](../reference/commands-core.md#search)                                                   |
 | Which albums hold the matches          | `search --subject person:Peggy_Wrenfield --group-by album`              | [search](../reference/commands-core.md#search)                                                   |
 | Count matches per year, month and kind | `search --subject person:Peggy_Wrenfield --facets`                      | [search](../reference/commands-core.md#search)                                                   |
 
@@ -27,26 +27,27 @@ EiN runs most of the analysis by itself after an upload; the commands here are f
 | Task                                              | Command                                                                                      | Reference                                  |
 | ------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------ |
 | List the albums                                   | `album list /archive/albums`                                                                 | [album](commands.md#album)                 |
-| An album's name, description, cover and size      | `album info /archive/albums/christmas-2019`                                                  | [album](commands.md#album)                 |
-| Make an album                                     | `album create /archive/albums/malpas-summer --name 'Summer at Malpas'`                       | [album](commands.md#album)                 |
-| Make a private album                              | `album create /archive/albums/malpas-summer --name 'Summer at Malpas' --access private`      | [album](commands.md#album)                 |
-| Put pictures in an album                          | `album add /archive/albums/malpas-summer <file>...`                                          | [album](commands.md#album)                 |
-| Rename an album, describe it                      | `album set /archive/albums/christmas-2019 name 'Christmas 2019'`, `... description '<text>'` | [album](commands.md#album)                 |
-| Choose an album's cover                           | `album set /archive/albums/christmas-2019 cover <file>`                                      | [album](commands.md#album)                 |
-| Widen an album's span by hand                     | `album set /archive/albums/christmas-2019 spanStart 2019-12-20`                              | [album](commands.md#album)                 |
-| Link albums as a series                           | `album set /archive/albums/christmas-2019 next /archive/albums/lockdown-2020`                | [album](commands.md#album)                 |
-| List an album's pictures                          | `members-album /archive/albums/christmas-2019`                                               | [members-album](commands.md#members-album) |
-| Who and what an album's pictures show             | `subjects-in /archive/albums/christmas-2019`                                                 | [subjects-in](commands.md#subjects-in)     |
+| An album's name, description, cover and size      | `album info /archive/albums/Christmas_2019`                                                  | [album](commands.md#album)                 |
+| Make an album                                     | `album create --name 'Summer at Malpas'`                                                     | [album](commands.md#album)                 |
+| Make a private album                              | `album create --name 'Summer at Malpas' --access private`                                    | [album](commands.md#album)                 |
+| Put pictures in an album                          | `album add /archive/albums/Summer_At_Malpas <file>...`                                       | [album](commands.md#album)                 |
+| Rename an album, describe it                      | `album set /archive/albums/Christmas_2019 name 'Christmas 2019'`, `... description '<text>'` | [album](commands.md#album)                 |
+| Give an album another address                     | `album-rename /archive/albums/Christmas_2019 --slug Christmas_In_Malpas`                     | [album-rename](commands.md#album-rename)   |
+| Choose an album's cover                           | `album set /archive/albums/Christmas_2019 cover <file>`                                      | [album](commands.md#album)                 |
+| Widen an album's span by hand                     | `album set /archive/albums/Christmas_2019 spanStart 2019-12-20`                              | [album](commands.md#album)                 |
+| Link albums as a series                           | `album set /archive/albums/Christmas_2019 next /archive/albums/Lockdown_2020`                | [album](commands.md#album)                 |
+| List an album's pictures                          | `members-album /archive/albums/Christmas_2019`                                               | [members-album](commands.md#members-album) |
+| Who and what an album's pictures show             | `subjects-in /archive/albums/Christmas_2019`                                                 | [subjects-in](commands.md#subjects-in)     |
 | One album at random                               | `album-random`                                                                               | [album-random](commands.md#album-random)   |
 | Give albums without a cover one of their pictures | `album-cover --all`                                                                          | [album-cover](commands.md#album-cover)     |
-| Write an album's span again                       | `album-span /archive/albums/christmas-2019`, `album-span --all --stale`                      | [album-span](commands.md#album-span)       |
-| Find stacks of similar photos taken in a row      | `album-stack refresh /archive/albums/christmas-2019 --dry-run --verbose`                     | [album-stack](commands.md#album-stack)     |
+| Write an album's span again                       | `album-span /archive/albums/Christmas_2019`, `album-span --all --stale`                      | [album-span](commands.md#album-span)       |
+| Find stacks of similar photos taken in a row      | `album-stack refresh /archive/albums/Christmas_2019 --dry-run --verbose`                     | [album-stack](commands.md#album-stack)     |
 
 ## Pictures, videos and recordings
 
 | Task                                          | Command                                                             | Reference                                                             |
 | --------------------------------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| Everything about one file                     | `media-details /archive/albums/christmas-2019/20191224_141841.jpg`  | [media-details](commands.md#media-details)                            |
+| Everything about one file                     | `media-details /archive/albums/Christmas_2019/20191224_141841.jpg`  | [media-details](commands.md#media-details)                            |
 | Its metadata as exiftool read it              | `JSON_OUTPUT=1 media-details --fields=raw <file>`, under `exif.raw` | [media-details](commands.md#media-details)                            |
 | Set when it was taken, as vaguely as you know | `file-set-time <file> 1968-07 --note 'Postmark on the back'`        | [file-set-time](commands.md#file-set-time)                            |
 | Undo a date set by hand                       | `file-set-time --clear <file>`                                      | [file-set-time](commands.md#file-set-time)                            |
@@ -105,23 +106,25 @@ The family relations, events and homes are explained in [Family tree, events and
 
 ## Locations, cameras and trips
 
-| Task                                          | Command                                                                                         | Reference                                          |
-| --------------------------------------------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| List the locations                            | `location-list`                                                                                 | [location-list](commands.md#location-list)         |
-| Change a location's name or description       | `location-update /archive/locations/Highbury --description '<text>'`                            | [location-update](commands.md#location-update)     |
-| What happened at a location                   | `location-timeline /archive/locations/Highbury`                                                 | [location-timeline](commands.md#location-timeline) |
-| List the cameras                              | `camera-list`                                                                                   | [camera-list](commands.md#camera-list)             |
-| A camera's details and owners                 | `camera-info /archive/cameras/peggy-lumix`                                                      | [camera-info](commands.md#camera-info)             |
-| Cameras seen in pictures but not registered   | `camera-scan`                                                                                   | [camera-scan](commands.md#camera-scan)             |
-| Say which camera took pictures that name none | `camera-link --camera /archive/cameras/ruby-iphone <file>…`                                     | [camera-link](commands.md#camera-link)             |
-| Register a camera                             | `camera-create /archive/cameras/ada-camera --name "Ada's camera" --make <make> --model <model>` | [camera-create](commands.md#camera-create)         |
-| Say who owned a camera, and when              | `camera-set-owner --from 2019 /archive/cameras/ruby-iphone /archive/people/Ruby_Wrenfield`      | [camera-set-owner](commands.md#camera-set-owner)   |
-| A camera's history                            | `camera-timeline /archive/cameras/ruby-iphone`                                                  | [camera-timeline](commands.md#camera-timeline)     |
-| List the devices' tracks                      | `track-list`                                                                                    | [track-list](commands.md#track-list)               |
-| Change how a device travels                   | `track-update sailboat --kind boat --timezone Europe/Stockholm`                                 | [track-update](commands.md#track-update)           |
-| Link a phone's camera to its device           | `camera-device ruby-iphone ruby-phone`                                                          | [camera-device](commands.md#camera-device)         |
-| Give a GPX file to a device                   | `track-import sailboat <file>.gpx`                                                              | [track-import](commands.md#track-import)           |
-| A device's trips                              | `trip-list sailboat`                                                                            | [trip-list](commands.md#trip-list)                 |
+| Task                                          | Command                                                                                          | Reference                                          |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------- |
+| List the locations                            | `location-list`                                                                                  | [location-list](commands.md#location-list)         |
+| Change a location's name or description       | `location-update /archive/locations/Highbury --description '<text>'`                             | [location-update](commands.md#location-update)     |
+| Give a location another address               | `location-rename /archive/locations/Highbury --slug Highbury_London`                             | [location-rename](commands.md#location-rename)     |
+| What happened at a location                   | `location-timeline /archive/locations/Highbury`                                                  | [location-timeline](commands.md#location-timeline) |
+| List the cameras                              | `camera-list`                                                                                    | [camera-list](commands.md#camera-list)             |
+| A camera's details and owners                 | `camera-info /archive/cameras/Peggy_Lumix`                                                       | [camera-info](commands.md#camera-info)             |
+| Give a camera another address                 | `camera-rename /archive/cameras/Peggy_Lumix --slug Peggys_Lumix`                                 | [camera-rename](commands.md#camera-rename)         |
+| Cameras seen in pictures but not registered   | `camera-scan`                                                                                    | [camera-scan](commands.md#camera-scan)             |
+| Say which camera took pictures that name none | `camera-link --camera /archive/cameras/Ruby_Iphone <file>…`                                      | [camera-link](commands.md#camera-link)             |
+| Register a camera                             | `camera-create /archive/cameras/Adas_Camera --name "Ada's camera" --make <make> --model <model>` | [camera-create](commands.md#camera-create)         |
+| Say who owned a camera, and when              | `camera-set-owner --from 2019 /archive/cameras/Ruby_Iphone /archive/people/Ruby_Wrenfield`       | [camera-set-owner](commands.md#camera-set-owner)   |
+| A camera's history                            | `camera-timeline /archive/cameras/Ruby_Iphone`                                                   | [camera-timeline](commands.md#camera-timeline)     |
+| List the devices' tracks                      | `track-list`                                                                                     | [track-list](commands.md#track-list)               |
+| Change how a device travels                   | `track-update sailboat --kind boat --timezone Europe/Stockholm`                                  | [track-update](commands.md#track-update)           |
+| Link a phone's camera to its device           | `camera-device Ruby_Iphone ruby-phone`                                                           | [camera-device](commands.md#camera-device)         |
+| Give a GPX file to a device                   | `track-import sailboat <file>.gpx`                                                               | [track-import](commands.md#track-import)           |
+| A device's trips                              | `trip-list sailboat`                                                                             | [trip-list](commands.md#trip-list)                 |
 
 ## Feeds: timeline, news, events and on this day
 
@@ -140,7 +143,7 @@ The family relations, events and homes are explained in [Family tree, events and
 
 | Task                                                 | Command                                                           | Reference                                        |
 | ---------------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------------ |
-| Exact copies in an album or below a folder           | `duplicates /archive/albums/christmas-2019`                       | [duplicates](commands.md#duplicates)             |
+| Exact copies in an album or below a folder           | `duplicates /archive/albums/Christmas_2019`                       | [duplicates](commands.md#duplicates)             |
 | Look-alikes: resized, cropped or rescanned copies    | `duplicates --fuzzy /archive/albums`                              | [duplicates](commands.md#duplicates)             |
 | Keep one copy and trash the others                   | `merge-duplicates --dry-run <keep> <drop>...`                     | [merge-duplicates](commands.md#merge-duplicates) |
 | The state of your staging area                       | `staging status`                                                  | [staging](commands.md#staging)                   |

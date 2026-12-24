@@ -78,7 +78,7 @@ together:
 
 - Removing a relation with `unrelate`, or with the Archive's pages and `person-remove`, removes both halves.
 - When one side is deleted for good, the `relations-guard` service removes the other half.
-- With the Archive, when a person is moved, given another address with `person-rename`, or merged into another with `person-merge`, the pairs follow.
+- With the Archive, when a person, a location or a camera is moved or gets another name, or a person is merged into another with `person-merge`, the pairs follow.
 
 You can make a pair of your own between any two nodes with `relate`. It puts the links in a
 `relations/` folder of each node, named `<label>-<name of the other>`:
@@ -141,7 +141,7 @@ the softlinks under a folder. Commands follow softlinks unless you ask them not 
 ```bash
 # in EiN's terminal
 ls -l /archive/tags/sailing
-stat -L /archive/albums/christmas-2019/coverPhoto
+stat -L /archive/albums/Christmas_2019/coverPhoto
 ```
 
 EiN has no `readlink` command, and nothing lists the links that point at a node.
@@ -162,11 +162,11 @@ SFTP client. [SSH and SFTP](../shell/ssh-sftp.md#what-the-tree-looks-like-over-s
 
    ```bash
    # in EiN's terminal
-   ln -s /archive/albums/christmas-2019/20191225_155434.jpg /home/helen/favourite.jpg
+   ln -s /archive/albums/Christmas_2019/20191225_155434.jpg /home/helen/favourite.jpg
    ```
 
 2. Check it with `ls -l /home/helen`. The line for `favourite.jpg` ends with
-   `-> /archive/albums/christmas-2019/20191225_155434.jpg`.
+   `-> /archive/albums/Christmas_2019/20191225_155434.jpg`.
 3. Remove it with `rm /home/helen/favourite.jpg`. That removes the link only; the picture stays.
 
 If the name is taken, `ln` stops with `ln: failed to create link '<name>': File exists`. `ln -f`
@@ -204,8 +204,12 @@ One `mv` re-points at most 100,000 links. A move that more links point into is r
 
 `mv` says nothing about the links on success. Run as `JSON_OUTPUT=1 mv …`, its answer counts them in `relinked`.
 
-With the Archive, renaming an album in **Edit album** changes only its name on the page; its folder keeps its first
-name, so no link needs to change.
+With the Archive, an album, a person, a location or a camera that gets a new name gets a new path with it, and the
+links follow in the same way. See [Addresses](../archive/index.md#addresses).
+
+A path written into a file is not a link, and is not re-pointed with the move. Those in dashboards and
+automations are written again within half a minute, by the `path-follower` service, which tells each module what was
+moved. A path that still leads somewhere is left as it is.
 
 ## Deleting, the trash and links
 
@@ -225,17 +229,18 @@ reachable by its other name.
 
 ## When something goes differently
 
-| What you see                                                       | What it means                                                                                              | What to do                                                                                               |
-| ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `Node not found:` and a path, when you open a link                 | The link points at nothing: its target was deleted, is in someone's trash, or was moved with `--no-relink` | Restore the target from the trash, point the link again with `ln -sf`, or remove it with `rm`            |
-| `too many levels of symbolic links`                                | Links point at each other in a loop, or a chain is longer than 40                                          | Look at the targets with `ls -l` and correct one                                                         |
-| A label is still listed with nothing behind it                     | A link in `/archive/tags/<label>/` points at something gone                                                | `label prune` removes every label link that points at nothing                                            |
-| The other half of a family tie is missing                          | One half was removed while `relations-guard` was not running                                               | With the Archive, `person-check /archive/people` reports broken ties; remove the tie and add it again    |
-| Labels or relation halves stay after something is deleted for good | The `relations-guard` service is stopped                                                                   | An administrator checks it with `service-status`; see [Services and logs](../admin/services-logs.md)     |
-| `ln: failed to access '<target>': No such file or directory`       | A hard link needs an existing target                                                                       | Check the path, or make a softlink with `-s`                                                             |
-| `Access denied for operation 'link'` from `ln`                     | You may hard-link only a node you own or may read and write                                                | Make a softlink with `-s`                                                                                |
-| `write through a softlink owned by uid` and a number               | The administrator writes through no softlink someone else made                                             | Write to the target by its own path, or remove the link with `rm` and make it again as the administrator |
-| `Access denied for operation` when you follow a link               | A softlink is not a way in: you need access along the target's own path                                    | Ask the target's owner to [share](../guide/access.md) it                                                 |
+| What you see                                                              | What it means                                                                                              | What to do                                                                                                            |
+| ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `Node not found:` and a path, when you open a link                        | The link points at nothing: its target was deleted, is in someone's trash, or was moved with `--no-relink` | Restore the target from the trash, point the link again with `ln -sf`, or remove it with `rm`                         |
+| `too many levels of symbolic links`                                       | Links point at each other in a loop, or a chain is longer than 40                                          | Look at the targets with `ls -l` and correct one                                                                      |
+| A label is still listed with nothing behind it                            | A link in `/archive/tags/<label>/` points at something gone                                                | `label prune` removes every label link that points at nothing                                                         |
+| The other half of a family tie is missing                                 | One half was removed while `relations-guard` was not running                                               | With the Archive, `person-check /archive/people` reports broken ties; remove the tie and add it again                 |
+| A dashboard's card or an automation keeps the old path of something moved | The `path-follower` service is stopped, or it was moved before EiN did this                                | An administrator starts it with `service start path-follower`, or runs `path-moved` with the old path and the new one |
+| Labels or relation halves stay after something is deleted for good        | The `relations-guard` service is stopped                                                                   | An administrator checks it with `service-status`; see [Services and logs](../admin/services-logs.md)                  |
+| `ln: failed to access '<target>': No such file or directory`              | A hard link needs an existing target                                                                       | Check the path, or make a softlink with `-s`                                                                          |
+| `Access denied for operation 'link'` from `ln`                            | You may hard-link only a node you own or may read and write                                                | Make a softlink with `-s`                                                                                             |
+| `write through a softlink owned by uid` and a number                      | The administrator writes through no softlink someone else made                                             | Write to the target by its own path, or remove the link with `rm` and make it again as the administrator              |
+| `Access denied for operation` when you follow a link                      | A softlink is not a way in: you need access along the target's own path                                    | Ask the target's owner to [share](../guide/access.md) it                                                              |
 
 ## Related pages
 

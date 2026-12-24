@@ -159,19 +159,20 @@ arrive, or a camera whose files you are about to import.
 
 1. Open the **Create** menu (the plus in the top bar) and choose **Camera**, or click **New camera**
    on an empty Cameras page. The **Register Camera** dialog opens.
-2. Fill in the fields below. Only **Name** is required.
+2. Fill in the fields below. Only **Name** is required; the rest of the dialog is as in
+   [**Edit camera**](#change-a-cameras-settings). The **Access** tab says who will see the camera.
 3. Click **Register**. The camera's page opens. With a serial number, or both a make and a model,
    the files already in the archive that carry them are linked to it first.
 
 | Field                    | What to enter                                                                                                                                       |
 | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Name**                 | What the family calls it, such as `Helen's scanner`. The name also gives the camera's folder in the tree, so two cameras cannot have the same name. |
-| **Make**                 | "As the camera writes it in exif: what files are matched on." For example `Canon`.                                                                  |
-| **Model**                | "As the camera writes it in exif." For example `Canon EOS 5D Mark III`.                                                                             |
-| **Serial number**        | "Tells one body apart, where make and model tell only the model." Optional.                                                                         |
+| **Make**                 | "As exif writes it — matching reads these, not the name." For example `Canon`.                                                                      |
+| **Model**                | As the camera writes it in exif. For example `Canon EOS 5D Mark III`.                                                                               |
+| **Serial number**        | "Identifies one body; make and model only identify a model line." Optional.                                                                         |
 | **Timezone**             | "The zone its clock was set to." Optional.                                                                                                          |
-| **Scanner or digitizer** | "Its EXIF camera dates describe digitisation, not when the photograph was taken."                                                                   |
-| **Video times in UTC**   | "Its videos keep their recording time in UTC, as phones do."                                                                                        |
+| **Scanner or digitizer** | "Its EXIF camera dates say when the file was scanned, not when the photograph was taken."                                                           |
+| **Video times in UTC**   | "Its videos keep their recording time in UTC, as phones do. Turn on for a phone whose videos come out off by its time zone."                        |
 
 To copy the make and model exactly, open a picture the camera took in the viewer and open
 **Details** at the foot of the details panel. Among the EXIF tags it lists are `Make`, `Model` and,
@@ -182,7 +183,7 @@ Its page says so: "No serial and no make/model — nothing is matched to this ca
 Select its pictures anywhere and choose Camera… to link them."
 
 Anyone signed in can register a camera. Changing it afterwards, with the buttons this page
-describes, is offered to whoever may change it, which the camera's **Access** dialog shows and sets
+describes, is offered to whoever may change it, which the **Access** tab of its **Edit** dialog shows and sets
 (see [Access](../guide/access.md)).
 
 ## Say which camera took a picture
@@ -213,17 +214,17 @@ fingerprint and **Link existing media** leave those files as you set them.
 ## A camera's page
 
 Click a card on the Cameras page, or the camera's name in the viewer. The page's address is
-`/cameras/` and the camera's folder name, such as `/cameras/ruby-iphone` for Ruby's iPhone, and the
-**Media** tab adds `?tab=media`. A camera registered in the Web UI is named after itself, with `_`
-for spaces and no punctuation: **David's 7D** would be `/cameras/Davids_7D`.
+`/cameras/` and the camera's folder name, and the **Media** tab adds `?tab=media`. The folder is named
+after the camera, with `_` for spaces and no punctuation, so **David's 7D** gets `/cameras/Davids_7D`,
+and it follows when you change the name ([Addresses](index.md#addresses)).
 
 Under the name, the header shows the current owners (up to three, then "and N more"), how many
 files the camera took and in which years, such as **75 files · 2025–2026** (**N+ files** when
 counting stopped at its limit), and the camera's labels. For those who may change the camera, the
-corner has **Access** and **Edit**, and the ⋮ menu has **Add event** and **Move to trash**. On a
+corner has **Edit**, and the ⋮ menu has **Add event** and **Move to trash**. On a
 phone they are all under ⋮.
 
-![The camera page of Ruby's iPhone: Ruby Wrenfield and "86 files · 2025–2026" under the name, Access and Edit at the top right, and the tabs Info and Media; on the Info tab its timeline with the albums Winter in Kelburn, Christmas in Wellington and Ruby's Wellington on the left, and on the right Camera with Apple, iPhone 15 and Pacific/Auckland above Link existing media, Owners with Ruby Wrenfield, dates unknown, and Device with Ruby's iPhone](../../assets/shots/camera.webp "A phone's camera: who owns it, the albums it took pictures for, and the phone it is part of.")
+![The camera page of Ruby's iPhone: Ruby Wrenfield and "86 files · 2025–2026" under the name, Edit at the top right, and the tabs Info and Media; on the Info tab its timeline with the albums Winter in Kelburn, Christmas in Wellington and Ruby's Wellington on the left, and on the right Camera with Apple, iPhone 15 and Pacific/Auckland above Link existing media, Owners with Ruby Wrenfield, dates unknown, and Device with Ruby's iPhone](../../assets/shots/camera.webp "A phone's camera: who owns it, the albums it took pictures for, and the phone it is part of.")
 
 | Tab       | What it shows                                                                                                                                                                                         |
 | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -313,7 +314,8 @@ pictures.
    time zones you can type in, such as `Pacific/Auckland`), **Clock is off by** and its **From**,
    **Scanner or digitizer**,
    **Video times in UTC**, **Description** and **Labels**; and, for a camera that is a device with
-   a stream, **Clips** and **Keep clips (days)** (see [A security camera](#a-security-camera)).
+   a stream, **Clips** and **Keep clips (days)** (see [A security camera](#a-security-camera)). Who may see and change the
+   camera is on the **Access** tab.
 3. Click **Save**.
 
 A changed **Timezone**, **Clock is off by**, **Scanner or digitizer** or **Video times in UTC**
@@ -443,15 +445,15 @@ a placeholder with its initials.
 
 The Web UI has no button to choose a camera's cover. In the terminal you can link a picture
 as the camera's `coverPhoto` yourself, and a cover chosen this way is kept. In the demo, Ruby's
-iPhone is the folder `/archive/cameras/ruby-iphone`:
+iPhone is the folder `/archive/cameras/Ruby_Iphone`:
 
 ```bash
 # in EiN's terminal
-ln -sf /archive/albums/wellington-christmas-2025/IMG_0650.HEIC /archive/cameras/ruby-iphone/coverPhoto
+ln -sf /archive/albums/Wellington_Christmas_2025/IMG_0650.HEIC /archive/cameras/Ruby_Iphone/coverPhoto
 ```
 
-To go back to the automatic cover, remove the link with `rm /archive/cameras/ruby-iphone/coverPhoto`
-and run `camera-cover /archive/cameras/ruby-iphone`.
+To go back to the automatic cover, remove the link with `rm /archive/cameras/Ruby_Iphone/coverPhoto`
+and run `camera-cover /archive/cameras/Ruby_Iphone`.
 
 ## If something goes differently
 
@@ -484,6 +486,7 @@ link to the device a camera is part of is its child `device`. The commands below
 | Which camera a make and model, or a serial number, is matched to | [`camera-match`](commands.md#camera-match) `--make <make> --model <model>`, or `--serial <serial>`                                                                     |
 | Register a camera                                                | [`camera-create`](commands.md#camera-create) `--name <name> --make <make> --model <model>`, with `--serial`, `--timezone`, `--digitizer` or `--quicktime-utc`          |
 | Change a camera's settings                                       | [`camera-update`](commands.md#camera-update) `<camera> --timezone <zone>`, or `--clear <field>`                                                                        |
+| Give a camera another address than its name's                    | [`camera-rename`](commands.md#camera-rename) `<camera> --slug <slug>`                                                                                                  |
 | Say how far a camera's clock was off, from a date                | `camera-update <camera> --clock-offset=+23h2m --clock-from=2017-06`; `camera-info` lists the settings                                                                  |
 | Say what a security camera's clips are around, and keep them     | `camera-update <camera> --clips face`, `motion` or `off`, and `--clip-days <days>` (0 keeps them)                                                                      |
 | Record a clip of a security camera now                           | [`camera-clip`](commands.md#camera-clip) `<device>`, with `--post <seconds>`                                                                                           |

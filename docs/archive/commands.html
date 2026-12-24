@@ -817,7 +817,7 @@ auto-album-assign /archive/albums/Exempelalbum_2019/files/IMG_0007.jpg --per fil
 </tbody></table>
 </div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>auto-album-cluster /home/anna/staging/files/inbox
-auto-album-cluster /archive/albums/2019-lake --members</code></pre></div>
+auto-album-cluster /archive/albums/Lake_2019 --members</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: AutoAlbumClusterReport: the media read, the home each year, and the groups proposed, by kind.</p>
 <h2 id="c">C<a class="anchor" href="#c" aria-label="Link to this section"></a></h2>
 <h3 id="camera"><code>camera</code><a class="anchor" href="#camera" aria-label="Link to this section"></a></h3>
@@ -1003,7 +1003,7 @@ camera-cover --media /archive/albums/Exempelalbum_2019/files/clip.mp4</code></pr
 </tbody></table>
 </div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>camera-device anna-phone anna-phone
-camera-device /archive/cameras/anna-phone /dev/anna-phone
+camera-device /archive/cameras/Annas_Phone /dev/anna-phone
 camera-device anna-phone --off</code></pre></div>
 <h3 id="camera-faces"><code>camera-faces</code><a class="anchor" href="#camera-faces" aria-label="Link to this section"></a></h3>
 <p>Have the media service watch every camera for faces, and file what it sees: the person on the camera&#39;s faces log, the face&#39;s picture and a clip around it under the camera (the camera-faces service)</p>
@@ -1316,7 +1316,7 @@ camera-rename --all --dry-run</code></pre></div>
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>camera-timeline /archive/cameras/canon-eos</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>camera-timeline /archive/cameras/Canon_EOS</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: the camera&#39;s history in order: owners getting and giving it up, its events and the albums with photos it took.</p>
 <h3 id="camera-update"><code>camera-update</code><a class="anchor" href="#camera-update" aria-label="Link to this section"></a></h3>
 <p>Change a camera&#39;s settings.</p>
@@ -1413,7 +1413,7 @@ camera-rename --all --dry-run</code></pre></div>
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>camera-usage /archive/cameras/canon-eos</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>camera-usage /archive/cameras/Canon_EOS</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: how many files are linked to the camera; its shutter count as the highest a day&#39;s pictures carry, oldest first; each firmware with the days it was first and last seen; each lens with how many pictures, most used first.</p>
 <h3 id="cluster-faces"><code>cluster-faces</code><a class="anchor" href="#cluster-faces" aria-label="Link to this section"></a></h3>
 <p>Recognize untagged faces as existing people (label propagation) + optionally create unnamed people for leftover clusters.</p>
@@ -2957,7 +2957,7 @@ location-rename --all --dry-run</code></pre></div>
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>location-timeline /archive/locations/ekbacksvagen</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>location-timeline /archive/locations/Ekbacksvagen</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: the location&#39;s history in order: moves in and out, its events and the albums with photos taken there.</p>
 <h3 id="location-update"><code>location-update</code><a class="anchor" href="#location-update" aria-label="Link to this section"></a></h3>
 <p>Change a location&#39;s name, address, description, city or country.</p>
@@ -3009,8 +3009,8 @@ location-rename --all --dry-run</code></pre></div>
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>location-update /archive/locations/ekbacksvagen --address <span class="hljs-string">&#x27;Ekbacksvägen 4, 123 45 Exempelby&#x27;</span>
-location-update /archive/locations/ekbacksvagen --clear description</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>location-update /archive/locations/Ekbacksvagen --address <span class="hljs-string">&#x27;Ekbacksvägen 4, 123 45 Exempelby&#x27;</span>
+location-update /archive/locations/Ekbacksvagen --clear description</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: which fields changed, and where the location is: at another path when its name changed.</p>
 <h2 id="m">M<a class="anchor" href="#m" aria-label="Link to this section"></a></h2>
 <h3 id="media-details"><code>media-details</code><a class="anchor" href="#media-details" aria-label="Link to this section"></a></h3>
@@ -5005,7 +5005,7 @@ source-add /archive/people/Harold_Wrenfield /archive/sources/documents/baptism-1
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>source-list /archive/cameras/ruby-iphone/track
+<div class="code" data-lang="bash"><pre tabindex="0"><code>source-list /archive/cameras/Ruby_Iphone/track
 source-list /archive/people/Ruby_Wrenfield</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: one row per kept file: its link name, path, size, type, when written, and the GEDCOM record for a person.</p>
 <h3 id="source-rm"><code>source-rm</code><a class="anchor" href="#source-rm" aria-label="Link to this section"></a></h3>
@@ -5109,7 +5109,7 @@ source-list /archive/people/Ruby_Wrenfield</code></pre></div>
 </tr>
 <tr>
 <td><code>--access=&lt;string&gt;</code></td>
-<td>promote: &#39;private&#39; makes the new album yours alone; &#39;default&#39; gives it the access your new albums get.</td>
+<td>promote: &#39;private&#39; makes the new album yours alone; &#39;unshared&#39; too, until you share it with access-set; &#39;default&#39; gives it the access your new albums get.</td>
 </tr>
 <tr>
 <td><code>--except=&lt;path&gt;</code></td>
@@ -5223,13 +5223,13 @@ staging regroup --new --name <span class="hljs-string">&#x27;Lake swim&#x27;</sp
 staging merge 2019-06-14 2019-06-15
 staging delete 2019-07-02
 staging rename 2019-06-14 <span class="hljs-string">&#x27;Lake weekend&#x27;</span>
-staging reject 2019-06-14 /archive/albums/summer-2019
+staging reject 2019-06-14 /archive/albums/Summer_2019
 staging match 2019-06-14 2019-06-15
 staging match --all
 staging match --all --stale
 staging match --since 2026-10-18T10:00:00Z
 staging promote 2019-06-14 --name <span class="hljs-string">&#x27;Lake weekend&#x27;</span> --expect 0f3a9c2b4d5e6f70
-staging promote 2019-06-16 --into /archive/albums/lake-trip-2019
+staging promote 2019-06-16 --into /archive/albums/Lake_Trip_2019
 staging promote 2019-06-20 --name <span class="hljs-string">&#x27;Cottage notes&#x27;</span> --access private
 staging discard 2019-06-21
 staging discard /home/anna/staging/files/inbox/upload-2026-10-01/blurry
@@ -5694,7 +5694,7 @@ JSON_OUTPUT=1 subjects-in /archive/albums/Exempelalbum_2019</code></pre></div>
 </div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>track-home sailboat
 track-home sailboat --add exempelhamnen
-track-home /dev/sailboat/position --remove /archive/locations/exempelhamnen</code></pre></div>
+track-home /dev/sailboat/position --remove /archive/locations/Exempelhamnen</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: without a change: the home bases, each with its location, name, source (track, or owner with the span) and point when it has one.</p>
 <h3 id="track-import"><code>track-import</code><a class="anchor" href="#track-import" aria-label="Link to this section"></a></h3>
 <p>Import GPX track points into a track, keeping a copy of the file in the track&#39;s routes/.</p>
@@ -6095,7 +6095,7 @@ track-weather /dev/sailboat/position --full</code></pre></div>
 <h3 id="trip-album"><code>trip-album</code><a class="anchor" href="#trip-album" aria-label="Link to this section"></a></h3>
 <p>Make a trip of a track an album, a new one or one that is there, or take it from its album.</p>
 <p><small>changes things</small></p>
-<div class="code"><pre tabindex="0"><code>trip-album [--new] [--name=&lt;string&gt;] [--description=&lt;string&gt;] [--album=&lt;path&gt;] [--detach] &lt;track&gt; &lt;trip&gt;</code></pre></div>
+<div class="code"><pre tabindex="0"><code>trip-album [--new] [--name=&lt;string&gt;] [--description=&lt;string&gt;] [--access=&lt;string&gt;] [--album=&lt;path&gt;] [--detach] &lt;track&gt; &lt;trip&gt;</code></pre></div>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -6131,6 +6131,10 @@ track-weather /dev/sailboat/position --full</code></pre></div>
 <tr>
 <td><code>--description=&lt;string&gt;</code></td>
 <td>the new album&#39;s description.</td>
+</tr>
+<tr>
+<td><code>--access=&lt;string&gt;</code></td>
+<td>who has access to the new album, as in <code>album create --access</code>.</td>
 </tr>
 <tr>
 <td><code>--album=&lt;path&gt;</code></td>

@@ -458,7 +458,7 @@ auto-album-cluster [--user=<string>] [--home=<string>] [--members] <path>...
 
 ```bash
 auto-album-cluster /home/anna/staging/files/inbox
-auto-album-cluster /archive/albums/2019-lake --members
+auto-album-cluster /archive/albums/Lake_2019 --members
 ```
 
 With `JSON_OUTPUT=1`: AutoAlbumClusterReport: the media read, the home each year, and the groups proposed, by kind.
@@ -574,7 +574,7 @@ camera-device [--off] <camera> <device>
 
 ```bash
 camera-device anna-phone anna-phone
-camera-device /archive/cameras/anna-phone /dev/anna-phone
+camera-device /archive/cameras/Annas_Phone /dev/anna-phone
 camera-device anna-phone --off
 ```
 
@@ -777,7 +777,7 @@ camera-timeline [--no-albums] <target>
 | `--no-albums` | skip the albums, which are most of the cost. |
 
 ```bash
-camera-timeline /archive/cameras/canon-eos
+camera-timeline /archive/cameras/Canon_EOS
 ```
 
 With `JSON_OUTPUT=1`: the camera's history in order: owners getting and giving it up, its events and the albums with photos it took.
@@ -827,7 +827,7 @@ camera-usage <target>
 | `<target>` | VFS path to camera node. |
 
 ```bash
-camera-usage /archive/cameras/canon-eos
+camera-usage /archive/cameras/Canon_EOS
 ```
 
 With `JSON_OUTPUT=1`: how many files are linked to the camera; its shutter count as the highest a day's pictures carry, oldest first; each firmware with the days it was first and last seen; each lens with how many pictures, most used first.
@@ -1830,7 +1830,7 @@ location-timeline [--no-albums] <target>
 | `--no-albums` | skip the albums, which are most of the cost. |
 
 ```bash
-location-timeline /archive/locations/ekbacksvagen
+location-timeline /archive/locations/Ekbacksvagen
 ```
 
 With `JSON_OUTPUT=1`: the location's history in order: moves in and out, its events and the albums with photos taken there.
@@ -1859,8 +1859,8 @@ location-update [--name=<string>] [--address=<string>] [--description=<string>] 
 | `--clear=<string>`       | remove a field (repeatable): address, description, city or country.                                                   |
 
 ```bash
-location-update /archive/locations/ekbacksvagen --address 'Ekbacksvägen 4, 123 45 Exempelby'
-location-update /archive/locations/ekbacksvagen --clear description
+location-update /archive/locations/Ekbacksvagen --address 'Ekbacksvägen 4, 123 45 Exempelby'
+location-update /archive/locations/Ekbacksvagen --clear description
 ```
 
 With `JSON_OUTPUT=1`: which fields changed, and where the location is: at another path when its name changed.
@@ -3213,7 +3213,7 @@ source-list <node>
 | `<node>` | the node, such as /archive/cameras/\<slug>/track or /archive/people/\<slug>. |
 
 ```bash
-source-list /archive/cameras/ruby-iphone/track
+source-list /archive/cameras/Ruby_Iphone/track
 source-list /archive/people/Ruby_Wrenfield
 ```
 
@@ -3269,7 +3269,7 @@ staging [--user=<string>] [--all] [--stale] [--since=<string>] [--full] [--queue
 | `--to=<string>`           | promote: the directory a new album is made in (default /archive/albums)                                                                                                                                                 |
 | `--name=<string>`         | promote: the new album's title, its path made from it (default the first group's name); split, regroup --new: the new group's name; merge: the kept group's new name.                                                   |
 | `--into=<path>`           | promote: file into this library album instead of a new one.                                                                                                                                                             |
-| `--access=<string>`       | promote: 'private' makes the new album yours alone; 'default' gives it the access your new albums get.                                                                                                                  |
+| `--access=<string>`       | promote: 'private' makes the new album yours alone; 'unshared' too, until you share it with access-set; 'default' gives it the access your new albums get.                                                              |
 | `--except=<path>`         | promote, discard: leave this member in its group, which is then pinned (repeatable)                                                                                                                                     |
 | `--expect=<string>`       | promote, discard, accept, split, regroup, merge, delete: the member key each group must still have, in group order (repeatable)                                                                                         |
 | `--confidence=<string>`   | accept: the least sure proposal to apply (high, medium, low; default medium)                                                                                                                                            |
@@ -3313,13 +3313,13 @@ staging regroup --new --name 'Lake swim' /home/anna/staging/files/inbox/upload-2
 staging merge 2019-06-14 2019-06-15
 staging delete 2019-07-02
 staging rename 2019-06-14 'Lake weekend'
-staging reject 2019-06-14 /archive/albums/summer-2019
+staging reject 2019-06-14 /archive/albums/Summer_2019
 staging match 2019-06-14 2019-06-15
 staging match --all
 staging match --all --stale
 staging match --since 2026-10-18T10:00:00Z
 staging promote 2019-06-14 --name 'Lake weekend' --expect 0f3a9c2b4d5e6f70
-staging promote 2019-06-16 --into /archive/albums/lake-trip-2019
+staging promote 2019-06-16 --into /archive/albums/Lake_Trip_2019
 staging promote 2019-06-20 --name 'Cottage notes' --access private
 staging discard 2019-06-21
 staging discard /home/anna/staging/files/inbox/upload-2026-10-01/blurry
@@ -3613,7 +3613,7 @@ track-home [--add=<string>] [--remove=<string>] <track>
 ```bash
 track-home sailboat
 track-home sailboat --add exempelhamnen
-track-home /dev/sailboat/position --remove /archive/locations/exempelhamnen
+track-home /dev/sailboat/position --remove /archive/locations/Exempelhamnen
 ```
 
 With `JSON_OUTPUT=1`: without a change: the home bases, each with its location, name, source (track, or owner with the span) and point when it has one.
@@ -3868,7 +3868,7 @@ Make a trip of a track an album, a new one or one that is there, or take it from
 <small>changes things</small>
 
 ```text
-trip-album [--new] [--name=<string>] [--description=<string>] [--album=<path>] [--detach] <track> <trip>
+trip-album [--new] [--name=<string>] [--description=<string>] [--access=<string>] [--album=<path>] [--detach] <track> <trip>
 ```
 
 | Argument  | What it is                                                                        |
@@ -3881,6 +3881,7 @@ trip-album [--new] [--name=<string>] [--description=<string>] [--album=<path>] [
 | `--new`                  | make a new album of the trip.                                                      |
 | `--name=<string>`        | the new album's name; by default where the trip got farthest, or the track's name. |
 | `--description=<string>` | the new album's description.                                                       |
+| `--access=<string>`      | who has access to the new album, as in `album create --access`.                    |
 | `--album=<path>`         | make this album the album of the trip.                                             |
 | `--detach`               | take the trip off its album.                                                       |
 

@@ -308,8 +308,8 @@ pool-wake transcribe    # one line
 
 ```bash
 # in EiN's terminal
-pipeline-start media-faces /archive/albums/christmas-2019/IMG_2041.jpg
-pipeline-start --var FORCE=-f media-transcode /archive/albums/christmas-2019/MVI_0412.mp4
+pipeline-start media-faces /archive/albums/Christmas_2019/IMG_2041.jpg
+pipeline-start --var FORCE=-f media-transcode /archive/albums/Christmas_2019/MVI_0412.mp4
 ```
 
 It starts the run at once, in the normal lane, and skips the checks a trigger makes. `--var` sets a

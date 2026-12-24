@@ -235,7 +235,8 @@ arrive, or a camera whose files you are about to import.</p>
 <ol>
 <li>Open the <strong>Create</strong> menu (the plus in the top bar) and choose <strong>Camera</strong>, or click <strong>New camera</strong>
 on an empty Cameras page. The <strong>Register Camera</strong> dialog opens.</li>
-<li>Fill in the fields below. Only <strong>Name</strong> is required.</li>
+<li>Fill in the fields below. Only <strong>Name</strong> is required; the rest of the dialog is as in
+<a href="#change-a-cameras-settings"><strong>Edit camera</strong></a>. The <strong>Access</strong> tab says who will see the camera.</li>
 <li>Click <strong>Register</strong>. The camera&#39;s page opens. With a serial number, or both a make and a model,
 the files already in the archive that carry them are linked to it first.</li>
 </ol>
@@ -252,15 +253,15 @@ the files already in the archive that carry them are linked to it first.</li>
 </tr>
 <tr>
 <td><strong>Make</strong></td>
-<td>&quot;As the camera writes it in exif: what files are matched on.&quot; For example <code>Canon</code>.</td>
+<td>&quot;As exif writes it — matching reads these, not the name.&quot; For example <code>Canon</code>.</td>
 </tr>
 <tr>
 <td><strong>Model</strong></td>
-<td>&quot;As the camera writes it in exif.&quot; For example <code>Canon EOS 5D Mark III</code>.</td>
+<td>As the camera writes it in exif. For example <code>Canon EOS 5D Mark III</code>.</td>
 </tr>
 <tr>
 <td><strong>Serial number</strong></td>
-<td>&quot;Tells one body apart, where make and model tell only the model.&quot; Optional.</td>
+<td>&quot;Identifies one body; make and model only identify a model line.&quot; Optional.</td>
 </tr>
 <tr>
 <td><strong>Timezone</strong></td>
@@ -268,11 +269,11 @@ the files already in the archive that carry them are linked to it first.</li>
 </tr>
 <tr>
 <td><strong>Scanner or digitizer</strong></td>
-<td>&quot;Its EXIF camera dates describe digitisation, not when the photograph was taken.&quot;</td>
+<td>&quot;Its EXIF camera dates say when the file was scanned, not when the photograph was taken.&quot;</td>
 </tr>
 <tr>
 <td><strong>Video times in UTC</strong></td>
-<td>&quot;Its videos keep their recording time in UTC, as phones do.&quot;</td>
+<td>&quot;Its videos keep their recording time in UTC, as phones do. Turn on for a phone whose videos come out off by its time zone.&quot;</td>
 </tr>
 </tbody></table>
 </div>
@@ -283,7 +284,7 @@ when the camera writes one, <code>SerialNumber</code> (see <a href="viewer.html#
 Its page says so: &quot;No serial and no make/model — nothing is matched to this camera automatically.
 Select its pictures anywhere and choose Camera… to link them.&quot;</p>
 <p>Anyone signed in can register a camera. Changing it afterwards, with the buttons this page
-describes, is offered to whoever may change it, which the camera&#39;s <strong>Access</strong> dialog shows and sets
+describes, is offered to whoever may change it, which the <strong>Access</strong> tab of its <strong>Edit</strong> dialog shows and sets
 (see <a href="../guide/access.html">Access</a>).</p>
 <h2 id="say-which-camera-took-a-picture">Say which camera took a picture<a class="anchor" href="#say-which-camera-took-a-picture" aria-label="Link to this section"></a></h2>
 <p>Some pictures name no camera: those a messaging app sent, scans, pictures saved from the web.
@@ -309,15 +310,15 @@ fingerprint again.</li>
 fingerprint and <strong>Link existing media</strong> leave those files as you set them.</p>
 <h2 id="a-cameras-page">A camera&#39;s page<a class="anchor" href="#a-cameras-page" aria-label="Link to this section"></a></h2>
 <p>Click a card on the Cameras page, or the camera&#39;s name in the viewer. The page&#39;s address is
-<code>/cameras/</code> and the camera&#39;s folder name, such as <code>/cameras/ruby-iphone</code> for Ruby&#39;s iPhone, and the
-<strong>Media</strong> tab adds <code>?tab=media</code>. A camera registered in the Web UI is named after itself, with <code>_</code>
-for spaces and no punctuation: <strong>David&#39;s 7D</strong> would be <code>/cameras/Davids_7D</code>.</p>
+<code>/cameras/</code> and the camera&#39;s folder name, and the <strong>Media</strong> tab adds <code>?tab=media</code>. The folder is named
+after the camera, with <code>_</code> for spaces and no punctuation, so <strong>David&#39;s 7D</strong> gets <code>/cameras/Davids_7D</code>,
+and it follows when you change the name (<a href="index.html#addresses">Addresses</a>).</p>
 <p>Under the name, the header shows the current owners (up to three, then &quot;and N more&quot;), how many
 files the camera took and in which years, such as <strong>75 files · 2025–2026</strong> (<strong>N+ files</strong> when
 counting stopped at its limit), and the camera&#39;s labels. For those who may change the camera, the
-corner has <strong>Access</strong> and <strong>Edit</strong>, and the ⋮ menu has <strong>Add event</strong> and <strong>Move to trash</strong>. On a
+corner has <strong>Edit</strong>, and the ⋮ menu has <strong>Add event</strong> and <strong>Move to trash</strong>. On a
 phone they are all under ⋮.</p>
-<figure class="shot"><a href="../../assets/shots/camera@2x.webp"><img src="../../assets/shots/camera.webp" srcset="../../assets/shots/camera.webp 1x, ../../assets/shots/camera@2x.webp 2x" alt="The camera page of Ruby's iPhone: Ruby Wrenfield and &quot;86 files · 2025–2026&quot; under the name, Access and Edit at the top right, and the tabs Info and Media; on the Info tab its timeline with the albums Winter in Kelburn, Christmas in Wellington and Ruby's Wellington on the left, and on the right Camera with Apple, iPhone 15 and Pacific/Auckland above Link existing media, Owners with Ruby Wrenfield, dates unknown, and Device with Ruby's iPhone" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>A phone&#39;s camera: who owns it, the albums it took pictures for, and the phone it is part of.</figcaption></figure>
+<figure class="shot"><a href="../../assets/shots/camera@2x.webp"><img src="../../assets/shots/camera.webp" srcset="../../assets/shots/camera.webp 1x, ../../assets/shots/camera@2x.webp 2x" alt="The camera page of Ruby's iPhone: Ruby Wrenfield and &quot;86 files · 2025–2026&quot; under the name, Edit at the top right, and the tabs Info and Media; on the Info tab its timeline with the albums Winter in Kelburn, Christmas in Wellington and Ruby's Wellington on the left, and on the right Camera with Apple, iPhone 15 and Pacific/Auckland above Link existing media, Owners with Ruby Wrenfield, dates unknown, and Device with Ruby's iPhone" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>A phone&#39;s camera: who owns it, the albums it took pictures for, and the phone it is part of.</figcaption></figure>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -411,7 +412,8 @@ pictures.</p>
 time zones you can type in, such as <code>Pacific/Auckland</code>), <strong>Clock is off by</strong> and its <strong>From</strong>,
 <strong>Scanner or digitizer</strong>,
 <strong>Video times in UTC</strong>, <strong>Description</strong> and <strong>Labels</strong>; and, for a camera that is a device with
-a stream, <strong>Clips</strong> and <strong>Keep clips (days)</strong> (see <a href="#a-security-camera">A security camera</a>).</li>
+a stream, <strong>Clips</strong> and <strong>Keep clips (days)</strong> (see <a href="#a-security-camera">A security camera</a>). Who may see and change the
+camera is on the <strong>Access</strong> tab.</li>
 <li>Click <strong>Save</strong>.</li>
 </ol>
 <p>A changed <strong>Timezone</strong>, <strong>Clock is off by</strong>, <strong>Scanner or digitizer</strong> or <strong>Video times in UTC</strong>
@@ -526,11 +528,11 @@ video has been processed; recordings are never used. The card of a camera with n
 a placeholder with its initials.</p>
 <p>The Web UI has no button to choose a camera&#39;s cover. In the terminal you can link a picture
 as the camera&#39;s <code>coverPhoto</code> yourself, and a cover chosen this way is kept. In the demo, Ruby&#39;s
-iPhone is the folder <code>/archive/cameras/ruby-iphone</code>:</p>
+iPhone is the folder <code>/archive/cameras/Ruby_Iphone</code>:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
-<span class="hljs-built_in">ln</span> -sf /archive/albums/wellington-christmas-2025/IMG_0650.HEIC /archive/cameras/ruby-iphone/coverPhoto</code></pre></div>
-<p>To go back to the automatic cover, remove the link with <code>rm /archive/cameras/ruby-iphone/coverPhoto</code>
-and run <code>camera-cover /archive/cameras/ruby-iphone</code>.</p>
+<span class="hljs-built_in">ln</span> -sf /archive/albums/Wellington_Christmas_2025/IMG_0650.HEIC /archive/cameras/Ruby_Iphone/coverPhoto</code></pre></div>
+<p>To go back to the automatic cover, remove the link with <code>rm /archive/cameras/Ruby_Iphone/coverPhoto</code>
+and run <code>camera-cover /archive/cameras/Ruby_Iphone</code>.</p>
 <h2 id="if-something-goes-differently">If something goes differently<a class="anchor" href="#if-something-goes-differently" aria-label="Link to this section"></a></h2>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
@@ -632,6 +634,10 @@ link to the device a camera is part of is its child <code>device</code>. The com
 <tr>
 <td>Change a camera&#39;s settings</td>
 <td><a href="commands.html#camera-update"><code>camera-update</code></a> <code>&lt;camera&gt; --timezone &lt;zone&gt;</code>, or <code>--clear &lt;field&gt;</code></td>
+</tr>
+<tr>
+<td>Give a camera another address than its name&#39;s</td>
+<td><a href="commands.html#camera-rename"><code>camera-rename</code></a> <code>&lt;camera&gt; --slug &lt;slug&gt;</code></td>
 </tr>
 <tr>
 <td>Say how far a camera&#39;s clock was off, from a date</td>

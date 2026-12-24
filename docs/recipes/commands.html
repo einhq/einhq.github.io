@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Recipes commands – EiN documentation</title>
-    <meta name="description" content="The commands the recipes module adds. They are there once the module is installed. 7 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
+    <meta name="description" content="The commands the recipes module adds. They are there once the module is installed. 8 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
     <meta name="theme-color" content="#12151c">
     <meta name="color-scheme" content="dark">
     <link rel="canonical" href="https://einhq.eu/docs/recipes/commands.html">
     <meta property="og:title" content="Recipes commands – EiN documentation">
-    <meta property="og:description" content="The commands the recipes module adds. They are there once the module is installed. 7 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
+    <meta property="og:description" content="The commands the recipes module adds. They are there once the module is installed. 8 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
     <meta property="og:image" content="https://einhq.eu/assets/og.jpg">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="EiN">
@@ -96,8 +96,8 @@
           <h1>Recipes commands</h1>
         </header>
         <article class="prose">
-<!-- Written by tools/reference.ts from `docs commands` on a running EiN: make reference, never by hand. --><p>The commands the recipes module adds. They are there once the module is installed. 7 of them, by name. Every command also says this with <code>--help</code>; <a href="../reference/commands.html">Commands</a> explains how to read an entry.</p>
-<p><a href="#recipe-categories">recipe-categories</a> · <a href="#recipe-cover">recipe-cover</a> · <a href="#recipe-create">recipe-create</a> · <a href="#recipe-list">recipe-list</a> · <a href="#recipe-set">recipe-set</a> · <a href="#recipe-show">recipe-show</a> · <a href="#search-recipe">search-recipe</a></p>
+<!-- Written by tools/reference.ts from `docs commands` on a running EiN: make reference, never by hand. --><p>The commands the recipes module adds. They are there once the module is installed. 8 of them, by name. Every command also says this with <code>--help</code>; <a href="../reference/commands.html">Commands</a> explains how to read an entry.</p>
+<p><a href="#recipe-categories">recipe-categories</a> · <a href="#recipe-cover">recipe-cover</a> · <a href="#recipe-create">recipe-create</a> · <a href="#recipe-list">recipe-list</a> · <a href="#recipe-rename">recipe-rename</a> · <a href="#recipe-set">recipe-set</a> · <a href="#recipe-show">recipe-show</a> · <a href="#search-recipe">search-recipe</a></p>
 <h2 id="r">R<a class="anchor" href="#r" aria-label="Link to this section"></a></h2>
 <h3 id="recipe-categories"><code>recipe-categories</code><a class="anchor" href="#recipe-categories" aria-label="Link to this section"></a></h3>
 <p>List the categories recipes are in, with how many are in each.</p>
@@ -126,8 +126,8 @@
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>recipe-cover apple-cake
-recipe-cover apple-cake baked.jpg</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>recipe-cover Apple_Cake
+recipe-cover Apple_Cake baked.jpg</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: The recipe.</p>
 <h3 id="recipe-create"><code>recipe-create</code><a class="anchor" href="#recipe-create" aria-label="Link to this section"></a></h3>
 <p>Add a recipe: its title, and its ingredients, steps and the rest if you like.</p>
@@ -247,8 +247,49 @@ recipe-cover apple-cake baked.jpg</code></pre></div>
 recipe-list --category Baking
 recipe-list cake --<span class="hljs-built_in">sort</span> newest</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: recipes (path, title, description, serves, totalMinutes, difficulty, rating, categories, lang, site), and next when there are more.</p>
+<h3 id="recipe-rename"><code>recipe-rename</code><a class="anchor" href="#recipe-rename" aria-label="Link to this section"></a></h3>
+<p>Give recipes the address their title gives now, or another, moving every link to them along. recipe-set does it by itself when the title changes.</p>
+<p><small>changes things</small></p>
+<div class="code"><pre tabindex="0"><code>recipe-rename [--slug=&lt;string&gt;] [--all] [--dry-run] [&lt;recipe...&gt;]</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[&lt;recipe...&gt;]</code></td>
+<td>the recipes, each by its path or its name in /archive/recipes.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--slug=&lt;string&gt;</code></td>
+<td>the new address, written as Capital_Underscore (default: from the title it has now)</td>
+</tr>
+<tr>
+<td><code>--all</code></td>
+<td>every recipe whose address is not Capital_Underscore, instead of the recipes named.</td>
+</tr>
+<tr>
+<td><code>--dry-run</code></td>
+<td>report what would change without changing anything.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>recipe-rename Apple_Cake --slug Sunday_Apple_Cake
+recipe-rename --all --dry-run</code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: Each recipe renamed: its title, its old and its new path; and those that could not be, with why.</p>
 <h3 id="recipe-set"><code>recipe-set</code><a class="anchor" href="#recipe-set" aria-label="Link to this section"></a></h3>
-<p>Change what a recipe says; a field given empty is taken away.</p>
+<p>Change what a recipe says; a field given empty is taken away, and a new title gives it a new address.</p>
 <p><small>changes things</small></p>
 <div class="code"><pre tabindex="0"><code>recipe-set [--title=&lt;string&gt;] [--description=&lt;string&gt;] [--serves=&lt;number&gt;] [--minutes=&lt;number&gt;] [--difficulty=&lt;number&gt;] [--rating=&lt;number&gt;] [--categories=&lt;string&gt;] [--lang=&lt;string&gt;] [--source=&lt;string&gt;] [--allergies=&lt;string&gt;] [--ingredients=&lt;string&gt;] [--steps=&lt;string&gt;] &lt;recipe&gt;</code></pre></div>
 <div class="table-scroll" role="region" tabindex="0"><table>
@@ -321,9 +362,9 @@ recipe-list cake --<span class="hljs-built_in">sort</span> newest</code></pre></
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>recipe-set apple-cake --serves 6 --rating 5
-recipe-set apple-cake --description <span class="hljs-string">&#x27;&#x27;</span></code></pre></div>
-<p>With <code>JSON_OUTPUT=1</code>: The recipe as it is now.</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>recipe-set Apple_Cake --serves 6 --rating 5
+recipe-set Apple_Cake --description <span class="hljs-string">&#x27;&#x27;</span></code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: The recipe as it is now, with its path.</p>
 <h3 id="recipe-show"><code>recipe-show</code><a class="anchor" href="#recipe-show" aria-label="Link to this section"></a></h3>
 <p>Show a recipe: its facts, ingredients and steps.</p>
 <p><small>reads only</small></p>
@@ -341,7 +382,7 @@ recipe-set apple-cake --description <span class="hljs-string">&#x27;&#x27;</span
 </tr>
 </tbody></table>
 </div>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>recipe-show apple-cake</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>recipe-show Apple_Cake</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: The recipe: path, title, description, serves, totalMinutes, difficulty, rating, categories, lang, site, source, allergyInfo, ingredients, steps and pictures.</p>
 <h2 id="s">S<a class="anchor" href="#s" aria-label="Link to this section"></a></h2>
 <h3 id="search-recipe"><code>search-recipe</code><a class="anchor" href="#search-recipe" aria-label="Link to this section"></a></h3>
@@ -387,7 +428,7 @@ recipe-set apple-cake --description <span class="hljs-string">&#x27;&#x27;</span
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/recipes/commands.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#r">R</a></li><li class="nested"><a href="#recipe-categories">recipe-categories</a></li><li class="nested"><a href="#recipe-cover">recipe-cover</a></li><li class="nested"><a href="#recipe-create">recipe-create</a></li><li class="nested"><a href="#recipe-list">recipe-list</a></li><li class="nested"><a href="#recipe-set">recipe-set</a></li><li class="nested"><a href="#recipe-show">recipe-show</a></li><li><a href="#s">S</a></li><li class="nested"><a href="#search-recipe">search-recipe</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#r">R</a></li><li class="nested"><a href="#recipe-categories">recipe-categories</a></li><li class="nested"><a href="#recipe-cover">recipe-cover</a></li><li class="nested"><a href="#recipe-create">recipe-create</a></li><li class="nested"><a href="#recipe-list">recipe-list</a></li><li class="nested"><a href="#recipe-rename">recipe-rename</a></li><li class="nested"><a href="#recipe-set">recipe-set</a></li><li class="nested"><a href="#recipe-show">recipe-show</a></li><li><a href="#s">S</a></li><li class="nested"><a href="#search-recipe">search-recipe</a></li></ul></aside>
     </div>
   </body>
 </html>

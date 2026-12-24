@@ -119,6 +119,46 @@ Removing the module never removes the folders under `/archive`, since they hold 
 [The tree](../concepts/tree.md#archive-the-content) describes them, and the labels in
 `/archive/tags`, which are EiN's own.
 
+### Addresses
+
+A person, an album, a location and a camera each have a page and a folder, both named after them:
+the words of the name with a capital each and `_` between them, accented letters written without the
+accent, and signs left out.
+
+| Name                         | Its folder                                     |
+| ---------------------------- | ---------------------------------------------- |
+| Helen Okafor                 | `/archive/people/Helen_Okafor`                 |
+| Åsa Öberg-Lind               | `/archive/people/Asa_Oberg-Lind`               |
+| Christmas in Wellington 2025 | `/archive/albums/Christmas_In_Wellington_2025` |
+| The cottage at Malpas        | `/archive/locations/The_Cottage_At_Malpas`     |
+| Jon's X-Pro1                 | `/archive/cameras/Jons_X-Pro1`                 |
+
+A double name keeps its hyphen, and a camera the capitals of its model. When the address is taken,
+the next one gets a number after it, such as `Helen_Okafor-2`. The dialogs that create a person, a
+location or a camera say that it exists already instead, since it may be the same one.
+
+**When you change the name, the address follows**, whether you do it in the **Edit** dialog or in the
+[terminal](../shell/terminal.md). Everything that refers to it follows in the same step: photos,
+relatives, homes, covers, albums in a series, links from other albums. A link made for someone
+without an account goes on working. A bookmark to the old address, or one you sent somebody, stops
+working.
+
+To give one an address other than its name's, use `person-rename`, `album-rename`, `location-rename`
+or `camera-rename`:
+
+```bash
+# in EiN's terminal
+album-rename --dry-run "/archive/albums/Summer 1987" --slug Falmouth_1987
+album-rename "/archive/albums/Summer 1987" --slug Falmouth_1987
+```
+
+`--dry-run` shows how many links follow without changing anything, and `--verbose` lists them.
+Without `--slug` it gets the address its name gives now.
+
+Albums, people, locations and cameras added by an older EiN may have addresses written otherwise,
+with spaces or in lower case. They go on working. `album-rename --all`, and the same for the other
+three, writes them all as above; try it with `--dry-run` first.
+
 ## Start using it
 
 1. **Upload.** Open **Staging** in the sidebar (or **Create**, the plus, then **Upload**), click
@@ -128,9 +168,9 @@ Removing the module never removes the folders under `/archive`, since they hold 
 2. **Sort in staging.** A few minutes after the files are prepared, open **Staging** in the sidebar,
    then the category, then **Sort**. Each group shows its proposal, such as **Create album “…”**,
    which <kbd>Enter</kbd> accepts on a computer; or choose **Create album…** in the group's ⋯ menu,
-   check the **Name** and choose **Create album**. The pictures leave staging for the album, which is now under **Albums**. Every
+   check the **Name** (and, if you like, the rest, and who sees it under **Access**) and choose **Create album**. The pictures leave staging for the album, which is now under **Albums**. Every
    decision can be undone. See [Sorting in staging](staging.md).
-3. **Share an album.** Open the album and choose **Access** in its header. A new album is
+3. **Share an album.** Open the album, choose **Edit** in its header, then the **Access** tab. A new album is
    seen only by you unless the administrator has chosen a group to share with. Under **People with
    access**, choose **Everyone with an account**, a group or a person, then **Save**; for someone
    without an account, choose **Create link** under **Share with a link**. See

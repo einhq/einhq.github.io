@@ -190,7 +190,7 @@ share it. Some common choices:
 | Some accounts are not family, such as friends you share a single album with  | a family group as **Group** (see step 5), with **Everyone else** at **None** |
 
 Each row is saved on its own with **Save change**. A change applies to what is created afterwards;
-albums that exist keep their sharing, which you change with **Access**, as
+albums that exist keep their sharing, which you change under **Edit**, on the **Access** tab, as
 [Access](../guide/access.md) shows. Each person can
 also narrow what they create, under **Profile → Preferences → Who has access to what you
 create**.

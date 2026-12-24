@@ -77,7 +77,7 @@ With `JSON_OUTPUT=1`: One entry per game: its path and the attributes written, o
 
 ### `games-fetch`
 
-Fetch a free game a game module offers, as Download on the Games page does: its release is fetched, checked against its SHA-256 and, a zip, unpacked, and what the module keeps of it moved into a new game named as the offer in /archive/games, whose module's description is kept on it, or, for what is no game but what the module's games play on, into the module's data folder in /var/lib/games; readable by everyone when the offer is public. A game whose module fetches it itself is fetched with the module's own command.
+Fetch a free game a game module offers, as Download on the Games page does: its release is fetched, checked against its SHA-256 and, a zip, unpacked, and what the module keeps of it moved into a new game in /archive/games, named as the offer or, when another game has that name, as the module and the offer (rover-demo), whose module's description is kept on it, or, for what is no game but what the module's games play on, into the module's data folder in /var/lib/games; readable by everyone when the offer is public. A game whose module fetches it itself is fetched with the module's own command, which names it as the offer.
 
 <small>administrators only · changes things</small>
 
@@ -93,6 +93,8 @@ games-fetch <module> <game>
 ```bash
 games-fetch rover demo
 ```
+
+With `JSON_OUTPUT=1`: Where the game is, its path; for what is no game, the module's data folder.
 
 ### `games-host`
 

@@ -252,8 +252,8 @@ The Archive's thumbnails, video renditions, faces, picture vectors, transcriptio
 
    ```bash
    # in EiN's terminal
-   regenerate /archive/albums/cornwall-1968            # what is missing
-   regenerate --force /archive/albums/cornwall-1968    # everything again
+   regenerate /archive/albums/Cornwall_1968            # what is missing
+   regenerate --force /archive/albums/Cornwall_1968    # everything again
    ```
 
 ## Assistant

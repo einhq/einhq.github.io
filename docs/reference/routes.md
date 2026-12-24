@@ -269,7 +269,7 @@ most languages speak. The Web UI sends its uploads this way.
 These addresses exist with the [Archive](../archive/index.md) installed.
 
 Addresses with `<name>` take the name of the node in the tree, which has `_` for spaces: Helen
-Okafor is `/people/Helen_Okafor` ([A person's address](../archive/people.md#a-persons-address)), and a camera
+Okafor is `/people/Helen_Okafor` ([Addresses](../archive/index.md#addresses)), and a camera
 is `/cameras/Canon_EOS_5D_Mark_III`. Addresses with `<path>` take the node's whole path, URL-encoded.
 
 ### Browsing

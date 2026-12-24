@@ -387,7 +387,8 @@ in `/var/lib/games/servers`, a folder for each game, which the game reaches by a
   name of its own.
 - For a game module whose players play directly with one another, Games' own service,
   `games-relay`, runs the game: it runs none of the game itself, and passes each player's moves to
-  the others.
+  the others. It takes up a module installed while it runs within a minute, without a restart;
+  until then, starting a server says that it does not run that module's games yet.
 
 When the service is not running, starting a server says so, and nobody can host its games until an
 administrator starts it, on the **Status** page's **Services** tab or in the terminal:

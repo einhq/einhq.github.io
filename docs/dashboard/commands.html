@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Dashboards commands – EiN documentation</title>
-    <meta name="description" content="The commands the dashboards module adds. They are there once the module is installed. 10 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
+    <meta name="description" content="The commands the dashboards module adds. They are there once the module is installed. 11 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
     <meta name="theme-color" content="#12151c">
     <meta name="color-scheme" content="dark">
     <link rel="canonical" href="https://einhq.eu/docs/dashboard/commands.html">
     <meta property="og:title" content="Dashboards commands – EiN documentation">
-    <meta property="og:description" content="The commands the dashboards module adds. They are there once the module is installed. 10 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
+    <meta property="og:description" content="The commands the dashboards module adds. They are there once the module is installed. 11 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
     <meta property="og:image" content="https://einhq.eu/assets/og.jpg">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="EiN">
@@ -96,8 +96,8 @@
           <h1>Dashboards commands</h1>
         </header>
         <article class="prose">
-<!-- Written by tools/reference.ts from `docs commands` on a running EiN: make reference, never by hand. --><p>The commands the dashboards module adds. They are there once the module is installed. 10 of them, by name. Every command also says this with <code>--help</code>; <a href="../reference/commands.html">Commands</a> explains how to read an entry.</p>
-<p><a href="#dashboard-card-add">dashboard-card-add</a> · <a href="#dashboard-card-remove">dashboard-card-remove</a> · <a href="#dashboard-card-set">dashboard-card-set</a> · <a href="#dashboard-cards">dashboard-cards</a> · <a href="#dashboard-copy">dashboard-copy</a> · <a href="#dashboard-create">dashboard-create</a> · <a href="#dashboard-set">dashboard-set</a> · <a href="#dashboard-show">dashboard-show</a> · <a href="#dashboards">dashboards</a> · <a href="#renamed-dashboard">renamed-dashboard</a></p>
+<!-- Written by tools/reference.ts from `docs commands` on a running EiN: make reference, never by hand. --><p>The commands the dashboards module adds. They are there once the module is installed. 11 of them, by name. Every command also says this with <code>--help</code>; <a href="../reference/commands.html">Commands</a> explains how to read an entry.</p>
+<p><a href="#dashboard-card-add">dashboard-card-add</a> · <a href="#dashboard-card-remove">dashboard-card-remove</a> · <a href="#dashboard-card-set">dashboard-card-set</a> · <a href="#dashboard-cards">dashboard-cards</a> · <a href="#dashboard-copy">dashboard-copy</a> · <a href="#dashboard-create">dashboard-create</a> · <a href="#dashboard-set">dashboard-set</a> · <a href="#dashboard-show">dashboard-show</a> · <a href="#dashboards">dashboards</a> · <a href="#moved-dashboard">moved-dashboard</a> · <a href="#renamed-dashboard">renamed-dashboard</a></p>
 <h2 id="d">D<a class="anchor" href="#d" aria-label="Link to this section"></a></h2>
 <h3 id="dashboard-card-add"><code>dashboard-card-add</code><a class="anchor" href="#dashboard-card-add" aria-label="Link to this section"></a></h3>
 <p>Put a card on a dashboard.</p>
@@ -425,6 +425,30 @@ dashboard-set Kitchen --title <span class="hljs-string">&#x27;Kitchen wall&#x27;
 <div class="code"><pre tabindex="0"><code>dashboards</code></pre></div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>dashboards</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: One entry per dashboard: path, name, color, description, columns, its cards laid out as tiles (x, y, w, h, color), owner, modified, and whether you may change it.</p>
+<h2 id="m">M<a class="anchor" href="#m" aria-label="Link to this section"></a></h2>
+<h3 id="moved-dashboard"><code>moved-dashboard</code><a class="anchor" href="#moved-dashboard" aria-label="Link to this section"></a></h3>
+<p>Have the cards on everyone&#39;s dashboards that show something that was moved, such as an album with a new name or a picture in it, find it at its new path. EiN runs it after every move; run it yourself for something moved before it did. A card whose path still leads somewhere is left as it is.</p>
+<p><small>administrators only · changes things</small></p>
+<div class="code"><pre tabindex="0"><code>moved-dashboard &lt;from&gt; [&lt;to&gt;]</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&lt;from&gt;</code></td>
+<td>the path it had; or - to read moves from stdin, a line of JSON for each: {&quot;from&quot;: &quot;…&quot;, &quot;to&quot;: &quot;…&quot;}.</td>
+</tr>
+<tr>
+<td><code>[&lt;to&gt;]</code></td>
+<td>the path it has now.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>moved-dashboard /archive/albums/Sommar_2020 /archive/albums/Sommaren_I_Exempelby</code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: dashboards, the paths of those that were changed.</p>
 <h2 id="r">R<a class="anchor" href="#r" aria-label="Link to this section"></a></h2>
 <h3 id="renamed-dashboard"><code>renamed-dashboard</code><a class="anchor" href="#renamed-dashboard" aria-label="Link to this section"></a></h3>
 <p>Have the cards on everyone&#39;s dashboards that show something in an account&#39;s or a group&#39;s home, such as a todo list, find it under the home&#39;s new name. user-rename and group-rename run it; run it yourself when one warned that a dashboard still has the old name, or for a home renamed before.</p>
@@ -460,7 +484,7 @@ dashboard-set Kitchen --title <span class="hljs-string">&#x27;Kitchen wall&#x27;
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/dashboard/commands.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#d">D</a></li><li class="nested"><a href="#dashboard-card-add">dashboard-card-add</a></li><li class="nested"><a href="#dashboard-card-remove">dashboard-card-remove</a></li><li class="nested"><a href="#dashboard-card-set">dashboard-card-set</a></li><li class="nested"><a href="#dashboard-cards">dashboard-cards</a></li><li class="nested"><a href="#dashboard-copy">dashboard-copy</a></li><li class="nested"><a href="#dashboard-create">dashboard-create</a></li><li class="nested"><a href="#dashboard-set">dashboard-set</a></li><li class="nested"><a href="#dashboard-show">dashboard-show</a></li><li class="nested"><a href="#dashboards">dashboards</a></li><li><a href="#r">R</a></li><li class="nested"><a href="#renamed-dashboard">renamed-dashboard</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#d">D</a></li><li class="nested"><a href="#dashboard-card-add">dashboard-card-add</a></li><li class="nested"><a href="#dashboard-card-remove">dashboard-card-remove</a></li><li class="nested"><a href="#dashboard-card-set">dashboard-card-set</a></li><li class="nested"><a href="#dashboard-cards">dashboard-cards</a></li><li class="nested"><a href="#dashboard-copy">dashboard-copy</a></li><li class="nested"><a href="#dashboard-create">dashboard-create</a></li><li class="nested"><a href="#dashboard-set">dashboard-set</a></li><li class="nested"><a href="#dashboard-show">dashboard-show</a></li><li class="nested"><a href="#dashboards">dashboards</a></li><li><a href="#m">M</a></li><li class="nested"><a href="#moved-dashboard">moved-dashboard</a></li><li><a href="#r">R</a></li><li class="nested"><a href="#renamed-dashboard">renamed-dashboard</a></li></ul></aside>
     </div>
   </body>
 </html>

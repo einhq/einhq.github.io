@@ -214,17 +214,19 @@ signed in. A filter that matches nothing says <code>No locations found matching 
 <li>The <strong>Create Location</strong> dialog opens with a map beside the fields. Type a <strong>Name</strong>, for example
 <code>The cottage at Malpas</code>. It is the only field you must fill in.</li>
 <li>If the place has an address, type it under <strong>Address</strong> as it was written down: street and
-number, postcode and town. The hint reads &quot;Looked up on the map when no coordinates are given,
-and again whenever it is edited.&quot;</li>
-<li>If you know exactly where it is, click the map under <strong>Coordinates</strong>, or type <strong>Latitude</strong> and
-<strong>Longitude</strong>. A marker shows the spot.</li>
+number, postcode and town. The hint reads &quot;As it was written down. It is
+looked up on the map when no place is marked there.&quot;</li>
+<li>If you know exactly where it is, click the map under <strong>On the map</strong>, as a <strong>Circle</strong> or a
+<strong>Polygon</strong>, the same as when you
+<a href="#change-a-locations-name-address-or-description">edit a location</a>.</li>
+<li><strong>City</strong>, <strong>Country</strong>, <strong>Description</strong> and <strong>Labels</strong> are optional. The <strong>Access</strong> tab says who will see the location.</li>
 <li>Press <strong>Create</strong>. The location&#39;s page opens.</li>
 </ol>
 <p>What happens next depends on what you gave:</p>
 <ul>
-<li><strong>Coordinates</strong> make the location a point, set by hand. An address you typed is kept as written
+<li><strong>A place on the map</strong> is kept as you drew it, set by hand. An address you typed is kept as written
 and not looked up.</li>
-<li><strong>An address and no coordinates</strong>: EiN looks the address up in the background, a few seconds after
+<li><strong>An address and no place on the map</strong>: EiN looks the address up in the background, a few seconds after
 you press <strong>Create</strong>. Reload the location&#39;s page to see the answer: a circle with a radius of
 50 m on the building, a list of suggestions to choose from, or still &quot;No location set yet.&quot; when
 nothing matched. See
@@ -238,9 +240,8 @@ give the location a circle or a polygon; see <a href="#draw-a-circle-or-a-polygo
 A point can be turned into a circle there too.</p>
 </aside>
 <p>If the dialog says &quot;Give both latitude and longitude, or neither.&quot;, fill in the other half or
-empty both. The page&#39;s web address is made from the name, <code>/locations/the-cottage-at-malpas</code> for
-the example, so two locations whose names give the same web address cannot both exist. When the
-dialog reports an error for that reason, choose another name.</p>
+empty both. The page&#39;s web address is made from the name (<a href="index.html#addresses">Addresses</a>), so when
+a location has the address already, the dialog reports an error. Choose another name.</p>
 <h2 id="where-a-locations-position-comes-from">Where a location&#39;s position comes from<a class="anchor" href="#where-a-locations-position-comes-from" aria-label="Link to this section"></a></h2>
 <p>A location gets its place on the map from the first of these that gives one:</p>
 <ol>
@@ -316,7 +317,7 @@ is named after the town or village around it. The next stay within 150 m of it i
 <p>A new location gets a circle with a radius of 150 m, so the pictures taken inside it join it as
 pictures join any location (see <a href="#how-pictures-join-a-location">How pictures join a location</a>).</p>
 <p>When you rename such a location in <strong>Edit location</strong>, your name stays, whatever track stays
-there later. Out at sea, where nothing has a name, a stay gets no location. When a lookup fails,
+there later, and the page&#39;s address follows it. Out at sea, where nothing has a name, a stay gets no location. When a lookup fails,
 because OpenStreetMap&#39;s services are busy or out of reach, the stay is looked up again the next time
 the track&#39;s trips are found again.</p>
 <p>EiN keeps what the services answered, in <code>/archive/sources/places</code>, so each place is asked about
@@ -379,10 +380,10 @@ weather-forecast --place=Göteborg --days=3 --hours=12
 weather-forecast --lat=48.85 --lng=-3.01</code></pre></div>
 <h2 id="a-locations-page">A location&#39;s page<a class="anchor" href="#a-locations-page" aria-label="Link to this section"></a></h2>
 <p>The header shows the location&#39;s name and address, the people who live there, and its labels. If
-you may change the location, it also has <strong>Access</strong>, <strong>Edit</strong> and a ⋮ menu with <strong>Add event</strong> and
-<strong>Move to trash</strong>. On a phone all of these are in the ⋮ menu. Access to a location works as for
-anything else; see <a href="../guide/access.html">Access</a>.</p>
-<figure class="shot"><a href="../../assets/shots/place@2x.webp"><img src="../../assets/shots/place.webp" srcset="../../assets/shots/place.webp 1x, ../../assets/shots/place@2x.webp 2x" alt="The location page of The cottage at Malpas: its map across the header, Freya Wrenfield under the name, Access and Edit at the top right, and the tabs Info, Map and Media; on the Info tab its timeline of Arthur, Peggy and Freya Wrenfield moving in and out from 1999 to 2021 on the left, and on the right Place with the position 50.24400, -5.02700, &quot;Set by hand&quot; and &quot;Circle, radius 300 m&quot;, and Residents listing Freya Wrenfield since 2021 as current, Arthur Wrenfield 1999 – 2014 and Peggy Wrenfield 1999 – 2021" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>The Info tab puts who lived here, and when, beside where the place lies and the shape that decides which pictures belong to it.</figcaption></figure>
+you may change the location, it also has <strong>Edit</strong> and a ⋮ menu with <strong>Add event</strong> and
+<strong>Move to trash</strong>. On a phone all of these are in the ⋮ menu. Who sees the location is on the
+<strong>Access</strong> tab of the <strong>Edit</strong> dialog; see <a href="../guide/access.html">Access</a>.</p>
+<figure class="shot"><a href="../../assets/shots/place@2x.webp"><img src="../../assets/shots/place.webp" srcset="../../assets/shots/place.webp 1x, ../../assets/shots/place@2x.webp 2x" alt="The location page of The cottage at Malpas: its map across the header, Freya Wrenfield under the name, Edit at the top right, and the tabs Info, Map and Media; on the Info tab its timeline of Arthur, Peggy and Freya Wrenfield moving in and out from 1999 to 2021 on the left, and on the right Place with the position 50.24400, -5.02700, &quot;Set by hand&quot; and &quot;Circle, radius 300 m&quot;, and Residents listing Freya Wrenfield since 2021 as current, Arthur Wrenfield 1999 – 2014 and Peggy Wrenfield 1999 – 2021" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>The Info tab puts who lived here, and when, beside where the place lies and the shape that decides which pictures belong to it.</figcaption></figure>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -404,7 +405,7 @@ anything else; see <a href="../guide/access.html">Access</a>.</p>
 </tr>
 </tbody></table>
 </div>
-<p>The page&#39;s web address keeps the tab, for example <code>/locations/the-cottage-at-malpas?tab=media</code>, so
+<p>The page&#39;s web address keeps the tab, for example <code>/locations/The_Cottage_At_Malpas?tab=media</code>, so
 you can link straight to it.</p>
 <h3 id="the-info-tab">The Info tab<a class="anchor" href="#the-info-tab" aria-label="Link to this section"></a></h3>
 <p>On the left is the location&#39;s <strong>timeline</strong>: its residents moving in and out, its own events and
@@ -502,7 +503,8 @@ press <strong>Save</strong>, and the location becomes that circle.</li>
 <p>If saving fails, the dialog stays open with the reason: &quot;a polygon needs at least three corners&quot;
 or &quot;a location needs a name&quot;.</p>
 <h2 id="change-a-locations-name-address-or-description">Change a location&#39;s name, address or description<a class="anchor" href="#change-a-locations-name-address-or-description" aria-label="Link to this section"></a></h2>
-<p>Press <strong>Edit</strong> on the location. The <strong>Edit location</strong> dialog has these fields beside the map:</p>
+<p>Press <strong>Edit</strong> on the location. The <strong>Edit location</strong> dialog has a tab for who sees
+it, <strong>Access</strong>, and under <strong>Details</strong> these fields beside the map:</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -512,7 +514,7 @@ or &quot;a location needs a name&quot;.</p>
 </thead>
 <tbody><tr>
 <td><strong>Name</strong></td>
-<td>Required. A changed name shows everywhere; the page&#39;s web address stays the same.</td>
+<td>Required. A changed name shows everywhere, and the page&#39;s <a href="index.html#addresses">address</a> follows it.</td>
 </tr>
 <tr>
 <td><strong>Address</strong></td>
@@ -906,6 +908,10 @@ point outside your region gets at most the name of its country.</p>
 <td><a href="commands.html#location-update"><code>location-update</code></a></td>
 </tr>
 <tr>
+<td>Give a location another address than its name&#39;s</td>
+<td><a href="commands.html#location-rename"><code>location-rename</code></a> <code>&lt;location&gt; --slug &lt;slug&gt;</code></td>
+</tr>
+<tr>
 <td>Link the pictures inside a location&#39;s shape at once</td>
 <td><a href="commands.html#location-link-media"><code>location-link-media</code></a> <code>--location &lt;location&gt;</code></td>
 </tr>
@@ -956,7 +962,7 @@ are on that location&#39;s <strong>Media</strong> tab;</li>
 <li><strong>The page shows the old position after you changed the address.</strong> The lookup runs in the
 background. Reload the page after a few seconds. A location set by hand does not move for an
 address.</li>
-<li><strong>Edit, Access and the ⋮ menu are missing.</strong> You may not change this location. Ask whoever owns it
+<li><strong>Edit and the ⋮ menu are missing.</strong> You may not change this location. Ask whoever owns it
 to share it with you; see <a href="../guide/access.html">Access</a>.</li>
 <li><strong>The map is grey, with thumbnails and pins but no streets.</strong> Your browser cannot reach the tile
 servers: you are offline, or a network filter blocks <code>tile.openstreetmap.org</code> or

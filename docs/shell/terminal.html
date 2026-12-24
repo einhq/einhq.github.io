@@ -123,7 +123,7 @@ with a keyboard attached. From your own computer you can also reach the same she
 <a href="#use-the-same-shell-over-ssh">Use the same shell over SSH</a>).</p>
 <p>Administrators have one more way in: in the <strong>Nodes</strong> explorer, right-click a folder and choose
 <strong>Open terminal here</strong>. EiN opens a new tab and types <code>cd</code> to that folder for you.</p>
-<figure class="shot"><a href="../../assets/shots/terminal@2x.webp"><img src="../../assets/shots/terminal.webp" srcset="../../assets/shots/terminal.webp 1x, ../../assets/shots/terminal@2x.webp 2x" alt="The terminal filling the window: ls /archive lists albums, cameras, dashboards, locations, people, recipes, sources, tags and tracks; a find counts 19 people; person-info prints Peggy Wrenfield's names, dates, relations, homes and events; and cat draws a photo from the christmas-2019 album" width="840" height="780" loading="lazy" decoding="async"></a><figcaption>The terminal works on the same tree the pages show: people, albums and photos are paths you can list, read and open.</figcaption></figure>
+<figure class="shot"><a href="../../assets/shots/terminal@2x.webp"><img src="../../assets/shots/terminal.webp" srcset="../../assets/shots/terminal.webp 1x, ../../assets/shots/terminal@2x.webp 2x" alt="The terminal filling the window: ls /archive lists albums, cameras, dashboards, locations, people, recipes, sources, tags and tracks; a find counts 19 people; person-info prints Peggy Wrenfield's names, dates, relations, homes and events; and cat draws a photo from the Christmas_2019 album" width="840" height="780" loading="lazy" decoding="async"></a><figcaption>The terminal works on the same tree the pages show: people, albums and photos are paths you can list, read and open.</figcaption></figure>
 <h3 id="read-the-prompt">Read the prompt<a class="anchor" href="#read-the-prompt" aria-label="Link to this section"></a></h3>
 <p>The prompt says who you are and where you are:</p>
 <div class="code"><pre tabindex="0"><code>helen@:~$</code></pre></div>
@@ -132,7 +132,7 @@ with a keyboard attached. From your own computer you can also reach the same she
 <li>Between <code>@</code> and <code>:</code> stands the host name, which is empty unless you set one, for example with
 <code>export HOSTNAME=ein</code> in your <code>~/.bashrc</code>.</li>
 <li><code>~</code> is the folder you are in. <code>~</code> stands for your home folder, <code>/home/helen</code>; elsewhere you see the
-path, such as <code>/archive/albums/christmas-2019</code>.</li>
+path, such as <code>/archive/albums/Christmas_2019</code>.</li>
 <li><code>$</code> becomes <code>#</code> when the shell acts as an administrator.</li>
 </ul>
 <p>Folders and files are nodes of EiN&#39;s tree: paths start at <code>/</code>, <code>..</code> is the folder above, and <code>cd</code>
@@ -146,7 +146,7 @@ first tab is called <strong>Session 1</strong>, and a new one takes the lowest n
 <strong>Session 2</strong> closed, the next is <strong>Session 2</strong> again. If the terminal is hidden,
 <kbd>Alt</kbd>+<kbd>N</kbd> adds the tab without showing it.</li>
 <li><strong>Know which is which</strong>: once a tab&#39;s shell has reported its folder, the tab shows that path
-instead of its name, such as <code>/home/helen</code> or <code>/archive/albums/christmas-2019</code>.</li>
+instead of its name, such as <code>/home/helen</code> or <code>/archive/albums/Christmas_2019</code>.</li>
 <li><strong>Switch</strong>: click a tab, or press <kbd>Alt</kbd>+<kbd>←</kbd> and <kbd>Alt</kbd>+<kbd>→</kbd>.</li>
 <li><strong>Close a tab</strong>: choose its <strong>×</strong>, or press <kbd>Alt</kbd>+<kbd>W</kbd> while you are typing in it.
 Closing a tab ends its shell and everything running in it. The last tab has no <strong>×</strong> and cannot be
@@ -264,7 +264,7 @@ you may only read fails and is listed under <strong>Uploads</strong>.</p>
 <p><code>cat</code> on a picture or a video draws it right in the terminal, 20 lines tall, wherever the file is in
 the tree. Here it draws a photo in one of the Archive&#39;s albums:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
-<span class="hljs-built_in">cd</span> /archive/albums/christmas-2019 &amp;&amp; <span class="hljs-built_in">cat</span> 20191225_155434.jpg</code></pre></div>
+<span class="hljs-built_in">cd</span> /archive/albums/Christmas_2019 &amp;&amp; <span class="hljs-built_in">cat</span> 20191225_155434.jpg</code></pre></div>
 <ul>
 <li><code>cat -s</code> draws it half as tall, <code>cat -l</code> twice as tall.</li>
 <li><code>export MEDIA_LINES=30</code> changes the height for the rest of the session (see

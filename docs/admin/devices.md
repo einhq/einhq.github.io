@@ -54,7 +54,7 @@ automation it is, with that person's rights.
 
 ### Share a device
 
-A member shares a device on its page with **Access**, as anything else is shared
+A member shares a device on the **Access** tab of its page's **Edit** dialog, as anything else is shared
 ([Access](../guide/access.md)): a person or a group to **view** sees the device, its readings and
 its history; to **edit** they also switch its controls, write to it and share it on. Sharing a device
 shares every endpoint in it, and an endpoint its driver adds later is shared the same way. In the

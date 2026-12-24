@@ -2,7 +2,7 @@
 
 # Commands
 
-Every command an EiN with all its modules has: 536 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
+Every command an EiN with all its modules has: 541 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
 
 ## Reading an entry
 
@@ -21,7 +21,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Core
 
-[All 249 in full](commands-core.md).
+[All 251 in full](commands-core.md).
 
 | Command | What it does |
 | --- | --- |
@@ -157,6 +157,8 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [nohup](commands-core.md#nohup) | run a command detached, immune to shell hang-up, logging to /var/logs/jobs. |
 | [onthisday](commands-core.md#onthisday) | What the archive has from a calendar day (MM-DD, default today) in earlier years, from every onthisday-* command on PATH. |
 | [parse-search](commands-core.md#parse-search) | A search's words read as filters — subjects, an area, years, kinds — by the command CFG_SEARCH_PARSER names, or as words when it names none. |
+| [path-follower](commands-core.md#path-follower) | Have paths written into files, as a dashboard's cards and an automation's folders are, follow the nodes that are moved (long-running) |
+| [path-moved](commands-core.md#path-moved) | Have what people wrote into files by path, such as a dashboard's cards and an automation's folders, follow a node that was moved: each module's moved-* command writes the new path in its own files. The path-follower service runs it after every move; run it yourself for one made while that was stopped or before EiN did this. A path that still leads somewhere is left as it is. |
 | [pipeline](commands-core.md#pipeline) | Manage pipelines. |
 | [pipeline-cancel](commands-core.md#pipeline-cancel) | Cancel a running pipeline. |
 | [pipeline-define](commands-core.md#pipeline-define) | Register a pipeline definition from a YAML file. |
@@ -455,7 +457,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Automation
 
-[All 11 in full](../automation/commands.md).
+[All 12 in full](../automation/commands.md).
 
 | Command | What it does |
 | --- | --- |
@@ -469,11 +471,12 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [automation-status](../automation/commands.md#automation-status) | Whether the automation engine runs, how many automations it runs, the actions they took and the ones it holds back, and why; or, given one, what each of its nodes last did. |
 | [automation-trigger](../automation/commands.md#automation-trigger) | Press a button node of a running automation: what it is wired to runs now, as its owner. |
 | [automations](../automation/commands.md#automations) | The automations, whose each is, whether it runs, and what is wrong with those that do not. |
+| [moved-automation](../automation/commands.md#moved-automation) | Have people's automations that watch a folder that was moved, such as one in an album with a new name, watch it at its new path, and say which shell lines and scripts still name the old one, which are for their owner to change. EiN runs it after every move; run it yourself for something moved before it did. A folder whose path still leads somewhere is left as it is. |
 | [renamed-automation](../automation/commands.md#renamed-automation) | Have people's automations that watch a folder in an account's or a group's home watch it under the home's new name, and say which shell lines and scripts still name the old one, which are for their owner to change. user-rename and group-rename run it; run it yourself when one warned that an automation still has the old name, or for a home renamed before. |
 
 ## Dashboards
 
-[All 10 in full](../dashboard/commands.md).
+[All 11 in full](../dashboard/commands.md).
 
 | Command | What it does |
 | --- | --- |
@@ -486,6 +489,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [dashboard-set](../dashboard/commands.md#dashboard-set) | Change a dashboard's title, colour, description, columns, look or wall. |
 | [dashboard-show](../dashboard/commands.md#dashboard-show) | Show one dashboard: its cards, each with the route it is drawn with. |
 | [dashboards](../dashboard/commands.md#dashboards) | List the dashboards you can see. |
+| [moved-dashboard](../dashboard/commands.md#moved-dashboard) | Have the cards on everyone's dashboards that show something that was moved, such as an album with a new name or a picture in it, find it at its new path. EiN runs it after every move; run it yourself for something moved before it did. A card whose path still leads somewhere is left as it is. |
 | [renamed-dashboard](../dashboard/commands.md#renamed-dashboard) | Have the cards on everyone's dashboards that show something in an account's or a group's home, such as a todo list, find it under the home's new name. user-rename and group-rename run it; run it yourself when one warned that a dashboard still has the old name, or for a home renamed before. |
 
 ## Devices
@@ -556,7 +560,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [games-added](../games/commands.md#games-added) | Sort the games an upload added into new ones and copies of a game of their module already here, and remove the copies: a game of one file is the same as another whose file's SHA-256 is its, one of more files as another holding the same files. What the module says of each new game is kept on its node (games-describe). The Games page runs it as an upload lands, and says which games were here already. |
 | [games-adopt](../games/commands.md#games-adopt) | Make a game from where a game module kept it before games were nodes, a file or a folder, a game of the module in /archive/games: the file, or the folder's files, moved into it and the folder removed; the links that led to the game, players' favourites, led to it; each player's saves of it named as the game, from its old id; and what the module says of it kept on it. A game module's setup runs it once over its old folder. |
 | [games-describe](../games/commands.md#games-describe) | Keep on each game's node, as its attributes, what its game module's list command says of it: its title as name, genre, description, year, developer, publisher, players, platform, and the game it needs. Search finds a game by them. An upload, a download and the move of the games run it. |
-| [games-fetch](../games/commands.md#games-fetch) | Fetch a free game a game module offers, as Download on the Games page does: its release is fetched, checked against its SHA-256 and, a zip, unpacked, and what the module keeps of it moved into a new game named as the offer in /archive/games, whose module's description is kept on it, or, for what is no game but what the module's games play on, into the module's data folder in /var/lib/games; readable by everyone when the offer is public. A game whose module fetches it itself is fetched with the module's own command. |
+| [games-fetch](../games/commands.md#games-fetch) | Fetch a free game a game module offers, as Download on the Games page does: its release is fetched, checked against its SHA-256 and, a zip, unpacked, and what the module keeps of it moved into a new game in /archive/games, named as the offer or, when another game has that name, as the module and the offer (rover-demo), whose module's description is kept on it, or, for what is no game but what the module's games play on, into the module's data folder in /var/lib/games; readable by everyone when the offer is public. A game whose module fetches it itself is fetched with the module's own command, which names it as the offer. |
 | [games-host](../games/commands.md#games-host) | Host a game that others here join, and whoever holds a share link to the game made with --sockets: its module's service runs it until you stop it with games-stop or nobody has played for five minutes. A game may be hosted many times over, up to 3 at once by one person and 8 at once in all. |
 | [games-join](../games/commands.md#games-join) | The way into a hosted game: its socket node, which a player's page connects to and carries the game's datagrams both ways over, and the address the game connects to. |
 | [games-list](../games/commands.md#games-list) | List the game modules installed and their games: each module's drop-in in /etc/games.d, and the games its list command answers, run as the caller. |
@@ -601,7 +605,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Recipes
 
-[All 7 in full](../recipes/commands.md).
+[All 8 in full](../recipes/commands.md).
 
 | Command | What it does |
 | --- | --- |
@@ -609,7 +613,8 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [recipe-cover](../recipes/commands.md#recipe-cover) | Make one of a recipe's pictures the one it is shown with; with none named, its first, when it has no cover yet. |
 | [recipe-create](../recipes/commands.md#recipe-create) | Add a recipe: its title, and its ingredients, steps and the rest if you like. |
 | [recipe-list](../recipes/commands.md#recipe-list) | List the recipes, by title or the newest first, in a category or with words in their title. |
-| [recipe-set](../recipes/commands.md#recipe-set) | Change what a recipe says; a field given empty is taken away. |
+| [recipe-rename](../recipes/commands.md#recipe-rename) | Give recipes the address their title gives now, or another, moving every link to them along. recipe-set does it by itself when the title changes. |
+| [recipe-set](../recipes/commands.md#recipe-set) | Change what a recipe says; a field given empty is taken away, and a new title gives it a new address. |
 | [recipe-show](../recipes/commands.md#recipe-show) | Show a recipe: its facts, ingredients and steps. |
 | [search-recipe](../recipes/commands.md#search-recipe) | Search recipes by title or description. |
 

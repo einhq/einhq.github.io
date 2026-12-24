@@ -113,7 +113,7 @@ command's exit status. That is what a script on your own computer wants:
 ```bash
 # on your own computer
 ssh -p 2222 helen@ein.local 'ls /archive/albums'
-ssh -p 2222 helen@ein.local 'JSON_OUTPUT=1 ls -l /archive/albums/cornwall-1968' | jq .
+ssh -p 2222 helen@ein.local 'JSON_OUTPUT=1 ls -l /archive/albums/Cornwall_1968' | jq .
 ```
 
 The examples on this page use the [Archive](../archive/index.md)'s albums, which are there once it is
@@ -152,7 +152,7 @@ Note the capital `-P` for the port in `sftp` and `scp`, where `ssh` takes a lowe
 in your home folder. Then move around and copy as on any server:
 
 ```text
-sftp> cd /archive/albums/cornwall-1968
+sftp> cd /archive/albums/Cornwall_1968
 sftp> get beach.jpg
 sftp> put harbour.jpg
 sftp> bye
@@ -163,7 +163,7 @@ sftp> bye
 ```bash
 # on your own computer
 scp -P 2222 harbour.jpg helen@ein.local:/home/helen/
-scp -P 2222 -r helen@ein.local:/archive/albums/cornwall-1968 .
+scp -P 2222 -r helen@ein.local:/archive/albums/Cornwall_1968 .
 ```
 
 `scp` from OpenSSH 9.0 and later copies over SFTP, which EiN serves. An older `scp` uses a different

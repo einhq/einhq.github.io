@@ -2,9 +2,9 @@
 
 # Automation commands
 
-The commands the automation module adds. They are there once the module is installed. 11 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
+The commands the automation module adds. They are there once the module is installed. 12 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
 
-[automation-check](#automation-check) · [automation-disable](#automation-disable) · [automation-enable](#automation-enable) · [automation-engine](#automation-engine) · [automation-new](#automation-new) · [automation-set](#automation-set) · [automation-show](#automation-show) · [automation-status](#automation-status) · [automation-trigger](#automation-trigger) · [automations](#automations) · [renamed-automation](#renamed-automation)
+[automation-check](#automation-check) · [automation-disable](#automation-disable) · [automation-enable](#automation-enable) · [automation-engine](#automation-engine) · [automation-new](#automation-new) · [automation-set](#automation-set) · [automation-show](#automation-show) · [automation-status](#automation-status) · [automation-trigger](#automation-trigger) · [automations](#automations) · [moved-automation](#moved-automation) · [renamed-automation](#renamed-automation)
 
 ## A
 
@@ -220,6 +220,29 @@ automations
 ```
 
 With `JSON_OUTPUT=1`: AutomationSummary[]: name, path, module, owner, description, enabled, running, nodes, problems, writable.
+
+## M
+
+### `moved-automation`
+
+Have people's automations that watch a folder that was moved, such as one in an album with a new name, watch it at its new path, and say which shell lines and scripts still name the old one, which are for their owner to change. EiN runs it after every move; run it yourself for something moved before it did. A folder whose path still leads somewhere is left as it is.
+
+<small>administrators only · changes things</small>
+
+```text
+moved-automation <from> [<to>]
+```
+
+| Argument | What it is                                                                                         |
+| -------- | -------------------------------------------------------------------------------------------------- |
+| `<from>` | the path it had; or - to read moves from stdin, a line of JSON for each: {"from": "…", "to": "…"}. |
+| `[<to>]` | the path it has now.                                                                               |
+
+```bash
+moved-automation /archive/albums/Sommar_2020 /archive/albums/Sommaren_I_Exempelby
+```
+
+With `JSON_OUTPUT=1`: AutomationsMoved: automations, the names of those that were changed, and left (automation, owner, node or script, path), what still names an old path.
 
 ## R
 

@@ -20,9 +20,28 @@ their thumbnails through the [media service](../ems/index.md); the Archive is no
 
 ## Where recipes are
 
-Every recipe is in `/archive/recipes`, one node of type `recipe` each, named after its title:
-Wrenfield apple cake is `/archive/recipes/wrenfield-apple-cake`. Everyone signed in can read the
-recipes, and everyone with an account can add and change them.
+Every recipe is in `/archive/recipes`, one node of type `recipe` each. Everyone signed in can read
+the recipes, and everyone with an account can add and change them.
+
+A recipe's address is made from its title: the words with a capital each and `_` between them,
+accented letters written without the accent, and signs left out. Wrenfield apple cake is
+`/archive/recipes/Wrenfield_Apple_Cake`. A second recipe with that title gets a number after it,
+`Wrenfield_Apple_Cake-2`, and a long title is cut after a whole word.
+
+**When you change the title, the address follows**, in the dialog or in the terminal, and links to
+the recipe and its pictures follow with it. A bookmark to the old address, or one you sent somebody,
+stops working. To give a recipe an address other than its title's, use `recipe-rename`:
+
+```bash
+# in EiN's terminal
+recipe-rename Wrenfield_Apple_Cake --slug Sunday_Cake
+```
+
+Without `--slug`, the recipe gets the address of its title again.
+
+Recipes added by an older EiN have addresses in lower case with hyphens, such as
+`wrenfield-apple-cake`. They go on working until you change the title. `recipe-rename --all` writes
+them all as above; see what it would do with `--dry-run` first.
 
 A recipe's pictures are files in its `pictures/` folder, and one of them is its cover. They are not
 part of the library: `/archive/recipes` is marked unlisted, so the library's own views (the Media
@@ -54,7 +73,10 @@ needed; fill in what you know:
   stay in yours; a recipe's amounts are written the way its language writes numbers.
 - **Taken from**: the address of the page the recipe came from. Its page links back to it.
 
-Choose **Create**. **Edit** on a recipe's page opens the same form; a field you empty is taken away.
+The **Access** tab says who sees the recipe and may change it; left alone, everyone with an account
+may do both, as with the others.
+
+Choose **Create**. **Edit** on a recipe's page opens the same dialog; a field you empty is taken away.
 
 ## Cook from a recipe
 
@@ -73,11 +95,11 @@ title, and use **Category** and **Sort** beside it.
 ## From the terminal
 
 The [Recipes commands](commands.md) do the same from EiN's terminal: `recipe-create`, `recipe-set`,
-`recipe-show`, `recipe-list`, `recipe-categories` and `recipe-cover`.
+`recipe-show`, `recipe-list`, `recipe-categories`, `recipe-cover` and `recipe-rename`.
 
 ```bash
 recipe-create 'Wrenfield apple cake' --serves 8 --categories 'Baking, Dessert' \
   --ingredients $'4 apples\n2 dl sugar\n100 g butter' --steps $'Slice the apples.\nBake for 40 minutes.'
 recipe-list --category Baking
-recipe-show wrenfield-apple-cake
+recipe-show Wrenfield_Apple_Cake
 ```
