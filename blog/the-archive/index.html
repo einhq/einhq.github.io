@@ -275,9 +275,9 @@
 <li>An added photo keeps the access that it has in the place where it lives. Linking it into a shared album <strong>does not share it</strong>.</li>
 </ul>
 <p>An album can also be shared with someone who has no account, by a <strong>share link</strong>. The link is a principal of its own, with a uid but no account. It gets read access through an ordinary entry in the access lists of the album and of what is in the album. Whoever opens the link acts as that uid. Photos with their own access are not included. A link expires after 30 days unless its maker chooses otherwise.</p>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>album create /archive/albums/summer-2026 --name <span class="hljs-string">&#x27;Summer 2026&#x27;</span>
-album add /archive/albums/summer-2026 /archive/albums/sailing-2025/IMG_0660.HEIC
-share-link create /archive/albums/summer-2026</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>album create /archive/albums/Summer_2026 --name <span class="hljs-string">&#x27;Summer 2026&#x27;</span>
+album add /archive/albums/Summer_2026 /archive/albums/Sailing_2025/IMG_0660.HEIC
+share-link create /archive/albums/Summer_2026</code></pre></div>
 <h2 id="people-faces-and-relations">People: faces and relations<a class="anchor" href="#people-faces-and-relations" aria-label="Link to this section"></a></h2>
 <p>A <code>person</code> is a node under <code>/archive/people</code>, with a name, dates of birth and death, and details such as contact information. Two kinds of data point to people: the faces in pictures, and other people.</p>
 <p><strong>Faces.</strong> Each face in a photo is a <code>media-region</code> node with a box, a crop and a <strong>vector</strong>. The Archive compares the vector with the 24 most similar known faces. These faces vote for the people that they belong to. There are three outcomes:</p>

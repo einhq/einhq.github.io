@@ -94,6 +94,8 @@ make reference SSH='ssh -p 2222 admin@ein.local'
 It keeps what describes EiN (a setting's default, never its value there), and formats the pages as the
 pre-commit hook checks them, so a changed command changes only its own lines. Run it when a command,
 a setting, a variable or a node type changes, and commit what it writes; never edit those pages by hand.
+When the EiN it asks lacks a published module (`MODULES` in `tools/reference.ts`), it names the module and
+writes nothing.
 
 ## The blog
 

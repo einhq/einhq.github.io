@@ -164,6 +164,24 @@ A tape that some other program has already turned into an ordinary video file wi
 picture still shows them: the file does not say that they are there.
 [**Restore…**](viewer.md#restore-an-old-film-or-tape) makes a copy without them.
 
+### Tapes with no faces found
+
+A media service older than version 0.6.12 may have seen only one picture, often a black one, of a tape or an
+interlaced camcorder recording. EiN then found nobody in it, or in a few cases faces that are not in it, and
+seldom tied its voices to a face. As an administrator, see how many videos it concerns, then have their
+faces looked for again:
+
+```bash
+video-faces-repair
+video-faces-repair --apply
+```
+
+The first changes nothing. If it says that some videos are not yet read, run `renditions-deinterlace --apply`
+([Tapes that show combs](#tapes-that-show-combs)) before it. The faces are found in the background, after
+those of newly added videos, which can take hours for a shelf of tapes. Then EiN works out again who is seen speaking.
+A face somebody named keeps its name. New faces are recognised like any others, and those that match nobody become
+[unidentified people](people.md).
+
 ## Recordings
 
 EiN recognises M4A (what phone voice memos are), MP3, WAV, FLAC, Ogg and Opus, and AMR. M4B

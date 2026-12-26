@@ -346,7 +346,7 @@ The **Media** page takes the parameters of [Search](#search).
 | `/albums/<path>`    | `media` (**Media**), `map` (**Map**), `info` (**Info**)                                                                                                     |
 | `/locations/<name>` | `info` (**Info**), `timeline` (**Timeline**), `media` (**Media**), `residents` (**Residents**)                                                              |
 | `/cameras/<name>`   | `info` (**Info**), `media` (**Media**)                                                                                                                      |
-| `/staging`          | `sort` (**Sort**), `duplicates` (**Duplicates**), `files` (**Files**), `done` (**Done**)                                                                    |
+| `/staging`          | `sort` (**Sort**), `duplicates` (**Duplicates**), `look-alikes` (**Look-alikes**), `files` (**Files**), `done` (**Done**)                                   |
 
 #### Map
 

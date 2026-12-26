@@ -263,6 +263,8 @@ Archive&#39;s <code>media-faces</code>, which finds the faces in a picture:</p>
     <span class="hljs-attr">mimetype:</span> <span class="hljs-string">image/*</span>
   <span class="hljs-attr">skipIfAttr:</span> <span class="hljs-string">facesAt</span>
 
+<span class="hljs-attr">announces:</span> [<span class="hljs-string">media.face.detected</span>, <span class="hljs-string">media.faces.completed</span>, <span class="hljs-string">staging.category.changed</span>]
+
 <span class="hljs-attr">steps:</span>
   <span class="hljs-attr">detect-faces:</span>
     <span class="hljs-attr">command:</span> <span class="hljs-string">detect-faces</span> <span class="hljs-string">$NODE_PATH</span>
@@ -322,6 +324,10 @@ so most events are turned away without starting a process:</p>
 </tr>
 </thead>
 <tbody><tr>
+<td><code>under</code></td>
+<td>the subject is this folder or lies anywhere in it: <code>under: /archive/albums</code></td>
+</tr>
+<tr>
 <td><code>match</code></td>
 <td>every named field matches its glob, or one of a list of globs: <code>mimetype: &#39;image/*&#39;</code></td>
 </tr>
@@ -357,8 +363,11 @@ so most events are turned away without starting a process:</p>
 </div>
 <p>In <code>match</code> and <code>unless</code>, a field names a value the event carries: <code>mimetype</code>, <code>nodePath</code>, or any
 key of a fact&#39;s <code>data</code>. In a path field, <code>*</code> matches within one name and <code>**</code> crosses <code>/</code>, so
-<code>/home/*/staging/**</code> is everything in each person&#39;s staging folder. A trigger may also set
-<code>priority</code> and <code>vars</code> for the runs it starts.</p>
+<code>/home/*/staging/**</code> is everything in each person&#39;s staging folder. In any other field, <code>*</code> crosses <code>/</code>
+too. <code>?</code> is one character and <code>[abc]</code> one of those. A value spelled exactly like the pattern
+matches as well, so a name with brackets in it needs nothing special. An automation&#39;s
+<a href="../automation/automations.html#eins-events">event node</a> matches by the same rules.</p>
+<p>A trigger may also set <code>priority</code> and <code>vars</code> for the runs it starts.</p>
 <h3 id="which-processing-a-folder-wants">Which processing a folder wants<a class="anchor" href="#which-processing-a-folder-wants" aria-label="Link to this section"></a></h3>
 <p>A folder can say which families of work it wants for what lies under it, with its <code>processing</code>
 attribute: a list of family names, such as <code>[&quot;renditions&quot;]</code>. The nearest folder with one decides,
@@ -429,6 +438,13 @@ alone. The name is <code>$NODE_PATH</code> and not <code>$PATH</code>, which the
 <p>In a <code>command</code>, write <code>$NODE_PATH</code> bare: EiN substitutes the path already quoted, so a name with
 spaces is safe. In <code>filter</code>, <code>skipIf</code> and <code>condition</code> the path is an ordinary shell variable, so
 quote it yourself: <code>info &quot;$NODE_PATH/exif&quot;</code>.</p>
+<h3 id="what-follows-from-it">What follows from it<a class="anchor" href="#what-follows-from-it" aria-label="Link to this section"></a></h3>
+<p><code>announces</code> lists the facts that follow from what the steps write, whichever service announces
+them: <code>media-faces</code> writes faces, and the Archive then says <code>media.face.detected</code>. The engine does
+not read it, and a pipeline without it works the same. It draws the wires out of the pipeline on the
+<a href="../admin/processing.html#the-map-of-the-pipelines">map of the pipelines</a>, and
+<code>JSON_OUTPUT=1 pipeline list</code>
+prints it. A new fact is not announced by naming it here: a step does that, or a module&#39;s service.</p>
 <h3 id="the-options">The options<a class="anchor" href="#the-options" aria-label="Link to this section"></a></h3>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
@@ -798,10 +814,12 @@ announces each as a fact for the pipeline that fills it, once that pipeline has 
 <strong>Healthy</strong>, <strong>Catching up</strong>, <strong>Stuck</strong> or <strong>Needs a person</strong>. Its <strong>Work</strong> tab draws where the work
 is, from not started through in line to running, and lists every pipeline with how much of its work
 is not started, in line, running, failed, done and cancelled, how much arrives and finishes per hour,
-and what is executing now. <a href="../admin/monitoring.html">Health and status</a>
+and what is executing now. <strong>Map</strong>, above the list, draws the pipelines and the facts between them
+instead: choose <strong>media.file.discovered</strong> there to see the chain above. <a href="../admin/monitoring.html">Health and status</a>
 explains the words and the figures.</p>
-<p>Choose a pipeline in the list to open its page. It shows the pipeline&#39;s trigger, its steps and its
-priority, and its instances, with tabs <strong>All</strong>, <strong>Running</strong>, <strong>Completed</strong>, <strong>Failed</strong> and
+<p>Choose a pipeline in the list to open its page. It shows the pipeline&#39;s trigger, its steps, its
+priority and the facts that follow from it, draws the steps when there is more than one, and lists
+its instances, with tabs <strong>All</strong>, <strong>Running</strong>, <strong>Completed</strong>, <strong>Failed</strong> and
 <strong>Cancelled</strong>. An administrator can select instances and choose <strong>Rerun</strong>, <strong>Cancel</strong> or
 <strong>Remove</strong>, or remove finished ones with <strong>Prune</strong>. Choose an instance to see each step, its status,
 how long it took and, for a failed step, its error; <strong>Retry</strong> runs a failed or skipped step again.</p>
@@ -908,7 +926,7 @@ media; for anything else, start the runs with <code>pipeline start</code>.</li>
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/concepts/pipelines.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#every-change-is-announced">Every change is announced</a></li><li><a href="#modules-turn-changes-into-facts">Modules turn changes into facts</a></li><li><a href="#a-pipeline-says-what-to-do-with-a-change">A pipeline says what to do with a change</a></li><li class="nested"><a href="#the-trigger">The trigger</a></li><li class="nested"><a href="#which-processing-a-folder-wants">Which processing a folder wants</a></li><li class="nested"><a href="#the-steps">The steps</a></li><li class="nested"><a href="#the-options">The options</a></li><li><a href="#from-a-change-to-a-run">From a change to a run</a></li><li class="nested"><a href="#what-a-runs-state-means">What a run's state means</a></li><li><a href="#pools-and-workers">Pools and workers</a></li><li><a href="#one-upload-start-to-finish">One upload, start to finish</a></li><li><a href="#when-a-step-fails">When a step fails</a></li><li><a href="#watch-and-steer-the-work">Watch and steer the work</a></li><li><a href="#add-a-pipeline-of-your-own">Add a pipeline of your own</a></li><li><a href="#trace-a-result-back-to-its-cause">Trace a result back to its cause</a></li><li><a href="#what-pipelines-do-not-do">What pipelines do not do</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#every-change-is-announced">Every change is announced</a></li><li><a href="#modules-turn-changes-into-facts">Modules turn changes into facts</a></li><li><a href="#a-pipeline-says-what-to-do-with-a-change">A pipeline says what to do with a change</a></li><li class="nested"><a href="#the-trigger">The trigger</a></li><li class="nested"><a href="#which-processing-a-folder-wants">Which processing a folder wants</a></li><li class="nested"><a href="#the-steps">The steps</a></li><li class="nested"><a href="#what-follows-from-it">What follows from it</a></li><li class="nested"><a href="#the-options">The options</a></li><li><a href="#from-a-change-to-a-run">From a change to a run</a></li><li class="nested"><a href="#what-a-runs-state-means">What a run's state means</a></li><li><a href="#pools-and-workers">Pools and workers</a></li><li><a href="#one-upload-start-to-finish">One upload, start to finish</a></li><li><a href="#when-a-step-fails">When a step fails</a></li><li><a href="#watch-and-steer-the-work">Watch and steer the work</a></li><li><a href="#add-a-pipeline-of-your-own">Add a pipeline of your own</a></li><li><a href="#trace-a-result-back-to-its-cause">Trace a result back to its cause</a></li><li><a href="#what-pipelines-do-not-do">What pipelines do not do</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
     </div>
   </body>
 </html>

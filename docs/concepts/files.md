@@ -82,10 +82,18 @@ EiN keeps the bytes of files in three places, called tiers. Each file's bytes ar
 EiN decides the tier when the file is made:
 
 - A file that names the file it was made from in `sourceId` goes on `volatile`, unless it is frozen.
+  A copy you make of one without the file it was made from goes on `disk`, since nothing makes it again.
 - Everything else goes on `disk`.
 - Content that belongs with the database is put on `db` by the command that writes it.
 
-The tier is fixed once the file exists, because the bytes stay where they were first written.
+The tier is fixed once the file exists, because the bytes stay where they were first written. Two
+things move a file, and only to `disk`, when nothing would make it again:
+
+- [`tier-repair`](../reference/commands-core.md#tier-repair), for one you copied or moved away from
+  the file it was made from.
+- Freezing a file that was made from another, or removing its `sourceId`. It is then kept with your
+  originals, and stays there when you lift the mark.
+
 Trying to change it fails with `storage tier is set once at creation and cannot be changed`. To make
 a file on a tier of your choosing, give it when you make the file:
 
@@ -253,6 +261,8 @@ To change a frozen file, lift the mark first. Only someone who may change the fi
 attrs -d frozen /archive/albums/Christmas_2019/20191225_155434.jpg
 ```
 
+That also goes for a version kept beneath a picture, such as its RAW file or a restored picture.
+
 On the disk, a frozen file's bytes lose their write permissions, `0644` becoming `0444`, and
 lifting the mark gives the owner's back. A file whose bytes are kept elsewhere, behind a link, such
 as files kept from an older installation in `old`, is left as it is.
@@ -329,7 +339,7 @@ tier    volatile   12% used  801 GB free  full in ~912d
 database  3.4 GB
 ```
 
-In a standard install the two folders are on one disk, so they show the same figures, and `full in` appears once EiN has measured the disk long enough to see it fill. The **Storage** card on the **Status** shows the same;
+In a standard install the two folders are on one disk, so they show the same figures, and `full in` appears once EiN has measured the disk for a day, if it is filling. The **Storage** card on the **Status** shows the same;
 see [Health and status](../admin/monitoring.md).
 
 `du` adds up the sizes of the files under a path, including what each file keeps beneath it, such
@@ -352,16 +362,16 @@ how to make room.
 
 ## When something goes differently
 
-| What you see                                                                                          | Why                                                                               | What to do                                                                                                                                                                                    |
-| ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| With the Archive, a picture's thumbnail is missing although the picture was read long ago             | Its rendition was never finished, or its bytes on the `volatile` tier are gone.   | Run `regenerate --force` on the picture or its album. See [regenerate](../media/commands.md#regenerate).                                                                                      |
-| A file's size or checksum is wrong after it was changed outside EiN                                   | The bytes changed without passing through EiN, so the node was not told.          | Run `file-sync` on the file.                                                                                                                                                                  |
-| `file is frozen and cannot be modified`, an upload refused with 403, or `Permission denied` over SFTP | The file is marked `frozen`, so its content cannot be written.                    | Leave its content as it is, or upload the new version under another name. Someone who may change the file can lift the mark with `attrs -d frozen <file>`; see [Frozen files](#frozen-files). |
-| `storage tier is set once at creation and cannot be changed`                                          | A command tried to move a file to another tier.                                   | Copy the content into a new file made with `--tier`, then remove the old one.                                                                                                                 |
-| `a filesystem is mounted at /mnt/nas` when removing or moving a folder                                | A mount stands on that folder or below it.                                        | Unmount it first with `unmount`, or `unmount --save` to keep it from coming back at the next start.                                                                                           |
-| `mount: permission denied, only admin is allowed to mount`                                            | Only the administrator mounts.                                                    | Ask the administrator.                                                                                                                                                                        |
-| `df` says `no disk sample yet — is metrics-sampler running?`                                          | The service that measures the disk has not taken a sample yet, or is not running. | It takes its first sample as it starts, so wait a minute. If it stays, see [Services and logs](../admin/services-logs.md).                                                                    |
-| `unzip` or `tar` says `not enough space`                                                              | The files in the archive would not leave a tenth of their size free.              | Free space on the disk, or expand the archive on a machine with room and copy the files in.                                                                                                   |
+| What you see                                                                                          | Why                                                                               | What to do                                                                                                                                                                                                                                                      |
+| ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| With the Archive, a picture's thumbnail is missing although the picture was read long ago             | Its rendition was never finished, or its bytes on the `volatile` tier are gone.   | EiN finds the ones that are gone once a week and makes them again: [`volatile-check`](../reference/commands-core.md#volatile-check) looks now. For one picture, run `regenerate --force` on it or its album. See [regenerate](../media/commands.md#regenerate). |
+| A file's size or checksum is wrong after it was changed outside EiN                                   | The bytes changed without passing through EiN, so the node was not told.          | Run `file-sync` on the file.                                                                                                                                                                                                                                    |
+| `file is frozen and cannot be modified`, an upload refused with 403, or `Permission denied` over SFTP | The file is marked `frozen`, so its content cannot be written.                    | Leave its content as it is, or upload the new version under another name. Someone who may change the file can lift the mark with `attrs -d frozen <file>`; see [Frozen files](#frozen-files).                                                                   |
+| `storage tier is set once at creation and cannot be changed`                                          | A command tried to move a file to another tier.                                   | Copy the content into a new file made with `--tier`, then remove the old one.                                                                                                                                                                                   |
+| `a filesystem is mounted at /mnt/nas` when removing or moving a folder                                | A mount stands on that folder or below it.                                        | Unmount it first with `unmount`, or `unmount --save` to keep it from coming back at the next start.                                                                                                                                                             |
+| `mount: permission denied, only admin is allowed to mount`                                            | Only the administrator mounts.                                                    | Ask the administrator.                                                                                                                                                                                                                                          |
+| `df` says `no disk sample yet — is metrics-sampler running?`                                          | The service that measures the disk has not taken a sample yet, or is not running. | It takes its first sample as it starts, so wait a minute. If it stays, see [Services and logs](../admin/services-logs.md).                                                                                                                                      |
+| `unzip` or `tar` says `not enough space`                                                              | The files in the archive would not leave a tenth of their size free.              | Free space on the disk, or expand the archive on a machine with room and copy the files in.                                                                                                                                                                     |
 
 [Troubleshooting](../admin/troubleshooting.md) covers a disk that has filled up and other problems
 of the whole installation.

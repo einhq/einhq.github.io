@@ -254,6 +254,8 @@ The files are ordinary shell files in EiN's tree, kept in the database, so they 
 - `/etc/config` is what **Save change** and `config set` write for a system setting. Everyone can read it.
 - `/etc/keys` holds the keys saved here. Only the administrator can read it, and no shell sources it. A key from the deployment stays in EiN's own process and is never written to a file.
 
+When one of these files is there but cannot be read, as when the database does not answer, EiN does not go by the default instead. Until it can read them again, SSH takes keys only, nobody new can sign in to the Web UI, and who is signed in stays signed in. An open terminal or service keeps the settings it has, and reads the files again before its next command.
+
 [Configuration files](../reference/config-files.md) lists these and EiN's other files.
 
 ## Edit the settings file by hand

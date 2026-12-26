@@ -11,7 +11,7 @@
  * Only what describes EiN is kept: a setting's default, never its value on that instance, and no
  * variable that instance has set without describing it. The pages are as good as the instance's
  * modules are complete, so take them from one running every published module (`mod list`); MODULES
- * names those.
+ * names those, and nothing is written when the instance has nothing of one of them.
  */
 import { dirname, join } from '@std/path';
 
@@ -89,9 +89,13 @@ const MODULES: Record<string, string> = {
   todo: 'Todo',
 };
 
+const described = new Set<string>();
 const leftOut = new Set<string>();
 const published = (module = 'core') => {
-  if (module in MODULES) return true;
+  if (module in MODULES) {
+    described.add(module);
+    return true;
+  }
   leftOut.add(module);
   return false;
 };
@@ -313,6 +317,15 @@ const modules = ['core', ...[...new Set(commands.map((c) => c.module))].filter((
 const settings = read<Setting[]>('settings.json').filter((s) => published(s.owner));
 const environment = read<EnvVar[]>('environment.json').filter((v) => !v.undescribed && v.description && published(v.owner));
 const nodeTypes = read<NodeType[]>('node-types.json').filter((t) => published(t.owner));
+
+const missing = Object.keys(MODULES).filter((m) => !described.has(m));
+if (missing.length) {
+  console.error(
+    `No reference pages written: the EiN asked has nothing from ${missing.join(', ')}. ` +
+      'Ask one that runs every published module, or take a module no longer published out of MODULES in tools/reference.ts.',
+  );
+  Deno.exit(1);
+}
 
 const pages: Record<string, string> = {
   'commands.md': commandIndex(commands, modules),

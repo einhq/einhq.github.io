@@ -67,7 +67,7 @@ The tree itself needs translation. SFTP knows files, directories and symbolic li
 
 The figure shows a small tree and what `sftp` answers. Choose who signs in, and choose a node to list it:
 
-<figure class="demo" id="tree"><p class="demo-fallback">Helen owns two albums. The group <code>family</code> can read <code>cornwall-1968</code>, and Sam is in that group. Only Helen can read <code>surprise-party</code>. When Helen runs <code>ls</code> on <code>/archive/albums</code>, she sees both albums. Sam sees only the first. In the first album, <code>beach.jpg</code> and <code>harbour.jpg</code> are files and <code>cover</code> is a symbolic link. What belongs to the photo <code>beach.jpg</code> is in <code>beach.jpg_</code>. This directory can be found by its name, but it is never listed.</p></figure>
+<figure class="demo" id="tree"><p class="demo-fallback">Helen owns two albums. The group <code>family</code> can read <code>Cornwall_1968</code>, and Sam is in that group. Only Helen can read <code>Surprise_Party</code>. When Helen runs <code>ls</code> on <code>/archive/albums</code>, she sees both albums. Sam sees only the first. In the first album, <code>beach.jpg</code> and <code>harbour.jpg</code> are files and <code>cover</code> is a symbolic link. What belongs to the photo <code>beach.jpg</code> is in <code>beach.jpg_</code>. This directory can be found by its name, but it is never listed.</p></figure>
 
 When Sam asks for the second album, the answer is **not found**, not forbidden. The answer does not reveal that the album exists.
 

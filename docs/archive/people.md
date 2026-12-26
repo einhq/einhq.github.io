@@ -47,7 +47,7 @@ Voices are the same: when an update of the media service brings other models for
 
 Open **People** in the sidebar, under **Browse**.
 
-![The People page: a header with "19 people", a filter box, a "431 unidentified" button and the "Most pictured" sort, above a grid of cards with each person's face, name and number of pictures](../../assets/shots/people.webp "Everyone with a name, the most pictured first; the button at the top leads to the people still waiting for one.")
+![The People page: a header with "19 people", a filter box, a button counting the unidentified and the "Family first" sort, above cards with each person's face, name, relation and year of birth, under "Your family" and then "Everyone else"](../../assets/shots/people.webp "Your own family first, then everyone else by name; the button at the top leads to the people still waiting for one.")
 
 - The header counts the named people (**19 people**). The filter box (**Filter people…**) matches the name, the full name and the birth name as you type, so someone who took another surname at marriage is found by the one they were born with too.
 - **N unidentified** opens the people recognition found but nobody has named yet. It is there only when there are some. On a phone it is an icon with the count as a badge.

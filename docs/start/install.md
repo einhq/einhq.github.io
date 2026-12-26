@@ -250,6 +250,7 @@ Sign in as admin with the password 5e0c9a2f71b3d846 and change it, then delete t
 Enabled podman-restart.service, which starts EiN's containers at boot
 Enabled lingering for anna, so podman-restart.service runs at boot without a login
 podman-restart.service waits at boot for the machine's network address, and ein-boot.service retries a container that does not start
+ein-restart.service starts a container that podman could not restart after a crash
 EiN starts again when the machine does.
 The modules installed:
   archive 0.3.1 (v0.3.1)

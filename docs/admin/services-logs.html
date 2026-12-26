@@ -169,6 +169,11 @@
 <td>Removes access-log records once they are older than <code>CFG_ACCESS_LOG_RETENTION_DAYS</code>; twice a day</td>
 </tr>
 <tr>
+<td><code>volatile-check</code></td>
+<td>core</td>
+<td>Looks once a week, and at the first start without the renditions&#39; folder&#39;s content, for thumbnails and other renditions that are gone, and marks them to be made again</td>
+</tr>
+<tr>
 <td><code>archive-bridge</code></td>
 <td>archive</td>
 <td>Turns changes in the tree into the Archive&#39;s facts that pipelines trigger on: a file dated and placed, a face found, staging, albums and locations changed</td>
@@ -176,7 +181,7 @@
 <tr>
 <td><code>media-heal</code></td>
 <td>archive</td>
-<td>Starts a pass of the <code>media-heal</code> pipeline when one is due, which closes media gaps nothing announced, such as a pipeline never run on a file or work a crash lost</td>
+<td>Starts a pass of the <code>media-heal</code> pipeline when one is due, which closes media gaps nothing announced, such as a pipeline never run on a file or work a crash lost, and announces the pictures whose face crops are gone</td>
 </tr>
 <tr>
 <td><code>album-metadata</code></td>
@@ -226,7 +231,7 @@
 <tr>
 <td><code>renditions-heal</code></td>
 <td>media</td>
-<td>Every hour, announces the files whose renditions are missing or were made by another rendition table, unless rendition work is waiting</td>
+<td>Every hour, announces the files whose renditions are missing, were lost from the disk or were made by another rendition table, unless rendition work is waiting</td>
 </tr>
 <tr>
 <td><code>pictures-heal</code></td>
@@ -278,7 +283,7 @@
 <li><strong>Module</strong>: who brings it, <code>core</code> or a module such as <code>archive</code>, whose documentation explains the service. A dash is a service an administrator added by hand with <code>service-add</code>.</li>
 <li>How long it has been up, such as <code>up 8h 50m</code>. Hover it for the time it started.</li>
 <li><code>×</code> and a number when EiN has restarted it since it was last started by hand. Hover it for &quot;Restarted 2 time(s)&quot;.</li>
-<li>A badge: <strong>running</strong>, <strong>starting</strong>, <strong>stopping</strong>, <strong>stopped</strong>, <strong>failed</strong>, or <strong>disabled</strong> for a service that is switched off.</li>
+<li>A badge: <strong>running</strong>, <strong>starting</strong>, <strong>stopping</strong>, <strong>stopped</strong>, <strong>failed</strong>, <strong>restarting</strong> for one that failed and that EiN is about to start again, or <strong>disabled</strong> for a service that is switched off.</li>
 </ul>
 <p>The heading counts them: <code>21 healthy</code>, or in red <code>1 down</code> when an enabled service is not running. Rows are sorted by what needs attention: failed services first, then other enabled services that are not running, then services that have restarted, then the rest by name.</p>
 <p><strong>Settings → Modules</strong> also shows a module&#39;s services and whether each runs, on the module&#39;s <strong>Services</strong> tab; the controls are here on the Status page.</p>
@@ -298,6 +303,10 @@
 <tr>
 <td>stopped or failed</td>
 <td><strong>Start</strong> (the triangle)</td>
+</tr>
+<tr>
+<td>restarting</td>
+<td><strong>Start</strong>, which does not wait, and <strong>Stop</strong>, which calls the restart off</td>
 </tr>
 <tr>
 <td>starting or stopping</td>
@@ -329,7 +338,9 @@ service-start-all      <span class="hljs-comment"># every enabled service that i
 </aside>
 <p>Saving a setting on the Settings page restarts the services that read it by itself; <a href="configuration.html#what-a-change-restarts">Configuration</a> lists what restarts what.</p>
 <h2 id="when-ein-restarts-a-service-by-itself">When EiN restarts a service by itself<a class="anchor" href="#when-ein-restarts-a-service-by-itself" aria-label="Link to this section"></a></h2>
-<p>Every service that ships with EiN restarts when its script fails: when it ends with an exit code other than 0, EiN starts it again a second later, and the <code>×</code> count on its row goes up. A service that has been restarted three times within a minute and fails again is not started again; it stays <strong>failed</strong> until you start it. A script that ends with 0 is <strong>stopped</strong>, and is not started again.</p>
+<p>Every service that ships with EiN restarts when its script fails: when it ends with an exit code other than 0, EiN starts it again a second later, and the <code>×</code> count on its row goes up. When it fails again soon after, EiN waits longer before the next restart: 5 seconds, then 15. A restart that cannot start the service at all, because the database is away for a moment for example, counts as one and is followed by the next. While EiN waits, the service shows as <strong>restarting</strong>, and <strong>Stop</strong>, or <code>service-stop</code>, calls the restart off. A service that has been restarted three times within a minute and fails again is not started again; it stays <strong>failed</strong> until you start it. A script that ends with 0 is <strong>stopped</strong>, and is not started again.</p>
+<p>An enabled service that is <strong>failed</strong> and will not be started again by itself fails a check of its own in <a href="../reference/commands-core.html#health"><code>health</code></a>, <code>service &lt;name&gt;</code>, so the Status page reads <strong>Needs a person</strong>. The check gives the exit code and where the errors are. Starting the service again, or disabling it, clears it.</p>
+<p>A service whose files are missing, its <code>start.sh</code> or the folder its entry in <code>/etc/services/available</code> links to, is <strong>failed</strong> too, and its check says it could not be started. EiN&#39;s own log says what is missing: the Status page&#39;s <strong>Log</strong> tab, or <code>dmesg</code>. Put the files back and start the service, or disable it. When an installed module&#39;s folder was missing as EiN started, the module&#39;s own check says so instead, once for all of its services; see <a href="modules.html#when-a-module-does-not-work">When a module does not work</a>.</p>
 <p>The count belongs to the run you started: <strong>Restart</strong>, or <code>service-restart</code>, starts it at 0 again.</p>
 <h2 id="look-at-services-in-the-terminal">Look at services in the terminal<a class="anchor" href="#look-at-services-in-the-terminal" aria-label="Link to this section"></a></h2>
 <p><a href="../reference/commands-core.html#service-list"><code>service-list</code></a> lists every service; anyone may run it.</p>
@@ -344,7 +355,7 @@ archive-bridge       archive        running     yes      0        Turns VFS muta
 ems-link             ems            running     yes      0        Watches the media service and reports what it holds
                                     not answering
 …</code></pre></div>
-<p><code>--detail</code> asks each running service that reports on itself for its line, printed under its row; it is the line the Status page shows. Without <code>--detail</code> the list is quicker. The <code>MODULE</code> column is who brings the service, <code>-</code> for one added by hand. With <code>JSON_OUTPUT=1</code> it is JSON, with each service&#39;s start time and its <code>module</code>.</p>
+<p><code>--detail</code> asks each running service that reports on itself for its line, printed under its row; it is the line the Status page shows. Without <code>--detail</code> the list is quicker. The <code>MODULE</code> column is who brings the service, <code>-</code> for one added by hand. With <code>JSON_OUTPUT=1</code> it is JSON, with each service&#39;s start time and its <code>module</code>; there the <code>status</code> of one that EiN is about to start again is <code>failed</code>, with <code>restarting</code> beside it.</p>
 <p><a href="../reference/commands-core.html#service-status"><code>service-status</code></a> shows one service, and where its output goes, here the <code>ems</code> module&#39;s <code>ems-link</code>:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
 service-status ems-link</code></pre></div>
@@ -533,7 +544,7 @@ service-start disk-report</code></pre></div>
 <tr>
 <td><code>restartWindow</code></td>
 <td><code>60000</code></td>
-<td>That window, in milliseconds</td>
+<td>That window, in milliseconds. A shorter one, or more restarts in it, makes the waits before them shorter</td>
 </tr>
 <tr>
 <td><code>stopTimeout</code></td>

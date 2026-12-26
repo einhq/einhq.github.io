@@ -378,16 +378,17 @@ modules are set up; there is no build step on your side and nothing is fetched f
 A page imports only what the Web UI lends it, its own files, and anything at all with
 `import type`:
 
-| Import                                                                                   | What it is                                                                  |
-| ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| `react`, `react-dom`                                                                     | React, the one the Web UI runs                                              |
-| `@mantine/core`, `@mantine/dates`, `@mantine/hooks`                                      | The Mantine components the interface is built with                          |
-| `react-router-dom`                                                                       | Routing: `Link`, `useParams`, `useNavigate`, `useSearchParams` and the like |
-| `@preact/signals-react`, `@hello-pangea/dnd`                                             | Signals, and drag and drop                                                  |
-| `@ein/ui/components`, `@ein/ui/hooks`, `@ein/ui/lib`, `@ein/ui/signals`, `@ein/ui/theme` | The interface's own parts                                                   |
-| `@ein/paths`                                                                             | Core's path names                                                           |
-| Your module's files, CSS and CSS modules included                                        | By relative path or through its `imports`                                   |
-| A script EiN serves, by its path: `import('/file/usr/modules/recipes/glue.js')`          | Not bundled; the browser loads it when the import runs                      |
+| Import                                                                                   | What it is                                                                                    |
+| ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `react`, `react-dom`                                                                     | React, the one the Web UI runs                                                                |
+| `@mantine/core`, `@mantine/dates`, `@mantine/hooks`                                      | The Mantine components the interface is built with                                            |
+| `react-router-dom`                                                                       | Routing: `Link`, `useParams`, `useNavigate`, `useSearchParams` and the like                   |
+| `@preact/signals-react`, `@hello-pangea/dnd`                                             | Signals, and drag and drop                                                                    |
+| `@ein/ui/components`, `@ein/ui/hooks`, `@ein/ui/lib`, `@ein/ui/signals`, `@ein/ui/theme` | The interface's own parts                                                                     |
+| `@ein/api`                                                                               | The shapes core's commands answer with, and the rules both sides share, such as `textMatches` |
+| `@ein/paths`                                                                             | Core's path names                                                                             |
+| Your module's files, CSS and CSS modules included                                        | By relative path or through its `imports`                                                     |
+| A script EiN serves, by its path: `import('/file/usr/modules/recipes/glue.js')`          | Not bundled; the browser loads it when the import runs                                        |
 
 Anything else stops the build with a message naming the file and the import.
 
@@ -435,6 +436,10 @@ A page that draws something to drag and zoom, as a map or a diagram, takes the g
 `usePanZoom` in `@ein/ui/hooks`: dragging, pinching, the wheel about the cursor and a double tap,
 with `ignore` for what on the drawing keeps a press to itself, such as a card dragged on it. The
 family tree draws with it, and so does the Automation module's graph.
+
+A graph of cards joined by wires, as the automation editor and the map of the pipelines draw it, is
+`useGraphView` in `@ein/ui/hooks` with `GraphCanvas`, `GraphCard` and `GraphWire` in
+`@ein/ui/components`; `placeNodes` in `@ein/api` places the cards left to right as their wires go.
 
 ### A Web Worker for a page
 
@@ -594,6 +599,24 @@ done
 Module services use `"restartPolicy": "on-failure"`. A service whose name the module stops
 shipping is stopped and removed at the next setup. [Services and logs](../admin/services-logs.md)
 shows where a service's output goes.
+
+A service that is one long `#!ts` command, such as one that keeps a connection open, may still be
+putting its work away when a restart starts it again: once `stopTimeout` has passed, EiN no longer
+waits for it. Run the work through `runAlone`, so that two runs never overlap:
+
+```ts
+import { type CmdReturn, type Command, runAlone } from '@ein/client';
+
+const recipeWatch = (cmd: Command): CmdReturn =>
+  runAlone(cmd, 'recipe-watch', async (stop) => {
+    while (!stop.aborted) await checkRecipes(cmd, stop);
+  });
+```
+
+`stop` is an `AbortSignal` that aborts when the service is told to stop. A new run waits for the one
+before it to end when that one has been told to stop, and says so in the service's `stderr.log`.
+Beside one that goes on it is refused with `recipe-watch: already running`, as when a person runs
+the command by hand. A module that uses it needs `"coreApi": "^0.16.47"`.
 
 ## Talk live with a page
 
@@ -1649,7 +1672,10 @@ it, since a softlink the administrator made in what a link opens leads its socke
 looks in that game alone, which is all they may read. A hosted game's `server.json` is made its
 writer's. A game hosted needs a place of its own, its entry's `path`. The service that runs the
 module's games makes the servers folder of each game its list command answers installed and
-`hostable`, open to every account, and lists the games again when a game changes. It also makes a
+`hostable`, open to every account, and lists the games again when a game changes. It passes over a
+game whose `.servers` is anything but the softlink to its own folder, and says so in its log; a link
+that came with a game renamed or copied, or someone else's to the same folder, it makes anew.
+Renaming a game stops what is hosted of it. It also makes a
 folder for the module in `/var/lib/games/services`, which is how `games-host` knows the service runs.
 
 The drop-in's `multiplayer` says how:

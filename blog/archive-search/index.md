@@ -52,11 +52,11 @@ This is **reciprocal rank fusion**. A match on a name weighs most, because when 
 
 ```console
 $ search 'the cottage is ours' -l 3 --fields channels
-100.0%  1968-08-21  photo     /archive/albums/cornwall-1968/img20120303_133900582.jpg
+100.0%  1968-08-21  photo     /archive/albums/Cornwall_1968/img20120303_133900582.jpg
          content #1, picture #1
- 83.7%              document  /archive/albums/papers/Letter 1994.pdf
+ 83.7%              document  /archive/albums/Papers/Letter 1994.pdf
          document #1, content #8
- 75.7%  2025-04-22  photo     /archive/albums/erik-archipelago/IMG_0592.HEIC
+ 75.7%  2025-04-22  photo     /archive/albums/Erik_Archipelago/IMG_0592.HEIC
          picture #2
 ```
 

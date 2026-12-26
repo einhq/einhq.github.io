@@ -228,12 +228,20 @@ beside the file, not the file. Deleting the file deletes everything beneath it.<
 </div>
 <p>EiN decides the tier when the file is made:</p>
 <ul>
-<li>A file that names the file it was made from in <code>sourceId</code> goes on <code>volatile</code>, unless it is frozen.</li>
+<li>A file that names the file it was made from in <code>sourceId</code> goes on <code>volatile</code>, unless it is frozen.
+A copy you make of one without the file it was made from goes on <code>disk</code>, since nothing makes it again.</li>
 <li>Everything else goes on <code>disk</code>.</li>
 <li>Content that belongs with the database is put on <code>db</code> by the command that writes it.</li>
 </ul>
-<p>The tier is fixed once the file exists, because the bytes stay where they were first written.
-Trying to change it fails with <code>storage tier is set once at creation and cannot be changed</code>. To make
+<p>The tier is fixed once the file exists, because the bytes stay where they were first written. Two
+things move a file, and only to <code>disk</code>, when nothing would make it again:</p>
+<ul>
+<li><a href="../reference/commands-core.html#tier-repair"><code>tier-repair</code></a>, for one you copied or moved away from
+the file it was made from.</li>
+<li>Freezing a file that was made from another, or removing its <code>sourceId</code>. It is then kept with your
+originals, and stays there when you lift the mark.</li>
+</ul>
+<p>Trying to change it fails with <code>storage tier is set once at creation and cannot be changed</code>. To make
 a file on a tier of your choosing, give it when you make the file:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
 mknode -t file /home/anna/notes/recipes.txt --as mimetype=text/plain --tier db</code></pre></div>
@@ -433,6 +441,7 @@ says more.</p>
 <p>To change a frozen file, lift the mark first. Only someone who may change the file can:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
 attrs -d frozen /archive/albums/Christmas_2019/20191225_155434.jpg</code></pre></div>
+<p>That also goes for a version kept beneath a picture, such as its RAW file or a restored picture.</p>
 <p>On the disk, a frozen file&#39;s bytes lose their write permissions, <code>0644</code> becoming <code>0444</code>, and
 lifting the mark gives the owner&#39;s back. A file whose bytes are kept elsewhere, behind a link, such
 as files kept from an older installation in <code>old</code>, is left as it is.</p>
@@ -555,7 +564,7 @@ and the size of the database:</p>
 <div class="code"><pre tabindex="0"><code>tier    disk       12% used  801 GB free  full in ~912d
 tier    volatile   12% used  801 GB free  full in ~912d
 database  3.4 GB</code></pre></div>
-<p>In a standard install the two folders are on one disk, so they show the same figures, and <code>full in</code> appears once EiN has measured the disk long enough to see it fill. The <strong>Storage</strong> card on the <strong>Status</strong> shows the same;
+<p>In a standard install the two folders are on one disk, so they show the same figures, and <code>full in</code> appears once EiN has measured the disk for a day, if it is filling. The <strong>Storage</strong> card on the <strong>Status</strong> shows the same;
 see <a href="../admin/monitoring.html">Health and status</a>.</p>
 <p><code>du</code> adds up the sizes of the files under a path, including what each file keeps beneath it, such
 as its thumbnails. It counts a file reached by two names once and does not follow softlinks, so a
@@ -579,7 +588,7 @@ how to make room.</p>
 <tbody><tr>
 <td>With the Archive, a picture&#39;s thumbnail is missing although the picture was read long ago</td>
 <td>Its rendition was never finished, or its bytes on the <code>volatile</code> tier are gone.</td>
-<td>Run <code>regenerate --force</code> on the picture or its album. See <a href="../media/commands.html#regenerate">regenerate</a>.</td>
+<td>EiN finds the ones that are gone once a week and makes them again: <a href="../reference/commands-core.html#volatile-check"><code>volatile-check</code></a> looks now. For one picture, run <code>regenerate --force</code> on it or its album. See <a href="../media/commands.html#regenerate">regenerate</a>.</td>
 </tr>
 <tr>
 <td>A file&#39;s size or checksum is wrong after it was changed outside EiN</td>

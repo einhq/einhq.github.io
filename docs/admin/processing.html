@@ -230,7 +230,24 @@ bar draws the same counts as the columns.</p>
 </div>
 <p>Hover over the lightning sign beside a pipeline&#39;s name to see what starts it. Choose a row to open
 the pipeline&#39;s page.</p>
-<p>Below the table, <strong>Lines</strong> lists each line with work: <strong>In line</strong>, <strong>Running</strong>, <strong>In</strong>, <strong>Out</strong>,
+<h3 id="the-map-of-the-pipelines">The map of the pipelines<a class="anchor" href="#the-map-of-the-pipelines" aria-label="Link to this section"></a></h3>
+<p>Choose <strong>Map</strong> above the table to see every pipeline that is defined, read from left to right: what
+happened, the pipelines that wait for it, and what follows from their work.</p>
+<ul>
+<li>A purple card is a fact a module announced, such as <strong>media.file.discovered</strong>; a gray one is a
+plain change to a node, such as <strong>updated file</strong>.</li>
+<li>A blue card is a pipeline, with how much of its work is in line, running and failed, or what it
+does when it has none. Hover over its lightning sign for what starts it, and choose its arrow to
+open its page.</li>
+<li>A dashed wire leads back to something earlier on the map.</li>
+</ul>
+<p>Choose a card to bring out what leads to it and what follows from it; choose it again, or the
+ground, to let go. Drag the map to move it, and zoom with the wheel or two fingers; the button in its
+corner fits it all. A pipeline whose definition does not say what follows from it has no wire out, and a fact
+no pipeline waits for is left out.
+The map is for looking: a pipeline is changed in its definition.</p>
+<h3 id="the-lines">The lines<a class="anchor" href="#the-lines" aria-label="Link to this section"></a></h3>
+<p>Below the table or the map, <strong>Lines</strong> lists each line with work: <strong>In line</strong>, <strong>Running</strong>, <strong>In</strong>, <strong>Out</strong>,
 <strong>Finishes in</strong> and <strong>Oldest in line</strong>. This is where the slow steps are. A line may carry a badge:</p>
 <ul>
 <li><strong>waiting for EMS</strong>: five jobs of this line in a row could not run yet, each for the first time,
@@ -343,7 +360,8 @@ lists them.</p>
 3600 seconds). It runs each failed instance again 1 hour after it failed, then 6 hours after the
 next failure, then 24 hours after that. An instance that fails all three times is marked as needing
 a person and left alone, and <code>health</code> then reads <strong>Needs a person</strong>. Instances that failed on their
-input, and instances of pipelines no longer defined, are never run again.</p>
+input, and instances of pipelines no longer defined, are never run again. Those of a pipeline whose
+<a href="modules.html#when-a-module-does-not-work">module&#39;s folder is missing</a> are left alone until it is back.</p>
 <p><code>pipeline-heal</code> without <code>--apply</code> only says what it would do:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
 pipeline-heal</code></pre></div>
@@ -535,7 +553,8 @@ pipeline-prune -s failed media-faces       <span class="hljs-comment"># the fail
 pipeline-prune --older-than 30d            <span class="hljs-comment"># completed more than 30 days ago, every pipeline</span></code></pre></div>
 <h2 id="pipelines-come-with-modules">Pipelines come with modules<a class="anchor" href="#pipelines-come-with-modules" aria-label="Link to this section"></a></h2>
 <p>A module&#39;s pipelines are defined when it is set up and removed when it is removed;
-<a href="modules.html">Modules</a> covers both. Removing a pipeline cancels its running instances. To write a
+<a href="modules.html">Modules</a> covers both. Removing a pipeline cancels its running instances. While the
+<a href="modules.html#when-a-module-does-not-work">folder of a module is missing</a>, its pipelines&#39; work waits. To write a
 pipeline of your own, see <a href="../develop/modules.html">Writing a module</a>.</p>
 <h2 id="related-pages">Related pages<a class="anchor" href="#related-pages" aria-label="Link to this section"></a></h2>
 <ul>
@@ -554,7 +573,7 @@ pipeline of your own, see <a href="../develop/modules.html">Writing a module</a>
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/admin/processing.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#how-work-is-run">How work is run</a></li><li><a href="#watch-the-work-on-the-status-page">Watch the work on the Status page</a></li><li><a href="#watch-the-work-in-the-terminal">Watch the work in the terminal</a></li><li><a href="#look-at-one-pipeline-and-its-instances">Look at one pipeline and its instances</a></li><li><a href="#when-work-fails">When work fails</a></li><li class="nested"><a href="#failed-work-is-run-again-on-its-own">Failed work is run again on its own</a></li><li class="nested"><a href="#work-that-needs-a-person">Work that needs a person</a></li><li class="nested"><a href="#work-that-nothing-will-run">Work that nothing will run</a></li><li class="nested"><a href="#dropped-events">Dropped events</a></li><li class="nested"><a href="#steps-waiting-for-a-service">Steps waiting for a service</a></li><li><a href="#run-work-again-on-purpose">Run work again on purpose</a></li><li><a href="#the-bulk-lane">The bulk lane</a></li><li><a href="#the-engines-settings">The engine's settings</a></li><li><a href="#old-instances-are-pruned">Old instances are pruned</a></li><li><a href="#pipelines-come-with-modules">Pipelines come with modules</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#how-work-is-run">How work is run</a></li><li><a href="#watch-the-work-on-the-status-page">Watch the work on the Status page</a></li><li class="nested"><a href="#the-map-of-the-pipelines">The map of the pipelines</a></li><li class="nested"><a href="#the-lines">The lines</a></li><li><a href="#watch-the-work-in-the-terminal">Watch the work in the terminal</a></li><li><a href="#look-at-one-pipeline-and-its-instances">Look at one pipeline and its instances</a></li><li><a href="#when-work-fails">When work fails</a></li><li class="nested"><a href="#failed-work-is-run-again-on-its-own">Failed work is run again on its own</a></li><li class="nested"><a href="#work-that-needs-a-person">Work that needs a person</a></li><li class="nested"><a href="#work-that-nothing-will-run">Work that nothing will run</a></li><li class="nested"><a href="#dropped-events">Dropped events</a></li><li class="nested"><a href="#steps-waiting-for-a-service">Steps waiting for a service</a></li><li><a href="#run-work-again-on-purpose">Run work again on purpose</a></li><li><a href="#the-bulk-lane">The bulk lane</a></li><li><a href="#the-engines-settings">The engine's settings</a></li><li><a href="#old-instances-are-pruned">Old instances are pruned</a></li><li><a href="#pipelines-come-with-modules">Pipelines come with modules</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
     </div>
   </body>
 </html>

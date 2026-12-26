@@ -167,6 +167,14 @@ dmesg -n 50 --level=warn                       <span class="hljs-comment"># the 
 <td>EiN could not reach the database; it waits up to 60 seconds for a connection. Check that <code>db</code> is up and healthy, and read its log.</td>
 </tr>
 <tr>
+<td><code>mount: cannot mount &#39;/&#39;</code> in EiN&#39;s log, then <code>Fatal error</code>, and the container starts over</td>
+<td>EiN reached the database at first and then lost it, or the database refused; the line gives the reason. While the database is away, EiN tries again for a minute before it ends, and nothing is changed. Read <code>podman compose logs db</code>.</td>
+</tr>
+<tr>
+<td><code>connection lost</code> in EiN&#39;s log while it runs</td>
+<td>The database ended EiN&#39;s connections, as when it restarts. What was asking it at that moment fails; EiN keeps running and connects again by itself. When the lines keep coming, read <code>podman compose logs db</code>.</td>
+</tr>
+<tr>
 <td><code>password authentication failed for user &quot;ein&quot;</code> in EiN&#39;s log</td>
 <td><code>POSTGRES_PASSWORD</code> in <code>~/ein/.env</code> is not the password the database was made with, usually because <code>.env</code> was deleted and <code>setup.sh</code> wrote a new one. Put back the <code>.env</code> from your backup; the database keeps the password it was made with. <a href="data.html">Your data</a> says why <code>.env</code> belongs in every backup.</td>
 </tr>
@@ -205,6 +213,10 @@ dmesg -n 50 --level=warn                       <span class="hljs-comment"># the 
 <tr>
 <td>After the machine restarted, one container is not up</td>
 <td><code>journalctl --user -b -t ein-boot</code> says why it did not start. EiN tries it again for about ten minutes. After that, start it with <code>podman compose up -d</code> once the cause is gone.</td>
+</tr>
+<tr>
+<td>EiN is down after a crash, under rootless podman</td>
+<td><code>ein-restart.service</code> starts it within half a minute, or after a backup or another <code>setup.sh</code> that is running; <code>journalctl --user -t ein-restart</code> says when, or why it could not. An installation from before that service needs <code>./setup.sh</code> run once in <code>~/ein</code>. Until then, start it with <code>podman compose up -d</code>.</td>
 </tr>
 <tr>
 <td>EiN answers on the machine itself, but not from another computer</td>

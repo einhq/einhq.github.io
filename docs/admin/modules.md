@@ -49,11 +49,12 @@ Anyone else has **Published** there instead, which lists the published modules w
 install them. A module that works shows
 its version at the right; one that does not shows a badge instead and is listed first:
 
-| Badge            | What it means                                                                                                   |
-| ---------------- | --------------------------------------------------------------------------------------------------------------- |
-| **Active**       | Set up since EiN started: its commands are on the path, its services are registered and its pages are built.    |
-| **Setup failed** | EiN tried to set it up and refused or failed; the module's panel says why.                                      |
-| **Not set up**   | Installed, but not set up since EiN started: its commands are not on the path and its services are not running. |
+| Badge              | What it means                                                                                                      |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| **Active**         | Set up since EiN started: its commands are on the path, its services are registered and its pages are built.       |
+| **Setup failed**   | EiN tried to set it up and refused or failed; the module's panel says why.                                         |
+| **Not set up**     | Installed, but not set up since EiN started: its commands are not on the path and its services are not running.    |
+| **Folder missing** | Installed, but there is no module in its folder: [put it back or remove the module](#when-a-module-does-not-work). |
 
 Type in the filter box to narrow the list by name or description. **Show only active modules**, at
 the foot of the list, leaves out the ones that do not work; your browser remembers the switch.
@@ -68,7 +69,7 @@ name, version and state, and under them what it is; a long description shows thr
 administrator, on a module installed from its repository (see [Update a module](#update-a-module)
 and [Remove a module](#remove-a-module)), and **Documentation**, which opens the module's own page
 in **Documentation**, with its pages in this guide and every command, setting and node type it
-brings. When its setup failed, why is said under the tile. Below are tabs; **Overview** is always
+brings. When its setup failed or its folder is missing, that is said under the tile. Below are tabs; **Overview** is always
 there, the others show how many things each holds, and a tab the module has nothing for is left
 out:
 
@@ -104,7 +105,7 @@ those on **Profile → Preferences**; they save the same way:
 [Configuration](configuration.md) explains where a value comes from and what a change restarts.
 
 The **About EiN** dialog, in the menu under your picture, also lists the installed modules, with a
-**setup failed** badge on any that did not set up.
+**setup failed** badge on any that did not set up, or **folder missing**.
 
 In the terminal, `mod list` gives the same list:
 
@@ -119,7 +120,8 @@ assistant (0.1.0)
 ems (0.1.0)
 ```
 
-A module that does not work has `[setup failed]` or `[not set up]` after its version.
+A module that does not work has `[setup failed]` or `[not set up]` after its version, or
+`[folder missing]` after its name.
 `mod list --long` adds each one's description, the problems its setup ran into, its path, the
 repository and commit it was installed from, and its commands and services. `mod info archive`
 shows one module's manifest: its version, core API, the modules it requires and whether they are
@@ -134,7 +136,8 @@ the module.
 1. Open **Settings → Modules**.
 2. Choose **Install** beside the filter box. The panel at the right is headed **Install a module**
    and lists the published modules in groups: **Updates**, **Not installed** and **Installed**,
-   each with how many it holds. A module under **Updates** or **Not installed** is a card with its
+   each with how many it holds, and first **Folder missing** when there is such a module. A module
+   under any but **Installed** is a card with its
    version, its repository and what it is.
 3. Choose **Install** on the card of the module you want.
 4. EiN asks who the module is for. Keep **Everyone**, or choose **Only some groups** and the groups
@@ -162,11 +165,12 @@ install went, with its last lines when it failed.
 
 The group a published module is in says what is installed of it:
 
-| Group             | What it holds                                                                                                                                                                                                                                                                                                                                                                      |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Updates**       | Modules installed from this repository with a newer release out. The card says which version is installed, such as "0.1.0 installed", and its button reads **Update**.                                                                                                                                                                                                             |
-| **Not installed** | Modules no version of which is installed; the button reads **Install**.                                                                                                                                                                                                                                                                                                            |
-| **Installed**     | The rest, a row each that opens the module's panel: installed from this repository at its newest release, or at a commit past it, or else marked **Installed from elsewhere**, from another repository, or **The deployment's**, when the deployment itself provides it (see [Modules the deployment provides](#modules-the-deployment-provides)) and it cannot be installed over. |
+| Group              | What it holds                                                                                                                                                                                                                                                                                                                                                                      |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Folder missing** | Modules installed with [no module in their folder](#when-a-module-does-not-work). The button reads **Install again**, and puts the module back for whom it was.                                                                                                                                                                                                                    |
+| **Updates**        | Modules installed from this repository with a newer release out. The card says which version is installed, such as "0.1.0 installed", and its button reads **Update**.                                                                                                                                                                                                             |
+| **Not installed**  | Modules no version of which is installed; the button reads **Install**.                                                                                                                                                                                                                                                                                                            |
+| **Installed**      | The rest, a row each that opens the module's panel: installed from this repository at its newest release, or at a commit past it, or else marked **Installed from elsewhere**, from another repository, or **The deployment's**, when the deployment itself provides it (see [Modules the deployment provides](#modules-the-deployment-provides)) and it cannot be installed over. |
 
 When nothing is to be installed or updated, the panel says "Every published module is installed,
 and none has a newer release this EiN can run."
@@ -323,7 +327,7 @@ says when the modules and the services were last checked.
 | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **EiN and the services beside it** | With the [supervisor](supervisor.md): EiN and each service with a newer release, from the release it runs to the new one, with **Update**, and **Update all services**; a service a module needs that is not installed, with **Install**; one that does not run as it should |
 | **Modules**                        | Each module with a newer release, from its version to the new one, the modules updated together with it, and what holds it; **What's new** opens its **Changes** tab, **Update** updates it, and **Update all modules** every one nothing holds                              |
-| **Needs a look**                   | Modules whose setup failed or that are not set up, modules whose repository did not answer, how the last install went, and the supervisor's last job when it failed                                                                                                          |
+| **Needs a look**                   | Modules whose setup failed, that are not set up or whose folder is missing, modules whose repository did not answer, how the last install went, and the supervisor's last job when it failed                                                                                 |
 
 Update EiN and its services first: a module's newer release may need the newer EiN, and the
 overview offers it once EiN runs it. Until then it says so under **Modules**, as "archive 0.5.0 needs
@@ -632,6 +636,12 @@ installed.
 At every start EiN links each module in the folder and sets them all up, in the order of their
 dependencies. A module whose setup fails is logged and the others carry on.
 
+A module whose folder is not there at a start, or is empty, because the disk it is on was not mounted,
+say, is still installed. It does not work until the folder is back, and then it is for the same
+[groups](#keep-a-module-to-some-groups), the services you disabled are still disabled, and its
+automations go on with what they waited for. What its pipelines have to do, files that come meanwhile
+included, waits until the folder is back, and so does the work of the pipelines of a module that depends on it. Only `mod remove` takes the module away.
+
 ### Modules the deployment provides
 
 A deployment can also mount a folder of module checkouts of its own, named by `DEV_MODULES_PATH`
@@ -660,6 +670,17 @@ does. The usual ones:
 
 After fixing the cause, set the module up again with `mod setup archive`, or every module with
 `mod setup --all`, which is what EiN runs at each start. Restarting EiN does the same.
+
+**Folder missing.** The module is installed, and there is no module in its folder:
+`there is no module in its folder /var/lib/modules/archive: …`. EiN keeps whom it is for and what it had
+registered. Put the folder back, by mounting its disk for example, and restart EiN; or install it
+again with `mod install archive`, or **Install again** in the **Install a module** panel; or, when you deleted the
+folder on purpose, drop the module with `mod remove archive` or **Remove** in its panel.
+
+Meanwhile the work of its pipelines waits: what was queued or under way stays as it is, and files that
+arrive are queued too. It goes on once the module is back, some of it up to ten minutes later.
+When a folder goes missing while EiN runs, EiN sees it within a minute; a step it started before that may
+have failed, and `pipeline heal` runs it again once the folder is back.
 
 **Not set up.** EiN has not set the module up since it started, for example because it was put in
 place without setup. `mod setup <name>` sets it up.

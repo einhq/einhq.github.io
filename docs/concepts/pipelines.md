@@ -107,6 +107,8 @@ trigger:
     mimetype: image/*
   skipIfAttr: facesAt
 
+announces: [media.face.detected, media.faces.completed, staging.category.changed]
+
 steps:
   detect-faces:
     command: detect-faces $NODE_PATH
@@ -156,6 +158,7 @@ so most events are turned away without starting a process:
 
 | Key            | Starts the pipeline only when                                                                               |
 | -------------- | ----------------------------------------------------------------------------------------------------------- |
+| `under`        | the subject is this folder or lies anywhere in it: `under: /archive/albums`                                 |
 | `match`        | every named field matches its glob, or one of a list of globs: `mimetype: 'image/*'`                        |
 | `unless`       | not every named field matches: `nodePath: '/var/**'` leaves a whole subtree alone                           |
 | `wants`        | the folder the subject lies in wants one of these families of work: `wants: renditions` (below)             |
@@ -167,8 +170,12 @@ so most events are turned away without starting a process:
 
 In `match` and `unless`, a field names a value the event carries: `mimetype`, `nodePath`, or any
 key of a fact's `data`. In a path field, `*` matches within one name and `**` crosses `/`, so
-`/home/*/staging/**` is everything in each person's staging folder. A trigger may also set
-`priority` and `vars` for the runs it starts.
+`/home/*/staging/**` is everything in each person's staging folder. In any other field, `*` crosses `/`
+too. `?` is one character and `[abc]` one of those. A value spelled exactly like the pattern
+matches as well, so a name with brackets in it needs nothing special. An automation's
+[event node](../automation/automations.md#eins-events) matches by the same rules.
+
+A trigger may also set `priority` and `vars` for the runs it starts.
 
 ### Which processing a folder wants
 
@@ -217,6 +224,15 @@ alone. The name is `$NODE_PATH` and not `$PATH`, which the shell needs for findi
 In a `command`, write `$NODE_PATH` bare: EiN substitutes the path already quoted, so a name with
 spaces is safe. In `filter`, `skipIf` and `condition` the path is an ordinary shell variable, so
 quote it yourself: `info "$NODE_PATH/exif"`.
+
+### What follows from it
+
+`announces` lists the facts that follow from what the steps write, whichever service announces
+them: `media-faces` writes faces, and the Archive then says `media.face.detected`. The engine does
+not read it, and a pipeline without it works the same. It draws the wires out of the pipeline on the
+[map of the pipelines](../admin/processing.md#the-map-of-the-pipelines), and
+`JSON_OUTPUT=1 pipeline list`
+prints it. A new fact is not announced by naming it here: a step does that, or a module's service.
 
 ### The options
 
@@ -393,11 +409,13 @@ The **Status** in an administrator's sidebar shows the state of all this in one 
 **Healthy**, **Catching up**, **Stuck** or **Needs a person**. Its **Work** tab draws where the work
 is, from not started through in line to running, and lists every pipeline with how much of its work
 is not started, in line, running, failed, done and cancelled, how much arrives and finishes per hour,
-and what is executing now. [Health and status](../admin/monitoring.md)
+and what is executing now. **Map**, above the list, draws the pipelines and the facts between them
+instead: choose **media.file.discovered** there to see the chain above. [Health and status](../admin/monitoring.md)
 explains the words and the figures.
 
-Choose a pipeline in the list to open its page. It shows the pipeline's trigger, its steps and its
-priority, and its instances, with tabs **All**, **Running**, **Completed**, **Failed** and
+Choose a pipeline in the list to open its page. It shows the pipeline's trigger, its steps, its
+priority and the facts that follow from it, draws the steps when there is more than one, and lists
+its instances, with tabs **All**, **Running**, **Completed**, **Failed** and
 **Cancelled**. An administrator can select instances and choose **Rerun**, **Cancel** or
 **Remove**, or remove finished ones with **Prune**. Choose an instance to see each step, its status,
 how long it took and, for a failed step, its error; **Retry** runs a failed or skipped step again.

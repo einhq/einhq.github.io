@@ -334,6 +334,18 @@ originals are never changed.</p>
 <p>A tape that some other program has already turned into an ordinary video file with the combs in the
 picture still shows them: the file does not say that they are there.
 <a href="viewer.html#restore-an-old-film-or-tape"><strong>Restore…</strong></a> makes a copy without them.</p>
+<h3 id="tapes-with-no-faces-found">Tapes with no faces found<a class="anchor" href="#tapes-with-no-faces-found" aria-label="Link to this section"></a></h3>
+<p>A media service older than version 0.6.12 may have seen only one picture, often a black one, of a tape or an
+interlaced camcorder recording. EiN then found nobody in it, or in a few cases faces that are not in it, and
+seldom tied its voices to a face. As an administrator, see how many videos it concerns, then have their
+faces looked for again:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>video-faces-repair
+video-faces-repair --apply</code></pre></div>
+<p>The first changes nothing. If it says that some videos are not yet read, run <code>renditions-deinterlace --apply</code>
+(<a href="#tapes-that-show-combs">Tapes that show combs</a>) before it. The faces are found in the background, after
+those of newly added videos, which can take hours for a shelf of tapes. Then EiN works out again who is seen speaking.
+A face somebody named keeps its name. New faces are recognised like any others, and those that match nobody become
+<a href="people.html">unidentified people</a>.</p>
 <h2 id="recordings">Recordings<a class="anchor" href="#recordings" aria-label="Link to this section"></a></h2>
 <p>EiN recognises M4A (what phone voice memos are), MP3, WAV, FLAC, Ogg and Opus, and AMR. M4B
 audiobooks count as recordings too.</p>
@@ -548,7 +560,7 @@ raw:     no</code></pre></div>
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/archive/file-types.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#what-ein-does-with-each-kind-of-file">What EiN does with each kind of file</a></li><li><a href="#how-ein-tells-what-a-file-is">How EiN tells what a file is</a></li><li><a href="#photos">Photos</a></li><li class="nested"><a href="#camera-raw">Camera RAW</a></li><li><a href="#videos">Videos</a></li><li class="nested"><a href="#tapes-that-show-combs">Tapes that show combs</a></li><li><a href="#recordings">Recordings</a></li><li><a href="#documents">Documents</a></li><li><a href="#sidecar-files">Sidecar files</a></li><li><a href="#gps-tracks">GPS tracks</a></li><li><a href="#family-trees">Family trees</a></li><li><a href="#zip-files">Zip files</a></li><li><a href="#other-files">Other files</a></li><li><a href="#your-originals-stay-as-they-are">Your originals stay as they are</a></li><li><a href="#when-a-file-does-not-show-up-as-expected">When a file does not show up as expected</a></li><li><a href="#in-the-terminal">In the terminal</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#what-ein-does-with-each-kind-of-file">What EiN does with each kind of file</a></li><li><a href="#how-ein-tells-what-a-file-is">How EiN tells what a file is</a></li><li><a href="#photos">Photos</a></li><li class="nested"><a href="#camera-raw">Camera RAW</a></li><li><a href="#videos">Videos</a></li><li class="nested"><a href="#tapes-that-show-combs">Tapes that show combs</a></li><li class="nested"><a href="#tapes-with-no-faces-found">Tapes with no faces found</a></li><li><a href="#recordings">Recordings</a></li><li><a href="#documents">Documents</a></li><li><a href="#sidecar-files">Sidecar files</a></li><li><a href="#gps-tracks">GPS tracks</a></li><li><a href="#family-trees">Family trees</a></li><li><a href="#zip-files">Zip files</a></li><li><a href="#other-files">Other files</a></li><li><a href="#your-originals-stay-as-they-are">Your originals stay as they are</a></li><li><a href="#when-a-file-does-not-show-up-as-expected">When a file does not show up as expected</a></li><li><a href="#in-the-terminal">In the terminal</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
     </div>
   </body>
 </html>

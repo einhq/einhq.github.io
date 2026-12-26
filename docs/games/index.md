@@ -381,7 +381,9 @@ the game with the play button or with **Join**, and for someone who opened a lin
 
 A hosted game is run by a service, which runs while its module is installed. It keeps what it runs
 in `/var/lib/games/servers`, a folder for each game, which the game reaches by a hidden link in it,
-`.servers`, so whoever the game is shared with sees its servers too.
+`.servers`, so whoever the game is shared with sees its servers too. The service makes that link
+itself. A game with something else by that name in it is not hosted, and the service's log says so,
+until it is removed; the module's other games are.
 
 - A game module whose games play against a server brings that server as a service of its own, with a
   name of its own.

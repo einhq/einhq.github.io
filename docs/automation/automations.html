@@ -110,8 +110,9 @@ module, <a href="../guide/devices.html">Devices</a> the devices themselves, and 
 <h2 id="the-automations-page">The Automations page<a class="anchor" href="#the-automations-page" aria-label="Link to this section"></a></h2>
 <p><strong>System → Automations</strong> in the sidebar, for members of the <code>automation</code> group, opens the
 automation in the whole of the page below its bar. The list of automations is a drawer over its left
-edge, each with a dot that says whether it runs (green), is off (grey) or is held back (red, with
-why under its name); tap or drag the handle on the drawer&#39;s edge to slide it away to the left and
+edge, each with a dot that says whether it runs (green), is off (grey), is held back (red, with
+why under its name) or still runs as before its last change (yellow, when what the new version needs
+cannot be read for the moment); tap or drag the handle on the drawer&#39;s edge to slide it away to the left and
 back. <strong>+</strong> beside the list&#39;s filter makes one, empty or from a starting point. On a phone the
 drawer covers the page, and closes when you pick one.</p>
 <p>An automation opens on four tabs, under its name in the bar:</p>
@@ -305,10 +306,14 @@ turns one off with <code>automation-disable &lt;module&gt;/&lt;name&gt;</code>.<
 <h3 id="whose-automation-it-is">Whose automation it is<a class="anchor" href="#whose-automation-it-is" aria-label="Link to this section"></a></h3>
 <p>An automation runs as the owner of its file, with that person&#39;s rights and nothing more: Helen&#39;s
 automation hears only the endpoints Helen may read, switches only what Helen may switch, hears only
-of the files Helen may read, and runs its lines and scripts as Helen. One whose owner may not read an endpoint it
-listens to, write a control it switches, or read a folder it watches, is not run, and says which: rights are checked when the file is read and every minute
-after, so taking a device from someone stops their automations that use it. Copying someone&#39;s
-automation into a file of your own makes it yours.</p>
+of the files Helen may read, and runs its lines and scripts as Helen. One whose owner may not read
+an endpoint it listens to, write a control it switches, or read a folder it watches, is not run, and
+says which: rights are checked when the file is read and every minute after, so taking a device from
+someone stops their automations that use it. Rights that cannot be read for the moment, as when the
+database does not answer, stop nothing: the automation runs on as it is until the next check, and
+one that was to start is tried again, with what its timers waited for kept. What its devices and
+EiN&#39;s events say meanwhile is told to it once it starts, though a press or an event more than a
+minute old by then does nothing. Copying someone&#39;s automation into a file of your own makes it yours.</p>
 <p>A file that others than its owner may change, by its mode or by an entry on its access list, is not
 run, since whoever could change it could act as its owner. <code>automation-new</code> makes the file yours
 alone; after a <code>chmod</code> or a <code>access-set</code> that let others write it, <code>chmod 755</code> and removing the entry
@@ -682,11 +687,14 @@ own, for a pipeline that waits for it.</p>
 <code>pipeline.instance.*</code> is a run starting, ending or failing, and <code>media.#</code> every fact about
 media. <strong><code>under</code></strong> keeps only events about a node in that folder, and <strong><code>with</code></strong> only those
 whose data says so (<code>pipeline=place-upkeep</code>; several pairs separated by spaces); a pipeline&#39;s
-events carry its name as <code>pipeline</code>.</li>
+events carry its name as <code>pipeline</code>. A value may be a pattern, as in a
+<a href="../concepts/pipelines.html#the-trigger">pipeline&#39;s trigger</a>: <code>mimetype=image/*</code> is every picture,
+<code>pipeline=media-*</code> every pipeline whose name starts so.</li>
 <li>It sends the path of the node the event is about, with the event&#39;s type as where it came from
 (<code>$TOPIC</code> to a line, <code>topic</code> to math).</li>
 <li>It hears only events about a node the automation&#39;s owner may read: someone else&#39;s photo is not
-yours to hear of.</li>
+yours to hear of. When the node cannot be read for the moment, the event is tried again for up to a
+minute, and those after it wait.</li>
 <li>Events are many while a large import runs. They wait in a queue of their own, so readings and
 presses are not held up behind them, and only while an automation listens for them. As with
 readings, those said more than a minute before the engine starts again move its state and do
@@ -701,50 +709,43 @@ administrator, only the administrator raises events: another&#39;s automation wi
 not run, and says so. An event an automation raises reaches pipelines, never another automation,
 so two cannot set each other off for ever.</p>
 <h3 id="over-a-restart">Over a restart<a class="anchor" href="#over-a-restart" aria-label="Link to this section"></a></h3>
-<p>Timers count from when a reading came, not from when the engine heard it, and what an automation
-waits for is kept when the engine stops. So a lamp whose motion ended four minutes before EiN
-restarted still goes off five minutes after the motion ended, when EiN is up again by then, and a
-lamp someone switched on by hand an hour after the motion ended is left on.</p>
-<p>A wait that runs out while the engine is stopped is carried out as the engine starts again, when it
-came due no more than a minute before, and the automation&#39;s log says it is late. So a lamp whose five
-minutes ran out while EiN restarted goes off a little late. One that came due longer ago is dropped,
-and switches nothing: after a long stop that lamp stays on until the next motion has ended.</p>
-<p>A <code>timer</code> or <code>held</code> goes by what the device said last. With motion again while the engine was
-stopped, the lamp stays on; when that motion has ended too, its five minutes count from then. What was
-said before the wait began does not shorten it: a lamp kept on by a press after the motion ended goes
-off five minutes after the press.</p>
-<p>A <code>held</code> waits from when what it is told first became true. A freezer that has been too warm since
-before EiN restarted is warned of when its time is up, whatever temperatures it has reported since,
-as long as each was too warm; once one was not, the wait starts anew.</p>
-<p>A sensor that repeats itself starts nothing again. When what comes before a <code>delay</code>, <code>debounce</code> or
-<code>timer</code> says no more than it had said before EiN restarted, what had been done is not done a second
-time, and a wait that was going on ends when it would have. A restart does not make a node that
-sends only changes, such as <code>compare</code>, forget what it last sent.</p>
-<p>A <code>throttle</code> still knows when it last sent, so a restart makes it send neither sooner nor later. The
-nodes after one that waits (<code>delay</code>, <code>debounce</code>, <code>throttle</code>, <code>timer</code>, <code>held</code>) still know what it last
-sent: an <code>and</code> goes by that until something new comes.</p>
-<p>Readings and presses that come while the engine is stopped wait in its queue. Those said within the
-minute before it starts again do what they would have done: motion that began during a restart
-switches the lamp on. Older ones bring the automations up to date but switch nothing: a press from an
-hour ago does not toggle a lamp now. A time of day that passed meanwhile is not caught up, and a file
-that came into a folder meanwhile is not sent.</p>
+<p>An automation goes on where it was. When the engine stops it keeps what every node knew and what each
+still waits for, and what your devices say meanwhile waits in its queue. When it starts again it goes
+through that time in order: the readings and presses, the waits that ran out, the times of day that
+passed. It ends where it would have been had it never stopped.</p>
+<p>One thing differs: what should have happened more than a minute before the start is not done. So:</p>
+<ul>
+<li>A lamp due to go off while EiN restarted goes off as it starts, a little late, and the automation&#39;s
+log says so.</li>
+<li>A press or motion in the last minute before the start does what it would have done, and so does a time
+of day that passed then.</li>
+<li>After a longer stop, a press from an hour ago does not toggle a lamp now. A lamp whose time ran out
+long ago stays as it is, on if it was on, until the next motion has ended.</li>
+</ul>
+<p>What was done before the stop is not done again: you are not warned twice of the same open door. A
+command or script that is still running as the engine stops is ended, and not run again; the actions that
+waited for it to end are done at the next start. If EiN is killed in the middle of an action, that one
+may be lost. A file that came into a folder while the
+engine was stopped is not sent.</p>
+<p>An automation may be unable to start for a while, when a folder it watches is on a server that is away,
+say. What your devices say meanwhile is kept for it, also when the engine is stopped and started once
+more, and it goes through that in the same way once it starts.</p>
 <h3 id="when-you-change-one">When you change one<a class="anchor" href="#when-you-change-one" aria-label="Link to this section"></a></h3>
-<p>A change takes effect as soon as it is saved, and what the automation waits for goes on: a lamp due to
-go off in two minutes still does. A <code>held</code> that has sent does not send again because you changed the
-lamp or the line after it, or its <code>for</code>: you are not warned twice of the same open door. Nor does a
-<code>delay</code>, <code>debounce</code> or <code>timer</code> run again when what comes before it has nothing new to say. Given
-another time to wait while they still do, these four count the new one from when the wait began, and
-one that is over by then ends at once. A <code>throttle</code> counts from when it last sent, also when you give it
-another sensor.</p>
-<p>A <code>held</code> that is told something else after the change, because you picked another sensor, set another
-limit or changed the wires before it, waits anew.</p>
-<p>A <code>timer</code> that is told something else waits on for the time it had left, unless what you changed now
-says true, a new sensor that sees motion say: then the wait ends, also one a press began, and the lamp
-stays on until the timer is told false again and has waited its time. It is the same with a
-<code>delay</code>, <code>debounce</code> or <code>throttle</code> between the sensor and the timer, once the sensor has said true for
-long enough to be sent on.</p>
-<p>The same goes for one that changed while the engine was stopped, as a module&#39;s can when the module is
-updated: what it waited for and had sent is judged by the change as the engine starts again.</p>
+<p>A change takes effect as soon as it is saved. What you did not touch goes on as it was: only the nodes
+you changed, and those after them, start afresh, from what the nodes before them said last. That runs no
+action by itself, and a press from before the change begins nothing.</p>
+<ul>
+<li><strong>A <code>timer</code> that is on</strong> always switches off what it lit. If what it is told now says true, it stays on
+until that has ended; otherwise it waits its whole time from the change. So a lamp may go off some
+minutes later than it would have. One that is off stays off, unless what you wired to it now says true.</li>
+<li><strong>A <code>held</code></strong> that starts afresh waits anew.</li>
+<li><strong>A <code>delay</code>, <code>debounce</code> or <code>throttle</code></strong> still sends what it waited with, unless what it is told now says
+something else. A press or a time of day that waits is always sent.</li>
+<li><strong>Another time to wait</strong> starts nothing afresh: the wait is counted from when it began, and one that is
+over by then ends at once. A <code>held</code> that has sent does not send again for it.</li>
+</ul>
+<p>The same goes for an automation that was changed while the engine was stopped, as a module&#39;s can be when
+the module is updated.</p>
 <p>Turning an automation off forgets what it waited for and had sent, and so does removing it or
 leaving it with something wrong, whether the engine runs then or not. Turned on again, it starts
 anew from what its devices said last: a <code>held</code> on a freezer that is too warm waits from the latest
@@ -826,8 +827,8 @@ pieces is sent once. A file that stays empty is not sent, nor one removed or ren
 a file written under a name of its own and then renamed, as some scanners do, is sent by its new
 name.</li>
 <li>only the files directly in the folder, not those in folders under it.</li>
-<li>only those whose names match <code>match</code> when it is set: <code>*</code> is any text and <code>?</code> one character, and
-upper and lower case are alike, so <code>*.pdf</code> takes <code>Scan.PDF</code> too.</li>
+<li>only those whose names match <code>match</code> when it is set: <code>*</code> is any text, <code>?</code> one character and
+<code>[ab]</code> one of those or the brackets themselves, and upper and lower case are alike, so <code>*.pdf</code> takes <code>Scan.PDF</code> too.</li>
 <li>with <code>changes: true</code>, also each time a file already there is written again.</li>
 </ul>
 <p>The automation&#39;s owner must be allowed to read the folder, and hears only of the files in it they

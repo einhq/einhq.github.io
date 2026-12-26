@@ -188,9 +188,8 @@ devices. See [Devices, endpoints and drivers](../concepts/devices.md#drivers).
 
 ### Duplicate
 
-_Archive._ A file that is the same picture as another. An exact copy is the same bytes and is kept once; a
-look-alike is the same picture in other bytes, marked with how alike the two are, for you to
-decide. A burst is not a duplicate. See [Duplicates](../archive/duplicates.md).
+_Archive._ An exact copy: a file with the same bytes as another, which is kept once. A
+[look-alike](#look-alike), the same picture in other bytes, is not one, and neither is a burst. See [Duplicates](../archive/duplicates.md).
 
 ## E
 
@@ -360,7 +359,8 @@ A node that keeps lines appended to it for a time, such as the system log `/var/
 ### Look-alike
 
 _Archive._ A file that shows the same picture as another in other bytes: a smaller version, a re-save in
-another format, a mild crop. EiN marks it with how alike the two are and suggests which to keep. See
+another format, a mild crop. Staging lists them on a tab of their own, apart from exact copies, with
+how alike the two are and which one EiN suggests keeping. See
 [Duplicates](../archive/duplicates.md#copies-look-alikes-and-bursts).
 
 ## M

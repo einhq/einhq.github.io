@@ -522,6 +522,7 @@ gives each one; <code>./setup.sh</code> makes the containers again with it.</p>
 <li><code>/etc/config</code> is what <strong>Save change</strong> and <code>config set</code> write for a system setting. Everyone can read it.</li>
 <li><code>/etc/keys</code> holds the keys saved here. Only the administrator can read it, and no shell sources it. A key from the deployment stays in EiN&#39;s own process and is never written to a file.</li>
 </ul>
+<p>When one of these files is there but cannot be read, as when the database does not answer, EiN does not go by the default instead. Until it can read them again, SSH takes keys only, nobody new can sign in to the Web UI, and who is signed in stays signed in. An open terminal or service keeps the settings it has, and reads the files again before its next command.</p>
 <p><a href="../reference/config-files.html">Configuration files</a> lists these and EiN&#39;s other files.</p>
 <h2 id="edit-the-settings-file-by-hand">Edit the settings file by hand<a class="anchor" href="#edit-the-settings-file-by-hand" aria-label="Link to this section"></a></h2>
 <p>An administrator can open <code>/etc/config</code> in the editor, <code>edit /etc/config</code>, and add, change or remove <code>export</code> lines. Two things differ from the Settings page:</p>

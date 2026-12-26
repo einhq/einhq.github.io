@@ -22,8 +22,9 @@ Core brings ten services, the first ten below, and they are all an EiN without m
 | `upload-reaper`     | core      | Removes uploads sent in pieces that no piece has reached for `CFG_UPLOAD_EXPIRES_HOURS`; hourly                                                                                                                                             |
 | `trash-purger`      | core      | Removes trashed files for good once they are older than `CFG_TRASH_RETENTION_DAYS`; twice a day                                                                                                                                             |
 | `access-log-purger` | core      | Removes access-log records once they are older than `CFG_ACCESS_LOG_RETENTION_DAYS`; twice a day                                                                                                                                            |
+| `volatile-check`    | core      | Looks once a week, and at the first start without the renditions' folder's content, for thumbnails and other renditions that are gone, and marks them to be made again                                                                      |
 | `archive-bridge`    | archive   | Turns changes in the tree into the Archive's facts that pipelines trigger on: a file dated and placed, a face found, staging, albums and locations changed                                                                                  |
-| `media-heal`        | archive   | Starts a pass of the `media-heal` pipeline when one is due, which closes media gaps nothing announced, such as a pipeline never run on a file or work a crash lost                                                                          |
+| `media-heal`        | archive   | Starts a pass of the `media-heal` pipeline when one is due, which closes media gaps nothing announced, such as a pipeline never run on a file or work a crash lost, and announces the pictures whose face crops are gone                    |
 | `album-metadata`    | archive   | Keeps each album's photo stacks, time span and cover current                                                                                                                                                                                |
 | `label-models`      | archive   | Keeps the models behind label suggestions trained                                                                                                                                                                                           |
 | `person-covers`     | archive   | Gives every named person without a cover the crop of one of their own faces                                                                                                                                                                 |
@@ -33,7 +34,7 @@ Core brings ten services, the first ten below, and they are all an EiN without m
 | `ems-sampler`       | ems       | Drives the machine the media service runs on as a device, `/dev/ems`, and samples what models it holds                                                                                                                                      |
 | `ems-files`         | ems       | Serves the media service the files of its requests in flight, its only way to them; idle while `CFG_EMS_FILES_ADDRESS` is empty                                                                                                             |
 | `media-bridge`      | media     | Turns changes in the tree into the facts of a media file itself that pipelines trigger on: arrived, its bytes changed, read, turned, removed, its renditions made, its text and transcript, and the unread files of a folder moved in whole |
-| `renditions-heal`   | media     | Every hour, announces the files whose renditions are missing or were made by another rendition table, unless rendition work is waiting                                                                                                      |
+| `renditions-heal`   | media     | Every hour, announces the files whose renditions are missing, were lost from the disk or were made by another rendition table, unless rendition work is waiting                                                                             |
 | `pictures-heal`     | media     | Every hour, announces the photos and videos whose picture vectors are missing or were made by another model than the media service runs now, unless picture work is waiting                                                                 |
 | `fingerprints-heal` | media     | Every hour, announces the pictures, videos and recordings that were never fingerprinted to the end, unless fingerprint work is waiting                                                                                                      |
 | `text-heal`         | media     | Every hour, announces the files whose text was never read, or whose reading, transcript or text vectors are not what the media service makes now, unless that work is waiting                                                               |
@@ -57,7 +58,7 @@ The card lists every service, one row each, and asks again every 10 seconds whil
 - **Module**: who brings it, `core` or a module such as `archive`, whose documentation explains the service. A dash is a service an administrator added by hand with `service-add`.
 - How long it has been up, such as `up 8h 50m`. Hover it for the time it started.
 - `×` and a number when EiN has restarted it since it was last started by hand. Hover it for "Restarted 2 time(s)".
-- A badge: **running**, **starting**, **stopping**, **stopped**, **failed**, or **disabled** for a service that is switched off.
+- A badge: **running**, **starting**, **stopping**, **stopped**, **failed**, **restarting** for one that failed and that EiN is about to start again, or **disabled** for a service that is switched off.
 
 The heading counts them: `21 healthy`, or in red `1 down` when an enabled service is not running. Rows are sorted by what needs attention: failed services first, then other enabled services that are not running, then services that have restarted, then the rest by name.
 
@@ -67,12 +68,13 @@ The heading counts them: `21 healthy`, or in red `1 down` when an enabled servic
 
 On the **Services** tab, as the administrator or in [admin mode](../guide/interface.md#admin-mode), each row has buttons at its right:
 
-| Service is           | Buttons                                                                  |
-| -------------------- | ------------------------------------------------------------------------ |
-| running              | **Restart** (the circling arrows) and **Stop** (the square)              |
-| stopped or failed    | **Start** (the triangle)                                                 |
-| starting or stopping | a spinner; wait for it to settle                                         |
-| disabled             | a dash; its tooltip says "Disabled — enable it from the shell to run it" |
+| Service is           | Buttons                                                                   |
+| -------------------- | ------------------------------------------------------------------------- |
+| running              | **Restart** (the circling arrows) and **Stop** (the square)               |
+| stopped or failed    | **Start** (the triangle)                                                  |
+| restarting           | **Start**, which does not wait, and **Stop**, which calls the restart off |
+| starting or stopping | a spinner; wait for it to settle                                          |
+| disabled             | a dash; its tooltip says "Disabled — enable it from the shell to run it"  |
 
 The row shows a spinner while the action runs and is read again as soon as it is done. If the action fails, a red line above the table names it and the reason, such as `stop media-worker: …`.
 
@@ -102,7 +104,11 @@ Saving a setting on the Settings page restarts the services that read it by itse
 
 ## When EiN restarts a service by itself
 
-Every service that ships with EiN restarts when its script fails: when it ends with an exit code other than 0, EiN starts it again a second later, and the `×` count on its row goes up. A service that has been restarted three times within a minute and fails again is not started again; it stays **failed** until you start it. A script that ends with 0 is **stopped**, and is not started again.
+Every service that ships with EiN restarts when its script fails: when it ends with an exit code other than 0, EiN starts it again a second later, and the `×` count on its row goes up. When it fails again soon after, EiN waits longer before the next restart: 5 seconds, then 15. A restart that cannot start the service at all, because the database is away for a moment for example, counts as one and is followed by the next. While EiN waits, the service shows as **restarting**, and **Stop**, or `service-stop`, calls the restart off. A service that has been restarted three times within a minute and fails again is not started again; it stays **failed** until you start it. A script that ends with 0 is **stopped**, and is not started again.
+
+An enabled service that is **failed** and will not be started again by itself fails a check of its own in [`health`](../reference/commands-core.md#health), `service <name>`, so the Status page reads **Needs a person**. The check gives the exit code and where the errors are. Starting the service again, or disabling it, clears it.
+
+A service whose files are missing, its `start.sh` or the folder its entry in `/etc/services/available` links to, is **failed** too, and its check says it could not be started. EiN's own log says what is missing: the Status page's **Log** tab, or `dmesg`. Put the files back and start the service, or disable it. When an installed module's folder was missing as EiN started, the module's own check says so instead, once for all of its services; see [When a module does not work](modules.md#when-a-module-does-not-work).
 
 The count belongs to the run you started: **Restart**, or `service-restart`, starts it at 0 again.
 
@@ -128,7 +134,7 @@ ems-link             ems            running     yes      0        Watches the me
 …
 ```
 
-`--detail` asks each running service that reports on itself for its line, printed under its row; it is the line the Status page shows. Without `--detail` the list is quicker. The `MODULE` column is who brings the service, `-` for one added by hand. With `JSON_OUTPUT=1` it is JSON, with each service's start time and its `module`.
+`--detail` asks each running service that reports on itself for its line, printed under its row; it is the line the Status page shows. Without `--detail` the list is quicker. The `MODULE` column is who brings the service, `-` for one added by hand. With `JSON_OUTPUT=1` it is JSON, with each service's start time and its `module`; there the `status` of one that EiN is about to start again is `failed`, with `restarting` beside it.
 
 [`service-status`](../reference/commands-core.md#service-status) shows one service, and where its output goes, here the `ems` module's `ems-link`:
 
@@ -305,7 +311,7 @@ The keys `config.json` takes:
 | `description`   | none    | The line under the service's name                                                                                       |
 | `restartPolicy` | `never` | `on-failure` starts it again when it ends with an exit code other than 0, `always` whenever it ends, `never` not at all |
 | `maxRestarts`   | `3`     | Restarts allowed within `restartWindow` before EiN leaves it failed                                                     |
-| `restartWindow` | `60000` | That window, in milliseconds                                                                                            |
+| `restartWindow` | `60000` | That window, in milliseconds. A shorter one, or more restarts in it, makes the waits before them shorter                |
 | `stopTimeout`   | `5000`  | Milliseconds a stop waits for the script and its background commands to end before closing it                           |
 | `env`           | none    | Variables set for the script, as an object of names and values                                                          |
 | `workClass`     | none    | `background` makes its database work give way to people's, as EiN's own workers do                                      |

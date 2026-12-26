@@ -100,6 +100,10 @@ file of the kinds it touched, which on a large archive takes hours or days. A re
 service refused for its processor budget counts as made, until that budget changes. While
 rendition work waits, the scan announces nothing, so it never repeats what is already on its way.
 
+The scan also announces the files with a rendition that is gone from the renditions' folder, which
+EiN [looks for once a week](../admin/data.md#renditions-that-are-gone), and those that are gone
+alone are made again.
+
 | You want to                                                                | Run                                                 |
 | -------------------------------------------------------------------------- | --------------------------------------------------- |
 | See which files lack renditions the table names, without changing anything | `renditions-scan -n -v`                             |
@@ -159,6 +163,12 @@ While fingerprint work waits, the scan announces nothing.
 | See which files were never fingerprinted to the end | `fingerprints-scan -n -v`                                            |
 | Announce them now, rather than at the next hour     | `fingerprints-scan`                                                  |
 | Fingerprint a file again                            | `compute-fingerprint -f /archive/albums/Christmas_2019/IMG_0042.jpg` |
+| See how many videos lack a keyframe                 | `keyframes-repair`                                                   |
+| Make their fingerprints and picture vectors again   | `keyframes-repair --apply`                                           |
+
+A video gets eight fingerprints and eight picture vectors, each from a keyframe. Versions 0.6.6 to 0.6.11 of
+the media service left out the first keyframe of some videos, old XviD films above all, on a machine with a graphics card.
+Such a video is still found, but not by how it begins. Nothing makes them again until you run the last command.
 
 ## Text and transcripts
 

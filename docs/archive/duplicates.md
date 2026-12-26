@@ -69,8 +69,9 @@ library, it happens within the hour.
 ## Where duplicates are marked
 
 Only exact copies are marked: files with the same bytes. Look-alikes are not, since each is a
-picture of its own beside the other, where you can see them; the viewer's **Similar** section
-shows the pictures that look like one.
+picture of its own beside the other, where you can see them. They have a
+[tab of their own](#the-duplicates-and-look-alikes-tabs), and the viewer's **Similar** section shows
+the pictures that look like one.
 
 ### In Sort and on the Files tab
 
@@ -106,29 +107,32 @@ How alike and how close in time the shots must be are two settings an administra
 0.75 by default) and **Stack time gap (seconds)**
 ([`CFG_ALBUM_STACK_MAX_GAP_SECONDS`](../reference/settings.md#cfg_album_stack_max_gap_seconds), 10).
 
-## The Duplicates tab
+## The Duplicates and Look-alikes tabs
 
-Open **Staging**, choose a category, and select the **Duplicates** tab, the second tab after
-**Sort**. The number on the tab counts the category's exact copies. Look-alikes are counted inside
-the tab.
+Open **Staging** and choose a category. Exact copies and look-alikes each have a tab, after
+**Sort**, and the number on each counts its own kind:
 
-The tab reads what EiN already found while the files arrived, so it opens at once however large
-the category is. At the top, a switch shows four lists, each with its count:
+- **Duplicates** holds exact copies only. Removing one loses nothing, since the same bytes stay.
+- **Look-alikes** holds pictures that are the same as another in other bytes. They are yours to
+  judge, and leaving them alone does no harm.
 
-| List                          | What it holds                                                                | When it is empty                                             |
-| ----------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| **Copies of library photos**  | Staged photos with the same bytes as a photo in the library                  | "No photo of this category is a copy of one in the library." |
-| **Copies within this import** | Staged photos with the same bytes as another staged one, which arrived first | "No photo of this category is a copy of another one here."   |
-| **Like library photos**       | Staged photos that are the same picture as a library photo, in other bytes   | "No photo of this category looks like one in the library."   |
-| **Alike within this import**  | Staged photos that are the same picture as each other                        | "No two photos of this category look like one picture."      |
+Both tabs read what EiN already found while the files arrived, so they open at once however large
+the category is. At the top of each, a switch shows two lists, each with its count:
+
+| Tab             | List                          | What it holds                                                                | When it is empty                                             |
+| --------------- | ----------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| **Duplicates**  | **Copies of library photos**  | Staged photos with the same bytes as a photo in the library                  | "No photo of this category is a copy of one in the library." |
+|                 | **Copies within this import** | Staged photos with the same bytes as another staged one, which arrived first | "No photo of this category is a copy of another one here."   |
+| **Look-alikes** | **Like library photos**       | Staged photos that are the same picture as a library photo, in other bytes   | "No photo of this category looks like one in the library."   |
+|                 | **Alike within this import**  | Staged photos that are the same picture as each other                        | "No two photos of this category look like one picture."      |
 
 "This import" means your staging area: an original in another of your categories counts too. A
-category's tab lists the copies that lie in that category. The tab opens on the first list that
+category's tabs list the files that lie in that category. Each tab opens on the first list that
 has something in it. The lists hold videos and recordings as well as photos.
 
 ### Reading a set
 
-The tab shows one card per **set**: the file kept and the files it would replace. The card
+Each tab shows one card per **set**: the file kept and the files it would replace. The card
 heading says what the set is, for example "2 copies of a library photo", "1 copy of a photo in
 this import", "1 photo like a library photo" or "2 photos alike in this import". Beside it, a set
 of look-alikes shows how alike they are ("97% alike"), and every set shows how much space removing
@@ -183,10 +187,10 @@ it takes a copy's place in its group. The copies go to your trash together, as o
 
 ## Remove the copies of one set
 
-1. Open **Staging**, choose the category, and select the **Duplicates** tab.
+1. Open **Staging**, choose the category, and select the **Duplicates** or the **Look-alikes** tab.
 2. Choose a list at the top.
 3. Look at a set. If you are not sure which file is better, click **Compare**.
-4. Click **Remove 1 copy** (for exact copies) or **Remove 1 photo** (for look-alikes). The button
+4. Click **Remove 1 copy** (on **Duplicates**) or **Remove 1 photo** (on **Look-alikes**). The button
    gives the number of files that go.
 
 The set leaves the list at once, and a message says how many files were removed, for example
@@ -201,7 +205,7 @@ On a computer you can work through the list with the keyboard:
 | Key                         | What it does                        |
 | --------------------------- | ----------------------------------- |
 | <kbd>J</kbd> / <kbd>K</kbd> | Mark the next or previous set       |
-| <kbd>Enter</kbd>            | Remove the marked set's copies      |
+| <kbd>Enter</kbd>            | Remove what the marked set drops    |
 | <kbd>C</kbd>                | Compare the marked set              |
 | <kbd>Z</kbd>                | Undo the last removal of this visit |
 
@@ -209,8 +213,9 @@ Clicking a set marks it too. All keys are on [Keyboard shortcuts](../reference/s
 
 ## Compare side by side
 
-**Compare** opens a set's files large, side by side. You can open it from the **Duplicates** tab,
-from a badge on the **Files** tab, and from the viewer. The dialog is titled
+**Compare** opens a set's files large, side by side. You can open it from the
+**Duplicates** and **Look-alikes** tabs, and for exact copies from a badge in **Sort** or on the
+**Files** tab and from the viewer. The dialog is titled
 **Copies** or **Look-alikes**. Under the title, the set's likeness, the kept file and why it is
 kept appear, for example "97% alike · Keeps IMG_0001.jpg because it has more pixels (4032×3024
 over 1600×1200)".
@@ -227,17 +232,17 @@ keep it instead of the one EiN chose; a library photo cannot be chosen.
 | <kbd>←</kbd> / <kbd>→</kbd> | Move between the files                             |
 | <kbd>K</kbd>                | Keep the file in focus instead (staged files only) |
 | <kbd>Enter</kbd>            | Remove the others                                  |
-| <kbd>X</kbd>                | Not duplicates (look-alikes only)                  |
+| <kbd>X</kbd>                | Not the same picture (look-alikes only)            |
 | <kbd>Esc</kbd>              | Close without changing anything                    |
 
-The buttons at the bottom do the same: **Not duplicates** (for look-alikes), **Cancel** and
+The buttons at the bottom do the same: **Not the same picture** (for look-alikes), **Cancel** and
 **Remove the others**. On a phone, tap a file to keep it and use the buttons.
 
-## Say that two pictures are not duplicates
+## Say that two look-alikes are not the same picture
 
 Look-alikes can be wrong: two photos of the same view, or two shots of one moment that the camera
-did not time apart. Click **Not duplicates** on the set, in **Compare** or in the viewer. The set
-leaves the list, and the message "Kept apart: not duplicates" has **Undo**. EiN remembers the
+did not time apart. Click **Not the same picture** on the set or in **Compare**. The set leaves
+the list, and the message "Kept apart: not the same picture" has **Undo**. EiN remembers the
 choice on each staged file and never pairs those files again.
 
 This choice is not listed on the **Done** tab, so the message's **Undo** is the only way back in
@@ -245,7 +250,7 @@ the Web UI. Exact copies cannot be kept apart, since their bytes are the same.
 
 ## Remove a whole list at once
 
-Three lists have a button at the top that resolves every set needing no look:
+Three of the four lists have a button at the top that resolves every set needing no look:
 
 | List                          | Button                           | What it removes                                                                                                              |
 | ----------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -261,9 +266,12 @@ Three lists have a button at the top that resolves every set needing no look:
    file is gone, or that you cannot fill in, is left as it is.
 3. Click **Remove 120 copies** (or **Remove them** for smaller versions), or **Cancel**.
 
-A bar shows the progress, for example "Removing copies of library photos: 40 copies so far, 80
+A bar shows the progress, for example "Removing copies of library photos: 40 so far, 80
 left". **Stop** ends the run once the batch being removed is done; the button reads
-**Stopping…** until then. When the run ends, one message says how many copies were removed and
+**Stopping…** until then. Both stay in view on every tab of the category, so you can go on to
+another tab while it runs. On another page of EiN, a message at the foot of the screen shows the
+progress and has **Stop**, and the bar is back when you return to the category. Keep EiN open until
+the run ends: closing it stops the run, and the browser asks first. When the run ends, one message says how many files were removed and
 has **Undo** for the whole run. Each set is checked again right before it is removed, so a set that
 changed meanwhile is left alone.
 
@@ -272,34 +280,34 @@ changed meanwhile is left alone.
 Nothing is deleted outright. Every removal can be taken back:
 
 - with **Undo** in the message that follows it;
-- with <kbd>Z</kbd> on the **Duplicates** tab or in **Sort**, for removals made during this visit;
+- with <kbd>Z</kbd> on the **Duplicates** and **Look-alikes** tabs or in **Sort**, for removals made during this visit to the category;
 - from the **Done** tab, where each removal is one entry, for example "3 copies of 2 photos
-  removed", with **Undo**. See [Sorting in staging](staging.md).
+  removed" or "1 look-alike of 1 photo removed", with **Undo**. See [Sorting in staging](staging.md).
 
 Undo brings the copies back where they were, with their places in their groups, and they are
 listed as copies again. What the kept file gained stays, since it overwrote nothing.
 
 Each removal is also one entry on your Trash page, named for example "Duplicates from Phone: 3
-copies". Undo is the better way back, because it also puts the copies back into their groups.
+copies" or "Look-alikes from Phone: 1 look-alike". Undo is the better way back, because it also puts the copies back into their groups.
 The Trash page is described on [Your profile, favourites and trash](../guide/profile.md).
 
 ## When something looks wrong
 
-| What you see                                                        | What it means                                                                                                                                                                                   | What to do                                                                                                                                                               |
-| ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| "perhaps two shots of a burst: same size, same camera, same second" | The files may be two shots rather than one picture twice                                                                                                                                        | **Compare** them. If they differ, click **Not duplicates**                                                                                                               |
-| "a staged one has more pixels than the library’s"                   | Your new file is larger than the library photo, but the library photo is still the one kept                                                                                                     | To keep both, click **Not duplicates** and file your photo like any other. You can then remove the smaller one from its album yourself, as [Albums](albums.md) describes |
-| "files in other folders stay"                                       | A copy lies in another category                                                                                                                                                                 | Remove it from that category's **Duplicates** tab                                                                                                                        |
-| "its original is gone or changed: nothing is dropped"               | The kept file is no longer there with the same bytes. **Remove** is greyed out                                                                                                                  | Nothing to do. EiN checks every finding each hour, and the set changes or goes away                                                                                      |
-| "you cannot write the kept one, which would gain from the copies"   | You may not change the library photo, and a copy holds something it would gain. **Remove** is greyed out                                                                                        | Ask someone who may change that photo, or, if what the copy holds does not matter, discard it on the **Files** tab (its **Nodes** view lists copies too)                 |
-| "it changed: look again"                                            | The set changed after the page read it                                                                                                                                                          | Open the tab again                                                                                                                                                       |
-| "look-alikes are for you to look at: Remove all leaves them"        | **Remove all** skips this set                                                                                                                                                                   | Look at it and use **Remove**, **Keep this one** or **Not duplicates**                                                                                                   |
-| The message "Left as it is: …" after **Remove**                     | The set changed before the removal ran, so nothing was removed. This also happens after **Keep this one** on the only staged photo beside a library photo, since nothing else is left to remove | Look at the set again. To keep both pictures, use **Not duplicates**                                                                                                     |
-| A copy you expected is not listed                                   | It is in someone else's staging area, in an album you cannot open, or not prepared yet                                                                                                          | Look-alikes appear once the file is prepared; see [Getting your photos in](importing.md)                                                                                 |
+| What you see                                                        | What it means                                                                                                                                                                                   | What to do                                                                                                                                                                     |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| "perhaps two shots of a burst: same size, same camera, same second" | The files may be two shots rather than one picture twice                                                                                                                                        | **Compare** them. If they differ, click **Not the same picture**                                                                                                               |
+| "a staged one has more pixels than the library’s"                   | Your new file is larger than the library photo, but the library photo is still the one kept                                                                                                     | To keep both, click **Not the same picture** and file your photo like any other. You can then remove the smaller one from its album yourself, as [Albums](albums.md) describes |
+| "files in other folders stay"                                       | A copy lies in another category                                                                                                                                                                 | Remove it from that category's own tab                                                                                                                                         |
+| "its original is gone or changed: nothing is dropped"               | The kept file is no longer there with the same bytes. **Remove** is greyed out                                                                                                                  | Nothing to do. EiN checks every finding each hour, and the set changes or goes away                                                                                            |
+| "you cannot write the kept one, which would gain from the others"   | You may not change the library photo, and a copy holds something it would gain. **Remove** is greyed out                                                                                        | Ask someone who may change that photo, or, if what the copy holds does not matter, discard it on the **Files** tab (its **Nodes** view lists copies too)                       |
+| "it changed: look again"                                            | The set changed after the page read it                                                                                                                                                          | Open the tab again                                                                                                                                                             |
+| "look-alikes are for you to look at: Remove all leaves them"        | **Remove all** skips this set                                                                                                                                                                   | Look at it and use **Remove**, **Keep this one** or **Not the same picture**                                                                                                   |
+| The message "Left as it is: …" after **Remove**                     | The set changed before the removal ran, so nothing was removed. This also happens after **Keep this one** on the only staged photo beside a library photo, since nothing else is left to remove | Look at the set again. To keep both pictures, use **Not the same picture**                                                                                                     |
+| A copy you expected is not listed                                   | It is in someone else's staging area, in an album you cannot open, or not prepared yet                                                                                                          | Look-alikes appear once the file is prepared; see [Getting your photos in](importing.md)                                                                                       |
 
 ## Copies already in the library
 
-The **Duplicates** tab compares new files with the library. It does not look for copies among
+The **Duplicates** and **Look-alikes** tabs compare new files with the library. They do not look for copies among
 photos that are already in the library, and EiN has no page that does this for family members.
 An administrator can look for them with the **Duplicates** tool on the Nodes page, or with
 [`duplicates`](commands.md#duplicates) and
@@ -310,7 +318,7 @@ aside without processing it. You do not need to check for copies before you uplo
 
 ## From the shell
 
-Everything the tab does is a `staging` subcommand you can run yourself in
+Everything the two tabs do is a `staging` subcommand you can run yourself in
 [EiN's terminal](../shell/terminal.md):
 
 ```bash
@@ -318,7 +326,7 @@ Everything the tab does is a `staging` subcommand you can run yourself in
 staging duplicates inbox --counts                    # copies and look-alikes in the inbox, by kind
 staging duplicates inbox --exact --where library     # the sets of copies of library photos
 staging dedupe inbox --apply --exact --where library --dry-run   # what Remove all would do
-staging separate <file> <other>                      # these files are not duplicates
+staging separate <file> <other>                      # these files are not the same picture
 ```
 
 `staging dedupe` must be run by the owner of the staging area, since the copies go to their trash.

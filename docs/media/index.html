@@ -244,6 +244,9 @@ and <code>media-transcode</code>, which make what is missing. A size changed in 
 file of the kinds it touched, which on a large archive takes hours or days. A rendition the media
 service refused for its processor budget counts as made, until that budget changes. While
 rendition work waits, the scan announces nothing, so it never repeats what is already on its way.</p>
+<p>The scan also announces the files with a rendition that is gone from the renditions&#39; folder, which
+EiN <a href="../admin/data.html#renditions-that-are-gone">looks for once a week</a>, and those that are gone
+alone are made again.</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -348,8 +351,19 @@ While fingerprint work waits, the scan announces nothing.</p>
 <td>Fingerprint a file again</td>
 <td><code>compute-fingerprint -f /archive/albums/Christmas_2019/IMG_0042.jpg</code></td>
 </tr>
+<tr>
+<td>See how many videos lack a keyframe</td>
+<td><code>keyframes-repair</code></td>
+</tr>
+<tr>
+<td>Make their fingerprints and picture vectors again</td>
+<td><code>keyframes-repair --apply</code></td>
+</tr>
 </tbody></table>
 </div>
+<p>A video gets eight fingerprints and eight picture vectors, each from a keyframe. Versions 0.6.6 to 0.6.11 of
+the media service left out the first keyframe of some videos, old XviD films above all, on a machine with a graphics card.
+Such a video is still found, but not by how it begins. Nothing makes them again until you run the last command.</p>
 <h2 id="text-and-transcripts">Text and transcripts<a class="anchor" href="#text-and-transcripts" aria-label="Link to this section"></a></h2>
 <p>In a folder that wants <code>text</code>, the text written in a picture is read once the picture is
 (<code>media-ocr</code>, <code>read-text</code>), and a PDF, plain text, Word or OpenDocument text file&#39;s text once its

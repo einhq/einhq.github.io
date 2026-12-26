@@ -35,12 +35,12 @@ const STEPS = [
     says:
       'The model picks <code>search</code> and writes its own words for it. The command runs as the person asking. The first hit is a photo from the album of Cornwall, 1968.',
     line: "search --limit=20 'postcard Cornwall Peggy'",
-    out: '"path": "/archive/albums/cornwall-1968/img20120303_133900582.jpg",\n"score": 1,\n"takenAt": "1968-08-21"',
+    out: '"path": "/archive/albums/Cornwall_1968/img20120303_133900582.jpg",\n"score": 1,\n"takenAt": "1968-08-21"',
   },
   {
     name: 'media-details',
     says: 'It asks what EiN knows about that file. The media service read the text on the card when the file arrived. The model never sees the picture.',
-    line: 'media-details /archive/albums/cornwall-1968/img20120303_133900582.jpg',
+    line: 'media-details /archive/albums/Cornwall_1968/img20120303_133900582.jpg',
     out:
       '"content": "Dear Joan, the cottage is\\nours! The boys are in the\\nriver all day and Helen\\nhas read every book in the\\nhouse. Arthur is on the\\nroof with a bucket of tar,\\nsinging. Back on the 30th.\\nLove, Peggy",\n"takenAt": "1968-08-21"',
   },

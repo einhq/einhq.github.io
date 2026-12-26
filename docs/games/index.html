@@ -420,7 +420,9 @@ the game with the play button or with <strong>Join</strong>, and for someone who
 <h3 id="the-services-that-run-them">The services that run them<a class="anchor" href="#the-services-that-run-them" aria-label="Link to this section"></a></h3>
 <p>A hosted game is run by a service, which runs while its module is installed. It keeps what it runs
 in <code>/var/lib/games/servers</code>, a folder for each game, which the game reaches by a hidden link in it,
-<code>.servers</code>, so whoever the game is shared with sees its servers too.</p>
+<code>.servers</code>, so whoever the game is shared with sees its servers too. The service makes that link
+itself. A game with something else by that name in it is not hosted, and the service&#39;s log says so,
+until it is removed; the module&#39;s other games are.</p>
 <ul>
 <li>A game module whose games play against a server brings that server as a service of its own, with a
 name of its own.</li>

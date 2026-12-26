@@ -57,7 +57,7 @@ At start, EiN mounts `pg` on `/`, `command` on `/usr/bin` and `memory` on `/tmp`
 
 A path is **not matched against this table** by its longest prefix. Instead, it is **walked one segment at a time**. The VFS needs **x** on every directory it passes. When the next node is a mount point, it hands the rest of the path to the mounted VFS. That VFS may have mounts of its own. The `pg` store returns all of a path's ancestors in **one query**, and the checks then run level by level. Try a path:
 
-<figure class="demo" id="mounts"><p class="demo-fallback">A path is walked a folder at a time. <code>/archive/albums/summer-2019/IMG_0412.jpg</code> goes from the root to the pg VFS mounted on <code>/</code>, which checks x on <code>/archive</code>, <code>/archive/albums</code> and the album, and r on the photo. <code>/tmp/scratch.txt</code> is handed on at <code>/tmp</code> to the memory VFS.</p></figure>
+<figure class="demo" id="mounts"><p class="demo-fallback">A path is walked a folder at a time. <code>/archive/albums/Summer_2019/IMG_0412.jpg</code> goes from the root to the pg VFS mounted on <code>/</code>, which checks x on <code>/archive</code>, <code>/archive/albums</code> and the album, and r on the photo. <code>/tmp/scratch.txt</code> is handed on at <code>/tmp</code> to the memory VFS.</p></figure>
 
 The file registry keeps each file's bytes on one of three **tiers**:
 

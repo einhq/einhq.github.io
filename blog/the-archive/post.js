@@ -48,7 +48,7 @@ const STEPS = [
  */
 const NODES = [
   [0, 'IMG_0660.HEIC', 'file', 0, 'media', { 0: 'image/heic, 1.6 MB', 2: 'takenAt 2025-12-27T13:16:18+13:00' }],
-  [1, 'camera', 'softlink', 3, 'camera', { 3: '→ /archive/cameras/ruby-iphone' }],
+  [1, 'camera', 'softlink', 3, 'camera', { 3: '→ /archive/cameras/Ruby_Iphone' }],
   [1, 'location', 'softlink', 4, 'place', { 4: '→ /archive/locations/Wellington' }],
   [1, 'metadata', 'directory', 1, 'system', {}],
   [2, 'exif', 'exif', 1, 'docs', { 1: 'Apple iPhone 15, 1/250 s, ISO 100' }],

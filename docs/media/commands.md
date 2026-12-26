@@ -2,9 +2,9 @@
 
 # Media commands
 
-The commands the media module adds. They are there once the module is installed. 25 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
+The commands the media module adds. They are there once the module is installed. 26 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
 
-[compute-fingerprint](#compute-fingerprint) · [detect-chapters](#detect-chapters) · [embed-picture](#embed-picture) · [exif-extract](#exif-extract) · [file-crop](#file-crop) · [file-restore](#file-restore) · [file-set-text](#file-set-text) · [file-set-text-language](#file-set-text-language) · [file-set-transcript](#file-set-transcript) · [find-damage](#find-damage) · [fingerprints-scan](#fingerprints-scan) · [generate-derivatives](#generate-derivatives) · [index-document](#index-document) · [media-bridge](#media-bridge) · [media-pool-kinds](#media-pool-kinds) · [media-reembed](#media-reembed) · [pictures-scan](#pictures-scan) · [promote-exif-attrs](#promote-exif-attrs) · [read-text](#read-text) · [regenerate](#regenerate) · [renditions-deinterlace](#renditions-deinterlace) · [renditions-scan](#renditions-scan) · [text-scan](#text-scan) · [transcribe-file](#transcribe-file) · [video-stream](#video-stream)
+[compute-fingerprint](#compute-fingerprint) · [detect-chapters](#detect-chapters) · [embed-picture](#embed-picture) · [exif-extract](#exif-extract) · [file-crop](#file-crop) · [file-restore](#file-restore) · [file-set-text](#file-set-text) · [file-set-text-language](#file-set-text-language) · [file-set-transcript](#file-set-transcript) · [find-damage](#find-damage) · [fingerprints-scan](#fingerprints-scan) · [generate-derivatives](#generate-derivatives) · [index-document](#index-document) · [keyframes-repair](#keyframes-repair) · [media-bridge](#media-bridge) · [media-pool-kinds](#media-pool-kinds) · [media-reembed](#media-reembed) · [pictures-scan](#pictures-scan) · [promote-exif-attrs](#promote-exif-attrs) · [read-text](#read-text) · [regenerate](#regenerate) · [renditions-deinterlace](#renditions-deinterlace) · [renditions-scan](#renditions-scan) · [text-scan](#text-scan) · [transcribe-file](#transcribe-file) · [video-stream](#video-stream)
 
 ## C
 
@@ -298,7 +298,7 @@ fingerprints-scan [--limit=<number>] [--if-idle] [-n] [-v] [<path>]
 
 ```bash
 fingerprints-scan -n
-fingerprints-scan /archive/albums/christmas-2019
+fingerprints-scan /archive/albums/Christmas_2019
 fingerprints-scan --if-idle --limit 0
 ```
 
@@ -355,6 +355,35 @@ index-document [-v] [-f] <input>
 | ------ | -------------------------------------- |
 | `-v`   | Verbose output.                        |
 | `-f`   | Force reindex even if already indexed. |
+
+## K
+
+### `keyframes-repair`
+
+Find the videos whose fingerprints or picture vectors lack a keyframe the graphics card failed on, and make those again.
+
+<small>reads only</small>
+
+```text
+keyframes-repair [--apply] [-v] [<path>]
+```
+
+| Argument   | What it is                      |
+| ---------- | ------------------------------- |
+| `[<path>]` | The tree to look in (default /) |
+
+| Option    | What it does                                                                        |
+| --------- | ----------------------------------------------------------------------------------- |
+| `--apply` | Make the fingerprints and picture vectors again (default is to say how many videos) |
+| `-v`      | Name each video short of a keyframe.                                                |
+
+```bash
+keyframes-repair
+keyframes-repair --apply
+keyframes-repair -v /archive/albums/Exempelalbum_2019
+```
+
+With `JSON_OUTPUT=1`: how many videos are short of a keyframe, and how many of those have every one after being made again.
 
 ## M
 
@@ -456,7 +485,7 @@ pictures-scan [--limit=<number>] [--if-idle] [-n] [-v] [<path>]
 
 ```bash
 pictures-scan -n
-pictures-scan /archive/albums/christmas-2019
+pictures-scan /archive/albums/Christmas_2019
 pictures-scan --if-idle --limit 0
 ```
 
@@ -568,7 +597,7 @@ With `JSON_OUTPUT=1`: how many videos it read, how many are interlaced, and how 
 
 ### `renditions-scan`
 
-Announce every file whose renditions are not those the rendition table names now: its marker is missing or names another table, or a rendition was refused under a CPU budget EMS no longer runs.
+Announce every file whose renditions are not those the rendition table names now: its marker is missing or names another table, a rendition was lost, or one was refused under a CPU budget EMS no longer runs.
 
 <small>changes things</small>
 
@@ -620,7 +649,7 @@ text-scan [--limit=<number>] [--if-idle] [-n] [-v] [<path>]
 
 ```bash
 text-scan -n
-text-scan /archive/albums/christmas-2019
+text-scan /archive/albums/Christmas_2019
 text-scan --if-idle --limit 0
 ```
 

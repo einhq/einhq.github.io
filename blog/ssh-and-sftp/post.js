@@ -33,8 +33,8 @@ const NODES = [
     says: 'A folder of albums, open to everyone. Each account gets <strong>the albums it may read</strong>.',
   },
   {
-    path: 'cornwall-1968',
-    name: 'cornwall-1968/',
+    path: 'Cornwall_1968',
+    name: 'Cornwall_1968/',
     type: 'album',
     note: 'helen, family',
     mode: 'drwxr-x---',
@@ -43,7 +43,7 @@ const NODES = [
     says: 'The album is a directory. The listing leaves out the photo’s children, so nothing shows that <code>beach.jpg_</code> is there.',
   },
   {
-    path: 'cornwall-1968/beach.jpg',
+    path: 'Cornwall_1968/beach.jpg',
     name: 'beach.jpg',
     type: 'file',
     mode: '-rwxr-x---',
@@ -52,8 +52,8 @@ const NODES = [
     says: 'For SFTP, the photo is only <strong>a file</strong>. You need another name to reach the nodes in it.',
   },
   {
-    path: 'cornwall-1968/beach.jpg/metadata',
-    sftp: 'cornwall-1968/beach.jpg_/metadata',
+    path: 'Cornwall_1968/beach.jpg/metadata',
+    sftp: 'Cornwall_1968/beach.jpg_/metadata',
     name: 'metadata/',
     type: 'directory',
     mode: 'drwxr-xr-x',
@@ -62,8 +62,8 @@ const NODES = [
     says: 'You reach them through the <strong>shadow directory</strong>: the photo’s name with <code>_</code> added. You have to type its name, and it is read-only.',
   },
   {
-    path: 'cornwall-1968/beach.jpg/metadata/exif',
-    sftp: 'cornwall-1968/beach.jpg_/metadata/exif',
+    path: 'Cornwall_1968/beach.jpg/metadata/exif',
+    sftp: 'Cornwall_1968/beach.jpg_/metadata/exif',
     name: 'exif',
     type: 'file',
     mode: '-rw-r-----',
@@ -72,18 +72,18 @@ const NODES = [
     says: 'Below the shadow directory everything has its usual name, and can be downloaded.',
   },
   {
-    path: 'cornwall-1968/cover',
+    path: 'Cornwall_1968/cover',
     name: 'cover',
     type: 'softlink',
     note: '→ beach.jpg',
     mode: 'lrwxr-x---',
     gid: FAMILY,
     size: 0,
-    target: 'cornwall-1968/beach.jpg',
+    target: 'Cornwall_1968/beach.jpg',
     says: 'The album lists a <strong>symbolic link</strong>. Its line starts with <code>l</code>. <code>ls</code> of the link itself follows it to the photo.',
   },
   {
-    path: 'cornwall-1968/harbour.jpg',
+    path: 'Cornwall_1968/harbour.jpg',
     name: 'harbour.jpg',
     type: 'file',
     mode: '-rw-r-----',
@@ -92,8 +92,8 @@ const NODES = [
     says: 'A file without children has no shadow directory.',
   },
   {
-    path: 'surprise-party',
-    name: 'surprise-party/',
+    path: 'Surprise_Party',
+    name: 'Surprise_Party/',
     type: 'album',
     note: 'helen only',
     mode: 'drwx------',
@@ -102,7 +102,7 @@ const NODES = [
     private: true,
     says: 'Helen owns the album, so she gets its list.',
   },
-  { path: 'surprise-party/guests.txt', name: 'guests.txt', type: 'file', mode: '-rw-r-----', gid: HELEN, size: 212, private: true, says: 'Helen reads it as any other file.' },
+  { path: 'Surprise_Party/guests.txt', name: 'guests.txt', type: 'file', mode: '-rw-r-----', gid: HELEN, size: 212, private: true, says: 'Helen reads it as any other file.' },
 ];
 
 const parentOf = (path) => path.slice(0, Math.max(0, path.lastIndexOf('/')));

@@ -680,6 +680,10 @@ section.</p>
 <td>The interface&#39;s own parts</td>
 </tr>
 <tr>
+<td><code>@ein/api</code></td>
+<td>The shapes core&#39;s commands answer with, and the rules both sides share, such as <code>textMatches</code></td>
+</tr>
+<tr>
 <td><code>@ein/paths</code></td>
 <td>Core&#39;s path names</td>
 </tr>
@@ -747,6 +751,9 @@ same way by the folder: <code>&quot;/etc/things/&quot;: &quot;/things/{rest}&quo
 <code>usePanZoom</code> in <code>@ein/ui/hooks</code>: dragging, pinching, the wheel about the cursor and a double tap,
 with <code>ignore</code> for what on the drawing keeps a press to itself, such as a card dragged on it. The
 family tree draws with it, and so does the Automation module&#39;s graph.</p>
+<p>A graph of cards joined by wires, as the automation editor and the map of the pipelines draw it, is
+<code>useGraphView</code> in <code>@ein/ui/hooks</code> with <code>GraphCanvas</code>, <code>GraphCard</code> and <code>GraphWire</code> in
+<code>@ein/ui/components</code>; <code>placeNodes</code> in <code>@ein/api</code> places the cards left to right as their wires go.</p>
 <h3 id="a-web-worker-for-a-page">A Web Worker for a page<a class="anchor" href="#a-web-worker-for-a-page" aria-label="Link to this section"></a></h3>
 <p>Work that would stall the page, such as a solver, a decoder or a program compiled to WebAssembly,
 runs in a Web Worker. Name the worker and its script in <code>mod.json</code>
@@ -903,6 +910,19 @@ disables it keeps it disabled. EiN starts the enabled services when it starts, a
 <p>Module services use <code>&quot;restartPolicy&quot;: &quot;on-failure&quot;</code>. A service whose name the module stops
 shipping is stopped and removed at the next setup. <a href="../admin/services-logs.html">Services and logs</a>
 shows where a service&#39;s output goes.</p>
+<p>A service that is one long <code>#!ts</code> command, such as one that keeps a connection open, may still be
+putting its work away when a restart starts it again: once <code>stopTimeout</code> has passed, EiN no longer
+waits for it. Run the work through <code>runAlone</code>, so that two runs never overlap:</p>
+<div class="code" data-lang="ts"><pre tabindex="0"><code><span class="hljs-keyword">import</span> { <span class="hljs-keyword">type</span> <span class="hljs-title class_">CmdReturn</span>, <span class="hljs-keyword">type</span> <span class="hljs-title class_">Command</span>, runAlone } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@ein/client&#x27;</span>;
+
+<span class="hljs-keyword">const</span> recipeWatch = (<span class="hljs-attr">cmd</span>: <span class="hljs-title class_">Command</span>): <span class="hljs-function"><span class="hljs-params">CmdReturn</span> =&gt;</span>
+  <span class="hljs-title function_">runAlone</span>(cmd, <span class="hljs-string">&#x27;recipe-watch&#x27;</span>, <span class="hljs-title function_">async</span> (stop) =&gt; {
+    <span class="hljs-keyword">while</span> (!stop.<span class="hljs-property">aborted</span>) <span class="hljs-keyword">await</span> <span class="hljs-title function_">checkRecipes</span>(cmd, stop);
+  });</code></pre></div>
+<p><code>stop</code> is an <code>AbortSignal</code> that aborts when the service is told to stop. A new run waits for the one
+before it to end when that one has been told to stop, and says so in the service&#39;s <code>stderr.log</code>.
+Beside one that goes on it is refused with <code>recipe-watch: already running</code>, as when a person runs
+the command by hand. A module that uses it needs <code>&quot;coreApi&quot;: &quot;^0.16.47&quot;</code>.</p>
 <h2 id="talk-live-with-a-page">Talk live with a page<a class="anchor" href="#talk-live-with-a-page" aria-label="Link to this section"></a></h2>
 <p>A module&#39;s service and its pages can talk while both run, such as a game several people play or a
 board they draw on at once, through two node types of which nothing is kept:</p>
@@ -2363,7 +2383,10 @@ it, since a softlink the administrator made in what a link opens leads its socke
 looks in that game alone, which is all they may read. A hosted game&#39;s <code>server.json</code> is made its
 writer&#39;s. A game hosted needs a place of its own, its entry&#39;s <code>path</code>. The service that runs the
 module&#39;s games makes the servers folder of each game its list command answers installed and
-<code>hostable</code>, open to every account, and lists the games again when a game changes. It also makes a
+<code>hostable</code>, open to every account, and lists the games again when a game changes. It passes over a
+game whose <code>.servers</code> is anything but the softlink to its own folder, and says so in its log; a link
+that came with a game renamed or copied, or someone else&#39;s to the same folder, it makes anew.
+Renaming a game stops what is hosted of it. It also makes a
 folder for the module in <code>/var/lib/games/services</code>, which is how <code>games-host</code> knows the service runs.</p>
 <p>The drop-in&#39;s <code>multiplayer</code> says how:</p>
 <div class="table-scroll" role="region" tabindex="0"><table>

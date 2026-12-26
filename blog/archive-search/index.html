@@ -104,11 +104,11 @@ search --occasion midsummer --from 1995 --to 2000</code></pre></div>
 };</code></pre></div>
 <p>This is <strong>reciprocal rank fusion</strong>. A match on a name weighs most, because when you search for a person by name, you usually mean that person. <code>--fields channels</code> shows which channel found each result. In this example, two channels find the words of a postcard: the text in the picture, and what the picture shows.</p>
 <div class="code" data-lang="console"><pre tabindex="0"><code><span class="hljs-meta prompt_">$ </span><span class="language-bash">search <span class="hljs-string">&#x27;the cottage is ours&#x27;</span> -l 3 --fields channels</span>
-<span class="hljs-meta prompt_">100.0% </span><span class="language-bash"> 1968-08-21  photo     /archive/albums/cornwall-1968/img20120303_133900582.jpg</span>
+<span class="hljs-meta prompt_">100.0% </span><span class="language-bash"> 1968-08-21  photo     /archive/albums/Cornwall_1968/img20120303_133900582.jpg</span>
          content #1, picture #1
-<span class="hljs-meta prompt_"> 83.7% </span><span class="language-bash">             document  /archive/albums/papers/Letter 1994.pdf</span>
+<span class="hljs-meta prompt_"> 83.7% </span><span class="language-bash">             document  /archive/albums/Papers/Letter 1994.pdf</span>
          document #1, content #8
-<span class="hljs-meta prompt_"> 75.7% </span><span class="language-bash"> 2025-04-22  photo     /archive/albums/erik-archipelago/IMG_0592.HEIC</span>
+<span class="hljs-meta prompt_"> 75.7% </span><span class="language-bash"> 2025-04-22  photo     /archive/albums/Erik_Archipelago/IMG_0592.HEIC</span>
          picture #2</code></pre></div>
 <p>The percentage compares each result with the best one. It does not measure how sure EiN is. A picture that is too unlike the words is left out completely. This also applies inside one person&#39;s photos.</p>
 <h2 id="from-a-sentence-to-filters">From a sentence to filters<a class="anchor" href="#from-a-sentence-to-filters" aria-label="Link to this section"></a></h2>

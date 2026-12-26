@@ -101,6 +101,8 @@ because the tree is not a disk and the commands are not Linux programs.
 its EXIF data and the regions of its faces, so `[ -d "$path" ]` is true for every node that exists.
 Test with `[ -e "$path" ]` whether a node is there, and `[ -f "$path" ]` whether it is a file.
 `[ -s "$path" ]` is true only for a file with content.
+When EiN cannot look the path up, as when the database does not answer, the test is an error and not
+false: its status is 2, and the reason is on stderr.
 
 **Plain variables reach commands.** A command or script started from the shell sees all of the
 shell's variables, not only the exported ones. `JSON_OUTPUT=1` on a line of its own therefore

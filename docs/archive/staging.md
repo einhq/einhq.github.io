@@ -155,17 +155,18 @@ folder on screen (see [Files: folders and moving](#files-folders-and-moving)). Y
 files anywhere on the page, on any tab, and they go into the category on screen; a folder dropped
 there keeps its structure.
 
-The page has five tabs, and a category opens on **Files**:
+The page has six tabs, and a category opens on **Files**:
 
-| Tab            | What it is for                                                | Its number                |
-| -------------- | ------------------------------------------------------------- | ------------------------- |
-| **Files**      | The category's folders and files                              | Files held                |
-| **Sort**       | Deciding the suggested albums, one after another              | Groups                    |
-| **Duplicates** | Exact copies and look-alikes, to resolve                      | Exact copies              |
-| **Done**       | What was decided here, with **Undo**                          | Files filed and discarded |
-| **Info**       | How to get files into it: its folder, SFTP and a phone backup |                           |
+| Tab             | What it is for                                                               | Its number                |
+| --------------- | ---------------------------------------------------------------------------- | ------------------------- |
+| **Files**       | The category's folders and files                                             | Files held                |
+| **Sort**        | Deciding the suggested albums, one after another                             | Groups                    |
+| **Duplicates**  | Exact copies, to remove                                                      | Exact copies              |
+| **Look-alikes** | The same picture in other bytes, such as a smaller version, for you to judge | Look-alikes               |
+| **Done**        | What was decided here, with **Undo**                                         | Files filed and discarded |
+| **Info**        | How to get files into it: its folder, SFTP and a phone backup                |                           |
 
-The **Duplicates** tab has a page of its own: [Duplicates](duplicates.md).
+The **Duplicates** and **Look-alikes** tabs have a page of their own: [Duplicates](duplicates.md).
 
 ## Sort: the stream of suggested albums
 
@@ -297,14 +298,14 @@ Each proposal is **sure** (EiN is confident), **likely** (probably right; have a
 
 The button says what happens:
 
-| Button                                    | When it is proposed                                                                                                                  |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| **Add to “…”**                            | A library album you may add to matches the group well (likely or sure)                                                               |
-| **Create album “…”**                      | No album fits: a new album under the group's name. A folder a person named is proposed as a new album under the folder's name, sure. |
-| **Keep the library copies · N photos go** | Most of the group's photos are copies of photos already in the library; the copies go and the rest of the group stays to be sorted   |
-| **Discard**                               | Clutter                                                                                                                              |
-| **File N matched days · M photos**        | An Everyday group some of whose days match a library album you may add to; each matched day goes into its album and the rest stays   |
-| "Nothing is proposed for it: …"           | Nothing to propose, for example an Everyday group with no matched days                                                               |
+| Button                                    | When it is proposed                                                                                                                      |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| **Add to “…”**                            | A library album you may add to matches the group well (likely or sure)                                                                   |
+| **Create album “…”**                      | No album fits: a new album under the group's name. A folder a person named is proposed as a new album under the folder's name, sure.     |
+| **Keep the library copies · N photos go** | Most of the group's photos are exact copies of photos already in the library; the copies go and the rest of the group stays to be sorted |
+| **Discard**                               | Clutter                                                                                                                                  |
+| **File N matched days · M photos**        | An Everyday group some of whose days match a library album you may add to; each matched day goes into its album and the rest stays       |
+| "Nothing is proposed for it: …"           | Nothing to propose, for example an Everyday group with no matched days                                                                   |
 
 A folder a person named goes into an existing album only when the match is sure.
 Nothing is ever filed by a match on its own: you decide every time.
@@ -372,11 +373,17 @@ and a row of its own pictures, those taken nearest the group's days. Click a pic
 the viewer, or the link beside the album's name to open the album in a new tab.
 
 - **Move here** files the group, or the pictures of it you chose, into that album, as
-  <kbd>1</kbd> to <kbd>3</kbd> do. An album you may only look at is marked "view only" and cannot
-  be chosen.
+  <kbd>1</kbd> to <kbd>3</kbd> do. An album someone shares with you to look at comes after those
+  you may add to, is marked "view only" and cannot be chosen.
 - **Not this album** says the album is wrong for the group: see [Not this album](#not-this-album).
 - **Find another album** searches every album you may add to by name; each one found is shown the
   same way, with **Move here**.
+
+Albums others share with you are looked through as well as your own, private ones too. One you have
+[hidden](../guide/access.md#hide-something-from-your-own-sign-in) is suggested only while you show
+hidden things. Right after you file a group, those near it can lack the hidden and the shared ones
+for up to a quarter of an hour. An album that is shared with you, hidden or shown again is taken up
+just as soon.
 
 When nothing fits, the dialog says "No album in the library fits it well." An Everyday lane's days
 are matched one by one: expand the lane to see them.
@@ -429,7 +436,8 @@ Its ✕ clears the selection. The keys decide on them too:
 
 <kbd>Esc</kbd> clears the selection. A message shows the progress, for example "Filing 1,840 of
 9,830 photos · 37 of 214 groups", with **Cancel**; when it is done, **Undo all** takes the whole run
-back.
+back. You can open another tab or page meanwhile: the run goes on, and the groups still waiting stay
+out of the stream when you come back.
 
 You can also drag selected pictures or groups onto another group's header, which says what the drop
 would do as you arrive: it merges the groups into it, or moves the pictures there.
@@ -534,7 +542,18 @@ What you decide is kept through every one of those runs:
 - Your changes of the groups (splits, moves, new groups, merges, **Not a group**, names) are kept
   on every run until you undo them. On the **Done** tab all but a rename carry the badge **kept**: "The
   organizer keeps this change on every run until it is undone".
+  When two changes are about the same pictures, the later one holds: split a group you merged and it
+  stays split until you merge it again; make a new group of pictures you once moved, or called
+  **Not a group**, and it stays a group.
+  A change also holds when some of its pictures leave: file or discard one half of a group you
+  split, and the other half stays the group it is.
+  Pictures you moved into a group stay with what is left of it when you file, discard or make a new
+  group of some of the others. When you call the group they came from **Not a group**, the pictures
+  left there stay in Everyday.
 - A group whose pictures you changed by hand shows **Yours**, and the organizer leaves it as it is.
+  So does a new group or a merge with pictures of a folder you named, with screenshots or saved
+  images, or with other pictures dated in between: it keeps the pictures you gave it, and new ones
+  do not join it.
 - **Not this album** keeps that album away from those photos until you undo it.
 
 If the organizer changed a group while you were deciding on it, your decision is refused with "it
@@ -616,7 +635,8 @@ part: some files have moved since, and stay where they are".
 
 In the **Sort** tab, <kbd>Z</kbd> undoes the decisions of this visit, newest first; one still
 waiting to be carried out is cancelled instead. With nothing left, it says "Nothing to undo from
-this visit; the Done tab lists every decision."
+this visit; the Done tab lists every decision." Opening another tab of the category is
+the same visit, and so is leaving its page while something is still being carried out.
 
 ## On a phone
 

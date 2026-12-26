@@ -10,18 +10,18 @@ The commands are written for podman, run in `~/ein`. With Docker, write `docker`
 
 An installation keeps its data in two places: the data folder, which holds the database too, and `~/ein/.env`.
 
-| Part                            | Where                                                         | What it holds                                                                                                                                                               | In a backup?                                                                                                       |
-| ------------------------------- | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `db`, the database              | the data folder, or the folder `EIN_DB_DIR` names             | every node of the tree: names, folders, links, permissions, accounts and settings, the albums, people and faces of the Archive, and small content such as comments and keys | Yes, as a dump                                                                                                     |
-| `files`                         | the data folder, `~/ein/data` unless `EIN_DATA` names another | your originals                                                                                                                                                              | Yes, without the [Album folders](../album-folders/index.md) in `files/albums`, which EiN makes again               |
-| `old`                           | the data folder                                               | files kept from an older installation, which `files` links to; empty unless you put files there                                                                             | Yes                                                                                                                |
-| `modules`                       | the data folder                                               | the installed modules                                                                                                                                                       | Yes; the folder is EiN's list of what is installed                                                                 |
-| `files-volatile`                | the data folder, or the folder `EIN_VOLATILE_DIR` names       | with the Archive, the thumbnails, video renditions, face crops and the other renditions it makes from the originals                                                         | Yes: EiN does not notice by itself that they are gone, and making them again takes as long as the first processing |
-| `mqtt`                          | the data folder                                               | with `--devices`, the MQTT broker's accounts, hashed, and what the devices announced                                                                                        | No; `setup.sh` writes the accounts again from `.env`, and the devices announce themselves again when they connect  |
-| `llm`                           | the data folder                                               | with `--llm`, the language model, downloaded at its first start                                                                                                             | No; it is downloaded again                                                                                         |
-| `nominatim`                     | the data folder, or the folder `EIN_NOMINATIM_DIR` names      | with `--nominatim`, the map the address lookup server answers from                                                                                                          | No; it is imported again                                                                                           |
-| `~/ein/.env`, `ems.keys`        | `~/ein`                                                       | your options, the lines you added, and the passwords made at the install; the keys of the media service's other callers                                                     | Yes                                                                                                                |
-| `src/`, `compose.override.yaml` | `~/ein`                                                       | the sources and the options as services                                                                                                                                     | No; `setup.sh` makes them again                                                                                    |
+| Part                            | Where                                                         | What it holds                                                                                                                                                               | In a backup?                                                                                                         |
+| ------------------------------- | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `db`, the database              | the data folder, or the folder `EIN_DB_DIR` names             | every node of the tree: names, folders, links, permissions, accounts and settings, the albums, people and faces of the Archive, and small content such as comments and keys | Yes, as a dump                                                                                                       |
+| `files`                         | the data folder, `~/ein/data` unless `EIN_DATA` names another | your originals                                                                                                                                                              | Yes, without the [Album folders](../album-folders/index.md) in `files/albums`, which EiN makes again                 |
+| `old`                           | the data folder                                               | files kept from an older installation, which `files` links to; empty unless you put files there                                                                             | Yes                                                                                                                  |
+| `modules`                       | the data folder                                               | the installed modules                                                                                                                                                       | Yes; the folder is EiN's list of what is installed                                                                   |
+| `files-volatile`                | the data folder, or the folder `EIN_VOLATILE_DIR` names       | with the Archive, the thumbnails, video renditions, face crops and the other renditions it makes from the originals                                                         | No: EiN [makes the ones that are gone again](#renditions-that-are-gone), which takes as long as the first processing |
+| `mqtt`                          | the data folder                                               | with `--devices`, the MQTT broker's accounts, hashed, and what the devices announced                                                                                        | No; `setup.sh` writes the accounts again from `.env`, and the devices announce themselves again when they connect    |
+| `llm`                           | the data folder                                               | with `--llm`, the language model, downloaded at its first start                                                                                                             | No; it is downloaded again                                                                                           |
+| `nominatim`                     | the data folder, or the folder `EIN_NOMINATIM_DIR` names      | with `--nominatim`, the map the address lookup server answers from                                                                                                          | No; it is imported again                                                                                             |
+| `~/ein/.env`, `ems.keys`        | `~/ein`                                                       | your options, the lines you added, and the passwords made at the install; the keys of the media service's other callers                                                     | Yes                                                                                                                  |
+| `src/`, `compose.override.yaml` | `~/ein`                                                       | the sources and the options as services                                                                                                                                     | No; `setup.sh` makes them again                                                                                      |
 
 [Installing in detail](install.md#the-data-folder) shows how the folders are mounted into the containers.
 
@@ -53,18 +53,27 @@ Removed the backup 2026-11-12-030000
 
 Each backup is a folder of its own, named by the time it began, and `latest` beside them points at the newest. `--keep 14` removes all but the newest 14; without it, every backup is kept. A folder given without a `/` in front is taken from `~/ein`. The backup needs `rsync` on the machine.
 
-A backup copies the files while EiN runs, which takes as long as the files are large the first time. Then EiN is paused while what changed meanwhile is copied and the database's dump begins, so that the files and the database are of the same moment; the Web UI, SSH and SFTP wait for it, and go on where they were. The pause is as long as `rsync` takes to look through the files and renditions once more: a few seconds for a family's archive, and minutes for a million files on a spinning disk that is busy, which is why the backup belongs in the night. `old`, which EiN only reads, is not looked through again. The dump is written while EiN runs on. Where the container engine cannot pause a container, EiN is stopped until the dump is done instead, and `setup.sh` says so.
+A backup copies the files while EiN runs, which takes as long as the files are large the first time. Then EiN is paused while what changed meanwhile is copied and the database's dump begins, so that the files and the database are of the same moment; the Web UI, SSH and SFTP wait for it, and go on where they were. The pause is as long as `rsync` takes to look through the files once more: a few seconds for a family's archive, and minutes for a million files on a spinning disk that is busy, which is why the backup belongs in the night. `old`, which EiN only reads, is not looked through again. The dump is written while EiN runs on. Where the container engine cannot pause a container, EiN is stopped until the dump is done instead, and `setup.sh` says so.
 
 A file that the backup before holds unchanged is not copied again: both backups name the same bytes on the backup disk (a hard link). Each backup takes the room of what changed since the one before, while each is a whole backup by itself, which you can delete or copy without the others. `du -sh /mnt/backup/ein/*` counts the shared files once, for the first backup that has them.
 
 A backup holds:
 
-| In the backup's folder                      | What it is                                                                                                                    |
-| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `ein.dump`                                  | the database, in PostgreSQL's custom format, with the small content EiN keeps in it, such as comments and keys                |
-| `env`, `ems.keys`                           | `.env`, and `ems.keys` when there is one                                                                                      |
-| `about`                                     | when it was taken and from where, the releases of EiN and its database, and the TimescaleDB version of the dump               |
-| `files`, `files-volatile`, `old`, `modules` | the data folder's folders, the renditions from wherever they are, as [What makes up your data](#what-makes-up-your-data) says |
+| In the backup's folder    | What it is                                                                                                      |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `ein.dump`                | the database, in PostgreSQL's custom format, with the small content EiN keeps in it, such as comments and keys  |
+| `env`, `ems.keys`         | `.env`, and `ems.keys` when there is one                                                                        |
+| `about`                   | when it was taken and from where, the releases of EiN and its database, and the TimescaleDB version of the dump |
+| `files`, `old`, `modules` | the data folder's folders, as [What makes up your data](#what-makes-up-your-data) says                          |
+| `files-volatile`          | the renditions, when you asked for them or EiN could not make them again                                        |
+
+The renditions are left out, since EiN makes them again from the originals after a restore. For a large archive that takes days, the time the first processing took, during which pictures show without thumbnails until their turn comes. To have them back at once instead, take them along with `--with-renditions`, which needs room for them on the backup disk once, as long as every backup takes them along: only the backup just before shares its files with the next:
+
+```bash
+~/ein/setup.sh --backup /mnt/backup/ein --keep 14 --with-renditions
+```
+
+A backup holds them without being asked, and `setup.sh` says so, when the EiN here could not make them again: while it is not running, without a media service, when it or a module is too old, or when something in their folder is made by nothing, such as a rendition you moved away from its file, which [`tier-repair`](#copies-that-read-as-empty) puts with your originals. What is not made again are the renditions of a folder whose [processing](processing.md) no longer asks for them, and of an original that is damaged so that the media service cannot read it: take the renditions along if you have such ones to keep.
 
 The folder is readable by you alone, as `.env` is: it holds the passwords. A backup that went wrong or was cut short leaves `.<time>.partial`, which is no backup, and which the next one removes.
 
@@ -146,26 +155,41 @@ It asks only where EiN goes, checks the machine for the options and the modules 
 Either way, `setup.sh`:
 
 1. stops EiN, when it runs here, and puts back `.env` with this machine's own settings in it, the data folder, the database's folder and the renditions' of the installation here, or the ones given;
-2. copies the backup's files into the data folder, so that it holds exactly what the backup holds; [Album folders](../album-folders/index.md) are made again when EiN starts;
+2. copies the backup's files into the data folder, so that it holds exactly what the backup holds. Of a backup without the renditions, those already here stay, but for the ones made after the backup; [Album folders](../album-folders/index.md) are made again when EiN starts;
 3. starts the database alone, replaces EiN's database with the dump, and gives it the password of `.env`;
 4. starts EiN and the other services on it, as an update does.
 
-The accounts and their passwords are the backup's. The database runs the release the backup was made on, `EIN_DB_VERSION` in its `env`, since a dump loads only into the TimescaleDB version it was made with; the next update brings it up to the newest. An installation that [builds its images](install.md#where-the-sources-come-from) from your own source builds the database from its newest source instead, which loads a backup made on the same version only. A restore that stops halfway, such as when a download fails, goes on with `~/ein/setup.sh`.
+The accounts and their passwords are the backup's. The database runs the release the backup was made on, `EIN_DB_VERSION` in its `env`, since a dump loads only into the TimescaleDB version it was made with; the next update brings it up to the newest. An installation that [builds its images](install.md#where-the-sources-come-from) from your own source builds the database from its newest source instead, which loads a backup made on the same version only. A restore that stops while it copies the files is run again with `--restore`, without `--data`, `--db-dir` and `--volatile-dir`, which it has noted; one that stops after that, such as when a download fails, goes on with `~/ein/setup.sh`.
 
 Then sign in with an account from your backup, and choose **Status** under **System** in the sidebar: the **Storage** card shows the data folder and the database's size, and the badge above the title turns to **Healthy** once the work after the start is done. [Health and status](monitoring.md) explains what you see.
 
-### Make the renditions again
+### Renditions that are gone
 
-A backup made otherwise than above may have left out `files-volatile`. With the Media module installed, the [`regenerate`](../media/commands.md#regenerate) command makes the renditions of every picture, video and recording under a folder, and with the Archive, [`regenerate-face-crops`](../archive/commands.md#regenerate-face-crops) the face crops. The database still records the renditions, so add `--force` to make them although they seem to exist:
+EiN looks for renditions that are gone from the renditions' folder, or are shorter or longer than it recorded, a minute after it starts and then once a week. After a restore without them, or when the folder was emptied, it looks at the next start. It marks the ones it finds, and within the hour the [Media](../media/index.md) module, the Archive and Documents begin to make them again, behind the work people are waiting for. **Status** under **System** shows the work that waits. It needs the media service, and over a large archive it takes as long as the first processing did.
+
+Photos and albums can be copied in the meantime. A rendition that is gone is left empty in the copy too, and is made again there.
+
+To look now, run [`volatile-check`](../reference/commands-core.md#volatile-check) in EiN's terminal as an administrator, with `-n` first to count them without marking any:
 
 ```bash
 # in EiN's terminal, as the administrator
-nohup regenerate --force /archive
+volatile-check -n
+volatile-check
 ```
 
-The face crops go a page at a time: `regenerate-face-crops --limit 1000` prints where the next page starts, and `--after` with that id goes on from there, until it says nothing is left.
+Your originals are never marked: an original that is gone can only come back from a backup.
 
-[`nohup`](../reference/commands-core.md#nohup) lets it run on when you close the terminal and logs it under `/var/logs/jobs`. It needs the media service, and over a large archive it takes as long as the first processing did. `regenerate --force '/archive/albums/Summer 1987'` does one album first, so you can check the result.
+### Copies that read as empty
+
+A picture or an album copied in EiN 0.3.14 or earlier has copies of its versions, such as a RAW file, that open as empty files. Their content is not lost: it was put among the renditions instead of with your originals. [`tier-repair`](../reference/commands-core.md#tier-repair) puts it where it belongs. It does the same for a rendition you copied or moved away from its file, which nothing makes again, and for a version whose [`frozen` mark](../concepts/files.md#frozen-files) was lifted in one of those releases. After that, a backup can leave the renditions out. Run it in EiN's terminal as an administrator, without `--apply` first to see what it would do:
+
+```bash
+# in EiN's terminal, as the administrator
+tier-repair -v
+tier-repair --apply
+```
+
+It can be stopped and run again. A file whose content is in neither place, or is not what EiN recorded, is named and left as it is. Files in a trash are left out: run it again after you restore one.
 
 ## Move EiN to another machine
 
@@ -248,7 +272,7 @@ An installation that has renditions already moves them:
 
 3. Check that EiN shows your pictures' thumbnails, then remove `~/ein/data/files-volatile`.
 
-`setup.sh` keeps the folder in `.env` as `EIN_VOLATILE_DIR`, and a backup holds the renditions from there. To move them back, copy them the same way and run `./setup.sh --volatile-dir ~/ein/data/files-volatile`.
+`setup.sh` keeps the folder in `.env` as `EIN_VOLATILE_DIR`, and a backup `--with-renditions` takes them from there. Mount that disk before EiN starts: EiN makes the renditions it does not find again. Once the disk is there and EiN has started again, it finds the ones not made yet back. To move them back, copy them the same way and run `./setup.sh --volatile-dir ~/ein/data/files-volatile`.
 
 A link from `files-volatile` in the data folder to the other disk does not work: `setup.sh` runs in a container that has only the folders `.env` names.
 
@@ -346,6 +370,9 @@ There is no uninstall script. Removing EiN and everything in it takes these step
    ```bash
    # on the machine EiN runs on, as your own user
    systemctl --user disable podman-restart.service
+   systemctl --user disable --now ein-restart.service
+   rm -f ~/.config/systemd/user/{ein-boot.service,ein-restart.service,ein-restart.sh,podman-restart.service.d/ein.conf}
+   systemctl --user daemon-reload
    loginctl disable-linger
    ```
 
@@ -372,7 +399,7 @@ There is no uninstall script. Removing EiN and everything in it takes these step
 | `setup.sh: the backup's database is of TimescaleDB …, which this database image does not have` | The restore runs another release of the database than the one the backup was made with, as when it was built from your own source. Install the database's release that `EIN_DB_VERSION` in the backup's `env` names, or make the backup again on an EiN with the same database. |
 | `setup.sh: the backup's database did not load`                                                 | `pg_restore`'s output above it says why. Run `~/ein/setup.sh` again once it is fixed: it loads the dump again from the start.                                                                                                                                                   |
 | `setup.sh: the database of an earlier install is here` at a restore on a new machine           | A database is in the data folder or the volume `ein_db` already, without its `.env`. Remove it as the message says, or restore into another data folder with `--data`.                                                                                                          |
-| With the Archive, after a restore, pictures show without thumbnails                            | The backup holds no renditions, as one made by hand may not. [Make the renditions again](#make-the-renditions-again).                                                                                                                                                           |
+| With the Archive, after a restore, pictures show without thumbnails                            | The backup holds no renditions, and EiN is [making them again](#renditions-that-are-gone).                                                                                                                                                                                      |
 | After a restore, some pictures open as a broken image                                          | Their files are missing from the data folder: the files and the database came from different moments. Restore both from the same backup.                                                                                                                                        |
 
 [Troubleshooting](troubleshooting.md) covers problems that are not about the data.

@@ -98,9 +98,9 @@ Albums have **no permission system of their own**. They use the owner, group, mo
 An album can also be shared with someone who has no account, by a **share link**. The link is a principal of its own, with a uid but no account. It gets read access through an ordinary entry in the access lists of the album and of what is in the album. Whoever opens the link acts as that uid. Photos with their own access are not included. A link expires after 30 days unless its maker chooses otherwise.
 
 ```bash
-album create /archive/albums/summer-2026 --name 'Summer 2026'
-album add /archive/albums/summer-2026 /archive/albums/sailing-2025/IMG_0660.HEIC
-share-link create /archive/albums/summer-2026
+album create /archive/albums/Summer_2026 --name 'Summer 2026'
+album add /archive/albums/Summer_2026 /archive/albums/Sailing_2025/IMG_0660.HEIC
+share-link create /archive/albums/Summer_2026
 ```
 
 ## People: faces and relations

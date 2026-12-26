@@ -334,7 +334,7 @@ under ⋮ <strong>Keyboard shortcuts</strong>. Inside a folder, the ⋮ menu als
 folder on screen (see <a href="#files-folders-and-moving">Files: folders and moving</a>). You can also drop
 files anywhere on the page, on any tab, and they go into the category on screen; a folder dropped
 there keeps its structure.</p>
-<p>The page has five tabs, and a category opens on <strong>Files</strong>:</p>
+<p>The page has six tabs, and a category opens on <strong>Files</strong>:</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -355,8 +355,13 @@ there keeps its structure.</p>
 </tr>
 <tr>
 <td><strong>Duplicates</strong></td>
-<td>Exact copies and look-alikes, to resolve</td>
+<td>Exact copies, to remove</td>
 <td>Exact copies</td>
+</tr>
+<tr>
+<td><strong>Look-alikes</strong></td>
+<td>The same picture in other bytes, such as a smaller version, for you to judge</td>
+<td>Look-alikes</td>
 </tr>
 <tr>
 <td><strong>Done</strong></td>
@@ -370,7 +375,7 @@ there keeps its structure.</p>
 </tr>
 </tbody></table>
 </div>
-<p>The <strong>Duplicates</strong> tab has a page of its own: <a href="duplicates.html">Duplicates</a>.</p>
+<p>The <strong>Duplicates</strong> and <strong>Look-alikes</strong> tabs have a page of their own: <a href="duplicates.html">Duplicates</a>.</p>
 <h2 id="sort-the-stream-of-suggested-albums">Sort: the stream of suggested albums<a class="anchor" href="#sort-the-stream-of-suggested-albums" aria-label="Link to this section"></a></h2>
 <p>The <strong>Sort</strong> tab lists the category&#39;s groups one after another, oldest first. Every picture,
 video and recording that has been read is in exactly one group.</p>
@@ -585,7 +590,7 @@ Each proposal is <strong>sure</strong> (EiN is confident), <strong>likely</stron
 </tr>
 <tr>
 <td><strong>Keep the library copies · N photos go</strong></td>
-<td>Most of the group&#39;s photos are copies of photos already in the library; the copies go and the rest of the group stays to be sorted</td>
+<td>Most of the group&#39;s photos are exact copies of photos already in the library; the copies go and the rest of the group stays to be sorted</td>
 </tr>
 <tr>
 <td><strong>Discard</strong></td>
@@ -681,12 +686,17 @@ and a row of its own pictures, those taken nearest the group&#39;s days. Click a
 the viewer, or the link beside the album&#39;s name to open the album in a new tab.</p>
 <ul>
 <li><strong>Move here</strong> files the group, or the pictures of it you chose, into that album, as
-<kbd>1</kbd> to <kbd>3</kbd> do. An album you may only look at is marked &quot;view only&quot; and cannot
-be chosen.</li>
+<kbd>1</kbd> to <kbd>3</kbd> do. An album someone shares with you to look at comes after those
+you may add to, is marked &quot;view only&quot; and cannot be chosen.</li>
 <li><strong>Not this album</strong> says the album is wrong for the group: see <a href="#not-this-album">Not this album</a>.</li>
 <li><strong>Find another album</strong> searches every album you may add to by name; each one found is shown the
 same way, with <strong>Move here</strong>.</li>
 </ul>
+<p>Albums others share with you are looked through as well as your own, private ones too. One you have
+<a href="../guide/access.html#hide-something-from-your-own-sign-in">hidden</a> is suggested only while you show
+hidden things. Right after you file a group, those near it can lack the hidden and the shared ones
+for up to a quarter of an hour. An album that is shared with you, hidden or shown again is taken up
+just as soon.</p>
 <p>When nothing fits, the dialog says &quot;No album in the library fits it well.&quot; An Everyday lane&#39;s days
 are matched one by one: expand the lane to see them.</p>
 <h3 id="not-this-album">Not this album<a class="anchor" href="#not-this-album" aria-label="Link to this section"></a></h3>
@@ -730,7 +740,8 @@ asked which to take (<strong>Every proposal</strong>, <strong>Likely and sure</s
 </ul>
 <p><kbd>Esc</kbd> clears the selection. A message shows the progress, for example &quot;Filing 1,840 of
 9,830 photos · 37 of 214 groups&quot;, with <strong>Cancel</strong>; when it is done, <strong>Undo all</strong> takes the whole run
-back.</p>
+back. You can open another tab or page meanwhile: the run goes on, and the groups still waiting stay
+out of the stream when you come back.</p>
 <p>You can also drag selected pictures or groups onto another group&#39;s header, which says what the drop
 would do as you arrive: it merges the groups into it, or moves the pictures there.</p>
 <h2 id="keys-in-the-sort-tab">Keys in the Sort tab<a class="anchor" href="#keys-in-the-sort-tab" aria-label="Link to this section"></a></h2>
@@ -956,8 +967,19 @@ The stream follows along: a group that changes is read again, and one that is re
 <ul>
 <li>Your changes of the groups (splits, moves, new groups, merges, <strong>Not a group</strong>, names) are kept
 on every run until you undo them. On the <strong>Done</strong> tab all but a rename carry the badge <strong>kept</strong>: &quot;The
-organizer keeps this change on every run until it is undone&quot;.</li>
-<li>A group whose pictures you changed by hand shows <strong>Yours</strong>, and the organizer leaves it as it is.</li>
+organizer keeps this change on every run until it is undone&quot;.
+When two changes are about the same pictures, the later one holds: split a group you merged and it
+stays split until you merge it again; make a new group of pictures you once moved, or called
+<strong>Not a group</strong>, and it stays a group.
+A change also holds when some of its pictures leave: file or discard one half of a group you
+split, and the other half stays the group it is.
+Pictures you moved into a group stay with what is left of it when you file, discard or make a new
+group of some of the others. When you call the group they came from <strong>Not a group</strong>, the pictures
+left there stay in Everyday.</li>
+<li>A group whose pictures you changed by hand shows <strong>Yours</strong>, and the organizer leaves it as it is.
+So does a new group or a merge with pictures of a folder you named, with screenshots or saved
+images, or with other pictures dated in between: it keeps the pictures you gave it, and new ones
+do not join it.</li>
 <li><strong>Not this album</strong> keeps that album away from those photos until you undo it.</li>
 </ul>
 <p>If the organizer changed a group while you were deciding on it, your decision is refused with &quot;it
@@ -1029,7 +1051,8 @@ the organizer keeps, <strong>in part</strong> for a decision that stopped part-w
 part: some files have moved since, and stay where they are&quot;.</p>
 <p>In the <strong>Sort</strong> tab, <kbd>Z</kbd> undoes the decisions of this visit, newest first; one still
 waiting to be carried out is cancelled instead. With nothing left, it says &quot;Nothing to undo from
-this visit; the Done tab lists every decision.&quot;</p>
+this visit; the Done tab lists every decision.&quot; Opening another tab of the category is
+the same visit, and so is leaving its page while something is still being carried out.</p>
 <h2 id="on-a-phone">On a phone<a class="anchor" href="#on-a-phone" aria-label="Link to this section"></a></h2>
 <p>On a phone the Sort tab has no keys and no selecting of several groups. Tap a group to open it.
 Each closed group has its proposal (or <strong>Create album…</strong>) as a button under its pictures. Its

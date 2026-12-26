@@ -391,7 +391,7 @@ Keep in mind:
 - `access-info` on it says `"hidden": true`, and its list of who has access says who sees it once
   they show hidden things.
 - **Nothing derived from it gives it away.** Album, label and place counts, album and person covers,
-  the timeline, search suggestions and recent searches leave it out for whoever does not see it,
+  the timeline, search suggestions, the albums suggested in staging and recent searches leave it out for whoever does not see it,
   you too while hidden things are hidden. What you see only by showing them is not kept by the
   browser, in its cache or for reading offline, so once they are hidden nothing of it comes back, by
   its address either. Recent searches are emptied each time you show or hide them.

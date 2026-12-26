@@ -368,11 +368,15 @@ Install? [Y/n]</code></pre></div>
 </tr>
 <tr>
 <td><code>--backup &lt;folder&gt;</code></td>
-<td>Backs up EiN into a new folder in this one, named by the time it began: the database as a dump, <code>.env</code>, and the data folder&#39;s files, renditions, older files and modules. EiN is paused for a few seconds of it. A file the backup before holds unchanged is shared with it. Takes <code>--keep</code> beside it, and no other option. See <a href="data.html#back-up-ein">Back up EiN</a>.</td>
+<td>Backs up EiN into a new folder in this one, named by the time it began: the database as a dump, <code>.env</code>, and the data folder&#39;s files, older files and modules. EiN is paused for a few seconds of it. A file the backup before holds unchanged is shared with it. Takes <code>--keep</code> and <code>--with-renditions</code> beside it, and no other option. See <a href="data.html#back-up-ein">Back up EiN</a>.</td>
 </tr>
 <tr>
 <td><code>--keep &lt;n&gt;</code></td>
 <td>With <code>--backup</code>: removes all but the newest <code>n</code> backups in the folder.</td>
+</tr>
+<tr>
+<td><code>--with-renditions</code></td>
+<td>With <code>--backup</code>: takes the renditions along too, which EiN otherwise makes again after a restore.</td>
 </tr>
 <tr>
 <td><code>--restore &lt;folder&gt;</code></td>
@@ -1103,11 +1107,13 @@ podman compose up -d             <span class="hljs-comment"># make the container
 <div class="code"><pre tabindex="0"><code>Enabled podman-restart.service, which starts EiN's containers at boot
 Enabled lingering for anna, so podman-restart.service runs at boot without a login
 podman-restart.service waits at boot for the machine's network address, and ein-boot.service retries a container that does not start
+ein-restart.service starts a container that podman could not restart after a crash
 EiN starts again when the machine does.</code></pre></div>
-<p>The last of these is two files in <code>~/.config/systemd/user</code>, or <code>/etc/systemd/system</code> for root&#39;s podman: <code>podman-restart.service.d/ein.conf</code> and <code>ein-boot.service</code>. Podman gives the containers the machine&#39;s network address as it is when they start, so EiN waits for the address at boot, for a minute at most, and then starts without one. A machine that is never on a network starts EiN a minute later for it.</p>
+<p>Those two lines are four files in <code>~/.config/systemd/user</code>, or <code>/etc/systemd/system</code> for root&#39;s podman: <code>podman-restart.service.d/ein.conf</code>, <code>ein-boot.service</code>, <code>ein-restart.service</code> and its script <code>ein-restart.sh</code>. Podman gives the containers the machine&#39;s network address as it is when they start, so EiN waits for the address at boot, for a minute at most, and then starts without one. A machine that is never on a network starts EiN a minute later for it.</p>
 <p>When the network comes later than that, as after a power cut with a router that is slow to start, EiN already answers on the machine itself, but the media service cannot reach its files yet. <code>ein-boot.service</code> waits for the network as long as it takes, then gives the containers the address without stopping them. When the machine has another network bridge by then, such as Docker&#39;s <code>docker0</code>, rootless podman may have given EiN that one&#39;s address: nothing outside the machine reaches EiN, and <code>ein-boot.service</code> restarts it once the network is there.</p>
 <p>A container that cannot start at boot, because the graphics card or a disk is not ready yet or another program has its port, leaves the others running and within reach. <code>ein-boot.service</code> tries it again, at growing intervals, for about ten minutes. A container that still does not start then stays down until you start it with <code>podman compose up -d</code>.</p>
 <p><code>journalctl --user -b -t ein-boot</code> says what <code>ein-boot.service</code> did since the machine started, and why a container did not start.</p>
+<p>When EiN or another service crashes, podman restarts its container at once. Rootless podman does not always manage to: the port may still be taken by what is left of the old container, and podman then leaves it down. <code>ein-restart.service</code> looks every 15 seconds for a container that podman could not restart, and tries to start it for up to ten minutes. A container you stopped yourself stays down. While <code>setup.sh</code> runs, as for a backup, <code>ein-restart.service</code> waits for it to end. <code>journalctl --user -t ein-restart</code> says what it started.</p>
 <p>An update from <strong>Settings</strong>, and the nightly one, cannot write these files, since it runs in a container. When they may be missing on the machine, or from an older release, <strong>Settings → Modules</strong> says <strong>Run setup.sh once on the machine</strong>, with the command to run there. The notice goes away once you have.</p>
 <p>What <code>setup.sh</code> may not do, it lists instead. Lingering often needs an administrator:</p>
 <div class="code"><pre tabindex="0"><code>EiN does not start again when the machine does until this has run:

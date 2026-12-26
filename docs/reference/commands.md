@@ -2,7 +2,7 @@
 
 # Commands
 
-Every command an EiN with all its modules has: 541 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
+Every command an EiN with all its modules has: 547 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
 
 ## Reading an entry
 
@@ -21,7 +21,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Core
 
-[All 251 in full](commands-core.md).
+[All 253 in full](commands-core.md).
 
 | Command | What it does |
 | --- | --- |
@@ -240,6 +240,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [system-info](commands-core.md#system-info) | Which instance this is: host name, uptime, core's version and commit, the module API, each module's commit, the bundled documentation's commit, the PostgreSQL and Deno versions, and its time zone. |
 | [tail](commands-core.md#tail) | Output the last part of files, logs, or stdin (with -f to follow) |
 | [tar](commands-core.md#tar) | List (-t) or expand (-x) a tar archive, gzip-compressed or not, streaming each entry. Expanding refuses an archive with an entry that would land outside the directory, or whose files would not leave a tenth of their size free. A softlink below the directory is not followed. A file already there at its entry’s size is left as it is, so a run that stopped can be run again. Softlinks and hard links are made as links; devices and fifos are not expanded. |
+| [tier-repair](commands-core.md#tier-repair) | Put versions and renditions that nothing makes again on the disk tier with the originals: ones copied by an earlier release, moved from their file, or whose frozen mark an earlier release lifted. |
 | [top](commands-core.md#top) | Watch the system live: CPU graph, memory and event-loop lag, disks, pipeline work, running commands, sessions, services and recent problems. Keys: q quits, arrows scroll, s sorts, + and - change the interval, p pauses. |
 | [tr](commands-core.md#tr) | Translate or delete characters. |
 | [trash](commands-core.md#trash) | Move nodes into the reader's trash, alone or as one batch, list it, restore entries, or empty it. |
@@ -272,14 +273,23 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [user-update](commands-core.md#user-update) | Update an account's display name, description and (an administrator only) e-mail address; anyone may update their own name and description. |
 | [user-whoami](commands-core.md#user-whoami) | Print the current username. |
 | [uuid](commands-core.md#uuid) | Generate a random UUID. |
+| [volatile-check](commands-core.md#volatile-check) | Find the renditions and other files made from others whose bytes are gone from the volatile tier, and mark them to be made again. |
 | [wc](commands-core.md#wc) | Print newline, word, and byte counts of files or stdin. |
 | [who](commands-core.md#who) | List who is signed in: each SSH login, terminal and Web UI connection, the address it connects from, its idle time and what it runs. Admin sees everyone's, a member their own, and a visitor only its own session's. |
 | [www](commands-core.md#www) | Manage active Web UI. |
 | [xargs](commands-core.md#xargs) | Run a command with the items read from stdin as its arguments, as GNU xargs does: as many per run as fit, or -n per run, or one input line per run with -L, or once per line with -I replacing a string in the command. Items are separated by blanks and newlines, with quotes and backslashes as GNU has them; -0 and -d split on one character instead. The command reads an empty stdin, or the terminal with -o; with no command it is echo. -P runs several at once, -p asks before each run. Exits 123 when a run failed, 124 when one exited 255, 125 when one was killed, 126 or 127 when one could not run. |
 
+## Album folders
+
+[All 1 in full](../album-folders/commands.md).
+
+| Command | What it does |
+| --- | --- |
+| [album-folders](../album-folders/commands.md#album-folders) | Keep the albums as folders of real files on disk, for browsing outside EiN (status, sync, watch) |
+
 ## Archive
 
-[All 158 in full](../archive/commands.md).
+[All 160 in full](../archive/commands.md).
 
 | Command | What it does |
 | --- | --- |
@@ -327,6 +337,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [exif-interpret](../archive/commands.md#exif-interpret) | Read what a file's metadata means in the archive: its capture time, resolved from its clocks, its camera and a paired sidecar, whether it is a scan (its camera is a digitizer), and its position node from the GPS fix or the sidecar. |
 | [face-add](../archive/commands.md#face-add) | Add a human-drawn face box to an image or a video frame as a new unidentified person. |
 | [face-confirm](../archive/commands.md#face-confirm) | Confirm that regions show the person they are assigned to. |
+| [face-crops-scan](../archive/commands.md#face-crops-scan) | Announce every picture and video whose face crops were lost from the disk, so they are cut again. |
 | [face-doubt](../archive/commands.md#face-doubt) | Question whether regions show the person they are assigned to. |
 | [face-merge](../archive/commands.md#face-merge) | Merge two faces of one file that are the same face: keep one box, remove the other, and keep the person a human decided. |
 | [face-rematch](../archive/commands.md#face-rematch) | Decide faces without a named person again, and put the ones that match somebody named on them. |
@@ -437,6 +448,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [trip-edit](../archive/commands.md#trip-edit) | Join a track's trip to the one before it, or part the track on a day, and derive its trips again. |
 | [trip-list](../archive/commands.md#trip-list) | A track's trips and stays, as track-trips last derived them. |
 | [user-set-person](../archive/commands.md#user-set-person) | Link an account to the person in the archive it is, or take the link away. |
+| [video-faces-repair](../archive/commands.md#video-faces-repair) | Find the interlaced videos, such as digitised tapes, whose faces were detected by a media service that may have seen only one picture of them, and have those detected again. |
 | [voiceprint-file](../archive/commands.md#voiceprint-file) | Find the voices of an audio or video recording: who speaks when, with one voiceprint per voice. |
 | [weather](../archive/commands.md#weather) | The weather at a place and time, or every hour of a span with --to: temperature, wind and cloud cover from the nearest SMHI station, or from Open-Meteo. |
 | [weather-forecast](../archive/commands.md#weather-forecast) | The weather at a place now and in the hours and days ahead, from Open-Meteo. |
@@ -573,7 +585,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Media
 
-[All 25 in full](../media/commands.md).
+[All 26 in full](../media/commands.md).
 
 | Command | What it does |
 | --- | --- |
@@ -590,6 +602,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [fingerprints-scan](../media/commands.md#fingerprints-scan) | Announce every picture, video and recording that was never fingerprinted to the end: it has no fingerprintedAt. |
 | [generate-derivatives](../media/commands.md#generate-derivatives) | Generate web derivatives (still pictures, transcoded renditions, a document's PDF) for a media file or a document. |
 | [index-document](../media/commands.md#index-document) | Extract text content and generate embedding for a document file. |
+| [keyframes-repair](../media/commands.md#keyframes-repair) | Find the videos whose fingerprints or picture vectors lack a keyframe the graphics card failed on, and make those again. |
 | [media-bridge](../media/commands.md#media-bridge) | Derive the facts of a media file itself from VFS mutations: arrived, changed, turned, removed, read, its renditions made, its text and transcript, and the unread files a moved directory carried (long-running) |
 | [media-pool-kinds](../media/commands.md#media-pool-kinds) | The kinds of work a worker of the media pool takes, from the modules' drop-ins, as pipeline-worker's flags. |
 | [media-reembed](../media/commands.md#media-reembed) | Embed the extracted texts, transcripts and hand-written descriptions already stored into the current text space, from the stored text alone. |
@@ -598,7 +611,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [read-text](../media/commands.md#read-text) | Read the text written in a picture and keep it for search. |
 | [regenerate](../media/commands.md#regenerate) | Regenerate web derivatives for media files under a path. |
 | [renditions-deinterlace](../media/commands.md#renditions-deinterlace) | Find the interlaced videos, such as digitised tapes, whose poster frames, playable copy or hover clip were made before EiN deinterlaced them, and have those made again. |
-| [renditions-scan](../media/commands.md#renditions-scan) | Announce every file whose renditions are not those the rendition table names now: its marker is missing or names another table, or a rendition was refused under a CPU budget EMS no longer runs. |
+| [renditions-scan](../media/commands.md#renditions-scan) | Announce every file whose renditions are not those the rendition table names now: its marker is missing or names another table, a rendition was lost, or one was refused under a CPU budget EMS no longer runs. |
 | [text-scan](../media/commands.md#text-scan) | Announce every file whose text, transcript or text vectors are missing or not what EMS makes now, found by their markers. |
 | [transcribe-file](../media/commands.md#transcribe-file) | Transcribe audio or video into a timed WebVTT node with chunk embeddings. |
 | [video-stream](../media/commands.md#video-stream) | Write a video as H.264 and AAC in fragmented MP4, made by the media service while it is read. |

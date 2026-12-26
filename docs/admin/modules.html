@@ -177,6 +177,10 @@ its version at the right; one that does not shows a badge instead and is listed 
 <td><strong>Not set up</strong></td>
 <td>Installed, but not set up since EiN started: its commands are not on the path and its services are not running.</td>
 </tr>
+<tr>
+<td><strong>Folder missing</strong></td>
+<td>Installed, but there is no module in its folder: <a href="#when-a-module-does-not-work">put it back or remove the module</a>.</td>
+</tr>
 </tbody></table>
 </div>
 <p>Type in the filter box to narrow the list by name or description. <strong>Show only active modules</strong>, at
@@ -190,7 +194,7 @@ name, version and state, and under them what it is; a long description shows thr
 administrator, on a module installed from its repository (see <a href="#update-a-module">Update a module</a>
 and <a href="#remove-a-module">Remove a module</a>), and <strong>Documentation</strong>, which opens the module&#39;s own page
 in <strong>Documentation</strong>, with its pages in this guide and every command, setting and node type it
-brings. When its setup failed, why is said under the tile. Below are tabs; <strong>Overview</strong> is always
+brings. When its setup failed or its folder is missing, that is said under the tile. Below are tabs; <strong>Overview</strong> is always
 there, the others show how many things each holds, and a tab the module has nothing for is left
 out:</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
@@ -270,14 +274,15 @@ to open that module. Beside them, or under them on a narrow screen, are its <str
 those on <strong>Profile → Preferences</strong>; they save the same way:
 <a href="configuration.html">Configuration</a> explains where a value comes from and what a change restarts.</p>
 <p>The <strong>About EiN</strong> dialog, in the menu under your picture, also lists the installed modules, with a
-<strong>setup failed</strong> badge on any that did not set up.</p>
+<strong>setup failed</strong> badge on any that did not set up, or <strong>folder missing</strong>.</p>
 <p>In the terminal, <code>mod list</code> gives the same list:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
 mod list</code></pre></div>
 <div class="code"><pre tabindex="0"><code>archive (0.1.0)
 assistant (0.1.0)
 ems (0.1.0)</code></pre></div>
-<p>A module that does not work has <code>[setup failed]</code> or <code>[not set up]</code> after its version.
+<p>A module that does not work has <code>[setup failed]</code> or <code>[not set up]</code> after its version, or
+<code>[folder missing]</code> after its name.
 <code>mod list --long</code> adds each one&#39;s description, the problems its setup ran into, its path, the
 repository and commit it was installed from, and its commands and services. <code>mod info archive</code>
 shows one module&#39;s manifest: its version, core API, the modules it requires and whether they are
@@ -290,7 +295,8 @@ the module.</p>
 <li>Open <strong>Settings → Modules</strong>.</li>
 <li>Choose <strong>Install</strong> beside the filter box. The panel at the right is headed <strong>Install a module</strong>
 and lists the published modules in groups: <strong>Updates</strong>, <strong>Not installed</strong> and <strong>Installed</strong>,
-each with how many it holds. A module under <strong>Updates</strong> or <strong>Not installed</strong> is a card with its
+each with how many it holds, and first <strong>Folder missing</strong> when there is such a module. A module
+under any but <strong>Installed</strong> is a card with its
 version, its repository and what it is.</li>
 <li>Choose <strong>Install</strong> on the card of the module you want.</li>
 <li>EiN asks who the module is for. Keep <strong>Everyone</strong>, or choose <strong>Only some groups</strong> and the groups
@@ -322,6 +328,10 @@ install went, with its last lines when it failed.</p>
 </tr>
 </thead>
 <tbody><tr>
+<td><strong>Folder missing</strong></td>
+<td>Modules installed with <a href="#when-a-module-does-not-work">no module in their folder</a>. The button reads <strong>Install again</strong>, and puts the module back for whom it was.</td>
+</tr>
+<tr>
 <td><strong>Updates</strong></td>
 <td>Modules installed from this repository with a newer release out. The card says which version is installed, such as &quot;0.1.0 installed&quot;, and its button reads <strong>Update</strong>.</td>
 </tr>
@@ -471,7 +481,7 @@ says when the modules and the services were last checked.</p>
 </tr>
 <tr>
 <td><strong>Needs a look</strong></td>
-<td>Modules whose setup failed or that are not set up, modules whose repository did not answer, how the last install went, and the supervisor&#39;s last job when it failed</td>
+<td>Modules whose setup failed, that are not set up or whose folder is missing, modules whose repository did not answer, how the last install went, and the supervisor&#39;s last job when it failed</td>
 </tr>
 </tbody></table>
 </div>
@@ -706,6 +716,11 @@ module&#39;s <code>.install.json</code> records the repository, the branch or ta
 installed.</p>
 <p>At every start EiN links each module in the folder and sets them all up, in the order of their
 dependencies. A module whose setup fails is logged and the others carry on.</p>
+<p>A module whose folder is not there at a start, or is empty, because the disk it is on was not mounted,
+say, is still installed. It does not work until the folder is back, and then it is for the same
+<a href="#keep-a-module-to-some-groups">groups</a>, the services you disabled are still disabled, and its
+automations go on with what they waited for. What its pipelines have to do, files that come meanwhile
+included, waits until the folder is back, and so does the work of the pipelines of a module that depends on it. Only <code>mod remove</code> takes the module away.</p>
 <h3 id="modules-the-deployment-provides">Modules the deployment provides<a class="anchor" href="#modules-the-deployment-provides" aria-label="Link to this section"></a></h3>
 <p>A deployment can also mount a folder of module checkouts of its own, named by <code>DEV_MODULES_PATH</code>
 (see <a href="../reference/environment.html#set-by-the-deployment">Environment variables</a>). The standard
@@ -747,6 +762,15 @@ does. The usual ones:</p>
 </div>
 <p>After fixing the cause, set the module up again with <code>mod setup archive</code>, or every module with
 <code>mod setup --all</code>, which is what EiN runs at each start. Restarting EiN does the same.</p>
+<p><strong>Folder missing.</strong> The module is installed, and there is no module in its folder:
+<code>there is no module in its folder /var/lib/modules/archive: …</code>. EiN keeps whom it is for and what it had
+registered. Put the folder back, by mounting its disk for example, and restart EiN; or install it
+again with <code>mod install archive</code>, or <strong>Install again</strong> in the <strong>Install a module</strong> panel; or, when you deleted the
+folder on purpose, drop the module with <code>mod remove archive</code> or <strong>Remove</strong> in its panel.</p>
+<p>Meanwhile the work of its pipelines waits: what was queued or under way stays as it is, and files that
+arrive are queued too. It goes on once the module is back, some of it up to ten minutes later.
+When a folder goes missing while EiN runs, EiN sees it within a minute; a step it started before that may
+have failed, and <code>pipeline heal</code> runs it again once the folder is back.</p>
 <p><strong>Not set up.</strong> EiN has not set the module up since it started, for example because it was put in
 place without setup. <code>mod setup &lt;name&gt;</code> sets it up.</p>
 <p><strong>Active, but something is missing.</strong> Check its <strong>Services</strong> tab: a service that shows

@@ -20,10 +20,10 @@ function h(tag, attrs = {}, ...children) {
 const album = (depth, name, note) => ({ depth, name, note });
 const file = (depth, name, id, note) => ({ depth, name, file: id, note });
 
-const CORNWALL = [album(0, 'cornwall-1968/'), file(1, 'beach.jpg', 'beach'), file(1, 'harbour.jpg', 'harbour')];
-const SAILING = [album(0, 'sailing-2025/'), file(1, 'IMG_0660.HEIC', '660'), file(1, 'IMG_0661.HEIC', '661')];
+const CORNWALL = [album(0, 'Cornwall_1968/'), file(1, 'beach.jpg', 'beach'), file(1, 'harbour.jpg', 'harbour')];
+const SAILING = [album(0, 'Sailing_2025/'), file(1, 'IMG_0660.HEIC', '660'), file(1, 'IMG_0661.HEIC', '661')];
 const ADDED = file(2, 'IMG_0660.HEIC', '660', '→ link');
-const moved = (...files) => [album(0, 'summers/'), album(1, 'cornwall-1968/'), ...files];
+const moved = (...files) => [album(0, 'Summers/'), album(1, 'Cornwall_1968/'), ...files];
 const inSummers = (row) => ({ ...row, depth: 2 });
 const [beach, harbour] = CORNWALL.slice(1).map(inSummers);
 
@@ -36,31 +36,31 @@ const STEPS = [
     disk: [...CORNWALL, ...SAILING],
   },
   {
-    command: 'album add cornwall-1968 sailing-2025/IMG_0660.HEIC',
+    command: 'album add Cornwall_1968 Sailing_2025/IMG_0660.HEIC',
     says: 'In EiN the second album holds a <strong>softlink</strong>. On disk it holds a real file: a second hard link to the same bytes. Choose the file to see both names.',
     ein: [...CORNWALL, { ...ADDED, depth: 1 }, ...SAILING],
     disk: [...CORNWALL, file(1, 'IMG_0660.HEIC', '660'), ...SAILING],
   },
   {
-    command: 'mv cornwall-1968 summers/',
+    command: 'mv Cornwall_1968 Summers/',
     says: 'The album moves into a folder of albums, and its folder on disk <strong>follows</strong>. No bytes are copied.',
     ein: [...moved(beach, harbour, ADDED), ...SAILING],
     disk: [...moved(beach, harbour, file(2, 'IMG_0660.HEIC', '660')), ...SAILING],
   },
   {
-    command: 'chmod 700 sailing-2025',
+    command: 'chmod 700 Sailing_2025',
     says: 'The album is now <strong>private</strong> in EiN. The folders do not change: anyone who can read them still sees the album.',
     ein: [...moved(beach, harbour, ADDED), { ...SAILING[0], note: 'private' }, ...SAILING.slice(1)],
     disk: [...moved(beach, harbour, file(2, 'IMG_0660.HEIC', '660')), ...SAILING],
   },
   {
-    command: 'access-set --hide summers/cornwall-1968/harbour.jpg',
+    command: 'access-set --hide Summers/Cornwall_1968/harbour.jpg',
     says: 'A <strong>hidden</strong> photo leaves the folders at the next comparison of its album, within the hour at the latest.',
     ein: [...moved(beach, { ...harbour, note: 'hidden' }, ADDED), { ...SAILING[0], note: 'private' }, ...SAILING.slice(1)],
     disk: [...moved(beach, file(2, 'IMG_0660.HEIC', '660')), ...SAILING],
   },
   {
-    command: 'rm sailing-2025/IMG_0660.HEIC',
+    command: 'rm Sailing_2025/IMG_0660.HEIC',
     says: 'The original is deleted. Both names leave the folders, and only then is its space free. The link in the other album points to nothing.',
     ein: [...moved(beach, { ...harbour, note: 'hidden' }, { ...ADDED, file: undefined, note: '→ gone' }), { ...SAILING[0], note: 'private' }, SAILING[2]],
     disk: [...moved(beach), SAILING[0], SAILING[2]],

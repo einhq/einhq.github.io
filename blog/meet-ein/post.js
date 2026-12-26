@@ -68,7 +68,7 @@ const STORES = {
 
 /** What the last node of each example is, and where its content comes from. */
 const ENDS = {
-  '/archive/albums/summer-2019/IMG_0412.jpg':
+  '/archive/albums/Summer_2019/IMG_0412.jpg':
     'a file: its node is a row in the pg store, and its bytes come from the file registry, on the disk tier with the other originals',
   '/usr/bin/ls': "a command node, made by the command store from the code of EiN's ls",
   '/tmp/scratch.txt': 'a file kept in memory, gone at the next restart',
@@ -391,7 +391,7 @@ const STEPS = [
   [
     'shell',
     null,
-    'You run <strong>cp IMG_0412.jpg /archive/albums/summer-2019/</strong>. The shell parses the line and finds <code>cp</code> among the built-in commands. The command runs as you.',
+    'You run <strong>cp IMG_0412.jpg /archive/albums/Summer_2019/</strong>. The shell parses the line and finds <code>cp</code> among the built-in commands. The command runs as you.',
   ],
   [
     'vfs',

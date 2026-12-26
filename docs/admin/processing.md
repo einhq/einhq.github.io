@@ -89,7 +89,27 @@ bar draws the same counts as the columns.
 Hover over the lightning sign beside a pipeline's name to see what starts it. Choose a row to open
 the pipeline's page.
 
-Below the table, **Lines** lists each line with work: **In line**, **Running**, **In**, **Out**,
+### The map of the pipelines
+
+Choose **Map** above the table to see every pipeline that is defined, read from left to right: what
+happened, the pipelines that wait for it, and what follows from their work.
+
+- A purple card is a fact a module announced, such as **media.file.discovered**; a gray one is a
+  plain change to a node, such as **updated file**.
+- A blue card is a pipeline, with how much of its work is in line, running and failed, or what it
+  does when it has none. Hover over its lightning sign for what starts it, and choose its arrow to
+  open its page.
+- A dashed wire leads back to something earlier on the map.
+
+Choose a card to bring out what leads to it and what follows from it; choose it again, or the
+ground, to let go. Drag the map to move it, and zoom with the wheel or two fingers; the button in its
+corner fits it all. A pipeline whose definition does not say what follows from it has no wire out, and a fact
+no pipeline waits for is left out.
+The map is for looking: a pipeline is changed in its definition.
+
+### The lines
+
+Below the table or the map, **Lines** lists each line with work: **In line**, **Running**, **In**, **Out**,
 **Finishes in** and **Oldest in line**. This is where the slow steps are. A line may carry a badge:
 
 - **waiting for EMS**: five jobs of this line in a row could not run yet, each for the first time,
@@ -193,7 +213,8 @@ The `pipeline-pruner` service runs `pipeline-heal --apply` every hour (`CFG_PIPE
 3600 seconds). It runs each failed instance again 1 hour after it failed, then 6 hours after the
 next failure, then 24 hours after that. An instance that fails all three times is marked as needing
 a person and left alone, and `health` then reads **Needs a person**. Instances that failed on their
-input, and instances of pipelines no longer defined, are never run again.
+input, and instances of pipelines no longer defined, are never run again. Those of a pipeline whose
+[module's folder is missing](modules.md#when-a-module-does-not-work) are left alone until it is back.
 
 `pipeline-heal` without `--apply` only says what it would do:
 
@@ -380,7 +401,8 @@ pipeline-prune --older-than 30d            # completed more than 30 days ago, ev
 ## Pipelines come with modules
 
 A module's pipelines are defined when it is set up and removed when it is removed;
-[Modules](modules.md) covers both. Removing a pipeline cancels its running instances. To write a
+[Modules](modules.md) covers both. Removing a pipeline cancels its running instances. While the
+[folder of a module is missing](modules.md#when-a-module-does-not-work), its pipelines' work waits. To write a
 pipeline of your own, see [Writing a module](../develop/modules.md).
 
 ## Related pages

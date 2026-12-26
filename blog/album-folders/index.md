@@ -26,12 +26,12 @@ When the module is installed, `files/albums` holds one folder for each album. Th
 
 ```text
 ~/ein/data/files/albums/
-├── cornwall-1968/
+├── Cornwall_1968/
 │   └── beach.jpg
-├── sailing-2025/
+├── Sailing_2025/
 │   └── IMG_0660.HEIC
-└── summers/
-    └── cornwall-1975/
+└── Summers/
+    └── Cornwall_1975/
         └── garden.jpg
 ```
 

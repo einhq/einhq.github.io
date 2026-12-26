@@ -345,21 +345,21 @@ In the dialogs these keys open:
 - **Move to a group**: <kbd>↑</kbd> and <kbd>↓</kbd> light a group, <kbd>Enter</kbd> takes it.
 - Renaming a group: <kbd>Enter</kbd> keeps the name, <kbd>Esc</kbd> gives it up.
 
-### Staging: duplicates
+### Staging: duplicates and look-alikes
 
-On the **Duplicates** tab and in its compare dialog ([Duplicates](../archive/duplicates.md#remove-the-copies-of-one-set)):
+On the **Duplicates** and **Look-alikes** tabs and in their compare dialog ([Duplicates](../archive/duplicates.md#remove-the-copies-of-one-set)):
 
-| Where              | Keys                        | What they do                                       |
-| ------------------ | --------------------------- | -------------------------------------------------- |
-| **Duplicates** tab | <kbd>J</kbd> / <kbd>K</kbd> | Mark the next / previous set                       |
-|                    | <kbd>Enter</kbd>            | Remove the marked set's copies                     |
-|                    | <kbd>C</kbd>                | Compare the marked set                             |
-|                    | <kbd>Z</kbd>                | Undo the last removal of this visit                |
-| Comparing a set    | <kbd>←</kbd> / <kbd>→</kbd> | Move between the files                             |
-|                    | <kbd>K</kbd>                | Keep the file in focus instead (staged files only) |
-|                    | <kbd>Enter</kbd>            | Remove the others                                  |
-|                    | <kbd>X</kbd>                | Not duplicates (look-alikes only)                  |
-|                    | <kbd>Esc</kbd>              | Close without changing anything                    |
+| Where           | Keys                        | What they do                                       |
+| --------------- | --------------------------- | -------------------------------------------------- |
+| Either tab      | <kbd>J</kbd> / <kbd>K</kbd> | Mark the next / previous set                       |
+|                 | <kbd>Enter</kbd>            | Remove what the marked set drops                   |
+|                 | <kbd>C</kbd>                | Compare the marked set                             |
+|                 | <kbd>Z</kbd>                | Undo the last removal of this visit                |
+| Comparing a set | <kbd>←</kbd> / <kbd>→</kbd> | Move between the files                             |
+|                 | <kbd>K</kbd>                | Keep the file in focus instead (staged files only) |
+|                 | <kbd>Enter</kbd>            | Remove the others                                  |
+|                 | <kbd>X</kbd>                | Not the same picture (look-alikes only)            |
+|                 | <kbd>Esc</kbd>              | Close without changing anything                    |
 
 ## Assistant
 
