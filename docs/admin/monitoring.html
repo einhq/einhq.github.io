@@ -381,6 +381,12 @@
 <td><code>it failed with exit code 1 and stays down; its errors are in /var/logs/services/&lt;name&gt;/stderr.log (service restart &lt;name&gt; starts it again)</code></td>
 <td>Read the log, mend the cause and start the service, or disable it: <a href="services-logs.html#when-ein-restarts-a-service-by-itself">Services and logs</a>.</td>
 </tr>
+<tr>
+<td><code>repair &lt;name&gt;</code></td>
+<td>fail</td>
+<td><code>12 to decide on, which hidden-repair tells of. …</code> or <code>it failed 4 times: …</code>, to administrators</td>
+<td>A repair the last update brought is yours to decide on, or failed: <a href="updating.html#repairs-after-an-update">Repairs after an update</a>.</td>
+</tr>
 </tbody></table>
 </div>
 <p>How long a step may stay silent before it counts as quiet is the setting <a href="../reference/settings.html#cfg_pipeline_step_quiet_ms"><code>CFG_PIPELINE_STEP_QUIET_MS</code></a>, 30 minutes by default.</p>

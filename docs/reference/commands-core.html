@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Core commands – EiN documentation</title>
-    <meta name="description" content="The commands every EiN has, whatever modules it runs. 253 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
+    <meta name="description" content="The commands every EiN has, whatever modules it runs. 258 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
     <meta name="theme-color" content="#12151c">
     <meta name="color-scheme" content="dark">
     <link rel="canonical" href="https://einhq.eu/docs/reference/commands-core.html">
     <meta property="og:title" content="Core commands – EiN documentation">
-    <meta property="og:description" content="The commands every EiN has, whatever modules it runs. 253 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
+    <meta property="og:description" content="The commands every EiN has, whatever modules it runs. 258 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
     <meta property="og:image" content="https://einhq.eu/assets/og.jpg">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="EiN">
@@ -96,8 +96,8 @@
           <h1>Core commands</h1>
         </header>
         <article class="prose">
-<!-- Written by tools/reference.ts from `docs commands` on a running EiN: make reference, never by hand. --><p>The commands every EiN has, whatever modules it runs. 253 of them, by name. Every command also says this with <code>--help</code>; <a href="commands.html">Commands</a> explains how to read an entry.</p>
-<p><a href="#abspath">abspath</a> · <a href="#access">access</a> · <a href="#access-info">access-info</a> · <a href="#access-log">access-log</a> · <a href="#access-log-purge">access-log-purge</a> · <a href="#access-set">access-set</a> · <a href="#acl">acl</a> · <a href="#admin">admin</a> · <a href="#app-password">app-password</a> · <a href="#app-sign-in">app-sign-in</a> · <a href="#attrs">attrs</a> · <a href="#audit">audit</a> · <a href="#awk">awk</a> · <a href="#base64">base64</a> · <a href="#basename">basename</a> · <a href="#bash">bash</a> · <a href="#cat">cat</a> · <a href="#chmod">chmod</a> · <a href="#chown">chown</a> · <a href="#clear">clear</a> · <a href="#comment">comment</a> · <a href="#completion">completion</a> · <a href="#completion-arg">completion-arg</a> · <a href="#completion-commands">completion-commands</a> · <a href="#completion-entity">completion-entity</a> · <a href="#completion-group">completion-group</a> · <a href="#completion-path">completion-path</a> · <a href="#completion-subcommand">completion-subcommand</a> · <a href="#completion-user">completion-user</a> · <a href="#config">config</a> · <a href="#config-get">config-get</a> · <a href="#config-list">config-list</a> · <a href="#config-publish">config-publish</a> · <a href="#config-set">config-set</a> · <a href="#config-unset">config-unset</a> · <a href="#cp">cp</a> · <a href="#curl">curl</a> · <a href="#cut">cut</a> · <a href="#date">date</a> · <a href="#detach">detach</a> · <a href="#device-app">device-app</a> · <a href="#device-config">device-config</a> · <a href="#device-create">device-create</a> · <a href="#device-forget">device-forget</a> · <a href="#device-history">device-history</a> · <a href="#device-key">device-key</a> · <a href="#device-label">device-label</a> · <a href="#device-show">device-show</a> · <a href="#devices">devices</a> · <a href="#df">df</a> · <a href="#dirname">dirname</a> · <a href="#dmesg">dmesg</a> · <a href="#docs">docs</a> · <a href="#docs-commands">docs-commands</a> · <a href="#docs-env">docs-env</a> · <a href="#docs-find">docs-find</a> · <a href="#docs-node-types">docs-node-types</a> · <a href="#du">du</a> · <a href="#edit">edit</a> · <a href="#env">env</a> · <a href="#events">events</a> · <a href="#facets">facets</a> · <a href="#file-stat">file-stat</a> · <a href="#file-sync">file-sync</a> · <a href="#find">find</a> · <a href="#find-containing">find-containing</a> · <a href="#find-nearby">find-nearby</a> · <a href="#find-similar">find-similar</a> · <a href="#fold">fold</a> · <a href="#gauges">gauges</a> · <a href="#grep">grep</a> · <a href="#group">group</a> · <a href="#group-add-member">group-add-member</a> · <a href="#group-create">group-create</a> · <a href="#group-delete">group-delete</a> · <a href="#group-exists">group-exists</a> · <a href="#group-home">group-home</a> · <a href="#group-info">group-info</a> · <a href="#group-is-member">group-is-member</a> · <a href="#group-list">group-list</a> · <a href="#group-members">group-members</a> · <a href="#group-remove-member">group-remove-member</a> · <a href="#group-rename">group-rename</a> · <a href="#group-resolve">group-resolve</a> · <a href="#group-set-role">group-set-role</a> · <a href="#group-update">group-update</a> · <a href="#gunzip">gunzip</a> · <a href="#gzip">gzip</a> · <a href="#head">head</a> · <a href="#health">health</a> · <a href="#hidden">hidden</a> · <a href="#host-metrics">host-metrics</a> · <a href="#http-server">http-server</a> · <a href="#info">info</a> · <a href="#jq">jq</a> · <a href="#label">label</a> · <a href="#labels">labels</a> · <a href="#ln">ln</a> · <a href="#log-append">log-append</a> · <a href="#log-read">log-read</a> · <a href="#login">login</a> · <a href="#logout">logout</a> · <a href="#ls">ls</a> · <a href="#members">members</a> · <a href="#metrics-sampler">metrics-sampler</a> · <a href="#mime">mime</a> · <a href="#mkbuf">mkbuf</a> · <a href="#mkdir">mkdir</a> · <a href="#mkfile">mkfile</a> · <a href="#mklog">mklog</a> · <a href="#mknode">mknode</a> · <a href="#mkpool">mkpool</a> · <a href="#mkqueue">mkqueue</a> · <a href="#mkrouter">mkrouter</a> · <a href="#mod">mod</a> · <a href="#mod-cache">mod-cache</a> · <a href="#mod-changelog">mod-changelog</a> · <a href="#mod-groups">mod-groups</a> · <a href="#mod-info">mod-info</a> · <a href="#mod-install">mod-install</a> · <a href="#mod-list">mod-list</a> · <a href="#mod-outdated">mod-outdated</a> · <a href="#mod-remove">mod-remove</a> · <a href="#mod-search">mod-search</a> · <a href="#mod-setup">mod-setup</a> · <a href="#mod-status">mod-status</a> · <a href="#mount">mount</a> · <a href="#mv">mv</a> · <a href="#news">news</a> · <a href="#nohup">nohup</a> · <a href="#onthisday">onthisday</a> · <a href="#parse-search">parse-search</a> · <a href="#path-follower">path-follower</a> · <a href="#path-moved">path-moved</a> · <a href="#pipeline">pipeline</a> · <a href="#pipeline-cancel">pipeline-cancel</a> · <a href="#pipeline-define">pipeline-define</a> · <a href="#pipeline-engine">pipeline-engine</a> · <a href="#pipeline-heal">pipeline-heal</a> · <a href="#pipeline-instances">pipeline-instances</a> · <a href="#pipeline-list">pipeline-list</a> · <a href="#pipeline-overview">pipeline-overview</a> · <a href="#pipeline-prune">pipeline-prune</a> · <a href="#pipeline-remove">pipeline-remove</a> · <a href="#pipeline-repair">pipeline-repair</a> · <a href="#pipeline-rerun">pipeline-rerun</a> · <a href="#pipeline-restart">pipeline-restart</a> · <a href="#pipeline-start">pipeline-start</a> · <a href="#pipeline-status">pipeline-status</a> · <a href="#pipeline-step-restart">pipeline-step-restart</a> · <a href="#pipeline-undefine">pipeline-undefine</a> · <a href="#pipeline-worker">pipeline-worker</a> · <a href="#pool">pool</a> · <a href="#pool-add">pool-add</a> · <a href="#pool-cancel">pool-cancel</a> · <a href="#pool-claim">pool-claim</a> · <a href="#pool-list">pool-list</a> · <a href="#pool-purge">pool-purge</a> · <a href="#pool-retry">pool-retry</a> · <a href="#pool-stat">pool-stat</a> · <a href="#pool-wake">pool-wake</a> · <a href="#position-get">position-get</a> · <a href="#position-set">position-set</a> · <a href="#props">props</a> · <a href="#ps">ps</a> · <a href="#queue-dead">queue-dead</a> · <a href="#queue-peek">queue-peek</a> · <a href="#reach-check">reach-check</a> · <a href="#relate">relate</a> · <a href="#relations-guard">relations-guard</a> · <a href="#renditions">renditions</a> · <a href="#resolve-id">resolve-id</a> · <a href="#rev">rev</a> · <a href="#rm">rm</a> · <a href="#rmdir">rmdir</a> · <a href="#runas">runas</a> · <a href="#scp">scp</a> · <a href="#search">search</a> · <a href="#sed">sed</a> · <a href="#seq">seq</a> · <a href="#service">service</a> · <a href="#service-add">service-add</a> · <a href="#service-disable">service-disable</a> · <a href="#service-enable">service-enable</a> · <a href="#service-list">service-list</a> · <a href="#service-remove">service-remove</a> · <a href="#service-restart">service-restart</a> · <a href="#service-start">service-start</a> · <a href="#service-start-all">service-start-all</a> · <a href="#service-status">service-status</a> · <a href="#service-stop">service-stop</a> · <a href="#service-stop-all">service-stop-all</a> · <a href="#session-reap">session-reap</a> · <a href="#sh">sh</a> · <a href="#share-link">share-link</a> · <a href="#show-as">show-as</a> · <a href="#sleep">sleep</a> · <a href="#sort">sort</a> · <a href="#ssh">ssh</a> · <a href="#ssh-copy-id">ssh-copy-id</a> · <a href="#ssh-keygen">ssh-keygen</a> · <a href="#ssh-server">ssh-server</a> · <a href="#star">star</a> · <a href="#stat">stat</a> · <a href="#stats-overview">stats-overview</a> · <a href="#stream-file">stream-file</a> · <a href="#stream-page">stream-page</a> · <a href="#supervisor">supervisor</a> · <a href="#supervisor-install">supervisor-install</a> · <a href="#supervisor-remove">supervisor-remove</a> · <a href="#supervisor-status">supervisor-status</a> · <a href="#supervisor-update">supervisor-update</a> · <a href="#system-info">system-info</a> · <a href="#tail">tail</a> · <a href="#tar">tar</a> · <a href="#tier-repair">tier-repair</a> · <a href="#top">top</a> · <a href="#tr">tr</a> · <a href="#trash">trash</a> · <a href="#truncate">truncate</a> · <a href="#ui-build">ui-build</a> · <a href="#ui-icons">ui-icons</a> · <a href="#ui-nav">ui-nav</a> · <a href="#ui-notice">ui-notice</a> · <a href="#uniq">uniq</a> · <a href="#unmount">unmount</a> · <a href="#unrelate">unrelate</a> · <a href="#unzip">unzip</a> · <a href="#user">user</a> · <a href="#user-create">user-create</a> · <a href="#user-delete">user-delete</a> · <a href="#user-disable">user-disable</a> · <a href="#user-elevate">user-elevate</a> · <a href="#user-enable">user-enable</a> · <a href="#user-exists">user-exists</a> · <a href="#user-groups">user-groups</a> · <a href="#user-id">user-id</a> · <a href="#user-info">user-info</a> · <a href="#user-invite">user-invite</a> · <a href="#user-invite-accept">user-invite-accept</a> · <a href="#user-list">user-list</a> · <a href="#user-passwd">user-passwd</a> · <a href="#user-rename">user-rename</a> · <a href="#user-resolve">user-resolve</a> · <a href="#user-set-primary-group">user-set-primary-group</a> · <a href="#user-update">user-update</a> · <a href="#user-whoami">user-whoami</a> · <a href="#uuid">uuid</a> · <a href="#volatile-check">volatile-check</a> · <a href="#wc">wc</a> · <a href="#who">who</a> · <a href="#www">www</a> · <a href="#xargs">xargs</a></p>
+<!-- Written by tools/reference.ts from `docs commands` on a running EiN: make reference, never by hand. --><p>The commands every EiN has, whatever modules it runs. 258 of them, by name. Every command also says this with <code>--help</code>; <a href="commands.html">Commands</a> explains how to read an entry.</p>
+<p><a href="#abspath">abspath</a> · <a href="#access">access</a> · <a href="#access-info">access-info</a> · <a href="#access-log">access-log</a> · <a href="#access-log-purge">access-log-purge</a> · <a href="#access-set">access-set</a> · <a href="#acl">acl</a> · <a href="#admin">admin</a> · <a href="#app-password">app-password</a> · <a href="#app-sign-in">app-sign-in</a> · <a href="#attrs">attrs</a> · <a href="#audit">audit</a> · <a href="#awk">awk</a> · <a href="#base64">base64</a> · <a href="#basename">basename</a> · <a href="#bash">bash</a> · <a href="#cat">cat</a> · <a href="#chmod">chmod</a> · <a href="#chown">chown</a> · <a href="#clear">clear</a> · <a href="#comment">comment</a> · <a href="#comments-repair">comments-repair</a> · <a href="#completion">completion</a> · <a href="#completion-arg">completion-arg</a> · <a href="#completion-commands">completion-commands</a> · <a href="#completion-entity">completion-entity</a> · <a href="#completion-group">completion-group</a> · <a href="#completion-path">completion-path</a> · <a href="#completion-subcommand">completion-subcommand</a> · <a href="#completion-user">completion-user</a> · <a href="#config">config</a> · <a href="#config-get">config-get</a> · <a href="#config-list">config-list</a> · <a href="#config-publish">config-publish</a> · <a href="#config-set">config-set</a> · <a href="#config-unset">config-unset</a> · <a href="#cp">cp</a> · <a href="#curl">curl</a> · <a href="#cut">cut</a> · <a href="#date">date</a> · <a href="#detach">detach</a> · <a href="#device-app">device-app</a> · <a href="#device-config">device-config</a> · <a href="#device-create">device-create</a> · <a href="#device-forget">device-forget</a> · <a href="#device-history">device-history</a> · <a href="#device-key">device-key</a> · <a href="#device-label">device-label</a> · <a href="#device-show">device-show</a> · <a href="#devices">devices</a> · <a href="#df">df</a> · <a href="#dirname">dirname</a> · <a href="#dmesg">dmesg</a> · <a href="#docs">docs</a> · <a href="#docs-commands">docs-commands</a> · <a href="#docs-env">docs-env</a> · <a href="#docs-find">docs-find</a> · <a href="#docs-node-types">docs-node-types</a> · <a href="#du">du</a> · <a href="#edit">edit</a> · <a href="#env">env</a> · <a href="#events">events</a> · <a href="#facets">facets</a> · <a href="#file-stat">file-stat</a> · <a href="#file-sync">file-sync</a> · <a href="#find">find</a> · <a href="#find-containing">find-containing</a> · <a href="#find-nearby">find-nearby</a> · <a href="#find-similar">find-similar</a> · <a href="#fold">fold</a> · <a href="#gauges">gauges</a> · <a href="#grep">grep</a> · <a href="#group">group</a> · <a href="#group-add-member">group-add-member</a> · <a href="#group-create">group-create</a> · <a href="#group-delete">group-delete</a> · <a href="#group-exists">group-exists</a> · <a href="#group-home">group-home</a> · <a href="#group-info">group-info</a> · <a href="#group-is-member">group-is-member</a> · <a href="#group-list">group-list</a> · <a href="#group-members">group-members</a> · <a href="#group-remove-member">group-remove-member</a> · <a href="#group-rename">group-rename</a> · <a href="#group-resolve">group-resolve</a> · <a href="#group-set-role">group-set-role</a> · <a href="#group-update">group-update</a> · <a href="#gunzip">gunzip</a> · <a href="#gzip">gzip</a> · <a href="#head">head</a> · <a href="#health">health</a> · <a href="#hidden">hidden</a> · <a href="#hidden-repair">hidden-repair</a> · <a href="#host-metrics">host-metrics</a> · <a href="#http-server">http-server</a> · <a href="#info">info</a> · <a href="#jq">jq</a> · <a href="#label">label</a> · <a href="#labels">labels</a> · <a href="#ln">ln</a> · <a href="#log-append">log-append</a> · <a href="#log-read">log-read</a> · <a href="#login">login</a> · <a href="#logout">logout</a> · <a href="#ls">ls</a> · <a href="#members">members</a> · <a href="#metrics-sampler">metrics-sampler</a> · <a href="#mime">mime</a> · <a href="#mkbuf">mkbuf</a> · <a href="#mkdir">mkdir</a> · <a href="#mkfile">mkfile</a> · <a href="#mklog">mklog</a> · <a href="#mknode">mknode</a> · <a href="#mkpool">mkpool</a> · <a href="#mkqueue">mkqueue</a> · <a href="#mkrouter">mkrouter</a> · <a href="#mod">mod</a> · <a href="#mod-cache">mod-cache</a> · <a href="#mod-changelog">mod-changelog</a> · <a href="#mod-groups">mod-groups</a> · <a href="#mod-info">mod-info</a> · <a href="#mod-install">mod-install</a> · <a href="#mod-list">mod-list</a> · <a href="#mod-outdated">mod-outdated</a> · <a href="#mod-remove">mod-remove</a> · <a href="#mod-search">mod-search</a> · <a href="#mod-setup">mod-setup</a> · <a href="#mod-status">mod-status</a> · <a href="#mount">mount</a> · <a href="#mv">mv</a> · <a href="#news">news</a> · <a href="#nohup">nohup</a> · <a href="#onthisday">onthisday</a> · <a href="#parse-search">parse-search</a> · <a href="#path-follower">path-follower</a> · <a href="#path-moved">path-moved</a> · <a href="#pipeline">pipeline</a> · <a href="#pipeline-cancel">pipeline-cancel</a> · <a href="#pipeline-define">pipeline-define</a> · <a href="#pipeline-engine">pipeline-engine</a> · <a href="#pipeline-heal">pipeline-heal</a> · <a href="#pipeline-instances">pipeline-instances</a> · <a href="#pipeline-list">pipeline-list</a> · <a href="#pipeline-overview">pipeline-overview</a> · <a href="#pipeline-prune">pipeline-prune</a> · <a href="#pipeline-remove">pipeline-remove</a> · <a href="#pipeline-repair">pipeline-repair</a> · <a href="#pipeline-rerun">pipeline-rerun</a> · <a href="#pipeline-restart">pipeline-restart</a> · <a href="#pipeline-start">pipeline-start</a> · <a href="#pipeline-status">pipeline-status</a> · <a href="#pipeline-step-restart">pipeline-step-restart</a> · <a href="#pipeline-undefine">pipeline-undefine</a> · <a href="#pipeline-worker">pipeline-worker</a> · <a href="#pool">pool</a> · <a href="#pool-add">pool-add</a> · <a href="#pool-cancel">pool-cancel</a> · <a href="#pool-claim">pool-claim</a> · <a href="#pool-list">pool-list</a> · <a href="#pool-purge">pool-purge</a> · <a href="#pool-retry">pool-retry</a> · <a href="#pool-stat">pool-stat</a> · <a href="#pool-wake">pool-wake</a> · <a href="#position-get">position-get</a> · <a href="#position-set">position-set</a> · <a href="#props">props</a> · <a href="#ps">ps</a> · <a href="#queue-dead">queue-dead</a> · <a href="#queue-peek">queue-peek</a> · <a href="#reach-check">reach-check</a> · <a href="#relate">relate</a> · <a href="#relations-guard">relations-guard</a> · <a href="#renditions">renditions</a> · <a href="#repairs">repairs</a> · <a href="#resolve-id">resolve-id</a> · <a href="#restore-check">restore-check</a> · <a href="#rev">rev</a> · <a href="#rm">rm</a> · <a href="#rmdir">rmdir</a> · <a href="#runas">runas</a> · <a href="#scp">scp</a> · <a href="#search">search</a> · <a href="#search-device">search-device</a> · <a href="#sed">sed</a> · <a href="#seq">seq</a> · <a href="#service">service</a> · <a href="#service-add">service-add</a> · <a href="#service-disable">service-disable</a> · <a href="#service-enable">service-enable</a> · <a href="#service-list">service-list</a> · <a href="#service-remove">service-remove</a> · <a href="#service-restart">service-restart</a> · <a href="#service-start">service-start</a> · <a href="#service-start-all">service-start-all</a> · <a href="#service-status">service-status</a> · <a href="#service-stop">service-stop</a> · <a href="#service-stop-all">service-stop-all</a> · <a href="#session-reap">session-reap</a> · <a href="#sh">sh</a> · <a href="#share-link">share-link</a> · <a href="#show-as">show-as</a> · <a href="#sleep">sleep</a> · <a href="#sort">sort</a> · <a href="#ssh">ssh</a> · <a href="#ssh-copy-id">ssh-copy-id</a> · <a href="#ssh-keygen">ssh-keygen</a> · <a href="#ssh-server">ssh-server</a> · <a href="#star">star</a> · <a href="#stat">stat</a> · <a href="#stats-overview">stats-overview</a> · <a href="#stream-file">stream-file</a> · <a href="#stream-page">stream-page</a> · <a href="#supervisor">supervisor</a> · <a href="#supervisor-install">supervisor-install</a> · <a href="#supervisor-remove">supervisor-remove</a> · <a href="#supervisor-status">supervisor-status</a> · <a href="#supervisor-update">supervisor-update</a> · <a href="#system-info">system-info</a> · <a href="#tail">tail</a> · <a href="#tar">tar</a> · <a href="#tier-repair">tier-repair</a> · <a href="#top">top</a> · <a href="#tr">tr</a> · <a href="#trash">trash</a> · <a href="#truncate">truncate</a> · <a href="#ui-build">ui-build</a> · <a href="#ui-icons">ui-icons</a> · <a href="#ui-nav">ui-nav</a> · <a href="#ui-notice">ui-notice</a> · <a href="#uniq">uniq</a> · <a href="#unmount">unmount</a> · <a href="#unrelate">unrelate</a> · <a href="#unzip">unzip</a> · <a href="#user">user</a> · <a href="#user-create">user-create</a> · <a href="#user-delete">user-delete</a> · <a href="#user-disable">user-disable</a> · <a href="#user-elevate">user-elevate</a> · <a href="#user-enable">user-enable</a> · <a href="#user-exists">user-exists</a> · <a href="#user-groups">user-groups</a> · <a href="#user-id">user-id</a> · <a href="#user-info">user-info</a> · <a href="#user-invite">user-invite</a> · <a href="#user-invite-accept">user-invite-accept</a> · <a href="#user-list">user-list</a> · <a href="#user-passwd">user-passwd</a> · <a href="#user-rename">user-rename</a> · <a href="#user-resolve">user-resolve</a> · <a href="#user-set-primary-group">user-set-primary-group</a> · <a href="#user-update">user-update</a> · <a href="#user-whoami">user-whoami</a> · <a href="#uuid">uuid</a> · <a href="#volatile-check">volatile-check</a> · <a href="#wc">wc</a> · <a href="#who">who</a> · <a href="#www">www</a> · <a href="#xargs">xargs</a></p>
 <h2 id="a">A<a class="anchor" href="#a" aria-label="Link to this section"></a></h2>
 <h3 id="abspath"><code>abspath</code><a class="anchor" href="#abspath" aria-label="Link to this section"></a></h3>
 <p>Ensure path is abspath.</p>
@@ -335,7 +335,7 @@ access-log --user anna -n 20</code></pre></div>
 </tr>
 <tr>
 <td><code>--unhide</code></td>
-<td>show hidden nodes again (needs hidden on, as a hidden node is out of reach otherwise)</td>
+<td>show hidden nodes again, what was added to a hidden folder too, and say how many files that is (needs hidden on, as a hidden node is out of reach otherwise)</td>
 </tr>
 <tr>
 <td><code>--no-recursive</code></td>
@@ -935,6 +935,30 @@ bash -e ~/sweep.sh</code></pre></div>
 </tr>
 </tbody></table>
 </div>
+<h3 id="comments-repair"><code>comments-repair</code><a class="anchor" href="#comments-repair" aria-label="Link to this section"></a></h3>
+<p>Close the comments an earlier release left readable, by their path, by someone who is not signed in, by way of any share link, and those on a document to whoever has its link; whoever else reads what a comment is on, by the link of an album or a photo too, reads it as before.</p>
+<p><small>administrators only · reads only</small></p>
+<div class="code"><pre tabindex="0"><code>comments-repair [--apply] [-v]</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--apply</code></td>
+<td>Close them (default is a dry run)</td>
+</tr>
+<tr>
+<td><code>-v</code></td>
+<td>Name each comment.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>comments-repair -v
+comments-repair --apply</code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: how many comments it looked at, how many it closed, the folders of comments on documents counted with them, and how many failed. One in a trash is not looked at.</p>
 <h3 id="completion"><code>completion</code><a class="anchor" href="#completion" aria-label="Link to this section"></a></h3>
 <p>Spec-driven completion helpers.</p>
 <div class="code"><pre tabindex="0"><code>completion &lt;subcommand&gt;</code></pre></div>
@@ -1011,7 +1035,7 @@ bash -e ~/sweep.sh</code></pre></div>
 </thead>
 <tbody><tr>
 <td><code>--kind=&lt;string&gt;</code></td>
-<td>restrict to these kinds, comma-separated: whichever the installed modules declare (person, location, album, device)</td>
+<td>restrict to these kinds, comma-separated: device, and whichever the installed modules declare (person, location, album)</td>
 </tr>
 <tr>
 <td><code>--limit=&lt;string&gt;</code></td>
@@ -2859,6 +2883,30 @@ gunzip -c /home/anna/logs/old.log.gz | grep error</code></pre></div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>hidden
 hidden on --session
 hidden off --session</code></pre></div>
+<h3 id="hidden-repair"><code>hidden-repair</code><a class="anchor" href="#hidden-repair" aria-label="Link to this section"></a></h3>
+<p>Hide what was added to a hidden folder or album by an earlier release, which hid it only for as long as it lay there.</p>
+<p><small>administrators only · reads only</small></p>
+<div class="code"><pre tabindex="0"><code>hidden-repair [--apply] [-v]</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--apply</code></td>
+<td>Hide them (default is a dry run)</td>
+</tr>
+<tr>
+<td><code>-v</code></td>
+<td>Name each node, with its owner.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>hidden-repair -v
+hidden-repair --apply</code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: how many hidden nodes it looked in, how many nodes in them it hid, how many of those are files, and how many failed. What a hard link elsewhere keeps in sight is left out.</p>
 <h3 id="host-metrics"><code>host-metrics</code><a class="anchor" href="#host-metrics" aria-label="Link to this section"></a></h3>
 <p>The machine&#39;s CPU and memory, this container&#39;s share of each, and event-loop lag now, with their recent history from metrics-sampler.</p>
 <p><small>reads only</small></p>
@@ -5105,6 +5153,31 @@ queue-dead --drop --<span class="hljs-built_in">id</span> 42 /var/queues/archive
 <div class="code" data-lang="bash"><pre tabindex="0"><code>renditions
 JSON_OUTPUT=1 renditions</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: each role: its section (image, video, audio, storyboard), its name, its file and its settings; in JSON the table by section and role.</p>
+<h3 id="repairs"><code>repairs</code><a class="anchor" href="#repairs" aria-label="Link to this section"></a></h3>
+<p>List what mends data an earlier release stored wrong, which EiN runs by itself once after an update, run one now, or leave one be.</p>
+<p><small>administrators only · reads only</small></p>
+<div class="code"><pre tabindex="0"><code>repairs &lt;subcommand&gt; [&lt;name&gt;]</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&lt;subcommand&gt;</code></td>
+<td>list | run | skip.</td>
+</tr>
+<tr>
+<td><code>[&lt;name&gt;]</code></td>
+<td>the repair, as list names it (core/hidden); run without one runs those that are due.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>repairs list
+repairs run core/hidden
+repairs skip core/hidden</code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: each repair, with its state: waiting, running, done, asks (yours to decide on, with how much there is), failed or skipped, and since when.</p>
 <h3 id="resolve-id"><code>resolve-id</code><a class="anchor" href="#resolve-id" aria-label="Link to this section"></a></h3>
 <p>Resolve node ID to path.</p>
 <p><small>reads only</small></p>
@@ -5122,6 +5195,34 @@ JSON_OUTPUT=1 renditions</code></pre></div>
 </tr>
 </tbody></table>
 </div>
+<h3 id="restore-check"><code>restore-check</code><a class="anchor" href="#restore-check" aria-label="Link to this section"></a></h3>
+<p>After a restore of the database onto files of a later moment: find the stored files that have no node, the files whose bytes are gone or damaged, and those written since.</p>
+<p><small>administrators only · reads only</small></p>
+<div class="code"><pre tabindex="0"><code>restore-check [--apply] [--to=&lt;path&gt;] [-v]</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--apply</code></td>
+<td>Put the files without a node in the folder of <code>--to</code>, and record what the ones written since hold (default is a dry run)</td>
+</tr>
+<tr>
+<td><code>--to=&lt;path&gt;</code></td>
+<td>With <code>--apply</code>, the folder for the files without a node, made for the owner of the folder it is in when it is not there.</td>
+</tr>
+<tr>
+<td><code>-v</code></td>
+<td>Name each stored file without a node too.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>restore-check
+restore-check --apply --to /home/helen/staging/files/inbox/restored</code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: how many files it looked at, the paths of those whose bytes are gone, damaged or written since, and how many stored files have no node. Those are named by the day they came and their id, since their names went with the database. A file in a trash is not looked at.</p>
 <h3 id="rev"><code>rev</code><a class="anchor" href="#rev" aria-label="Link to this section"></a></h3>
 <p>Reverse lines character-wise.</p>
 <p><small>reads only</small></p>
@@ -5474,6 +5575,42 @@ search --within /home/anna/staging/files --undated --facets
 search --within /home/anna/staging/files --missing duplicate.deferred
 search --has labels=sea --kind photo</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: a page of matching media, each with its path, name and date; with --group-by the albums (or other containers) holding the matches, or the people in them, instead, counted and dated; with --facets per-year, per-kind and per-label counts.</p>
+<h3 id="search-device"><code>search-device</code><a class="anchor" href="#search-device" aria-label="Link to this section"></a></h3>
+<p>Search devices by label, name, make, model or serial number.</p>
+<p><small>reads only</small></p>
+<div class="code"><pre tabindex="0"><code>search-device [--kinds] [--limit=&lt;number&gt;] &lt;query&gt;...</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&lt;query&gt;...</code></td>
+<td>the words to look for.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--kinds</code></td>
+<td>print the content kinds this provider can return, and exit.</td>
+</tr>
+<tr>
+<td><code>--limit=&lt;number&gt;</code></td>
+<td>at most this many (default 10)</td>
+</tr>
+</tbody></table>
+</div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>search-device <span class="hljs-string">&#x27;hall plug&#x27;</span></code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: SearchProviderResponse: the matching devices you may see, best first.</p>
 <h3 id="sed"><code>sed</code><a class="anchor" href="#sed" aria-label="Link to this section"></a></h3>
 <p>Stream editor for filtering and transforming text.</p>
 <p><small>reads only</small></p>
@@ -5607,7 +5744,7 @@ sed -i.bak <span class="hljs-string">&#x27;/^#/d&#x27;</span> ~/list.txt</code><
 </tbody></table>
 </div>
 <h3 id="service-disable"><code>service-disable</code><a class="anchor" href="#service-disable" aria-label="Link to this section"></a></h3>
-<p>Disable a service.</p>
+<p>Disable a service: EiN no longer starts it, and one that waits to be restarted is stopped.</p>
 <p><small>administrators only · changes things</small></p>
 <div class="code"><pre tabindex="0"><code>service-disable &lt;name&gt;</code></pre></div>
 <div class="table-scroll" role="region" tabindex="0"><table>
@@ -5830,7 +5967,7 @@ sh -e ~/sweep.sh</code></pre></div>
 <h3 id="share-link"><code>share-link</code><a class="anchor" href="#share-link" aria-label="Link to this section"></a></h3>
 <p>Make, list, change and turn off links that open a node without signing in.</p>
 <p><small>visitors too · reads only</small></p>
-<div class="code"><pre tabindex="0"><code>share-link [--expires=&lt;string&gt;] [--never] [--as=&lt;user&gt;] [--page=&lt;string&gt;] [--sockets] [--session] &lt;subcommand&gt; &lt;target&gt;</code></pre></div>
+<div class="code"><pre tabindex="0"><code>share-link [--expires=&lt;string&gt;] [--never] [--as=&lt;user&gt;] [--page=&lt;string&gt;] [--sockets] [--session] &lt;subcommand&gt; &lt;target&gt; [&lt;to&gt;]</code></pre></div>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -5840,11 +5977,15 @@ sh -e ~/sweep.sh</code></pre></div>
 </thead>
 <tbody><tr>
 <td><code>&lt;subcommand&gt;</code></td>
-<td>create | list | set | remove | open | reap.</td>
+<td>create | list | set | move | remove | open | reap.</td>
 </tr>
 <tr>
 <td><code>&lt;target&gt;</code></td>
-<td>create and list: the node; set and remove: the link id; open: the token.</td>
+<td>create and list: the node; set, move and remove: the link id; open: the token.</td>
+</tr>
+<tr>
+<td><code>[&lt;to&gt;]</code></td>
+<td>move: the node the link is to open instead.</td>
 </tr>
 </tbody></table>
 </div>
@@ -5885,8 +6026,9 @@ sh -e ~/sweep.sh</code></pre></div>
 share-link create /archive/dashboards/Kitchen.yaml --as display --never
 share-link create /groups/family/game --page /games --sockets
 share-link list /archive/albums/Exempelalbum
+share-link move 0123456789abcdef <span class="hljs-string">&#x27;/archive/documents/2025/Kestrel Mutual/policy.pdf&#x27;</span>
 share-link remove 0123456789abcdef</code></pre></div>
-<p>With <code>JSON_OUTPUT=1</code>: create: the link and how many nodes it reached (ShareLinkCreated); list: ShareLink[]; set: ShareLink; open: what it opens (ShareLinkOpened).</p>
+<p>With <code>JSON_OUTPUT=1</code>: create: the link and how many nodes it reached (ShareLinkCreated); list: ShareLink[]; set and move: ShareLink; open: what it opens (ShareLinkOpened).</p>
 <h3 id="show-as"><code>show-as</code><a class="anchor" href="#show-as" aria-label="Link to this section"></a></h3>
 <p>Run a command line showing things as one of your groups sees them: only what that group may read, and you too, and no writes. For a slideshow or a cast that leaves out what the group was never given. With --session, the whole sign-in shows things so until --off, which asks for your password.</p>
 <p><small>reads only</small></p>

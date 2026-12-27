@@ -255,7 +255,7 @@ is narrowed and ordered, with the sound of its videos, and step through it or pa
 cast icon&#39;s controls; and to a
 speaker or screen in the house with <strong>Show on</strong> under <strong>⋮</strong>
 (<a href="../devices/index.html#from-the-app">From the app</a>). You may change
-your own albums and those shared with you at <strong>Can edit</strong>, so on someone else&#39;s album you often have
+your own albums and those shared with a group you are an admin of, or that lets you edit, so on someone else&#39;s album you often have
 none of the buttons that change it.</p>
 <p>Below the header are three tabs: <strong>Media</strong>, where the album opens, <strong>Map</strong> and <strong>Info</strong>. An album
 made of a trip has a fourth, <strong>Trip</strong>, after <strong>Media</strong>. The tab you choose goes into the page&#39;s
@@ -478,6 +478,9 @@ there</strong> when some were in it before, and offers <strong>Undo</strong>.</p
 picture can be in several albums at once. A date, a place, a name on a face or a label given to it
 shows in every album it is in. The one exception is a file from your staging area: it moves into
 the album, and the message adds <strong>N moved out of staging</strong>.</p>
+<p>A new album made here is shared, and owned, <a href="#how-new-albums-start-out">as your new albums are</a>,
+once the pictures are in it. Where the administrator has chosen an account that owns new albums, the
+album becomes that account&#39;s; the pictures keep their owners.</p>
 <h2 id="change-an-albums-name-description-and-dates">Change an album&#39;s name, description and dates<a class="anchor" href="#change-an-albums-name-description-and-dates" aria-label="Link to this section"></a></h2>
 <p>Choose <strong>Edit</strong> in the album&#39;s header. <strong>Edit album</strong> opens, with two tabs: <strong>Details</strong>, below, and
 <strong>Access</strong>, for who sees the album (<a href="../guide/access.html">Access</a>). <strong>Save</strong> saves both.</p>
@@ -591,6 +594,11 @@ and <strong>Make front</strong> and <strong>Stack</strong> refuse it (<code>hidd
 leaves its stack, and when it was the front, the next photo in the stack takes its place. Shown
 again, it is stacked again as similar photos are; a stack you made yourself keeps the photos it
 had meanwhile.</p>
+<p>A stack is kept in a <code>stack</code> folder in its front photo, with a link to each of the other photos. The
+folder is the photo&#39;s owner&#39;s and follows the photo when they change who has access to it. Up to
+archive 0.22.21 it was the administrator&#39;s, so changing the access of such a photo said that the access
+of some items inside could not be set. The update puts that right by itself, with
+<a href="commands.html#album-stack-repair"><code>album-stack-repair</code></a>; then set the photo&#39;s access once more.</p>
 <h2 id="folders-inside-an-album">Folders inside an album<a class="anchor" href="#folders-inside-an-album" aria-label="Link to this section"></a></h2>
 <p>An album can hold folders, for example one for each day of a long trip. They show as square cards
 above the pictures, with the folder&#39;s name and how many entries it holds. If you may change the

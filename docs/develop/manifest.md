@@ -60,6 +60,7 @@ A module that adds a few commands, one setting and one page needs little more th
 | `nodeTypes`                    | the node types it defines; with a `root`, what `@` completes to | documentation, runtime      |
 | `roots`                        | folders directly under `/archive` its content lives in          | `mod setup`                 |
 | `indexes`                      | database indexes on node attrs its queries need                 | `mod setup`                 |
+| `repairs`                      | what mends data an earlier release of it stored wrong           | the `repairs` service       |
 | `ui.routes`                    | its pages, by route                                             | `ui-build`                  |
 | `ui.open`                      | which route opens a node of a type                              | `ui-build`, browser         |
 | `ui.shareLinks`                | which nodes the Access dialog offers a link for                 | browser                     |
@@ -311,7 +312,7 @@ The node types the module defines, described for `docs node-types` and the [Node
 
 `type`, `label`, `description` and `category` are required. `category` is `content` (what the archive holds), `structure` (what organises it) or `system`. `plural` names several of them ("People"; the label with an `s` when it is left out), and `searchable: true` offers the type on the Search page as a choice of what to show, which needs a `root`; words find its nodes once a `search-*` command of the module names the type in its `--kinds` answer, as `search-recipe` does `recipe`.
 
-A type whose nodes live directly under one folder names that folder as `root`, and that makes it something an `@` in the search box completes to. Typing `@hel` lists the names, matching what you typed, of the nodes of every such type directly under its root, so Helen Okafor's person node comes up. `mod setup` registers the types with a root and `mod remove` drops them. When two modules give the same type a root, the first one set up keeps it.
+A type whose nodes live directly under one folder names that folder as `root`, and that makes it something an `@` in the search box completes to. Typing `@hel` lists the names, matching what you typed, of the nodes of every such type directly under its root, so Helen Okafor's person node comes up. `mod setup` registers the types with a root and `mod remove` drops them. When two modules give the same type a root, the first one set up keeps it. Core's own `device`, under `/dev`, is no module's to take.
 
 ## The archive
 
@@ -348,6 +349,34 @@ Database indexes on node attributes, for the queries the module's data is asked.
 `using: "trigram"` makes a trigram index over one attribute's text instead. It serves a search for a substring anywhere in the text, and no order, so it takes one attribute in `on` and no `collation`. `using: "statistics"` makes no index at all, only the database's statistics on one attribute, for a condition no index serves that the planner would otherwise misjudge, such as asking for nodes that lack an attribute few nodes have. It takes one attribute and neither `collation` nor `partial`.
 
 If any of `nodeTypes`' roots, `roots` or `indexes` is malformed, `mod setup` warns, for example `letters: index 'Taken': invalid name 'Taken' (lower case, digits, _)`, and none of the three is used: no root is created, no index is made and no type completes after `@`.
+
+### `repairs`
+
+Commands that mend what an earlier release of the module stored wrong. EiN runs each one once by itself on every
+installation, after the update that brings it ([Repairs after an update](../admin/updating.md#repairs-after-an-update)).
+
+```json
+"repairs": [
+  {
+    "id": "servings",
+    "description": "Gives the recipes that 0.2.3 and earlier saved without servings the number their text says",
+    "command": "recipes-servings-repair --apply"
+  }
+]
+```
+
+| Field         | What it is                                                                                                                                                              |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`          | Its name in the module: lower case letters, digits and `-`. EiN remembers by it what has run, so one that must run again everywhere gets a new one                      |
+| `description` | What it mends, in a sentence                                                                                                                                            |
+| `command`     | The command as it is typed to write. Stopped, it exits 130, and it must bear being run again                                                                            |
+| `after`       | Repairs that go first, as `["media/deinterlace"]`; one that is not there is not waited for                                                                              |
+| `everyDays`   | How many days after it was done it runs again, for one that cannot reach everything at once, such as what is in a trash                                                 |
+| `asks`        | For what only a person can decide: `{ "command": "…", "count": "…" }`, a command that only looks, and the field of its JSON answer that says how many there are to mend |
+
+It runs as the administrator, after the repairs of the modules this one depends on. Exit 0 means done.
+Exit 75 (`STEP_EXIT_TEMPORARY`) means that what it needs is away: it is tried again every hour. Any other exit is a
+failure, tried again after 1, 6 and 24 hours and then shown on the Status page.
 
 ## Pages
 
@@ -412,6 +441,23 @@ A key that is a folder, starting and ending with `/`, opens whatever is under it
 `/etc/automations/hall-light.yaml` then opens at `/automations/hall-light`, and a deeper
 `/etc/automations/upstairs/hall.yaml` at `/automations/upstairs%2Fhall`. Core opens a `device` at its page itself, and a `log`, `track` or `control` directly under a device at its device's page, so a module names no route for those; a module adds a tab to the device page with a `device.tabs` panel instead ([A tab on the device page](drivers.md#a-tab-on-the-device-page)).
 
+When a folder's page is not for everything under it, give the route with the node types it is for. A page for one document is for its file, not for a subfolder of the library:
+
+```json
+"open": { "/archive/documents/": { "route": "/documents?document={path}", "types": ["file"] } }
+```
+
+Give both `route` and `types`. It needs core's module contract 0.16.60 or later. From that contract on, what a file keeps in its own `metadata/` and `thumbnails/` has no folder's route.
+
+A folder with `false` is left out of a shorter one, for files the module's page does not show. **Open** then does what it does for any other file, such as opening a text file in the editor. It needs core's module contract 0.16.59 or later:
+
+```json
+"open": {
+  "/archive/documents/": { "route": "/documents?document={path}", "types": ["file"] },
+  "/archive/documents/types/": false
+}
+```
+
 ### `ui.shareLinks`
 
 Which nodes the **Access** dialog offers a link for, and how the link opens them. Keys are as `ui.open`'s: a node type, or a folder ending with `/`.
@@ -419,7 +465,8 @@ Which nodes the **Access** dialog offers a link for, and how the link opens them
 ```json
 "shareLinks": {
   "album": { "shows": "node", "noun": "album" },
-  "/archive/dashboards/": { "shows": "account", "noun": "dashboard" }
+  "/archive/dashboards/": { "shows": "account", "noun": "dashboard" },
+  "/archive/documents/": { "shows": "node", "noun": "document", "types": ["file"] }
 }
 ```
 
@@ -427,6 +474,9 @@ Which nodes the **Access** dialog offers a link for, and how the link opens them
 | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `shows` | `node`: the link shows the node and what it holds, as an album's does. `account`: the link signs in read-only as an account the person sharing picks, a display link, as a dashboard's does on a wall screen |
 | `noun`  | What the dialog calls the node: "Anyone with the link can see this album"                                                                                                                                    |
+| `types` | The node types under a folder's key the link is offered for, when not all of them: a document, but not the folder it is in. Core's module contract 0.16.54 or later                                          |
+
+A folder with `false` is left out of a shorter one's links: `"/archive/documents/types/": false`. It needs core's module contract 0.16.56 or later.
 
 A node no installed module names here is shared with people and groups only. [Access](../guide/access.md) describes both kinds of link, and [Show a dashboard on a screen](../dashboard/screens.md) a display link. The field needs core's module contract 0.14.18 or later.
 

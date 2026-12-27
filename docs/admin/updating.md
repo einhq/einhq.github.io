@@ -248,6 +248,33 @@ commands are missing until a release that fits is published and installed. `setu
 lines EiN logged about it; [When a module does not work](modules.md#when-a-module-does-not-work)
 lists the messages.
 
+### Repairs after an update
+
+Now and then an earlier release stored something wrong. The release that puts it right brings a
+repair for what is stored already, and EiN runs each one once by itself: the first five minutes after
+it starts, one at a time, core's before the modules'. There is nothing to run, and it makes no difference how many
+releases an update skipped. You can use EiN meanwhile. A repair that reads a whole archive can take hours; a
+restart stops it, and it runs again after the start. `repairs list` says how each went:
+
+```bash
+# in EiN's terminal, as the administrator
+repairs list
+```
+
+| State     | What it means                                                                                       |
+| --------- | --------------------------------------------------------------------------------------------------- |
+| `waiting` | Not run yet, or tried again later: what it needs, such as the media service, was away, or it failed |
+| `running` | Runs now                                                                                            |
+| `done`    | Has run, and does not run again, but for the few that look every week for what was in a trash       |
+| `asks`    | Yours to decide on                                                                                  |
+| `failed`  | Failed four times in a day and a half; the line says why                                            |
+| `skipped` | You said to leave it be                                                                             |
+
+A repair asks when it cannot tell what was stored wrong from what somebody chose. The
+[**Status** page](monitoring.md) then says how much there is and which command shows it. `repairs run core/hidden`,
+with the name of the repair, does it, and `repairs skip core/hidden` leaves everything as it is. One that failed
+shows there too, and the same two commands try it again or leave it.
+
 ## See which version runs
 
 In the Web UI, open the profile menu at the top right and choose **About EiN**. The **Core**
@@ -286,6 +313,13 @@ has the command.
 3. Open **Settings → Modules** and look for a module with a badge instead of its version, then
    choose **Install** beside the filter and look under **Updates**. Update the modules there; see
    [Modules](modules.md#update-a-module).
+4. Read what the new releases changed: a module's on its **Changes** tab
+   ([See what changed](modules.md#see-what-changed)), where **Details** opens the whole text, and the
+   rest in the commits of each repository on [GitHub](https://github.com/einhq), such as
+   [core's](https://github.com/einhq/core/commits/main). When a fix leaves what an earlier release
+   stored as it was, the text names the command that repairs it, such as `pipeline-repair --apply`.
+   Run it in EiN's terminal, as an administrator, once the update is in; the command's `--help` says
+   how to see first what it would do. No update runs it for you.
 
 ## Free the space old images take
 

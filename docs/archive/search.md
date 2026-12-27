@@ -227,7 +227,7 @@ and teach EiN what the label means.
 
 The Search page finds the things pictures belong to. [The Search page](../guide/search.md#the-search-page)
 explains its box, **Show** and **Sort**; with the Archive, **Show** offers **All**, **Albums**,
-**People**, **Locations** and **Cameras**, and an album's card also shows its dates and how many
+**People**, **Locations**, **Cameras** and **Devices**, and an album's card also shows its dates and how many
 files it holds.
 
 What each kind is found by:

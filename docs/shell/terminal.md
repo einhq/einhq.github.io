@@ -108,11 +108,6 @@ without <kbd>Ctrl</kbd>, <kbd>Shift</kbd> or <kbd>⌘</kbd>:
 The **Keyboard shortcuts** dialog that <kbd>?</kbd> opens anywhere in EiN lists only the first two,
 under **Anywhere**. [Keyboard shortcuts](../reference/shortcuts.md) has every key in EiN.
 
-> [!NOTE]
-> On a Mac, ⌥ with a letter types a character of its own (⌥T types †), while the terminal looks for
-> the letter itself, so ⌥T, ⌥N, ⌥W and ⌥M may not reach it. The top-bar button and the buttons in
-> the tab bar do the same. ⌥ with the arrow keys is not affected.
-
 ## Come back to a running shell
 
 Reload the page, or lose the connection for a moment, and the terminal comes back as you left it:

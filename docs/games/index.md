@@ -311,6 +311,25 @@ Two things make a link work for someone outside your home:
 - The game's module has to list a game by its folder, which is what the link opens. A game module
   that does not has no **Access** in the menu.
 
+### Games from an earlier version
+
+Up to version 0.4.5 of the Games module, a game's files could also be read by someone who had opened
+any share link, an album's say, and knew EiN's commands. The update closes the games to them by itself,
+once, within minutes of the start. Everyone with an account plays them as before, and a link to a game still opens that game. In EiN's
+terminal, as the administrator, `games-repair` says how many games, files and folders are still open
+that way, and `games-repair --apply` closes them. Run it after restoring a backup or a game from the
+trash from before the update, or after moving in files from elsewhere that anyone may read. A game you
+had shared with **Visitors who are not signed in** is closed to them too: share it again in its
+**Access** dialog. So are the games on a screen that shows things as a group other than **Users**,
+until they are shared with that group.
+
+What is [mounted](../concepts/files.md#mounts-parts-of-the-tree-kept-elsewhere) in the games folder is closed too, except where EiN cannot do it:
+a mount that is read-only, or a host folder or an SFTP server, which keeps no access lists, so that closing
+it would close it to everyone with an account too. The rest is closed all the same, and `games-repair --apply`
+says how much is left and the first of it, and after four tries the
+[**Status** page](../admin/monitoring.md) says so too. Change the permissions where
+the files are, or leave it be with `repairs skip games/others`.
+
 ## Play together
 
 A game that can be played together, one whose module plays together and that has maps, has
@@ -381,8 +400,9 @@ the game with the play button or with **Join**, and for someone who opened a lin
 
 A hosted game is run by a service, which runs while its module is installed. It keeps what it runs
 in `/var/lib/games/servers`, a folder for each game, which the game reaches by a hidden link in it,
-`.servers`, so whoever the game is shared with sees its servers too. The service makes that link
-itself. A game with something else by that name in it is not hosted, and the service's log says so,
+`.servers`. Everyone with an account sees who hosts and plays there, and so does whoever has a link to
+that game; the visitor of a link to anything else, another game too, does not. The service keeps that
+so: a link made to a game shows its servers within a few seconds. It makes the hidden link itself. A game with something else by that name in it is not hosted, and the service's log says so,
 until it is removed; the module's other games are.
 
 - A game module whose games play against a server brings that server as a service of its own, with a

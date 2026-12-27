@@ -307,8 +307,7 @@ A member of a group is a **member** or an **admin**. Admins see what the group s
 member, and also:
 
 - **edit what is shared with the group**: wherever the group may view something, through the
-  folder's own group or an entry naming it, its admins may change it as if it were shared with
-  **Can edit**. Nothing is added to the albums: taking the role away takes the editing with it.
+  folder's own group or an entry naming it, its admins may change it too. Nothing is added to the albums: taking the role away takes the editing with it.
 - **add and remove the group's members and name its admins**, without being an administrator. A
   group's admin never takes the role from the group's last admin, their own included, and never
   puts `guest` in the group; you can.

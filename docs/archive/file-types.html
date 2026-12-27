@@ -323,27 +323,22 @@ to convert within its limits, which can happen on a machine without a graphics c
 playable version. Use <strong>Download</strong> to watch it on your own device.</p>
 <h3 id="tapes-that-show-combs">Tapes that show combs<a class="anchor" href="#tapes-that-show-combs" aria-label="Link to this section"></a></h3>
 <p>EiN from before December 2026 made its versions of tapes and of interlaced camcorder recordings with the
-combs left in, and keeps those until you ask for new ones. As an administrator, see how many videos
-it concerns, then have their stills, clips and playable versions made again:</p>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>renditions-deinterlace
-renditions-deinterlace --apply</code></pre></div>
-<p>The first changes nothing. Both read each video once, which takes a few minutes in a large archive. The
-new versions are made in the background, in about the time it takes to make them for newly added videos,
-and each old one plays until the new one takes its place. Nothing else is made again, and the
-originals are never changed.</p>
+combs left in. <a href="../admin/updating.html#repairs-after-an-update">After the update</a> it reads each video once and
+has their stills, clips and playable versions made again by itself, in the background, in about the time it
+takes to make them for newly added videos. Each old one plays until the new one takes its place. Nothing
+else is made again, and the originals are never changed. <code>renditions-deinterlace</code> in EiN&#39;s terminal says how
+many are left.</p>
 <p>A tape that some other program has already turned into an ordinary video file with the combs in the
 picture still shows them: the file does not say that they are there.
 <a href="viewer.html#restore-an-old-film-or-tape"><strong>Restore…</strong></a> makes a copy without them.</p>
 <h3 id="tapes-with-no-faces-found">Tapes with no faces found<a class="anchor" href="#tapes-with-no-faces-found" aria-label="Link to this section"></a></h3>
 <p>A media service older than version 0.6.12 may have seen only one picture, often a black one, of a tape or an
 interlaced camcorder recording. EiN then found nobody in it, or in a few cases faces that are not in it, and
-seldom tied its voices to a face. As an administrator, see how many videos it concerns, then have their
-faces looked for again:</p>
-<div class="code" data-lang="bash"><pre tabindex="0"><code>video-faces-repair
-video-faces-repair --apply</code></pre></div>
-<p>The first changes nothing. If it says that some videos are not yet read, run <code>renditions-deinterlace --apply</code>
-(<a href="#tapes-that-show-combs">Tapes that show combs</a>) before it. The faces are found in the background, after
-those of newly added videos, which can take hours for a shelf of tapes. Then EiN works out again who is seen speaking.
+seldom tied its voices to a face. Once the media service is new enough, EiN has their faces looked for again
+by itself <a href="../admin/updating.html#repairs-after-an-update">after the update</a>. They are found in the background, after
+those of newly added videos, which can take hours for a shelf of tapes, and new pictures and videos get their
+people first meanwhile. Then EiN works out again who is seen speaking. <code>video-faces-repair</code> in EiN&#39;s terminal says
+how many are left.
 A face somebody named keeps its name. New faces are recognised like any others, and those that match nobody become
 <a href="people.html">unidentified people</a>.</p>
 <h2 id="recordings">Recordings<a class="anchor" href="#recordings" aria-label="Link to this section"></a></h2>

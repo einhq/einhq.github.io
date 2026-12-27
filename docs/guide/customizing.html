@@ -235,8 +235,8 @@ someone writes it.</li>
 your administrator hid.</li>
 <li>The files in <code>/etc/ui/nav.d</code> are links to the modules&#39; own files, and an update replaces them.
 Leave them alone and put changes in <code>/etc/ui/nav.json</code> instead.</li>
-<li>EiN reads the navigation once, when a page loads. After you change a file, reload the page in
-your browser. Your terminal sessions come back after the reload.</li>
+<li>An open page follows the files: save one, and the sidebar and top bar change a moment later,
+without reloading.</li>
 </ul>
 <h2 id="see-what-you-have">See what you have<a class="anchor" href="#see-what-you-have" aria-label="Link to this section"></a></h2>
 <p>Run <code>ui-nav</code> in the terminal. It prints the sidebar and the top bar as they are for you, with every
@@ -334,7 +334,7 @@ edit ~/.ui/nav.json</code></pre></div>
 <li><p>Press <kbd>Ctrl</kbd>+<kbd>S</kbd> to save, then <kbd>Ctrl</kbd>+<kbd>Q</kbd> to quit. If the
 JSON has a mistake, saving first asks <code>Save with errors? (y/N)</code> and shows the problem.</p>
 </li>
-<li><p>Run <code>ui-nav</code> to check the result, then reload the page.</p>
+<li><p>The sidebar and top bar change as you save. Run <code>ui-nav</code> to see what it could not use.</p>
 </li>
 </ol>
 <p><a href="../shell/editor.html">The editor</a> lists all of the editor&#39;s keys. You can do the same over
@@ -354,7 +354,7 @@ button, <strong>Show names starting with a dot (Ctrl+H)</strong>.</li>
 is not saved, the editor shows <strong>unsaved</strong>, and <strong>Close</strong> asks <strong>Discard unsaved changes?</strong> with
 <strong>Keep editing</strong> and <strong>Discard</strong>.</li>
 </ol>
-<p>This editor does not check the JSON. Run <code>ui-nav</code> afterwards, or reload the page and look.</p>
+<p>This editor does not check the JSON. Run <code>ui-nav</code> afterwards, or look at the sidebar.</p>
 <h2 id="arrange-by-dragging">Arrange by dragging<a class="anchor" href="#arrange-by-dragging" aria-label="Link to this section"></a></h2>
 <ol>
 <li>Open the menu under your picture and choose <strong>Arrange navigation</strong>. The menu stays open, and
@@ -395,7 +395,7 @@ included, and for any address on your EiN.</p>
   <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;hide&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;archive.map&quot;</span><span class="hljs-punctuation">]</span>
 <span class="hljs-punctuation">}</span></code></pre></div>
-<p>Save, reload the page, and the first section reads <strong>Home</strong>, <strong>Photo albums</strong>, <strong>Chat</strong>, <strong>Media</strong>,
+<p>Save, and the first section reads <strong>Home</strong>, <strong>Photo albums</strong>, <strong>Chat</strong>, <strong>Media</strong>,
 <strong>Staging</strong>; <strong>Explore</strong> has no <strong>Map</strong>. <code>ui-nav</code> shows the same:</p>
 <div class="code"><pre tabindex="0"><code>(main)
   Home             /                ui.home
@@ -629,8 +629,8 @@ shipped entries already hold <kbd>Alt</kbd> with <kbd>H</kbd>, <kbd>S</kbd>, <kb
 <kbd>R</kbd>; <a href="../reference/shortcuts.html">Keyboard shortcuts</a> says which is whose.</li>
 <li>EiN keeps its own keys: <kbd>Ctrl</kbd>+<kbd>K</kbd> (<kbd>⌘</kbd>+<kbd>K</kbd>), <kbd>?</kbd>,
 and <kbd>Alt</kbd> with <kbd>T</kbd>, <kbd>N</kbd>, <kbd>M</kbd>, <kbd>W</kbd> or an arrow key,
-which the terminal uses. An entry that asks for one of these as EiN writes it (<code>mod+K</code>, <code>shift+?</code>,
-<code>alt+T</code> and so on) does not get it.</li>
+which the terminal uses. An entry that asks for one of these does not get it, however it is
+written: <code>ctrl+K</code> is <code>mod+K</code> too.</li>
 </ul>
 <p>Some pages have keys of their own while they are on screen, such as the photo viewer. Press
 <kbd>?</kbd> on a page to see which keys it uses before you pick one;
@@ -803,7 +803,7 @@ button that reruns failed work with
   <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;hide&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;archive.cameras&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;ui.devices&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;archive.create-camera&quot;</span><span class="hljs-punctuation">]</span>
 <span class="hljs-punctuation">}</span></code></pre></div>
-<p>Everyone gets the change the next time they load a page. People can still rename and move, in their
+<p>Everyone gets the change at once, in the pages they have open too. People can still rename and move, in their
 own files, what you changed, but they cannot bring back what you hid. To change the navigation for
 some accounts only, write a <a href="#change-the-navigation-for-a-group">group&#39;s file</a>.
 <a href="../admin/processing.html">Processing and pipelines</a> explains what <code>pipeline-heal</code> reruns.</p>
@@ -1348,6 +1348,11 @@ file still applies, except when the file is not valid JSON.</p>
 <td>Choose another key.</td>
 </tr>
 <tr>
+<td><code>me.year: color &quot;purple&quot; is none of blue, cyan, dark, …</code></td>
+<td>The <code>color</code> is not one EiN has. The entry is shown without it.</td>
+<td>Choose one of the colours the line lists.</td>
+</tr>
+<tr>
 <td><code>ui: archive.albums is already given by archive</code></td>
 <td>Two modules give the same id; the first by module name keeps it.</td>
 <td>Tell the authors of the module named first.</td>
@@ -1356,8 +1361,8 @@ file still applies, except when the file is not valid JSON.</p>
 </div>
 <p>Other things that can go differently:</p>
 <ul>
-<li><p><strong>Nothing changes.</strong> Reload the page; EiN reads the navigation only when a page loads. Then check
-that the file is where EiN looks, with <code>cat ~/.ui/nav.json</code>.</p>
+<li><p><strong>Nothing changes.</strong> Check that the file is where EiN looks, with <code>cat ~/.ui/nav.json</code>, and that
+<code>ui-nav</code> has nothing to say about it.</p>
 </li>
 <li><p><strong>A button you added is missing, and <code>ui-nav</code> says nothing.</strong> It has no <code>action</code> and no rows; or
 it is a dropdown whose rows are all hidden; or it has <code>&quot;phone&quot;: false</code> and you are on a phone; or

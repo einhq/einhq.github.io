@@ -77,6 +77,27 @@ A backup holds them without being asked, and `setup.sh` says so, when the EiN he
 
 The folder is readable by you alone, as `.env` is: it holds the passwords. A backup that went wrong or was cut short leaves `.<time>.partial`, which is no backup, and which the next one removes.
 
+### Back up the database alone
+
+When the database is on another disk than your originals (`--db-dir`), such as one SSD beside a mirror of two large disks, the two are not equally safe: one failed SSD takes every name, album, person and permission with it, while the originals live on. `--without-files` backs up what is on that disk, onto the originals' disk or any other:
+
+```bash
+# on the machine EiN runs on
+~/ein/setup.sh --backup /data/ein-backup --without-files --keep 14
+```
+
+It takes the database's dump, `.env`, `ems.keys` and the modules, and leaves out `files`, `old` and the renditions. EiN is not paused, and it takes as long as the dump does. When renditions are on another disk than the originals and some of them could not be made again, it warns and says why; [`tier-repair`](#copies-that-read-as-empty) puts copies among them with your originals. Each backup has a whole dump, so 14 of them take 14 times its size. Give them a folder of their own, outside the data folder: `setup.sh` refuses to put them among whole backups.
+
+| What happens                                                                     | Does it bring EiN back?                                                                                                               |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| The database's disk fails, or the database is damaged                            | Yes, as it was when the dump was made. The renditions are made again if they were on that disk too, but for those `setup.sh` warns of |
+| An album, a person or other work that is only in the database is lost by mistake | Yes, by going back to a dump from before it; everything done in EiN since is lost                                                     |
+| A picture or another file is deleted for good                                    | No: the backup knows its name, and its content is gone                                                                                |
+| The originals' disk fails, or both disks of the mirror                           | No, and a backup kept on that disk is lost with it                                                                                    |
+| Fire, theft, or anything else that takes the machine                             | No                                                                                                                                    |
+
+So it is an addition to a [whole backup](#back-up-ein) on another disk and a [copy off the machine](#copy-the-backups-off-the-machine), not a replacement for them.
+
 ### Back up on a timer
 
 A systemd timer runs the backup each night. Make these two files, with the path of your backup disk:
@@ -163,11 +184,37 @@ The accounts and their passwords are the backup's. The database runs the release
 
 Then sign in with an account from your backup, and choose **Status** under **System** in the sidebar: the **Storage** card shows the data folder and the database's size, and the badge above the title turns to **Healthy** once the work after the start is done. [Health and status](monitoring.md) explains what you see.
 
+### Restore the database alone
+
+A backup made [`--without-files`](#back-up-the-database-alone) is restored the same way. `setup.sh` puts the database, `.env` and the modules back, and leaves the files in the data folder as they are. Where the data folder has no files, it refuses: check that the originals' disk is mounted. On a new system disk, name the folder that holds them:
+
+```bash
+# on the machine, reinstalled, with the originals' disk mounted on /data
+curl -fsSL https://einhq.eu/install.sh | bash -s -- --restore /data/ein-backup --data /data/ein --db-dir /srv/ein/db
+```
+
+The files are then of a later moment than the database, by up to a day with a nightly backup. [`restore-check`](../reference/commands-core.md#restore-check) compares the two. Run it in EiN's terminal as an administrator, first without `--apply` to see what it finds:
+
+```bash
+# in EiN's terminal, as the administrator
+restore-check
+restore-check --apply --to /home/helen/staging/files/inbox/restored
+```
+
+- **Stored files without a node** came after the dump, or were left behind by a fault before it. With `--apply` they are put in the folder of `--to`, which is made for the owner of the folder it is in. EiN no longer knows what they were called or where they were, so each is named by the day it came and its id. In the example they come to Helen's [staging](../archive/importing.md), to be sorted again. A camera's RAW file may get the name of a TIFF: give it its own ending, such as `.CR2`, and run [`file-sync`](../reference/commands-core.md#file-sync) on it. The pieces of an upload that was cut short come too, as files that do not open or stop early.
+- **Files without their bytes** were deleted after the dump, and the older database still lists them. They are named, and nothing is done to them: delete them again, or bring the files back from another backup.
+- **Files with other bytes than recorded** were written after the dump, or are recorded as empty while their content is there. With `--apply`, EiN records what they hold now.
+- **Damaged files** have another length than recorded and are no newer than their record. They are named and left as they are, and so is the record, which tells a good copy from a bad one.
+
+Files written in the last ten minutes are left for the next run. It can be stopped and run again. Paths under `/var/spool/uploads` are pieces of uploads that have ended since, and nothing to mind.
+
+Files in a trash are not looked at. What was in the trash at the time of the dump is there again, also what someone took out of it since, so look through your [trash](../guide/profile.md) before you empty it. EiN empties it by itself only after the usual 30 days, counted from the restore.
+
 ### Renditions that are gone
 
 EiN looks for renditions that are gone from the renditions' folder, or are shorter or longer than it recorded, a minute after it starts and then once a week. After a restore without them, or when the folder was emptied, it looks at the next start. It marks the ones it finds, and within the hour the [Media](../media/index.md) module, the Archive and Documents begin to make them again, behind the work people are waiting for. **Status** under **System** shows the work that waits. It needs the media service, and over a large archive it takes as long as the first processing did.
 
-Photos and albums can be copied in the meantime. A rendition that is gone is left empty in the copy too, and is made again there.
+Photos and albums can be copied in the meantime. A rendition that is gone, or is shorter or longer than EiN recorded, is marked in the copy too, and is made again there.
 
 To look now, run [`volatile-check`](../reference/commands-core.md#volatile-check) in EiN's terminal as an administrator, with `-n` first to count them without marking any:
 
@@ -181,7 +228,9 @@ Your originals are never marked: an original that is gone can only come back fro
 
 ### Copies that read as empty
 
-A picture or an album copied in EiN 0.3.14 or earlier has copies of its versions, such as a RAW file, that open as empty files. Their content is not lost: it was put among the renditions instead of with your originals. [`tier-repair`](../reference/commands-core.md#tier-repair) puts it where it belongs. It does the same for a rendition you copied or moved away from its file, which nothing makes again, and for a version whose [`frozen` mark](../concepts/files.md#frozen-files) was lifted in one of those releases. After that, a backup can leave the renditions out. Run it in EiN's terminal as an administrator, without `--apply` first to see what it would do:
+A picture or an album copied in EiN 0.3.14 or earlier has copies of its versions, such as a RAW file, that open as empty files. Their content is not lost: it was put among the renditions instead of with your originals. EiN puts it where it belongs by itself [after the update](updating.md#repairs-after-an-update), with [`tier-repair`](../reference/commands-core.md#tier-repair). It does the same for a rendition you copied or moved away from its file, which nothing makes again, and for a version whose [`frozen` mark](../concepts/files.md#frozen-files) was lifted in one of those releases. After that, a backup can leave the renditions out.
+
+It looks again every week, for what you have moved, or restored from a trash, since. To have it look at once, run it in EiN's terminal as an administrator; without `--apply` it says what it would do:
 
 ```bash
 # in EiN's terminal, as the administrator
@@ -189,7 +238,7 @@ tier-repair -v
 tier-repair --apply
 ```
 
-It can be stopped and run again. A file whose content is in neither place, or is not what EiN recorded, is named and left as it is. Files in a trash are left out: run it again after you restore one.
+A file whose content is in neither place, or is not what EiN recorded, is named and left as it is.
 
 ## Move EiN to another machine
 
@@ -399,8 +448,10 @@ There is no uninstall script. Removing EiN and everything in it takes these step
 | `setup.sh: the backup's database is of TimescaleDB …, which this database image does not have` | The restore runs another release of the database than the one the backup was made with, as when it was built from your own source. Install the database's release that `EIN_DB_VERSION` in the backup's `env` names, or make the backup again on an EiN with the same database. |
 | `setup.sh: the backup's database did not load`                                                 | `pg_restore`'s output above it says why. Run `~/ein/setup.sh` again once it is fixed: it loads the dump again from the start.                                                                                                                                                   |
 | `setup.sh: the database of an earlier install is here` at a restore on a new machine           | A database is in the data folder or the volume `ein_db` already, without its `.env`. Remove it as the message says, or restore into another data folder with `--data`.                                                                                                          |
+| `setup.sh: this backup is without the files, and goes onto a data folder that still has them`  | The data folder has no originals. Mount their disk, or name the folder with `--data` on a new machine ([Restore the database alone](#restore-the-database-alone)).                                                                                                              |
+| `setup.sh: the backups in … have the files`, or `are without the files`                        | Whole backups and those `--without-files` each need a folder of their own: name another one.                                                                                                                                                                                    |
 | With the Archive, after a restore, pictures show without thumbnails                            | The backup holds no renditions, and EiN is [making them again](#renditions-that-are-gone).                                                                                                                                                                                      |
-| After a restore, some pictures open as a broken image                                          | Their files are missing from the data folder: the files and the database came from different moments. Restore both from the same backup.                                                                                                                                        |
+| After a restore, some pictures open as a broken image                                          | Their files are missing from the data folder: the files and the database came from different moments. Restore both from the same backup, or, when the backup is without the files, see [Restore the database alone](#restore-the-database-alone).                               |
 
 [Troubleshooting](troubleshooting.md) covers problems that are not about the data.
 

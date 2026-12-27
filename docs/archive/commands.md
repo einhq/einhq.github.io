@@ -2,9 +2,9 @@
 
 # Archive commands
 
-The commands the archive module adds. They are there once the module is installed. 160 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
+The commands the archive module adds. They are there once the module is installed. 162 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
 
-[album](#album) · [album-cover](#album-cover) · [album-device-add](#album-device-add) · [album-device-list](#album-device-list) · [album-device-rm](#album-device-rm) · [album-profile](#album-profile) · [album-random](#album-random) · [album-rename](#album-rename) · [album-span](#album-span) · [album-stack](#album-stack) · [anniversaries](#anniversaries) · [archive-bridge](#archive-bridge) · [archive-parse](#archive-parse) · [assign-faces](#assign-faces) · [assign-speakers](#assign-speakers) · [auto-album-assign](#auto-album-assign) · [auto-album-cluster](#auto-album-cluster) · [camera](#camera) · [camera-clip](#camera-clip) · [camera-cover](#camera-cover) · [camera-create](#camera-create) · [camera-device](#camera-device) · [camera-faces](#camera-faces) · [camera-info](#camera-info) · [camera-link](#camera-link) · [camera-list](#camera-list) · [camera-match](#camera-match) · [camera-relink](#camera-relink) · [camera-remove-owner](#camera-remove-owner) · [camera-rename](#camera-rename) · [camera-scan](#camera-scan) · [camera-set-owner](#camera-set-owner) · [camera-timeline](#camera-timeline) · [camera-update](#camera-update) · [camera-usage](#camera-usage) · [cluster-faces](#cluster-faces) · [cluster-voices](#cluster-voices) · [dayinhistory](#dayinhistory) · [detect-faces](#detect-faces) · [duplicates](#duplicates) · [events-anniversaries](#events-anniversaries) · [exif-interpret](#exif-interpret) · [face-add](#face-add) · [face-confirm](#face-confirm) · [face-crops-scan](#face-crops-scan) · [face-doubt](#face-doubt) · [face-merge](#face-merge) · [face-rematch](#face-rematch) · [face-remove](#face-remove) · [face-reset](#face-reset) · [face-set-box](#face-set-box) · [file-set-description](#file-set-description) · [file-set-orientation](#file-set-orientation) · [file-set-photographer](#file-set-photographer) · [file-set-position](#file-set-position) · [file-set-speaker](#file-set-speaker) · [file-set-time](#file-set-time) · [find-within](#find-within) · [gedcom-import](#gedcom-import) · [gedcom-read](#gedcom-read) · [gedcom-stage](#gedcom-stage) · [geocode-files](#geocode-files) · [geocode-location](#geocode-location) · [geocode-position](#geocode-position) · [geocode-status](#geocode-status) · [gpx-info](#gpx-info) · [hello](#hello) · [label-model](#label-model) · [latest](#latest) · [location-link-media](#location-link-media) · [location-list](#location-list) · [location-locate](#location-locate) · [location-region](#location-region) · [location-rename](#location-rename) · [location-timeline](#location-timeline) · [location-update](#location-update) · [media-details](#media-details) · [media-heal](#media-heal) · [media-resolve-time](#media-resolve-time) · [media-scan](#media-scan) · [media-sidecars](#media-sidecars) · [members-album](#members-album) · [merge-duplicates](#merge-duplicates) · [news-albums](#news-albums) · [onthisday-media](#onthisday-media) · [parse-eval](#parse-eval) · [person](#person) · [person-add-event](#person-add-event) · [person-check](#person-check) · [person-children](#person-children) · [person-cover](#person-cover) · [person-create](#person-create) · [person-detach](#person-detach) · [person-discard](#person-discard) · [person-faces](#person-faces) · [person-family-tree](#person-family-tree) · [person-fixup](#person-fixup) · [person-graph](#person-graph) · [person-how-related](#person-how-related) · [person-info](#person-info) · [person-list](#person-list) · [person-merge](#person-merge) · [person-name](#person-name) · [person-relatives](#person-relatives) · [person-remove](#person-remove) · [person-remove-home](#person-remove-home) · [person-rename](#person-rename) · [person-set-home](#person-set-home) · [person-set-parent](#person-set-parent) · [person-set-partner](#person-set-partner) · [person-stats](#person-stats) · [person-timeline](#person-timeline) · [person-unknown](#person-unknown) · [person-update](#person-update) · [person-voices](#person-voices) · [phone-uploads](#phone-uploads) · [raw](#raw) · [regenerate-face-crops](#regenerate-face-crops) · [search-album](#search-album) · [search-camera](#search-camera) · [search-document](#search-document) · [search-location](#search-location) · [search-media](#search-media) · [search-people](#search-people) · [search-track](#search-track) · [see-speakers](#see-speakers) · [source-add](#source-add) · [source-list](#source-list) · [source-rm](#source-rm) · [staging](#staging) · [staging-hold](#staging-hold) · [subcluster-faces](#subcluster-faces) · [subcluster-voices](#subcluster-voices) · [subject-camera](#subject-camera) · [subject-location](#subject-location) · [subject-person](#subject-person) · [subjects-in](#subjects-in) · [timeline](#timeline) · [timeline-facets](#timeline-facets) · [track-append](#track-append) · [track-home](#track-home) · [track-import](#track-import) · [track-list](#track-list) · [track-mark](#track-mark) · [track-move](#track-move) · [track-places](#track-places) · [track-read](#track-read) · [track-stage](#track-stage) · [track-trips](#track-trips) · [track-update](#track-update) · [track-weather](#track-weather) · [trip-album](#trip-album) · [trip-edit](#trip-edit) · [trip-list](#trip-list) · [user-set-person](#user-set-person) · [video-faces-repair](#video-faces-repair) · [voiceprint-file](#voiceprint-file) · [weather](#weather) · [weather-forecast](#weather-forecast) · [weather-photo](#weather-photo)
+[album](#album) · [album-cover](#album-cover) · [album-device-add](#album-device-add) · [album-device-list](#album-device-list) · [album-device-rm](#album-device-rm) · [album-profile](#album-profile) · [album-random](#album-random) · [album-rename](#album-rename) · [album-span](#album-span) · [album-stack](#album-stack) · [album-stack-repair](#album-stack-repair) · [anniversaries](#anniversaries) · [archive-bridge](#archive-bridge) · [archive-parse](#archive-parse) · [assign-faces](#assign-faces) · [assign-speakers](#assign-speakers) · [auto-album-assign](#auto-album-assign) · [auto-album-cluster](#auto-album-cluster) · [camera](#camera) · [camera-clip](#camera-clip) · [camera-cover](#camera-cover) · [camera-create](#camera-create) · [camera-device](#camera-device) · [camera-faces](#camera-faces) · [camera-info](#camera-info) · [camera-link](#camera-link) · [camera-list](#camera-list) · [camera-match](#camera-match) · [camera-relink](#camera-relink) · [camera-remove-owner](#camera-remove-owner) · [camera-rename](#camera-rename) · [camera-scan](#camera-scan) · [camera-set-owner](#camera-set-owner) · [camera-timeline](#camera-timeline) · [camera-update](#camera-update) · [camera-usage](#camera-usage) · [cluster-faces](#cluster-faces) · [cluster-voices](#cluster-voices) · [dayinhistory](#dayinhistory) · [detect-faces](#detect-faces) · [duplicates](#duplicates) · [events-anniversaries](#events-anniversaries) · [exif-interpret](#exif-interpret) · [face-add](#face-add) · [face-confirm](#face-confirm) · [face-crops-scan](#face-crops-scan) · [face-doubt](#face-doubt) · [face-merge](#face-merge) · [face-rematch](#face-rematch) · [face-remove](#face-remove) · [face-reset](#face-reset) · [face-set-box](#face-set-box) · [file-set-description](#file-set-description) · [file-set-orientation](#file-set-orientation) · [file-set-photographer](#file-set-photographer) · [file-set-position](#file-set-position) · [file-set-speaker](#file-set-speaker) · [file-set-time](#file-set-time) · [find-within](#find-within) · [gedcom-import](#gedcom-import) · [gedcom-read](#gedcom-read) · [gedcom-stage](#gedcom-stage) · [geocode-files](#geocode-files) · [geocode-location](#geocode-location) · [geocode-position](#geocode-position) · [geocode-status](#geocode-status) · [gpx-info](#gpx-info) · [hello](#hello) · [label-model](#label-model) · [latest](#latest) · [location-link-media](#location-link-media) · [location-list](#location-list) · [location-locate](#location-locate) · [location-region](#location-region) · [location-rename](#location-rename) · [location-timeline](#location-timeline) · [location-update](#location-update) · [media-details](#media-details) · [media-heal](#media-heal) · [media-resolve-time](#media-resolve-time) · [media-scan](#media-scan) · [media-sidecars](#media-sidecars) · [members-album](#members-album) · [merge-duplicates](#merge-duplicates) · [news-albums](#news-albums) · [onthisday-media](#onthisday-media) · [parse-eval](#parse-eval) · [person](#person) · [person-add-event](#person-add-event) · [person-check](#person-check) · [person-children](#person-children) · [person-cover](#person-cover) · [person-create](#person-create) · [person-detach](#person-detach) · [person-discard](#person-discard) · [person-faces](#person-faces) · [person-family-tree](#person-family-tree) · [person-fixup](#person-fixup) · [person-graph](#person-graph) · [person-how-related](#person-how-related) · [person-info](#person-info) · [person-list](#person-list) · [person-merge](#person-merge) · [person-name](#person-name) · [person-prune](#person-prune) · [person-relatives](#person-relatives) · [person-remove](#person-remove) · [person-remove-home](#person-remove-home) · [person-rename](#person-rename) · [person-set-home](#person-set-home) · [person-set-parent](#person-set-parent) · [person-set-partner](#person-set-partner) · [person-stats](#person-stats) · [person-timeline](#person-timeline) · [person-unknown](#person-unknown) · [person-update](#person-update) · [person-voices](#person-voices) · [phone-uploads](#phone-uploads) · [raw](#raw) · [regenerate-face-crops](#regenerate-face-crops) · [search-album](#search-album) · [search-camera](#search-camera) · [search-document](#search-document) · [search-location](#search-location) · [search-media](#search-media) · [search-people](#search-people) · [search-track](#search-track) · [see-speakers](#see-speakers) · [source-add](#source-add) · [source-list](#source-list) · [source-rm](#source-rm) · [staging](#staging) · [staging-hold](#staging-hold) · [subcluster-faces](#subcluster-faces) · [subcluster-voices](#subcluster-voices) · [subject-camera](#subject-camera) · [subject-location](#subject-location) · [subject-person](#subject-person) · [subjects-in](#subjects-in) · [timeline](#timeline) · [timeline-facets](#timeline-facets) · [track-append](#track-append) · [track-home](#track-home) · [track-import](#track-import) · [track-list](#track-list) · [track-mark](#track-mark) · [track-move](#track-move) · [track-places](#track-places) · [track-read](#track-read) · [track-stage](#track-stage) · [track-trips](#track-trips) · [track-update](#track-update) · [track-weather](#track-weather) · [trip-album](#trip-album) · [trip-edit](#trip-edit) · [trip-list](#trip-list) · [user-set-person](#user-set-person) · [video-faces-repair](#video-faces-repair) · [voiceprint-file](#voiceprint-file) · [weather](#weather) · [weather-forecast](#weather-forecast) · [weather-photo](#weather-photo)
 
 ## A
 
@@ -264,6 +264,28 @@ album-stack front /archive/albums/Exempelalbum_2019 /archive/albums/Exempelalbum
 
 With `JSON_OUTPUT=1`: refresh: how many albums were scanned and changed, stacks and stacked photos, the albums that failed, and per album its manifest; the others: the album and member acted on.
 
+### `album-stack-repair`
+
+Give the stack folders in photos that an earlier version made as the administrator's the owner and access of their photo.
+
+<small>administrators only · reads only</small>
+
+```text
+album-stack-repair [--apply] [--verbose]
+```
+
+| Option      | What it does                       |
+| ----------- | ---------------------------------- |
+| `--apply`   | change them (default is a dry run) |
+| `--verbose` | name each folder.                  |
+
+```bash
+album-stack-repair
+album-stack-repair --apply
+```
+
+With `JSON_OUTPUT=1`: how many stack folders in photos it looked at, how many folders it gave, or would give, the access of their photo, how many it left as they hold something album-stack did not make, and how many failed. The links in the folders stay the administrator's, but for those to hidden media, which take its access.
+
 ### `anniversaries`
 
 Birthdays, memorials and wedding anniversaries around a day, nearest first, with the age or years married.
@@ -354,7 +376,7 @@ assign-faces [--vote-threshold=<string>] [--attach-threshold=<string>] [--margin
 | `--auto-vote-weight=<string>`      | what a face recognition tagged itself counts for in the vote, against 1 for a person's (default 0.25)                                    |
 | `--min-attach-size=<string>`       | min face box side in px to join anyone (default 40)                                                                                      |
 | `-k <string>`                      | how many of the nearest faces that belong to someone vote (default 24)                                                                   |
-| `--min-create-confidence=<string>` | min detection confidence to seed a new person (default 0.7)                                                                              |
+| `--min-create-confidence=<string>` | min detection confidence to seed a new person (default 0.95)                                                                             |
 | `--min-create-size=<string>`       | min face box side in px to seed a new person (default 48)                                                                                |
 | `--no-create`                      | attach only; never create an unnamed person.                                                                                             |
 | `--reassign`                       | also re-decide faces a previous automatic run assigned; one that no longer wins anybody is left unidentified, and nobody new is started. |
@@ -854,7 +876,7 @@ cluster-faces [--threshold=<string>] [--margin=<string>] [--min-votes=<string>] 
 | `--cluster-threshold=<string>` | stricter min similarity to group two untagged faces (default 0.61)                                    |
 | `--max-cluster=<string>`       | skip clusters larger than this as likely chained (default 60)                                         |
 | `--max-people=<string>`        | max unnamed people to create per run (default 500)                                                    |
-| `--create-people`              | create an unnamed person per leftover cluster (off by default)                                        |
+| `--create-people`              | create an unnamed person per leftover cluster with a face sure enough to start one (off by default)   |
 | `--mutual`                     | keep only mutual nearest-neighbour edges (on with --create-people)                                    |
 | `--no-mutual`                  | disable the mutual-neighbour filter.                                                                  |
 | `--dry-run`                    | report recognitions without writing personId.                                                         |
@@ -1193,23 +1215,23 @@ With `JSON_OUTPUT=1`: how many faces joined, or would join, somebody with a name
 
 ### `face-remove`
 
-Remove a face and its person when it was the person's only unidentified face.
+Remove faces, and the unidentified people left with none.
 
 <small>changes things</small>
 
 ```text
-face-remove <face>
+face-remove <face...>
 ```
 
-| Argument | What it is            |
-| -------- | --------------------- |
-| `<face>` | VFS path to a region. |
+| Argument    | What it is                                  |
+| ----------- | ------------------------------------------- |
+| `<face...>` | regions, e.g. /albums/x.jpg/regions/face-0. |
 
 ```bash
 face-remove /archive/albums/Exempelalbum_2019/files/IMG_0007.jpg/regions/face-1
 ```
 
-With `JSON_OUTPUT=1`: nothing; the face is removed.
+With `JSON_OUTPUT=1`: which faces were removed, the unidentified people removed with them, and the faces refused.
 
 ### `face-reset`
 
@@ -2594,6 +2616,28 @@ person-name --name 'Anna Exempel' --born 1970-01-01 /archive/people/unnamed-1
 ```
 
 With `JSON_OUTPUT=1`: the named person and their new path under /archive/people.
+
+### `person-prune`
+
+Take away the unidentified people whose every face the detector was too unsure of to start a person, and leave those faces without a person.
+
+<small>administrators only · reads only</small>
+
+```text
+person-prune [--apply] [--verbose]
+```
+
+| Option      | What it does                                                   |
+| ----------- | -------------------------------------------------------------- |
+| `--apply`   | take them away; without it the command only says who would go. |
+| `--verbose` | print each person who goes, or would go, and each one kept.    |
+
+```bash
+person-prune
+person-prune --apply
+```
+
+With `JSON_OUTPUT=1`: how many unidentified people went, or would go, and how many faces that leaves without a person, and how many with only such faces were kept: for a face somebody placed, a voice, something written on or linked to them, or a face out of reach (in a trash, say), or for having changed meanwhile; exits 1 when one could not be removed.
 
 ### `person-relatives`
 

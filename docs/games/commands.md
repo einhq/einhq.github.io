@@ -2,9 +2,9 @@
 
 # Games commands
 
-The commands the games module adds. They are there once the module is installed. 13 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
+The commands the games module adds. They are there once the module is installed. 14 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
 
-[games-added](#games-added) · [games-adopt](#games-adopt) · [games-describe](#games-describe) · [games-fetch](#games-fetch) · [games-host](#games-host) · [games-join](#games-join) · [games-list](#games-list) · [games-new](#games-new) · [games-of](#games-of) · [games-relay](#games-relay) · [games-servers](#games-servers) · [games-stop](#games-stop) · [search-game](#search-game)
+[games-added](#games-added) · [games-adopt](#games-adopt) · [games-describe](#games-describe) · [games-fetch](#games-fetch) · [games-host](#games-host) · [games-join](#games-join) · [games-list](#games-list) · [games-new](#games-new) · [games-of](#games-of) · [games-relay](#games-relay) · [games-repair](#games-repair) · [games-servers](#games-servers) · [games-stop](#games-stop) · [search-game](#search-game)
 
 ## G
 
@@ -227,6 +227,27 @@ games-relay
 ```bash
 service restart games-relay
 ```
+
+### `games-repair`
+
+Find the games, and the files and folders in them, that someone who is not signed in could read, by way of any share link, and close them; everyone with an account reads them as before, and so does whoever has a link to the game.
+
+<small>administrators only · reads only</small>
+
+```text
+games-repair [--apply]
+```
+
+| Option    | What it does                                      |
+| --------- | ------------------------------------------------- |
+| `--apply` | Close them (default is to say how many there are) |
+
+```bash
+games-repair
+games-repair --apply
+```
+
+With `JSON_OUTPUT=1`: open: how many games, files and folders were open to everyone, and applied: whether they are closed now.
 
 ### `games-servers`
 

@@ -493,7 +493,7 @@ Every setting of an EiN with all its modules: 130 of them, in the groups the Set
 | | |
 | --- | --- |
 | Who it is for | Everyone (an administrator sets it) |
-| Default | `0.7` |
+| Default | `0.95` |
 | Kind | number |
 | From the module | Archive |
 

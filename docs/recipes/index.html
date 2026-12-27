@@ -108,8 +108,9 @@ menu. It brings the <a href="../media/index.html">Media</a> module, which reads 
 their thumbnails through the <a href="../ems/index.html">media service</a>; the Archive is not needed.
 <a href="../admin/modules.html">Modules</a> covers installing and removing modules.</p>
 <h2 id="where-recipes-are">Where recipes are<a class="anchor" href="#where-recipes-are" aria-label="Link to this section"></a></h2>
-<p>Every recipe is in <code>/archive/recipes</code>, one node of type <code>recipe</code> each. Everyone signed in can read
-the recipes, and everyone with an account can add and change them.</p>
+<p>Every recipe is in <code>/archive/recipes</code>, one node of type <code>recipe</code> each. Everyone with an account can
+read the recipes, add to them and change them. Someone who is not signed in sees a recipe only when it
+is <a href="../guide/access.html">shared with them</a>, by a link say, and then that one alone.</p>
 <p>A recipe&#39;s address is made from its title: the words with a capital each and <code>_</code> between them,
 accented letters written without the accent, and signs left out. Wrenfield apple cake is
 <code>/archive/recipes/Wrenfield_Apple_Cake</code>. A second recipe with that title gets a number after it,
@@ -129,6 +130,22 @@ page, the map, On this day, search&#39;s pictures) leave them out, and it
 <a href="../concepts/pipelines.html#which-processing-a-folder-wants">wants only renditions</a>, so the pictures
 get their thumbnails and nothing else, also when the Archive is installed: no dates, faces, text or
 picture search. The recipes themselves are found by search, by their title and description.</p>
+<h3 id="recipes-from-an-earlier-version">Recipes from an earlier version<a class="anchor" href="#recipes-from-an-earlier-version" aria-label="Link to this section"></a></h3>
+<p>Up to version 0.7.2 of the module, the recipes could also be read by someone who had opened any share
+link, an album&#39;s say, and knew EiN&#39;s commands. The update closes the recipes to them by itself, once, within minutes of the
+start; with thousands of them it takes some minutes more. Everyone with an account reads what they read
+before, and a link to a recipe still opens it. In EiN&#39;s terminal, as the administrator, <code>recipes-repair</code>
+says how many recipes, files and folders are still open that way, and <code>recipes-repair --apply</code> closes
+them. Run it after restoring a backup or a recipe from the trash from before the update, or after
+moving in files from elsewhere that anyone may read. A recipe you had shared with <strong>Visitors who are
+not signed in</strong> is closed to them too: share it again in its <strong>Access</strong> tab. So are the recipes on a
+screen that shows things as a group other than <strong>Users</strong>, until they are shared with that group.</p>
+<p>What is <a href="../concepts/files.html#mounts-parts-of-the-tree-kept-elsewhere">mounted</a> in the recipes folder is closed too, except where EiN cannot do it:
+a mount that is read-only, or a host folder or an SFTP server, which keeps no access lists, so that closing
+it would close it to everyone with an account too. The rest is closed all the same, and <code>recipes-repair --apply</code>
+says how much is left and the first of it, and after four tries the
+<a href="../admin/monitoring.html"><strong>Status</strong> page</a> says so too. Change the permissions where
+the files are, or leave it be with <code>repairs skip recipes/others</code>.</p>
 <h2 id="write-a-recipe">Write a recipe<a class="anchor" href="#write-a-recipe" aria-label="Link to this section"></a></h2>
 <p>Choose <strong>Create → Recipe</strong> in the top bar, or <strong>New recipe</strong> on the Recipes page. Only <strong>Title</strong> is
 needed; fill in what you know:</p>
@@ -183,7 +200,7 @@ recipe-show Wrenfield_Apple_Cake</code></pre></div>
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/recipes/index.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#install-it">Install it</a></li><li><a href="#where-recipes-are">Where recipes are</a></li><li><a href="#write-a-recipe">Write a recipe</a></li><li><a href="#cook-from-a-recipe">Cook from a recipe</a></li><li><a href="#from-the-terminal">From the terminal</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#install-it">Install it</a></li><li><a href="#where-recipes-are">Where recipes are</a></li><li class="nested"><a href="#recipes-from-an-earlier-version">Recipes from an earlier version</a></li><li><a href="#write-a-recipe">Write a recipe</a></li><li><a href="#cook-from-a-recipe">Cook from a recipe</a></li><li><a href="#from-the-terminal">From the terminal</a></li></ul></aside>
     </div>
   </body>
 </html>

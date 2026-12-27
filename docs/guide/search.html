@@ -110,8 +110,8 @@ choosing a row empties the box.</p>
 open the finder as a dialog of its own, with the prompt <strong>Search, or go to a page…</strong>. <kbd>Esc</kbd>, or <kbd>Ctrl</kbd>+<kbd>K</kbd> again, closes it.</p>
 <p>On a phone the box reads <strong>Search</strong>, the list takes the width of the screen, and the keyboard&#39;s
 search key does what <kbd>Enter</kbd> does. <a href="phone.html">EiN on a phone</a> covers the rest.</p>
-<p>With no module installed, the finder finds the pages in your sidebar, the actions in the top bar
-and EiN&#39;s commands. Each module adds its pages and actions, and the Archive adds its albums,
+<p>With no module installed, the finder finds the pages in your sidebar, the actions in the top bar,
+your <a href="devices.html">devices</a> by name and EiN&#39;s commands. Each module adds its pages and actions, and the Archive adds its albums,
 people, locations and cameras by name.</p>
 <h3 id="go-somewhere-with-nothing-typed">Go somewhere with nothing typed<a class="anchor" href="#go-somewhere-with-nothing-typed" aria-label="Link to this section"></a></h3>
 <p>With the box empty, the list shows two groups:</p>
@@ -145,7 +145,7 @@ typed, <kbd>Enter</kbd> does nothing until an arrow key has lit a row.</p>
 </tr>
 <tr>
 <td>The kinds the Search page finds</td>
-<td>Their things whose names match, with the kind of each beside it. With the Archive installed the group is <strong>Albums, people, locations, cameras</strong></td>
+<td>Their things whose names match, with the kind of each beside it. With the Archive installed the group is <strong>Albums, people, locations, cameras, devices</strong></td>
 <td>Its page</td>
 </tr>
 </tbody></table>
@@ -181,10 +181,10 @@ yours. Without them, and while the media service is not answering, it matches yo
 the commands&#39; names and descriptions. The <a href="../reference/commands.html">command reference</a> lists every
 command.</p>
 <h2 id="the-search-page">The Search page<a class="anchor" href="#the-search-page" aria-label="Link to this section"></a></h2>
-<p><strong>Search</strong>, under Explore in the sidebar, searches the kinds of things the installed modules make
-searchable. With no module installed it has nothing to search: before you type it says <strong>Search
-for anything</strong>, and a search answers <strong>No results found</strong>. With the Archive installed it finds
-albums, people, locations and cameras; see
+<p><strong>Search</strong>, under Explore in the sidebar, finds your <a href="devices.html">devices</a>, and the kinds of things
+the installed modules make searchable. A device is found by its label, its name, its make and model
+or its serial number. With the Archive installed the page also finds albums, people, locations and
+cameras; see
 <a href="../archive/search.html#find-albums-people-locations-and-cameras">Find albums, people, locations and cameras</a>.</p>
 <ol>
 <li>Open <strong>Search</strong> in the sidebar, or choose <strong>Search for &quot;…&quot;</strong> in the finder. The header reads
@@ -192,14 +192,15 @@ albums, people, locations and cameras; see
 <li>Type in the box, <strong>Search, or type @ to pick something by name</strong>, and press <kbd>Enter</kbd>.</li>
 <li>The results appear as cards, 60 at a time, with more as you scroll. A card shows the name, a
 cover picture and the kind. Click a card to open its page.</li>
-<li>When the modules make more than one kind searchable, narrow the results with <strong>Show</strong>: <strong>All</strong>,
+<li>When a module adds kinds to the devices, narrow the results with <strong>Show</strong>: <strong>All</strong>,
 or one of the kinds.</li>
 <li>Order them with <strong>Sort</strong>: <strong>Relevance</strong> (the default), <strong>Name (A-Z)</strong>, <strong>Newest first</strong> or
 <strong>Oldest first</strong>.</li>
 </ol>
 <p>When nothing is found, the page says <strong>No results found</strong>.</p>
-<p>The box takes <code>@</code> to pick something exactly, turns what it understood into chips you can remove
-one by one, and offers the <strong>Interpreted filter</strong> to show what it searched for. Which words it
+<p>The box takes <code>@</code> to pick something exactly: <code>@hall</code> offers the device Hall plug, and picking a
+device opens its page, as there is nothing to narrow by one. The box turns what it understood into
+chips you can remove one by one, and offers the <strong>Interpreted filter</strong> to show what it searched for. Which words it
 reads as people, places, years and kinds comes from a module: the Archive reads them, and
 <a href="../archive/search.html#write-what-you-are-looking-for">Searching your pictures</a> explains how.
 Without it, the box searches your words as they are. <code>@hidden</code> keeps only what is
@@ -264,7 +265,7 @@ by the names of its commands and by its manifest:</p>
 </tr>
 </tbody></table>
 </div>
-<p>With no module, <code>search</code> has no provider to ask and the Search page no kind to find. The Archive
+<p>EiN itself brings one provider, <code>search-device</code>, and one kind, <strong>Devices</strong>. The Archive
 brings the providers for albums, people, locations, cameras, tracks, media and documents, and the
 reader for the box; the assistant brings the command finder. <a href="../develop/modules.html#plug-into-search-the-home-page-and-other-places">Writing a module</a>
 shows how a module plugs in, and the settings are in the

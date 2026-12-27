@@ -2,9 +2,9 @@
 
 # Documents commands
 
-The commands the documents module adds. They are there once the module is installed. 19 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
+The commands the documents module adds. They are there once the module is installed. 21 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
 
-[correspondents](#correspondents) · [document-field](#document-field) · [document-fields](#document-fields) · [document-file](#document-file) · [document-merge](#document-merge) · [document-pages](#document-pages) · [document-scan](#document-scan) · [document-searchable](#document-searchable) · [document-set](#document-set) · [document-show](#document-show) · [document-split](#document-split) · [document-suggest](#document-suggest) · [document-tags](#document-tags) · [document-text](#document-text) · [document-types](#document-types) · [document-view](#document-view) · [document-views](#document-views) · [documents](#documents) · [search-paperwork](#search-paperwork)
+[correspondents](#correspondents) · [document-field](#document-field) · [document-fields](#document-fields) · [document-file](#document-file) · [document-merge](#document-merge) · [document-pages](#document-pages) · [document-scan](#document-scan) · [document-searchable](#document-searchable) · [document-set](#document-set) · [document-show](#document-show) · [document-split](#document-split) · [document-suggest](#document-suggest) · [document-tags](#document-tags) · [document-text](#document-text) · [document-types](#document-types) · [document-view](#document-view) · [document-views](#document-views) · [documents](#documents) · [documents-repair](#documents-repair) · [events-documents](#events-documents) · [search-paperwork](#search-paperwork)
 
 ## C
 
@@ -91,7 +91,7 @@ document-file /archive/documents/inbox/scan.pdf
 cd /archive/documents/inbox && document-file *.pdf
 ```
 
-With `JSON_OUTPUT=1`: Each document filed: from where, and its path now.
+With `JSON_OUTPUT=1`: Each document filed: from where, its path now, and how many share links stopped working: to it (linksLeft), and to the photos it was made of, which go to the trash (photoLinksLeft).
 
 ### `document-merge`
 
@@ -116,7 +116,7 @@ document-merge contract-1.pdf contract-2.pdf -o contract.pdf
 cd /archive/documents/inbox && document-merge "scan (1 of 3).pdf" "scan (2 of 3).pdf"
 ```
 
-With `JSON_OUTPUT=1`: The document made (path), its page count, the documents merged (from), and trashed, their entry in the trash.
+With `JSON_OUTPUT=1`: The document made (path), its page count, the documents merged (from), trashed, their entry in the trash, and how many share links stopped working as the photos they opened went to the trash (photoLinksLeft).
 
 ### `document-pages`
 
@@ -148,7 +148,7 @@ With `JSON_OUTPUT=1`: The document (path) and its page count; after a change tra
 
 ### `document-scan`
 
-Make photos of a paper a document: each page found in its photo, flattened, stood up and evenly lit, one PDF of them in their order, the photos kept until it is filed. With --inbox, as the documents inbox does with a photo put in it: one loose in the inbox becomes a document of its own, and those in a folder of the inbox one together once no photo has come into it for a minute.
+Make photos of a paper a document: each page found in its photo, flattened, stood up and evenly lit, one PDF of them in their order, the photos kept until it is filed. A share link to a photo opens that photo alone, not the document. With --inbox, as the documents inbox does with a photo put in it: one loose in the inbox becomes a document of its own, and those in a folder of the inbox one together once no photo has come into it for a minute.
 
 <small>changes things</small>
 
@@ -444,6 +444,54 @@ documents --view "Due this month"
 ```
 
 With `JSON_OUTPUT=1`: documents (path, name, title, mimetype, inbox, correspondent, documentType, documentDate, tags, asn, note, fields, addedAt), next when there are more, and with --type and words, otherTypes: how many documents of other types the words find, and the best of them.
+
+### `documents-repair`
+
+Find the documents and folders that someone who is not signed in could read, by way of any share link, and close them, and keep the note, tags and fields of every document from whoever has a link to it; everyone with an account reads them as before.
+
+<small>administrators only · reads only</small>
+
+```text
+documents-repair [--apply]
+```
+
+| Option    | What it does                                               |
+| --------- | ---------------------------------------------------------- |
+| `--apply` | Close and keep them (default is to say how many there are) |
+
+```bash
+documents-repair
+documents-repair --apply
+```
+
+With `JSON_OUTPUT=1`: open: how many files and folders were open to everyone, told: how many documents did not keep their note, tags and fields, and applied: whether both are mended now.
+
+## E
+
+### `events-documents`
+
+Home's events from the documents: those you can read that fall due or run out around a day, by their Due and Expires fields.
+
+<small>reads only</small>
+
+```text
+events-documents [--today=<string>] [--days-ahead=<number>] [--days-past=<number>] [--limit=<number>]
+```
+
+| Option                  | What it does                                                          |
+| ----------------------- | --------------------------------------------------------------------- |
+| `--today=<string>`      | the day to look around, YYYY-MM-DD (default today in EiN's time zone) |
+| `--days-ahead=<number>` | how many days ahead (default 30)                                      |
+| `--days-past=<number>`  | how many days back (default 7)                                        |
+| `--limit=<number>`      | how many at most, the nearest first (default 16)                      |
+
+```bash
+events-documents
+events-documents --days-ahead 90
+events --source documents
+```
+
+With `JSON_OUTPUT=1`: The documents in date order: title, with what happens and a bill’s amount, path, date (a month’s last day when only the month is known) and the route that draws it.
 
 ## S
 

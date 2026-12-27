@@ -34,7 +34,8 @@ this day, search's pictures) leave scans and photographed receipts out. It
 [wants only renditions and text](../concepts/pipelines.md#which-processing-a-folder-wants): each
 document gets its first page drawn and its text read, and no faces, dates or picture search.
 Everyone signed in can read the folders and add to them; who may read or change a document is
-its own [permissions](../admin/permissions.md), so a payslip can be kept to one person.
+its own [permissions](../admin/permissions.md), so a payslip can be kept to one person. Nobody who is
+not signed in reads any of it, unless you [send them a link](#send-a-document-to-someone-without-an-account).
 
 ## Get documents into the inbox
 
@@ -175,6 +176,36 @@ off each page is laid invisibly over the words, where they stand.
 The copy needs a [media service](../ems/index.md) that makes them, from version 0.6.5. An older
 one makes none, and nothing else is different.
 
+## Send a document to someone without an account
+
+An invoice for the accountant or a contract for the other party can be sent as a link, which opens
+that one document without signing in.
+
+1. Open the document and choose **Access** in the bar above it; on a phone it is under **⋮**.
+2. Under **Share with a link**, choose **Create link**, and click the address to copy it.
+3. Paste it into a message to the person.
+
+The link works for 30 days unless you change that, and **Delete link** turns it off at once. When it
+stops working, how often it was opened and what address it starts with are as for an album's:
+[Share something with a link](../guide/access.md#share-an-album-with-a-link).
+
+The person sees the document and a **Download** button, which gives them the
+[searchable copy](#a-searchable-copy-of-a-scan) when there is one. They see no other document, no
+folder and no list, and nothing you wrote about the document but its title. Its note, tags, correspondent, type,
+date and fields, and what EiN suggests for them, stay with those who have an account, for someone who knows EiN's
+commands too. So does a comment made on it with `comment add` in the terminal.
+
+- **The link follows the document** when it is filed or moved, and when
+  [its pages are changed](#change-a-documents-pages): the same address then opens it as it is now.
+- **Put together** with another, the document is opened by its link no more, as the link was for that
+  document alone. Make a link to the new one. The parts of a document that is **Cut** are not opened by
+  its link either.
+- **A link to a photo** opens that photo alone, not the [document made of it](#photos-of-a-paper), which
+  can have more pages than you shared. It stops working when the document is filed and the photo goes
+  to the trash, and EiN says so. Make a link to the document instead.
+- **When EiN says a link stopped working** after a change, you may not let it into the folder the
+  document is in, or it was made in the terminal to open a page of its own. Make a new one, or ask someone who may.
+
 ## Change a document's pages
 
 A page scanned upside down is turned, a blank one taken out, two scans of one contract put
@@ -189,7 +220,7 @@ change the document:
   they become one document as soon as you say so.
 
 The other changes wait for **Save**; **Undo** puts the strip back as the document is. The changed
-document has the same name, place, permissions and description as before, and its text, first page
+document has the same name, place, permissions, [link](#send-a-document-to-someone-without-an-account) and description as before, and its text, first page
 and [searchable copy](#a-searchable-copy-of-a-scan) are made again, which takes a little while.
 
 The document as it was goes to your [trash](../guide/profile.md#the-trash), from where it can be restored,
@@ -239,6 +270,18 @@ find: [Policy number, Försäkringsnummer]
 
 The form shows the fields offered for the document's type and those it has values of. Changing the
 type offers that type's. A value left empty is taken away.
+
+## What is due and what runs out
+
+A document's **Due** and **Expires** are listed among [Home](../guide/home.md)'s **Events**, on
+their day, with a bill's **Amount** beside its title; the entry opens the document. Home looks 30
+days ahead and 7 days back, and shows each person only the documents they may read, those in the
+inbox included once the field is set. A date that names only a month falls on its last day. A
+dashboard's [**Coming up** card](../dashboard/index.md) shows them too, further ahead if you like;
+its **Only from** keeps documents' titles and amounts off a screen on the wall.
+
+Nothing is sent to a phone or an e-mail address. An entry stays until its date is 7 days past; a
+bill paid early leaves it when you clear its **Due**.
 
 ## Saved views
 
@@ -336,6 +379,19 @@ match:
 
 A rule a file gets wrong is left out, and `correspondents` and `document-types` say what is wrong
 with it.
+
+## Documents from an earlier version
+
+Up to version 0.2.5 of the module, a document could also be read by someone who had opened any share
+link, an album's say, and knew EiN's commands. The update closes the documents to them by itself, once, and everyone with
+an account reads what they read before. It also keeps the note, tags and fields of the documents there are from
+whoever has a link to them. A link to a folder of documents goes on opening what is in it. In EiN's terminal, as the administrator, `documents-repair` says how many files and
+folders are still open that way and how many documents do not keep what you wrote about them, and
+`documents-repair --apply` closes and keeps them. Run it after restoring a backup or a document from the trash from
+before the update, or after moving in files from elsewhere that anyone may read. Filing a document closes it too.
+
+A document's link also showed the comments on it. [`comments-repair --apply`](../admin/permissions.md#comments)
+closes those there are.
 
 ## From the terminal
 

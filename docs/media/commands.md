@@ -2,9 +2,9 @@
 
 # Media commands
 
-The commands the media module adds. They are there once the module is installed. 26 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
+The commands the media module adds. They are there once the module is installed. 27 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
 
-[compute-fingerprint](#compute-fingerprint) · [detect-chapters](#detect-chapters) · [embed-picture](#embed-picture) · [exif-extract](#exif-extract) · [file-crop](#file-crop) · [file-restore](#file-restore) · [file-set-text](#file-set-text) · [file-set-text-language](#file-set-text-language) · [file-set-transcript](#file-set-transcript) · [find-damage](#find-damage) · [fingerprints-scan](#fingerprints-scan) · [generate-derivatives](#generate-derivatives) · [index-document](#index-document) · [keyframes-repair](#keyframes-repair) · [media-bridge](#media-bridge) · [media-pool-kinds](#media-pool-kinds) · [media-reembed](#media-reembed) · [pictures-scan](#pictures-scan) · [promote-exif-attrs](#promote-exif-attrs) · [read-text](#read-text) · [regenerate](#regenerate) · [renditions-deinterlace](#renditions-deinterlace) · [renditions-scan](#renditions-scan) · [text-scan](#text-scan) · [transcribe-file](#transcribe-file) · [video-stream](#video-stream)
+[compute-fingerprint](#compute-fingerprint) · [detect-chapters](#detect-chapters) · [embed-picture](#embed-picture) · [exif-extract](#exif-extract) · [file-crop](#file-crop) · [file-restore](#file-restore) · [file-set-chapters](#file-set-chapters) · [file-set-text](#file-set-text) · [file-set-text-language](#file-set-text-language) · [file-set-transcript](#file-set-transcript) · [find-damage](#find-damage) · [fingerprints-scan](#fingerprints-scan) · [generate-derivatives](#generate-derivatives) · [index-document](#index-document) · [keyframes-repair](#keyframes-repair) · [media-bridge](#media-bridge) · [media-pool-kinds](#media-pool-kinds) · [media-reembed](#media-reembed) · [pictures-scan](#pictures-scan) · [promote-exif-attrs](#promote-exif-attrs) · [read-text](#read-text) · [regenerate](#regenerate) · [renditions-deinterlace](#renditions-deinterlace) · [renditions-scan](#renditions-scan) · [text-scan](#text-scan) · [transcribe-file](#transcribe-file) · [video-stream](#video-stream)
 
 ## C
 
@@ -183,6 +183,32 @@ file-restore --queue --unfade --dust /archive/scans/1974/*.jpg
 ```
 
 With `JSON_OUTPUT=1`: The version written, with the steps that made it and, with --dust or --mask, its mask and marks; with --queue the files queued and those refused, and why.
+
+### `file-set-chapters`
+
+Set where a video's chapters start, by hand: add, remove or move a cut.
+
+<small>changes things</small>
+
+```text
+file-set-chapters [--add=<string>] [--remove=<string>] <video>
+```
+
+| Argument  | What it is                |
+| --------- | ------------------------- |
+| `<video>` | VFS path to a video file. |
+
+| Option              | What it does                                                                  |
+| ------------------- | ----------------------------------------------------------------------------- |
+| `--add=<string>`    | Start a chapter at this time (seconds, m:ss or h:mm:ss); may be given again.  |
+| `--remove=<string>` | Join the chapter starting at this time to the one before; may be given again. |
+
+```bash
+file-set-chapters /archive/albums/Exempelalbum_1978/files/sommarfilm.avi --add 1:24
+file-set-chapters /archive/albums/Exempelalbum_1978/files/sommarfilm.avi --remove 84 --add 86.5
+```
+
+With `JSON_OUTPUT=1`: nothing; the chapters are written, and detect-chapters keeps them as set.
 
 ### `file-set-text`
 

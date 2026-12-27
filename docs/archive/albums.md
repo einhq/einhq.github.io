@@ -150,7 +150,7 @@ is narrowed and ordered, with the sound of its videos, and step through it or pa
 cast icon's controls; and to a
 speaker or screen in the house with **Show on** under **⋮**
 ([From the app](../devices/index.md#from-the-app)). You may change
-your own albums and those shared with you at **Can edit**, so on someone else's album you often have
+your own albums and those shared with a group you are an admin of, or that lets you edit, so on someone else's album you often have
 none of the buttons that change it.
 
 Below the header are three tabs: **Media**, where the album opens, **Map** and **Info**. An album
@@ -367,6 +367,10 @@ picture can be in several albums at once. A date, a place, a name on a face or a
 shows in every album it is in. The one exception is a file from your staging area: it moves into
 the album, and the message adds **N moved out of staging**.
 
+A new album made here is shared, and owned, [as your new albums are](#how-new-albums-start-out),
+once the pictures are in it. Where the administrator has chosen an account that owns new albums, the
+album becomes that account's; the pictures keep their owners.
+
 ## Change an album's name, description and dates
 
 Choose **Edit** in the album's header. **Edit album** opens, with two tabs: **Details**, below, and
@@ -461,6 +465,12 @@ and **Make front** and **Stack** refuse it (`hidden media is not stacked`). A ph
 leaves its stack, and when it was the front, the next photo in the stack takes its place. Shown
 again, it is stacked again as similar photos are; a stack you made yourself keeps the photos it
 had meanwhile.
+
+A stack is kept in a `stack` folder in its front photo, with a link to each of the other photos. The
+folder is the photo's owner's and follows the photo when they change who has access to it. Up to
+archive 0.22.21 it was the administrator's, so changing the access of such a photo said that the access
+of some items inside could not be set. The update puts that right by itself, with
+[`album-stack-repair`](commands.md#album-stack-repair); then set the photo's access once more.
 
 ## Folders inside an album
 

@@ -41,8 +41,8 @@ A few things follow from this:
   your administrator hid.
 - The files in `/etc/ui/nav.d` are links to the modules' own files, and an update replaces them.
   Leave them alone and put changes in `/etc/ui/nav.json` instead.
-- EiN reads the navigation once, when a page loads. After you change a file, reload the page in
-  your browser. Your terminal sessions come back after the reload.
+- An open page follows the files: save one, and the sidebar and top bar change a moment later,
+  without reloading.
 
 ## See what you have
 
@@ -153,7 +153,7 @@ UI reads.
 3. Type or paste the JSON. The editor checks it as you type and marks a mistake with ✗.
 4. Press <kbd>Ctrl</kbd>+<kbd>S</kbd> to save, then <kbd>Ctrl</kbd>+<kbd>Q</kbd> to quit. If the
    JSON has a mistake, saving first asks `Save with errors? (y/N)` and shows the problem.
-5. Run `ui-nav` to check the result, then reload the page.
+5. The sidebar and top bar change as you save. Run `ui-nav` to see what it could not use.
 
 [The editor](../shell/editor.md) lists all of the editor's keys. You can do the same over
 [SSH](../shell/ssh-sftp.md) from your own computer, or put the file at
@@ -174,7 +174,7 @@ the file in the terminal first; after that you can edit it here:
    is not saved, the editor shows **unsaved**, and **Close** asks **Discard unsaved changes?** with
    **Keep editing** and **Discard**.
 
-This editor does not check the JSON. Run `ui-nav` afterwards, or reload the page and look.
+This editor does not check the JSON. Run `ui-nav` afterwards, or look at the sidebar.
 
 ## Arrange by dragging
 
@@ -231,7 +231,7 @@ To rename **Albums** to **Photo albums**, move it up beside **Home**, and hide *
 }
 ```
 
-Save, reload the page, and the first section reads **Home**, **Photo albums**, **Chat**, **Media**,
+Save, and the first section reads **Home**, **Photo albums**, **Chat**, **Media**,
 **Staging**; **Explore** has no **Map**. `ui-nav` shows the same:
 
 ```text
@@ -486,8 +486,8 @@ This gives **Create** › **Album** the key <kbd>Alt</kbd>+<kbd>B</kbd>, gives y
   <kbd>R</kbd>; [Keyboard shortcuts](../reference/shortcuts.md) says which is whose.
 - EiN keeps its own keys: <kbd>Ctrl</kbd>+<kbd>K</kbd> (<kbd>⌘</kbd>+<kbd>K</kbd>), <kbd>?</kbd>,
   and <kbd>Alt</kbd> with <kbd>T</kbd>, <kbd>N</kbd>, <kbd>M</kbd>, <kbd>W</kbd> or an arrow key,
-  which the terminal uses. An entry that asks for one of these as EiN writes it (`mod+K`, `shift+?`,
-  `alt+T` and so on) does not get it.
+  which the terminal uses. An entry that asks for one of these does not get it, however it is
+  written: `ctrl+K` is `mod+K` too.
 
 Some pages have keys of their own while they are on screen, such as the photo viewer. Press
 <kbd>?</kbd> on a page to see which keys it uses before you pick one;
@@ -609,7 +609,7 @@ button that reruns failed work with
 }
 ```
 
-Everyone gets the change the next time they load a page. People can still rename and move, in their
+Everyone gets the change at once, in the pages they have open too. People can still rename and move, in their
 own files, what you changed, but they cannot bring back what you hid. To change the navigation for
 some accounts only, write a [group's file](#change-the-navigation-for-a-group).
 [Processing and pipelines](../admin/processing.md) explains what `pipeline-heal` reruns.
@@ -800,12 +800,13 @@ file still applies, except when the file is not valid JSON.
 | `me.family-menu: a dropdown has no shortcut, its rows may`                                                   | A key was given to a dropdown.                                                            | Give keys to its rows. The dropdown is still shown.                                                          |
 | `me.map: shortcut alt+A is already archive.create-album's`                                                   | Another entry, earlier in the top bar's order, has the key.                               | Choose another key, or take it from the other entry with `"shortcut": null`.                                 |
 | `me.map: shortcut alt+T is already the shell's`                                                              | EiN keeps that key for itself.                                                            | Choose another key.                                                                                          |
+| `me.year: color "purple" is none of blue, cyan, dark, …`                                                     | The `color` is not one EiN has. The entry is shown without it.                            | Choose one of the colours the line lists.                                                                    |
 | `ui: archive.albums is already given by archive`                                                             | Two modules give the same id; the first by module name keeps it.                          | Tell the authors of the module named first.                                                                  |
 
 Other things that can go differently:
 
-- **Nothing changes.** Reload the page; EiN reads the navigation only when a page loads. Then check
-  that the file is where EiN looks, with `cat ~/.ui/nav.json`.
+- **Nothing changes.** Check that the file is where EiN looks, with `cat ~/.ui/nav.json`, and that
+  `ui-nav` has nothing to say about it.
 - **A button you added is missing, and `ui-nav` says nothing.** It has no `action` and no rows; or
   it is a dropdown whose rows are all hidden; or it has `"phone": false` and you are on a phone; or
   it opens the side drawer and you are on that address's own page.

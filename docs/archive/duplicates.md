@@ -182,6 +182,10 @@ never overwritten**. From the copies it takes a description, a time typed in by 
 sidecar when it has none, the labels and your star when it lacks them, and the copies' people,
 comments and albums. The line "the kept one gains: …" lists what it will get.
 
+Comments keep their author and time, and from then on whoever may see the kept file may read them,
+whatever the copy's access was. One [pinned to an access of its own](../admin/permissions.md#give-one-photo-its-own-access)
+is not opened to more people.
+
 The copies then leave your suggested groups. When the kept file is staged in the same category,
 it takes a copy's place in its group. The copies go to your trash together, as one entry.
 

@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Recipes commands – EiN documentation</title>
-    <meta name="description" content="The commands the recipes module adds. They are there once the module is installed. 8 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
+    <meta name="description" content="The commands the recipes module adds. They are there once the module is installed. 9 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
     <meta name="theme-color" content="#12151c">
     <meta name="color-scheme" content="dark">
     <link rel="canonical" href="https://einhq.eu/docs/recipes/commands.html">
     <meta property="og:title" content="Recipes commands – EiN documentation">
-    <meta property="og:description" content="The commands the recipes module adds. They are there once the module is installed. 8 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
+    <meta property="og:description" content="The commands the recipes module adds. They are there once the module is installed. 9 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
     <meta property="og:image" content="https://einhq.eu/assets/og.jpg">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="EiN">
@@ -96,8 +96,8 @@
           <h1>Recipes commands</h1>
         </header>
         <article class="prose">
-<!-- Written by tools/reference.ts from `docs commands` on a running EiN: make reference, never by hand. --><p>The commands the recipes module adds. They are there once the module is installed. 8 of them, by name. Every command also says this with <code>--help</code>; <a href="../reference/commands.html">Commands</a> explains how to read an entry.</p>
-<p><a href="#recipe-categories">recipe-categories</a> · <a href="#recipe-cover">recipe-cover</a> · <a href="#recipe-create">recipe-create</a> · <a href="#recipe-list">recipe-list</a> · <a href="#recipe-rename">recipe-rename</a> · <a href="#recipe-set">recipe-set</a> · <a href="#recipe-show">recipe-show</a> · <a href="#search-recipe">search-recipe</a></p>
+<!-- Written by tools/reference.ts from `docs commands` on a running EiN: make reference, never by hand. --><p>The commands the recipes module adds. They are there once the module is installed. 9 of them, by name. Every command also says this with <code>--help</code>; <a href="../reference/commands.html">Commands</a> explains how to read an entry.</p>
+<p><a href="#recipe-categories">recipe-categories</a> · <a href="#recipe-cover">recipe-cover</a> · <a href="#recipe-create">recipe-create</a> · <a href="#recipe-list">recipe-list</a> · <a href="#recipe-rename">recipe-rename</a> · <a href="#recipe-set">recipe-set</a> · <a href="#recipe-show">recipe-show</a> · <a href="#recipes-repair">recipes-repair</a> · <a href="#search-recipe">search-recipe</a></p>
 <h2 id="r">R<a class="anchor" href="#r" aria-label="Link to this section"></a></h2>
 <h3 id="recipe-categories"><code>recipe-categories</code><a class="anchor" href="#recipe-categories" aria-label="Link to this section"></a></h3>
 <p>List the categories recipes are in, with how many are in each.</p>
@@ -384,6 +384,26 @@ recipe-set Apple_Cake --description <span class="hljs-string">&#x27;&#x27;</span
 </div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>recipe-show Apple_Cake</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: The recipe: path, title, description, serves, totalMinutes, difficulty, rating, categories, lang, site, source, allergyInfo, ingredients, steps and pictures.</p>
+<h3 id="recipes-repair"><code>recipes-repair</code><a class="anchor" href="#recipes-repair" aria-label="Link to this section"></a></h3>
+<p>Find the recipes, and the files and folders in them, that someone who is not signed in could read, by way of any share link, and close them; everyone with an account reads them as before, and so does whoever has a link to the recipe.</p>
+<p><small>administrators only · reads only</small></p>
+<div class="code"><pre tabindex="0"><code>recipes-repair [--apply]</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--apply</code></td>
+<td>Close them (default is to say how many there are)</td>
+</tr>
+</tbody></table>
+</div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>recipes-repair
+recipes-repair --apply</code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: open: how many recipes, files and folders were open to everyone, and applied: whether they are closed now.</p>
 <h2 id="s">S<a class="anchor" href="#s" aria-label="Link to this section"></a></h2>
 <h3 id="search-recipe"><code>search-recipe</code><a class="anchor" href="#search-recipe" aria-label="Link to this section"></a></h3>
 <p>Search recipes by title or description.</p>
@@ -428,7 +448,7 @@ recipe-set Apple_Cake --description <span class="hljs-string">&#x27;&#x27;</span
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/recipes/commands.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#r">R</a></li><li class="nested"><a href="#recipe-categories">recipe-categories</a></li><li class="nested"><a href="#recipe-cover">recipe-cover</a></li><li class="nested"><a href="#recipe-create">recipe-create</a></li><li class="nested"><a href="#recipe-list">recipe-list</a></li><li class="nested"><a href="#recipe-rename">recipe-rename</a></li><li class="nested"><a href="#recipe-set">recipe-set</a></li><li class="nested"><a href="#recipe-show">recipe-show</a></li><li><a href="#s">S</a></li><li class="nested"><a href="#search-recipe">search-recipe</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#r">R</a></li><li class="nested"><a href="#recipe-categories">recipe-categories</a></li><li class="nested"><a href="#recipe-cover">recipe-cover</a></li><li class="nested"><a href="#recipe-create">recipe-create</a></li><li class="nested"><a href="#recipe-list">recipe-list</a></li><li class="nested"><a href="#recipe-rename">recipe-rename</a></li><li class="nested"><a href="#recipe-set">recipe-set</a></li><li class="nested"><a href="#recipe-show">recipe-show</a></li><li class="nested"><a href="#recipes-repair">recipes-repair</a></li><li><a href="#s">S</a></li><li class="nested"><a href="#search-recipe">search-recipe</a></li></ul></aside>
     </div>
   </body>
 </html>

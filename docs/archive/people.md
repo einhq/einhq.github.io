@@ -12,7 +12,9 @@ You do not have to tag anyone for recognition to start. Every photo, and frames 
 
 The next photo of the same stranger finds the first one, sees that it already belongs to an unidentified person, and joins that person instead of starting another. So when you name an unidentified person you name every face in the group at once, and new pictures of them join the named person by themselves from then on.
 
-A face is decided once, when it is found, so faces found before you had named many of a person stay unidentified though they would be matched today. [`face-rematch`](commands.md#face-rematch) in the [shell](../shell/terminal.md) decides them again: it says how many would join somebody with a name, and `face-rematch --apply` puts them there. What you decided yourself stays.
+A face is decided once, when it is found, so faces found before you had named many of a person stay unidentified though they would be matched today. The faces an earlier version missed though somebody they match had a name are put right by themselves [after the update](../admin/updating.md#repairs-after-an-update). For the others, [`face-rematch`](commands.md#face-rematch) in the [shell](../shell/terminal.md) decides them again: it says how many would join somebody with a name, and `face-rematch --apply` puts them there. What you decided yourself stays.
+
+The same goes for the unidentified people an earlier version started from a blur, a hand or an ornament: EiN takes them away by itself after the update, and leaves their faces unknown, where they may still join somebody. After you raise the setting yourself, [`person-prune`](commands.md#person-prune) says how many unidentified people have no face the detector is at least 95% sure of, the [setting](#when-something-goes-differently) for starting a person, and `person-prune --apply` takes them away. Nobody with a name goes, nor anyone with a voice, with a face you placed yourself, or with a face in a trash or, unless hidden things show, in a hidden photo.
 
 Two faces in the same photo are never made the same person automatically, and nobody is recognised in a photo taken before they were born: once a person has a birth date, a look-alike in an older photo, such as an older brother or sister, is somebody else. Voices work the same way across recordings and the sound of videos: a voice that matches nobody starts an unidentified person when it speaks for at least 10 seconds in all in one recording, and two voices in one recording are never made the same person. In a video, a face seen speaking in step with a voice counts as evidence of who is speaking.
 
@@ -39,7 +41,7 @@ named once, on the Unidentified people page, and known from then on.
 Every face every camera sees is looked at; there is no camera left out and nobody who is not
 looked for. The pictures stay on your machine, as everything the media service does.
 
-When an update of the media service brings other face models, EiN looks for the faces in every picture and video again by itself, after the new pictures waiting for theirs. Each face it finds again keeps the person it had, and a face a person named that the new models no longer find stays as a box with its name. Until a picture has had its turn, its faces keep their names but are not compared with any others, since two models' fingerprints of a face cannot be compared.
+When an update of the media service brings other face models, EiN looks for the faces in every picture and video again by itself, after the new pictures waiting for theirs. Who they are is worked out in the same order: the faces and voices of new files first. Each face it finds again keeps the person it had, and a face a person named that the new models no longer find stays as a box with its name. Until a picture has had its turn, its faces keep their names but are not compared with any others, since two models' fingerprints of a face cannot be compared.
 
 Voices are the same: when an update of the media service brings other models for who speaks when, EiN finds the voices in every recording again by itself, after the new recordings waiting for theirs. A voice someone named, or took off a person, passes that on to the new voice it shares the most speech with, and recognition decides the others again. One the new models hear nobody in, or hear together with a voice named for someone else, stays as a voice of its own with its name and the times it spoke, as a face does. A line of a transcript you [gave somebody](viewer.md#who-says-a-line) stays theirs.
 
@@ -62,7 +64,7 @@ You can also find a person from the search box in the top bar, or with `@` and t
 
 Click **N unidentified** on the People page, or open `/people/unknown`.
 
-![The Unidentified people page: the header "431 unidentified · 200 loaded" with "Most found" and "Any count", and cards that each show one large face, up to three small ones, a badge such as "6 FACES" and a "Who is this?" box](../../assets/shots/people-unknown.webp "Each card is one person recognition put together; typing a name in its box names every face in it.")
+![The Unidentified people page: the header "503 unidentified · 200 loaded" with "Most found" and "Any count", and cards that each show one large face, up to three small ones, a badge such as "6 FACES" and a "Who is this?" box](../../assets/shots/people-unknown.webp "Each card is one person recognition put together; typing a name in its box names every face in it.")
 
 The page is headed **Unidentified people**: "Faces and voices recognized as the same person, but nobody has said who they are." Under it, **N unidentified** says how many there are, and **N loaded** how many the page has fetched so far.
 
@@ -109,14 +111,15 @@ The review has its own address, `/people/unknown?person=<id>`, so you can send i
 
 When the review shows faces of more than one person, pick the ones that do not belong. A bar appears with **N faces picked** and these actions:
 
-| Action                       | Dialog                                                         | What it does                                                                                                                 |
-| ---------------------------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| **Split off as someone new** | **Split off N faces?** → **Split off**                         | The picked faces and recordings become a new unidentified person of their own, for you to name afterwards or add to someone. |
-| **Move to…**                 | **Move N faces to someone?**, then **Who they are** → **Move** | They move to the named person you pick, and count as decided by a human, so no later pass moves them again.                  |
-| **Not a person**             | **N faces: not a person?** → **Unassign and lock**             | They lose their identity and are locked, so recognition leaves them alone. Nothing is deleted.                               |
-| **Clear**                    |                                                                | Unpicks everything.                                                                                                          |
+| Action                       | Dialog                                                         | What it does                                                                                                                      |
+| ---------------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| **Split off as someone new** | **Split off N faces?** → **Split off**                         | The picked faces and recordings become a new unidentified person of their own, for you to name afterwards or add to someone.      |
+| **Move to…**                 | **Move N faces to someone?**, then **Who they are** → **Move** | They move to the named person you pick, and count as decided by a human, so no later pass moves them again.                       |
+| **Not a person**             | **N faces: not a person?** → **Unassign and lock**             | They lose their identity and are locked, so recognition leaves them alone. Nothing is deleted.                                    |
+| **Not a face, delete**       | **Delete N faces?** → **Delete**                               | Their boxes are deleted from the photos, for what is not a face at all. It cannot be undone; the photos themselves are untouched. |
+| **Clear**                    |                                                                | Unpicks everything.                                                                                                               |
 
-When you have picked everything the person holds, **Split off as someone new** and **Move to…** are greyed out, with the note "That is everything they have. To give all of it to someone, name them or add them to someone above instead. Not a person removes them."
+When you have picked everything the person holds, **Split off as someone new** and **Move to…** are greyed out, with the note "That is everything they have. To give all of it to someone, name them or add them to someone above instead. Not a person removes them." **Not a face, delete** takes faces only: it is greyed out while a recording is picked.
 
 ### Group similar faces
 
@@ -158,6 +161,7 @@ A poster, a statue, a doll, a pattern in the wallpaper or the back of a head can
 The dialog (**Not a person?**, or **N: not a person?** for several) says what happens: every face and recording they hold loses its identity and is locked, so recognition leaves it alone from now on, and the entry is removed. "The photos and recordings themselves are untouched." Confirm with **Not a person**.
 
 - **Some faces of one person:** pick them in the review and press **Not a person** in the bar under it. The dialog (**N faces: not a person?**) locks only those, and the person keeps the rest. Confirm with **Unassign and lock**.
+- **What is not a face at all:** pick it in the review and press **Not a face, delete** in the same bar, then **Delete**. The box is deleted from its photo, as the bin does in the [viewer](viewer.md), and an unidentified person left with nothing goes too. A deleted box is not remembered: if faces are detected in that photo again, it can be found again. **Not a person** keeps it, locked, so that it stays away.
 
 For faces wrongly given to someone who already has a name, use **Not a face** on their [Faces tab](#correct-a-persons-faces).
 
@@ -402,7 +406,7 @@ Changing the recognition settings does not touch these decisions either.
 | ---------------------------------------------------------------------------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | **Face match threshold**                                                                 | 0.55        | How similar two faces must be before one is attached to a known person. Higher makes fewer wrong matches and more unknown faces. |
 | **Face winner margin**                                                                   | 1.2         | How far the leading person must outweigh the runner-up. Higher leaves close calls unknown.                                       |
-| **Confidence to start a new person from a face**                                         | 0.7         | How sure the detector must be before a face that matches nobody starts a new person.                                             |
+| **Confidence to start a new person from a face**                                         | 0.95        | How sure the detector must be before a face that matches nobody starts a new person.                                             |
 | **Size to start a new person from a face (px)**                                          | 48          | How large such a face must be: its shorter side, in pixels of the displayed photo.                                               |
 | **Minimum face confidence**, **Minimum face size (px)**, **Maximum head turn (degrees)** | 0.7, 24, 80 | Which detections are kept as faces at all.                                                                                       |
 | **Speech to start a new person (seconds)**                                               | 10          | How long a voice that matches nobody must speak in one recording, in all, before it starts a new person.                         |

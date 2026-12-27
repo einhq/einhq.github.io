@@ -200,7 +200,7 @@ selection bar set it, apart from <strong>Make private</strong>, which leaves a n
 see <a href="../guide/access.html#hide-something-from-your-own-sign-in">Hide something from your own sign-in</a>.</p>
 <aside class="callout callout-note"><p class="callout-title">Note</p>
 <p>Write on a node is enough to change its group&#39;s and everyone else&#39;s bits and its access list. That
-is why <strong>Can edit</strong> in the <strong>Access</strong> dialog also lets someone change who a node is shared with. The
+is why anyone the <strong>Access</strong> dialog says can edit may also change who a node is shared with. The
 owner&#39;s own bits, <a href="#the-sticky-bit">the sticky bit</a> and the <a href="#hidden-nodes">hidden bit</a> stay the owner&#39;s, and changing the owner is
 the administrator&#39;s; see <a href="#change-the-owner-and-the-group">Change the owner and the group</a>.</p>
 </aside>
@@ -410,7 +410,8 @@ acl -r -m g:family:rx <span class="hljs-string">&#x27;/archive/albums/Christmas 
 <li>An entry is <code>u:&lt;user&gt;:&lt;bits&gt;</code> or <code>g:&lt;group&gt;:&lt;bits&gt;</code> (<code>user:</code> and <code>group:</code> work too), by name or
 number. A list holds one entry per user or group: <code>-m</code> replaces an entry for the same user or
 group rather than adding a second.</li>
-<li><strong>Can view</strong> in the <strong>Access</strong> dialog is <code>rx</code> and <strong>Can edit</strong> is <code>rwx</code>.</li>
+<li>Whom the <strong>Access</strong> dialog adds gets <code>rx</code>, to view. A row that says someone can edit is <code>rwx</code>, which
+<code>access-set</code> gives: <code>access-set &lt;path&gt; -m g:family:rwx</code>.</li>
 <li><code>-b</code> leaves share links&#39; entries in place: <code>share-link</code> gives and takes those. <code>access-set --drop-links</code> removes them too.</li>
 <li>Each node in a recursive change edits its own list, as <code>setfacl -R</code> does, so an entry a folder
 inside already has beyond the edit stays.</li>
@@ -741,6 +742,18 @@ everyone-else bits still read it, the dialog shows them as <strong>Everyone with
 <p>To clear what older content still gives everyone else:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal, as the administrator</span>
 <span class="hljs-built_in">chmod</span> -r o-rw /archive</code></pre></div>
+<h3 id="comments">Comments<a class="anchor" href="#comments" aria-label="Link to this section"></a></h3>
+<p>A comment belongs to whoever wrote it, and is read by whoever reads what it is on: its owner, its
+group, whoever is on its access list and whoever opens a share link to it. Everyone else reads it only
+where they read that too.</p>
+<p>A share link does not show the comments on what keeps what is said of it from visitors, a document
+(<a href="#visitors-and-share-links">Visitors and share links</a>). They stay with those who have an account.</p>
+<p>EiN 0.3.17 and earlier let everyone else read every comment, so someone who had opened any share link
+could read one whose exact path they knew. A document&#39;s link also showed the comments on it. EiN closes the
+comments made then by itself <a href="updating.html#repairs-after-an-update">after the update</a>.</p>
+<p>It looks again every week, for what you have since restored from a trash, or moved in among the documents
+with comments and a share link on it. <a href="../reference/commands-core.html#comments-repair"><code>comments-repair --apply</code></a>,
+in EiN&#39;s terminal as the administrator, looks at once.</p>
 <h2 id="visitors-and-share-links">Visitors and share links<a class="anchor" href="#visitors-and-share-links" aria-label="Link to this section"></a></h2>
 <p>Someone who opens EiN without signing in acts as the guest. Whether they see anything depends on
 <strong>Visitors may browse</strong> under <strong>Settings → Permissions</strong>
@@ -762,8 +775,17 @@ otherwise, such as a group&#39;s folder: enough to reach the node, not to list t
 may not change such a folder cannot make the link. Whoever opens the link reads what it opens and nothing an earlier link opened, never
 writes, and loses the access when the link expires. Turning a link off takes its entry off every
 node, wherever the node has moved since. Someone already signed in who opens a link stays themselves.
+What it reads of a node is its content and its attributes. A node may keep attributes to those with an account:
+one with the attribute <code>visitorAttrs</code>, a list of names, shows a visitor only the attributes named there and
+what tells what its content is (its name, type, size and capture time), and no search by the others finds it for them. Documents do so
+with their note, tags and fields. The comments on such a node are kept to those with an account too: a link gets no entry on them.
 Every opening is recorded, with the address it came from, on the Status page&#39;s
 <a href="monitoring.html#the-activity-tab">Activity tab</a>. How to make and send one is on <a href="../guide/access.html#share-an-album-with-a-link">Access</a>.</p>
+<p><code>share-link move &lt;id&gt; &lt;path&gt;</code> has a link open another node instead, at the same address and with the same
+end: a new version of what it opened, say. What it opened is closed to it. Only someone who may change
+both can move it, and one made with <code>--as</code>, <code>--page</code> or <code>--sockets</code> only who made it or an administrator.
+Moved to the node it opens already, it is let through the folders above it again, after the node was put
+in a closed one.</p>
 <p>Two things a link can be made with, for something other than an album:</p>
 <ul>
 <li><code>--page &lt;route&gt;</code>: the page it opens, in place of the one the node&#39;s type or folder has. A game&#39;s
@@ -863,7 +885,7 @@ soft links.</li>
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/admin/permissions.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#the-four-parts-of-a-nodes-access">The four parts of a node's access</a></li><li class="nested"><a href="#how-ein-decides">How EiN decides</a></li><li class="nested"><a href="#hidden-nodes">Hidden nodes</a></li><li><a href="#who-you-are-to-ein">Who you are to EiN</a></li><li><a href="#see-a-nodes-permissions">See a node's permissions</a></li><li class="nested"><a href="#in-the-web-ui">In the Web UI</a></li><li class="nested"><a href="#in-the-terminal">In the terminal</a></li><li><a href="#change-the-mode">Change the mode</a></li><li class="nested"><a href="#the-sticky-bit">The sticky bit</a></li><li><a href="#change-the-owner-and-the-group">Change the owner and the group</a></li><li><a href="#grant-more-people-with-an-access-list">Grant more people with an access list</a></li><li><a href="#set-it-all-at-once-with-access-set">Set it all at once with access-set</a></li><li class="nested"><a href="#give-one-photo-its-own-access">Give one photo its own access</a></li><li><a href="#what-a-recursive-change-does">What a recursive change does</a></li><li><a href="#what-a-new-node-starts-with">What a new node starts with</a></li><li class="nested"><a href="#the-default-sharing">The default sharing</a></li><li><a href="#a-folder-governs-what-is-under-it">A folder governs what is under it</a></li><li><a href="#the-other-bits-are-the-systems">The other bits are the system's</a></li><li><a href="#visitors-and-share-links">Visitors and share links</a></li><li><a href="#administrators">Administrators</a></li><li><a href="#over-ssh-sftp-and-the-web">Over SSH, SFTP and the web</a></li><li><a href="#when-something-goes-differently">When something goes differently</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#the-four-parts-of-a-nodes-access">The four parts of a node's access</a></li><li class="nested"><a href="#how-ein-decides">How EiN decides</a></li><li class="nested"><a href="#hidden-nodes">Hidden nodes</a></li><li><a href="#who-you-are-to-ein">Who you are to EiN</a></li><li><a href="#see-a-nodes-permissions">See a node's permissions</a></li><li class="nested"><a href="#in-the-web-ui">In the Web UI</a></li><li class="nested"><a href="#in-the-terminal">In the terminal</a></li><li><a href="#change-the-mode">Change the mode</a></li><li class="nested"><a href="#the-sticky-bit">The sticky bit</a></li><li><a href="#change-the-owner-and-the-group">Change the owner and the group</a></li><li><a href="#grant-more-people-with-an-access-list">Grant more people with an access list</a></li><li><a href="#set-it-all-at-once-with-access-set">Set it all at once with access-set</a></li><li class="nested"><a href="#give-one-photo-its-own-access">Give one photo its own access</a></li><li><a href="#what-a-recursive-change-does">What a recursive change does</a></li><li><a href="#what-a-new-node-starts-with">What a new node starts with</a></li><li class="nested"><a href="#the-default-sharing">The default sharing</a></li><li><a href="#a-folder-governs-what-is-under-it">A folder governs what is under it</a></li><li><a href="#the-other-bits-are-the-systems">The other bits are the system's</a></li><li class="nested"><a href="#comments">Comments</a></li><li><a href="#visitors-and-share-links">Visitors and share links</a></li><li><a href="#administrators">Administrators</a></li><li><a href="#over-ssh-sftp-and-the-web">Over SSH, SFTP and the web</a></li><li><a href="#when-something-goes-differently">When something goes differently</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
     </div>
   </body>
 </html>

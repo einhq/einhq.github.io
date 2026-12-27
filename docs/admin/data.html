@@ -224,6 +224,41 @@ Removed the backup 2026-11-12-030000</code></pre></div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>~/ein/setup.sh --backup /mnt/backup/ein --keep 14 --with-renditions</code></pre></div>
 <p>A backup holds them without being asked, and <code>setup.sh</code> says so, when the EiN here could not make them again: while it is not running, without a media service, when it or a module is too old, or when something in their folder is made by nothing, such as a rendition you moved away from its file, which <a href="#copies-that-read-as-empty"><code>tier-repair</code></a> puts with your originals. What is not made again are the renditions of a folder whose <a href="processing.html">processing</a> no longer asks for them, and of an original that is damaged so that the media service cannot read it: take the renditions along if you have such ones to keep.</p>
 <p>The folder is readable by you alone, as <code>.env</code> is: it holds the passwords. A backup that went wrong or was cut short leaves <code>.&lt;time&gt;.partial</code>, which is no backup, and which the next one removes.</p>
+<h3 id="back-up-the-database-alone">Back up the database alone<a class="anchor" href="#back-up-the-database-alone" aria-label="Link to this section"></a></h3>
+<p>When the database is on another disk than your originals (<code>--db-dir</code>), such as one SSD beside a mirror of two large disks, the two are not equally safe: one failed SSD takes every name, album, person and permission with it, while the originals live on. <code>--without-files</code> backs up what is on that disk, onto the originals&#39; disk or any other:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># on the machine EiN runs on</span>
+~/ein/setup.sh --backup /data/ein-backup --without-files --keep 14</code></pre></div>
+<p>It takes the database&#39;s dump, <code>.env</code>, <code>ems.keys</code> and the modules, and leaves out <code>files</code>, <code>old</code> and the renditions. EiN is not paused, and it takes as long as the dump does. When renditions are on another disk than the originals and some of them could not be made again, it warns and says why; <a href="#copies-that-read-as-empty"><code>tier-repair</code></a> puts copies among them with your originals. Each backup has a whole dump, so 14 of them take 14 times its size. Give them a folder of their own, outside the data folder: <code>setup.sh</code> refuses to put them among whole backups.</p>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>What happens</th>
+<th>Does it bring EiN back?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The database&#39;s disk fails, or the database is damaged</td>
+<td>Yes, as it was when the dump was made. The renditions are made again if they were on that disk too, but for those <code>setup.sh</code> warns of</td>
+</tr>
+<tr>
+<td>An album, a person or other work that is only in the database is lost by mistake</td>
+<td>Yes, by going back to a dump from before it; everything done in EiN since is lost</td>
+</tr>
+<tr>
+<td>A picture or another file is deleted for good</td>
+<td>No: the backup knows its name, and its content is gone</td>
+</tr>
+<tr>
+<td>The originals&#39; disk fails, or both disks of the mirror</td>
+<td>No, and a backup kept on that disk is lost with it</td>
+</tr>
+<tr>
+<td>Fire, theft, or anything else that takes the machine</td>
+<td>No</td>
+</tr>
+</tbody></table>
+</div>
+<p>So it is an addition to a <a href="#back-up-ein">whole backup</a> on another disk and a <a href="#copy-the-backups-off-the-machine">copy off the machine</a>, not a replacement for them.</p>
 <h3 id="back-up-on-a-timer">Back up on a timer<a class="anchor" href="#back-up-on-a-timer" aria-label="Link to this section"></a></h3>
 <p>A systemd timer runs the backup each night. Make these two files, with the path of your backup disk:</p>
 <div class="code" data-lang="ini"><pre tabindex="0"><code><span class="hljs-comment"># ~/.config/systemd/user/ein-backup.service</span>
@@ -277,20 +312,37 @@ curl -fsSL https://einhq.eu/install.sh | bash -s -- --restore /mnt/backup/ein</c
 </ol>
 <p>The accounts and their passwords are the backup&#39;s. The database runs the release the backup was made on, <code>EIN_DB_VERSION</code> in its <code>env</code>, since a dump loads only into the TimescaleDB version it was made with; the next update brings it up to the newest. An installation that <a href="install.html#where-the-sources-come-from">builds its images</a> from your own source builds the database from its newest source instead, which loads a backup made on the same version only. A restore that stops while it copies the files is run again with <code>--restore</code>, without <code>--data</code>, <code>--db-dir</code> and <code>--volatile-dir</code>, which it has noted; one that stops after that, such as when a download fails, goes on with <code>~/ein/setup.sh</code>.</p>
 <p>Then sign in with an account from your backup, and choose <strong>Status</strong> under <strong>System</strong> in the sidebar: the <strong>Storage</strong> card shows the data folder and the database&#39;s size, and the badge above the title turns to <strong>Healthy</strong> once the work after the start is done. <a href="monitoring.html">Health and status</a> explains what you see.</p>
+<h3 id="restore-the-database-alone">Restore the database alone<a class="anchor" href="#restore-the-database-alone" aria-label="Link to this section"></a></h3>
+<p>A backup made <a href="#back-up-the-database-alone"><code>--without-files</code></a> is restored the same way. <code>setup.sh</code> puts the database, <code>.env</code> and the modules back, and leaves the files in the data folder as they are. Where the data folder has no files, it refuses: check that the originals&#39; disk is mounted. On a new system disk, name the folder that holds them:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># on the machine, reinstalled, with the originals&#x27; disk mounted on /data</span>
+curl -fsSL https://einhq.eu/install.sh | bash -s -- --restore /data/ein-backup --data /data/ein --db-dir /srv/ein/db</code></pre></div>
+<p>The files are then of a later moment than the database, by up to a day with a nightly backup. <a href="../reference/commands-core.html#restore-check"><code>restore-check</code></a> compares the two. Run it in EiN&#39;s terminal as an administrator, first without <code>--apply</code> to see what it finds:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal, as the administrator</span>
+restore-check
+restore-check --apply --to /home/helen/staging/files/inbox/restored</code></pre></div>
+<ul>
+<li><strong>Stored files without a node</strong> came after the dump, or were left behind by a fault before it. With <code>--apply</code> they are put in the folder of <code>--to</code>, which is made for the owner of the folder it is in. EiN no longer knows what they were called or where they were, so each is named by the day it came and its id. In the example they come to Helen&#39;s <a href="../archive/importing.html">staging</a>, to be sorted again. A camera&#39;s RAW file may get the name of a TIFF: give it its own ending, such as <code>.CR2</code>, and run <a href="../reference/commands-core.html#file-sync"><code>file-sync</code></a> on it. The pieces of an upload that was cut short come too, as files that do not open or stop early.</li>
+<li><strong>Files without their bytes</strong> were deleted after the dump, and the older database still lists them. They are named, and nothing is done to them: delete them again, or bring the files back from another backup.</li>
+<li><strong>Files with other bytes than recorded</strong> were written after the dump, or are recorded as empty while their content is there. With <code>--apply</code>, EiN records what they hold now.</li>
+<li><strong>Damaged files</strong> have another length than recorded and are no newer than their record. They are named and left as they are, and so is the record, which tells a good copy from a bad one.</li>
+</ul>
+<p>Files written in the last ten minutes are left for the next run. It can be stopped and run again. Paths under <code>/var/spool/uploads</code> are pieces of uploads that have ended since, and nothing to mind.</p>
+<p>Files in a trash are not looked at. What was in the trash at the time of the dump is there again, also what someone took out of it since, so look through your <a href="../guide/profile.html">trash</a> before you empty it. EiN empties it by itself only after the usual 30 days, counted from the restore.</p>
 <h3 id="renditions-that-are-gone">Renditions that are gone<a class="anchor" href="#renditions-that-are-gone" aria-label="Link to this section"></a></h3>
 <p>EiN looks for renditions that are gone from the renditions&#39; folder, or are shorter or longer than it recorded, a minute after it starts and then once a week. After a restore without them, or when the folder was emptied, it looks at the next start. It marks the ones it finds, and within the hour the <a href="../media/index.html">Media</a> module, the Archive and Documents begin to make them again, behind the work people are waiting for. <strong>Status</strong> under <strong>System</strong> shows the work that waits. It needs the media service, and over a large archive it takes as long as the first processing did.</p>
-<p>Photos and albums can be copied in the meantime. A rendition that is gone is left empty in the copy too, and is made again there.</p>
+<p>Photos and albums can be copied in the meantime. A rendition that is gone, or is shorter or longer than EiN recorded, is marked in the copy too, and is made again there.</p>
 <p>To look now, run <a href="../reference/commands-core.html#volatile-check"><code>volatile-check</code></a> in EiN&#39;s terminal as an administrator, with <code>-n</code> first to count them without marking any:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal, as the administrator</span>
 volatile-check -n
 volatile-check</code></pre></div>
 <p>Your originals are never marked: an original that is gone can only come back from a backup.</p>
 <h3 id="copies-that-read-as-empty">Copies that read as empty<a class="anchor" href="#copies-that-read-as-empty" aria-label="Link to this section"></a></h3>
-<p>A picture or an album copied in EiN 0.3.14 or earlier has copies of its versions, such as a RAW file, that open as empty files. Their content is not lost: it was put among the renditions instead of with your originals. <a href="../reference/commands-core.html#tier-repair"><code>tier-repair</code></a> puts it where it belongs. It does the same for a rendition you copied or moved away from its file, which nothing makes again, and for a version whose <a href="../concepts/files.html#frozen-files"><code>frozen</code> mark</a> was lifted in one of those releases. After that, a backup can leave the renditions out. Run it in EiN&#39;s terminal as an administrator, without <code>--apply</code> first to see what it would do:</p>
+<p>A picture or an album copied in EiN 0.3.14 or earlier has copies of its versions, such as a RAW file, that open as empty files. Their content is not lost: it was put among the renditions instead of with your originals. EiN puts it where it belongs by itself <a href="updating.html#repairs-after-an-update">after the update</a>, with <a href="../reference/commands-core.html#tier-repair"><code>tier-repair</code></a>. It does the same for a rendition you copied or moved away from its file, which nothing makes again, and for a version whose <a href="../concepts/files.html#frozen-files"><code>frozen</code> mark</a> was lifted in one of those releases. After that, a backup can leave the renditions out.</p>
+<p>It looks again every week, for what you have moved, or restored from a trash, since. To have it look at once, run it in EiN&#39;s terminal as an administrator; without <code>--apply</code> it says what it would do:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal, as the administrator</span>
 tier-repair -v
 tier-repair --apply</code></pre></div>
-<p>It can be stopped and run again. A file whose content is in neither place, or is not what EiN recorded, is named and left as it is. Files in a trash are left out: run it again after you restore one.</p>
+<p>A file whose content is in neither place, or is not what EiN recorded, is named and left as it is.</p>
 <h2 id="move-ein-to-another-machine">Move EiN to another machine<a class="anchor" href="#move-ein-to-another-machine" aria-label="Link to this section"></a></h2>
 <p>Moving is a backup on the old machine and a restore on the new one:</p>
 <ol>
@@ -474,12 +526,20 @@ podman unshare <span class="hljs-built_in">rm</span> -rf ~/ein</code></pre></div
 <td>A database is in the data folder or the volume <code>ein_db</code> already, without its <code>.env</code>. Remove it as the message says, or restore into another data folder with <code>--data</code>.</td>
 </tr>
 <tr>
+<td><code>setup.sh: this backup is without the files, and goes onto a data folder that still has them</code></td>
+<td>The data folder has no originals. Mount their disk, or name the folder with <code>--data</code> on a new machine (<a href="#restore-the-database-alone">Restore the database alone</a>).</td>
+</tr>
+<tr>
+<td><code>setup.sh: the backups in … have the files</code>, or <code>are without the files</code></td>
+<td>Whole backups and those <code>--without-files</code> each need a folder of their own: name another one.</td>
+</tr>
+<tr>
 <td>With the Archive, after a restore, pictures show without thumbnails</td>
 <td>The backup holds no renditions, and EiN is <a href="#renditions-that-are-gone">making them again</a>.</td>
 </tr>
 <tr>
 <td>After a restore, some pictures open as a broken image</td>
-<td>Their files are missing from the data folder: the files and the database came from different moments. Restore both from the same backup.</td>
+<td>Their files are missing from the data folder: the files and the database came from different moments. Restore both from the same backup, or, when the backup is without the files, see <a href="#restore-the-database-alone">Restore the database alone</a>.</td>
 </tr>
 </tbody></table>
 </div>
@@ -500,7 +560,7 @@ podman unshare <span class="hljs-built_in">rm</span> -rf ~/ein</code></pre></div
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/admin/data.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#what-makes-up-your-data">What makes up your data</a></li><li class="nested"><a href="#why-the-database-and-the-files-belong-together">Why the database and the files belong together</a></li><li><a href="#back-up-ein">Back up EiN</a></li><li class="nested"><a href="#back-up-on-a-timer">Back up on a timer</a></li><li class="nested"><a href="#copy-the-backups-off-the-machine">Copy the backups off the machine</a></li><li class="nested"><a href="#under-docker">Under Docker</a></li><li><a href="#restore-a-backup">Restore a backup</a></li><li class="nested"><a href="#renditions-that-are-gone">Renditions that are gone</a></li><li class="nested"><a href="#copies-that-read-as-empty">Copies that read as empty</a></li><li><a href="#move-ein-to-another-machine">Move EiN to another machine</a></li><li><a href="#move-the-data-folder-to-another-disk">Move the data folder to another disk</a></li><li class="nested"><a href="#put-the-renditions-on-a-faster-disk">Put the renditions on a faster disk</a></li><li><a href="#get-your-files-out-without-ein">Get your files out without EiN</a></li><li><a href="#see-what-takes-room">See what takes room</a></li><li><a href="#delete-things-and-free-space">Delete things and free space</a></li><li><a href="#remove-ein">Remove EiN</a></li><li><a href="#when-something-goes-differently">When something goes differently</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#what-makes-up-your-data">What makes up your data</a></li><li class="nested"><a href="#why-the-database-and-the-files-belong-together">Why the database and the files belong together</a></li><li><a href="#back-up-ein">Back up EiN</a></li><li class="nested"><a href="#back-up-the-database-alone">Back up the database alone</a></li><li class="nested"><a href="#back-up-on-a-timer">Back up on a timer</a></li><li class="nested"><a href="#copy-the-backups-off-the-machine">Copy the backups off the machine</a></li><li class="nested"><a href="#under-docker">Under Docker</a></li><li><a href="#restore-a-backup">Restore a backup</a></li><li class="nested"><a href="#restore-the-database-alone">Restore the database alone</a></li><li class="nested"><a href="#renditions-that-are-gone">Renditions that are gone</a></li><li class="nested"><a href="#copies-that-read-as-empty">Copies that read as empty</a></li><li><a href="#move-ein-to-another-machine">Move EiN to another machine</a></li><li><a href="#move-the-data-folder-to-another-disk">Move the data folder to another disk</a></li><li class="nested"><a href="#put-the-renditions-on-a-faster-disk">Put the renditions on a faster disk</a></li><li><a href="#get-your-files-out-without-ein">Get your files out without EiN</a></li><li><a href="#see-what-takes-room">See what takes room</a></li><li><a href="#delete-things-and-free-space">Delete things and free space</a></li><li><a href="#remove-ein">Remove EiN</a></li><li><a href="#when-something-goes-differently">When something goes differently</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
     </div>
   </body>
 </html>

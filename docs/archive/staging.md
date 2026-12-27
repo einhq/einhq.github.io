@@ -633,6 +633,11 @@ Undo puts things back:
 The message says "Undone:" and what was undone. A file that was moved after the decision stays where it is: "Undone in
 part: some files have moved since, and stay where they are".
 
+A new album may belong to someone else once it is made, and you may only look at it (the
+administrator's [default sharing](../admin/permissions.md#the-default-sharing) decides). You can
+still undo it while it is as you made it. Once a photo in it was added, moved, renamed or closed to
+you, only an administrator can.
+
 In the **Sort** tab, <kbd>Z</kbd> undoes the decisions of this visit, newest first; one still
 waiting to be carried out is cancelled instead. With nothing left, it says "Nothing to undo from
 this visit; the Done tab lists every decision." Opening another tab of the category is
@@ -648,15 +653,18 @@ header has the pen to rename it, the [Add to existing](#add-to-existing) button,
 
 ## If something goes differently
 
-| What you see                                     | What it means                                                             | What to do                                            |
-| ------------------------------------------------ | ------------------------------------------------------------------------- | ----------------------------------------------------- |
-| **No groups yet**                                | The files are still being read, or the organizer has not grouped them yet | Wait a few minutes                                    |
-| **Still indexing** on a group                    | Some of its pictures are still being read                                 | Decide later, or go ahead; the group may still change |
-| "it changed while you were deciding; look again" | The organizer changed the group after you opened it                       | Look at the group, then **Retry**, or **Dismiss**     |
-| "You can't add to “…”."                          | The album is one you may only look at                                     | Choose another album, or ask whoever owns it          |
-| "Nothing is proposed for it: …"                  | EiN has nothing to suggest                                                | Choose yourself: a new album, any album, or discard   |
-| **Remove** is greyed out in **Edit**             | The category still holds files                                            | Move or discard its files first                       |
-| "Undone in part: …"                              | Some files were moved after the decision                                  | Look for them in the place they were moved to         |
+| What you see                                                           | What it means                                                                         | What to do                                                                                                    |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| **No groups yet**                                                      | The files are still being read, or the organizer has not grouped them yet             | Wait a few minutes                                                                                            |
+| **Still indexing** on a group                                          | Some of its pictures are still being read                                             | Decide later, or go ahead; the group may still change                                                         |
+| "it changed while you were deciding; look again"                       | The organizer changed the group after you opened it                                   | Look at the group, then **Retry**, or **Dismiss**                                                             |
+| "You can't add to “…”."                                                | The album is one you may only look at                                                 | Choose another album, or ask whoever owns it                                                                  |
+| "Nothing is proposed for it: …"                                        | EiN has nothing to suggest                                                            | Choose yourself: a new album, any album, or discard                                                           |
+| **Remove** is greyed out in **Edit**                                   | The category still holds files                                                        | Move or discard its files first                                                                               |
+| "nothing was filed: … cannot be moved, as you may not change …"        | A photo or folder it names is not yours, so nothing was changed and no album was made | Wait an hour, when EiN gives it back to you, or ask an administrator to run `staging init --user <your name>` |
+| "Undone in part: …"                                                    | Some files were moved after the decision                                              | Look for them in the place they were moved to                                                                 |
+| "you may only look at … now, and it is not known to be as you made it" | The album has changed since you made it, or was made before EiN kept a record of that | Ask an administrator to undo it                                                                               |
+| "… is there again: move it away to undo this"                          | A file or group has the place in staging that Undo needs                              | Move or rename it, then **Undo** again on the **Done** tab                                                    |
 
 The commands behind these pages, for use in the terminal, are under `staging` in the
 [Archive commands](commands.md#staging).

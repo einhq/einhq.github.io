@@ -271,12 +271,8 @@ alone are made again.</p>
 <td><code>regenerate --prune /archive</code></td>
 </tr>
 <tr>
-<td>See how many old copies of tapes show combs</td>
+<td>See how many old copies of tapes show combs still</td>
 <td><code>renditions-deinterlace</code></td>
-</tr>
-<tr>
-<td>Make those again, deinterlaced</td>
-<td><code>renditions-deinterlace --apply</code></td>
 </tr>
 </tbody></table>
 </div>
@@ -355,15 +351,11 @@ While fingerprint work waits, the scan announces nothing.</p>
 <td>See how many videos lack a keyframe</td>
 <td><code>keyframes-repair</code></td>
 </tr>
-<tr>
-<td>Make their fingerprints and picture vectors again</td>
-<td><code>keyframes-repair --apply</code></td>
-</tr>
 </tbody></table>
 </div>
 <p>A video gets eight fingerprints and eight picture vectors, each from a keyframe. Versions 0.6.6 to 0.6.11 of
 the media service left out the first keyframe of some videos, old XviD films above all, on a machine with a graphics card.
-Such a video is still found, but not by how it begins. Nothing makes them again until you run the last command.</p>
+Such a video is still found, but not by how it begins. EiN makes theirs again by itself <a href="../admin/updating.html#repairs-after-an-update">after the update</a>.</p>
 <h2 id="text-and-transcripts">Text and transcripts<a class="anchor" href="#text-and-transcripts" aria-label="Link to this section"></a></h2>
 <p>In a folder that wants <code>text</code>, the text written in a picture is read once the picture is
 (<code>media-ocr</code>, <code>read-text</code>), and a PDF, plain text, Word or OpenDocument text file&#39;s text once its

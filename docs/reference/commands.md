@@ -2,7 +2,7 @@
 
 # Commands
 
-Every command an EiN with all its modules has: 547 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
+Every command an EiN with all its modules has: 559 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
 
 ## Reading an entry
 
@@ -21,7 +21,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Core
 
-[All 253 in full](commands-core.md).
+[All 258 in full](commands-core.md).
 
 | Command | What it does |
 | --- | --- |
@@ -46,6 +46,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [chown](commands-core.md#chown) | Change file owner and group. |
 | [clear](commands-core.md#clear) | Clear the terminal screen. |
 | [comment](commands-core.md#comment) | Manage comments on a node (list, add, remove) |
+| [comments-repair](commands-core.md#comments-repair) | Close the comments an earlier release left readable, by their path, by someone who is not signed in, by way of any share link, and those on a document to whoever has its link; whoever else reads what a comment is on, by the link of an album or a photo too, reads it as before. |
 | [completion](commands-core.md#completion) | Spec-driven completion helpers. |
 | [completion-arg](commands-core.md#completion-arg) | Autocomplete a command argument. |
 | [completion-commands](commands-core.md#completion-commands) | Autocomplete a command name, without the subcommands of groups. |
@@ -116,6 +117,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [head](commands-core.md#head) | Output the first part of files, logs, or stdin; on a queue, the next entries without consuming them. |
 | [health](commands-core.md#health) | Say whether the system is healthy, catching up, stuck or needs a person, and the checks that decide it. |
 | [hidden](commands-core.md#hidden) | Show hidden things in this shell, or with --session the whole sign-in, after entering your password again; or hide them again. Without on or off, say whether they show. |
+| [hidden-repair](commands-core.md#hidden-repair) | Hide what was added to a hidden folder or album by an earlier release, which hid it only for as long as it lay there. |
 | [host-metrics](commands-core.md#host-metrics) | The machine's CPU and memory, this container's share of each, and event-loop lag now, with their recent history from metrics-sampler. |
 | [http-server](commands-core.md#http-server) | Start an HTTP server. |
 | [info](commands-core.md#info) | Display node ID and type. |
@@ -196,18 +198,21 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [relate](commands-core.md#relate) | Create a bidirectional relation between two nodes. |
 | [relations-guard](commands-core.md#relations-guard) | Remove reciprocal relation links when one side is deleted (long-running) |
 | [renditions](commands-core.md#renditions) | The renditions made of every picture, video and recording, by role, from /etc/renditions.yaml. |
+| [repairs](commands-core.md#repairs) | List what mends data an earlier release stored wrong, which EiN runs by itself once after an update, run one now, or leave one be. |
 | [resolve-id](commands-core.md#resolve-id) | Resolve node ID to path. |
+| [restore-check](commands-core.md#restore-check) | After a restore of the database onto files of a later moment: find the stored files that have no node, the files whose bytes are gone or damaged, and those written since. |
 | [rev](commands-core.md#rev) | Reverse lines character-wise. |
 | [rm](commands-core.md#rm) | Remove (delete) files or directories. |
 | [rmdir](commands-core.md#rmdir) | Remove empty directories. |
 | [runas](commands-core.md#runas) | Run a command line as another account, with only that account's rights and settings: for a service doing work on someone's behalf. |
 | [scp](commands-core.md#scp) | Copy files between EiN and another machine over SSH (members of group ssh) |
 | [search](commands-core.md#search) | Faceted search over content: text, time, region, kind, tags, subjects (people, locations, devices) and containers. |
+| [search-device](commands-core.md#search-device) | Search devices by label, name, make, model or serial number. |
 | [sed](commands-core.md#sed) | Stream editor for filtering and transforming text. |
 | [seq](commands-core.md#seq) | Print a sequence of numbers. |
 | [service](commands-core.md#service) | Manage system services. |
 | [service-add](commands-core.md#service-add) | Add a service by linking to a service script directory. |
-| [service-disable](commands-core.md#service-disable) | Disable a service. |
+| [service-disable](commands-core.md#service-disable) | Disable a service: EiN no longer starts it, and one that waits to be restarted is stopped. |
 | [service-enable](commands-core.md#service-enable) | Enable a service. |
 | [service-list](commands-core.md#service-list) | List services, with the module that ships each and how often it has restarted. |
 | [service-remove](commands-core.md#service-remove) | Remove a service. |
@@ -289,7 +294,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Archive
 
-[All 160 in full](../archive/commands.md).
+[All 162 in full](../archive/commands.md).
 
 | Command | What it does |
 | --- | --- |
@@ -303,6 +308,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [album-rename](../archive/commands.md#album-rename) | Give an album another slug, moving every link to it along (its photos in other places, covers, neighbours in a series) |
 | [album-span](../archive/commands.md#album-span) | Write an album's time span (timeStart/timeEnd/mediaCount) onto the album node: its media's, widened to the days set by hand (spanStart/spanEnd) and to its trip. |
 | [album-stack](../archive/commands.md#album-stack) | Reconcile album-local stacks of consecutive, perceptually similar photos. |
+| [album-stack-repair](../archive/commands.md#album-stack-repair) | Give the stack folders in photos that an earlier version made as the administrator's the owner and access of their photo. |
 | [anniversaries](../archive/commands.md#anniversaries) | Birthdays, memorials and wedding anniversaries around a day, nearest first, with the age or years married. |
 | [archive-bridge](../archive/commands.md#archive-bridge) | Derive the archive's domain events, of its media analysis, staging, albums and locations, from VFS mutations (long-running) |
 | [archive-parse](../archive/commands.md#archive-parse) | Turn a written search into search filters (kinds, years, people and locations as subjects, an area, what the pictures show) |
@@ -341,7 +347,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [face-doubt](../archive/commands.md#face-doubt) | Question whether regions show the person they are assigned to. |
 | [face-merge](../archive/commands.md#face-merge) | Merge two faces of one file that are the same face: keep one box, remove the other, and keep the person a human decided. |
 | [face-rematch](../archive/commands.md#face-rematch) | Decide faces without a named person again, and put the ones that match somebody named on them. |
-| [face-remove](../archive/commands.md#face-remove) | Remove a face and its person when it was the person's only unidentified face. |
+| [face-remove](../archive/commands.md#face-remove) | Remove faces, and the unidentified people left with none. |
 | [face-reset](../archive/commands.md#face-reset) | Undo automatic face→person assignments by provenance, leaving manual ones intact. |
 | [face-set-box](../archive/commands.md#face-set-box) | Change a region's box and regenerate its preview crop; a moved face stops voting in recognition. |
 | [file-set-description](../archive/commands.md#file-set-description) | Set a file's hand-written description. |
@@ -396,6 +402,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [person-list](../archive/commands.md#person-list) | List the named people, with how many files of the library each is seen or heard in. |
 | [person-merge](../archive/commands.md#person-merge) | Merge people into another (faces, events, relations and links to them move; the sources are removed) |
 | [person-name](../archive/commands.md#person-name) | Name an unidentified person and move them into /people. |
+| [person-prune](../archive/commands.md#person-prune) | Take away the unidentified people whose every face the detector was too unsure of to start a person, and leave those faces without a person. |
 | [person-relatives](../archive/commands.md#person-relatives) | Who a kin phrase reaches from a person through the family tree: 'moster', 'mammas syster', 'barn', 'my father's brother'. |
 | [person-remove](../archive/commands.md#person-remove) | Remove a relationship between two persons (both sides) |
 | [person-remove-home](../archive/commands.md#person-remove-home) | Remove a person↔location residence relation (both halves) |
@@ -520,7 +527,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Documents
 
-[All 19 in full](../documents/commands.md).
+[All 21 in full](../documents/commands.md).
 
 | Command | What it does |
 | --- | --- |
@@ -530,7 +537,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [document-file](../documents/commands.md#document-file) | File documents into /archive/documents, each in the folder Where documents are filed (CFG_DOCUMENTS_PATH) makes of its date, correspondent and type. |
 | [document-merge](../documents/commands.md#document-merge) | Merge PDF documents into one, their pages one after another in the order given. It is described as the first of them is, and by the others where that says nothing, with the tags of all; only who may read every one of them may read it. Its text is read again, and the documents merged go to the trash together. |
 | [document-pages](../documents/commands.md#document-pages) | Turn, remove and reorder a PDF document's pages, each named by its number in the document as it is. The new PDF takes the document's name, permissions and description, its text is read again, and the old one goes to the trash. With no change asked for, say how many pages it has and draw them small on one picture. |
-| [document-scan](../documents/commands.md#document-scan) | Make photos of a paper a document: each page found in its photo, flattened, stood up and evenly lit, one PDF of them in their order, the photos kept until it is filed. With --inbox, as the documents inbox does with a photo put in it: one loose in the inbox becomes a document of its own, and those in a folder of the inbox one together once no photo has come into it for a minute. |
+| [document-scan](../documents/commands.md#document-scan) | Make photos of a paper a document: each page found in its photo, flattened, stood up and evenly lit, one PDF of them in their order, the photos kept until it is filed. A share link to a photo opens that photo alone, not the document. With --inbox, as the documents inbox does with a photo put in it: one loose in the inbox becomes a document of its own, and those in a folder of the inbox one together once no photo has come into it for a minute. |
 | [document-searchable](../documents/commands.md#document-searchable) | Make scanned documents' searchable PDFs: a scanned PDF's or a photographed page's text read and laid invisibly over the words, kept beside the original as searchable.pdf. |
 | [document-set](../documents/commands.md#document-set) | Say what a document is: its title, correspondent, type, date, tags, archive serial number, note and its fields' values; one given empty is taken away. |
 | [document-show](../documents/commands.md#document-show) | Say what is known about a document: its title, correspondent, type, date, tags, archive serial number, note and fields, such as what it costs and when it is due or expires; document-text prints what it says. |
@@ -542,6 +549,8 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [document-view](../documents/commands.md#document-view) | Save a view of the library under a name, the household's or one's own (--mine), replacing the one of that name: what it narrows to, what it is sorted by and the fields it shows. Named alone, an existing view is pinned to one's own sidebar, unpinned or removed. |
 | [document-views](../documents/commands.md#document-views) | List the saved views of the library: one's own in ~/.documents/views, and the household's in /archive/documents/views that one's own do not shadow. |
 | [documents](../documents/commands.md#documents) | List the documents in /archive/documents, those filed and those waiting in the inbox, by date or a field, narrowed by fields' values and found by words, or as a saved view shows them. |
+| [documents-repair](../documents/commands.md#documents-repair) | Find the documents and folders that someone who is not signed in could read, by way of any share link, and close them, and keep the note, tags and fields of every document from whoever has a link to it; everyone with an account reads them as before. |
+| [events-documents](../documents/commands.md#events-documents) | Home's events from the documents: those you can read that fall due or run out around a day, by their Due and Expires fields. |
 | [search-paperwork](../documents/commands.md#search-paperwork) | Search the documents of /archive/documents by title, file name or note, by the words their text holds, and by what it is about. |
 
 ## Media service
@@ -565,7 +574,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Games
 
-[All 13 in full](../games/commands.md).
+[All 14 in full](../games/commands.md).
 
 | Command | What it does |
 | --- | --- |
@@ -579,13 +588,14 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [games-new](../games/commands.md#games-new) | Make a new game of a game module in /archive/games, empty, for an upload to fill: the Games page makes one for each game dropped on it. It takes the name given, or the first free one after it, 'name (2)' and on. |
 | [games-of](../games/commands.md#games-of) | List one game module's games as its list command answers them, run as the caller, all it says of each kept: what its page plays them with. With a path, only the game there, as someone who opened a share link to it reads it, once the path is a game of the module's. |
 | [games-relay](../games/commands.md#games-relay) | Run the games hosted of every game module whose players play peer to peer, passing each player's datagrams to the others; no game runs on the server (the games-relay service) |
+| [games-repair](../games/commands.md#games-repair) | Find the games, and the files and folders in them, that someone who is not signed in could read, by way of any share link, and close them; everyone with an account reads them as before, and so does whoever has a link to the game. |
 | [games-servers](../games/commands.md#games-servers) | List the games people host, of every game module or of one, with who plays in each. |
 | [games-stop](../games/commands.md#games-stop) | Stop a hosted game, which drops everyone in it; the one who hosted it or an administrator may. |
 | [search-game](../games/commands.md#search-game) | Search the games in /archive/games by their title, or by their genre, developer, publisher, platform or description. |
 
 ## Media
 
-[All 26 in full](../media/commands.md).
+[All 27 in full](../media/commands.md).
 
 | Command | What it does |
 | --- | --- |
@@ -595,6 +605,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [exif-extract](../media/commands.md#exif-extract) | Read a media file's metadata: the probe's dump and what it says of the file under metadata/exif, and its mimetype, dimensions, angle, duration, codec, whether a video is interlaced and whether it can be decoded on the file. Each module's hold command runs first, and a file it holds is not read unless forced. |
 | [file-crop](../media/commands.md#file-crop) | Cut a part of a picture out at its own resolution, into a new file. |
 | [file-restore](../media/commands.md#file-restore) | Restore a photo into a new version beside it: faded colours back, dust and scratches filled, blur taken out, grain lessened, a black-and-white one coloured, a small one enlarged; or a video: noise lessened, shake taken out. |
+| [file-set-chapters](../media/commands.md#file-set-chapters) | Set where a video's chapters start, by hand: add, remove or move a cut. |
 | [file-set-text](../media/commands.md#file-set-text) | Write the text in a picture by hand, in place of what was read from it. |
 | [file-set-text-language](../media/commands.md#file-set-text-language) | Set the language the text in a picture is written in (or auto), and read the picture again in it. |
 | [file-set-transcript](../media/commands.md#file-set-transcript) | Write what is said in a video or a recording by hand, in place of the transcript, from WebVTT on stdin. |
@@ -618,7 +629,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Recipes
 
-[All 8 in full](../recipes/commands.md).
+[All 9 in full](../recipes/commands.md).
 
 | Command | What it does |
 | --- | --- |
@@ -629,6 +640,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [recipe-rename](../recipes/commands.md#recipe-rename) | Give recipes the address their title gives now, or another, moving every link to them along. recipe-set does it by itself when the title changes. |
 | [recipe-set](../recipes/commands.md#recipe-set) | Change what a recipe says; a field given empty is taken away, and a new title gives it a new address. |
 | [recipe-show](../recipes/commands.md#recipe-show) | Show a recipe: its facts, ingredients and steps. |
+| [recipes-repair](../recipes/commands.md#recipes-repair) | Find the recipes, and the files and folders in them, that someone who is not signed in could read, by way of any share link, and close them; everyone with an account reads them as before, and so does whoever has a link to the recipe. |
 | [search-recipe](../recipes/commands.md#search-recipe) | Search recipes by title or description. |
 
 ## Todo

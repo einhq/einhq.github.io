@@ -63,16 +63,17 @@ Some of the facts the Media module announces:
 
 And some of the Archive's:
 
-| Fact                          | Announced when                                                        |
-| ----------------------------- | --------------------------------------------------------------------- |
-| `media.metadata.interpreted`  | The Archive has worked out when a file was taken and where            |
-| `media.face.detected`         | A face has been found on a picture (one fact per face)                |
-| `media.faces.completed`       | Face detection is done for a picture, also when it found none         |
-| `media.transcript.generated`  | A video or recording has its transcript                               |
-| `media.position.available`    | A file has a GPS position                                             |
-| `media.album.members-changed` | An album's photos changed                                             |
-| `location.changed`            | A location was made, its shape drawn, or a photo linked to it by hand |
-| `staging.category.changed`    | The files in a staging category changed                               |
+| Fact                          | Announced when                                                              |
+| ----------------------------- | --------------------------------------------------------------------------- |
+| `media.metadata.interpreted`  | The Archive has worked out when a file was taken and where                  |
+| `media.face.detected`         | A face has been found on a picture (one fact per face)                      |
+| `media.faces.completed`       | Face detection is done for a picture or video, also when it found none      |
+| `media.faces.unhidden`        | A file is no longer hidden, and faces in it waited for that to get a person |
+| `media.transcript.generated`  | A video or recording has its transcript                                     |
+| `media.position.available`    | A file has a GPS position                                                   |
+| `media.album.members-changed` | An album's photos changed                                                   |
+| `location.changed`            | A location was made, its shape drawn, or a photo linked to it by hand       |
+| `staging.category.changed`    | The files in a staging category changed                                     |
 
 A fact is a line of JSON. Announcing one is writing that line to `/dev/events`; there is no
 separate command for it. `/dev/events` is the administrator's alone, to write and to read, as is
@@ -107,7 +108,7 @@ trigger:
     mimetype: image/*
   skipIfAttr: facesAt
 
-announces: [media.face.detected, media.faces.completed, staging.category.changed]
+announces: [media.faces.completed, staging.category.changed]
 
 steps:
   detect-faces:
@@ -228,7 +229,7 @@ quote it yourself: `info "$NODE_PATH/exif"`.
 ### What follows from it
 
 `announces` lists the facts that follow from what the steps write, whichever service announces
-them: `media-faces` writes faces, and the Archive then says `media.face.detected`. The engine does
+them: `media-faces` writes faces, and the Archive then says `media.faces.completed`. The engine does
 not read it, and a pipeline without it works the same. It draws the wires out of the pipeline on the
 [map of the pipelines](../admin/processing.md#the-map-of-the-pipelines), and
 `JSON_OUTPUT=1 pipeline list`
@@ -354,8 +355,8 @@ starts its own pipelines:
 5. `media-interpret` writes the photo's date and its position, and its last write becomes
    `media.metadata.interpreted`, which starts `media-faces` for a picture, `media-video-faces` for
    a video, and `media-camera` when the metadata names the camera that made the file.
-6. `media-faces` writes each face it finds under the photo, which becomes `media.face.detected`
-   and starts `media-face-assign`, matching the face to a person.
+6. `media-faces` writes each face it finds under the photo, and its last write becomes
+   `media.faces.completed`, which starts `media-face-assign`, matching the faces to people.
 7. A GPS position becomes `media.position.available`, which starts `media-geocode` for the
    address, and `location.point.changed`, which links the photo to the location that contains it
    and starts `media-weather` for the weather it was taken in.

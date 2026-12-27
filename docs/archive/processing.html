@@ -187,9 +187,9 @@ transcripts, are listed on <a href="../media/index.html#its-pipelines">its page<
 </tr>
 <tr>
 <td><code>media-face-assign</code></td>
-<td><code>media.face.detected</code></td>
-<td>Matches a found face to a person</td>
-<td><code>face-assign</code></td>
+<td><code>media.faces.completed</code>, with faces found, <code>media.faces.unhidden</code></td>
+<td>Matches the faces found in a file to people</td>
+<td><code>person-assign</code></td>
 </tr>
 <tr>
 <td><code>media-voiceprint</code></td>
@@ -207,13 +207,13 @@ transcripts, are listed on <a href="../media/index.html#its-pipelines">its page<
 <td><code>media-speaker-assign</code></td>
 <td><code>media.speakers.detected</code>, <code>media.speakers.face-changed</code></td>
 <td>Decides which person each voice is</td>
-<td><code>speaker-assign</code></td>
+<td><code>person-assign</code></td>
 </tr>
 <tr>
 <td><code>media-speaker-faces</code></td>
 <td><code>media.faces.completed</code>, for a video with voices</td>
 <td>Ties a video&#39;s voices to the faces seen speaking them, once its faces are found</td>
-<td><code>diarize</code>, <code>speaker-assign</code></td>
+<td><code>diarize</code>, <code>person-assign</code></td>
 </tr>
 <tr>
 <td><code>media-camera</code></td>
@@ -373,8 +373,8 @@ media service could not cut during detection is cut once it can.</p>
 <h2 id="the-workers">The workers<a class="anchor" href="#the-workers" aria-label="Link to this section"></a></h2>
 <p>Every kind of work above that is not run by the engine goes as a job into the pool
 <code>/var/pools/media</code>, where the <a href="../media/index.html">Media</a> module&#39;s workers take it: the Archive names
-its kinds for them. <code>media-worker</code> takes the Archive&#39;s <code>unzip</code>, <code>interpret</code>, <code>face-crops</code>, <code>face-assign</code>,
-<code>speaker-assign</code>, <code>dedupe</code>, <code>organize</code> and <code>sidecars</code>, beside the Media module&#39;s own
+its kinds for them. <code>media-worker</code> takes the Archive&#39;s <code>unzip</code>, <code>interpret</code>, <code>face-crops</code>,
+<code>person-assign</code>, <code>dedupe</code>, <code>organize</code> and <code>sidecars</code>, beside the Media module&#39;s own
 <code>ingest</code>, <code>stills</code>, <code>transcode</code> and <code>fingerprint</code>; <code>models</code> takes the Archive&#39;s <code>faces</code>, <code>diarize</code>
 and <code>damage</code>, beside the Media module&#39;s <code>shots</code>, <code>embed-picture</code>, <code>ocr</code>, <code>embed-text</code>, <code>transcribe</code>
 and <code>restore</code>,

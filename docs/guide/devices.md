@@ -29,7 +29,8 @@ draws, `ruby-phone/position` where the phone has been.
 
 ## The Devices page
 
-Open **Devices** in the sidebar, under **Browse**. It has a card for every device you may see: its
+Open **Devices** in the sidebar, under **Browse**, or type a device's name in the
+[finder or on the Search page](search.md) to go to it. It has a card for every device you may see: its
 label, its main value, and badges for **online** or **offline**, what it is (such as **plug** or
 **phone**) and how many endpoints it has. A camera's card shows its picture as it was when the page
 last read the devices. The main value is a temperature when the device has one,

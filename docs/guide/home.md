@@ -47,7 +47,9 @@ offers **Upload**, which opens Staging, when you are signed in.
 
 With the Archive installed, On this day shows the pictures taken on today's date in earlier years,
 News the albums people made lately, and Events the birthdays, memorials and wedding anniversaries
-around today; see [Memories, news and events on Home](../archive/home.md).
+around today; see [Memories, news and events on Home](../archive/home.md). With
+[Todo](../todo/index.md) installed, Events also lists the items due that are yours, and with
+[Documents](../documents/index.md#what-is-due-and-what-runs-out), the bills due and what runs out.
 
 ## The Statistics page
 

@@ -20,8 +20,9 @@ their thumbnails through the [media service](../ems/index.md); the Archive is no
 
 ## Where recipes are
 
-Every recipe is in `/archive/recipes`, one node of type `recipe` each. Everyone signed in can read
-the recipes, and everyone with an account can add and change them.
+Every recipe is in `/archive/recipes`, one node of type `recipe` each. Everyone with an account can
+read the recipes, add to them and change them. Someone who is not signed in sees a recipe only when it
+is [shared with them](../guide/access.md), by a link say, and then that one alone.
 
 A recipe's address is made from its title: the words with a capital each and `_` between them,
 accented letters written without the accent, and signs left out. Wrenfield apple cake is
@@ -49,6 +50,25 @@ page, the map, On this day, search's pictures) leave them out, and it
 [wants only renditions](../concepts/pipelines.md#which-processing-a-folder-wants), so the pictures
 get their thumbnails and nothing else, also when the Archive is installed: no dates, faces, text or
 picture search. The recipes themselves are found by search, by their title and description.
+
+### Recipes from an earlier version
+
+Up to version 0.7.2 of the module, the recipes could also be read by someone who had opened any share
+link, an album's say, and knew EiN's commands. The update closes the recipes to them by itself, once, within minutes of the
+start; with thousands of them it takes some minutes more. Everyone with an account reads what they read
+before, and a link to a recipe still opens it. In EiN's terminal, as the administrator, `recipes-repair`
+says how many recipes, files and folders are still open that way, and `recipes-repair --apply` closes
+them. Run it after restoring a backup or a recipe from the trash from before the update, or after
+moving in files from elsewhere that anyone may read. A recipe you had shared with **Visitors who are
+not signed in** is closed to them too: share it again in its **Access** tab. So are the recipes on a
+screen that shows things as a group other than **Users**, until they are shared with that group.
+
+What is [mounted](../concepts/files.md#mounts-parts-of-the-tree-kept-elsewhere) in the recipes folder is closed too, except where EiN cannot do it:
+a mount that is read-only, or a host folder or an SFTP server, which keeps no access lists, so that closing
+it would close it to everyone with an account too. The rest is closed all the same, and `recipes-repair --apply`
+says how much is left and the first of it, and after four tries the
+[**Status** page](../admin/monitoring.md) says so too. Change the permissions where
+the files are, or leave it be with `repairs skip recipes/others`.
 
 ## Write a recipe
 

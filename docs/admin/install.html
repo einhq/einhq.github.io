@@ -368,7 +368,7 @@ Install? [Y/n]</code></pre></div>
 </tr>
 <tr>
 <td><code>--backup &lt;folder&gt;</code></td>
-<td>Backs up EiN into a new folder in this one, named by the time it began: the database as a dump, <code>.env</code>, and the data folder&#39;s files, older files and modules. EiN is paused for a few seconds of it. A file the backup before holds unchanged is shared with it. Takes <code>--keep</code> and <code>--with-renditions</code> beside it, and no other option. See <a href="data.html#back-up-ein">Back up EiN</a>.</td>
+<td>Backs up EiN into a new folder in this one, named by the time it began: the database as a dump, <code>.env</code>, and the data folder&#39;s files, older files and modules. EiN is paused for a few seconds of it. A file the backup before holds unchanged is shared with it. Takes <code>--keep</code> and <code>--with-renditions</code> or <code>--without-files</code> beside it, and no other option. See <a href="data.html#back-up-ein">Back up EiN</a>.</td>
 </tr>
 <tr>
 <td><code>--keep &lt;n&gt;</code></td>
@@ -377,6 +377,10 @@ Install? [Y/n]</code></pre></div>
 <tr>
 <td><code>--with-renditions</code></td>
 <td>With <code>--backup</code>: takes the renditions along too, which EiN otherwise makes again after a restore.</td>
+</tr>
+<tr>
+<td><code>--without-files</code></td>
+<td>With <code>--backup</code>: takes the database, <code>.env</code> and the modules alone, while EiN runs, for a database on another disk than the originals. See <a href="data.html#back-up-the-database-alone">Back up the database alone</a>.</td>
 </tr>
 <tr>
 <td><code>--restore &lt;folder&gt;</code></td>

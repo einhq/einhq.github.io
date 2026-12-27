@@ -23,7 +23,7 @@ installed.
 
 Who can see and change a node, such as a folder or, with the Archive, an album, a person, a location
 or a camera, set in words with **Access**:
-**Can view** or **Can edit** for people and groups, and links for people without an account. It
+the people and groups who can view it, a group's admins editing it too, and links for people without an account. It
 sets the same mode and access list as `chmod` and `acl`. See [Access](../guide/access.md).
 
 ### Access list

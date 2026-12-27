@@ -14,7 +14,7 @@ that only albums have say so.
 An album, and everything in it, can be seen by:
 
 - **its owner**, usually whoever made it, who can always see and change it;
-- **the people and groups it is shared with**, each with **Can view** or **Can edit**;
+- **the people and groups it is shared with**, who can view it; a group's admins can edit it too;
 - **everyone with an account**, when it is shared with them;
 - **visitors who are not signed in**, only when the administrator lets visitors browse and the
   album is shared with them;
@@ -57,32 +57,32 @@ open the same dialog; see [The visibility chip](#the-visibility-chip). Opened by
 only look, the dialog shows who has access without letting them change it, and says "Only Helen
 Okafor and people who can edit it can change who it is shared with."
 
-![The Access dialog of the album "Sailing in the archipelago": Who can see it with the Hidden switch and the Default and Private buttons; People with access with the Add people or groups box over the owner, Everyone with an account at Can view and Visitors who are not signed in at No access; Share with a link with a Create link button; Close and Save at the foot](../../assets/shots/share.webp "One dialog decides who sees an album and who may change it, and makes the link for someone without an account.")
+![The Access dialog of the album "Sailing in the archipelago": People with access with the Default and Private buttons beside it, the Add people or groups box and a button for the group Wrenfield family over the owner, Everyone with an account with a cross to remove it, and Visitors who are not signed in with its Can view switch off; Hidden with its switch; Share with a link with a Create link button; Close and Save at the foot](../../assets/shots/share.webp "One dialog decides who sees an album and who may change it, and makes the link for someone without an account.")
 
 The dialog is headed with what it is about, such as **Access to “Christmas at the cottage”**, and has
-up to four parts: **Who can see it**, **People with access**, **Share with a link** (albums only)
-and **With their own access** (when some photos have access of their own).
+up to four parts: **People with access**, **Hidden** (for its owner and the administrator),
+**Share with a link** (albums and documents) and **With their own access** (when some photos have access of
+their own).
 
 ## Share an album with people
 
 1. Open the album, choose **Edit**, and then the **Access** tab.
-2. Under **People with access**, click **Add people or groups** and type a name. The list offers
+2. Under **People with access**, press one of your own groups, such as **Family**, on the buttons
+   under the box. For anyone else, click **Add people or groups** and type a name. The list offers
    **Everyone with an account** first, then groups, such as **Family (group)**, then people, such as
-   **Jon Wrenfield (jon)**. Choose one. The new row starts at **Can view**.
-3. To let someone change the album too, open the menu at the right of their row and choose
-   **Can edit**.
-4. To take someone away, open the same menu and choose **Remove access**.
-5. Choose **Save**.
+   **Jon Wrenfield (jon)**. Choose one. The new row can view the album.
+3. To take someone away, press the cross at the right of their row, **Remove access**.
+4. Choose **Save**.
 
 Nothing changes until you choose **Save**, and closing the dialog drops your changes.
 
-### Who can see it, and the two presets
+The buttons are the groups you belong to that are not on the list yet. The groups EiN makes itself,
+such as **Users**, those that open a feature, such as **ssh**, and the group of your own account are
+not among them, but the box finds them.
 
-The top of the dialog says in a sentence who can see the album, with the
-[visibility chip](#the-visibility-chip) beside the heading. The sentence follows your changes before
-you save, so you can see what a change will do.
+### The two presets
 
-Two buttons fill the list for you:
+Two buttons beside **People with access** fill the list for you:
 
 | Button      | What it sets                                                                                                       |
 | ----------- | ------------------------------------------------------------------------------------------------------------------ |
@@ -120,16 +120,19 @@ the album is shared with, each row with a picture, a name and a line under it:
 
 When the list is empty, it says "Nobody else has access."
 
-Each row's menu sets what they may do:
+Everyone on the list can open the album and its pictures, and download them. The cross at the right
+of a row, **Remove access**, takes the row away when you save. To let someone change the album too,
+make them an admin of a group it is shared with (below).
 
-| Level             | What the menu says                           | What it allows                                                                                                            |
-| ----------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| **Can view**      | See it and download it                       | Open the album and its pictures, and download them.                                                                       |
-| **Can edit**      | Also add to it, change it and delete from it | Everything above, and add pictures, change them, delete from the album, and change who it is shared with, links included. |
-| **Remove access** |                                              | Takes the row away when you save.                                                                                         |
+A row can also say "Everyone in it can edit", or "Can edit" for a person: the album was given that
+right by the administrator's default sharing, in the terminal, or by an earlier version of EiN. They
+can then add pictures, change them, delete from the album, and change who it is shared with, links
+included. **Save** keeps it. To let them only view the album, remove the row and add it again.
 
-Give **Can edit** only to people you trust with the album: they can share it further or make it
-private. They cannot take it from you: what the owner may do with it stays the owner's to change.
+> [!NOTE]
+> The dialog does not give a whole group, or one person, the right to edit. In the terminal,
+> `access-set <album> -m g:family:rwx` does, and `-m u:jon:rwx` for a person; see
+> [Permissions in depth](../admin/permissions.md).
 
 Groups are made by the administrator, under **Settings → Groups** (see
 [Accounts and groups](../admin/accounts.md)). To share with part of the family only, ask for a
@@ -137,10 +140,10 @@ group such as `family`, then share with the group rather than with each person. 
 can rest the pointer on a group's row to see who is in it, its admins marked **Admin**.
 
 A group can have **admins**, members who edit whatever the group may view. Sharing an album with
-**Family** at **Can view** then lets everyone in the family see it and the family's admins change
+**Family** then lets everyone in the family see it and the family's admins change
 it too, without a second row for them; taking someone's admin role away takes that with it. The
 group's row says so under its name, such as "Its admin Helen can edit", as soon as you add the group
-or set it to **Can view**, before you save; past three names it counts the rest. An
+before you save; past three names it counts the rest. An
 album the administrator owns is the exception: a group's admins never edit it through the role. A
 group's admins also add and remove its members, under **Settings → Groups**. The administrator
 names them; see
@@ -150,8 +153,7 @@ names them; see
 
 **Visitors who are not signed in** is a row of its own, under the others. It is there when the
 administrator lets visitors browse EiN without an account, and then says "Anyone who opens EiN,
-without an account". Its menu has only **Can view** and **No access**: visitors never change
-anything.
+without an account". Its one switch is **Can view**: visitors never change anything.
 
 When visitors may not browse, the row is shown only on something already shared with them, and
 says "This EiN asks visitors to sign in, so they see it only once it lets them browse." To let one
@@ -200,7 +202,8 @@ opened a link never see the chip: they are not told who else can see something.
 ## Share an album with a link
 
 A link lets someone without an account see one album, without signing in. The dialog makes links
-for what a module offers them for: albums, which come with the Archive, and dashboards, whose
+for what a module offers them for: albums, which come with the Archive, a single document of the
+[Documents](../documents/index.md#send-a-document-to-someone-without-an-account) module, and dashboards, whose
 **display links** show them on a screen that never signs in; see
 [Show a dashboard on a screen](../dashboard/screens.md).
 
@@ -296,10 +299,12 @@ With the Archive installed:
 
 - **Photos in an album:** select them and choose **Hide** in the selection bar's **Actions**, beside
   **Make private**. When every selected photo is hidden it says **Unhide**.
-- **A photo, an album or a folder:** open its **Access** (an album's is a tab under **Edit**) and turn on **Hidden** under **Who can see it**
+- **A photo, an album or a folder:** open its **Access** (an album's is a tab under **Edit**) and turn on the switch under **Hidden**
   ("Seen only while hidden things are shown, by whoever may see it, with everything in it."), then
-  **Save**. An album or folder is hidden with everything in it, and so is what you add to it later,
-  for as long as it lies there.
+  **Save**. An album or folder is hidden with everything in it.
+
+What anyone adds to a hidden album or folder later, by uploading, copying or moving it there, is hidden
+too, like what was there when you hid it: `@hidden` finds it, and it stays hidden when you move it out.
 
 Only the owner, or the administrator, hides something or shows it again; the switch is there for
 them alone. No password is needed. While your sign-in does not show hidden things, what you hid is
@@ -342,6 +347,12 @@ not show them, only the administrator's password does.
 To show something again for good, show hidden things, then choose **Unhide** in the selection bar
 or turn **Hidden** off in its Access dialog and **Save**.
 
+An album or folder shows again with what is in it, also what was added later or hidden by itself. When
+you turn **Hidden** off, the dialog says how many files that is before you save, "12 hidden files in it
+show again with it, whether hidden with it, added later or hidden by itself.", and how many stay hidden:
+those someone else owns, which only they or the administrator show again, and those with their own
+access, which you show one by one.
+
 ### Make photos or an album private
 
 - **Photos in an album:** select them and choose **Make private** (the lock) in the selection bar's
@@ -375,19 +386,37 @@ After `hidden on --session`, the page the terminal is in loads again, as after *
 `--hide` hides it. For private, `--mode 0700` leaves it to you alone, `-b` takes away the people and
 groups it was shared with, `--drop-links` its share links, and `--pin` keeps it so when the album's
 sharing changes. `--unhide` shows it again; only its owner, or the administrator, hides or shows something,
-and showing it again takes seeing it first. A recursive `access-set --mode` or `chmod` keeps what
+and showing it again takes seeing it first. It says how many files show again, and how many stay
+hidden. A recursive `access-set --mode` or `chmod` keeps what
 is hidden below hidden.
 
 `--hide` alone hides something and leaves its sharing as it is: whoever it is shared with still
 sees it, but only while they show hidden things themselves. A hidden folder or album hides
 everything under it, even what is not hidden itself.
 
+In EiN 0.3.16 and earlier, what was added to a hidden album or folder was hidden only for as long as it
+lay there, and `@hidden` left it out. [`hidden-repair`](../reference/commands-core.md#hidden-repair) hides
+what was added then. It cannot tell it from what was not hidden for another reason: something you showed
+again by itself inside a hidden folder, or someone else's photo that was in the album when you hid it. Someone
+else's stays hidden when you show the album again, until they or the administrator show it. So EiN does not
+run it by itself: when it finds any, the [Status page](../admin/monitoring.md) asks the administrator
+([Repairs after an update](../admin/updating.md#repairs-after-an-update)). See first what it would hide, each with its
+owner's number, then choose one of the last two:
+
+```bash
+# in EiN's terminal, as the administrator
+hidden-repair -v
+repairs run core/hidden    # hide them
+repairs skip core/hidden   # leave them as they are
+```
+
 Keep in mind:
 
 - **Nobody sees it without showing hidden things**, its owner, the people it is shared with and an
   administrator in admin mode alike.
 - **A photo also kept elsewhere** (a hard link from another album) is hidden there as well once the
-  photo itself is hidden, which hiding an album does for everything in it.
+  photo itself is hidden, which hiding an album does for everything in it. Adding one to a hidden
+  album with a hard link does not hide it: it is still in sight where it was.
 - `access-info` on it says `"hidden": true`, and its list of who has access says who sees it once
   they show hidden things.
 - **Nothing derived from it gives it away.** Album, label and place counts, album and person covers,
@@ -504,10 +533,10 @@ If something behaves as though it holds more than you see, ask its owner or the 
 
 ## When something goes differently
 
-**There is no Edit or Access button.** You may not change the album, person or file. Ask its owner to give
-you **Can edit**, or to share it for you.
+**There is no Edit or Access button.** You may not change the album, person or file. Ask its owner to share
+it for you, or the administrator to make you an admin of a group it is shared with.
 
-**Someone you did not give Can edit changes the album.** They are an admin of a group the album is
+**Someone changes the album whom you only let view it.** They are an admin of a group the album is
 shared with; for the administrator, `access-info` names them with `via: group-admin` and the group. Share it with a group
 they are no admin of, or ask the administrator to change the group's admins.
 

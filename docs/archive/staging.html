@@ -1049,6 +1049,10 @@ the organizer keeps, <strong>in part</strong> for a decision that stopped part-w
 </ul>
 <p>The message says &quot;Undone:&quot; and what was undone. A file that was moved after the decision stays where it is: &quot;Undone in
 part: some files have moved since, and stay where they are&quot;.</p>
+<p>A new album may belong to someone else once it is made, and you may only look at it (the
+administrator&#39;s <a href="../admin/permissions.html#the-default-sharing">default sharing</a> decides). You can
+still undo it while it is as you made it. Once a photo in it was added, moved, renamed or closed to
+you, only an administrator can.</p>
 <p>In the <strong>Sort</strong> tab, <kbd>Z</kbd> undoes the decisions of this visit, newest first; one still
 waiting to be carried out is cancelled instead. With nothing left, it says &quot;Nothing to undo from
 this visit; the Done tab lists every decision.&quot; Opening another tab of the category is
@@ -1099,9 +1103,24 @@ header has the pen to rename it, the <a href="#add-to-existing">Add to existing<
 <td>Move or discard its files first</td>
 </tr>
 <tr>
+<td>&quot;nothing was filed: … cannot be moved, as you may not change …&quot;</td>
+<td>A photo or folder it names is not yours, so nothing was changed and no album was made</td>
+<td>Wait an hour, when EiN gives it back to you, or ask an administrator to run <code>staging init --user &lt;your name&gt;</code></td>
+</tr>
+<tr>
 <td>&quot;Undone in part: …&quot;</td>
 <td>Some files were moved after the decision</td>
 <td>Look for them in the place they were moved to</td>
+</tr>
+<tr>
+<td>&quot;you may only look at … now, and it is not known to be as you made it&quot;</td>
+<td>The album has changed since you made it, or was made before EiN kept a record of that</td>
+<td>Ask an administrator to undo it</td>
+</tr>
+<tr>
+<td>&quot;… is there again: move it away to undo this&quot;</td>
+<td>A file or group has the place in staging that Undo needs</td>
+<td>Move or rename it, then <strong>Undo</strong> again on the <strong>Done</strong> tab</td>
 </tr>
 </tbody></table>
 </div>

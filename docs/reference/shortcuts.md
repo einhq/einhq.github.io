@@ -69,7 +69,7 @@ shows how to give an entry a key, change one, or take one away.
 
 These keys are EiN's own and no sidebar or top-bar entry can take them: <kbd>Ctrl</kbd>+<kbd>K</kbd>,
 <kbd>?</kbd>, and <kbd>Alt</kbd> with <kbd>T</kbd>, <kbd>N</kbd>, <kbd>M</kbd>, <kbd>W</kbd>,
-<kbd>←</kbd>, <kbd>→</kbd>, <kbd>↑</kbd> or <kbd>↓</kbd>.
+<kbd>←</kbd>, <kbd>→</kbd>, <kbd>↑</kbd> or <kbd>↓</kbd>, however the entry writes it.
 
 ## The finder and search boxes
 
@@ -162,11 +162,6 @@ explains them.
 | <kbd>Alt</kbd>+<kbd>M</kbd>                               | Fill the window, or go back to half of it           |
 | <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd> | Previous / next tab                                 |
 | <kbd>Alt</kbd>+<kbd>↑</kbd> / <kbd>Alt</kbd>+<kbd>↓</kbd> | A tenth of the window shorter / taller              |
-
-> [!NOTE]
-> On a Mac, ⌥ with a letter types a character of its own (⌥T types †), so ⌥T, ⌥N, ⌥W and ⌥M may
-> not reach the terminal. Use the terminal button in the top bar and the buttons in the tab bar
-> instead. ⌥ with an arrow key works.
 
 The command line is edited with bash's keys: <kbd>Tab</kbd> completes, <kbd>↑</kbd> and
 <kbd>↓</kbd> walk your history, <kbd>Ctrl</kbd>+<kbd>R</kbd> searches it (and does not reload the

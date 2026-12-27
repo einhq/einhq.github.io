@@ -2,9 +2,9 @@
 
 # Core commands
 
-The commands every EiN has, whatever modules it runs. 253 of them, by name. Every command also says this with `--help`; [Commands](commands.md) explains how to read an entry.
+The commands every EiN has, whatever modules it runs. 258 of them, by name. Every command also says this with `--help`; [Commands](commands.md) explains how to read an entry.
 
-[abspath](#abspath) · [access](#access) · [access-info](#access-info) · [access-log](#access-log) · [access-log-purge](#access-log-purge) · [access-set](#access-set) · [acl](#acl) · [admin](#admin) · [app-password](#app-password) · [app-sign-in](#app-sign-in) · [attrs](#attrs) · [audit](#audit) · [awk](#awk) · [base64](#base64) · [basename](#basename) · [bash](#bash) · [cat](#cat) · [chmod](#chmod) · [chown](#chown) · [clear](#clear) · [comment](#comment) · [completion](#completion) · [completion-arg](#completion-arg) · [completion-commands](#completion-commands) · [completion-entity](#completion-entity) · [completion-group](#completion-group) · [completion-path](#completion-path) · [completion-subcommand](#completion-subcommand) · [completion-user](#completion-user) · [config](#config) · [config-get](#config-get) · [config-list](#config-list) · [config-publish](#config-publish) · [config-set](#config-set) · [config-unset](#config-unset) · [cp](#cp) · [curl](#curl) · [cut](#cut) · [date](#date) · [detach](#detach) · [device-app](#device-app) · [device-config](#device-config) · [device-create](#device-create) · [device-forget](#device-forget) · [device-history](#device-history) · [device-key](#device-key) · [device-label](#device-label) · [device-show](#device-show) · [devices](#devices) · [df](#df) · [dirname](#dirname) · [dmesg](#dmesg) · [docs](#docs) · [docs-commands](#docs-commands) · [docs-env](#docs-env) · [docs-find](#docs-find) · [docs-node-types](#docs-node-types) · [du](#du) · [edit](#edit) · [env](#env) · [events](#events) · [facets](#facets) · [file-stat](#file-stat) · [file-sync](#file-sync) · [find](#find) · [find-containing](#find-containing) · [find-nearby](#find-nearby) · [find-similar](#find-similar) · [fold](#fold) · [gauges](#gauges) · [grep](#grep) · [group](#group) · [group-add-member](#group-add-member) · [group-create](#group-create) · [group-delete](#group-delete) · [group-exists](#group-exists) · [group-home](#group-home) · [group-info](#group-info) · [group-is-member](#group-is-member) · [group-list](#group-list) · [group-members](#group-members) · [group-remove-member](#group-remove-member) · [group-rename](#group-rename) · [group-resolve](#group-resolve) · [group-set-role](#group-set-role) · [group-update](#group-update) · [gunzip](#gunzip) · [gzip](#gzip) · [head](#head) · [health](#health) · [hidden](#hidden) · [host-metrics](#host-metrics) · [http-server](#http-server) · [info](#info) · [jq](#jq) · [label](#label) · [labels](#labels) · [ln](#ln) · [log-append](#log-append) · [log-read](#log-read) · [login](#login) · [logout](#logout) · [ls](#ls) · [members](#members) · [metrics-sampler](#metrics-sampler) · [mime](#mime) · [mkbuf](#mkbuf) · [mkdir](#mkdir) · [mkfile](#mkfile) · [mklog](#mklog) · [mknode](#mknode) · [mkpool](#mkpool) · [mkqueue](#mkqueue) · [mkrouter](#mkrouter) · [mod](#mod) · [mod-cache](#mod-cache) · [mod-changelog](#mod-changelog) · [mod-groups](#mod-groups) · [mod-info](#mod-info) · [mod-install](#mod-install) · [mod-list](#mod-list) · [mod-outdated](#mod-outdated) · [mod-remove](#mod-remove) · [mod-search](#mod-search) · [mod-setup](#mod-setup) · [mod-status](#mod-status) · [mount](#mount) · [mv](#mv) · [news](#news) · [nohup](#nohup) · [onthisday](#onthisday) · [parse-search](#parse-search) · [path-follower](#path-follower) · [path-moved](#path-moved) · [pipeline](#pipeline) · [pipeline-cancel](#pipeline-cancel) · [pipeline-define](#pipeline-define) · [pipeline-engine](#pipeline-engine) · [pipeline-heal](#pipeline-heal) · [pipeline-instances](#pipeline-instances) · [pipeline-list](#pipeline-list) · [pipeline-overview](#pipeline-overview) · [pipeline-prune](#pipeline-prune) · [pipeline-remove](#pipeline-remove) · [pipeline-repair](#pipeline-repair) · [pipeline-rerun](#pipeline-rerun) · [pipeline-restart](#pipeline-restart) · [pipeline-start](#pipeline-start) · [pipeline-status](#pipeline-status) · [pipeline-step-restart](#pipeline-step-restart) · [pipeline-undefine](#pipeline-undefine) · [pipeline-worker](#pipeline-worker) · [pool](#pool) · [pool-add](#pool-add) · [pool-cancel](#pool-cancel) · [pool-claim](#pool-claim) · [pool-list](#pool-list) · [pool-purge](#pool-purge) · [pool-retry](#pool-retry) · [pool-stat](#pool-stat) · [pool-wake](#pool-wake) · [position-get](#position-get) · [position-set](#position-set) · [props](#props) · [ps](#ps) · [queue-dead](#queue-dead) · [queue-peek](#queue-peek) · [reach-check](#reach-check) · [relate](#relate) · [relations-guard](#relations-guard) · [renditions](#renditions) · [resolve-id](#resolve-id) · [rev](#rev) · [rm](#rm) · [rmdir](#rmdir) · [runas](#runas) · [scp](#scp) · [search](#search) · [sed](#sed) · [seq](#seq) · [service](#service) · [service-add](#service-add) · [service-disable](#service-disable) · [service-enable](#service-enable) · [service-list](#service-list) · [service-remove](#service-remove) · [service-restart](#service-restart) · [service-start](#service-start) · [service-start-all](#service-start-all) · [service-status](#service-status) · [service-stop](#service-stop) · [service-stop-all](#service-stop-all) · [session-reap](#session-reap) · [sh](#sh) · [share-link](#share-link) · [show-as](#show-as) · [sleep](#sleep) · [sort](#sort) · [ssh](#ssh) · [ssh-copy-id](#ssh-copy-id) · [ssh-keygen](#ssh-keygen) · [ssh-server](#ssh-server) · [star](#star) · [stat](#stat) · [stats-overview](#stats-overview) · [stream-file](#stream-file) · [stream-page](#stream-page) · [supervisor](#supervisor) · [supervisor-install](#supervisor-install) · [supervisor-remove](#supervisor-remove) · [supervisor-status](#supervisor-status) · [supervisor-update](#supervisor-update) · [system-info](#system-info) · [tail](#tail) · [tar](#tar) · [tier-repair](#tier-repair) · [top](#top) · [tr](#tr) · [trash](#trash) · [truncate](#truncate) · [ui-build](#ui-build) · [ui-icons](#ui-icons) · [ui-nav](#ui-nav) · [ui-notice](#ui-notice) · [uniq](#uniq) · [unmount](#unmount) · [unrelate](#unrelate) · [unzip](#unzip) · [user](#user) · [user-create](#user-create) · [user-delete](#user-delete) · [user-disable](#user-disable) · [user-elevate](#user-elevate) · [user-enable](#user-enable) · [user-exists](#user-exists) · [user-groups](#user-groups) · [user-id](#user-id) · [user-info](#user-info) · [user-invite](#user-invite) · [user-invite-accept](#user-invite-accept) · [user-list](#user-list) · [user-passwd](#user-passwd) · [user-rename](#user-rename) · [user-resolve](#user-resolve) · [user-set-primary-group](#user-set-primary-group) · [user-update](#user-update) · [user-whoami](#user-whoami) · [uuid](#uuid) · [volatile-check](#volatile-check) · [wc](#wc) · [who](#who) · [www](#www) · [xargs](#xargs)
+[abspath](#abspath) · [access](#access) · [access-info](#access-info) · [access-log](#access-log) · [access-log-purge](#access-log-purge) · [access-set](#access-set) · [acl](#acl) · [admin](#admin) · [app-password](#app-password) · [app-sign-in](#app-sign-in) · [attrs](#attrs) · [audit](#audit) · [awk](#awk) · [base64](#base64) · [basename](#basename) · [bash](#bash) · [cat](#cat) · [chmod](#chmod) · [chown](#chown) · [clear](#clear) · [comment](#comment) · [comments-repair](#comments-repair) · [completion](#completion) · [completion-arg](#completion-arg) · [completion-commands](#completion-commands) · [completion-entity](#completion-entity) · [completion-group](#completion-group) · [completion-path](#completion-path) · [completion-subcommand](#completion-subcommand) · [completion-user](#completion-user) · [config](#config) · [config-get](#config-get) · [config-list](#config-list) · [config-publish](#config-publish) · [config-set](#config-set) · [config-unset](#config-unset) · [cp](#cp) · [curl](#curl) · [cut](#cut) · [date](#date) · [detach](#detach) · [device-app](#device-app) · [device-config](#device-config) · [device-create](#device-create) · [device-forget](#device-forget) · [device-history](#device-history) · [device-key](#device-key) · [device-label](#device-label) · [device-show](#device-show) · [devices](#devices) · [df](#df) · [dirname](#dirname) · [dmesg](#dmesg) · [docs](#docs) · [docs-commands](#docs-commands) · [docs-env](#docs-env) · [docs-find](#docs-find) · [docs-node-types](#docs-node-types) · [du](#du) · [edit](#edit) · [env](#env) · [events](#events) · [facets](#facets) · [file-stat](#file-stat) · [file-sync](#file-sync) · [find](#find) · [find-containing](#find-containing) · [find-nearby](#find-nearby) · [find-similar](#find-similar) · [fold](#fold) · [gauges](#gauges) · [grep](#grep) · [group](#group) · [group-add-member](#group-add-member) · [group-create](#group-create) · [group-delete](#group-delete) · [group-exists](#group-exists) · [group-home](#group-home) · [group-info](#group-info) · [group-is-member](#group-is-member) · [group-list](#group-list) · [group-members](#group-members) · [group-remove-member](#group-remove-member) · [group-rename](#group-rename) · [group-resolve](#group-resolve) · [group-set-role](#group-set-role) · [group-update](#group-update) · [gunzip](#gunzip) · [gzip](#gzip) · [head](#head) · [health](#health) · [hidden](#hidden) · [hidden-repair](#hidden-repair) · [host-metrics](#host-metrics) · [http-server](#http-server) · [info](#info) · [jq](#jq) · [label](#label) · [labels](#labels) · [ln](#ln) · [log-append](#log-append) · [log-read](#log-read) · [login](#login) · [logout](#logout) · [ls](#ls) · [members](#members) · [metrics-sampler](#metrics-sampler) · [mime](#mime) · [mkbuf](#mkbuf) · [mkdir](#mkdir) · [mkfile](#mkfile) · [mklog](#mklog) · [mknode](#mknode) · [mkpool](#mkpool) · [mkqueue](#mkqueue) · [mkrouter](#mkrouter) · [mod](#mod) · [mod-cache](#mod-cache) · [mod-changelog](#mod-changelog) · [mod-groups](#mod-groups) · [mod-info](#mod-info) · [mod-install](#mod-install) · [mod-list](#mod-list) · [mod-outdated](#mod-outdated) · [mod-remove](#mod-remove) · [mod-search](#mod-search) · [mod-setup](#mod-setup) · [mod-status](#mod-status) · [mount](#mount) · [mv](#mv) · [news](#news) · [nohup](#nohup) · [onthisday](#onthisday) · [parse-search](#parse-search) · [path-follower](#path-follower) · [path-moved](#path-moved) · [pipeline](#pipeline) · [pipeline-cancel](#pipeline-cancel) · [pipeline-define](#pipeline-define) · [pipeline-engine](#pipeline-engine) · [pipeline-heal](#pipeline-heal) · [pipeline-instances](#pipeline-instances) · [pipeline-list](#pipeline-list) · [pipeline-overview](#pipeline-overview) · [pipeline-prune](#pipeline-prune) · [pipeline-remove](#pipeline-remove) · [pipeline-repair](#pipeline-repair) · [pipeline-rerun](#pipeline-rerun) · [pipeline-restart](#pipeline-restart) · [pipeline-start](#pipeline-start) · [pipeline-status](#pipeline-status) · [pipeline-step-restart](#pipeline-step-restart) · [pipeline-undefine](#pipeline-undefine) · [pipeline-worker](#pipeline-worker) · [pool](#pool) · [pool-add](#pool-add) · [pool-cancel](#pool-cancel) · [pool-claim](#pool-claim) · [pool-list](#pool-list) · [pool-purge](#pool-purge) · [pool-retry](#pool-retry) · [pool-stat](#pool-stat) · [pool-wake](#pool-wake) · [position-get](#position-get) · [position-set](#position-set) · [props](#props) · [ps](#ps) · [queue-dead](#queue-dead) · [queue-peek](#queue-peek) · [reach-check](#reach-check) · [relate](#relate) · [relations-guard](#relations-guard) · [renditions](#renditions) · [repairs](#repairs) · [resolve-id](#resolve-id) · [restore-check](#restore-check) · [rev](#rev) · [rm](#rm) · [rmdir](#rmdir) · [runas](#runas) · [scp](#scp) · [search](#search) · [search-device](#search-device) · [sed](#sed) · [seq](#seq) · [service](#service) · [service-add](#service-add) · [service-disable](#service-disable) · [service-enable](#service-enable) · [service-list](#service-list) · [service-remove](#service-remove) · [service-restart](#service-restart) · [service-start](#service-start) · [service-start-all](#service-start-all) · [service-status](#service-status) · [service-stop](#service-stop) · [service-stop-all](#service-stop-all) · [session-reap](#session-reap) · [sh](#sh) · [share-link](#share-link) · [show-as](#show-as) · [sleep](#sleep) · [sort](#sort) · [ssh](#ssh) · [ssh-copy-id](#ssh-copy-id) · [ssh-keygen](#ssh-keygen) · [ssh-server](#ssh-server) · [star](#star) · [stat](#stat) · [stats-overview](#stats-overview) · [stream-file](#stream-file) · [stream-page](#stream-page) · [supervisor](#supervisor) · [supervisor-install](#supervisor-install) · [supervisor-remove](#supervisor-remove) · [supervisor-status](#supervisor-status) · [supervisor-update](#supervisor-update) · [system-info](#system-info) · [tail](#tail) · [tar](#tar) · [tier-repair](#tier-repair) · [top](#top) · [tr](#tr) · [trash](#trash) · [truncate](#truncate) · [ui-build](#ui-build) · [ui-icons](#ui-icons) · [ui-nav](#ui-nav) · [ui-notice](#ui-notice) · [uniq](#uniq) · [unmount](#unmount) · [unrelate](#unrelate) · [unzip](#unzip) · [user](#user) · [user-create](#user-create) · [user-delete](#user-delete) · [user-disable](#user-disable) · [user-elevate](#user-elevate) · [user-enable](#user-enable) · [user-exists](#user-exists) · [user-groups](#user-groups) · [user-id](#user-id) · [user-info](#user-info) · [user-invite](#user-invite) · [user-invite-accept](#user-invite-accept) · [user-list](#user-list) · [user-passwd](#user-passwd) · [user-rename](#user-rename) · [user-resolve](#user-resolve) · [user-set-primary-group](#user-set-primary-group) · [user-update](#user-update) · [user-whoami](#user-whoami) · [uuid](#uuid) · [volatile-check](#volatile-check) · [wc](#wc) · [who](#who) · [www](#www) · [xargs](#xargs)
 
 ## A
 
@@ -134,7 +134,7 @@ access-set [--mode=<string>] [--owner=<string>] [--group=<string>] [--default-ow
 | `--unpin` | let access changes from further up reach this node again. |
 | `--pinned-below` | change the nodes below each path that hold their own access (--pin), not the path itself; hidden nodes are left alone. |
 | `--hide` | hide the nodes: only a sign-in showing hidden things (hidden on) sees them, whatever else grants them. |
-| `--unhide` | show hidden nodes again (needs hidden on, as a hidden node is out of reach otherwise) |
+| `--unhide` | show hidden nodes again, what was added to a hidden folder too, and say how many files that is (needs hidden on, as a hidden node is out of reach otherwise) |
 | `--no-recursive` | change only this node, not what is below it. |
 | `--strict` | exit non-zero when any node below could not be changed. |
 | `-L` | do not follow symbolic links. |
@@ -485,6 +485,28 @@ comment [--body=<string>] <subcommand> <path> <slug>
 | --- | --- |
 | `--body=<string>` | comment body (add); - reads it from stdin. |
 
+### `comments-repair`
+
+Close the comments an earlier release left readable, by their path, by someone who is not signed in, by way of any share link, and those on a document to whoever has its link; whoever else reads what a comment is on, by the link of an album or a photo too, reads it as before.
+
+<small>administrators only · reads only</small>
+
+```text
+comments-repair [--apply] [-v]
+```
+
+| Option | What it does |
+| --- | --- |
+| `--apply` | Close them (default is a dry run) |
+| `-v` | Name each comment. |
+
+```bash
+comments-repair -v
+comments-repair --apply
+```
+
+With `JSON_OUTPUT=1`: how many comments it looked at, how many it closed, the folders of comments on documents counted with them, and how many failed. One in a trash is not looked at.
+
 ### `completion`
 
 Spec-driven completion helpers.
@@ -541,7 +563,7 @@ completion-entity [--kind=<string>] [--limit=<string>] <query>
 
 | Option | What it does |
 | --- | --- |
-| `--kind=<string>` | restrict to these kinds, comma-separated: whichever the installed modules declare (person, location, album, device) |
+| `--kind=<string>` | restrict to these kinds, comma-separated: device, and whichever the installed modules declare (person, location, album) |
 | `--limit=<string>` | maximum suggestions (default 8) |
 
 ### `completion-group`
@@ -1844,6 +1866,28 @@ hidden
 hidden on --session
 hidden off --session
 ```
+
+### `hidden-repair`
+
+Hide what was added to a hidden folder or album by an earlier release, which hid it only for as long as it lay there.
+
+<small>administrators only · reads only</small>
+
+```text
+hidden-repair [--apply] [-v]
+```
+
+| Option | What it does |
+| --- | --- |
+| `--apply` | Hide them (default is a dry run) |
+| `-v` | Name each node, with its owner. |
+
+```bash
+hidden-repair -v
+hidden-repair --apply
+```
+
+With `JSON_OUTPUT=1`: how many hidden nodes it looked in, how many nodes in them it hid, how many of those are files, and how many failed. What a hard link elsewhere keeps in sight is left out.
 
 ### `host-metrics`
 
@@ -3342,6 +3386,29 @@ JSON_OUTPUT=1 renditions
 
 With `JSON_OUTPUT=1`: each role: its section (image, video, audio, storyboard), its name, its file and its settings; in JSON the table by section and role.
 
+### `repairs`
+
+List what mends data an earlier release stored wrong, which EiN runs by itself once after an update, run one now, or leave one be.
+
+<small>administrators only · reads only</small>
+
+```text
+repairs <subcommand> [<name>]
+```
+
+| Argument | What it is |
+| --- | --- |
+| `<subcommand>` | list \| run \| skip. |
+| `[<name>]` | the repair, as list names it (core/hidden); run without one runs those that are due. |
+
+```bash
+repairs list
+repairs run core/hidden
+repairs skip core/hidden
+```
+
+With `JSON_OUTPUT=1`: each repair, with its state: waiting, running, done, asks (yours to decide on, with how much there is), failed or skipped, and since when.
+
 ### `resolve-id`
 
 Resolve node ID to path.
@@ -3355,6 +3422,29 @@ resolve-id <id>
 | Argument | What it is |
 | --- | --- |
 | `<id>` | id of node. |
+
+### `restore-check`
+
+After a restore of the database onto files of a later moment: find the stored files that have no node, the files whose bytes are gone or damaged, and those written since.
+
+<small>administrators only · reads only</small>
+
+```text
+restore-check [--apply] [--to=<path>] [-v]
+```
+
+| Option | What it does |
+| --- | --- |
+| `--apply` | Put the files without a node in the folder of `--to`, and record what the ones written since hold (default is a dry run) |
+| `--to=<path>` | With `--apply`, the folder for the files without a node, made for the owner of the folder it is in when it is not there. |
+| `-v` | Name each stored file without a node too. |
+
+```bash
+restore-check
+restore-check --apply --to /home/helen/staging/files/inbox/restored
+```
+
+With `JSON_OUTPUT=1`: how many files it looked at, the paths of those whose bytes are gone, damaged or written since, and how many stored files have no node. Those are named by the day they came and their id, since their names went with the database. A file in a trash is not looked at.
 
 ### `rev`
 
@@ -3545,6 +3635,31 @@ search --has labels=sea --kind photo
 
 With `JSON_OUTPUT=1`: a page of matching media, each with its path, name and date; with --group-by the albums (or other containers) holding the matches, or the people in them, instead, counted and dated; with --facets per-year, per-kind and per-label counts.
 
+### `search-device`
+
+Search devices by label, name, make, model or serial number.
+
+<small>reads only</small>
+
+```text
+search-device [--kinds] [--limit=<number>] <query>...
+```
+
+| Argument | What it is |
+| --- | --- |
+| `<query>...` | the words to look for. |
+
+| Option | What it does |
+| --- | --- |
+| `--kinds` | print the content kinds this provider can return, and exit. |
+| `--limit=<number>` | at most this many (default 10) |
+
+```bash
+search-device 'hall plug'
+```
+
+With `JSON_OUTPUT=1`: SearchProviderResponse: the matching devices you may see, best first.
+
 ### `sed`
 
 Stream editor for filtering and transforming text.
@@ -3624,7 +3739,7 @@ service-add <name> <path>
 
 ### `service-disable`
 
-Disable a service.
+Disable a service: EiN no longer starts it, and one that waits to be restarted is stopped.
 
 <small>administrators only · changes things</small>
 
@@ -3805,13 +3920,14 @@ Make, list, change and turn off links that open a node without signing in.
 <small>visitors too · reads only</small>
 
 ```text
-share-link [--expires=<string>] [--never] [--as=<user>] [--page=<string>] [--sockets] [--session] <subcommand> <target>
+share-link [--expires=<string>] [--never] [--as=<user>] [--page=<string>] [--sockets] [--session] <subcommand> <target> [<to>]
 ```
 
 | Argument | What it is |
 | --- | --- |
-| `<subcommand>` | create \| list \| set \| remove \| open \| reap. |
-| `<target>` | create and list: the node; set and remove: the link id; open: the token. |
+| `<subcommand>` | create \| list \| set \| move \| remove \| open \| reap. |
+| `<target>` | create and list: the node; set, move and remove: the link id; open: the token. |
+| `[<to>]` | move: the node the link is to open instead. |
 
 | Option | What it does |
 | --- | --- |
@@ -3827,10 +3943,11 @@ share-link create /archive/albums/Exempelalbum
 share-link create /archive/dashboards/Kitchen.yaml --as display --never
 share-link create /groups/family/game --page /games --sockets
 share-link list /archive/albums/Exempelalbum
+share-link move 0123456789abcdef '/archive/documents/2025/Kestrel Mutual/policy.pdf'
 share-link remove 0123456789abcdef
 ```
 
-With `JSON_OUTPUT=1`: create: the link and how many nodes it reached (ShareLinkCreated); list: ShareLink[]; set: ShareLink; open: what it opens (ShareLinkOpened).
+With `JSON_OUTPUT=1`: create: the link and how many nodes it reached (ShareLinkCreated); list: ShareLink[]; set and move: ShareLink; open: what it opens (ShareLinkOpened).
 
 ### `show-as`
 

@@ -218,6 +218,11 @@
 <td><code>mod setup</code></td>
 </tr>
 <tr>
+<td><code>repairs</code></td>
+<td>what mends data an earlier release of it stored wrong</td>
+<td>the <code>repairs</code> service</td>
+</tr>
+<tr>
 <td><code>ui.routes</code></td>
 <td>its pages, by route</td>
 <td><code>ui-build</code></td>
@@ -500,7 +505,7 @@ service does for it, which <strong>Settings → Modules</strong> shows with <str
   <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;A collection of photos and videos that behaves as a directory. …&quot;</span>
 <span class="hljs-punctuation">}</span></code></pre></div>
 <p><code>type</code>, <code>label</code>, <code>description</code> and <code>category</code> are required. <code>category</code> is <code>content</code> (what the archive holds), <code>structure</code> (what organises it) or <code>system</code>. <code>plural</code> names several of them (&quot;People&quot;; the label with an <code>s</code> when it is left out), and <code>searchable: true</code> offers the type on the Search page as a choice of what to show, which needs a <code>root</code>; words find its nodes once a <code>search-*</code> command of the module names the type in its <code>--kinds</code> answer, as <code>search-recipe</code> does <code>recipe</code>.</p>
-<p>A type whose nodes live directly under one folder names that folder as <code>root</code>, and that makes it something an <code>@</code> in the search box completes to. Typing <code>@hel</code> lists the names, matching what you typed, of the nodes of every such type directly under its root, so Helen Okafor&#39;s person node comes up. <code>mod setup</code> registers the types with a root and <code>mod remove</code> drops them. When two modules give the same type a root, the first one set up keeps it.</p>
+<p>A type whose nodes live directly under one folder names that folder as <code>root</code>, and that makes it something an <code>@</code> in the search box completes to. Typing <code>@hel</code> lists the names, matching what you typed, of the nodes of every such type directly under its root, so Helen Okafor&#39;s person node comes up. <code>mod setup</code> registers the types with a root and <code>mod remove</code> drops them. When two modules give the same type a root, the first one set up keeps it. Core&#39;s own <code>device</code>, under <code>/dev</code>, is no module&#39;s to take.</p>
 <h2 id="the-archive">The archive<a class="anchor" href="#the-archive" aria-label="Link to this section"></a></h2>
 <h3 id="roots"><code>roots</code><a class="anchor" href="#roots" aria-label="Link to this section"></a></h3>
 <p>The folders directly under <code>/archive</code> that the module&#39;s content lives in. The Archive&#39;s are:</p>
@@ -544,6 +549,52 @@ service does for it, which <strong>Settings → Modules</strong> shows with <str
 </div>
 <p><code>using: &quot;trigram&quot;</code> makes a trigram index over one attribute&#39;s text instead. It serves a search for a substring anywhere in the text, and no order, so it takes one attribute in <code>on</code> and no <code>collation</code>. <code>using: &quot;statistics&quot;</code> makes no index at all, only the database&#39;s statistics on one attribute, for a condition no index serves that the planner would otherwise misjudge, such as asking for nodes that lack an attribute few nodes have. It takes one attribute and neither <code>collation</code> nor <code>partial</code>.</p>
 <p>If any of <code>nodeTypes</code>&#39; roots, <code>roots</code> or <code>indexes</code> is malformed, <code>mod setup</code> warns, for example <code>letters: index &#39;Taken&#39;: invalid name &#39;Taken&#39; (lower case, digits, _)</code>, and none of the three is used: no root is created, no index is made and no type completes after <code>@</code>.</p>
+<h3 id="repairs"><code>repairs</code><a class="anchor" href="#repairs" aria-label="Link to this section"></a></h3>
+<p>Commands that mend what an earlier release of the module stored wrong. EiN runs each one once by itself on every
+installation, after the update that brings it (<a href="../admin/updating.html#repairs-after-an-update">Repairs after an update</a>).</p>
+<div class="code" data-lang="json"><pre tabindex="0"><code><span class="hljs-attr">&quot;repairs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;servings&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Gives the recipes that 0.2.3 and earlier saved without servings the number their text says&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;command&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;recipes-servings-repair --apply&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td>Its name in the module: lower case letters, digits and <code>-</code>. EiN remembers by it what has run, so one that must run again everywhere gets a new one</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>What it mends, in a sentence</td>
+</tr>
+<tr>
+<td><code>command</code></td>
+<td>The command as it is typed to write. Stopped, it exits 130, and it must bear being run again</td>
+</tr>
+<tr>
+<td><code>after</code></td>
+<td>Repairs that go first, as <code>[&quot;media/deinterlace&quot;]</code>; one that is not there is not waited for</td>
+</tr>
+<tr>
+<td><code>everyDays</code></td>
+<td>How many days after it was done it runs again, for one that cannot reach everything at once, such as what is in a trash</td>
+</tr>
+<tr>
+<td><code>asks</code></td>
+<td>For what only a person can decide: <code>{ &quot;command&quot;: &quot;…&quot;, &quot;count&quot;: &quot;…&quot; }</code>, a command that only looks, and the field of its JSON answer that says how many there are to mend</td>
+</tr>
+</tbody></table>
+</div>
+<p>It runs as the administrator, after the repairs of the modules this one depends on. Exit 0 means done.
+Exit 75 (<code>STEP_EXIT_TEMPORARY</code>) means that what it needs is away: it is tried again every hour. Any other exit is a
+failure, tried again after 1, 6 and 24 hours and then shown on the Status page.</p>
 <h2 id="pages">Pages<a class="anchor" href="#pages" aria-label="Link to this section"></a></h2>
 <h3 id="uiroutes"><code>ui.routes</code><a class="anchor" href="#uiroutes" aria-label="Link to this section"></a></h3>
 <p>The module&#39;s pages: each route with the file that draws it, relative to the module&#39;s root.</p>
@@ -596,11 +647,20 @@ service does for it, which <strong>Settings → Modules</strong> shows with <str
 <div class="code" data-lang="json"><pre tabindex="0"><code><span class="hljs-attr">&quot;open&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;/etc/automations/&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/automations/{rest}&quot;</span> <span class="hljs-punctuation">}</span></code></pre></div>
 <p><code>/etc/automations/hall-light.yaml</code> then opens at <code>/automations/hall-light</code>, and a deeper
 <code>/etc/automations/upstairs/hall.yaml</code> at <code>/automations/upstairs%2Fhall</code>. Core opens a <code>device</code> at its page itself, and a <code>log</code>, <code>track</code> or <code>control</code> directly under a device at its device&#39;s page, so a module names no route for those; a module adds a tab to the device page with a <code>device.tabs</code> panel instead (<a href="drivers.html#a-tab-on-the-device-page">A tab on the device page</a>).</p>
+<p>When a folder&#39;s page is not for everything under it, give the route with the node types it is for. A page for one document is for its file, not for a subfolder of the library:</p>
+<div class="code" data-lang="json"><pre tabindex="0"><code><span class="hljs-attr">&quot;open&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;/archive/documents/&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;route&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/documents?document={path}&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;types&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;file&quot;</span><span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span> <span class="hljs-punctuation">}</span></code></pre></div>
+<p>Give both <code>route</code> and <code>types</code>. It needs core&#39;s module contract 0.16.60 or later. From that contract on, what a file keeps in its own <code>metadata/</code> and <code>thumbnails/</code> has no folder&#39;s route.</p>
+<p>A folder with <code>false</code> is left out of a shorter one, for files the module&#39;s page does not show. <strong>Open</strong> then does what it does for any other file, such as opening a text file in the editor. It needs core&#39;s module contract 0.16.59 or later:</p>
+<div class="code" data-lang="json"><pre tabindex="0"><code><span class="hljs-attr">&quot;open&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;/archive/documents/&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;route&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/documents?document={path}&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;types&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;file&quot;</span><span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;/archive/documents/types/&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
 <h3 id="uisharelinks"><code>ui.shareLinks</code><a class="anchor" href="#uisharelinks" aria-label="Link to this section"></a></h3>
 <p>Which nodes the <strong>Access</strong> dialog offers a link for, and how the link opens them. Keys are as <code>ui.open</code>&#39;s: a node type, or a folder ending with <code>/</code>.</p>
 <div class="code" data-lang="json"><pre tabindex="0"><code><span class="hljs-attr">&quot;shareLinks&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
   <span class="hljs-attr">&quot;album&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;shows&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;node&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;noun&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;album&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
-  <span class="hljs-attr">&quot;/archive/dashboards/&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;shows&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;account&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;noun&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;dashboard&quot;</span> <span class="hljs-punctuation">}</span>
+  <span class="hljs-attr">&quot;/archive/dashboards/&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;shows&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;account&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;noun&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;dashboard&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;/archive/documents/&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;shows&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;node&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;noun&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;document&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;types&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;file&quot;</span><span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span>
 <span class="hljs-punctuation">}</span></code></pre></div>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
@@ -617,8 +677,13 @@ service does for it, which <strong>Settings → Modules</strong> shows with <str
 <td><code>noun</code></td>
 <td>What the dialog calls the node: &quot;Anyone with the link can see this album&quot;</td>
 </tr>
+<tr>
+<td><code>types</code></td>
+<td>The node types under a folder&#39;s key the link is offered for, when not all of them: a document, but not the folder it is in. Core&#39;s module contract 0.16.54 or later</td>
+</tr>
 </tbody></table>
 </div>
+<p>A folder with <code>false</code> is left out of a shorter one&#39;s links: <code>&quot;/archive/documents/types/&quot;: false</code>. It needs core&#39;s module contract 0.16.56 or later.</p>
 <p>A node no installed module names here is shared with people and groups only. <a href="../guide/access.html">Access</a> describes both kinds of link, and <a href="../dashboard/screens.html">Show a dashboard on a screen</a> a display link. The field needs core&#39;s module contract 0.14.18 or later.</p>
 <h2 id="what-mod-setup-finds-without-a-field">What <code>mod setup</code> finds without a field<a class="anchor" href="#what-mod-setup-finds-without-a-field" aria-label="Link to this section"></a></h2>
 <p>Some of what a module brings is found by where it is in the module, not by a field in <code>mod.json</code>:</p>
@@ -715,7 +780,7 @@ mod setup letters</code></pre></div>
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/develop/manifest.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#a-small-manifest">A small manifest</a></li><li><a href="#the-fields-at-a-glance">The fields at a glance</a></li><li><a href="#identity">Identity</a></li><li class="nested"><a href="#name">name</a></li><li class="nested"><a href="#version">version</a></li><li class="nested"><a href="#description-author-license">description, author, license</a></li><li class="nested"><a href="#coreapi">coreApi</a></li><li><a href="#what-a-module-shares-and-uses">What a module shares and uses</a></li><li class="nested"><a href="#exports">exports</a></li><li class="nested"><a href="#imports">imports</a></li><li class="nested"><a href="#dependencies">dependencies</a></li><li class="nested"><a href="#services-and-optionalservices">services and optionalServices</a></li><li><a href="#settings">Settings</a></li><li class="nested"><a href="#configoptions">config.options</a></li><li class="nested"><a href="#a-modules-own-choice-of-values">A module's own choice of values</a></li><li><a href="#drop-ins">Drop-ins</a></li><li class="nested"><a href="#dropins">dropIns</a></li><li><a href="#files-in-etc">Files in /etc</a></li><li class="nested"><a href="#etcversions">etcVersions</a></li><li><a href="#reference">Reference</a></li><li class="nested"><a href="#environment">environment</a></li><li class="nested"><a href="#nodetypes">nodeTypes</a></li><li><a href="#the-archive">The archive</a></li><li class="nested"><a href="#roots">roots</a></li><li class="nested"><a href="#indexes">indexes</a></li><li><a href="#pages">Pages</a></li><li class="nested"><a href="#uiroutes">ui.routes</a></li><li class="nested"><a href="#uiworkers">ui.workers</a></li><li class="nested"><a href="#uiopen">ui.open</a></li><li class="nested"><a href="#uisharelinks">ui.shareLinks</a></li><li><a href="#what-mod-setup-finds-without-a-field">What mod setup finds without a field</a></li><li><a href="#check-a-manifest">Check a manifest</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#a-small-manifest">A small manifest</a></li><li><a href="#the-fields-at-a-glance">The fields at a glance</a></li><li><a href="#identity">Identity</a></li><li class="nested"><a href="#name">name</a></li><li class="nested"><a href="#version">version</a></li><li class="nested"><a href="#description-author-license">description, author, license</a></li><li class="nested"><a href="#coreapi">coreApi</a></li><li><a href="#what-a-module-shares-and-uses">What a module shares and uses</a></li><li class="nested"><a href="#exports">exports</a></li><li class="nested"><a href="#imports">imports</a></li><li class="nested"><a href="#dependencies">dependencies</a></li><li class="nested"><a href="#services-and-optionalservices">services and optionalServices</a></li><li><a href="#settings">Settings</a></li><li class="nested"><a href="#configoptions">config.options</a></li><li class="nested"><a href="#a-modules-own-choice-of-values">A module's own choice of values</a></li><li><a href="#drop-ins">Drop-ins</a></li><li class="nested"><a href="#dropins">dropIns</a></li><li><a href="#files-in-etc">Files in /etc</a></li><li class="nested"><a href="#etcversions">etcVersions</a></li><li><a href="#reference">Reference</a></li><li class="nested"><a href="#environment">environment</a></li><li class="nested"><a href="#nodetypes">nodeTypes</a></li><li><a href="#the-archive">The archive</a></li><li class="nested"><a href="#roots">roots</a></li><li class="nested"><a href="#indexes">indexes</a></li><li class="nested"><a href="#repairs">repairs</a></li><li><a href="#pages">Pages</a></li><li class="nested"><a href="#uiroutes">ui.routes</a></li><li class="nested"><a href="#uiworkers">ui.workers</a></li><li class="nested"><a href="#uiopen">ui.open</a></li><li class="nested"><a href="#uisharelinks">ui.shareLinks</a></li><li><a href="#what-mod-setup-finds-without-a-field">What mod setup finds without a field</a></li><li><a href="#check-a-manifest">Check a manifest</a></li></ul></aside>
     </div>
   </body>
 </html>

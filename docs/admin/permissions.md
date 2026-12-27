@@ -74,7 +74,7 @@ see [Hide something from your own sign-in](../guide/access.md#hide-something-fro
 
 > [!NOTE]
 > Write on a node is enough to change its group's and everyone else's bits and its access list. That
-> is why **Can edit** in the **Access** dialog also lets someone change who a node is shared with. The
+> is why anyone the **Access** dialog says can edit may also change who a node is shared with. The
 > owner's own bits, [the sticky bit](#the-sticky-bit) and the [hidden bit](#hidden-nodes) stay the owner's, and changing the owner is
 > the administrator's; see [Change the owner and the group](#change-the-owner-and-the-group).
 
@@ -261,7 +261,8 @@ acl -r -m g:family:rx '/archive/albums/Christmas at the cottage' # the whole sub
 - An entry is `u:<user>:<bits>` or `g:<group>:<bits>` (`user:` and `group:` work too), by name or
   number. A list holds one entry per user or group: `-m` replaces an entry for the same user or
   group rather than adding a second.
-- **Can view** in the **Access** dialog is `rx` and **Can edit** is `rwx`.
+- Whom the **Access** dialog adds gets `rx`, to view. A row that says someone can edit is `rwx`, which
+  `access-set` gives: `access-set <path> -m g:family:rwx`.
 - `-b` leaves share links' entries in place: `share-link` gives and takes those. `access-set
   --drop-links` removes them too.
 - Each node in a recursive change edits its own list, as `setfacl -R` does, so an entry a folder
@@ -487,6 +488,23 @@ To clear what older content still gives everyone else:
 chmod -r o-rw /archive
 ```
 
+### Comments
+
+A comment belongs to whoever wrote it, and is read by whoever reads what it is on: its owner, its
+group, whoever is on its access list and whoever opens a share link to it. Everyone else reads it only
+where they read that too.
+
+A share link does not show the comments on what keeps what is said of it from visitors, a document
+([Visitors and share links](#visitors-and-share-links)). They stay with those who have an account.
+
+EiN 0.3.17 and earlier let everyone else read every comment, so someone who had opened any share link
+could read one whose exact path they knew. A document's link also showed the comments on it. EiN closes the
+comments made then by itself [after the update](updating.md#repairs-after-an-update).
+
+It looks again every week, for what you have since restored from a trash, or moved in among the documents
+with comments and a share link on it. [`comments-repair --apply`](../reference/commands-core.md#comments-repair),
+in EiN's terminal as the administrator, looks at once.
+
 ## Visitors and share links
 
 Someone who opens EiN without signing in acts as the guest. Whether they see anything depends on
@@ -511,8 +529,18 @@ otherwise, such as a group's folder: enough to reach the node, not to list the f
 may not change such a folder cannot make the link. Whoever opens the link reads what it opens and nothing an earlier link opened, never
 writes, and loses the access when the link expires. Turning a link off takes its entry off every
 node, wherever the node has moved since. Someone already signed in who opens a link stays themselves.
+What it reads of a node is its content and its attributes. A node may keep attributes to those with an account:
+one with the attribute `visitorAttrs`, a list of names, shows a visitor only the attributes named there and
+what tells what its content is (its name, type, size and capture time), and no search by the others finds it for them. Documents do so
+with their note, tags and fields. The comments on such a node are kept to those with an account too: a link gets no entry on them.
 Every opening is recorded, with the address it came from, on the Status page's
 [Activity tab](monitoring.md#the-activity-tab). How to make and send one is on [Access](../guide/access.md#share-an-album-with-a-link).
+
+`share-link move <id> <path>` has a link open another node instead, at the same address and with the same
+end: a new version of what it opened, say. What it opened is closed to it. Only someone who may change
+both can move it, and one made with `--as`, `--page` or `--sockets` only who made it or an administrator.
+Moved to the node it opens already, it is let through the folders above it again, after the node was put
+in a closed one.
 
 Two things a link can be made with, for something other than an album:
 

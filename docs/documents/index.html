@@ -122,7 +122,8 @@ this day, search&#39;s pictures) leave scans and photographed receipts out. It
 <a href="../concepts/pipelines.html#which-processing-a-folder-wants">wants only renditions and text</a>: each
 document gets its first page drawn and its text read, and no faces, dates or picture search.
 Everyone signed in can read the folders and add to them; who may read or change a document is
-its own <a href="../admin/permissions.html">permissions</a>, so a payslip can be kept to one person.</p>
+its own <a href="../admin/permissions.html">permissions</a>, so a payslip can be kept to one person. Nobody who is
+not signed in reads any of it, unless you <a href="#send-a-document-to-someone-without-an-account">send them a link</a>.</p>
 <h2 id="get-documents-into-the-inbox">Get documents into the inbox<a class="anchor" href="#get-documents-into-the-inbox" aria-label="Link to this section"></a></h2>
 <ul>
 <li><strong>Upload</strong> on the Documents page, or drop files on the page.</li>
@@ -248,6 +249,34 @@ off each page is laid invisibly over the words, where they stand.</p>
 </ul>
 <p>The copy needs a <a href="../ems/index.html">media service</a> that makes them, from version 0.6.5. An older
 one makes none, and nothing else is different.</p>
+<h2 id="send-a-document-to-someone-without-an-account">Send a document to someone without an account<a class="anchor" href="#send-a-document-to-someone-without-an-account" aria-label="Link to this section"></a></h2>
+<p>An invoice for the accountant or a contract for the other party can be sent as a link, which opens
+that one document without signing in.</p>
+<ol>
+<li>Open the document and choose <strong>Access</strong> in the bar above it; on a phone it is under <strong>⋮</strong>.</li>
+<li>Under <strong>Share with a link</strong>, choose <strong>Create link</strong>, and click the address to copy it.</li>
+<li>Paste it into a message to the person.</li>
+</ol>
+<p>The link works for 30 days unless you change that, and <strong>Delete link</strong> turns it off at once. When it
+stops working, how often it was opened and what address it starts with are as for an album&#39;s:
+<a href="../guide/access.html#share-an-album-with-a-link">Share something with a link</a>.</p>
+<p>The person sees the document and a <strong>Download</strong> button, which gives them the
+<a href="#a-searchable-copy-of-a-scan">searchable copy</a> when there is one. They see no other document, no
+folder and no list, and nothing you wrote about the document but its title. Its note, tags, correspondent, type,
+date and fields, and what EiN suggests for them, stay with those who have an account, for someone who knows EiN&#39;s
+commands too. So does a comment made on it with <code>comment add</code> in the terminal.</p>
+<ul>
+<li><strong>The link follows the document</strong> when it is filed or moved, and when
+<a href="#change-a-documents-pages">its pages are changed</a>: the same address then opens it as it is now.</li>
+<li><strong>Put together</strong> with another, the document is opened by its link no more, as the link was for that
+document alone. Make a link to the new one. The parts of a document that is <strong>Cut</strong> are not opened by
+its link either.</li>
+<li><strong>A link to a photo</strong> opens that photo alone, not the <a href="#photos-of-a-paper">document made of it</a>, which
+can have more pages than you shared. It stops working when the document is filed and the photo goes
+to the trash, and EiN says so. Make a link to the document instead.</li>
+<li><strong>When EiN says a link stopped working</strong> after a change, you may not let it into the folder the
+document is in, or it was made in the terminal to open a page of its own. Make a new one, or ask someone who may.</li>
+</ul>
 <h2 id="change-a-documents-pages">Change a document&#39;s pages<a class="anchor" href="#change-a-documents-pages" aria-label="Link to this section"></a></h2>
 <p>A page scanned upside down is turned, a blank one taken out, two scans of one contract put
 together. <strong>Pages</strong>, in the bar above an open PDF, lays its pages out small under it, for whoever may
@@ -261,7 +290,7 @@ change the document:</p>
 they become one document as soon as you say so.</li>
 </ul>
 <p>The other changes wait for <strong>Save</strong>; <strong>Undo</strong> puts the strip back as the document is. The changed
-document has the same name, place, permissions and description as before, and its text, first page
+document has the same name, place, permissions, <a href="#send-a-document-to-someone-without-an-account">link</a> and description as before, and its text, first page
 and <a href="#a-searchable-copy-of-a-scan">searchable copy</a> are made again, which takes a little while.</p>
 <p>The document as it was goes to your <a href="../guide/profile.html#the-trash">trash</a>, from where it can be restored,
 beside the new one.
@@ -323,6 +352,15 @@ period; a line about last year&#39;s value is passed by.</li>
 </ul>
 <p>The form shows the fields offered for the document&#39;s type and those it has values of. Changing the
 type offers that type&#39;s. A value left empty is taken away.</p>
+<h2 id="what-is-due-and-what-runs-out">What is due and what runs out<a class="anchor" href="#what-is-due-and-what-runs-out" aria-label="Link to this section"></a></h2>
+<p>A document&#39;s <strong>Due</strong> and <strong>Expires</strong> are listed among <a href="../guide/home.html">Home</a>&#39;s <strong>Events</strong>, on
+their day, with a bill&#39;s <strong>Amount</strong> beside its title; the entry opens the document. Home looks 30
+days ahead and 7 days back, and shows each person only the documents they may read, those in the
+inbox included once the field is set. A date that names only a month falls on its last day. A
+dashboard&#39;s <a href="../dashboard/index.html"><strong>Coming up</strong> card</a> shows them too, further ahead if you like;
+its <strong>Only from</strong> keeps documents&#39; titles and amounts off a screen on the wall.</p>
+<p>Nothing is sent to a phone or an e-mail address. An entry stays until its date is 7 days past; a
+bill paid early leaves it when you clear its <strong>Due</strong>.</p>
 <h2 id="saved-views">Saved views<a class="anchor" href="#saved-views" aria-label="Link to this section"></a></h2>
 <p>A view keeps the library as you narrowed it under a name, to come back to: <strong>Due this month</strong>, the
 invoices whose <strong>Due</strong> is from today to a month ahead, sorted by it, showing each one&#39;s <strong>Amount</strong>
@@ -421,6 +459,16 @@ comes before a name in the text and before what the filed documents suggest:</p>
 </div>
 <p>A rule a file gets wrong is left out, and <code>correspondents</code> and <code>document-types</code> say what is wrong
 with it.</p>
+<h2 id="documents-from-an-earlier-version">Documents from an earlier version<a class="anchor" href="#documents-from-an-earlier-version" aria-label="Link to this section"></a></h2>
+<p>Up to version 0.2.5 of the module, a document could also be read by someone who had opened any share
+link, an album&#39;s say, and knew EiN&#39;s commands. The update closes the documents to them by itself, once, and everyone with
+an account reads what they read before. It also keeps the note, tags and fields of the documents there are from
+whoever has a link to them. A link to a folder of documents goes on opening what is in it. In EiN&#39;s terminal, as the administrator, <code>documents-repair</code> says how many files and
+folders are still open that way and how many documents do not keep what you wrote about them, and
+<code>documents-repair --apply</code> closes and keeps them. Run it after restoring a backup or a document from the trash from
+before the update, or after moving in files from elsewhere that anyone may read. Filing a document closes it too.</p>
+<p>A document&#39;s link also showed the comments on it. <a href="../admin/permissions.html#comments"><code>comments-repair --apply</code></a>
+closes those there are.</p>
 <h2 id="from-the-terminal">From the terminal<a class="anchor" href="#from-the-terminal" aria-label="Link to this section"></a></h2>
 <p>The <a href="commands.html">Documents commands</a> do the same from EiN&#39;s terminal: <code>documents</code> lists what
 is filed and what waits, or with <code>--filed</code> or <code>--inbox</code> either alone, <code>document-set</code> describes a document, <code>document-file</code> files it, <code>document-show</code>
@@ -450,7 +498,7 @@ document-view <span class="hljs-string">&#x27;Due this month&#x27;</span> --<spa
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/documents/index.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#install-it">Install it</a></li><li><a href="#where-documents-are">Where documents are</a></li><li><a href="#get-documents-into-the-inbox">Get documents into the inbox</a></li><li><a href="#photos-of-a-paper">Photos of a paper</a></li><li><a href="#a-stack-of-letters-in-one-scan">A stack of letters in one scan</a></li><li><a href="#describe-and-file-a-document">Describe and file a document</a></li><li class="nested"><a href="#what-ein-suggests">What EiN suggests</a></li><li><a href="#a-searchable-copy-of-a-scan">A searchable copy of a scan</a></li><li><a href="#change-a-documents-pages">Change a document's pages</a></li><li><a href="#fields-of-a-document">Fields of a document</a></li><li><a href="#saved-views">Saved views</a></li><li><a href="#find-a-document">Find a document</a></li><li><a href="#ask-about-a-document">Ask about a document</a></li><li><a href="#correspondents-and-types">Correspondents and types</a></li><li><a href="#from-the-terminal">From the terminal</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#install-it">Install it</a></li><li><a href="#where-documents-are">Where documents are</a></li><li><a href="#get-documents-into-the-inbox">Get documents into the inbox</a></li><li><a href="#photos-of-a-paper">Photos of a paper</a></li><li><a href="#a-stack-of-letters-in-one-scan">A stack of letters in one scan</a></li><li><a href="#describe-and-file-a-document">Describe and file a document</a></li><li class="nested"><a href="#what-ein-suggests">What EiN suggests</a></li><li><a href="#a-searchable-copy-of-a-scan">A searchable copy of a scan</a></li><li><a href="#send-a-document-to-someone-without-an-account">Send a document to someone without an account</a></li><li><a href="#change-a-documents-pages">Change a document's pages</a></li><li><a href="#fields-of-a-document">Fields of a document</a></li><li><a href="#what-is-due-and-what-runs-out">What is due and what runs out</a></li><li><a href="#saved-views">Saved views</a></li><li><a href="#find-a-document">Find a document</a></li><li><a href="#ask-about-a-document">Ask about a document</a></li><li><a href="#correspondents-and-types">Correspondents and types</a></li><li><a href="#documents-from-an-earlier-version">Documents from an earlier version</a></li><li><a href="#from-the-terminal">From the terminal</a></li></ul></aside>
     </div>
   </body>
 </html>

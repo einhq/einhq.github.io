@@ -790,6 +790,19 @@ instead. Pointing at the timeline shows the chapter too, such as `1:24 · Chapte
 chapter** more than two seconds into a chapter goes back to its start, and otherwise to the chapter
 before.
 
+Who may change the video can correct its chapters. **Edit chapters** on the player's bar (on a
+phone, in **More**) opens a row of buttons over the timeline:
+
+- **Start a chapter here** (**Chapter** on a phone) makes a cut where the video is now.
+- The arrows move the start of the chapter you are in half a second earlier or later.
+- The bin removes that start, so the chapter joins the one before it.
+- The tick closes the editing.
+
+A mark over the timeline shows where each chapter starts: drag it to move the start, with the
+picture following, or click it to go there. Chapters set this way stay as you left them when the
+video is looked at again. From a terminal,
+[`file-set-chapters`](../media/commands.md#file-set-chapters) does the same.
+
 Move to the timeline with <kbd>Tab</kbd> to use the keyboard on it: <kbd>←</kbd> and
 <kbd>→</kbd> go back and forward five seconds, <kbd>Page Down</kbd> and <kbd>Page Up</kbd> go to the
 previous and next chapter (or a tenth of the video, without chapters), and <kbd>Home</kbd> and

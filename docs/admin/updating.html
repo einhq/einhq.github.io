@@ -368,6 +368,51 @@ they are built from has changed.</li>
 commands are missing until a release that fits is published and installed. <code>setup.sh</code> ends with the
 lines EiN logged about it; <a href="modules.html#when-a-module-does-not-work">When a module does not work</a>
 lists the messages.</p>
+<h3 id="repairs-after-an-update">Repairs after an update<a class="anchor" href="#repairs-after-an-update" aria-label="Link to this section"></a></h3>
+<p>Now and then an earlier release stored something wrong. The release that puts it right brings a
+repair for what is stored already, and EiN runs each one once by itself: the first five minutes after
+it starts, one at a time, core&#39;s before the modules&#39;. There is nothing to run, and it makes no difference how many
+releases an update skipped. You can use EiN meanwhile. A repair that reads a whole archive can take hours; a
+restart stops it, and it runs again after the start. <code>repairs list</code> says how each went:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal, as the administrator</span>
+repairs list</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>waiting</code></td>
+<td>Not run yet, or tried again later: what it needs, such as the media service, was away, or it failed</td>
+</tr>
+<tr>
+<td><code>running</code></td>
+<td>Runs now</td>
+</tr>
+<tr>
+<td><code>done</code></td>
+<td>Has run, and does not run again, but for the few that look every week for what was in a trash</td>
+</tr>
+<tr>
+<td><code>asks</code></td>
+<td>Yours to decide on</td>
+</tr>
+<tr>
+<td><code>failed</code></td>
+<td>Failed four times in a day and a half; the line says why</td>
+</tr>
+<tr>
+<td><code>skipped</code></td>
+<td>You said to leave it be</td>
+</tr>
+</tbody></table>
+</div>
+<p>A repair asks when it cannot tell what was stored wrong from what somebody chose. The
+<a href="monitoring.html"><strong>Status</strong> page</a> then says how much there is and which command shows it. <code>repairs run core/hidden</code>,
+with the name of the repair, does it, and <code>repairs skip core/hidden</code> leaves everything as it is. One that failed
+shows there too, and the same two commands try it again or leave it.</p>
 <h2 id="see-which-version-runs">See which version runs<a class="anchor" href="#see-which-version-runs" aria-label="Link to this section"></a></h2>
 <p>In the Web UI, open the profile menu at the top right and choose <strong>About EiN</strong>. The <strong>Core</strong>
 tile shows core&#39;s version, and below it the commit EiN was built from and that commit&#39;s date; hold
@@ -396,6 +441,13 @@ has the command.</p>
 <li>Open <strong>Settings → Modules</strong> and look for a module with a badge instead of its version, then
 choose <strong>Install</strong> beside the filter and look under <strong>Updates</strong>. Update the modules there; see
 <a href="modules.html#update-a-module">Modules</a>.</li>
+<li>Read what the new releases changed: a module&#39;s on its <strong>Changes</strong> tab
+(<a href="modules.html#see-what-changed">See what changed</a>), where <strong>Details</strong> opens the whole text, and the
+rest in the commits of each repository on <a href="https://github.com/einhq">GitHub</a>, such as
+<a href="https://github.com/einhq/core/commits/main">core&#39;s</a>. When a fix leaves what an earlier release
+stored as it was, the text names the command that repairs it, such as <code>pipeline-repair --apply</code>.
+Run it in EiN&#39;s terminal, as an administrator, once the update is in; the command&#39;s <code>--help</code> says
+how to see first what it would do. No update runs it for you.</li>
 </ol>
 <h2 id="free-the-space-old-images-take">Free the space old images take<a class="anchor" href="#free-the-space-old-images-take" aria-label="Link to this section"></a></h2>
 <p><code>setup.sh</code> removes the images an update replaced, EiN&#39;s, the database&#39;s and the media service&#39;s,
@@ -486,7 +538,7 @@ wrong after an update.</li>
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/admin/updating.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#how-updates-work">How updates work</a></li><li class="nested"><a href="#the-media-service-and-the-sidecar-follow-their-modules">The media service and the sidecar follow their modules</a></li><li><a href="#before-you-update">Before you update</a></li><li><a href="#update-ein">Update EiN</a></li><li class="nested"><a href="#update-with-setupsh-alone">Update with setup.sh alone</a></li><li class="nested"><a href="#update-through-a-release">Update through a release</a></li><li><a href="#what-an-update-changes-and-what-it-keeps">What an update changes and what it keeps</a></li><li class="nested"><a href="#what-happens-when-the-new-ein-starts">What happens when the new EiN starts</a></li><li><a href="#see-which-version-runs">See which version runs</a></li><li><a href="#check-that-all-is-well-after-an-update">Check that all is well after an update</a></li><li><a href="#free-the-space-old-images-take">Free the space old images take</a></li><li><a href="#when-an-update-goes-differently">When an update goes differently</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#how-updates-work">How updates work</a></li><li class="nested"><a href="#the-media-service-and-the-sidecar-follow-their-modules">The media service and the sidecar follow their modules</a></li><li><a href="#before-you-update">Before you update</a></li><li><a href="#update-ein">Update EiN</a></li><li class="nested"><a href="#update-with-setupsh-alone">Update with setup.sh alone</a></li><li class="nested"><a href="#update-through-a-release">Update through a release</a></li><li><a href="#what-an-update-changes-and-what-it-keeps">What an update changes and what it keeps</a></li><li class="nested"><a href="#what-happens-when-the-new-ein-starts">What happens when the new EiN starts</a></li><li class="nested"><a href="#repairs-after-an-update">Repairs after an update</a></li><li><a href="#see-which-version-runs">See which version runs</a></li><li><a href="#check-that-all-is-well-after-an-update">Check that all is well after an update</a></li><li><a href="#free-the-space-old-images-take">Free the space old images take</a></li><li><a href="#when-an-update-goes-differently">When an update goes differently</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
     </div>
   </body>
 </html>

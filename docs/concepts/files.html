@@ -591,8 +591,8 @@ how to make room.</p>
 <td>EiN finds the ones that are gone once a week and makes them again: <a href="../reference/commands-core.html#volatile-check"><code>volatile-check</code></a> looks now. For one picture, run <code>regenerate --force</code> on it or its album. See <a href="../media/commands.html#regenerate">regenerate</a>.</td>
 </tr>
 <tr>
-<td>A file&#39;s size or checksum is wrong after it was changed outside EiN</td>
-<td>The bytes changed without passing through EiN, so the node was not told.</td>
+<td>A file&#39;s size or checksum is wrong</td>
+<td>The bytes changed without passing through EiN, or core 0.3.16 or older was stopped while it saved the file, so the node was not told.</td>
 <td>Run <code>file-sync</code> on the file.</td>
 </tr>
 <tr>

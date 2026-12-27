@@ -19,8 +19,8 @@ open the finder as a dialog of its own, with the prompt **Search, or go to a pag
 On a phone the box reads **Search**, the list takes the width of the screen, and the keyboard's
 search key does what <kbd>Enter</kbd> does. [EiN on a phone](phone.md) covers the rest.
 
-With no module installed, the finder finds the pages in your sidebar, the actions in the top bar
-and EiN's commands. Each module adds its pages and actions, and the Archive adds its albums,
+With no module installed, the finder finds the pages in your sidebar, the actions in the top bar,
+your [devices](devices.md) by name and EiN's commands. Each module adds its pages and actions, and the Archive adds its albums,
 people, locations and cameras by name.
 
 ### Go somewhere with nothing typed
@@ -39,11 +39,11 @@ typed, <kbd>Enter</kbd> does nothing until an arrow key has lit a row.
 
 As you type, the list changes to these groups, in this order:
 
-| Group                           | Rows                                                                                                                                            | A row takes you to                                                    |
-| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| **Search**                      | `Search for "<your words>"`, and with the Archive installed `Pictures of "<your words>"`                                                        | The Search page, or the Archive's Media page, searching for the words |
-| **Go to** and **Do**            | The pages and actions whose names hold your words                                                                                               | That page or action                                                   |
-| The kinds the Search page finds | Their things whose names match, with the kind of each beside it. With the Archive installed the group is **Albums, people, locations, cameras** | Its page                                                              |
+| Group                           | Rows                                                                                                                                                     | A row takes you to                                                    |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| **Search**                      | `Search for "<your words>"`, and with the Archive installed `Pictures of "<your words>"`                                                                 | The Search page, or the Archive's Media page, searching for the words |
+| **Go to** and **Do**            | The pages and actions whose names hold your words                                                                                                        | That page or action                                                   |
+| The kinds the Search page finds | Their things whose names match, with the kind of each beside it. With the Archive installed the group is **Albums, people, locations, cameras, devices** | Its page                                                              |
 
 The first row is lit, so <kbd>Enter</kbd> opens the Search page for your words, and so does the
 arrow button at the end of the box. To go straight to a page or a thing, light its row with the
@@ -82,10 +82,10 @@ command.
 
 ## The Search page
 
-**Search**, under Explore in the sidebar, searches the kinds of things the installed modules make
-searchable. With no module installed it has nothing to search: before you type it says **Search
-for anything**, and a search answers **No results found**. With the Archive installed it finds
-albums, people, locations and cameras; see
+**Search**, under Explore in the sidebar, finds your [devices](devices.md), and the kinds of things
+the installed modules make searchable. A device is found by its label, its name, its make and model
+or its serial number. With the Archive installed the page also finds albums, people, locations and
+cameras; see
 [Find albums, people, locations and cameras](../archive/search.md#find-albums-people-locations-and-cameras).
 
 1. Open **Search** in the sidebar, or choose **Search for "…"** in the finder. The header reads
@@ -93,15 +93,16 @@ albums, people, locations and cameras; see
 2. Type in the box, **Search, or type @ to pick something by name**, and press <kbd>Enter</kbd>.
 3. The results appear as cards, 60 at a time, with more as you scroll. A card shows the name, a
    cover picture and the kind. Click a card to open its page.
-4. When the modules make more than one kind searchable, narrow the results with **Show**: **All**,
+4. When a module adds kinds to the devices, narrow the results with **Show**: **All**,
    or one of the kinds.
 5. Order them with **Sort**: **Relevance** (the default), **Name (A-Z)**, **Newest first** or
    **Oldest first**.
 
 When nothing is found, the page says **No results found**.
 
-The box takes `@` to pick something exactly, turns what it understood into chips you can remove
-one by one, and offers the **Interpreted filter** to show what it searched for. Which words it
+The box takes `@` to pick something exactly: `@hall` offers the device Hall plug, and picking a
+device opens its page, as there is nothing to narrow by one. The box turns what it understood into
+chips you can remove one by one, and offers the **Interpreted filter** to show what it searched for. Which words it
 reads as people, places, years and kinds comes from a module: the Archive reads them, and
 [Searching your pictures](../archive/search.md#write-what-you-are-looking-for) explains how.
 Without it, the box searches your words as they are. `@hidden` keeps only what is
@@ -152,7 +153,7 @@ by the names of its commands and by its manifest:
 | A reader for the box, named by `CFG_SEARCH_PARSER` | How a sentence is read into chips                                                                  |
 | A command finder, named by `CFG_COMMAND_FINDER`    | Commands found by what they are for, in the finder                                                 |
 
-With no module, `search` has no provider to ask and the Search page no kind to find. The Archive
+EiN itself brings one provider, `search-device`, and one kind, **Devices**. The Archive
 brings the providers for albums, people, locations, cameras, tracks, media and documents, and the
 reader for the box; the assistant brings the command finder. [Writing a module](../develop/modules.md#plug-into-search-the-home-page-and-other-places)
 shows how a module plugs in, and the settings are in the

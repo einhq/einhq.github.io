@@ -51,11 +51,11 @@ transcripts, are listed on [its page](../media/index.md#its-pipelines).
 | `media-faces`            | `media.metadata.interpreted`, for a picture                          | Finds the faces in a photo and crops each one                                                                       | `faces`, `face-crops`                 |
 | `media-video-faces`      | `media.metadata.interpreted`, for a video                            | Finds the faces in a video and when each is on screen, and crops each one                                           | `faces`, `face-crops`                 |
 | `media-faces-stale`      | `media.faces.stale`                                                  | Finds the faces again when other face models found them, keeping who each one is                                    | `faces`, `face-crops`                 |
-| `media-face-assign`      | `media.face.detected`                                                | Matches a found face to a person                                                                                    | `face-assign`                         |
+| `media-face-assign`      | `media.faces.completed`, with faces found, `media.faces.unhidden`    | Matches the faces found in a file to people                                                                         | `person-assign`                       |
 | `media-voiceprint`       | `media.transcript.generated`, `media.speakers.missing`               | Who speaks when in a recording, with a voiceprint per voice                                                         | `diarize`                             |
 | `media-voiceprint-stale` | `media.speakers.stale`                                               | Finds a recording's voices again when the media service runs other voice models, keeping the names given            | `diarize`                             |
-| `media-speaker-assign`   | `media.speakers.detected`, `media.speakers.face-changed`             | Decides which person each voice is                                                                                  | `speaker-assign`                      |
-| `media-speaker-faces`    | `media.faces.completed`, for a video with voices                     | Ties a video's voices to the faces seen speaking them, once its faces are found                                     | `diarize`, `speaker-assign`           |
+| `media-speaker-assign`   | `media.speakers.detected`, `media.speakers.face-changed`             | Decides which person each voice is                                                                                  | `person-assign`                       |
+| `media-speaker-faces`    | `media.faces.completed`, for a video with voices                     | Ties a video's voices to the faces seen speaking them, once its faces are found                                     | `diarize`, `person-assign`            |
 | `media-camera`           | `media.metadata.interpreted`, with a camera in it                    | Links a file to the camera or phone that took it                                                                    | run by the engine                     |
 | `media-camera-cover`     | `media.renditions.made`, for a video                                 | Offers a video's poster frame to the camera that took it, once its renditions are made                              | run by the engine                     |
 | `media-damage`           | `media.metadata.interpreted`, for a scan, and `media.damage.missing` | How faded, dusty, scratched, blurred and shaken a scan is                                                           | `damage`                              |
@@ -108,8 +108,8 @@ media service could not cut during detection is cut once it can.
 
 Every kind of work above that is not run by the engine goes as a job into the pool
 `/var/pools/media`, where the [Media](../media/index.md) module's workers take it: the Archive names
-its kinds for them. `media-worker` takes the Archive's `unzip`, `interpret`, `face-crops`, `face-assign`,
-`speaker-assign`, `dedupe`, `organize` and `sidecars`, beside the Media module's own
+its kinds for them. `media-worker` takes the Archive's `unzip`, `interpret`, `face-crops`,
+`person-assign`, `dedupe`, `organize` and `sidecars`, beside the Media module's own
 `ingest`, `stills`, `transcode` and `fingerprint`; `models` takes the Archive's `faces`, `diarize`
 and `damage`, beside the Media module's `shots`, `embed-picture`, `ocr`, `embed-text`, `transcribe`
 and `restore`,

@@ -110,8 +110,7 @@ alone are made again.
 | Announce them now, rather than at the next hour                            | `renditions-scan`                                   |
 | Make the renditions again under a folder, without the pipelines            | `regenerate --force /archive/albums/Christmas_2019` |
 | Remove the renditions no role names any more                               | `regenerate --prune /archive`                       |
-| See how many old copies of tapes show combs                                | `renditions-deinterlace`                            |
-| Make those again, deinterlaced                                             | `renditions-deinterlace --apply`                    |
+| See how many old copies of tapes show combs still                          | `renditions-deinterlace`                            |
 
 [Media commands](commands.md) lists their options.
 
@@ -164,11 +163,10 @@ While fingerprint work waits, the scan announces nothing.
 | Announce them now, rather than at the next hour     | `fingerprints-scan`                                                  |
 | Fingerprint a file again                            | `compute-fingerprint -f /archive/albums/Christmas_2019/IMG_0042.jpg` |
 | See how many videos lack a keyframe                 | `keyframes-repair`                                                   |
-| Make their fingerprints and picture vectors again   | `keyframes-repair --apply`                                           |
 
 A video gets eight fingerprints and eight picture vectors, each from a keyframe. Versions 0.6.6 to 0.6.11 of
 the media service left out the first keyframe of some videos, old XviD films above all, on a machine with a graphics card.
-Such a video is still found, but not by how it begins. Nothing makes them again until you run the last command.
+Such a video is still found, but not by how it begins. EiN makes theirs again by itself [after the update](../admin/updating.md#repairs-after-an-update).
 
 ## Text and transcripts
 

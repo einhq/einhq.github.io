@@ -2,9 +2,9 @@
 
 # Recipes commands
 
-The commands the recipes module adds. They are there once the module is installed. 8 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
+The commands the recipes module adds. They are there once the module is installed. 9 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
 
-[recipe-categories](#recipe-categories) · [recipe-cover](#recipe-cover) · [recipe-create](#recipe-create) · [recipe-list](#recipe-list) · [recipe-rename](#recipe-rename) · [recipe-set](#recipe-set) · [recipe-show](#recipe-show) · [search-recipe](#search-recipe)
+[recipe-categories](#recipe-categories) · [recipe-cover](#recipe-cover) · [recipe-create](#recipe-create) · [recipe-list](#recipe-list) · [recipe-rename](#recipe-rename) · [recipe-set](#recipe-set) · [recipe-show](#recipe-show) · [recipes-repair](#recipes-repair) · [search-recipe](#search-recipe)
 
 ## R
 
@@ -191,6 +191,27 @@ recipe-show Apple_Cake
 ```
 
 With `JSON_OUTPUT=1`: The recipe: path, title, description, serves, totalMinutes, difficulty, rating, categories, lang, site, source, allergyInfo, ingredients, steps and pictures.
+
+### `recipes-repair`
+
+Find the recipes, and the files and folders in them, that someone who is not signed in could read, by way of any share link, and close them; everyone with an account reads them as before, and so does whoever has a link to the recipe.
+
+<small>administrators only · reads only</small>
+
+```text
+recipes-repair [--apply]
+```
+
+| Option    | What it does                                      |
+| --------- | ------------------------------------------------- |
+| `--apply` | Close them (default is to say how many there are) |
+
+```bash
+recipes-repair
+recipes-repair --apply
+```
+
+With `JSON_OUTPUT=1`: open: how many recipes, files and folders were open to everyone, and applied: whether they are closed now.
 
 ## S
 

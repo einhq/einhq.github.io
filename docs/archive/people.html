@@ -105,7 +105,8 @@
 <li><strong>It stays unknown</strong> when it is too small or too unsure to join or start anyone. In the viewer its box reads <strong>Unidentified</strong>, and it is listed with the faces nobody has named, where you can say who it is or that it is not a person.</li>
 </ol>
 <p>The next photo of the same stranger finds the first one, sees that it already belongs to an unidentified person, and joins that person instead of starting another. So when you name an unidentified person you name every face in the group at once, and new pictures of them join the named person by themselves from then on.</p>
-<p>A face is decided once, when it is found, so faces found before you had named many of a person stay unidentified though they would be matched today. <a href="commands.html#face-rematch"><code>face-rematch</code></a> in the <a href="../shell/terminal.html">shell</a> decides them again: it says how many would join somebody with a name, and <code>face-rematch --apply</code> puts them there. What you decided yourself stays.</p>
+<p>A face is decided once, when it is found, so faces found before you had named many of a person stay unidentified though they would be matched today. The faces an earlier version missed though somebody they match had a name are put right by themselves <a href="../admin/updating.html#repairs-after-an-update">after the update</a>. For the others, <a href="commands.html#face-rematch"><code>face-rematch</code></a> in the <a href="../shell/terminal.html">shell</a> decides them again: it says how many would join somebody with a name, and <code>face-rematch --apply</code> puts them there. What you decided yourself stays.</p>
+<p>The same goes for the unidentified people an earlier version started from a blur, a hand or an ornament: EiN takes them away by itself after the update, and leaves their faces unknown, where they may still join somebody. After you raise the setting yourself, <a href="commands.html#person-prune"><code>person-prune</code></a> says how many unidentified people have no face the detector is at least 95% sure of, the <a href="#when-something-goes-differently">setting</a> for starting a person, and <code>person-prune --apply</code> takes them away. Nobody with a name goes, nor anyone with a voice, with a face you placed yourself, or with a face in a trash or, unless hidden things show, in a hidden photo.</p>
 <p>Two faces in the same photo are never made the same person automatically, and nobody is recognised in a photo taken before they were born: once a person has a birth date, a look-alike in an older photo, such as an older brother or sister, is somebody else. Voices work the same way across recordings and the sound of videos: a voice that matches nobody starts an unidentified person when it speaks for at least 10 seconds in all in one recording, and two voices in one recording are never made the same person. In a video, a face seen speaking in step with a voice counts as evidence of who is speaking.</p>
 <p>A face in a photo or video that is <a href="../guide/access.html#hide-something-from-your-own-sign-in">hidden</a> decides nothing outside it: no other face, a camera&#39;s included, is recognised by it, and it starts no unidentified person. It can still join someone recognised from other photos, which only those who see the hidden photo see, and you can name it yourself while hidden things show. Once the photo is shown again, its faces count like any others, and one that matched nobody can start an unidentified person. The voices in a hidden recording or video are treated the same way.</p>
 <figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 552" role="img" aria-label="A detected face with three outcomes: it joins a person it clearly matches, named or not, when it is at least 40 px across; it starts an unidentified person when it matches nobody but is clear and at least 48 px across; or it stays unknown, marked Unidentified; below them the actions a person can take: Name or Add to someone, Split off as someone new or Move to…, and Not a person or Not a face">
@@ -212,7 +213,7 @@ unidentified one, or stays unknown, as any photo&#39;s face does, beside a video
 named once, on the Unidentified people page, and known from then on.</p>
 <p>Every face every camera sees is looked at; there is no camera left out and nobody who is not
 looked for. The pictures stay on your machine, as everything the media service does.</p>
-<p>When an update of the media service brings other face models, EiN looks for the faces in every picture and video again by itself, after the new pictures waiting for theirs. Each face it finds again keeps the person it had, and a face a person named that the new models no longer find stays as a box with its name. Until a picture has had its turn, its faces keep their names but are not compared with any others, since two models&#39; fingerprints of a face cannot be compared.</p>
+<p>When an update of the media service brings other face models, EiN looks for the faces in every picture and video again by itself, after the new pictures waiting for theirs. Who they are is worked out in the same order: the faces and voices of new files first. Each face it finds again keeps the person it had, and a face a person named that the new models no longer find stays as a box with its name. Until a picture has had its turn, its faces keep their names but are not compared with any others, since two models&#39; fingerprints of a face cannot be compared.</p>
 <p>Voices are the same: when an update of the media service brings other models for who speaks when, EiN finds the voices in every recording again by itself, after the new recordings waiting for theirs. A voice someone named, or took off a person, passes that on to the new voice it shares the most speech with, and recognition decides the others again. One the new models hear nobody in, or hear together with a voice named for someone else, stays as a voice of its own with its name and the times it spoke, as a face does. A line of a transcript you <a href="viewer.html#who-says-a-line">gave somebody</a> stays theirs.</p>
 <h2 id="the-people-page">The People page<a class="anchor" href="#the-people-page" aria-label="Link to this section"></a></h2>
 <p>Open <strong>People</strong> in the sidebar, under <strong>Browse</strong>.</p>
@@ -227,7 +228,7 @@ looked for. The pictures stay on your machine, as everything the media service d
 <p>You can also find a person from the search box in the top bar, or with <code>@</code> and their name on the Search, Media, Year and Map pages; see <a href="search.html">Search and the finder</a>.</p>
 <h2 id="name-the-people-recognition-found">Name the people recognition found<a class="anchor" href="#name-the-people-recognition-found" aria-label="Link to this section"></a></h2>
 <p>Click <strong>N unidentified</strong> on the People page, or open <code>/people/unknown</code>.</p>
-<figure class="shot"><a href="../../assets/shots/people-unknown@2x.webp"><img src="../../assets/shots/people-unknown.webp" srcset="../../assets/shots/people-unknown.webp 1x, ../../assets/shots/people-unknown@2x.webp 2x" alt="The Unidentified people page: the header &quot;431 unidentified · 200 loaded&quot; with &quot;Most found&quot; and &quot;Any count&quot;, and cards that each show one large face, up to three small ones, a badge such as &quot;6 FACES&quot; and a &quot;Who is this?&quot; box" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>Each card is one person recognition put together; typing a name in its box names every face in it.</figcaption></figure>
+<figure class="shot"><a href="../../assets/shots/people-unknown@2x.webp"><img src="../../assets/shots/people-unknown.webp" srcset="../../assets/shots/people-unknown.webp 1x, ../../assets/shots/people-unknown@2x.webp 2x" alt="The Unidentified people page: the header &quot;503 unidentified · 200 loaded&quot; with &quot;Most found&quot; and &quot;Any count&quot;, and cards that each show one large face, up to three small ones, a badge such as &quot;6 FACES&quot; and a &quot;Who is this?&quot; box" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>Each card is one person recognition put together; typing a name in its box names every face in it.</figcaption></figure>
 <p>The page is headed <strong>Unidentified people</strong>: &quot;Faces and voices recognized as the same person, but nobody has said who they are.&quot; Under it, <strong>N unidentified</strong> says how many there are, and <strong>N loaded</strong> how many the page has fetched so far.</p>
 <ul>
 <li><strong>Sort</strong> offers <strong>Most found</strong> (the default) and <strong>Newest</strong>.</li>
@@ -289,13 +290,18 @@ in and out until it leaves the page.</li>
 <td>They lose their identity and are locked, so recognition leaves them alone. Nothing is deleted.</td>
 </tr>
 <tr>
+<td><strong>Not a face, delete</strong></td>
+<td><strong>Delete N faces?</strong> → <strong>Delete</strong></td>
+<td>Their boxes are deleted from the photos, for what is not a face at all. It cannot be undone; the photos themselves are untouched.</td>
+</tr>
+<tr>
 <td><strong>Clear</strong></td>
 <td></td>
 <td>Unpicks everything.</td>
 </tr>
 </tbody></table>
 </div>
-<p>When you have picked everything the person holds, <strong>Split off as someone new</strong> and <strong>Move to…</strong> are greyed out, with the note &quot;That is everything they have. To give all of it to someone, name them or add them to someone above instead. Not a person removes them.&quot;</p>
+<p>When you have picked everything the person holds, <strong>Split off as someone new</strong> and <strong>Move to…</strong> are greyed out, with the note &quot;That is everything they have. To give all of it to someone, name them or add them to someone above instead. Not a person removes them.&quot; <strong>Not a face, delete</strong> takes faces only: it is greyed out while a recording is picked.</p>
 <h3 id="group-similar-faces">Group similar faces<a class="anchor" href="#group-similar-faces" aria-label="Link to this section"></a></h3>
 <p>Recognition sometimes joins two people through one weak resemblance, and four glimpses on a card will not show it. With three faces or more, the review has an <strong>Adjust group threshold</strong> switch beside <strong>Faces</strong> (and with three recordings or more, one beside <strong>Voice</strong>):</p>
 <ol>
@@ -327,6 +333,7 @@ person-merge /archive/people/Ruby_Wrenfeld /archive/people/Ruby_Wrenfield</code>
 <p>The dialog (<strong>Not a person?</strong>, or <strong>N: not a person?</strong> for several) says what happens: every face and recording they hold loses its identity and is locked, so recognition leaves it alone from now on, and the entry is removed. &quot;The photos and recordings themselves are untouched.&quot; Confirm with <strong>Not a person</strong>.</p>
 <ul>
 <li><strong>Some faces of one person:</strong> pick them in the review and press <strong>Not a person</strong> in the bar under it. The dialog (<strong>N faces: not a person?</strong>) locks only those, and the person keeps the rest. Confirm with <strong>Unassign and lock</strong>.</li>
+<li><strong>What is not a face at all:</strong> pick it in the review and press <strong>Not a face, delete</strong> in the same bar, then <strong>Delete</strong>. The box is deleted from its photo, as the bin does in the <a href="viewer.html">viewer</a>, and an unidentified person left with nothing goes too. A deleted box is not remembered: if faces are detected in that photo again, it can be found again. <strong>Not a person</strong> keeps it, locked, so that it stays away.</li>
 </ul>
 <p>For faces wrongly given to someone who already has a name, use <strong>Not a face</strong> on their <a href="#correct-a-persons-faces">Faces tab</a>.</p>
 <h2 id="name-a-face-in-the-viewer">Name a face in the viewer<a class="anchor" href="#name-a-face-in-the-viewer" aria-label="Link to this section"></a></h2>
@@ -661,7 +668,7 @@ whole rule, and how to give someone an address of your own choosing.</p>
 </tr>
 <tr>
 <td><strong>Confidence to start a new person from a face</strong></td>
-<td>0.7</td>
+<td>0.95</td>
 <td>How sure the detector must be before a face that matches nobody starts a new person.</td>
 </tr>
 <tr>

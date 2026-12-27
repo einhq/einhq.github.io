@@ -214,7 +214,11 @@ facts cannot disagree with what is stored.</p>
 </tr>
 <tr>
 <td><code>media.faces.completed</code></td>
-<td>Face detection is done for a picture, also when it found none</td>
+<td>Face detection is done for a picture or video, also when it found none</td>
+</tr>
+<tr>
+<td><code>media.faces.unhidden</code></td>
+<td>A file is no longer hidden, and faces in it waited for that to get a person</td>
 </tr>
 <tr>
 <td><code>media.transcript.generated</code></td>
@@ -263,7 +267,7 @@ Archive&#39;s <code>media-faces</code>, which finds the faces in a picture:</p>
     <span class="hljs-attr">mimetype:</span> <span class="hljs-string">image/*</span>
   <span class="hljs-attr">skipIfAttr:</span> <span class="hljs-string">facesAt</span>
 
-<span class="hljs-attr">announces:</span> [<span class="hljs-string">media.face.detected</span>, <span class="hljs-string">media.faces.completed</span>, <span class="hljs-string">staging.category.changed</span>]
+<span class="hljs-attr">announces:</span> [<span class="hljs-string">media.faces.completed</span>, <span class="hljs-string">staging.category.changed</span>]
 
 <span class="hljs-attr">steps:</span>
   <span class="hljs-attr">detect-faces:</span>
@@ -440,7 +444,7 @@ spaces is safe. In <code>filter</code>, <code>skipIf</code> and <code>condition<
 quote it yourself: <code>info &quot;$NODE_PATH/exif&quot;</code>.</p>
 <h3 id="what-follows-from-it">What follows from it<a class="anchor" href="#what-follows-from-it" aria-label="Link to this section"></a></h3>
 <p><code>announces</code> lists the facts that follow from what the steps write, whichever service announces
-them: <code>media-faces</code> writes faces, and the Archive then says <code>media.face.detected</code>. The engine does
+them: <code>media-faces</code> writes faces, and the Archive then says <code>media.faces.completed</code>. The engine does
 not read it, and a pipeline without it works the same. It draws the wires out of the pipeline on the
 <a href="../admin/processing.html#the-map-of-the-pipelines">map of the pipelines</a>, and
 <code>JSON_OUTPUT=1 pipeline list</code>
@@ -640,8 +644,8 @@ the rendition table names for it, it is marked so, which becomes <code>media.ren
 <li><code>media-interpret</code> writes the photo&#39;s date and its position, and its last write becomes
 <code>media.metadata.interpreted</code>, which starts <code>media-faces</code> for a picture, <code>media-video-faces</code> for
 a video, and <code>media-camera</code> when the metadata names the camera that made the file.</li>
-<li><code>media-faces</code> writes each face it finds under the photo, which becomes <code>media.face.detected</code>
-and starts <code>media-face-assign</code>, matching the face to a person.</li>
+<li><code>media-faces</code> writes each face it finds under the photo, and its last write becomes
+<code>media.faces.completed</code>, which starts <code>media-face-assign</code>, matching the faces to people.</li>
 <li>A GPS position becomes <code>media.position.available</code>, which starts <code>media-geocode</code> for the
 address, and <code>location.point.changed</code>, which links the photo to the location that contains it
 and starts <code>media-weather</code> for the weather it was taken in.</li>

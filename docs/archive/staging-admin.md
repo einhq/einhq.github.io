@@ -55,7 +55,7 @@ staging init --user ruby
 ```
 
 ```text
-ruby: 7 created, 0 repaired, 0 adopted, 0 moved, 0 groups, 0 routes, 0 relinked
+ruby: 7 created, 0 repaired, 0 adopted, 0 moved, 0 groups, 0 relinked, 0 given back
 ```
 
 `staging init` makes the directories with their modes and owner, marks `staging/` unlisted, sets its
@@ -68,9 +68,14 @@ following, so albums and suggestions keep pointing at it:
 | A folder directly under `files/` | Adopts it as a category named after it.                                     |
 | A file directly in `files/`      | Moves it into `files/inbox/unsorted/`, or the folder `--loose-batch` names. |
 | A group directly in `albums/`    | Moves it into `albums/inbox/`.                                              |
-| A GPX file waiting for a device  | Moves it into `routes/`.                                                    |
+| Someone else's file or folder    | Gives it back to the person whose staging area it is, private to them.      |
 
 A name already taken where something moves gets `-2`, `-3`. Run again, it finds nothing to do.
+
+Only an administrator's run looks for files that are someone else's, and `--layout-only` does not.
+A person cannot file a staged photo that is not theirs. Up to archive 0.22.21, undoing a new album
+left its photos with the default owner; the hourly run gives those back. A file that also has a name
+outside staging (a hard link) stays as it is.
 
 | Option                 | What it does                                                                                                                                                   |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -87,16 +92,16 @@ Nothing in staging needs you to start it. Each step below is a pipeline that sta
 when files arrive or change, or a service that runs on a timer. All of them run in EiN's pipeline
 engine, which [Processing and pipelines](../admin/processing.md) covers.
 
-| Pipeline or service                                  | Starts when                                                                                                                                  | What it does                                                                                                                                                                                                                                                                                                    |
-| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `staging-unzip`                                      | A zip anywhere in a category has finished uploading                                                                                          | Expands it into the folder it lies in, as the zip's owner (`unzip -n --as-upload`, which freezes what `/etc/frozen-uploads` lists, as an upload), then removes it. One zip at a time.                                                                                                                           |
-| `staging-sidecars`                                   | A Google Takeout JSON or an XMP file lands in a category, or a file a paired XMP file names as a source, about 30 seconds after the last one | Pairs each sidecar with its photo or video (`media-sidecars`), which gives the picture its date, place and caption, and files what an XMP file names as the picture's sources under it as versions. One run at a time.                                                                                          |
-| `media-ingest`, `media-interpret` and the media work | A file lands                                                                                                                                 | Checks whether it is an exact copy, which then waits unread; reads its metadata, then dates and places it; then the thumbnails, faces, fingerprints and the rest, through the [media service](../ems/index.md).                                                                                                 |
-| `staging-organize`                                   | A category's files arrive, leave, move or are read, or someone asks for a run; held two minutes                                              | Plans the category's groups again where its files changed, and writes what differs (`staging organize`).                                                                                                                                                                                                        |
-| `track-stage`                                        | A `.gpx` file lands anywhere in staging                                                                                                      | Writes it to the device it names, whose driver reads its points into the device's track, and moves the file to the track's `routes/`; one that names no device, or several, is marked `trackPending` and waits in its category for its owner.                                                                   |
-| `gedcom-stage`                                       | A `.ged` file lands under `files/`                                                                                                           | Gives it the GEDCOM type where it is, in its category, where it waits for its owner to look it over and import it (`gedcom-import`, which moves it to `/archive/sources/genealogy/` and imports as the staging area's owner).                                                                                   |
-| `staging-organizer` (service)                        | Every 15 minutes                                                                                                                             | Asks for an organizer run of each category that something waits for, and matches the groups due a match against the library's albums.                                                                                                                                                                           |
-| `staging-organizer` (service)                        | Every hour                                                                                                                                   | Sets up every account's staging area and moves a file copied loose into `files/`, once nothing has changed on it for six hours, into `files/inbox/unsorted/` (`staging init --all --idle-minutes 360`); and checks every duplicate finding against where its file is now (`staging duplicates --repair --all`). |
+| Pipeline or service                                  | Starts when                                                                                                                                  | What it does                                                                                                                                                                                                                                                                                                                                                        |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `staging-unzip`                                      | A zip anywhere in a category has finished uploading                                                                                          | Expands it into the folder it lies in, as the zip's owner (`unzip -n --as-upload`, which freezes what `/etc/frozen-uploads` lists, as an upload), then removes it. One zip at a time.                                                                                                                                                                               |
+| `staging-sidecars`                                   | A Google Takeout JSON or an XMP file lands in a category, or a file a paired XMP file names as a source, about 30 seconds after the last one | Pairs each sidecar with its photo or video (`media-sidecars`), which gives the picture its date, place and caption, and files what an XMP file names as the picture's sources under it as versions. One run at a time.                                                                                                                                              |
+| `media-ingest`, `media-interpret` and the media work | A file lands                                                                                                                                 | Checks whether it is an exact copy, which then waits unread; reads its metadata, then dates and places it; then the thumbnails, faces, fingerprints and the rest, through the [media service](../ems/index.md).                                                                                                                                                     |
+| `staging-organize`                                   | A category's files arrive, leave, move or are read, or someone asks for a run; held two minutes                                              | Plans the category's groups again where its files changed, and writes what differs (`staging organize`).                                                                                                                                                                                                                                                            |
+| `track-stage`                                        | A `.gpx` file lands anywhere in staging                                                                                                      | Writes it to the device it names, whose driver reads its points into the device's track, and moves the file to the track's `routes/`; one that names no device, or several, is marked `trackPending` and waits in its category for its owner.                                                                                                                       |
+| `gedcom-stage`                                       | A `.ged` file lands under `files/`                                                                                                           | Gives it the GEDCOM type where it is, in its category, where it waits for its owner to look it over and import it (`gedcom-import`, which moves it to `/archive/sources/genealogy/` and imports as the staging area's owner).                                                                                                                                       |
+| `staging-organizer` (service)                        | Every 15 minutes                                                                                                                             | Asks for an organizer run of each category that something waits for, and matches the groups due a match against the library's albums.                                                                                                                                                                                                                               |
+| `staging-organizer` (service)                        | Every hour                                                                                                                                   | Sets up every account's staging area and moves a file copied loose into `files/`, once nothing has changed on it for six hours, into `files/inbox/unsorted/` and gives back staged files that are someone else's (`staging init --all --idle-minutes 360`); and checks every duplicate finding against where its file is now (`staging duplicates --repair --all`). |
 
 The organizer reads what changed since its last run and plans only that again. A run while
 another is going folds into one more run, so a large upload does not queue thousands of them. A
@@ -244,7 +249,6 @@ Each problem is a line `<code>: <path>: <detail>`:
 | `orphan-albums`  | A folder of groups has no category.                                      |
 | `cross-category` | A group links to a file outside its own category.                        |
 | `dangling-link`  | A group links to nothing.                                                |
-| `waiting-route`  | A GPX file waits for its device outside `routes/`.                       |
 
 `staging init --user <name>` puts right all but the two kinds of link. A group's broken links are
 put right by the next full organizer run, which you can start at once:
@@ -292,6 +296,11 @@ dedupe` for someone else answers `staging dedupe: staging dedupe moves copies to
 
 **A person's `/home/<name>/staging` does not exist.** Their staging area is not set up yet. Run
 `staging init --user <name>`, or have them open **Staging** once.
+
+**Filing answers "nothing was filed: … cannot be moved, as you may not change …".** The photo or
+folder it names is someone else's. Run `staging init --user <name>` as an administrator, which gives
+it back, or wait for the service's hourly run. When it is theirs already, its mode keeps them from
+changing it: `chmod u+rwx` on the folder puts that right.
 
 **A zip is still a zip.** Look at the failed `staging-unzip` runs with
 `pipeline-instances -s failed staging-unzip` and `pipeline-status <id>`. The step's error says why:

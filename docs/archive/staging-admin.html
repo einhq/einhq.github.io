@@ -155,7 +155,7 @@ staging;</li>
 <code>/home/&lt;username&gt;/staging</code> yet. Have them open <strong>Staging</strong> once, or set it up for them:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal, as the administrator</span>
 staging init --user ruby</code></pre></div>
-<div class="code"><pre tabindex="0"><code>ruby: 7 created, 0 repaired, 0 adopted, 0 moved, 0 groups, 0 routes, 0 relinked</code></pre></div>
+<div class="code"><pre tabindex="0"><code>ruby: 7 created, 0 repaired, 0 adopted, 0 moved, 0 groups, 0 relinked, 0 given back</code></pre></div>
 <p><code>staging init</code> makes the directories with their modes and owner, marks <code>staging/</code> unlisted, sets its
 <code>processing</code> to every family but <code>text</code> (so a staged file&#39;s text is read once it is filed), and
 makes the Inbox. It also puts right what is out of place, moving each thing with every link to it
@@ -180,12 +180,16 @@ following, so albums and suggestions keep pointing at it:</p>
 <td>Moves it into <code>albums/inbox/</code>.</td>
 </tr>
 <tr>
-<td>A GPX file waiting for a device</td>
-<td>Moves it into <code>routes/</code>.</td>
+<td>Someone else&#39;s file or folder</td>
+<td>Gives it back to the person whose staging area it is, private to them.</td>
 </tr>
 </tbody></table>
 </div>
 <p>A name already taken where something moves gets <code>-2</code>, <code>-3</code>. Run again, it finds nothing to do.</p>
+<p>Only an administrator&#39;s run looks for files that are someone else&#39;s, and <code>--layout-only</code> does not.
+A person cannot file a staged photo that is not theirs. Up to archive 0.22.21, undoing a new album
+left its photos with the default owner; the hourly run gives those back. A file that also has a name
+outside staging (a hard link) stays as it is.</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -269,7 +273,7 @@ engine, which <a href="../admin/processing.html">Processing and pipelines</a> co
 <tr>
 <td><code>staging-organizer</code> (service)</td>
 <td>Every hour</td>
-<td>Sets up every account&#39;s staging area and moves a file copied loose into <code>files/</code>, once nothing has changed on it for six hours, into <code>files/inbox/unsorted/</code> (<code>staging init --all --idle-minutes 360</code>); and checks every duplicate finding against where its file is now (<code>staging duplicates --repair --all</code>).</td>
+<td>Sets up every account&#39;s staging area and moves a file copied loose into <code>files/</code>, once nothing has changed on it for six hours, into <code>files/inbox/unsorted/</code> and gives back staged files that are someone else&#39;s (<code>staging init --all --idle-minutes 360</code>); and checks every duplicate finding against where its file is now (<code>staging duplicates --repair --all</code>).</td>
 </tr>
 </tbody></table>
 </div>
@@ -451,10 +455,6 @@ staging check --user helen</code></pre></div>
 <td><code>dangling-link</code></td>
 <td>A group links to nothing.</td>
 </tr>
-<tr>
-<td><code>waiting-route</code></td>
-<td>A GPX file waits for its device outside <code>routes/</code>.</td>
-</tr>
 </tbody></table>
 </div>
 <p><code>staging init --user &lt;name&gt;</code> puts right all but the two kinds of link. A group&#39;s broken links are
@@ -511,6 +511,10 @@ staging undo 01JA2B3C4D5E6F7G8H9J0K1M2N --user helen</code></pre></div>
 <h2 id="when-something-goes-differently">When something goes differently<a class="anchor" href="#when-something-goes-differently" aria-label="Link to this section"></a></h2>
 <p><strong>A person&#39;s <code>/home/&lt;name&gt;/staging</code> does not exist.</strong> Their staging area is not set up yet. Run
 <code>staging init --user &lt;name&gt;</code>, or have them open <strong>Staging</strong> once.</p>
+<p><strong>Filing answers &quot;nothing was filed: … cannot be moved, as you may not change …&quot;.</strong> The photo or
+folder it names is someone else&#39;s. Run <code>staging init --user &lt;name&gt;</code> as an administrator, which gives
+it back, or wait for the service&#39;s hourly run. When it is theirs already, its mode keeps them from
+changing it: <code>chmod u+rwx</code> on the folder puts that right.</p>
 <p><strong>A zip is still a zip.</strong> Look at the failed <code>staging-unzip</code> runs with
 <code>pipeline-instances -s failed staging-unzip</code> and <code>pipeline-status &lt;id&gt;</code>. The step&#39;s error says why:
 <code>not enough space: …</code> when the disk lacks room for what it holds and a tenth more, <code>refusing entry &#39;…&#39;: it would land outside …</code> for an unsafe archive, <code>… is a softlink, which unzip does not follow</code>

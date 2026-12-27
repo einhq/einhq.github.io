@@ -361,6 +361,22 @@ address you opened EiN at; without it, open EiN at the address they reach before
 <li>The game&#39;s module has to list a game by its folder, which is what the link opens. A game module
 that does not has no <strong>Access</strong> in the menu.</li>
 </ul>
+<h3 id="games-from-an-earlier-version">Games from an earlier version<a class="anchor" href="#games-from-an-earlier-version" aria-label="Link to this section"></a></h3>
+<p>Up to version 0.4.5 of the Games module, a game&#39;s files could also be read by someone who had opened
+any share link, an album&#39;s say, and knew EiN&#39;s commands. The update closes the games to them by itself,
+once, within minutes of the start. Everyone with an account plays them as before, and a link to a game still opens that game. In EiN&#39;s
+terminal, as the administrator, <code>games-repair</code> says how many games, files and folders are still open
+that way, and <code>games-repair --apply</code> closes them. Run it after restoring a backup or a game from the
+trash from before the update, or after moving in files from elsewhere that anyone may read. A game you
+had shared with <strong>Visitors who are not signed in</strong> is closed to them too: share it again in its
+<strong>Access</strong> dialog. So are the games on a screen that shows things as a group other than <strong>Users</strong>,
+until they are shared with that group.</p>
+<p>What is <a href="../concepts/files.html#mounts-parts-of-the-tree-kept-elsewhere">mounted</a> in the games folder is closed too, except where EiN cannot do it:
+a mount that is read-only, or a host folder or an SFTP server, which keeps no access lists, so that closing
+it would close it to everyone with an account too. The rest is closed all the same, and <code>games-repair --apply</code>
+says how much is left and the first of it, and after four tries the
+<a href="../admin/monitoring.html"><strong>Status</strong> page</a> says so too. Change the permissions where
+the files are, or leave it be with <code>repairs skip games/others</code>.</p>
 <h2 id="play-together">Play together<a class="anchor" href="#play-together" aria-label="Link to this section"></a></h2>
 <p>A game that can be played together, one whose module plays together and that has maps, has
 <strong>Multiplayer</strong> in its header, with the number of its servers that run beside it. Its menu has:</p>
@@ -420,8 +436,9 @@ the game with the play button or with <strong>Join</strong>, and for someone who
 <h3 id="the-services-that-run-them">The services that run them<a class="anchor" href="#the-services-that-run-them" aria-label="Link to this section"></a></h3>
 <p>A hosted game is run by a service, which runs while its module is installed. It keeps what it runs
 in <code>/var/lib/games/servers</code>, a folder for each game, which the game reaches by a hidden link in it,
-<code>.servers</code>, so whoever the game is shared with sees its servers too. The service makes that link
-itself. A game with something else by that name in it is not hosted, and the service&#39;s log says so,
+<code>.servers</code>. Everyone with an account sees who hosts and plays there, and so does whoever has a link to
+that game; the visitor of a link to anything else, another game too, does not. The service keeps that
+so: a link made to a game shows its servers within a few seconds. It makes the hidden link itself. A game with something else by that name in it is not hosted, and the service&#39;s log says so,
 until it is removed; the module&#39;s other games are.</p>
 <ul>
 <li>A game module whose games play against a server brings that server as a service of its own, with a
@@ -475,7 +492,7 @@ commands, are the game module&#39;s.</p>
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/games/index.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#install-it">Install it</a></li><li><a href="#the-games-page">The Games page</a></li><li class="nested"><a href="#favourites">Favourites</a></li><li><a href="#play-a-game">Play a game</a></li><li class="nested"><a href="#play-on-a-phone-or-a-tablet">Play on a phone or a tablet</a></li><li class="nested"><a href="#start-on-a-map">Start on a map</a></li><li class="nested"><a href="#saved-games-and-settings">Saved games and settings</a></li><li class="nested"><a href="#screenshots">Screenshots</a></li><li class="nested"><a href="#use-a-frame-as-the-games-picture">Use a frame as the game's picture</a></li><li class="nested"><a href="#delete-a-game">Delete a game</a></li><li><a href="#add-games-and-maps-by-dropping-them">Add games and maps by dropping them</a></li><li class="nested"><a href="#game-pictures-are-not-photos">Game pictures are not photos</a></li><li><a href="#share-a-game-by-a-link">Share a game by a link</a></li><li><a href="#play-together">Play together</a></li><li class="nested"><a href="#start-a-server-here">Start a server here</a></li><li class="nested"><a href="#find-a-server-in-the-game">Find a server in the game</a></li><li class="nested"><a href="#the-services-that-run-them">The services that run them</a></li><li><a href="#on-a-dashboard">On a dashboard</a></li><li><a href="#from-the-terminal">From the terminal</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#install-it">Install it</a></li><li><a href="#the-games-page">The Games page</a></li><li class="nested"><a href="#favourites">Favourites</a></li><li><a href="#play-a-game">Play a game</a></li><li class="nested"><a href="#play-on-a-phone-or-a-tablet">Play on a phone or a tablet</a></li><li class="nested"><a href="#start-on-a-map">Start on a map</a></li><li class="nested"><a href="#saved-games-and-settings">Saved games and settings</a></li><li class="nested"><a href="#screenshots">Screenshots</a></li><li class="nested"><a href="#use-a-frame-as-the-games-picture">Use a frame as the game's picture</a></li><li class="nested"><a href="#delete-a-game">Delete a game</a></li><li><a href="#add-games-and-maps-by-dropping-them">Add games and maps by dropping them</a></li><li class="nested"><a href="#game-pictures-are-not-photos">Game pictures are not photos</a></li><li><a href="#share-a-game-by-a-link">Share a game by a link</a></li><li class="nested"><a href="#games-from-an-earlier-version">Games from an earlier version</a></li><li><a href="#play-together">Play together</a></li><li class="nested"><a href="#start-a-server-here">Start a server here</a></li><li class="nested"><a href="#find-a-server-in-the-game">Find a server in the game</a></li><li class="nested"><a href="#the-services-that-run-them">The services that run them</a></li><li><a href="#on-a-dashboard">On a dashboard</a></li><li><a href="#from-the-terminal">From the terminal</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
     </div>
   </body>
 </html>

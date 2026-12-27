@@ -229,6 +229,17 @@ who changes the file has to use `rewrite`: a plain write does not wait for it. A
 
 Write a small text file whole the same way, with a function that answers the new text: `rewrite(cmd.access, path, () => text)`.
 
+Whoever opened a [share link](../admin/permissions.md#visitors-and-share-links) to a node reads its attributes too. When yours
+say something for the household alone, name the ones a visitor may read in the same write:
+
+```ts
+await cmd.sys.vfs.update(cmd.access, path, { attrs: { note, [VISITOR_ATTRS_ATTR]: ['title'] } });
+```
+
+EiN keeps every other attribute from them, those added later included, but for what the content is
+served by, such as its name, type and size. On a folder, the list is given to each file
+and folder made in it or moved there. A module that uses it needs `"coreApi": "^0.16.55"`.
+
 And the parts of `spec`:
 
 | Field         | What it says                                                                                                                      |
@@ -1672,7 +1683,9 @@ it, since a softlink the administrator made in what a link opens leads its socke
 looks in that game alone, which is all they may read. A hosted game's `server.json` is made its
 writer's. A game hosted needs a place of its own, its entry's `path`. The service that runs the
 module's games makes the servers folder of each game its list command answers installed and
-`hostable`, open to every account, and lists the games again when a game changes. It passes over a
+`hostable`, open to every account and, for reading, to the share links that open the game, and lists
+the games again when a game changes, a link made to it included. Nobody else reads what is in it, and
+nobody but the administrator lists `/var/lib/games/servers`. It passes over a
 game whose `.servers` is anything but the softlink to its own folder, and says so in its log; a link
 that came with a game renamed or copied, or someone else's to the same folder, it makes anew.
 Renaming a game stops what is hosted of it. It also makes a

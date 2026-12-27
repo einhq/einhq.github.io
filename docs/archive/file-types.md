@@ -147,18 +147,11 @@ playable version. Use **Download** to watch it on your own device.
 ### Tapes that show combs
 
 EiN from before December 2026 made its versions of tapes and of interlaced camcorder recordings with the
-combs left in, and keeps those until you ask for new ones. As an administrator, see how many videos
-it concerns, then have their stills, clips and playable versions made again:
-
-```bash
-renditions-deinterlace
-renditions-deinterlace --apply
-```
-
-The first changes nothing. Both read each video once, which takes a few minutes in a large archive. The
-new versions are made in the background, in about the time it takes to make them for newly added videos,
-and each old one plays until the new one takes its place. Nothing else is made again, and the
-originals are never changed.
+combs left in. [After the update](../admin/updating.md#repairs-after-an-update) it reads each video once and
+has their stills, clips and playable versions made again by itself, in the background, in about the time it
+takes to make them for newly added videos. Each old one plays until the new one takes its place. Nothing
+else is made again, and the originals are never changed. `renditions-deinterlace` in EiN's terminal says how
+many are left.
 
 A tape that some other program has already turned into an ordinary video file with the combs in the
 picture still shows them: the file does not say that they are there.
@@ -168,17 +161,11 @@ picture still shows them: the file does not say that they are there.
 
 A media service older than version 0.6.12 may have seen only one picture, often a black one, of a tape or an
 interlaced camcorder recording. EiN then found nobody in it, or in a few cases faces that are not in it, and
-seldom tied its voices to a face. As an administrator, see how many videos it concerns, then have their
-faces looked for again:
-
-```bash
-video-faces-repair
-video-faces-repair --apply
-```
-
-The first changes nothing. If it says that some videos are not yet read, run `renditions-deinterlace --apply`
-([Tapes that show combs](#tapes-that-show-combs)) before it. The faces are found in the background, after
-those of newly added videos, which can take hours for a shelf of tapes. Then EiN works out again who is seen speaking.
+seldom tied its voices to a face. Once the media service is new enough, EiN has their faces looked for again
+by itself [after the update](../admin/updating.md#repairs-after-an-update). They are found in the background, after
+those of newly added videos, which can take hours for a shelf of tapes, and new pictures and videos get their
+people first meanwhile. Then EiN works out again who is seen speaking. `video-faces-repair` in EiN's terminal says
+how many are left.
 A face somebody named keeps its name. New faces are recognised like any others, and those that match nobody become
 [unidentified people](people.md).
 
