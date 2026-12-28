@@ -111,6 +111,7 @@ alone are made again.
 | Make the renditions again under a folder, without the pipelines            | `regenerate --force /archive/albums/Christmas_2019` |
 | Remove the renditions no role names any more                               | `regenerate --prune /archive`                       |
 | See how many old copies of tapes show combs still                          | `renditions-deinterlace`                            |
+| See how many recordings are still taken for videos                         | `sound-repair`                                      |
 
 [Media commands](commands.md) lists their options.
 

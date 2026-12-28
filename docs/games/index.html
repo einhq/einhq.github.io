@@ -373,7 +373,7 @@ had shared with <strong>Visitors who are not signed in</strong> is closed to the
 until they are shared with that group.</p>
 <p>What is <a href="../concepts/files.html#mounts-parts-of-the-tree-kept-elsewhere">mounted</a> in the games folder is closed too, except where EiN cannot do it:
 a mount that is read-only, or a host folder or an SFTP server, which keeps no access lists, so that closing
-it would close it to everyone with an account too. The rest is closed all the same, and <code>games-repair --apply</code>
+it would close it to everyone with an account too, or a mount whose disk or machine is away. The rest is closed all the same, and <code>games-repair --apply</code>
 says how much is left and the first of it, and after four tries the
 <a href="../admin/monitoring.html"><strong>Status</strong> page</a> says so too. Change the permissions where
 the files are, or leave it be with <code>repairs skip games/others</code>.</p>

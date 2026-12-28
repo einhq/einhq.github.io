@@ -351,8 +351,8 @@ EiN 0.3.8 → 0.4.0, core API 0.16.18 → 0.17.0
   letters 0.2.0 needs core API ^0.16.0 and will not work: no release of it runs on it
 ```
 
-`mod outdated --core 0.3.9` checks the modules against that release of EiN instead, or against a
-branch or a commit. EiN's releases are read from the repository `core` of the first of the
+`mod outdated --core 0.3.9` checks the modules against that release of EiN instead. An
+administrator can name a branch, a tag or a commit too. EiN's releases are read from the repository `core` of the first of the
 [module sources](../reference/settings.md#cfg_module_sources) that has one.
 
 ## Update a module

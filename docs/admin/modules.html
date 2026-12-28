@@ -500,8 +500,8 @@ runs on the new EiN yet. Wait with the update when that is a module you need.</p
 <div class="code"><pre tabindex="0"><code>EiN 0.3.8 → 0.4.0, core API 0.16.18 → 0.17.0
   archive 0.4.0 needs core API ^0.16.6: EiN installs 0.5.0 (v0.5.0), which runs on it, as it starts
   letters 0.2.0 needs core API ^0.16.0 and will not work: no release of it runs on it</code></pre></div>
-<p><code>mod outdated --core 0.3.9</code> checks the modules against that release of EiN instead, or against a
-branch or a commit. EiN&#39;s releases are read from the repository <code>core</code> of the first of the
+<p><code>mod outdated --core 0.3.9</code> checks the modules against that release of EiN instead. An
+administrator can name a branch, a tag or a commit too. EiN&#39;s releases are read from the repository <code>core</code> of the first of the
 <a href="../reference/settings.html#cfg_module_sources">module sources</a> that has one.</p>
 <h2 id="update-a-module">Update a module<a class="anchor" href="#update-a-module" aria-label="Link to this section"></a></h2>
 <p>Updating EiN with <code>setup.sh</code> does not update its modules. Update them here instead.</p>

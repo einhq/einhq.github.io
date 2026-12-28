@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Commands – EiN documentation</title>
-    <meta name="description" content="Every command an EiN with all its modules has: 559 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.">
+    <meta name="description" content="Every command an EiN with all its modules has: 563 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.">
     <meta name="theme-color" content="#12151c">
     <meta name="color-scheme" content="dark">
     <link rel="canonical" href="https://einhq.eu/docs/reference/commands.html">
     <meta property="og:title" content="Commands – EiN documentation">
-    <meta property="og:description" content="Every command an EiN with all its modules has: 559 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.">
+    <meta property="og:description" content="Every command an EiN with all its modules has: 563 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.">
     <meta property="og:image" content="https://einhq.eu/assets/og.jpg">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="EiN">
@@ -96,7 +96,7 @@
           <h1>Commands</h1>
         </header>
         <article class="prose">
-<!-- Written by tools/reference.ts from `docs commands` on a running EiN: make reference, never by hand. --><p>Every command an EiN with all its modules has: 559 of them. Each module&#39;s page describes its commands in full; this page lists them by what they are for, in a line each.</p>
+<!-- Written by tools/reference.ts from `docs commands` on a running EiN: make reference, never by hand. --><p>Every command an EiN with all its modules has: 563 of them. Each module&#39;s page describes its commands in full; this page lists them by what they are for, in a line each.</p>
 <h2 id="reading-an-entry">Reading an entry<a class="anchor" href="#reading-an-entry" aria-label="Link to this section"></a></h2>
 <p>Each command is shown with how it is typed:</p>
 <div class="code"><pre tabindex="0"><code>share-link [--expires=&lt;string&gt;] [--never] [--session] &lt;subcommand&gt; &lt;target&gt;</code></pre></div>
@@ -108,7 +108,7 @@
 </ul>
 <p>A command of a family, such as <code>mod-install</code> or <code>user-passwd</code>, can be typed as two words where the family has a command of its own: <code>mod install archive</code>. In the shell, <code>&lt;command&gt; --help</code> says the same as these pages, for what is installed there; the documentation page in the Web UI has them too.</p>
 <h2 id="core">Core<a class="anchor" href="#core" aria-label="Link to this section"></a></h2>
-<p><a href="commands-core.html">All 258 in full</a>.</p>
+<p><a href="commands-core.html">All 259 in full</a>.</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -202,7 +202,7 @@
 </tr>
 <tr>
 <td><a href="commands-core.html#comments-repair">comments-repair</a></td>
-<td>Close the comments an earlier release left readable, by their path, by someone who is not signed in, by way of any share link, and those on a document to whoever has its link; whoever else reads what a comment is on, by the link of an album or a photo too, reads it as before.</td>
+<td>Close the comments an earlier release left readable, by their path, by someone who is not signed in, by way of any share link, and those on a document to whoever is not signed in at all; whoever else reads what a comment is on, by the link of an album or a photo too, reads it as before.</td>
 </tr>
 <tr>
 <td><a href="commands-core.html#completion">completion</a></td>
@@ -1141,6 +1141,10 @@
 <td>List who is signed in: each SSH login, terminal and Web UI connection, the address it connects from, its idle time and what it runs. Admin sees everyone&#39;s, a member their own, and a visitor only its own session&#39;s.</td>
 </tr>
 <tr>
+<td><a href="commands-core.html#words-repair">words-repair</a></td>
+<td>Keep the note, tags and comments on what an earlier release moved in among the documents with its folder from whoever is not signed in, a share link to it included, as those on the folder are; everyone with an account reads them as before.</td>
+</tr>
+<tr>
 <td><a href="commands-core.html#www">www</a></td>
 <td>Manage active Web UI.</td>
 </tr>
@@ -1166,7 +1170,7 @@
 </tbody></table>
 </div>
 <h2 id="archive">Archive<a class="anchor" href="#archive" aria-label="Link to this section"></a></h2>
-<p><a href="../archive/commands.html">All 162 in full</a>.</p>
+<p><a href="../archive/commands.html">All 164 in full</a>.</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -1176,7 +1180,7 @@
 </thead>
 <tbody><tr>
 <td><a href="../archive/commands.html#album">album</a></td>
-<td>Manage albums (create, info, list, set, add or move files)</td>
+<td>Manage albums (create, info, list, set, add or move files, undo making one)</td>
 </tr>
 <tr>
 <td><a href="../archive/commands.html#album-cover">album-cover</a></td>
@@ -1216,7 +1220,7 @@
 </tr>
 <tr>
 <td><a href="../archive/commands.html#album-stack-repair">album-stack-repair</a></td>
-<td>Give the stack folders in photos that an earlier version made as the administrator&#39;s the owner and access of their photo.</td>
+<td>Take out of photos&#39; stack folders the links to photos not everyone who sees the front photo may read, and give the folders the owner and access of their photo.</td>
 </tr>
 <tr>
 <td><a href="../archive/commands.html#anniversaries">anniversaries</a></td>
@@ -1705,6 +1709,14 @@
 <tr>
 <td><a href="../archive/commands.html#staging-hold">staging-hold</a></td>
 <td>Decide a file&#39;s duplicate finding before the media module reads it: a staged exact copy of a file its owner can read is held unread (deferred) unless forced, another staged file&#39;s finding is recorded, and one left on a file no longer staged is taken off.</td>
+</tr>
+<tr>
+<td><a href="../archive/commands.html#staging-link-repair">staging-link-repair</a></td>
+<td>Take out of albums the links to hidden photos in staging that an earlier version left there when a suggested group became the album.</td>
+</tr>
+<tr>
+<td><a href="../archive/commands.html#staging-owner-repair">staging-owner-repair</a></td>
+<td>Give the files and folders in a staging area that are someone else&#39;s to the person whose staging area it is.</td>
 </tr>
 <tr>
 <td><a href="../archive/commands.html#subcluster-faces">subcluster-faces</a></td>
@@ -2234,7 +2246,7 @@
 </tbody></table>
 </div>
 <h2 id="media">Media<a class="anchor" href="#media" aria-label="Link to this section"></a></h2>
-<p><a href="../media/commands.html">All 27 in full</a>.</p>
+<p><a href="../media/commands.html">All 28 in full</a>.</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -2337,6 +2349,10 @@
 <tr>
 <td><a href="../media/commands.html#renditions-scan">renditions-scan</a></td>
 <td>Announce every file whose renditions are not those the rendition table names now: its marker is missing or names another table, a rendition was lost, or one was refused under a CPU budget EMS no longer runs.</td>
+</tr>
+<tr>
+<td><a href="../media/commands.html#sound-repair">sound-repair</a></td>
+<td>Find the recordings taken for videos, such as voice memos in 3GP, and make them recordings.</td>
 </tr>
 <tr>
 <td><a href="../media/commands.html#text-scan">text-scan</a></td>

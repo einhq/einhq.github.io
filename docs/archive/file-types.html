@@ -343,7 +343,8 @@ A face somebody named keeps its name. New faces are recognised like any others, 
 <a href="people.html">unidentified people</a>.</p>
 <h2 id="recordings">Recordings<a class="anchor" href="#recordings" aria-label="Link to this section"></a></h2>
 <p>EiN recognises M4A (what phone voice memos are), MP3, WAV, FLAC, Ogg and Opus, and AMR. M4B
-audiobooks count as recordings too.</p>
+audiobooks count as recordings too. So does an MP4, MOV, MKV, WebM or 3GP file that holds sound and no picture,
+which is what some phones save a voice memo or a recorded call as, whatever its name ends in.</p>
 <p>For each recording, EiN:</p>
 <ul>
 <li>reads its date, where the file has one;</li>
@@ -357,6 +358,10 @@ it plays;</li>
 about 2.5 seconds gets none.</li>
 </ul>
 <figure class="shot"><a href="../../assets/shots/recording@2x.webp"><img src="../../assets/shots/recording.webp" srcset="../../assets/shots/recording.webp 1x, ../../assets/shots/recording@2x.webp 2x" alt="The viewer on a recording called Voice 001.m4a: a waveform with the playhead a third of the way in, the play controls under it, and the transcript beside it under chips for two speakers, the current line in bold" width="1440" height="640" loading="lazy" decoding="async"></a><figcaption>A recording&#39;s tile and player show a picture of its sound, and the transcript beside it is searchable.</figcaption></figure>
+<h3 id="voice-memos-shown-as-videos">Voice memos shown as videos<a class="anchor" href="#voice-memos-shown-as-videos" aria-label="Link to this section"></a></h3>
+<p>An older version of EiN took a voice memo in such a file for a video, which had no picture on its tile and did not
+play. EiN makes them recordings by itself <a href="../admin/updating.html#repairs-after-an-update">after the update</a>, and
+their waveforms and playable versions follow in the background. <code>sound-repair</code> in EiN&#39;s terminal says how many are left.</p>
 <h2 id="documents">Documents<a class="anchor" href="#documents" aria-label="Link to this section"></a></h2>
 <p>EiN reads the text of PDF files, Word (<code>.docx</code> and old <code>.doc</code>), RTF and OpenDocument (<code>.odt</code>) files
 and plain text files, so that search finds a document by what it
@@ -555,7 +560,7 @@ raw:     no</code></pre></div>
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/archive/file-types.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#what-ein-does-with-each-kind-of-file">What EiN does with each kind of file</a></li><li><a href="#how-ein-tells-what-a-file-is">How EiN tells what a file is</a></li><li><a href="#photos">Photos</a></li><li class="nested"><a href="#camera-raw">Camera RAW</a></li><li><a href="#videos">Videos</a></li><li class="nested"><a href="#tapes-that-show-combs">Tapes that show combs</a></li><li class="nested"><a href="#tapes-with-no-faces-found">Tapes with no faces found</a></li><li><a href="#recordings">Recordings</a></li><li><a href="#documents">Documents</a></li><li><a href="#sidecar-files">Sidecar files</a></li><li><a href="#gps-tracks">GPS tracks</a></li><li><a href="#family-trees">Family trees</a></li><li><a href="#zip-files">Zip files</a></li><li><a href="#other-files">Other files</a></li><li><a href="#your-originals-stay-as-they-are">Your originals stay as they are</a></li><li><a href="#when-a-file-does-not-show-up-as-expected">When a file does not show up as expected</a></li><li><a href="#in-the-terminal">In the terminal</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#what-ein-does-with-each-kind-of-file">What EiN does with each kind of file</a></li><li><a href="#how-ein-tells-what-a-file-is">How EiN tells what a file is</a></li><li><a href="#photos">Photos</a></li><li class="nested"><a href="#camera-raw">Camera RAW</a></li><li><a href="#videos">Videos</a></li><li class="nested"><a href="#tapes-that-show-combs">Tapes that show combs</a></li><li class="nested"><a href="#tapes-with-no-faces-found">Tapes with no faces found</a></li><li><a href="#recordings">Recordings</a></li><li class="nested"><a href="#voice-memos-shown-as-videos">Voice memos shown as videos</a></li><li><a href="#documents">Documents</a></li><li><a href="#sidecar-files">Sidecar files</a></li><li><a href="#gps-tracks">GPS tracks</a></li><li><a href="#family-trees">Family trees</a></li><li><a href="#zip-files">Zip files</a></li><li><a href="#other-files">Other files</a></li><li><a href="#your-originals-stay-as-they-are">Your originals stay as they are</a></li><li><a href="#when-a-file-does-not-show-up-as-expected">When a file does not show up as expected</a></li><li><a href="#in-the-terminal">In the terminal</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
     </div>
   </body>
 </html>

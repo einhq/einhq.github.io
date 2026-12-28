@@ -172,7 +172,8 @@ A face somebody named keeps its name. New faces are recognised like any others, 
 ## Recordings
 
 EiN recognises M4A (what phone voice memos are), MP3, WAV, FLAC, Ogg and Opus, and AMR. M4B
-audiobooks count as recordings too.
+audiobooks count as recordings too. So does an MP4, MOV, MKV, WebM or 3GP file that holds sound and no picture,
+which is what some phones save a voice memo or a recorded call as, whatever its name ends in.
 
 For each recording, EiN:
 
@@ -187,6 +188,12 @@ For each recording, EiN:
   about 2.5 seconds gets none.
 
 ![The viewer on a recording called Voice 001.m4a: a waveform with the playhead a third of the way in, the play controls under it, and the transcript beside it under chips for two speakers, the current line in bold](../../assets/shots/recording.webp "A recording's tile and player show a picture of its sound, and the transcript beside it is searchable.")
+
+### Voice memos shown as videos
+
+An older version of EiN took a voice memo in such a file for a video, which had no picture on its tile and did not
+play. EiN makes them recordings by itself [after the update](../admin/updating.md#repairs-after-an-update), and
+their waveforms and playable versions follow in the background. `sound-repair` in EiN's terminal says how many are left.
 
 ## Documents
 

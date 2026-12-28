@@ -238,7 +238,7 @@ await cmd.sys.vfs.update(cmd.access, path, { attrs: { note, [VISITOR_ATTRS_ATTR]
 
 EiN keeps every other attribute from them, those added later included, but for what the content is
 served by, such as its name, type and size. On a folder, the list is given to each file
-and folder made in it or moved there. A module that uses it needs `"coreApi": "^0.16.55"`.
+and folder made in it or moved there, and to what a moved folder holds. A module that uses it needs `"coreApi": "^0.16.55"`.
 
 And the parts of `spec`:
 
@@ -849,6 +849,9 @@ Core asks for some things by a command's name, so a module provides them by nami
 
 Each but `renamed-<x>` and `moved-<x>` is run with `JSON_OUTPUT=1` and answers a shape that `@ein/api` or `@ein/client` declares.
 These prefixes are reserved: a command so named is asked, so do not use them for anything else.
+A `search-<x>` in TypeScript is asked `--kinds` once, without the caller's variables and functions,
+and its answer holds for everyone until EiN restarts, so it must not depend on who asks. One that
+fails, and one written in bash, is asked again at every search.
 For the home page, each entry carries a `title`, the `route` of your own page that draws it, and the
 `path` of the node it is about.
 
@@ -955,7 +958,8 @@ of that edge: fill the piece with a picture or a colour, and pad the words with,
 `padding: var(--dash-inset-top, 0.8em) var(--dash-inset-right, 1em) var(--dash-inset-bottom, 0.8em)
 var(--dash-inset-left, 1em)`, which keeps your own padding on rounded cards. A card reads its own data as whoever looks at the dashboard and keeps
 itself current, with `useNodeEvents` for what changes by events or `usePolledCommand` for what
-changes on a clock. On a screen opened from a [display link](../dashboard/screens.md) nobody is
+changes on a clock. The third argument of `useNodeEvents` is called when the path has come to lead
+elsewhere, such as when a softlink above it is pointed at another folder: read the data again then. On a screen opened from a [display link](../dashboard/screens.md) nobody is
 signed in (`isAuthenticated` is false): draw no controls there and link nowhere, since every write
 is refused. `dashboard-cards` lists what the modules offer and says what in a list could not be read.
 

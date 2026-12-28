@@ -447,7 +447,23 @@ When a folder's page is not for everything under it, give the route with the nod
 "open": { "/archive/documents/": { "route": "/documents?document={path}", "types": ["file"] } }
 ```
 
-Give both `route` and `types`. It needs core's module contract 0.16.60 or later. From that contract on, what a file keeps in its own `metadata/` and `thumbnails/` has no folder's route.
+Such an object names `route` and at least one of `types`, `depth` and `extension`. `types` needs core's module contract 0.16.60 or later. From that contract on, what a file keeps in its own `metadata/` and `thumbnails/` has no folder's route.
+
+`depth` says how many levels below the folder the route's nodes are, when not at any: 1 is what is right in the folder. An automation is a file right in `/etc/automations`, and its own scripts are files below it, which **Open** is to show in the editor:
+
+```json
+"open": { "/etc/automations/": { "route": "/automations/{rest}", "types": ["file"], "depth": 1 } }
+```
+
+It needs core's module contract 0.16.62 or later.
+
+`extension` says what the names of the route's nodes end with, when not anything, so a README kept beside a module's files is not taken for one of them:
+
+```json
+"open": { "/etc/automations/": { "route": "/automations/{rest}", "types": ["file"], "depth": 1, "extension": ".yaml" } }
+```
+
+An object may name `extension` alone, and `ui.shareLinks` takes it too. It needs core's module contract 0.16.68 or later.
 
 A folder with `false` is left out of a shorter one, for files the module's page does not show. **Open** then does what it does for any other file, such as opening a text file in the editor. It needs core's module contract 0.16.59 or later:
 
@@ -470,11 +486,12 @@ Which nodes the **Access** dialog offers a link for, and how the link opens them
 }
 ```
 
-| Field   | What it is                                                                                                                                                                                                   |
-| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `shows` | `node`: the link shows the node and what it holds, as an album's does. `account`: the link signs in read-only as an account the person sharing picks, a display link, as a dashboard's does on a wall screen |
-| `noun`  | What the dialog calls the node: "Anyone with the link can see this album"                                                                                                                                    |
-| `types` | The node types under a folder's key the link is offered for, when not all of them: a document, but not the folder it is in. Core's module contract 0.16.54 or later                                          |
+| Field       | What it is                                                                                                                                                                                                   |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `shows`     | `node`: the link shows the node and what it holds, as an album's does. `account`: the link signs in read-only as an account the person sharing picks, a display link, as a dashboard's does on a wall screen |
+| `noun`      | What the dialog calls the node: "Anyone with the link can see this album"                                                                                                                                    |
+| `types`     | The node types under a folder's key the link is offered for, when not all of them: a document, but not the folder it is in. Core's module contract 0.16.54 or later                                          |
+| `extension` | What the names under a folder's key end with for the link to be offered, as in `ui.open`: `".yaml"`. Core's module contract 0.16.68 or later                                                                 |
 
 A folder with `false` is left out of a shorter one's links: `"/archive/documents/types/": false`. It needs core's module contract 0.16.56 or later.
 

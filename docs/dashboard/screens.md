@@ -166,16 +166,22 @@ in the **Casting** dialog or the **Show on** dialog ([Show pictures only as a gr
   it, a dialog opens instead: **Choose the screen** there opens the list, saying **Looking for
   screens near you…** while the browser looks. If no TV takes it, the dialog says why.
 - While a TV plays something, or Chrome is connected to one, a blue cast icon stands in the top bar,
-  also after the page is opened again. It opens **Casting**, headed by what you sent and its name,
-  such as **Album:** and the album's name, which takes you back to it. Below are the controls: for
-  a recording or a video play and pause, **Back 10 seconds**, **Forward 30 seconds** and how far it
-  has come; for a slideshow a card with what it shows now, the picture or video with its name and
+  also after the page is opened again. It opens **Casting**, headed by a picture of what you sent and
+  its name, which takes you back to it: the picture or a frame of the video itself, or for a slideshow the album's
+  cover, or what it shows now when it is not an album's. Below are the controls: for
+  a recording or a video play and pause, **Back 10 seconds**, **Forward 30 seconds** and a slider of
+  its length with where it is, to move it; for a slideshow a card with what it shows now, the picture or video with its name and
   where it is (**3 of 31**), and **Previous**, **Pause** (**Play** while it is held) and **Next**, which move and hold
   the slideshow itself, as its keys do, and show on the TV a few seconds later; while the slideshow
   plays a video or a recording, a slider of its length with where it is, and **Back 10 seconds**
-  and **Forward 10 seconds**, which a picture has not. **Stop casting**, at the bottom, stops the TV.
-  Close them and the TV plays on. Opened from something else, such as the next picture in the
-  viewer, they offer to show that instead. While Chrome holds a TV that plays nothing from here,
+  and **Forward 10 seconds**, which a picture has not. A recording or a video with a transcript also has
+  **Subtitles**, to turn them on and off, and a slideshow has **Faces**, which writes people's names
+  by their faces or not. What a module plays may offer more to choose, such as the sound and
+  the language of the subtitles. Subtitles change while it plays on; anything else starts it again on the
+  TV from where it was. **Stop casting**, at the bottom, stops the TV.
+  Close them and the TV plays on. The cast icon of what the TV plays opens them too; the icon of
+  something else gives the TV that at once, without a dialog, and one opens only when the TV could
+  not take it. While Chrome holds a TV that plays nothing from here,
   they offer **Disconnect**.
 - In the [viewer](../archive/viewer.md), the cast icon is blue while a TV plays or is connected. A
   recording or a video the TV plays plays on the phone too, in step with the TV and without sound, with the

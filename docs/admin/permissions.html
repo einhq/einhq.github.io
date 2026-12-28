@@ -611,6 +611,9 @@ out of everyone else&#39;s search and map, whatever their own modes say.</p>
 an open folder makes it visible there even when its other path is closed.</li>
 <li><strong>A softlink is not a path.</strong> It points somewhere; whoever follows it still needs the access along
 the target&#39;s own path.</li>
+<li><strong>A softlink is found only in a folder you may list.</strong> Passing through a folder is enough to find a
+file in it that you may read, but a softlink is readable by all, and its name and target say what
+it points at. So search shows and counts one only where <code>ls</code> of its folder would.</li>
 <li><strong>A softlink to a hidden node is as hidden as it.</strong> A link is made at <code>0777</code>, anyone&#39;s to list,
 but its name and target say what it points at. When a node on the way to its target is hidden,
 the link takes that node&#39;s owner, group, mode and access list, so listing and counting a tag, an
@@ -747,13 +750,19 @@ everyone-else bits still read it, the dialog shows them as <strong>Everyone with
 group, whoever is on its access list and whoever opens a share link to it. Everyone else reads it only
 where they read that too.</p>
 <p>A share link does not show the comments on what keeps what is said of it from visitors, a document
-(<a href="#visitors-and-share-links">Visitors and share links</a>). They stay with those who have an account.</p>
+(<a href="#visitors-and-share-links">Visitors and share links</a>). They stay with those who have an account, also when
+everyone else may read the document: the comments on it then have an entry for the group <code>users</code>, and
+nothing for everyone else.</p>
 <p>EiN 0.3.17 and earlier let everyone else read every comment, so someone who had opened any share link
-could read one whose exact path they knew. A document&#39;s link also showed the comments on it. EiN closes the
+could read one whose exact path they knew. A document&#39;s link also showed the comments on it, and up to
+0.3.18 anyone who had opened a share link could read those on a document that everyone else may read. EiN closes the
 comments made then by itself <a href="updating.html#repairs-after-an-update">after the update</a>.</p>
-<p>It looks again every week, for what you have since restored from a trash, or moved in among the documents
-with comments and a share link on it. <a href="../reference/commands-core.html#comments-repair"><code>comments-repair --apply</code></a>,
+<p>It looks again every week, for what you have since restored from a trash, or what EiN 0.3.17 and earlier left
+when you moved something with comments and a share link in among the documents. <a href="../reference/commands-core.html#comments-repair"><code>comments-repair --apply</code></a>,
 in EiN&#39;s terminal as the administrator, looks at once.</p>
+<p>In EiN 0.3.18 and earlier, the files in a folder that was moved in among the documents kept their note, tags and
+comments open to whoever had a link to the folder or to one of them. EiN closes those too by itself after the update, and
+<a href="../reference/commands-core.html#words-repair"><code>words-repair --apply</code></a> at once.</p>
 <h2 id="visitors-and-share-links">Visitors and share links<a class="anchor" href="#visitors-and-share-links" aria-label="Link to this section"></a></h2>
 <p>Someone who opens EiN without signing in acts as the guest. Whether they see anything depends on
 <strong>Visitors may browse</strong> under <strong>Settings → Permissions</strong>
@@ -778,7 +787,9 @@ node, wherever the node has moved since. Someone already signed in who opens a l
 What it reads of a node is its content and its attributes. A node may keep attributes to those with an account:
 one with the attribute <code>visitorAttrs</code>, a list of names, shows a visitor only the attributes named there and
 what tells what its content is (its name, type, size and capture time), and no search by the others finds it for them. Documents do so
-with their note, tags and fields. The comments on such a node are kept to those with an account too: a link gets no entry on them.
+with their note, tags and fields. A file or folder made in a folder with the list, or moved into it, takes the list,
+and so does what a moved folder holds. The comments on such a node are kept to those with an account too: neither a link nor the other bits show them. Something shared by
+a link before it was moved in among the documents loses the link&#39;s entry on its comments when it is moved.
 Every opening is recorded, with the address it came from, on the Status page&#39;s
 <a href="monitoring.html#the-activity-tab">Activity tab</a>. How to make and send one is on <a href="../guide/access.html#share-an-album-with-a-link">Access</a>.</p>
 <p><code>share-link move &lt;id&gt; &lt;path&gt;</code> has a link open another node instead, at the same address and with the same

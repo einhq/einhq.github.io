@@ -319,6 +319,10 @@ in EiN. A file in a mirror cannot have children, so EiN makes no thumbnails, rea
 finds no faces in them, and changes in an `sftp` mount start no pipelines at all. With the Archive, to
 bring files from a mount into the archive, copy them into staging.
 
+When the other side is away, as when a disk was taken out, a folder was removed or a machine is turned
+off, the mount is listed as an empty folder. Everything beside it shows as before, and opening the
+mount gives the error.
+
 Only the administrator mounts and unmounts. [Reaching other machines](../shell/remote.md#mount-a-folder-of-another-machine)
 shows how to mount a folder of another machine and keep the mount across restarts, and
 [The tree](tree.md) describes every standard path.

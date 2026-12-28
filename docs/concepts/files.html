@@ -553,6 +553,9 @@ machine. Both are mirrors: their files are the other side&#39;s files, and nothi
 in EiN. A file in a mirror cannot have children, so EiN makes no thumbnails, reads no dates and
 finds no faces in them, and changes in an <code>sftp</code> mount start no pipelines at all. With the Archive, to
 bring files from a mount into the archive, copy them into staging.</p>
+<p>When the other side is away, as when a disk was taken out, a folder was removed or a machine is turned
+off, the mount is listed as an empty folder. Everything beside it shows as before, and opening the
+mount gives the error.</p>
 <p>Only the administrator mounts and unmounts. <a href="../shell/remote.html#mount-a-folder-of-another-machine">Reaching other machines</a>
 shows how to mount a folder of another machine and keep the mount across restarts, and
 <a href="tree.html">The tree</a> describes every standard path.</p>

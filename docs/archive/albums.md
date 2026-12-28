@@ -467,10 +467,17 @@ again, it is stacked again as similar photos are; a stack you made yourself keep
 had meanwhile.
 
 A stack is kept in a `stack` folder in its front photo, with a link to each of the other photos. The
-folder is the photo's owner's and follows the photo when they change who has access to it. Up to
-archive 0.22.21 it was the administrator's, so changing the access of such a photo said that the access
-of some items inside could not be set. The update puts that right by itself, with
-[`album-stack-repair`](commands.md#album-stack-repair); then set the photo's access once more.
+folder is the photo's owner's and follows the photo when they change who has access to it. A link says
+where its photo is, so a photo is left out of the folder when someone who sees the front may not see
+it, because it is private or in an album they cannot open. It is still in the stack in the album, for
+those who may see it. When you change who has access, the links follow within a minute, or within the
+hour when the change is to a folder above the album or to who is in a group.
+
+Up to archive 0.22.21 the folder was the administrator's, so changing the access of such a photo said
+that the access of some items inside could not be set, and up to 0.22.22 it linked every photo in the
+stack. The update puts both right by itself, with
+[`album-stack-repair`](commands.md#album-stack-repair). If setting a photo's access failed before the
+update, set it once more.
 
 ## Folders inside an album
 
@@ -672,18 +679,31 @@ album move "/archive/albums/Erik's archipelago" "/archive/albums/Sailing in the 
 
 ## Undo a change
 
-| What you did                     | How to undo it                                                                                                                                                                                   |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Favourite** or **Unfavourite** | **Undo** in EiN's message, or the other button                                                                                                                                                   |
-| **Add to album**                 | **Undo** in EiN's message takes the pictures out again, and files from staging go back to it. An album made in the same step may stay behind, empty; move it to the trash if you do not want it. |
-| **Move to album**                | **Undo** in EiN's message moves the pictures back. An album made in the same step stays behind, empty; move it to the trash if you do not want it.                                               |
-| **Delete** or **Remove**         | **Undo** in EiN's message, or **Restore** on the Trash page for what was deleted                                                                                                                 |
-| **Move to trash** on an album    | **Undo** in EiN's message, or **Restore** on the Trash page                                                                                                                                      |
-| **Delete** on a note             | **Undo** in EiN's message, or **Restore** on the Trash page                                                                                                                                      |
-| **Edit album**                   | No undo: open **Edit** and change it back                                                                                                                                                        |
-| **Set as cover**                 | Choose another picture as the cover                                                                                                                                                              |
-| **Stack**                        | **Keep separate** on each photo, in the viewer's details                                                                                                                                         |
-| **Hide RAW files**               | No undo; each RAW file can still be downloaded from **Versions** in the viewer's details                                                                                                         |
+| What you did                     | How to undo it                                                                                                                                            |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Favourite** or **Unfavourite** | **Undo** in EiN's message, or the other button                                                                                                            |
+| **Add to album**                 | **Undo** in EiN's message takes the pictures out again, and files from staging go back to it. An album made in the same step is removed once it is empty. |
+| **Move to album**                | **Undo** in EiN's message moves the pictures back. An album made in the same step is removed once it is empty.                                            |
+| **Delete** or **Remove**         | **Undo** in EiN's message, or **Restore** on the Trash page for what was deleted                                                                          |
+| **Move to trash** on an album    | **Undo** in EiN's message, or **Restore** on the Trash page                                                                                               |
+| **Delete** on a note             | **Undo** in EiN's message, or **Restore** on the Trash page                                                                                               |
+| **Edit album**                   | No undo: open **Edit** and change it back                                                                                                                 |
+| **Set as cover**                 | Choose another picture as the cover                                                                                                                       |
+| **Stack**                        | **Keep separate** on each photo, in the viewer's details                                                                                                  |
+| **Hide RAW files**               | No undo; each RAW file can still be downloaded from **Versions** in the viewer's details                                                                  |
+
+An album you made may belong to someone else once it is made, and you may only look at it (the
+administrator's [default sharing](../admin/permissions.md#the-default-sharing) decides). **Undo** still
+works while the album is as you made it. Once a picture in it was added, moved, renamed or closed to
+you, only an administrator can take things out of it.
+
+In the [terminal](../shell/terminal.md), `album undo` does the same for an album you made with
+`album add --create` or `album move --create`:
+
+```bash
+# in EiN's terminal
+album undo "/archive/albums/Erik's archipelago"
+```
 
 ## Hide RAW files
 

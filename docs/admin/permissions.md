@@ -420,6 +420,9 @@ out of everyone else's search and map, whatever their own modes say.
   an open folder makes it visible there even when its other path is closed.
 - **A softlink is not a path.** It points somewhere; whoever follows it still needs the access along
   the target's own path.
+- **A softlink is found only in a folder you may list.** Passing through a folder is enough to find a
+  file in it that you may read, but a softlink is readable by all, and its name and target say what
+  it points at. So search shows and counts one only where `ls` of its folder would.
 - **A softlink to a hidden node is as hidden as it.** A link is made at `0777`, anyone's to list,
   but its name and target say what it points at. When a node on the way to its target is hidden,
   the link takes that node's owner, group, mode and access list, so listing and counting a tag, an
@@ -495,15 +498,22 @@ group, whoever is on its access list and whoever opens a share link to it. Every
 where they read that too.
 
 A share link does not show the comments on what keeps what is said of it from visitors, a document
-([Visitors and share links](#visitors-and-share-links)). They stay with those who have an account.
+([Visitors and share links](#visitors-and-share-links)). They stay with those who have an account, also when
+everyone else may read the document: the comments on it then have an entry for the group `users`, and
+nothing for everyone else.
 
 EiN 0.3.17 and earlier let everyone else read every comment, so someone who had opened any share link
-could read one whose exact path they knew. A document's link also showed the comments on it. EiN closes the
+could read one whose exact path they knew. A document's link also showed the comments on it, and up to
+0.3.18 anyone who had opened a share link could read those on a document that everyone else may read. EiN closes the
 comments made then by itself [after the update](updating.md#repairs-after-an-update).
 
-It looks again every week, for what you have since restored from a trash, or moved in among the documents
-with comments and a share link on it. [`comments-repair --apply`](../reference/commands-core.md#comments-repair),
+It looks again every week, for what you have since restored from a trash, or what EiN 0.3.17 and earlier left
+when you moved something with comments and a share link in among the documents. [`comments-repair --apply`](../reference/commands-core.md#comments-repair),
 in EiN's terminal as the administrator, looks at once.
+
+In EiN 0.3.18 and earlier, the files in a folder that was moved in among the documents kept their note, tags and
+comments open to whoever had a link to the folder or to one of them. EiN closes those too by itself after the update, and
+[`words-repair --apply`](../reference/commands-core.md#words-repair) at once.
 
 ## Visitors and share links
 
@@ -532,7 +542,9 @@ node, wherever the node has moved since. Someone already signed in who opens a l
 What it reads of a node is its content and its attributes. A node may keep attributes to those with an account:
 one with the attribute `visitorAttrs`, a list of names, shows a visitor only the attributes named there and
 what tells what its content is (its name, type, size and capture time), and no search by the others finds it for them. Documents do so
-with their note, tags and fields. The comments on such a node are kept to those with an account too: a link gets no entry on them.
+with their note, tags and fields. A file or folder made in a folder with the list, or moved into it, takes the list,
+and so does what a moved folder holds. The comments on such a node are kept to those with an account too: neither a link nor the other bits show them. Something shared by
+a link before it was moved in among the documents loses the link's entry on its comments when it is moved.
 Every opening is recorded, with the address it came from, on the Status page's
 [Activity tab](monitoring.md#the-activity-tab). How to make and send one is on [Access](../guide/access.md#share-an-album-with-a-link).
 

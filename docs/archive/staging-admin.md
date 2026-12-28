@@ -63,19 +63,18 @@ ruby: 7 created, 0 repaired, 0 adopted, 0 moved, 0 groups, 0 relinked, 0 given b
 makes the Inbox. It also puts right what is out of place, moving each thing with every link to it
 following, so albums and suggestions keep pointing at it:
 
-| Found                            | What `staging init` does                                                    |
-| -------------------------------- | --------------------------------------------------------------------------- |
-| A folder directly under `files/` | Adopts it as a category named after it.                                     |
-| A file directly in `files/`      | Moves it into `files/inbox/unsorted/`, or the folder `--loose-batch` names. |
-| A group directly in `albums/`    | Moves it into `albums/inbox/`.                                              |
-| Someone else's file or folder    | Gives it back to the person whose staging area it is, private to them.      |
+| Found                                                  | What `staging init` does                                                    |
+| ------------------------------------------------------ | --------------------------------------------------------------------------- |
+| A folder directly under `files/`                       | Adopts it as a category named after it.                                     |
+| A file directly in `files/`                            | Moves it into `files/inbox/unsorted/`, or the folder `--loose-batch` names. |
+| A group directly in `albums/`                          | Moves it into `albums/inbox/`.                                              |
+| A file an interrupted Undo left with the default owner | Gives it back to the person who filed it, private to them.                  |
 
 A name already taken where something moves gets `-2`, `-3`. Run again, it finds nothing to do.
 
-Only an administrator's run looks for files that are someone else's, and `--layout-only` does not.
-A person cannot file a staged photo that is not theirs. Up to archive 0.22.21, undoing a new album
-left its photos with the default owner; the hourly run gives those back. A file that also has a name
-outside staging (a hard link) stays as it is.
+Only an administrator's run gives files back, and `--layout-only` does not. It goes by the record EiN
+keeps of whose each file was when it was filed. Any other file of someone else's stays theirs; see
+[Files that are someone else's](#files-that-are-someone-elses).
 
 | Option                 | What it does                                                                                                                                                   |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -92,16 +91,16 @@ Nothing in staging needs you to start it. Each step below is a pipeline that sta
 when files arrive or change, or a service that runs on a timer. All of them run in EiN's pipeline
 engine, which [Processing and pipelines](../admin/processing.md) covers.
 
-| Pipeline or service                                  | Starts when                                                                                                                                  | What it does                                                                                                                                                                                                                                                                                                                                                        |
-| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `staging-unzip`                                      | A zip anywhere in a category has finished uploading                                                                                          | Expands it into the folder it lies in, as the zip's owner (`unzip -n --as-upload`, which freezes what `/etc/frozen-uploads` lists, as an upload), then removes it. One zip at a time.                                                                                                                                                                               |
-| `staging-sidecars`                                   | A Google Takeout JSON or an XMP file lands in a category, or a file a paired XMP file names as a source, about 30 seconds after the last one | Pairs each sidecar with its photo or video (`media-sidecars`), which gives the picture its date, place and caption, and files what an XMP file names as the picture's sources under it as versions. One run at a time.                                                                                                                                              |
-| `media-ingest`, `media-interpret` and the media work | A file lands                                                                                                                                 | Checks whether it is an exact copy, which then waits unread; reads its metadata, then dates and places it; then the thumbnails, faces, fingerprints and the rest, through the [media service](../ems/index.md).                                                                                                                                                     |
-| `staging-organize`                                   | A category's files arrive, leave, move or are read, or someone asks for a run; held two minutes                                              | Plans the category's groups again where its files changed, and writes what differs (`staging organize`).                                                                                                                                                                                                                                                            |
-| `track-stage`                                        | A `.gpx` file lands anywhere in staging                                                                                                      | Writes it to the device it names, whose driver reads its points into the device's track, and moves the file to the track's `routes/`; one that names no device, or several, is marked `trackPending` and waits in its category for its owner.                                                                                                                       |
-| `gedcom-stage`                                       | A `.ged` file lands under `files/`                                                                                                           | Gives it the GEDCOM type where it is, in its category, where it waits for its owner to look it over and import it (`gedcom-import`, which moves it to `/archive/sources/genealogy/` and imports as the staging area's owner).                                                                                                                                       |
-| `staging-organizer` (service)                        | Every 15 minutes                                                                                                                             | Asks for an organizer run of each category that something waits for, and matches the groups due a match against the library's albums.                                                                                                                                                                                                                               |
-| `staging-organizer` (service)                        | Every hour                                                                                                                                   | Sets up every account's staging area and moves a file copied loose into `files/`, once nothing has changed on it for six hours, into `files/inbox/unsorted/` and gives back staged files that are someone else's (`staging init --all --idle-minutes 360`); and checks every duplicate finding against where its file is now (`staging duplicates --repair --all`). |
+| Pipeline or service                                  | Starts when                                                                                                                                  | What it does                                                                                                                                                                                                                                                                                                                                                                        |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `staging-unzip`                                      | A zip anywhere in a category has finished uploading                                                                                          | Expands it into the folder it lies in, as the zip's owner (`unzip -n --as-upload`, which freezes what `/etc/frozen-uploads` lists, as an upload), then removes it. One zip at a time.                                                                                                                                                                                               |
+| `staging-sidecars`                                   | A Google Takeout JSON or an XMP file lands in a category, or a file a paired XMP file names as a source, about 30 seconds after the last one | Pairs each sidecar with its photo or video (`media-sidecars`), which gives the picture its date, place and caption, and files what an XMP file names as the picture's sources under it as versions. One run at a time.                                                                                                                                                              |
+| `media-ingest`, `media-interpret` and the media work | A file lands                                                                                                                                 | Checks whether it is an exact copy, which then waits unread; reads its metadata, then dates and places it; then the thumbnails, faces, fingerprints and the rest, through the [media service](../ems/index.md).                                                                                                                                                                     |
+| `staging-organize`                                   | A category's files arrive, leave, move or are read, or someone asks for a run; held two minutes                                              | Plans the category's groups again where its files changed, and writes what differs (`staging organize`).                                                                                                                                                                                                                                                                            |
+| `track-stage`                                        | A `.gpx` file lands anywhere in staging                                                                                                      | Writes it to the device it names, whose driver reads its points into the device's track, and moves the file to the track's `routes/`; one that names no device, or several, is marked `trackPending` and waits in its category for its owner.                                                                                                                                       |
+| `gedcom-stage`                                       | A `.ged` file lands under `files/`                                                                                                           | Gives it the GEDCOM type where it is, in its category, where it waits for its owner to look it over and import it (`gedcom-import`, which moves it to `/archive/sources/genealogy/` and imports as the staging area's owner).                                                                                                                                                       |
+| `staging-organizer` (service)                        | Every 15 minutes                                                                                                                             | Asks for an organizer run of each category that something waits for, and matches the groups due a match against the library's albums.                                                                                                                                                                                                                                               |
+| `staging-organizer` (service)                        | Every hour                                                                                                                                   | Sets up every account's staging area and moves a file copied loose into `files/`, once nothing has changed on it for six hours, into `files/inbox/unsorted/` and gives back what an interrupted Undo left with the default owner (`staging init --all --idle-minutes 360`); and checks every duplicate finding against where its file is now (`staging duplicates --repair --all`). |
 
 The organizer reads what changed since its last run and plans only that again. A run while
 another is going folds into one more run, so a large upload does not queue thousands of them. A
@@ -269,6 +268,31 @@ Other repairs, each for one person with `--user` or, where marked, everyone with
 | `media-sidecars <folder>`                 | Sidecars were not paired, for example because the `staging-sidecars` run failed. A second run finds nothing to do.                                                                                                               |
 | `media-scan /home/<name>/staging/files`   | Files stay unread after a crash, with the media service answering and nothing waiting. Announces the files that miss work. Run it only when the engine is idle: while work waits, it announces again what is already on its way. |
 
+## Files that are someone else's
+
+A person can neither file nor discard a staged file that is not theirs. One gets there when:
+
+- they undo a filing made with archive 0.22.22 or earlier, which kept no record of whose the files
+  were, into an album that belonged to the default owner. Undo then tells them to ask you;
+- you, or a program running as the administrator, put it there;
+- they moved a picture there that they may change but do not own.
+
+EiN does not tell these apart, so it is your decision. Look at what there is, then give it to them:
+
+```bash
+# in EiN's terminal, as the administrator
+staging-owner-repair --user ruby --verbose
+staging-owner-repair --user ruby --apply
+```
+
+Each file becomes theirs and private to them, with what is stored under it, such as its thumbnails.
+Without `--user` it goes through every staging area. A file that also has a name outside staging (a
+hard link) stays as it is. If only some of the files are theirs to have, give those with
+`chown -r ruby <file>` instead.
+
+It ran once by itself, for everyone, [after the update](../admin/updating.md#repairs-after-an-update)
+that brought it: up to archive 0.22.21, undoing a new album left its photos with the default owner.
+
 ## Act for another person
 
 `--user <name>` makes any `staging` subcommand act on that person's staging area, which only an
@@ -287,6 +311,28 @@ staging journal inbox --user helen --limit 10
 staging undo 01JA2B3C4D5E6F7G8H9J0K1M2N --user helen
 ```
 
+The journal lies in their home, where they can change it. EiN keeps a record of its own of what each
+filing did, and undoes a filing with your rights only while the entry still matches it. Any other
+filing, such as one made with archive 0.22.22 or earlier, is undone with their rights alone, and so
+are changes to the groups. When that is not enough, the undo changes nothing and answers, for example:
+
+```
+staging undo: 01JA2B3C4D5E6F7G8H9J0K1M2N: helen may not move these files: the server has no record of what this entry was made as, …
+```
+
+Look at every file it would move before you go on, since the entry may ask for pictures that were
+never theirs. The answer names three; `JSON_OUTPUT=1 staging undo …` names them all. For those that
+were theirs:
+
+1. Move each back to where it was staged, with `mv`. The entry says where: `cat
+   /home/helen/staging/journal/01JA2B3C4D5E6F7G8H9J0K1M2N`.
+2. Give them to the person: `staging-owner-repair --user helen --verbose`, then with `--apply`.
+3. Run `staging undo` again, which puts the suggested groups back. An album left empty that they may
+   not change stays; delete it yourself.
+
+What is undone with their rights needs their account: when it is disabled, enable it with
+`user-enable helen` while you undo.
+
 Removing copies is the owner's alone: the copies go to the trash of whoever runs it, so `staging
 dedupe` for someone else answers `staging dedupe: staging dedupe moves copies to your own trash: run it as helen`.
 
@@ -298,8 +344,7 @@ dedupe` for someone else answers `staging dedupe: staging dedupe moves copies to
 `staging init --user <name>`, or have them open **Staging** once.
 
 **Filing answers "nothing was filed: … cannot be moved, as you may not change …".** The photo or
-folder it names is someone else's. Run `staging init --user <name>` as an administrator, which gives
-it back, or wait for the service's hourly run. When it is theirs already, its mode keeps them from
+folder it names is someone else's. [Give it to them](#files-that-are-someone-elses). When it is theirs already, its mode keeps them from
 changing it: `chmod u+rwx` on the folder puts that right.
 
 **A zip is still a zip.** Look at the failed `staging-unzip` runs with

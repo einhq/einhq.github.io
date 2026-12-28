@@ -479,7 +479,7 @@ say something for the household alone, name the ones a visitor may read in the s
 <div class="code" data-lang="ts"><pre tabindex="0"><code><span class="hljs-keyword">await</span> cmd.<span class="hljs-property">sys</span>.<span class="hljs-property">vfs</span>.<span class="hljs-title function_">update</span>(cmd.<span class="hljs-property">access</span>, path, { <span class="hljs-attr">attrs</span>: { note, [<span class="hljs-variable constant_">VISITOR_ATTRS_ATTR</span>]: [<span class="hljs-string">&#x27;title&#x27;</span>] } });</code></pre></div>
 <p>EiN keeps every other attribute from them, those added later included, but for what the content is
 served by, such as its name, type and size. On a folder, the list is given to each file
-and folder made in it or moved there. A module that uses it needs <code>&quot;coreApi&quot;: &quot;^0.16.55&quot;</code>.</p>
+and folder made in it or moved there, and to what a moved folder holds. A module that uses it needs <code>&quot;coreApi&quot;: &quot;^0.16.55&quot;</code>.</p>
 <p>And the parts of <code>spec</code>:</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
@@ -1194,6 +1194,9 @@ run. A definition the module stops shipping is removed at the next setup.</p>
 </div>
 <p>Each but <code>renamed-&lt;x&gt;</code> and <code>moved-&lt;x&gt;</code> is run with <code>JSON_OUTPUT=1</code> and answers a shape that <code>@ein/api</code> or <code>@ein/client</code> declares.
 These prefixes are reserved: a command so named is asked, so do not use them for anything else.
+A <code>search-&lt;x&gt;</code> in TypeScript is asked <code>--kinds</code> once, without the caller&#39;s variables and functions,
+and its answer holds for everyone until EiN restarts, so it must not depend on who asks. One that
+fails, and one written in bash, is asked again at every search.
 For the home page, each entry carries a <code>title</code>, the <code>route</code> of your own page that draws it, and the
 <code>path</code> of the node it is about.</p>
 <p>A module that keeps usernames, group names or paths under <code>/home/&lt;user&gt;</code> or <code>/groups/&lt;group&gt;</code> in its files needs a
@@ -1330,7 +1333,8 @@ card is given the whole piece, jagged edge and all, and the tile says in <code>-
 of that edge: fill the piece with a picture or a colour, and pad the words with, say,
 <code>padding: var(--dash-inset-top, 0.8em) var(--dash-inset-right, 1em) var(--dash-inset-bottom, 0.8em) var(--dash-inset-left, 1em)</code>, which keeps your own padding on rounded cards. A card reads its own data as whoever looks at the dashboard and keeps
 itself current, with <code>useNodeEvents</code> for what changes by events or <code>usePolledCommand</code> for what
-changes on a clock. On a screen opened from a <a href="../dashboard/screens.html">display link</a> nobody is
+changes on a clock. The third argument of <code>useNodeEvents</code> is called when the path has come to lead
+elsewhere, such as when a softlink above it is pointed at another folder: read the data again then. On a screen opened from a <a href="../dashboard/screens.html">display link</a> nobody is
 signed in (<code>isAuthenticated</code> is false): draw no controls there and link nowhere, since every write
 is refused. <code>dashboard-cards</code> lists what the modules offer and says what in a list could not be read.</p>
 <h2 id="offer-games">Offer games<a class="anchor" href="#offer-games" aria-label="Link to this section"></a></h2>

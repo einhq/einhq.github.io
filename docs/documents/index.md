@@ -383,15 +383,27 @@ with it.
 ## Documents from an earlier version
 
 Up to version 0.2.5 of the module, a document could also be read by someone who had opened any share
-link, an album's say, and knew EiN's commands. The update closes the documents to them by itself, once, and everyone with
+link, an album's say, and knew EiN's commands. The update closes the documents to them by itself, once, within
+minutes of the start; with thousands of them it takes some minutes more. Everyone with
 an account reads what they read before. It also keeps the note, tags and fields of the documents there are from
 whoever has a link to them. A link to a folder of documents goes on opening what is in it. In EiN's terminal, as the administrator, `documents-repair` says how many files and
 folders are still open that way and how many documents do not keep what you wrote about them, and
 `documents-repair --apply` closes and keeps them. Run it after restoring a backup or a document from the trash from
 before the update, or after moving in files from elsewhere that anyone may read. Filing a document closes it too.
 
-A document's link also showed the comments on it. [`comments-repair --apply`](../admin/permissions.md#comments)
-closes those there are.
+What is [mounted](../concepts/files.md#mounts-parts-of-the-tree-kept-elsewhere) in the documents folder is closed too, except where EiN cannot do it:
+a mount that is read-only, or a host folder or an SFTP server, which keeps no access lists, so that closing
+it would close it to everyone with an account too. The rest is closed all the same, and `documents-repair --apply`
+says how much is left and the first of it, and after four tries the
+[**Status** page](../admin/monitoring.md) says so too. Change the permissions where
+the files are, or leave it be with `repairs skip documents/others`. Version 0.2.6 did close such files, to
+everyone with an account as well: if they can no longer read a document in a host folder or on an SFTP server, give
+it back its permissions there.
+
+A document's link also showed the comments on it, and so did any other link where everyone else may read the
+document. [`comments-repair --apply`](../admin/permissions.md#comments)
+closes those there are. The files in a folder that was moved in among the documents told what you wrote about them to
+whoever had a link; EiN closes those by itself after the update to 0.3.19.
 
 ## From the terminal
 

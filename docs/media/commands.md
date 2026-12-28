@@ -2,9 +2,9 @@
 
 # Media commands
 
-The commands the media module adds. They are there once the module is installed. 27 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
+The commands the media module adds. They are there once the module is installed. 28 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
 
-[compute-fingerprint](#compute-fingerprint) · [detect-chapters](#detect-chapters) · [embed-picture](#embed-picture) · [exif-extract](#exif-extract) · [file-crop](#file-crop) · [file-restore](#file-restore) · [file-set-chapters](#file-set-chapters) · [file-set-text](#file-set-text) · [file-set-text-language](#file-set-text-language) · [file-set-transcript](#file-set-transcript) · [find-damage](#find-damage) · [fingerprints-scan](#fingerprints-scan) · [generate-derivatives](#generate-derivatives) · [index-document](#index-document) · [keyframes-repair](#keyframes-repair) · [media-bridge](#media-bridge) · [media-pool-kinds](#media-pool-kinds) · [media-reembed](#media-reembed) · [pictures-scan](#pictures-scan) · [promote-exif-attrs](#promote-exif-attrs) · [read-text](#read-text) · [regenerate](#regenerate) · [renditions-deinterlace](#renditions-deinterlace) · [renditions-scan](#renditions-scan) · [text-scan](#text-scan) · [transcribe-file](#transcribe-file) · [video-stream](#video-stream)
+[compute-fingerprint](#compute-fingerprint) · [detect-chapters](#detect-chapters) · [embed-picture](#embed-picture) · [exif-extract](#exif-extract) · [file-crop](#file-crop) · [file-restore](#file-restore) · [file-set-chapters](#file-set-chapters) · [file-set-text](#file-set-text) · [file-set-text-language](#file-set-text-language) · [file-set-transcript](#file-set-transcript) · [find-damage](#find-damage) · [fingerprints-scan](#fingerprints-scan) · [generate-derivatives](#generate-derivatives) · [index-document](#index-document) · [keyframes-repair](#keyframes-repair) · [media-bridge](#media-bridge) · [media-pool-kinds](#media-pool-kinds) · [media-reembed](#media-reembed) · [pictures-scan](#pictures-scan) · [promote-exif-attrs](#promote-exif-attrs) · [read-text](#read-text) · [regenerate](#regenerate) · [renditions-deinterlace](#renditions-deinterlace) · [renditions-scan](#renditions-scan) · [sound-repair](#sound-repair) · [text-scan](#text-scan) · [transcribe-file](#transcribe-file) · [video-stream](#video-stream)
 
 ## C
 
@@ -649,6 +649,35 @@ renditions-scan --if-idle --limit 0
 ```
 
 With `JSON_OUTPUT=1`: how many files it looked at and how many it announced as media.renditions.stale.
+
+## S
+
+### `sound-repair`
+
+Find the recordings taken for videos, such as voice memos in 3GP, and make them recordings.
+
+<small>reads only</small>
+
+```text
+sound-repair [--apply] [-v] [<path>]
+```
+
+| Argument   | What it is                      |
+| ---------- | ------------------------------- |
+| `[<path>]` | The tree to look in (default /) |
+
+| Option    | What it does                                                          |
+| --------- | --------------------------------------------------------------------- |
+| `--apply` | Read their metadata again, as recordings (default is to say how many) |
+| `-v`      | Name each recording found.                                            |
+
+```bash
+sound-repair
+sound-repair --apply
+sound-repair -v /archive/albums/Exempelalbum_2019
+```
+
+With `JSON_OUTPUT=1`: how many videos it looked at, those with no picture size, how many are recordings, and how many it put right.
 
 ## T
 

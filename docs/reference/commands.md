@@ -2,7 +2,7 @@
 
 # Commands
 
-Every command an EiN with all its modules has: 559 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
+Every command an EiN with all its modules has: 563 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
 
 ## Reading an entry
 
@@ -21,7 +21,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Core
 
-[All 258 in full](commands-core.md).
+[All 259 in full](commands-core.md).
 
 | Command | What it does |
 | --- | --- |
@@ -46,7 +46,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [chown](commands-core.md#chown) | Change file owner and group. |
 | [clear](commands-core.md#clear) | Clear the terminal screen. |
 | [comment](commands-core.md#comment) | Manage comments on a node (list, add, remove) |
-| [comments-repair](commands-core.md#comments-repair) | Close the comments an earlier release left readable, by their path, by someone who is not signed in, by way of any share link, and those on a document to whoever has its link; whoever else reads what a comment is on, by the link of an album or a photo too, reads it as before. |
+| [comments-repair](commands-core.md#comments-repair) | Close the comments an earlier release left readable, by their path, by someone who is not signed in, by way of any share link, and those on a document to whoever is not signed in at all; whoever else reads what a comment is on, by the link of an album or a photo too, reads it as before. |
 | [completion](commands-core.md#completion) | Spec-driven completion helpers. |
 | [completion-arg](commands-core.md#completion-arg) | Autocomplete a command argument. |
 | [completion-commands](commands-core.md#completion-commands) | Autocomplete a command name, without the subcommands of groups. |
@@ -281,6 +281,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [volatile-check](commands-core.md#volatile-check) | Find the renditions and other files made from others whose bytes are gone from the volatile tier, and mark them to be made again. |
 | [wc](commands-core.md#wc) | Print newline, word, and byte counts of files or stdin. |
 | [who](commands-core.md#who) | List who is signed in: each SSH login, terminal and Web UI connection, the address it connects from, its idle time and what it runs. Admin sees everyone's, a member their own, and a visitor only its own session's. |
+| [words-repair](commands-core.md#words-repair) | Keep the note, tags and comments on what an earlier release moved in among the documents with its folder from whoever is not signed in, a share link to it included, as those on the folder are; everyone with an account reads them as before. |
 | [www](commands-core.md#www) | Manage active Web UI. |
 | [xargs](commands-core.md#xargs) | Run a command with the items read from stdin as its arguments, as GNU xargs does: as many per run as fit, or -n per run, or one input line per run with -L, or once per line with -I replacing a string in the command. Items are separated by blanks and newlines, with quotes and backslashes as GNU has them; -0 and -d split on one character instead. The command reads an empty stdin, or the terminal with -o; with no command it is echo. -P runs several at once, -p asks before each run. Exits 123 when a run failed, 124 when one exited 255, 125 when one was killed, 126 or 127 when one could not run. |
 
@@ -294,11 +295,11 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Archive
 
-[All 162 in full](../archive/commands.md).
+[All 164 in full](../archive/commands.md).
 
 | Command | What it does |
 | --- | --- |
-| [album](../archive/commands.md#album) | Manage albums (create, info, list, set, add or move files) |
+| [album](../archive/commands.md#album) | Manage albums (create, info, list, set, add or move files, undo making one) |
 | [album-cover](../archive/commands.md#album-cover) | Give an album without a cover a random one of its own pictures (coverPhoto softlink) |
 | [album-device-add](../archive/commands.md#album-device-add) | Put devices on an album's list, whose tracks its map draws. |
 | [album-device-list](../archive/commands.md#album-device-list) | The devices whose tracks an album's map draws: those the cameras of its media are linked to and those added by hand, and the devices of its media taken off the list. |
@@ -308,7 +309,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [album-rename](../archive/commands.md#album-rename) | Give an album another slug, moving every link to it along (its photos in other places, covers, neighbours in a series) |
 | [album-span](../archive/commands.md#album-span) | Write an album's time span (timeStart/timeEnd/mediaCount) onto the album node: its media's, widened to the days set by hand (spanStart/spanEnd) and to its trip. |
 | [album-stack](../archive/commands.md#album-stack) | Reconcile album-local stacks of consecutive, perceptually similar photos. |
-| [album-stack-repair](../archive/commands.md#album-stack-repair) | Give the stack folders in photos that an earlier version made as the administrator's the owner and access of their photo. |
+| [album-stack-repair](../archive/commands.md#album-stack-repair) | Take out of photos' stack folders the links to photos not everyone who sees the front photo may read, and give the folders the owner and access of their photo. |
 | [anniversaries](../archive/commands.md#anniversaries) | Birthdays, memorials and wedding anniversaries around a day, nearest first, with the age or years married. |
 | [archive-bridge](../archive/commands.md#archive-bridge) | Derive the archive's domain events, of its media analysis, staging, albums and locations, from VFS mutations (long-running) |
 | [archive-parse](../archive/commands.md#archive-parse) | Turn a written search into search filters (kinds, years, people and locations as subjects, an area, what the pictures show) |
@@ -431,6 +432,8 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [source-rm](../archive/commands.md#source-rm) | Take a source away from a node: its link to a file, and the file kept in /archive/sources/documents when you added it and nothing else links it. |
 | [staging](../archive/commands.md#staging) | Manage a user's private staging area: its categories and where a newly arrived folder looks like it came from, their suggested groups and the organizer that makes them, the edits that change them, and the decisions that file them into the library or discard them, each journaled and undoable. |
 | [staging-hold](../archive/commands.md#staging-hold) | Decide a file's duplicate finding before the media module reads it: a staged exact copy of a file its owner can read is held unread (deferred) unless forced, another staged file's finding is recorded, and one left on a file no longer staged is taken off. |
+| [staging-link-repair](../archive/commands.md#staging-link-repair) | Take out of albums the links to hidden photos in staging that an earlier version left there when a suggested group became the album. |
+| [staging-owner-repair](../archive/commands.md#staging-owner-repair) | Give the files and folders in a staging area that are someone else's to the person whose staging area it is. |
 | [subcluster-faces](../archive/commands.md#subcluster-faces) | Re-cluster one person's faces with average linkage, to find two people fused into one. |
 | [subcluster-voices](../archive/commands.md#subcluster-voices) | Re-cluster one person's voices with average linkage, to find two people fused into one. |
 | [subject-camera](../archive/commands.md#subject-camera) | What `search --subject camera:<ref>` asks: the media a camera produced, as the attr equality the store answers. |
@@ -595,7 +598,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Media
 
-[All 27 in full](../media/commands.md).
+[All 28 in full](../media/commands.md).
 
 | Command | What it does |
 | --- | --- |
@@ -623,6 +626,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [regenerate](../media/commands.md#regenerate) | Regenerate web derivatives for media files under a path. |
 | [renditions-deinterlace](../media/commands.md#renditions-deinterlace) | Find the interlaced videos, such as digitised tapes, whose poster frames, playable copy or hover clip were made before EiN deinterlaced them, and have those made again. |
 | [renditions-scan](../media/commands.md#renditions-scan) | Announce every file whose renditions are not those the rendition table names now: its marker is missing or names another table, a rendition was lost, or one was refused under a CPU budget EMS no longer runs. |
+| [sound-repair](../media/commands.md#sound-repair) | Find the recordings taken for videos, such as voice memos in 3GP, and make them recordings. |
 | [text-scan](../media/commands.md#text-scan) | Announce every file whose text, transcript or text vectors are missing or not what EMS makes now, found by their markers. |
 | [transcribe-file](../media/commands.md#transcribe-file) | Transcribe audio or video into a timed WebVTT node with chunk embeddings. |
 | [video-stream](../media/commands.md#video-stream) | Write a video as H.264 and AAC in fragmented MP4, made by the media service while it is read. |

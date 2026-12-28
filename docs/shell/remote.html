@@ -501,6 +501,10 @@ mount to <code>/etc/fstab</code>, so it is made again every time EiN starts.</p>
 <td><code>readonly</code></td>
 <td>Nothing in the mount can be changed from EiN.</td>
 </tr>
+<tr>
+<td><code>legacy</code></td>
+<td>Also offer SHA-1 algorithms, for a server too old for others, such as an old NAS.</td>
+</tr>
 </tbody></table>
 </div>
 <p>Options are <code>key=value</code> pairs separated by commas; values cannot hold a comma or <code>=</code>.</p>
@@ -520,7 +524,8 @@ the other machine keeps the old content. OpenSSH&#39;s server can do this; on on
 folder the remote user may not write in, the file is written where it is.</li>
 <li><strong>It reconnects on its own.</strong> When the other machine goes away, commands on the mount fail with
 the reason and the time of the next attempt (<code>next attempt in 8s</code>); the wait grows to at most a
-minute between attempts.</li>
+minute between attempts. The folder the mount is in is still listed, with the mount shown as an
+empty folder.</li>
 <li><strong>At start-up it does not wait.</strong> EiN mounts the saved entries without waiting for the other
 machine, and connects once it answers. It asks nobody about host keys then, so a host must already
 be in <code>known_hosts</code> or be pinned with <code>hostkey=</code>. Pinning the fingerprint is the safer choice for a

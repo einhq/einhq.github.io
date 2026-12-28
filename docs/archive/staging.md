@@ -332,6 +332,10 @@ Instead of the proposal you can choose another way, with a button of the card or
 | **Add to existing** | <kbd>A</kbd>                           | The albums EiN found for the group, with some of their pictures, and a search for any other album you may add to; **Move here** files into one (see [Add to existing](#add-to-existing)). |
 | A suggestion        | <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> | Files the group at once into the first, second or third album of its **Add to existing**.                                                                                                 |
 
+A photo you have [hidden](../guide/access.md#hide-something-from-your-own-sign-in) is no part of a
+decision while your sign-in does not show hidden things: it stays in your staging, still hidden, and in
+no group. To file it with the others, choose **Show hidden…** first.
+
 Filing moves the files out of your staging into the album. Everything EiN has read about them
 goes along: dates, places, faces and thumbnails. Text in them, such as a letter or a sign, is read
 once they are filed. A new album is shared the way your new albums are, as the administrator set
@@ -653,18 +657,20 @@ header has the pen to rename it, the [Add to existing](#add-to-existing) button,
 
 ## If something goes differently
 
-| What you see                                                           | What it means                                                                         | What to do                                                                                                    |
-| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| **No groups yet**                                                      | The files are still being read, or the organizer has not grouped them yet             | Wait a few minutes                                                                                            |
-| **Still indexing** on a group                                          | Some of its pictures are still being read                                             | Decide later, or go ahead; the group may still change                                                         |
-| "it changed while you were deciding; look again"                       | The organizer changed the group after you opened it                                   | Look at the group, then **Retry**, or **Dismiss**                                                             |
-| "You can't add to “…”."                                                | The album is one you may only look at                                                 | Choose another album, or ask whoever owns it                                                                  |
-| "Nothing is proposed for it: …"                                        | EiN has nothing to suggest                                                            | Choose yourself: a new album, any album, or discard                                                           |
-| **Remove** is greyed out in **Edit**                                   | The category still holds files                                                        | Move or discard its files first                                                                               |
-| "nothing was filed: … cannot be moved, as you may not change …"        | A photo or folder it names is not yours, so nothing was changed and no album was made | Wait an hour, when EiN gives it back to you, or ask an administrator to run `staging init --user <your name>` |
-| "Undone in part: …"                                                    | Some files were moved after the decision                                              | Look for them in the place they were moved to                                                                 |
-| "you may only look at … now, and it is not known to be as you made it" | The album has changed since you made it, or was made before EiN kept a record of that | Ask an administrator to undo it                                                                               |
-| "… is there again: move it away to undo this"                          | A file or group has the place in staging that Undo needs                              | Move or rename it, then **Undo** again on the **Done** tab                                                    |
+| What you see                                                            | What it means                                                                                  | What to do                                                                                     |
+| ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| **No groups yet**                                                       | The files are still being read, or the organizer has not grouped them yet                      | Wait a few minutes                                                                             |
+| **Still indexing** on a group                                           | Some of its pictures are still being read                                                      | Decide later, or go ahead; the group may still change                                          |
+| "it changed while you were deciding; look again"                        | The organizer changed the group after you opened it                                            | Look at the group, then **Retry**, or **Dismiss**                                              |
+| "You can't add to “…”."                                                 | The album is one you may only look at                                                          | Choose another album, or ask whoever owns it                                                   |
+| "Nothing is proposed for it: …"                                         | EiN has nothing to suggest                                                                     | Choose yourself: a new album, any album, or discard                                            |
+| **Remove** is greyed out in **Edit**                                    | The category still holds files                                                                 | Move or discard its files first                                                                |
+| "nothing was filed: … cannot be moved, as you may not change …"         | A photo or folder it names is not yours, so nothing was changed and no album was made          | Ask an administrator to give it to you, with `staging-owner-repair --user <your name> --apply` |
+| "Undone in part: some files have moved since, …"                        | Some files were moved after the decision                                                       | Look for them in the place they were moved to                                                  |
+| "Undone in part: the files are back, but not ruby's yet: …"             | They were filed before EiN kept a record of whose they were                                    | Ask an administrator to run the command it names                                               |
+| "Undone in part: some files are back, but still the default owner's: …" | The files are in another folder as well, or were hidden or closed to you while they were filed | Take them out of the other folder and wait an hour, or ask an administrator                    |
+| "you may only look at … now, and it is not known to be as you made it"  | The album has changed since you made it, or was made before EiN kept a record of that          | Ask an administrator to undo it                                                                |
+| "… is there again: move it away to undo this"                           | A file or group has the place in staging that Undo needs                                       | Move or rename it, then **Undo** again on the **Done** tab                                     |
 
 The commands behind these pages, for use in the terminal, are under `staging` in the
 [Archive commands](commands.md#staging).

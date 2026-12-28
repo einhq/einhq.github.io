@@ -65,7 +65,7 @@ screen that shows things as a group other than **Users**, until they are shared 
 
 What is [mounted](../concepts/files.md#mounts-parts-of-the-tree-kept-elsewhere) in the recipes folder is closed too, except where EiN cannot do it:
 a mount that is read-only, or a host folder or an SFTP server, which keeps no access lists, so that closing
-it would close it to everyone with an account too. The rest is closed all the same, and `recipes-repair --apply`
+it would close it to everyone with an account too, or a mount whose disk or machine is away. The rest is closed all the same, and `recipes-repair --apply`
 says how much is left and the first of it, and after four tries the
 [**Status** page](../admin/monitoring.md) says so too. Change the permissions where
 the files are, or leave it be with `repairs skip recipes/others`.

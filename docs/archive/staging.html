@@ -650,6 +650,9 @@ example, &quot;86 photos filed in “Christmas at the cottage”&quot;, with <st
 </tr>
 </tbody></table>
 </div>
+<p>A photo you have <a href="../guide/access.html#hide-something-from-your-own-sign-in">hidden</a> is no part of a
+decision while your sign-in does not show hidden things: it stays in your staging, still hidden, and in
+no group. To file it with the others, choose <strong>Show hidden…</strong> first.</p>
 <p>Filing moves the files out of your staging into the album. Everything EiN has read about them
 goes along: dates, places, faces and thumbnails. Text in them, such as a letter or a sign, is read
 once they are filed. A new album is shared the way your new albums are, as the administrator set
@@ -1105,12 +1108,22 @@ header has the pen to rename it, the <a href="#add-to-existing">Add to existing<
 <tr>
 <td>&quot;nothing was filed: … cannot be moved, as you may not change …&quot;</td>
 <td>A photo or folder it names is not yours, so nothing was changed and no album was made</td>
-<td>Wait an hour, when EiN gives it back to you, or ask an administrator to run <code>staging init --user &lt;your name&gt;</code></td>
+<td>Ask an administrator to give it to you, with <code>staging-owner-repair --user &lt;your name&gt; --apply</code></td>
 </tr>
 <tr>
-<td>&quot;Undone in part: …&quot;</td>
+<td>&quot;Undone in part: some files have moved since, …&quot;</td>
 <td>Some files were moved after the decision</td>
 <td>Look for them in the place they were moved to</td>
+</tr>
+<tr>
+<td>&quot;Undone in part: the files are back, but not ruby&#39;s yet: …&quot;</td>
+<td>They were filed before EiN kept a record of whose they were</td>
+<td>Ask an administrator to run the command it names</td>
+</tr>
+<tr>
+<td>&quot;Undone in part: some files are back, but still the default owner&#39;s: …&quot;</td>
+<td>The files are in another folder as well, or were hidden or closed to you while they were filed</td>
+<td>Take them out of the other folder and wait an hour, or ask an administrator</td>
 </tr>
 <tr>
 <td>&quot;you may only look at … now, and it is not known to be as you made it&quot;</td>

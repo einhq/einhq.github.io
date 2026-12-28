@@ -354,6 +354,7 @@ under the mount point and stay on the other machine.
 | `hostkey`    | The host key's fingerprint (`SHA256:…`) to accept, instead of `known_hosts`.             |
 | `uid`, `gid` | The EiN user and group that own every file in the mount; the administrator's unless set. |
 | `readonly`   | Nothing in the mount can be changed from EiN.                                            |
+| `legacy`     | Also offer SHA-1 algorithms, for a server too old for others, such as an old NAS.        |
 
 Options are `key=value` pairs separated by commas; values cannot hold a comma or `=`.
 
@@ -373,7 +374,8 @@ How a mount behaves:
   folder the remote user may not write in, the file is written where it is.
 - **It reconnects on its own.** When the other machine goes away, commands on the mount fail with
   the reason and the time of the next attempt (`next attempt in 8s`); the wait grows to at most a
-  minute between attempts.
+  minute between attempts. The folder the mount is in is still listed, with the mount shown as an
+  empty folder.
 - **At start-up it does not wait.** EiN mounts the saved entries without waiting for the other
   machine, and connects once it answers. It asks nobody about host keys then, so a host must already
   be in `known_hosts` or be pinned with `hostkey=`. Pinning the fingerprint is the safer choice for a

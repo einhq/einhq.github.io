@@ -180,16 +180,15 @@ following, so albums and suggestions keep pointing at it:</p>
 <td>Moves it into <code>albums/inbox/</code>.</td>
 </tr>
 <tr>
-<td>Someone else&#39;s file or folder</td>
-<td>Gives it back to the person whose staging area it is, private to them.</td>
+<td>A file an interrupted Undo left with the default owner</td>
+<td>Gives it back to the person who filed it, private to them.</td>
 </tr>
 </tbody></table>
 </div>
 <p>A name already taken where something moves gets <code>-2</code>, <code>-3</code>. Run again, it finds nothing to do.</p>
-<p>Only an administrator&#39;s run looks for files that are someone else&#39;s, and <code>--layout-only</code> does not.
-A person cannot file a staged photo that is not theirs. Up to archive 0.22.21, undoing a new album
-left its photos with the default owner; the hourly run gives those back. A file that also has a name
-outside staging (a hard link) stays as it is.</p>
+<p>Only an administrator&#39;s run gives files back, and <code>--layout-only</code> does not. It goes by the record EiN
+keeps of whose each file was when it was filed. Any other file of someone else&#39;s stays theirs; see
+<a href="#files-that-are-someone-elses">Files that are someone else&#39;s</a>.</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -273,7 +272,7 @@ engine, which <a href="../admin/processing.html">Processing and pipelines</a> co
 <tr>
 <td><code>staging-organizer</code> (service)</td>
 <td>Every hour</td>
-<td>Sets up every account&#39;s staging area and moves a file copied loose into <code>files/</code>, once nothing has changed on it for six hours, into <code>files/inbox/unsorted/</code> and gives back staged files that are someone else&#39;s (<code>staging init --all --idle-minutes 360</code>); and checks every duplicate finding against where its file is now (<code>staging duplicates --repair --all</code>).</td>
+<td>Sets up every account&#39;s staging area and moves a file copied loose into <code>files/</code>, once nothing has changed on it for six hours, into <code>files/inbox/unsorted/</code> and gives back what an interrupted Undo left with the default owner (<code>staging init --all --idle-minutes 360</code>); and checks every duplicate finding against where its file is now (<code>staging duplicates --repair --all</code>).</td>
 </tr>
 </tbody></table>
 </div>
@@ -495,6 +494,24 @@ staging organize inbox --user helen --full</code></pre></div>
 </tr>
 </tbody></table>
 </div>
+<h2 id="files-that-are-someone-elses">Files that are someone else&#39;s<a class="anchor" href="#files-that-are-someone-elses" aria-label="Link to this section"></a></h2>
+<p>A person can neither file nor discard a staged file that is not theirs. One gets there when:</p>
+<ul>
+<li>they undo a filing made with archive 0.22.22 or earlier, which kept no record of whose the files
+were, into an album that belonged to the default owner. Undo then tells them to ask you;</li>
+<li>you, or a program running as the administrator, put it there;</li>
+<li>they moved a picture there that they may change but do not own.</li>
+</ul>
+<p>EiN does not tell these apart, so it is your decision. Look at what there is, then give it to them:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal, as the administrator</span>
+staging-owner-repair --user ruby --verbose
+staging-owner-repair --user ruby --apply</code></pre></div>
+<p>Each file becomes theirs and private to them, with what is stored under it, such as its thumbnails.
+Without <code>--user</code> it goes through every staging area. A file that also has a name outside staging (a
+hard link) stays as it is. If only some of the files are theirs to have, give those with
+<code>chown -r ruby &lt;file&gt;</code> instead.</p>
+<p>It ran once by itself, for everyone, <a href="../admin/updating.html#repairs-after-an-update">after the update</a>
+that brought it: up to archive 0.22.21, undoing a new album left its photos with the default owner.</p>
 <h2 id="act-for-another-person">Act for another person<a class="anchor" href="#act-for-another-person" aria-label="Link to this section"></a></h2>
 <p><code>--user &lt;name&gt;</code> makes any <code>staging</code> subcommand act on that person&#39;s staging area, which only an
 administrator may; a member of the <code>sudo</code> group must first elevate with <strong>Administer…</strong> in the
@@ -506,14 +523,29 @@ into their journal and shows on their <strong>Done</strong> tab, where they can 
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal, as the administrator</span>
 staging journal inbox --user helen --<span class="hljs-built_in">limit</span> 10
 staging undo 01JA2B3C4D5E6F7G8H9J0K1M2N --user helen</code></pre></div>
+<p>The journal lies in their home, where they can change it. EiN keeps a record of its own of what each
+filing did, and undoes a filing with your rights only while the entry still matches it. Any other
+filing, such as one made with archive 0.22.22 or earlier, is undone with their rights alone, and so
+are changes to the groups. When that is not enough, the undo changes nothing and answers, for example:</p>
+<div class="code"><pre tabindex="0"><code>staging undo: 01JA2B3C4D5E6F7G8H9J0K1M2N: helen may not move these files: the server has no record of what this entry was made as, …</code></pre></div>
+<p>Look at every file it would move before you go on, since the entry may ask for pictures that were
+never theirs. The answer names three; <code>JSON_OUTPUT=1 staging undo …</code> names them all. For those that
+were theirs:</p>
+<ol>
+<li>Move each back to where it was staged, with <code>mv</code>. The entry says where: <code>cat /home/helen/staging/journal/01JA2B3C4D5E6F7G8H9J0K1M2N</code>.</li>
+<li>Give them to the person: <code>staging-owner-repair --user helen --verbose</code>, then with <code>--apply</code>.</li>
+<li>Run <code>staging undo</code> again, which puts the suggested groups back. An album left empty that they may
+not change stays; delete it yourself.</li>
+</ol>
+<p>What is undone with their rights needs their account: when it is disabled, enable it with
+<code>user-enable helen</code> while you undo.</p>
 <p>Removing copies is the owner&#39;s alone: the copies go to the trash of whoever runs it, so <code>staging dedupe</code> for someone else answers <code>staging dedupe: staging dedupe moves copies to your own trash: run it as helen</code>.</p>
 <p><a href="commands.html#staging">Archive commands</a> lists every subcommand and option.</p>
 <h2 id="when-something-goes-differently">When something goes differently<a class="anchor" href="#when-something-goes-differently" aria-label="Link to this section"></a></h2>
 <p><strong>A person&#39;s <code>/home/&lt;name&gt;/staging</code> does not exist.</strong> Their staging area is not set up yet. Run
 <code>staging init --user &lt;name&gt;</code>, or have them open <strong>Staging</strong> once.</p>
 <p><strong>Filing answers &quot;nothing was filed: … cannot be moved, as you may not change …&quot;.</strong> The photo or
-folder it names is someone else&#39;s. Run <code>staging init --user &lt;name&gt;</code> as an administrator, which gives
-it back, or wait for the service&#39;s hourly run. When it is theirs already, its mode keeps them from
+folder it names is someone else&#39;s. <a href="#files-that-are-someone-elses">Give it to them</a>. When it is theirs already, its mode keeps them from
 changing it: <code>chmod u+rwx</code> on the folder puts that right.</p>
 <p><strong>A zip is still a zip.</strong> Look at the failed <code>staging-unzip</code> runs with
 <code>pipeline-instances -s failed staging-unzip</code> and <code>pipeline-status &lt;id&gt;</code>. The step&#39;s error says why:
@@ -554,7 +586,7 @@ see <a href="../admin/accounts.html#delete-an-account">Accounts and groups</a>. 
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/archive/staging-admin.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#what-a-staging-area-is">What a staging area is</a></li><li><a href="#when-a-staging-area-is-set-up">When a staging area is set up</a></li><li><a href="#the-work-behind-staging">The work behind staging</a></li><li><a href="#look-at-a-persons-staging-area">Look at a person's staging area</a></li><li><a href="#plan-a-large-import">Plan a large import</a></li><li><a href="#make-rename-and-remove-categories">Make, rename and remove categories</a></li><li><a href="#put-a-staging-area-right">Put a staging area right</a></li><li><a href="#act-for-another-person">Act for another person</a></li><li><a href="#when-something-goes-differently">When something goes differently</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#what-a-staging-area-is">What a staging area is</a></li><li><a href="#when-a-staging-area-is-set-up">When a staging area is set up</a></li><li><a href="#the-work-behind-staging">The work behind staging</a></li><li><a href="#look-at-a-persons-staging-area">Look at a person's staging area</a></li><li><a href="#plan-a-large-import">Plan a large import</a></li><li><a href="#make-rename-and-remove-categories">Make, rename and remove categories</a></li><li><a href="#put-a-staging-area-right">Put a staging area right</a></li><li><a href="#files-that-are-someone-elses">Files that are someone else's</a></li><li><a href="#act-for-another-person">Act for another person</a></li><li><a href="#when-something-goes-differently">When something goes differently</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
     </div>
   </body>
 </html>

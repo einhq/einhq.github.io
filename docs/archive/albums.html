@@ -595,10 +595,16 @@ leaves its stack, and when it was the front, the next photo in the stack takes i
 again, it is stacked again as similar photos are; a stack you made yourself keeps the photos it
 had meanwhile.</p>
 <p>A stack is kept in a <code>stack</code> folder in its front photo, with a link to each of the other photos. The
-folder is the photo&#39;s owner&#39;s and follows the photo when they change who has access to it. Up to
-archive 0.22.21 it was the administrator&#39;s, so changing the access of such a photo said that the access
-of some items inside could not be set. The update puts that right by itself, with
-<a href="commands.html#album-stack-repair"><code>album-stack-repair</code></a>; then set the photo&#39;s access once more.</p>
+folder is the photo&#39;s owner&#39;s and follows the photo when they change who has access to it. A link says
+where its photo is, so a photo is left out of the folder when someone who sees the front may not see
+it, because it is private or in an album they cannot open. It is still in the stack in the album, for
+those who may see it. When you change who has access, the links follow within a minute, or within the
+hour when the change is to a folder above the album or to who is in a group.</p>
+<p>Up to archive 0.22.21 the folder was the administrator&#39;s, so changing the access of such a photo said
+that the access of some items inside could not be set, and up to 0.22.22 it linked every photo in the
+stack. The update puts both right by itself, with
+<a href="commands.html#album-stack-repair"><code>album-stack-repair</code></a>. If setting a photo&#39;s access failed before the
+update, set it once more.</p>
 <h2 id="folders-inside-an-album">Folders inside an album<a class="anchor" href="#folders-inside-an-album" aria-label="Link to this section"></a></h2>
 <p>An album can hold folders, for example one for each day of a long trip. They show as square cards
 above the pictures, with the folder&#39;s name and how many entries it holds. If you may change the
@@ -924,11 +930,11 @@ album move <span class="hljs-string">&quot;/archive/albums/Erik&#x27;s archipela
 </tr>
 <tr>
 <td><strong>Add to album</strong></td>
-<td><strong>Undo</strong> in EiN&#39;s message takes the pictures out again, and files from staging go back to it. An album made in the same step may stay behind, empty; move it to the trash if you do not want it.</td>
+<td><strong>Undo</strong> in EiN&#39;s message takes the pictures out again, and files from staging go back to it. An album made in the same step is removed once it is empty.</td>
 </tr>
 <tr>
 <td><strong>Move to album</strong></td>
-<td><strong>Undo</strong> in EiN&#39;s message moves the pictures back. An album made in the same step stays behind, empty; move it to the trash if you do not want it.</td>
+<td><strong>Undo</strong> in EiN&#39;s message moves the pictures back. An album made in the same step is removed once it is empty.</td>
 </tr>
 <tr>
 <td><strong>Delete</strong> or <strong>Remove</strong></td>
@@ -960,6 +966,14 @@ album move <span class="hljs-string">&quot;/archive/albums/Erik&#x27;s archipela
 </tr>
 </tbody></table>
 </div>
+<p>An album you made may belong to someone else once it is made, and you may only look at it (the
+administrator&#39;s <a href="../admin/permissions.html#the-default-sharing">default sharing</a> decides). <strong>Undo</strong> still
+works while the album is as you made it. Once a picture in it was added, moved, renamed or closed to
+you, only an administrator can take things out of it.</p>
+<p>In the <a href="../shell/terminal.html">terminal</a>, <code>album undo</code> does the same for an album you made with
+<code>album add --create</code> or <code>album move --create</code>:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
+album undo <span class="hljs-string">&quot;/archive/albums/Erik&#x27;s archipelago&quot;</span></code></pre></div>
 <h2 id="hide-raw-files">Hide RAW files<a class="anchor" href="#hide-raw-files" aria-label="Link to this section"></a></h2>
 <p>A camera that saves each shot twice, as a RAW file and a JPEG of the same name (<code>IMG_1234.CR2</code> and
 <code>IMG_1234.JPG</code>), puts two pictures in the album for each shot. EiN files such a RAW under its JPEG

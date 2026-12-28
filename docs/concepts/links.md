@@ -147,7 +147,8 @@ stat -L /archive/albums/Christmas_2019/coverPhoto
 EiN has no `readlink` command, and nothing lists the links that point at a node.
 
 **In the Nodes explorer.** A softlink shows a link icon, with `→` and its target after its name.
-Select it and choose **Properties** (<kbd>Alt</kbd>+<kbd>Enter</kbd>) to see **Link to** with the
+Going into a link to a folder, or opening it by its path, lists what the folder holds.
+Select the link and choose **Properties** (<kbd>Alt</kbd>+<kbd>Enter</kbd>) to see **Link to** with the
 target and **Links** with the count of names.
 
 ![The Nodes explorer open at /archive/people/Peggy_Wrenfield: the folders cameras, children, events, homes and partners, and a softlink of type softlink with an arrow to a path under /archive/albums](../../assets/shots/nodes.webp "A person's folder holds folders of relation links and a cover link; the arrow shows where the link points.")
