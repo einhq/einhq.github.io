@@ -202,9 +202,9 @@ recipe-cover Apple_Cake baked.jpg</code></pre></div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>recipe-create <span class="hljs-string">&#x27;Apple cake&#x27;</span> --serves 8 --categories <span class="hljs-string">&#x27;Baking, Dessert&#x27;</span> --ingredients $<span class="hljs-string">&#x27;4 apples\n2 dl sugar\n100 g butter&#x27;</span> --steps $<span class="hljs-string">&#x27;Slice the apples.\nBake for 40 minutes.&#x27;</span></code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: The new recipe: path, title, its facts, ingredients, steps and pictures.</p>
 <h3 id="recipe-list"><code>recipe-list</code><a class="anchor" href="#recipe-list" aria-label="Link to this section"></a></h3>
-<p>List the recipes, by title or the newest first, in a category or with words in their title.</p>
+<p>List the recipes, by title, the newest first or the quickest first, in a category, ready within a time or with words in their title.</p>
 <p><small>reads only</small></p>
-<div class="code"><pre tabindex="0"><code>recipe-list [--category=&lt;string&gt;] [--sort=&lt;string&gt;] [--limit=&lt;number&gt;] [--after=&lt;string&gt;] &lt;text&gt;</code></pre></div>
+<div class="code"><pre tabindex="0"><code>recipe-list [--category=&lt;string&gt;] [--max-minutes=&lt;number&gt;] [--sort=&lt;string&gt;] [--limit=&lt;number&gt;] [--after=&lt;string&gt;] &lt;text&gt;</code></pre></div>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -230,8 +230,12 @@ recipe-cover Apple_Cake baked.jpg</code></pre></div>
 <td>only the recipes in this category.</td>
 </tr>
 <tr>
+<td><code>--max-minutes=&lt;number&gt;</code></td>
+<td>only the recipes ready within this many minutes, of those that say their time.</td>
+</tr>
+<tr>
 <td><code>--sort=&lt;string&gt;</code></td>
-<td>title (the default) or newest.</td>
+<td>title (the default), newest, or quickest, which lists only the recipes that say their time.</td>
 </tr>
 <tr>
 <td><code>--limit=&lt;number&gt;</code></td>
@@ -245,8 +249,9 @@ recipe-cover Apple_Cake baked.jpg</code></pre></div>
 </div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>recipe-list
 recipe-list --category Baking
-recipe-list cake --<span class="hljs-built_in">sort</span> newest</code></pre></div>
-<p>With <code>JSON_OUTPUT=1</code>: recipes (path, title, description, serves, totalMinutes, difficulty, rating, categories, lang, site), and next when there are more.</p>
+recipe-list cake --<span class="hljs-built_in">sort</span> newest
+recipe-list --max-minutes 30 --<span class="hljs-built_in">sort</span> quickest</code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: recipes (path, title, description, serves, totalMinutes, difficulty, rating, categories, lang, site, cover), and next when there are more.</p>
 <h3 id="recipe-rename"><code>recipe-rename</code><a class="anchor" href="#recipe-rename" aria-label="Link to this section"></a></h3>
 <p>Give recipes the address their title gives now, or another, moving every link to them along. recipe-set does it by itself when the title changes.</p>
 <p><small>changes things</small></p>

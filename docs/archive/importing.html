@@ -160,9 +160,10 @@ box of scanned prints, an old phone. A category is only a name and a folder,
 <code>/home/&lt;you&gt;/staging/files/&lt;name&gt;</code>: every category&#39;s files are dated, grouped and processed the
 same way.
 <a href="staging.html">Sorting in staging</a> covers categories in full.</p>
-<p>Until they are filed, staged files stay out of the library&#39;s own views: the Media page, the map, On
-this day, the newest pictures and search leave them out. You find them on the <strong>Staging</strong> page,
-in the sidebar below <strong>Media</strong>.</p>
+<p>Until they are filed, staged files stay out of the library&#39;s own views: the map, On this day, the
+newest pictures and search leave them out. You find them on the <strong>Staging</strong> page, in the sidebar
+below <strong>Media</strong>, and among everything else on your own Media page, unless you turn on its
+<strong>Hide staging</strong>.</p>
 <p>EiN takes photos (camera RAW files too), videos, recordings, documents such as PDFs, GPX tracks
 and GEDCOM family trees. <a href="file-types.html">Supported files</a> lists the formats and what EiN works out
 from each. A GPX track you upload into staging is not a picture: it goes to the device it names,
@@ -380,7 +381,7 @@ or video.</p>
 </tr>
 <tr>
 <td>an album&#39;s folder and its title</td>
-<td>a suggested album under that title</td>
+<td>a suggested album under that title, and an album on the <strong>Google albums</strong> tab</td>
 </tr>
 <tr>
 <td>the people Google named in it</td>
@@ -393,6 +394,11 @@ file that matches no picture stays where it is and counts among the category&#39
 The pairing knows Google&#39;s ways of naming: <code>IMG_0001.jpg.json</code> and
 <code>IMG_0001.jpg.supplemental-metadata.json</code>, names cut short, the <code>(1)</code> of a second picture of the
 same name, edited copies, and the video of a Live Photo.</p>
+<p>An export has most photos twice: in the folder of their year, and in the folder of each album they are in. The copies are
+on the <strong>Duplicates</strong> tab, a row for each album&#39;s folder, and you can remove them all: EiN keeps each photo in the
+album&#39;s folder unless you say otherwise, and remembers which photos each album had. The category&#39;s
+<strong>Google albums</strong> tab lists your albums, to make albums of them here, one by one or all at once
+(<a href="staging.html#google-albums-the-albums-you-had-in-google-photos">Google albums</a>).</p>
 <p>A category of its own keeps the export together, so you sort it apart from what else you upload.
 Sidecars are paired in every category, the Inbox too.</p>
 <p>An XMP file that a photo editor or a scanning tool writes beside a picture (<code>IMG_0001.jpg.xmp</code> or
@@ -741,8 +747,9 @@ clashed with one already there. Your administrator can see the reason.</p>
 <p><strong>A folder&#39;s name was not used for a group.</strong> The folder lies only one level below the category
 (see <a href="#keep-folder-names-for-the-grouping">Keep folder names for the grouping</a>), holds fewer than
 three pictures, or has a name a camera or an export gives.</p>
-<p><strong>New pictures are not on the Media page, the map or in search.</strong> That is how staging works: they
-appear there once you file them. Look for them on the <strong>Staging</strong> page.</p>
+<p><strong>New pictures are not on the map or in search, and others do not see them.</strong> That is how staging
+works: they appear there once you file them. Until then only you see them, on the <strong>Staging</strong> page and,
+unless <strong>Hide staging</strong> is on, on your Media page.</p>
 <p><strong>Over SFTP or WebDAV, <code>/home/&lt;you&gt;/staging</code> does not exist.</strong> Open <strong>Staging</strong> in the Web UI
 once, then copy or send again.</p>
 <p><strong>The dates are wrong, or scans have none.</strong> A scan from a registered scanner is undated until you

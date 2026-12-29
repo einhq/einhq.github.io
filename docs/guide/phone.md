@@ -64,7 +64,7 @@ In the phone layout:
   with the page's other actions.
 - **Tabs with icons** show only their icons, and the tab you are on keeps its name. On a person's
   page, which the Archive adds, the icons stand for **Info**, **Media**, **Faces**, **Heard in**,
-  **Family** and **Homes**.
+  **Family**, **Homes** and, when there are any, **Files**.
 - **Choices** such as **Show** and **Sort** become a button that shows the chosen option's icon;
   on some pages, such as **Year**, several fold into one button.
 - **Scrolled down**, the header goes away, and the page's filter box and choices float at the foot

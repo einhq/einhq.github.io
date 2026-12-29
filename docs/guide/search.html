@@ -190,13 +190,62 @@ cameras; see
 <li>Open <strong>Search</strong> in the sidebar, or choose <strong>Search for &quot;…&quot;</strong> in the finder. The header reads
 <strong>Search</strong> and <strong>Search by name, date or @mention</strong>.</li>
 <li>Type in the box, <strong>Search, or type @ to pick something by name</strong>, and press <kbd>Enter</kbd>.</li>
-<li>The results appear as cards, 60 at a time, with more as you scroll. A card shows the name, a
-cover picture and the kind. Click a card to open its page.</li>
-<li>When a module adds kinds to the devices, narrow the results with <strong>Show</strong>: <strong>All</strong>,
-or one of the kinds.</li>
-<li>Order them with <strong>Sort</strong>: <strong>Relevance</strong> (the default), <strong>Name (A-Z)</strong>, <strong>Newest first</strong> or
-<strong>Oldest first</strong>.</li>
+<li>The results appear on the three tabs that <a href="interface.html#start-cards-and-list">every page of things</a>
+has. <strong>Start</strong> has a shelf for each kind of thing found, whose title opens all of that kind, and
+above them, when you asked with words, the <strong>Best matches</strong> of every kind. <strong>Cards</strong> and <strong>List</strong>
+have all of them in one order, with more as you scroll. Click a card or a line to open its page.</li>
+<li>When more than one kind was found, a row above the results names each, with its icon and how many
+there are. Choose one to see only those, and <strong>All</strong> or the same one again to see everything.</li>
+<li>Order <strong>Cards</strong> and <strong>List</strong> with <strong>Sort</strong>: <strong>Relevance</strong> (the default), <strong>Name (A-Z)</strong>,
+<strong>Newest first</strong> or <strong>Oldest first</strong>.</li>
 </ol>
+<p>Different kinds of things stand side by side here, so each has its colour: in the row that names them,
+on the ground under a card&#39;s name, and in the icon before a line of the list.</p>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Colour</th>
+<th>From</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Albums</td>
+<td>Blue</td>
+<td>the Archive</td>
+</tr>
+<tr>
+<td>People</td>
+<td>Violet</td>
+<td>the Archive</td>
+</tr>
+<tr>
+<td>Locations</td>
+<td>Teal</td>
+<td>the Archive</td>
+</tr>
+<tr>
+<td>Cameras</td>
+<td>Green</td>
+<td>the Archive</td>
+</tr>
+<tr>
+<td>Devices</td>
+<td>Orange</td>
+<td>EiN</td>
+</tr>
+<tr>
+<td>Recipes</td>
+<td>Red</td>
+<td>Recipes</td>
+</tr>
+<tr>
+<td>Games</td>
+<td>Yellow</td>
+<td>Games</td>
+</tr>
+</tbody></table>
+</div>
 <p>When nothing is found, the page says <strong>No results found</strong>.</p>
 <p>The box takes <code>@</code> to pick something exactly: <code>@hall</code> offers the device Hall plug, and picking a
 device opens its page, as there is nothing to narrow by one. The box turns what it understood into
@@ -224,7 +273,7 @@ people, locations, years and labels to start from; see
 With no recent search and no module to offer a section, the page says <strong>Search for anything</strong> and
 &quot;Type a name, a year or a few words; @ picks something by name.&quot;</p>
 <h3 id="share-or-keep-a-search">Share or keep a search<a class="anchor" href="#share-or-keep-a-search" aria-label="Link to this section"></a></h3>
-<p>The address in your browser holds the whole search: the words, the chips, <strong>Show</strong> and <strong>Sort</strong>.
+<p>The address in your browser holds the whole search: the words, the chips, the kind, <strong>Sort</strong> and the tab.
 So a search can be linked, and the browser&#39;s Back and Forward step through your searches. Copy the
 address to send a search to someone in the family, or to come back to it later. Whoever opens the
 link sees only what they are allowed to see. To keep a search in your sidebar, see
@@ -249,7 +298,7 @@ by the names of its commands and by its manifest:</p>
 </tr>
 <tr>
 <td>Node types marked <code>searchable</code> in its manifest</td>
-<td>The kinds the Search page finds and offers under <strong>Show</strong>, and the things the finder finds by name</td>
+<td>The kinds the Search page finds, each in its colour, and the things the finder finds by name</td>
 </tr>
 <tr>
 <td>Panels for the Search page</td>

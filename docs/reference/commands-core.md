@@ -2,9 +2,9 @@
 
 # Core commands
 
-The commands every EiN has, whatever modules it runs. 259 of them, by name. Every command also says this with `--help`; [Commands](commands.md) explains how to read an entry.
+The commands every EiN has, whatever modules it runs. 261 of them, by name. Every command also says this with `--help`; [Commands](commands.md) explains how to read an entry.
 
-[abspath](#abspath) · [access](#access) · [access-info](#access-info) · [access-log](#access-log) · [access-log-purge](#access-log-purge) · [access-set](#access-set) · [acl](#acl) · [admin](#admin) · [app-password](#app-password) · [app-sign-in](#app-sign-in) · [attrs](#attrs) · [audit](#audit) · [awk](#awk) · [base64](#base64) · [basename](#basename) · [bash](#bash) · [cat](#cat) · [chmod](#chmod) · [chown](#chown) · [clear](#clear) · [comment](#comment) · [comments-repair](#comments-repair) · [completion](#completion) · [completion-arg](#completion-arg) · [completion-commands](#completion-commands) · [completion-entity](#completion-entity) · [completion-group](#completion-group) · [completion-path](#completion-path) · [completion-subcommand](#completion-subcommand) · [completion-user](#completion-user) · [config](#config) · [config-get](#config-get) · [config-list](#config-list) · [config-publish](#config-publish) · [config-set](#config-set) · [config-unset](#config-unset) · [cp](#cp) · [curl](#curl) · [cut](#cut) · [date](#date) · [detach](#detach) · [device-app](#device-app) · [device-config](#device-config) · [device-create](#device-create) · [device-forget](#device-forget) · [device-history](#device-history) · [device-key](#device-key) · [device-label](#device-label) · [device-show](#device-show) · [devices](#devices) · [df](#df) · [dirname](#dirname) · [dmesg](#dmesg) · [docs](#docs) · [docs-commands](#docs-commands) · [docs-env](#docs-env) · [docs-find](#docs-find) · [docs-node-types](#docs-node-types) · [du](#du) · [edit](#edit) · [env](#env) · [events](#events) · [facets](#facets) · [file-stat](#file-stat) · [file-sync](#file-sync) · [find](#find) · [find-containing](#find-containing) · [find-nearby](#find-nearby) · [find-similar](#find-similar) · [fold](#fold) · [gauges](#gauges) · [grep](#grep) · [group](#group) · [group-add-member](#group-add-member) · [group-create](#group-create) · [group-delete](#group-delete) · [group-exists](#group-exists) · [group-home](#group-home) · [group-info](#group-info) · [group-is-member](#group-is-member) · [group-list](#group-list) · [group-members](#group-members) · [group-remove-member](#group-remove-member) · [group-rename](#group-rename) · [group-resolve](#group-resolve) · [group-set-role](#group-set-role) · [group-update](#group-update) · [gunzip](#gunzip) · [gzip](#gzip) · [head](#head) · [health](#health) · [hidden](#hidden) · [hidden-repair](#hidden-repair) · [host-metrics](#host-metrics) · [http-server](#http-server) · [info](#info) · [jq](#jq) · [label](#label) · [labels](#labels) · [ln](#ln) · [log-append](#log-append) · [log-read](#log-read) · [login](#login) · [logout](#logout) · [ls](#ls) · [members](#members) · [metrics-sampler](#metrics-sampler) · [mime](#mime) · [mkbuf](#mkbuf) · [mkdir](#mkdir) · [mkfile](#mkfile) · [mklog](#mklog) · [mknode](#mknode) · [mkpool](#mkpool) · [mkqueue](#mkqueue) · [mkrouter](#mkrouter) · [mod](#mod) · [mod-cache](#mod-cache) · [mod-changelog](#mod-changelog) · [mod-groups](#mod-groups) · [mod-info](#mod-info) · [mod-install](#mod-install) · [mod-list](#mod-list) · [mod-outdated](#mod-outdated) · [mod-remove](#mod-remove) · [mod-search](#mod-search) · [mod-setup](#mod-setup) · [mod-status](#mod-status) · [mount](#mount) · [mv](#mv) · [news](#news) · [nohup](#nohup) · [onthisday](#onthisday) · [parse-search](#parse-search) · [path-follower](#path-follower) · [path-moved](#path-moved) · [pipeline](#pipeline) · [pipeline-cancel](#pipeline-cancel) · [pipeline-define](#pipeline-define) · [pipeline-engine](#pipeline-engine) · [pipeline-heal](#pipeline-heal) · [pipeline-instances](#pipeline-instances) · [pipeline-list](#pipeline-list) · [pipeline-overview](#pipeline-overview) · [pipeline-prune](#pipeline-prune) · [pipeline-remove](#pipeline-remove) · [pipeline-repair](#pipeline-repair) · [pipeline-rerun](#pipeline-rerun) · [pipeline-restart](#pipeline-restart) · [pipeline-start](#pipeline-start) · [pipeline-status](#pipeline-status) · [pipeline-step-restart](#pipeline-step-restart) · [pipeline-undefine](#pipeline-undefine) · [pipeline-worker](#pipeline-worker) · [pool](#pool) · [pool-add](#pool-add) · [pool-cancel](#pool-cancel) · [pool-claim](#pool-claim) · [pool-list](#pool-list) · [pool-purge](#pool-purge) · [pool-retry](#pool-retry) · [pool-stat](#pool-stat) · [pool-wake](#pool-wake) · [position-get](#position-get) · [position-set](#position-set) · [props](#props) · [ps](#ps) · [queue-dead](#queue-dead) · [queue-peek](#queue-peek) · [reach-check](#reach-check) · [relate](#relate) · [relations-guard](#relations-guard) · [renditions](#renditions) · [repairs](#repairs) · [resolve-id](#resolve-id) · [restore-check](#restore-check) · [rev](#rev) · [rm](#rm) · [rmdir](#rmdir) · [runas](#runas) · [scp](#scp) · [search](#search) · [search-device](#search-device) · [sed](#sed) · [seq](#seq) · [service](#service) · [service-add](#service-add) · [service-disable](#service-disable) · [service-enable](#service-enable) · [service-list](#service-list) · [service-remove](#service-remove) · [service-restart](#service-restart) · [service-start](#service-start) · [service-start-all](#service-start-all) · [service-status](#service-status) · [service-stop](#service-stop) · [service-stop-all](#service-stop-all) · [session-reap](#session-reap) · [sh](#sh) · [share-link](#share-link) · [show-as](#show-as) · [sleep](#sleep) · [sort](#sort) · [ssh](#ssh) · [ssh-copy-id](#ssh-copy-id) · [ssh-keygen](#ssh-keygen) · [ssh-server](#ssh-server) · [star](#star) · [stat](#stat) · [stats-overview](#stats-overview) · [stream-file](#stream-file) · [stream-page](#stream-page) · [supervisor](#supervisor) · [supervisor-install](#supervisor-install) · [supervisor-remove](#supervisor-remove) · [supervisor-status](#supervisor-status) · [supervisor-update](#supervisor-update) · [system-info](#system-info) · [tail](#tail) · [tar](#tar) · [tier-repair](#tier-repair) · [top](#top) · [tr](#tr) · [trash](#trash) · [truncate](#truncate) · [ui-build](#ui-build) · [ui-icons](#ui-icons) · [ui-nav](#ui-nav) · [ui-notice](#ui-notice) · [uniq](#uniq) · [unmount](#unmount) · [unrelate](#unrelate) · [unzip](#unzip) · [user](#user) · [user-create](#user-create) · [user-delete](#user-delete) · [user-disable](#user-disable) · [user-elevate](#user-elevate) · [user-enable](#user-enable) · [user-exists](#user-exists) · [user-groups](#user-groups) · [user-id](#user-id) · [user-info](#user-info) · [user-invite](#user-invite) · [user-invite-accept](#user-invite-accept) · [user-list](#user-list) · [user-passwd](#user-passwd) · [user-rename](#user-rename) · [user-resolve](#user-resolve) · [user-set-primary-group](#user-set-primary-group) · [user-update](#user-update) · [user-whoami](#user-whoami) · [uuid](#uuid) · [volatile-check](#volatile-check) · [wc](#wc) · [who](#who) · [words-repair](#words-repair) · [www](#www) · [xargs](#xargs)
+[abspath](#abspath) · [access](#access) · [access-info](#access-info) · [access-log](#access-log) · [access-log-purge](#access-log-purge) · [access-set](#access-set) · [acl](#acl) · [admin](#admin) · [app-password](#app-password) · [app-sign-in](#app-sign-in) · [attrs](#attrs) · [audit](#audit) · [awk](#awk) · [base64](#base64) · [basename](#basename) · [bash](#bash) · [cat](#cat) · [chmod](#chmod) · [chown](#chown) · [clear](#clear) · [comment](#comment) · [comments-repair](#comments-repair) · [completion](#completion) · [completion-arg](#completion-arg) · [completion-commands](#completion-commands) · [completion-entity](#completion-entity) · [completion-group](#completion-group) · [completion-path](#completion-path) · [completion-subcommand](#completion-subcommand) · [completion-user](#completion-user) · [config](#config) · [config-get](#config-get) · [config-list](#config-list) · [config-publish](#config-publish) · [config-set](#config-set) · [config-unset](#config-unset) · [cp](#cp) · [curl](#curl) · [cut](#cut) · [date](#date) · [detach](#detach) · [device-app](#device-app) · [device-config](#device-config) · [device-create](#device-create) · [device-forget](#device-forget) · [device-history](#device-history) · [device-key](#device-key) · [device-label](#device-label) · [device-show](#device-show) · [devices](#devices) · [df](#df) · [dirname](#dirname) · [dmesg](#dmesg) · [docs](#docs) · [docs-commands](#docs-commands) · [docs-env](#docs-env) · [docs-find](#docs-find) · [docs-node-types](#docs-node-types) · [du](#du) · [edit](#edit) · [env](#env) · [events](#events) · [facets](#facets) · [file-stat](#file-stat) · [file-sync](#file-sync) · [find](#find) · [find-containing](#find-containing) · [find-nearby](#find-nearby) · [find-similar](#find-similar) · [fold](#fold) · [gauges](#gauges) · [grep](#grep) · [group](#group) · [group-add-member](#group-add-member) · [group-create](#group-create) · [group-delete](#group-delete) · [group-exists](#group-exists) · [group-home](#group-home) · [group-info](#group-info) · [group-is-member](#group-is-member) · [group-list](#group-list) · [group-members](#group-members) · [group-remove-member](#group-remove-member) · [group-rename](#group-rename) · [group-resolve](#group-resolve) · [group-set-role](#group-set-role) · [group-update](#group-update) · [gunzip](#gunzip) · [gzip](#gzip) · [head](#head) · [health](#health) · [hidden](#hidden) · [hidden-repair](#hidden-repair) · [host-metrics](#host-metrics) · [http-server](#http-server) · [info](#info) · [jq](#jq) · [label](#label) · [labels](#labels) · [ln](#ln) · [log-append](#log-append) · [log-read](#log-read) · [login](#login) · [logout](#logout) · [ls](#ls) · [members](#members) · [metrics-sampler](#metrics-sampler) · [mime](#mime) · [mkbuf](#mkbuf) · [mkdir](#mkdir) · [mkfile](#mkfile) · [mklog](#mklog) · [mknode](#mknode) · [mkpool](#mkpool) · [mkqueue](#mkqueue) · [mkrouter](#mkrouter) · [mod](#mod) · [mod-cache](#mod-cache) · [mod-changelog](#mod-changelog) · [mod-groups](#mod-groups) · [mod-info](#mod-info) · [mod-install](#mod-install) · [mod-list](#mod-list) · [mod-outdated](#mod-outdated) · [mod-remove](#mod-remove) · [mod-search](#mod-search) · [mod-setup](#mod-setup) · [mod-status](#mod-status) · [mount](#mount) · [mv](#mv) · [news](#news) · [nohup](#nohup) · [onthisday](#onthisday) · [parse-search](#parse-search) · [path-follower](#path-follower) · [path-moved](#path-moved) · [pipeline](#pipeline) · [pipeline-cancel](#pipeline-cancel) · [pipeline-define](#pipeline-define) · [pipeline-engine](#pipeline-engine) · [pipeline-heal](#pipeline-heal) · [pipeline-instances](#pipeline-instances) · [pipeline-list](#pipeline-list) · [pipeline-overview](#pipeline-overview) · [pipeline-prune](#pipeline-prune) · [pipeline-remove](#pipeline-remove) · [pipeline-repair](#pipeline-repair) · [pipeline-rerun](#pipeline-rerun) · [pipeline-restart](#pipeline-restart) · [pipeline-start](#pipeline-start) · [pipeline-status](#pipeline-status) · [pipeline-step-restart](#pipeline-step-restart) · [pipeline-undefine](#pipeline-undefine) · [pipeline-worker](#pipeline-worker) · [pool](#pool) · [pool-add](#pool-add) · [pool-cancel](#pool-cancel) · [pool-claim](#pool-claim) · [pool-list](#pool-list) · [pool-purge](#pool-purge) · [pool-retry](#pool-retry) · [pool-stat](#pool-stat) · [pool-wake](#pool-wake) · [position-get](#position-get) · [position-set](#position-set) · [props](#props) · [ps](#ps) · [queue-dead](#queue-dead) · [queue-peek](#queue-peek) · [reach-check](#reach-check) · [relate](#relate) · [relations-guard](#relations-guard) · [renditions](#renditions) · [repairs](#repairs) · [resolve-id](#resolve-id) · [restore-check](#restore-check) · [rev](#rev) · [rm](#rm) · [rmdir](#rmdir) · [runas](#runas) · [scp](#scp) · [search](#search) · [search-device](#search-device) · [sed](#sed) · [seq](#seq) · [service](#service) · [service-add](#service-add) · [service-disable](#service-disable) · [service-enable](#service-enable) · [service-list](#service-list) · [service-remove](#service-remove) · [service-restart](#service-restart) · [service-start](#service-start) · [service-start-all](#service-start-all) · [service-status](#service-status) · [service-stop](#service-stop) · [service-stop-all](#service-stop-all) · [session-reap](#session-reap) · [sftp-ls](#sftp-ls) · [sh](#sh) · [share-link](#share-link) · [show-as](#show-as) · [sleep](#sleep) · [sort](#sort) · [ssh](#ssh) · [ssh-copy-id](#ssh-copy-id) · [ssh-keygen](#ssh-keygen) · [ssh-keyscan](#ssh-keyscan) · [ssh-server](#ssh-server) · [star](#star) · [stat](#stat) · [stats-overview](#stats-overview) · [stream-file](#stream-file) · [stream-page](#stream-page) · [supervisor](#supervisor) · [supervisor-install](#supervisor-install) · [supervisor-remove](#supervisor-remove) · [supervisor-status](#supervisor-status) · [supervisor-update](#supervisor-update) · [system-info](#system-info) · [tail](#tail) · [tar](#tar) · [tier-repair](#tier-repair) · [top](#top) · [tr](#tr) · [trash](#trash) · [truncate](#truncate) · [ui-build](#ui-build) · [ui-icons](#ui-icons) · [ui-nav](#ui-nav) · [ui-notice](#ui-notice) · [uniq](#uniq) · [unmount](#unmount) · [unrelate](#unrelate) · [unzip](#unzip) · [user](#user) · [user-create](#user-create) · [user-delete](#user-delete) · [user-disable](#user-disable) · [user-elevate](#user-elevate) · [user-enable](#user-enable) · [user-exists](#user-exists) · [user-groups](#user-groups) · [user-id](#user-id) · [user-info](#user-info) · [user-invite](#user-invite) · [user-invite-accept](#user-invite-accept) · [user-list](#user-list) · [user-passwd](#user-passwd) · [user-rename](#user-rename) · [user-resolve](#user-resolve) · [user-set-primary-group](#user-set-primary-group) · [user-update](#user-update) · [user-whoami](#user-whoami) · [uuid](#uuid) · [volatile-check](#volatile-check) · [wc](#wc) · [who](#who) · [words-repair](#words-repair) · [www](#www) · [xargs](#xargs)
 
 ## A
 
@@ -258,12 +258,12 @@ With `JSON_OUTPUT=1`: every attribute on the node, or nothing when setting one.
 
 ### `audit`
 
-Show who created, changed, moved, linked or removed which node, and when (administrators only). Reads the last 14 days unless given --all, a time range, or a record, node, session or cause to find.
+Show who created, changed, moved, linked or removed which node, and when (administrators only). Reads the last 14 days unless given --all, a time range, or a record, node, session, cause or decision to find.
 
 <small>administrators only · reads only</small>
 
 ```text
-audit [--user=<string>] [--id=<string>] [--record=<string>] [--sid=<string>] [--no-pipeline] [--cause=<string>] [--op=<string>] [--since=<string>] [--until=<string>] [--type=<string>] [--after=<string>] [--all] [-n <string>] [-v] <path>
+audit [--user=<string>] [--id=<string>] [--record=<string>] [--sid=<string>] [--no-pipeline] [--cause=<string>] [--decision=<string>] [--op=<string>] [--since=<string>] [--until=<string>] [--type=<string>] [--after=<string>] [--all] [-n <string>] [-v] <path>
 ```
 
 | Argument | What it is |
@@ -278,6 +278,7 @@ audit [--user=<string>] [--id=<string>] [--record=<string>] [--sid=<string>] [--
 | `--sid=<string>` | only writes of this session, SSH connection or pipeline run, as -v and access-log show it. |
 | `--no-pipeline` | leave out the writes of pipeline runs: only what people, imports and services wrote. |
 | `--cause=<string>` | only writes set off by the write with this record id: what its pipeline runs wrote. |
+| `--decision=<string>` | only writes made for the decision with this id, as -v shows it: all that one decision changed. |
 | `--op=<string>` | only this operation: create, update, move, link, unlink, delete. |
 | `--since=<string>` | from this time on (ISO date/time or epoch ms) |
 | `--until=<string>` | before this time (ISO date/time or epoch ms) |
@@ -285,7 +286,7 @@ audit [--user=<string>] [--id=<string>] [--record=<string>] [--sid=<string>] [--
 | `--after=<string>` | only the records after this record id, oldest first: pass the last id read to follow the trail. |
 | `--all` | read the whole trail, not only the last 14 days: slower, and slowest with only a path to narrow on. |
 | `-n <string>` | at most this many records, the latest, or with --after the first (default: 100) |
-| `-v` | show each record's id, session or pipeline run, cause, and the values it changed. |
+| `-v` | show each record's id, session or pipeline run, cause, decision, and the values it changed. |
 
 ### `awk`
 
@@ -1687,7 +1688,7 @@ group-remove-member <group> <user>
 
 ### `group-rename`
 
-Change a group's name: its home, its members, the links into them, the settings that name it, the modules kept to it and what modules keep by its name follow, and what is shared with it stays shared with it.
+Change a group's name: its home, its members, the links into them, the settings that name it, the modules kept to it, the saved mounts it may use and what modules keep by its name follow, and what is shared with it stays shared with it.
 
 <small>administrators only · changes things</small>
 
@@ -2574,18 +2575,21 @@ Mount a filesystem.
 <small>changes things</small>
 
 ```text
-mount [--save] [-a] [--wait=<number>] <path> <type> <options>
+mount [--save] [--replace] [--saved] [--check] [-a] [--wait=<number>] <path> <type> <options>
 ```
 
 | Argument | What it is |
 | --- | --- |
 | `<path>` | mount point, made as a directory when it is missing. |
 | `<type>` | type: memory, pg, filesystem, command, sftp. |
-| `<options>` | k=v,... — any: readonly, noaudit (paths, separated by `:`, whose writes the audit trail skips), nopublish (its events reach no queue, so no pipeline or service bound to one sees them); sftp: host, port, user, path, key (identity file), hostkey (SHA256:… to pin), legacy (also SHA-1 algorithms, for a server too old for others), uid, gid. |
+| `<options>` | k=v,... — any: readonly, noaudit (paths, separated by `:`, whose writes the audit trail skips), nopublish (its events reach no queue, so no pipeline or service bound to one sees them); sftp: host, port, user, path, key (identity file), hostkey (SHA256:… to pin), legacy (also SHA-1 algorithms, for a server too old for others), uid, gid (who owns everything in it; the administrator unless set), groups (separated by `:`: they may read everything in the mount, and their admins may change it as well, whatever the permissions on the server), read and write (groups that may read everything, or change it as well; with any of the three, nobody else but its owner and the administrator may) |
 
 | Option | What it does |
 | --- | --- |
 | `--save` | also record the mount in /etc/fstab, so boot mounts it again. |
+| `--replace` | put an sftp mount in the place of the one there, which stays when the new one cannot connect. |
+| `--saved` | when listing, also the mounts in /etc/fstab that are not mounted; in JSON mode with the options saved there (administrator) |
+| `--check` | when listing, ask each mount and say which do not answer (administrator) |
 | `-a` | mount every /etc/fstab entry not mounted yet. |
 | `--wait=<number>` | for pg: try again for up to this many seconds while PostgreSQL does not answer (default 0) |
 
@@ -2593,6 +2597,7 @@ mount [--save] [-a] [--wait=<number>] <path> <type> <options>
 mount
 mount --save /mnt/nas sftp "host=nas.local,user=anna,path=/srv/photos"
 mount /mnt/backup sftp "host=backup.example.com,port=2222,key=/home/admin/.ssh/backup,readonly"
+mount --save /mnt/films sftp "host=nas.local,user=anna,path=/srv/films,groups=family:friends"
 mount -a
 ```
 
@@ -3575,7 +3580,7 @@ Faceted search over content: text, time, region, kind, tags, subjects (people, l
 <small>reads only</small>
 
 ```text
-search [-l <number>] [--limit=<number>] [--kind=<string>] [--tag=<string>] [--from=<string>] [--to=<string>] [--occasion=<string>] [--after=<string>] [--before=<string>] [--creator=<string>] [--subject=<string>] [--subject-name=<string>] [--under=<path>] [--include-stacked] [--within=<path>] [--include-unlisted=<path>] [--undated] [--hidden] [--missing=<string>] [--has=<string>] [--like=<path>] [--bbox=<string>] [--circle=<string>] [--polygon=<string>] [--sort=<string>] [--at=<string>] [--facets] [--group-by=<string>] [--layout] [--cursor=<string>] [--above=<string>] [--max-scan=<number>] [--fields=<string>] [<query>]
+search [-l <number>] [--limit=<number>] [--kind=<string>] [--tag=<string>] [--from=<string>] [--to=<string>] [--occasion=<string>] [--after=<string>] [--before=<string>] [--creator=<string>] [--subject=<string>] [--subject-name=<string>] [--under=<path>] [--include-stacked] [--within=<path>] [--include-unlisted=<path>] [--undated] [--hidden] [--missing=<string>] [--has=<string>] [--like=<path>] [--bbox=<string>] [--circle=<string>] [--polygon=<string>] [--sort=<string>] [--at=<string>] [--facets] [--group-by=<string>] [--layout] [--cursor=<string>] [--above=<string>] [--max-scan=<number>] [--fields=<string>] [--attrs=<string>] [--spread=<number>] [<query>]
 ```
 
 | Argument | What it is |
@@ -3616,7 +3621,9 @@ search [-l <number>] [--limit=<number>] [--kind=<string>] [--tag=<string>] [--fr
 | `--cursor=<string>` | resume token from a previous page (a position, for --subject/--under) |
 | `--above=<string>` | the page ending just above this resume token — walking up a time-ordered browse. |
 | `--max-scan=<number>` | candidates to examine before giving up (default 5000); store-counted and materialized facets are exact regardless. |
-| `--fields=<string>` | extra fields to include: description, channels (a text hit's rank in each channel that found it), derivatives (with --layout: whether each file has renditions yet) |
+| `--fields=<string>` | extra fields to include: description, cover (the path of an album's, a person's or another thing's cover picture), channels (a text hit's rank in each channel that found it), derivatives (with --layout: whether each file has renditions yet) |
+| `--attrs=<string>` | attrs of each match to include, comma-separated, a nested one dotted (born,died or autoAlbum.timeStart) |
+| `--spread=<number>` | that many matches spread evenly over the whole answer, in its order, instead of its first page: a long album or a camera's years at a glance. Over a container, a subject, a label or a time order. |
 
 ```bash
 search segelbåt --kind photo
@@ -3631,6 +3638,8 @@ search --within /home/anna/staging/files --sort time
 search --within /home/anna/staging/files --undated --facets
 search --within /home/anna/staging/files --missing duplicate.deferred
 search --has labels=sea --kind photo
+search --under /archive/albums/Exempelalbum --kind photo,video --sort time --spread 10
+search Exempel --kind person --fields cover --attrs born,died
 ```
 
 With `JSON_OUTPUT=1`: a page of matching media, each with its path, name and date; with --group-by the albums (or other containers) holding the matches, or the people in them, instead, counted and dated; with --facets per-year, per-kind and per-label counts.
@@ -3886,6 +3895,38 @@ session-reap [--path=<string>] [--max=<string>] [--stale=<string>] [--dry-run]
 | `--stale=<string>` | Age at which an unstamped session is collectable (default 24h) |
 | `--dry-run` | Report what would be removed without removing it. |
 
+### `sftp-ls`
+
+List a folder of another machine over SFTP (members of group ssh)
+
+<small>changes things</small>
+
+```text
+sftp-ls [--dirs] [-B] [-P <number>] [-i <path>] [-F <path>] [-o <string>] [--hostkey=<string>] [--legacy] <folder>
+```
+
+| Argument | What it is |
+| --- | --- |
+| `<folder>` | [user@]host[:path]; without a path, the remote user's home. |
+
+| Option | What it does |
+| --- | --- |
+| `--dirs` | folders only, and links to folders. |
+| `-B` | batch mode: never ask for passwords or passphrases. |
+| `-P <number>` | port (default 22) |
+| `-i <path>` | identity file. |
+| `-F <path>` | config file (default ~/.ssh/config; none: no file) |
+| `-o <string>` | ssh option, e.g. StrictHostKeyChecking=accept-new. |
+| `--hostkey=<string>` | accept exactly this host key (SHA256:…), whatever known_hosts says. |
+| `--legacy` | also offer SHA-1 algorithms, for a server too old for others. |
+
+```bash
+sftp-ls anna@nas.local
+sftp-ls --dirs anna@nas.local:/srv
+```
+
+With `JSON_OUTPUT=1`: a name a line, a folder with / after it; JSON mode: { path, entries: [{ name, type, size? }] }, path being the absolute one.
+
 ### `sh`
 
 Run a script in a shell of its own, in POSIX mode.
@@ -4056,7 +4097,7 @@ Install your public key in another machine's authorized_keys (members of group s
 <small>changes things</small>
 
 ```text
-ssh-copy-id [-i <path>] [-p <number>] [-o <string>] [-f] [-n] <destination>
+ssh-copy-id [-i <path>] [-p <number>] [-o <string>] [-F <path>] [--password=<string>] [--hostkey=<string>] [--legacy] [-f] [-n] <destination>
 ```
 
 | Argument | What it is |
@@ -4068,6 +4109,10 @@ ssh-copy-id [-i <path>] [-p <number>] [-o <string>] [-f] [-n] <destination>
 | `-i <path>` | public key file (default: first of ~/.ssh/id_ed25519.pub, id_ecdsa.pub, id_rsa.pub) |
 | `-p <number>` | port (default 22) |
 | `-o <string>` | ssh option, e.g. StrictHostKeyChecking=accept-new. |
+| `-F <path>` | config file (default ~/.ssh/config; none: no file) |
+| `--password=<string>` | the remote user's password, instead of asking for it; - reads it from stdin. |
+| `--hostkey=<string>` | accept exactly this host key (SHA256:…), whatever known_hosts says. |
+| `--legacy` | also offer SHA-1 algorithms, for a server too old for others. |
 | `-f` | add the key even if it is already there. |
 | `-n` | only show what would be added. |
 
@@ -4108,6 +4153,33 @@ ssh-keygen -R nas.local
 ```
 
 With `JSON_OUTPUT=1`: nothing; with -l the key size, fingerprint, comment and type.
+
+### `ssh-keyscan`
+
+Show another machine's host key, as a line for known_hosts or as its fingerprint (members of group ssh)
+
+<small>reads only</small>
+
+```text
+ssh-keyscan [-p <number>] [-T <number>] [-l] <host>
+```
+
+| Argument | What it is |
+| --- | --- |
+| `<host>` | the machine. |
+
+| Option | What it does |
+| --- | --- |
+| `-p <number>` | port (default 22) |
+| `-T <number>` | seconds to wait for it (default 15) |
+| `-l` | the fingerprint, as hostkey= of an sftp mount takes it. |
+
+```bash
+ssh-keyscan nas.local
+ssh-keyscan -l -p 2222 backup.example.com
+```
+
+With `JSON_OUTPUT=1`: a known_hosts line; JSON mode: { host, port, type, fingerprint, line, legacy? }, legacy when the server has only SHA-1 algorithms.
 
 ### `ssh-server`
 
@@ -4581,7 +4653,7 @@ unmount [--save] <path>
 
 | Option | What it does |
 | --- | --- |
-| `--save` | also remove the mount from /etc/fstab. |
+| `--save` | also remove the mount from /etc/fstab, mounted or not. |
 
 ### `unrelate`
 

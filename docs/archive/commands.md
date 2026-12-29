@@ -2,9 +2,9 @@
 
 # Archive commands
 
-The commands the archive module adds. They are there once the module is installed. 164 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
+The commands the archive module adds. They are there once the module is installed. 167 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
 
-[album](#album) · [album-cover](#album-cover) · [album-device-add](#album-device-add) · [album-device-list](#album-device-list) · [album-device-rm](#album-device-rm) · [album-profile](#album-profile) · [album-random](#album-random) · [album-rename](#album-rename) · [album-span](#album-span) · [album-stack](#album-stack) · [album-stack-repair](#album-stack-repair) · [anniversaries](#anniversaries) · [archive-bridge](#archive-bridge) · [archive-parse](#archive-parse) · [assign-faces](#assign-faces) · [assign-speakers](#assign-speakers) · [auto-album-assign](#auto-album-assign) · [auto-album-cluster](#auto-album-cluster) · [camera](#camera) · [camera-clip](#camera-clip) · [camera-cover](#camera-cover) · [camera-create](#camera-create) · [camera-device](#camera-device) · [camera-faces](#camera-faces) · [camera-info](#camera-info) · [camera-link](#camera-link) · [camera-list](#camera-list) · [camera-match](#camera-match) · [camera-relink](#camera-relink) · [camera-remove-owner](#camera-remove-owner) · [camera-rename](#camera-rename) · [camera-scan](#camera-scan) · [camera-set-owner](#camera-set-owner) · [camera-timeline](#camera-timeline) · [camera-update](#camera-update) · [camera-usage](#camera-usage) · [cluster-faces](#cluster-faces) · [cluster-voices](#cluster-voices) · [dayinhistory](#dayinhistory) · [detect-faces](#detect-faces) · [duplicates](#duplicates) · [events-anniversaries](#events-anniversaries) · [exif-interpret](#exif-interpret) · [face-add](#face-add) · [face-confirm](#face-confirm) · [face-crops-scan](#face-crops-scan) · [face-doubt](#face-doubt) · [face-merge](#face-merge) · [face-rematch](#face-rematch) · [face-remove](#face-remove) · [face-reset](#face-reset) · [face-set-box](#face-set-box) · [file-set-description](#file-set-description) · [file-set-orientation](#file-set-orientation) · [file-set-photographer](#file-set-photographer) · [file-set-position](#file-set-position) · [file-set-speaker](#file-set-speaker) · [file-set-time](#file-set-time) · [find-within](#find-within) · [gedcom-import](#gedcom-import) · [gedcom-read](#gedcom-read) · [gedcom-stage](#gedcom-stage) · [geocode-files](#geocode-files) · [geocode-location](#geocode-location) · [geocode-position](#geocode-position) · [geocode-status](#geocode-status) · [gpx-info](#gpx-info) · [hello](#hello) · [label-model](#label-model) · [latest](#latest) · [location-link-media](#location-link-media) · [location-list](#location-list) · [location-locate](#location-locate) · [location-region](#location-region) · [location-rename](#location-rename) · [location-timeline](#location-timeline) · [location-update](#location-update) · [media-details](#media-details) · [media-heal](#media-heal) · [media-resolve-time](#media-resolve-time) · [media-scan](#media-scan) · [media-sidecars](#media-sidecars) · [members-album](#members-album) · [merge-duplicates](#merge-duplicates) · [news-albums](#news-albums) · [onthisday-media](#onthisday-media) · [parse-eval](#parse-eval) · [person](#person) · [person-add-event](#person-add-event) · [person-check](#person-check) · [person-children](#person-children) · [person-cover](#person-cover) · [person-create](#person-create) · [person-detach](#person-detach) · [person-discard](#person-discard) · [person-faces](#person-faces) · [person-family-tree](#person-family-tree) · [person-fixup](#person-fixup) · [person-graph](#person-graph) · [person-how-related](#person-how-related) · [person-info](#person-info) · [person-list](#person-list) · [person-merge](#person-merge) · [person-name](#person-name) · [person-prune](#person-prune) · [person-relatives](#person-relatives) · [person-remove](#person-remove) · [person-remove-home](#person-remove-home) · [person-rename](#person-rename) · [person-set-home](#person-set-home) · [person-set-parent](#person-set-parent) · [person-set-partner](#person-set-partner) · [person-stats](#person-stats) · [person-timeline](#person-timeline) · [person-unknown](#person-unknown) · [person-update](#person-update) · [person-voices](#person-voices) · [phone-uploads](#phone-uploads) · [raw](#raw) · [regenerate-face-crops](#regenerate-face-crops) · [search-album](#search-album) · [search-camera](#search-camera) · [search-document](#search-document) · [search-location](#search-location) · [search-media](#search-media) · [search-people](#search-people) · [search-track](#search-track) · [see-speakers](#see-speakers) · [source-add](#source-add) · [source-list](#source-list) · [source-rm](#source-rm) · [staging](#staging) · [staging-hold](#staging-hold) · [staging-link-repair](#staging-link-repair) · [staging-owner-repair](#staging-owner-repair) · [subcluster-faces](#subcluster-faces) · [subcluster-voices](#subcluster-voices) · [subject-camera](#subject-camera) · [subject-location](#subject-location) · [subject-person](#subject-person) · [subjects-in](#subjects-in) · [timeline](#timeline) · [timeline-facets](#timeline-facets) · [track-append](#track-append) · [track-home](#track-home) · [track-import](#track-import) · [track-list](#track-list) · [track-mark](#track-mark) · [track-move](#track-move) · [track-places](#track-places) · [track-read](#track-read) · [track-stage](#track-stage) · [track-trips](#track-trips) · [track-update](#track-update) · [track-weather](#track-weather) · [trip-album](#trip-album) · [trip-edit](#trip-edit) · [trip-list](#trip-list) · [user-set-person](#user-set-person) · [video-faces-repair](#video-faces-repair) · [voiceprint-file](#voiceprint-file) · [weather](#weather) · [weather-forecast](#weather-forecast) · [weather-photo](#weather-photo)
+[album](#album) · [album-cover](#album-cover) · [album-device-add](#album-device-add) · [album-device-list](#album-device-list) · [album-device-rm](#album-device-rm) · [album-profile](#album-profile) · [album-random](#album-random) · [album-rename](#album-rename) · [album-span](#album-span) · [album-stack](#album-stack) · [album-stack-repair](#album-stack-repair) · [anniversaries](#anniversaries) · [archive-bridge](#archive-bridge) · [archive-parse](#archive-parse) · [assign-faces](#assign-faces) · [assign-speakers](#assign-speakers) · [auto-album-assign](#auto-album-assign) · [auto-album-cluster](#auto-album-cluster) · [camera](#camera) · [camera-clip](#camera-clip) · [camera-cover](#camera-cover) · [camera-create](#camera-create) · [camera-device](#camera-device) · [camera-faces](#camera-faces) · [camera-info](#camera-info) · [camera-link](#camera-link) · [camera-list](#camera-list) · [camera-match](#camera-match) · [camera-relink](#camera-relink) · [camera-remove-owner](#camera-remove-owner) · [camera-rename](#camera-rename) · [camera-scan](#camera-scan) · [camera-set-owner](#camera-set-owner) · [camera-timeline](#camera-timeline) · [camera-update](#camera-update) · [camera-usage](#camera-usage) · [cluster-faces](#cluster-faces) · [cluster-voices](#cluster-voices) · [dayinhistory](#dayinhistory) · [detect-faces](#detect-faces) · [duplicates](#duplicates) · [events-anniversaries](#events-anniversaries) · [exif-interpret](#exif-interpret) · [face-add](#face-add) · [face-confirm](#face-confirm) · [face-crops-scan](#face-crops-scan) · [face-doubt](#face-doubt) · [face-merge](#face-merge) · [face-rematch](#face-rematch) · [face-remove](#face-remove) · [face-reset](#face-reset) · [face-set-box](#face-set-box) · [file-set-description](#file-set-description) · [file-set-orientation](#file-set-orientation) · [file-set-photographer](#file-set-photographer) · [file-set-position](#file-set-position) · [file-set-speaker](#file-set-speaker) · [file-set-time](#file-set-time) · [find-within](#find-within) · [gedcom-import](#gedcom-import) · [gedcom-read](#gedcom-read) · [gedcom-stage](#gedcom-stage) · [geocode-files](#geocode-files) · [geocode-location](#geocode-location) · [geocode-position](#geocode-position) · [geocode-status](#geocode-status) · [gpx-info](#gpx-info) · [hello](#hello) · [label-model](#label-model) · [latest](#latest) · [location-link-media](#location-link-media) · [location-list](#location-list) · [location-locate](#location-locate) · [location-region](#location-region) · [location-rename](#location-rename) · [location-timeline](#location-timeline) · [location-update](#location-update) · [look-alike-repair](#look-alike-repair) · [media-details](#media-details) · [media-heal](#media-heal) · [media-resolve-time](#media-resolve-time) · [media-scan](#media-scan) · [media-sidecars](#media-sidecars) · [members-album](#members-album) · [merge-duplicates](#merge-duplicates) · [news-albums](#news-albums) · [onthisday-media](#onthisday-media) · [parse-eval](#parse-eval) · [person](#person) · [person-add-event](#person-add-event) · [person-check](#person-check) · [person-children](#person-children) · [person-cover](#person-cover) · [person-create](#person-create) · [person-detach](#person-detach) · [person-discard](#person-discard) · [person-faces](#person-faces) · [person-family-tree](#person-family-tree) · [person-fixup](#person-fixup) · [person-graph](#person-graph) · [person-how-related](#person-how-related) · [person-info](#person-info) · [person-list](#person-list) · [person-merge](#person-merge) · [person-name](#person-name) · [person-prune](#person-prune) · [person-relatives](#person-relatives) · [person-remove](#person-remove) · [person-remove-home](#person-remove-home) · [person-rename](#person-rename) · [person-set-home](#person-set-home) · [person-set-parent](#person-set-parent) · [person-set-partner](#person-set-partner) · [person-stats](#person-stats) · [person-timeline](#person-timeline) · [person-unknown](#person-unknown) · [person-update](#person-update) · [person-voices](#person-voices) · [phone-uploads](#phone-uploads) · [raw](#raw) · [regenerate-face-crops](#regenerate-face-crops) · [search-album](#search-album) · [search-camera](#search-camera) · [search-document](#search-document) · [search-location](#search-location) · [search-media](#search-media) · [search-people](#search-people) · [search-track](#search-track) · [see-speakers](#see-speakers) · [source-add](#source-add) · [source-list](#source-list) · [source-rm](#source-rm) · [staging](#staging) · [staging-hold](#staging-hold) · [staging-link-repair](#staging-link-repair) · [staging-owner-repair](#staging-owner-repair) · [subcluster-faces](#subcluster-faces) · [subcluster-voices](#subcluster-voices) · [subject-camera](#subject-camera) · [subject-location](#subject-location) · [subject-person](#subject-person) · [subjects-in](#subjects-in) · [takeout-album](#takeout-album) · [takeout-album-repair](#takeout-album-repair) · [timeline](#timeline) · [timeline-facets](#timeline-facets) · [track-append](#track-append) · [track-home](#track-home) · [track-import](#track-import) · [track-list](#track-list) · [track-mark](#track-mark) · [track-move](#track-move) · [track-places](#track-places) · [track-read](#track-read) · [track-stage](#track-stage) · [track-trips](#track-trips) · [track-update](#track-update) · [track-weather](#track-weather) · [trip-album](#trip-album) · [trip-edit](#trip-edit) · [trip-list](#trip-list) · [user-set-person](#user-set-person) · [video-faces-repair](#video-faces-repair) · [voiceprint-file](#voiceprint-file) · [weather](#weather) · [weather-forecast](#weather-forecast) · [weather-photo](#weather-photo)
 
 ## A
 
@@ -15,7 +15,7 @@ Manage albums (create, info, list, set, add or move files, undo making one)
 <small>reads only</small>
 
 ```text
-album [--name=<string>] [--access=<string>] [--create] [--description=<string>] [--cover=<string>] [--limit=<string>] [--cursor=<string>] <subcommand> [<path>] <files>...
+album [--name=<string>] [--access=<string>] [--create] [--description=<string>] [--cover=<string>] [--limit=<string>] [--cursor=<string>] [--uncounted] <subcommand> [<path>] <files>...
 ```
 
 | Argument       | What it is                                                                                                                                                                    |
@@ -33,6 +33,7 @@ album [--name=<string>] [--access=<string>] [--create] [--description=<string>] 
 | `--cover=<string>`       | cover media path (create)                                                                                                      |
 | `--limit=<string>`       | albums per list page (max 1000)                                                                                                |
 | `--cursor=<string>`      | list: the last name of the page before (pages are in the store's name order)                                                   |
+| `--uncounted`            | list: leave out how many members each album has, which is quicker.                                                             |
 
 ```bash
 album info /archive/albums/Exempelalbum_2019
@@ -657,12 +658,18 @@ List all cameras.
 <small>reads only</small>
 
 ```text
-camera-list <root>
+camera-list [--count] <root>
 ```
 
 | Argument | What it is                                   |
 | -------- | -------------------------------------------- |
 | `<root>` | Camera directory (default: /archive/cameras) |
+
+| Option    | What it does                                                            |
+| --------- | ----------------------------------------------------------------------- |
+| `--count` | with how many files each took, and the years of the first and the last. |
+
+With `JSON_OUTPUT=1`: the cameras, each with what its files are matched by, where the picture chosen for it is, and with --count what it took, as JSON (CameraListEntry[]).
 
 ### `camera-match`
 
@@ -930,7 +937,7 @@ List media taken on a given day (MM-DD, default today) in past years.
 <small>reads only</small>
 
 ```text
-dayinhistory [--years=<string>] [--per-year=<number>] [<day>]
+dayinhistory [--years=<string>] [--per-year=<number>] [--captions] [<day>]
 ```
 
 | Argument  | What it is                   |
@@ -941,11 +948,13 @@ dayinhistory [--years=<string>] [--per-year=<number>] [<day>]
 | --------------------- | --------------------------------------------------------------------- |
 | `--years=<string>`    | years with media to collect, newest first, or all of them (default 8) |
 | `--per-year=<number>` | media kept per year, earliest first (default 4)                       |
+| `--captions`          | say each one's description and the album it is in.                    |
 
 ```bash
 dayinhistory
 dayinhistory 06-21 --years 20 --per-year 1
 dayinhistory --years all --per-year 1
+dayinhistory 06-21 --captions
 ```
 
 With `JSON_OUTPUT=1`: monthDay, and the years that have media taken on that day, newest first, each with its first media.
@@ -1764,16 +1773,19 @@ List locations with their saved coordinates.
 <small>reads only</small>
 
 ```text
-location-list [--without-coordinates] <root>
+location-list [--without-coordinates] [--count] <root>
 ```
 
 | Argument | What it is                                       |
 | -------- | ------------------------------------------------ |
 | `<root>` | Location directory (default: /archive/locations) |
 
-| Option                  | What it does                     |
-| ----------------------- | -------------------------------- |
-| `--without-coordinates` | skip the position-registry scan. |
+| Option                  | What it does                               |
+| ----------------------- | ------------------------------------------ |
+| `--without-coordinates` | skip the position-registry scan.           |
+| `--count`               | with how many pictures are linked to each. |
+
+With `JSON_OUTPUT=1`: the locations, each with its address, its coordinates, the town it is in, where the photo chosen for it is, and with --count how many pictures it has, as JSON (LocationEntry[]).
 
 ### `location-locate`
 
@@ -1910,6 +1922,27 @@ location-update /archive/locations/Ekbacksvagen --clear description
 ```
 
 With `JSON_OUTPUT=1`: which fields changed, and where the location is: at another path when its name changed.
+
+### `look-alike-repair`
+
+Check staged photos' look-alikes again, so those an earlier version found among different shots, edits and animations are no longer listed.
+
+<small>administrators only · reads only</small>
+
+```text
+look-alike-repair [--apply]
+```
+
+| Option    | What it does                              |
+| --------- | ----------------------------------------- |
+| `--apply` | write what changed (default is a dry run) |
+
+```bash
+look-alike-repair
+look-alike-repair --apply
+```
+
+With `JSON_OUTPUT=1`: how many staged files with look-alikes it checked, how many of their findings changed, or would, and how many could not be checked.
 
 ## M
 
@@ -2392,7 +2425,7 @@ Every face and tag assigned to a person, with the photo each came from.
 <small>reads only</small>
 
 ```text
-person-faces [--limit=<string>] [--offset=<string>] [--sort=<string>] [--at=<string>] [--doubtful] <person>
+person-faces [--limit=<string>] [--offset=<string>] [--sort=<string>] [--at=<string>] [--spread=<string>] [--doubtful] <person>
 ```
 
 | Argument   | What it is                                               |
@@ -2405,12 +2438,14 @@ person-faces [--limit=<string>] [--offset=<string>] [--sort=<string>] [--at=<str
 | `--offset=<string>` | skip this many (default 0)                                                                                                          |
 | `--sort=<string>`   | 'confidence' (default), 'file', chronological 'date', 'newest' first, or 'doubt' (the ones a person asked about, then the clearest) |
 | `--at=<string>`     | with --sort newest: start at this year, month or day, in place of --offset.                                                         |
+| `--spread=<string>` | that many, spread evenly over the whole list in its order, instead of a page of it.                                                 |
 | `--doubtful`        | only the faces in question: questioned by somebody, or found looking like somebody else.                                            |
 
 ```bash
 person-faces /archive/people/Anna_Exempel
 person-faces --limit 20 --sort date /archive/people/Anna_Exempel
 person-faces --sort newest --at 2012-06 /archive/people/Anna_Exempel
+person-faces --sort date --spread 10 /archive/people/Anna_Exempel
 person-faces --doubtful --sort doubt /archive/people/Anna_Exempel
 ```
 
@@ -2540,7 +2575,7 @@ person-info <target>
 person-info /archive/people/Bo_Exempel
 ```
 
-With `JSON_OUTPUT=1`: the person's name, birth and death dates, their parents, partners and children, and their events.
+With `JSON_OUTPUT=1`: the person's name, birth and death dates, their parents, partners and children, their events, and how many files are kept with them.
 
 ### `person-list`
 
@@ -2558,11 +2593,11 @@ person-list [--sort=<string>] [--limit=<number>] [--min=<number>]
 | `--limit=<number>` | at most this many people.                                                                                                                                 |
 | `--min=<number>`   | only people in at least this many files.                                                                                                                  |
 
-With `JSON_OUTPUT=1`: the named people with the number of files each is in, as JSON (PersonListEntry[]).
+With `JSON_OUTPUT=1`: the named people with the number of files each is in and where their portrait is, as JSON (PersonListEntry[]).
 
 ### `person-merge`
 
-Merge people into another (faces, events, relations and links to them move; the sources are removed)
+Merge people into another (faces, events, relations, files and links to them move; the sources are removed)
 
 <small>changes things</small>
 
@@ -3315,13 +3350,13 @@ Manage a user's private staging area: its categories and where a newly arrived f
 <small>reads only</small>
 
 ```text
-staging [--user=<string>] [--all] [--stale] [--since=<string>] [--full] [--queue] [--if-pending] [--at=<path>] [--new] [--to=<string>] [--name=<string>] [--into=<path>] [--access=<string>] [--except=<path>] [--expect=<string>] [--confidence=<string>] [--action=<string>] [--limit=<string>] [--cursor=<string>] [--refresh] [--force] [--repair] [--counts] [--where=<string>] [--keep=<string>] [--apply] [--off] [--exact] [--near] [--loose-batch=<string>] [--layout-only] [--idle-minutes=<string>] [--dry-run] [--create] [--remove] [--label=<string>] <subcommand> <path>...
+staging [--user=<string>] [--all] [--stale] [--since=<string>] [--full] [--queue] [--if-pending] [--at=<path>] [--new] [--to=<string>] [--name=<string>] [--into=<path>] [--access=<string>] [--except=<path>] [--expect=<string>] [--confidence=<string>] [--action=<string>] [--limit=<string>] [--cursor=<string>] [--refresh] [--force] [--repair] [--counts] [--where=<string>] [--by=<string>] [--keep=<string>] [--keep-in=<path>] [--from=<path>] [--apply] [--off] [--mutual] [--exact] [--near] [--loose-batch=<string>] [--layout-only] [--idle-minutes=<string>] [--dry-run] [--create] [--remove] [--label=<string>] <subcommand> <path>...
 ```
 
-| Argument       | What it is                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `<subcommand>` | One of `init`, `status`, `check`, `detect`, `category`, `organize`, `promote`, `discard`, `accept`, `undo`, `journal`, `move`, `split`, `regroup`, `merge`, `delete`, `rename`, `pin`, `reject`, `match`, `dedupe`, `duplicates`, `separate`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `<path>...`    | a category's name, or suggested groups by path or slug in the default category of --user, as required; detect takes at most 20 folders, of staging or not (by default the folders newly arrived in the default category); organize takes the categories to organize (every one by default); discard also takes staged files and folders; accept takes at most 20 groups (50 with --dry-run); undo takes at most 20 journal entries; move takes what to move, then the folder; regroup takes the group, then the staged files to move into it (at most 2000), or with --new the files alone; merge takes the group to keep, then the groups to fold into it; rename takes the new name after it; reject takes the group, then the library album it does not go into; match takes groups (every group of the user's by default); duplicates takes a category, a folder of staged files (all of them by default), a suggested group, or staged files (at most 200) for the sets they belong to; dedupe takes the sets to resolve (exact:\<id> or near:\<id>), with a category, a folder in one or a suggested group to drop their files from (the default category by default); separate takes a staged file, then the look-alikes that are not the same picture as it. |
+| Argument       | What it is                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `<subcommand>` | One of `init`, `status`, `check`, `detect`, `category`, `organize`, `promote`, `discard`, `accept`, `undo`, `journal`, `move`, `split`, `regroup`, `merge`, `delete`, `rename`, `pin`, `reject`, `match`, `dedupe`, `duplicates`, `separate`, `replace`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `<path>...`    | a category's name, or suggested groups by path or slug in the default category of --user, as required; detect takes at most 20 folders, of staging or not (by default the folders newly arrived in the default category); organize takes the categories to organize (every one by default); discard also takes staged files and folders; accept takes at most 20 groups (50 with --dry-run); undo takes at most 20 journal entries; move takes what to move, then the folder; regroup takes the group, then the staged files to move into it (at most 2000), or with --new the files alone; merge takes the group to keep, then the groups to fold into it; rename takes the new name after it; reject takes the group, then the library album it does not go into; match takes groups (every group of the user's by default); duplicates takes a category, a folder of staged files (all of them by default), a suggested group, staged files (at most 200) for the sets they belong to, or sets by key (at most 200); dedupe takes the sets to resolve (exact:\<id> or near:\<id>), with a category, a folder in one or a suggested group to drop their files from (the default category by default); separate takes a staged file, then the look-alikes that are not the same picture as it; replace takes a library photo, then the staged file to have in its place. |
 
 | Option                    | What it does                                                                                                                                                                                                            |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -3341,7 +3376,7 @@ staging [--user=<string>] [--all] [--stale] [--since=<string>] [--full] [--queue
 | `--except=<path>`         | promote, discard: leave this member in its group, which is then pinned (repeatable)                                                                                                                                     |
 | `--expect=<string>`       | promote, discard, accept, split, regroup, merge, delete: the member key each group must still have, in group order (repeatable)                                                                                         |
 | `--confidence=<string>`   | accept: the least sure proposal to apply (high, medium, low; default medium)                                                                                                                                            |
-| `--action=<string>`       | journal: only decisions of this kind (promote, file, discard, dedupe, edit, reject)                                                                                                                                     |
+| `--action=<string>`       | journal: only decisions of this kind (promote, file, discard, dedupe, replace, edit, reject)                                                                                                                            |
 | `--limit=<string>`        | journal: entries per page (default 50, at most 200); duplicates: sets per page (default 50, at most 200); duplicates --refresh: files announced per call (default 5000); dedupe --apply: files dropped per call.        |
 | `--cursor=<string>`       | journal, duplicates, duplicates --refresh, dedupe --apply: go on after this one's cursor.                                                                                                                               |
 | `--refresh`               | duplicates: announce each staged media file whose duplicate finding is missing, from another inbox or for other bytes, for media-duplicates to record; takes a folder of the user's staging files (default all of them) |
@@ -3349,15 +3384,19 @@ staging [--user=<string>] [--all] [--stale] [--since=<string>] [--full] [--queue
 | `--repair`                | duplicates: check each duplicate finding against where its file is now, and fix it (with --all, every user's)                                                                                                           |
 | `--counts`                | duplicates: how many staged copies and look-alikes the scope holds, each by where what they copy or look like lies.                                                                                                     |
 | `--where=<string>`        | duplicates, dedupe --apply: only copies or look-alikes of library photos (library), or of files within the inbox (inbox); both, in that order, by default.                                                              |
-| `--keep=<string>`         | dedupe: keep this staged file (its id) of the one set named, instead of the one the rules keep.                                                                                                                         |
+| `--by=<string>`           | duplicates: `folder` tells every exact copy of the scope by the folders it lies in, those of library photos and those within the inbox apart, with the sets by key.                                                     |
+| `--keep=<string>`         | dedupe: keep this file (its id) of the one set named, instead of the one the rules keep: a staged one, or of look-alikes one in the library too.                                                                        |
+| `--keep-in=<path>`        | dedupe: of each set of copies named, keep the file that lies directly in this folder; a set with none there is left alone.                                                                                              |
+| `--from=<path>`           | dedupe: drop only the files of the sets named that lie directly in this folder.                                                                                                                                         |
 | `--apply`                 | dedupe: resolve every set of the scope that resolves unasked, at most 500 sets and --limit files (default and most 2000) a call.                                                                                        |
 | `--off`                   | pin: unpin, so the organizer manages the group again; separate: no longer keep the files apart.                                                                                                                         |
+| `--mutual`                | separate: no two of the files named are the same picture, not only the first and each other one.                                                                                                                        |
 | `--exact`                 | duplicates, dedupe --apply: only byte copies.                                                                                                                                                                           |
 | `--near`                  | duplicates, dedupe --apply: only look-alikes: the same picture in other bytes.                                                                                                                                          |
 | `--loose-batch=<string>`  | init: the default category's folder that loose entries of files/ move into (default unsorted)                                                                                                                           |
 | `--layout-only`           | init: make the directories and categories only; move nothing.                                                                                                                                                           |
 | `--idle-minutes=<string>` | init: leave the loose files of files/ changed within this many minutes, which may still be being copied.                                                                                                                |
-| `--dry-run`               | init, organize, promote, discard, accept, dedupe, duplicates --refresh: say what would be done, and do none of it.                                                                                                      |
+| `--dry-run`               | init, organize, promote, discard, accept, dedupe, replace, duplicates --refresh: say what would be done, and do none of it.                                                                                             |
 | `--create`                | category: make it, with its directory of groups.                                                                                                                                                                        |
 | `--remove`                | category: remove it, which only an empty one other than the default can be.                                                                                                                                             |
 | `--label=<string>`        | category: what a page calls it.                                                                                                                                                                                         |
@@ -3397,7 +3436,11 @@ staging undo 01JA2B3C4D5E6F7G8H9J0K1M2N
 staging move /home/anna/staging/files/inbox/box-3 /home/anna/staging/files/scans
 staging duplicates inbox --where library --limit 30
 staging duplicates --counts
+staging duplicates inbox --by folder
+staging duplicates inbox exact:01JA2B3C4D5E6F7G8H9J0K1M2N near:01JA2B3C4D5E6F7G8H9J0K1M2P
 staging dedupe inbox exact:01JA2B3C4D5E6F7G8H9J0K1M2N
+staging dedupe inbox exact:01JA2B3C4D5E6F7G8H9J0K1M2N --keep-in '/home/anna/staging/files/inbox/takeout/Lake weekend'
+staging dedupe inbox exact:01JA2B3C4D5E6F7G8H9J0K1M2N --from /home/anna/staging/files/inbox/old-phone/DCIM/Camera
 staging dedupe inbox --apply --where library
 staging duplicates --refresh --user anna --dry-run
 staging duplicates --repair --all
@@ -3407,9 +3450,12 @@ staging duplicates /home/anna/staging/files/inbox/upload/IMG_0001.jpg /home/anna
 staging dedupe inbox near:01JA2B3C4D5E6F7G8H9J0K1M2N --keep 01JA2B3C4D5E6F7G8H9J0K1M2P
 staging dedupe inbox --apply --near --where library
 staging separate /home/anna/staging/files/inbox/IMG_0001.jpg /home/anna/staging/files/inbox/IMG_0002.jpg
+staging separate --mutual /home/anna/staging/files/inbox/IMG_0001.jpg /home/anna/staging/files/inbox/IMG_0002.jpg /home/anna/staging/files/inbox/IMG_0003.jpg
+staging replace /archive/albums/Lake_Trip_2019/IMG_0001-small.jpg /home/anna/staging/files/inbox/IMG_0001.jpg --dry-run
+staging replace /archive/albums/Lake_Trip_2019/IMG_0001-small.jpg /home/anna/staging/files/inbox/IMG_0001.jpg
 ```
 
-With `JSON_OUTPUT=1`: promote: StagingPromoteResult; discard: StagingDiscardResult; accept: StagingAcceptResult; undo: StagingUndoResult; journal: StagingJournalPage; move: StagingMoveResult; split, regroup, merge, delete, rename, pin, reject: StagingEditResult; match: StagingMatchResult; organize: StagingOrganizeReport, with --queue StagingQueueReport; init: StagingInitAnswer; status: StagingStatus; check: StagingCheckAnswer; detect: StagingDetectAnswer; category: StagingCategoryAnswer; duplicates: DuplicatePage; duplicates --counts: DuplicateCounts; dedupe: DuplicateResolveResult; separate: DuplicateSeparateResult; duplicates --refresh: DuplicateRefreshResult; duplicates --repair: DuplicateRepairResult.
+With `JSON_OUTPUT=1`: promote: StagingPromoteResult; discard: StagingDiscardResult; accept: StagingAcceptResult; undo: StagingUndoResult; journal: StagingJournalPage; move: StagingMoveResult; split, regroup, merge, delete, rename, pin, reject: StagingEditResult; match: StagingMatchResult; organize: StagingOrganizeReport, with --queue StagingQueueReport; init: StagingInitAnswer; status: StagingStatus; check: StagingCheckAnswer; detect: StagingDetectAnswer; category: StagingCategoryAnswer; duplicates: DuplicatePage; duplicates --counts: DuplicateCounts; duplicates --by folder: DuplicateFolders; dedupe: DuplicateResolveResult; separate: DuplicateSeparateResult; replace: StagingReplaceResult; duplicates --refresh: DuplicateRefreshResult; duplicates --repair: DuplicateRepairResult.
 
 ### `staging-hold`
 
@@ -3629,6 +3675,64 @@ JSON_OUTPUT=1 subjects-in /archive/albums/Exempelalbum_2019
 With `JSON_OUTPUT=1`: how many media the container shows and how many carry a position; its people, locations, cameras and photographers, each with its path, name and how many of the media have it, the most first.
 
 ## T
+
+### `takeout-album`
+
+List the albums of the Google Photos exports in staging, and make library albums of them.
+
+<small>reads only</small>
+
+```text
+takeout-album [--user=<string>] [--ignored] [--all] [--limit=<string>] [--cursor=<string>] [--name=<string>] [--description=<string>] [--access=<string>] [--off] [--dry-run] <subcommand> <albums>...
+```
+
+| Argument       | What it is                                                                                                                                                                                              |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `<subcommand>` | list \| create \| add \| ignore.                                                                                                                                                                        |
+| `<albums>...`  | list: the category or folder to look in, the whole staging area by default; create, ignore: the albums, each by its folder in staging; add: an album's folder, then the library album its photos go to. |
+
+| Option                   | What it does                                                                                             |
+| ------------------------ | -------------------------------------------------------------------------------------------------------- |
+| `--user=<string>`        | list: this user's staging area (defaults to the current user)                                            |
+| `--ignored`              | list: the albums that were ignored, instead of those to decide on.                                       |
+| `--all`                  | list: every album, those ignored and those in the library already among them.                            |
+| `--limit=<string>`       | list: albums per page (default 25, max 200)                                                              |
+| `--cursor=<string>`      | list: the page after the one whose answer's cursor this is.                                              |
+| `--name=<string>`        | create: the title, instead of the one in Google Photos.                                                  |
+| `--description=<string>` | create: the description, instead of the one in Google Photos.                                            |
+| `--access=<string>`      | create: private, yours alone; unshared, yours alone until it is shared; default, as your new albums are. |
+| `--off`                  | ignore: bring the albums back.                                                                           |
+| `--dry-run`              | create, add: say what would be filed and linked, changing nothing.                                       |
+
+```bash
+takeout-album list /home/anna/staging/files/google-photos
+takeout-album create '/home/anna/staging/files/google-photos/Takeout/Google Photos/Sommar i Exempelstad'
+takeout-album add '/home/anna/staging/files/google-photos/Takeout/Google Photos/Sommar i Exempelstad' /archive/albums/Sommar_2019
+takeout-album ignore '/home/anna/staging/files/google-photos/Takeout/Google Photos/Sommar i Exempelstad'
+```
+
+With `JSON_OUTPUT=1`: for `list`, each album with where its photos are now, the first of them, the library album that holds most of them and what was decided on it, and the cursor of the next page (TakeoutAlbumPage); for `create` and `add`, per album the library album, how many photos were filed, linked, there already or not to be found, and the staging journal entry that undoes it (TakeoutAlbumFileAnswer); for `ignore`, the albums (TakeoutAlbumIgnoreAnswer).
+
+### `takeout-album-repair`
+
+List which photos each album of a staged Google Photos export holds, for exports staged by a version that noted only its title.
+
+<small>administrators only · reads only</small>
+
+```text
+takeout-album-repair [--apply]
+```
+
+| Option    | What it does                                |
+| --------- | ------------------------------------------- |
+| `--apply` | write what was found (default is a dry run) |
+
+```bash
+takeout-album-repair
+takeout-album-repair --apply
+```
+
+With `JSON_OUTPUT=1`: how many albums it checked, how many got photos they did not list, or would, how many photos those are, how many albums are in the library already, and how many could not be repaired.
 
 ### `timeline`
 

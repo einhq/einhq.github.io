@@ -37,30 +37,30 @@ People's homes are locations too, so a location's page shows who lived there; se
 
 ## Browse the Locations page
 
-Open **Locations** in the sidebar, under **Browse**.
+Open **Locations** in the sidebar, under **Browse**. It has the three tabs that
+[every page of things](../guide/interface.md#start-cards-and-list) has.
 
-![The Locations page: a grid of cards for Back Bay, Boston, Crouch End, Falmouth, Highbury and other places, each with a small street map and the badge "set by hand", and Name (A-Z) as the sort](../../assets/shots/locations.webp "Each card shows where the place lies and where that position came from.")
+![The Locations page on its Start tab: the shelf Most photographed, with cards for Sandön, Wellington, Walthamstow and other places, each with a small street map, a name and the number of pictures taken there](../../assets/shots/locations.webp "Start has the locations most pictures were taken at, and a shelf for each town with several of them.")
+
+**Start** has the 16 **Most photographed** locations, those **With a photo of its own**, and a shelf
+for each of the five towns with the most locations. **Cards** and **List** have every location.
+
+Each card shows the location's photo, or a small map of where it lies, then its name, the part of
+town and the town, and how many pictures were taken there. As the pointer crosses the card, it goes
+through those pictures. On **Cards**, the locations with neither a photo nor a place on the map stand
+by name under the others, below **Nothing to show yet**: "2 suggestions" beside one says that the
+address lookup found candidates but was not sure, and you pick one on its page. Where a location's
+place on the map came from is said [on its page](#a-locations-page).
 
 The header counts the locations, for example "16 locations", and has these controls:
 
 | Control               | What it does                                                                                                                         |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| **Filter locations…** | Narrows the cards as you type, by name and address. Case and accents do not matter.                                                  |
+| **Filter locations…** | Narrows the locations as you type, by name and address.                                                                              |
 | **Show**              | **All (N)** or **Needs location (N)**, the locations with no place on the map. It appears only while at least one location has none. |
-| **Sort**              | **Name (A-Z)** or **Name (Z-A)**. This browser remembers your choice.                                                                |
+| **Sort**              | **Name (A-Z)**, **Name (Z-A)** or **Most photos first**. This browser remembers your choice.                                         |
 
-Each card shows a small map of where the location lies, or a crossed-out pin when it has no place
-yet, then its name, its address and one of these badges:
-
-| Badge             | Means                                                                          |
-| ----------------- | ------------------------------------------------------------------------------ |
-| **set by hand**   | Someone drew its shape or typed its coordinates                                |
-| **from N photos** | Its circle was worked out from N geotagged photos linked to it                 |
-| **from address**  | Its circle comes from looking up its address                                   |
-| **N suggestions** | The address lookup found candidates but was not sure; you pick one on its page |
-
-Click a card to open the location. A location has no cover photo to choose in the Web UI;
-its card shows the map.
+Click a card to open the location.
 
 With no locations at all, the page says "No locations yet" and "Homes, churches, summer houses:
 locations where people lived or pictures were taken.", with a **New location** button when you are
@@ -125,12 +125,14 @@ A location gets its place on the map from the first of these that gives one:
    **City** and **Country** are filled in. A less certain answer is kept as up to five suggestions
    for you to choose from.
 
-| Source       | Badge on the card | Line on the Info tab                              |
-| ------------ | ----------------- | ------------------------------------------------- |
-| Set by hand  | set by hand       | "Set by hand"                                     |
-| Its pictures | from N photos     | "Derived from N geotagged photos spread over N m" |
-| A stay       | from a track      | "A stay on a track"                               |
-| Its address  | from address      | "Geocoded from the address"                       |
+The location's **Info** tab says which it was:
+
+| Source       | Line under **Position**                           |
+| ------------ | ------------------------------------------------- |
+| Set by hand  | "Set by hand"                                     |
+| Its pictures | "Derived from N geotagged photos spread over N m" |
+| A stay       | "A stay on a track"                               |
+| Its address  | "Geocoded from the address"                       |
 
 An address is looked up in Sweden first, and in the rest of the world when Sweden has no match. A
 location with only a name is looked up worldwide. For a place abroad, write the town and the

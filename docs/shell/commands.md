@@ -245,6 +245,7 @@ There is no `logs` command. The system log, each service's output and the metric
 | A log summed up per hour, as a chart wants it                      | `log-read /var/logs/metrics/memory --since 7d --bucket 1h --field usedBytes --agg max` | [log-read](../reference/commands-core.md#log-read) |
 | Who changed, moved or removed what, _administrators only_          | `audit --user anna --since 2026-10-01 /archive/albums`                                 | [audit](../reference/commands-core.md#audit)       |
 | Every change under a folder, older ones too, _administrators only_ | `audit --all /archive/albums`                                                          | [audit](../reference/commands-core.md#audit)       |
+| All that was changed for one decision, _administrators only_       | `audit --decision=01KDJ3M8Q5X2V7B9N4T6R0W1YZ`, with the id `audit -v` shows            | [audit](../reference/commands-core.md#audit)       |
 
 The system log starts empty at every start of EiN, and a service's two log files start empty at every start of that service.
 

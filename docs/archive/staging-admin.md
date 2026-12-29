@@ -16,15 +16,15 @@ module provides staging; without the `archive` module there is none (see [Module
 /home/helen/staging/
   files/<category>/…        the staged files, in any folders below a category
   albums/<category>/<slug>  the suggested albums (groups) for that category's files
-  journal/<id>              one entry per decision, with the plan that undoes it
+  journal/<id>              one entry per decision
 ```
 
-| Part                 | What it is                                                                                                                                                                             |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `files/inbox`        | The default category, the one every staging area starts with. It is always there and cannot be removed; files shared from another app go here.                                         |
-| `files/<category>`   | Any other category, one folder each. Its name is its key and never changes. Its label is kept on the folder.                                                                           |
-| `albums/<category>/` | The groups the organizer suggests, as albums whose members are links to the staged files. It also holds the organizer's checkpoint, `.organizer`.                                      |
-| `journal/`           | Every decision: filing, discarding, removing copies, changing the groups and "not this album". Entries are never deleted; each is undone from the **Done** tab or with `staging undo`. |
+| Part                 | What it is                                                                                                                                                                                                                        |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `files/inbox`        | The default category, the one every staging area starts with. It is always there and cannot be removed; files shared from another app go here.                                                                                    |
+| `files/<category>`   | Any other category, one folder each. Its name is its key and never changes. Its label is kept on the folder.                                                                                                                      |
+| `albums/<category>/` | The groups the organizer suggests, as albums whose members are links to the staged files. It also holds the organizer's checkpoint, `.organizer`.                                                                                 |
+| `journal/`           | Every decision: filing, discarding, removing copies, putting a file in a library photo's place, changing the groups and "not this album". Entries are never deleted; each is undone from the **Done** tab or with `staging undo`. |
 
 Every directory of a staging area is mode `0700` and owned by the account, and `staging/` is marked
 unlisted. Nobody else can open it, find it in a search or see it on the map, and the library's own
@@ -311,10 +311,20 @@ staging journal inbox --user helen --limit 10
 staging undo 01JA2B3C4D5E6F7G8H9J0K1M2N --user helen
 ```
 
-The journal lies in their home, where they can change it. EiN keeps a record of its own of what each
-filing did, and undoes a filing with your rights only while the entry still matches it. Any other
-filing, such as one made with archive 0.22.22 or earlier, is undone with their rights alone, and so
-are changes to the groups. When that is not enough, the undo changes nothing and answers, for example:
+A filing is undone by the [audit trail](../admin/monitoring.md#the-activity-tab), which says what it changed and which
+nobody can edit, so you can undo one whole for someone else. The answer names what stays as somebody
+left it since: `(sharing)` or `(owner)` after a path is who can see the file, or whose it is.
+
+A discard is undone by the audit trail as well. The files lie in the trash of whoever discarded them,
+so one you made comes out of your trash, and only an administrator can undo it. One the person made
+themselves comes out of theirs, and is undone with their rights.
+
+A filing or a discard made with archive 0.22.23 or earlier, and every other decision, is undone by its journal
+entry instead. The journal lies in their home, where they can change it. Archive 0.22.23 also kept a record of its own
+of what each filing did, and EiN undoes such a filing with your rights only while the entry still matches
+it. Any other, such as one made with archive 0.22.22 or earlier, is undone with their rights alone, and
+so are changes to the groups. Such a discard comes only out of their trash or your own: for another, EiN names
+the trash, and whoever's it is can restore the files on their Trash page. When that is not enough, the undo changes nothing and answers, for example:
 
 ```
 staging undo: 01JA2B3C4D5E6F7G8H9J0K1M2N: helen may not move these files: the server has no record of what this entry was made as, …
@@ -329,6 +339,11 @@ were theirs:
 2. Give them to the person: `staging-owner-repair --user helen --verbose`, then with `--apply`.
 3. Run `staging undo` again, which puts the suggested groups back. An album left empty that they may
    not change stays; delete it yourself.
+
+Undo may also answer "the files are back, but their own sharing could not be set again: look at who
+can see them". That happens for a file that archive 0.22.23 or earlier filed by a path through a link
+in staging: it is still shared as the album is. Set who sees it with `access-set`, at the path the
+link leads to.
 
 What is undone with their rights needs their account: when it is disabled, enable it with
 `user-enable helen` while you undo.

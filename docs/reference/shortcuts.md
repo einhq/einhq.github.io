@@ -277,7 +277,7 @@ On **Home**, while **On this day** plays as a story ([Memories, news and events 
 
 | Where                            | Keys                                                              | What they do                                                                    |
 | -------------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| **Unidentified people**          | <kbd>Ctrl</kbd>+<kbd>A</kbd> (<kbd>⌘</kbd>+<kbd>A</kbd> on a Mac) | Ticks every loaded card.                                                        |
+| **Unidentified** on People       | <kbd>Ctrl</kbd>+<kbd>A</kbd> (<kbd>⌘</kbd>+<kbd>A</kbd> on a Mac) | Ticks every loaded card.                                                        |
 |                                  | <kbd>Esc</kbd>                                                    | Clears what is ticked.                                                          |
 | Reviewing an unidentified person | <kbd>Ctrl</kbd>+<kbd>A</kbd> (<kbd>⌘</kbd>+<kbd>A</kbd> on a Mac) | Picks every face and recording shown.                                           |
 |                                  | <kbd>Shift</kbd>+click                                            | Picks a range.                                                                  |
@@ -342,19 +342,24 @@ In the dialogs these keys open:
 
 ### Staging: duplicates and look-alikes
 
-On the **Duplicates** and **Look-alikes** tabs and in their compare dialog ([Duplicates](../archive/duplicates.md#remove-the-copies-of-one-set)):
+On the **Duplicates** and **Look-alikes** tabs, and while you look through look-alikes one at a time ([Duplicates](../archive/duplicates.md#with-the-keyboard)):
 
-| Where           | Keys                        | What they do                                       |
-| --------------- | --------------------------- | -------------------------------------------------- |
-| Either tab      | <kbd>J</kbd> / <kbd>K</kbd> | Mark the next / previous set                       |
-|                 | <kbd>Enter</kbd>            | Remove what the marked set drops                   |
-|                 | <kbd>C</kbd>                | Compare the marked set                             |
-|                 | <kbd>Z</kbd>                | Undo the last removal of this visit                |
-| Comparing a set | <kbd>←</kbd> / <kbd>→</kbd> | Move between the files                             |
-|                 | <kbd>K</kbd>                | Keep the file in focus instead (staged files only) |
-|                 | <kbd>Enter</kbd>            | Remove the others                                  |
-|                 | <kbd>X</kbd>                | Not the same picture (look-alikes only)            |
-|                 | <kbd>Esc</kbd>              | Close without changing anything                    |
+| Where           | Keys                                           | What they do                                                     |
+| --------------- | ---------------------------------------------- | ---------------------------------------------------------------- |
+| Either tab      | <kbd>J</kbd> / <kbd>K</kbd>                    | Next / previous row, group or card                               |
+|                 | <kbd>Enter</kbd>                               | Remove what it removes, or do what the card's first button says  |
+|                 | <kbd>Space</kbd>                               | Show its photos, or hide them                                    |
+|                 | <kbd>Z</kbd>                                   | Undo the last decision                                           |
+| **Duplicates**  | <kbd>1</kbd> to <kbd>5</kbd>                   | Keep the row's photos in its first folder, its second, and so on |
+| **Look-alikes** | <kbd>L</kbd>                                   | Look through the group, or the cards from this one on            |
+|                 | <kbd>X</kbd>                                   | Keep every version of the card's photo                           |
+| Looking through | <kbd>Space</kbd> or <kbd>→</kbd>, <kbd>←</kbd> | Show the next / previous version                                 |
+|                 | <kbd>Enter</kbd>                               | Do what the first button says                                    |
+|                 | <kbd>U</kbd>                                   | Use yours in the album                                           |
+|                 | <kbd>X</kbd>                                   | Keep every version                                               |
+|                 | <kbd>J</kbd> or <kbd>S</kbd> / <kbd>K</kbd>    | Next / previous photo                                            |
+|                 | <kbd>Z</kbd>                                   | Undo the last answer                                             |
+|                 | <kbd>Esc</kbd>                                 | Back to the list                                                 |
 
 ## Assistant
 

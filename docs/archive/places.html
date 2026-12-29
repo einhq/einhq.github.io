@@ -150,8 +150,17 @@ linked to, or else the nearest location within 500 m.</li>
 <a href="family.html#homes-and-residents">Family tree, events and homes</a>. Locations are kept under
 <code>/archive/locations</code> in the <a href="../concepts/tree.html">tree</a>.</p>
 <h2 id="browse-the-locations-page">Browse the Locations page<a class="anchor" href="#browse-the-locations-page" aria-label="Link to this section"></a></h2>
-<p>Open <strong>Locations</strong> in the sidebar, under <strong>Browse</strong>.</p>
-<figure class="shot"><a href="../../assets/shots/locations@2x.webp"><img src="../../assets/shots/locations.webp" srcset="../../assets/shots/locations.webp 1x, ../../assets/shots/locations@2x.webp 2x" alt="The Locations page: a grid of cards for Back Bay, Boston, Crouch End, Falmouth, Highbury and other places, each with a small street map and the badge &quot;set by hand&quot;, and Name (A-Z) as the sort" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>Each card shows where the place lies and where that position came from.</figcaption></figure>
+<p>Open <strong>Locations</strong> in the sidebar, under <strong>Browse</strong>. It has the three tabs that
+<a href="../guide/interface.html#start-cards-and-list">every page of things</a> has.</p>
+<figure class="shot"><a href="../../assets/shots/locations@2x.webp"><img src="../../assets/shots/locations.webp" srcset="../../assets/shots/locations.webp 1x, ../../assets/shots/locations@2x.webp 2x" alt="The Locations page on its Start tab: the shelf Most photographed, with cards for Sandön, Wellington, Walthamstow and other places, each with a small street map, a name and the number of pictures taken there" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>Start has the locations most pictures were taken at, and a shelf for each town with several of them.</figcaption></figure>
+<p><strong>Start</strong> has the 16 <strong>Most photographed</strong> locations, those <strong>With a photo of its own</strong>, and a shelf
+for each of the five towns with the most locations. <strong>Cards</strong> and <strong>List</strong> have every location.</p>
+<p>Each card shows the location&#39;s photo, or a small map of where it lies, then its name, the part of
+town and the town, and how many pictures were taken there. As the pointer crosses the card, it goes
+through those pictures. On <strong>Cards</strong>, the locations with neither a photo nor a place on the map stand
+by name under the others, below <strong>Nothing to show yet</strong>: &quot;2 suggestions&quot; beside one says that the
+address lookup found candidates but was not sure, and you pick one on its page. Where a location&#39;s
+place on the map came from is said <a href="#a-locations-page">on its page</a>.</p>
 <p>The header counts the locations, for example &quot;16 locations&quot;, and has these controls:</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
@@ -162,7 +171,7 @@ linked to, or else the nearest location within 500 m.</li>
 </thead>
 <tbody><tr>
 <td><strong>Filter locations…</strong></td>
-<td>Narrows the cards as you type, by name and address. Case and accents do not matter.</td>
+<td>Narrows the locations as you type, by name and address.</td>
 </tr>
 <tr>
 <td><strong>Show</strong></td>
@@ -170,39 +179,11 @@ linked to, or else the nearest location within 500 m.</li>
 </tr>
 <tr>
 <td><strong>Sort</strong></td>
-<td><strong>Name (A-Z)</strong> or <strong>Name (Z-A)</strong>. This browser remembers your choice.</td>
+<td><strong>Name (A-Z)</strong>, <strong>Name (Z-A)</strong> or <strong>Most photos first</strong>. This browser remembers your choice.</td>
 </tr>
 </tbody></table>
 </div>
-<p>Each card shows a small map of where the location lies, or a crossed-out pin when it has no place
-yet, then its name, its address and one of these badges:</p>
-<div class="table-scroll" role="region" tabindex="0"><table>
-<thead>
-<tr>
-<th>Badge</th>
-<th>Means</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>set by hand</strong></td>
-<td>Someone drew its shape or typed its coordinates</td>
-</tr>
-<tr>
-<td><strong>from N photos</strong></td>
-<td>Its circle was worked out from N geotagged photos linked to it</td>
-</tr>
-<tr>
-<td><strong>from address</strong></td>
-<td>Its circle comes from looking up its address</td>
-</tr>
-<tr>
-<td><strong>N suggestions</strong></td>
-<td>The address lookup found candidates but was not sure; you pick one on its page</td>
-</tr>
-</tbody></table>
-</div>
-<p>Click a card to open the location. A location has no cover photo to choose in the Web UI;
-its card shows the map.</p>
+<p>Click a card to open the location.</p>
 <p>With no locations at all, the page says &quot;No locations yet&quot; and &quot;Homes, churches, summer houses:
 locations where people lived or pictures were taken.&quot;, with a <strong>New location</strong> button when you are
 signed in. A filter that matches nothing says <code>No locations found matching &quot;&lt;text&gt;&quot;</code>.</p>
@@ -262,32 +243,28 @@ as high lies more than 250 m away. The location then gets a circle with a radius
 <strong>City</strong> and <strong>Country</strong> are filled in. A less certain answer is kept as up to five suggestions
 for you to choose from.</li>
 </ol>
+<p>The location&#39;s <strong>Info</strong> tab says which it was:</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>Source</th>
-<th>Badge on the card</th>
-<th>Line on the Info tab</th>
+<th>Line under <strong>Position</strong></th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Set by hand</td>
-<td>set by hand</td>
 <td>&quot;Set by hand&quot;</td>
 </tr>
 <tr>
 <td>Its pictures</td>
-<td>from N photos</td>
 <td>&quot;Derived from N geotagged photos spread over N m&quot;</td>
 </tr>
 <tr>
 <td>A stay</td>
-<td>from a track</td>
 <td>&quot;A stay on a track&quot;</td>
 </tr>
 <tr>
 <td>Its address</td>
-<td>from address</td>
 <td>&quot;Geocoded from the address&quot;</td>
 </tr>
 </tbody></table>

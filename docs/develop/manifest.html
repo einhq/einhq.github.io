@@ -505,6 +505,69 @@ service does for it, which <strong>Settings → Modules</strong> shows with <str
   <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;A collection of photos and videos that behaves as a directory. …&quot;</span>
 <span class="hljs-punctuation">}</span></code></pre></div>
 <p><code>type</code>, <code>label</code>, <code>description</code> and <code>category</code> are required. <code>category</code> is <code>content</code> (what the archive holds), <code>structure</code> (what organises it) or <code>system</code>. <code>plural</code> names several of them (&quot;People&quot;; the label with an <code>s</code> when it is left out), and <code>searchable: true</code> offers the type on the Search page as a choice of what to show, which needs a <code>root</code>; words find its nodes once a <code>search-*</code> command of the module names the type in its <code>--kinds</code> answer, as <code>search-recipe</code> does <code>recipe</code>.</p>
+<p>On the Search page, where kinds of things stand side by side, these say how the type&#39;s nodes look:</p>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it gives</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>icon</code></td>
+<td>The name of a <a href="https://tabler.io/icons">Tabler icon</a>, such as <code>chef-hat</code>: before the kind&#39;s name, and before a line in the list</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>One of <code>red</code>, <code>pink</code>, <code>grape</code>, <code>violet</code>, <code>indigo</code>, <code>blue</code>, <code>cyan</code>, <code>teal</code>, <code>green</code>, <code>lime</code>, <code>yellow</code> and <code>orange</code>: the ground under a card&#39;s name. Taken already are <code>blue</code> (albums), <code>grape</code> (people), <code>teal</code> (locations), <code>green</code> (cameras) and <code>orange</code> (devices)</td>
+</tr>
+<tr>
+<td><code>facts</code></td>
+<td>What is said beside its name, from the node&#39;s attributes</td>
+</tr>
+<tr>
+<td><code>coverWhole</code></td>
+<td><code>true</code> draws its cover whole, over itself blurred, instead of filling the card with it: for box art, which comes in every shape</td>
+</tr>
+</tbody></table>
+</div>
+<p><code>facts</code> is a list, of which the first that the node has is said. An attribute inside another is written with a dot, as <code>autoAlbum.timeStart</code>:</p>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Fact</th>
+<th>Says, for example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>{ &quot;when&quot;: &quot;timeStart&quot;, &quot;until&quot;: &quot;timeEnd&quot; }</code></td>
+<td>12–14 Jun 1998</td>
+</tr>
+<tr>
+<td><code>{ &quot;born&quot;: &quot;born&quot;, &quot;died&quot;: &quot;died&quot; }</code></td>
+<td>1931 – 2004, or b. 1983</td>
+</tr>
+<tr>
+<td><code>{ &quot;minutes&quot;: &quot;totalMinutes&quot; }</code></td>
+<td>1 h 10 min</td>
+</tr>
+<tr>
+<td><code>{ &quot;text&quot;: &quot;city&quot; }</code></td>
+<td>What the attribute holds</td>
+</tr>
+</tbody></table>
+</div>
+<div class="code" data-lang="json"><pre tabindex="0"><code><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;recipe&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;label&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Recipe&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;category&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;content&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;root&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/archive/recipes&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;searchable&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;icon&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;chef-hat&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;color&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;red&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;facts&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;minutes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;totalMinutes&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;One dish: its title and how many it serves.&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
 <p>A type whose nodes live directly under one folder names that folder as <code>root</code>, and that makes it something an <code>@</code> in the search box completes to. Typing <code>@hel</code> lists the names, matching what you typed, of the nodes of every such type directly under its root, so Helen Okafor&#39;s person node comes up. <code>mod setup</code> registers the types with a root and <code>mod remove</code> drops them. When two modules give the same type a root, the first one set up keeps it. Core&#39;s own <code>device</code>, under <code>/dev</code>, is no module&#39;s to take.</p>
 <h2 id="the-archive">The archive<a class="anchor" href="#the-archive" aria-label="Link to this section"></a></h2>
 <h3 id="roots"><code>roots</code><a class="anchor" href="#roots" aria-label="Link to this section"></a></h3>

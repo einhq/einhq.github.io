@@ -135,7 +135,7 @@ const SHOTS: Shot[] = [
     },
   },
   { id: 'albums', run: (page) => open(page, '/albums') },
-  { id: 'album', run: (page) => open(page, album('Sailing_2025'), 5000) },
+  { id: 'album', run: (page) => open(page, album('sailing-2025'), 5000) },
   { id: 'faces', run: (page) => open(page, '/people/Helen_Okafor?tab=faces', 5000) },
   { id: 'family', run: (page) => open(page, '/people/Peggy_Wrenfield?tab=family', 5000) },
   { id: 'person', run: (page) => open(page, '/people/Peggy_Wrenfield', 5000) },
@@ -188,7 +188,7 @@ const SHOTS: Shot[] = [
     id: 'terminal',
     clip: { x: 0, y: 0, width: 840, height: 780 },
     run: async (page) => {
-      await open(page, album('Christmas_2019'));
+      await open(page, album('christmas-2019'));
       await page.keyboard.press('Alt+t');
       await settle(page, 2500);
       // Maximized, so every line stays on screen.
@@ -297,7 +297,7 @@ const SHOTS: Shot[] = [
     id: 'share',
     clip: { x: 350, y: 100, width: 740, height: 700 },
     run: async (page) => {
-      await open(page, album('Sailing_2025'));
+      await open(page, album('sailing-2025'));
       // The chip under the title says who sees the album, and its popover links to the dialog.
       await page.getByText('All logged-in users', { exact: true }).first().click();
       await page.getByText('Open access settings', { exact: true }).click();
@@ -307,7 +307,7 @@ const SHOTS: Shot[] = [
   {
     id: 'selection',
     run: async (page) => {
-      await open(page, album('Sailing_2025'), 5000);
+      await open(page, album('sailing-2025'), 5000);
       await page.getByRole('button', { name: /^Select everything from/ }).first().click();
       await settle(page, 1500);
       // The bar folds its buttons into one menu when they do not all fit: opened, so they show.
@@ -318,8 +318,8 @@ const SHOTS: Shot[] = [
   },
   // Staging's Inbox, where Upload puts what it brings.
   { id: 'staging', run: (page) => open(page, '/staging', 5000) },
-  { id: 'album-info', run: (page) => open(page, `${album('Sailing_2025')}?tab=info`, 5000) },
-  { id: 'album-map', run: (page) => open(page, `${album('Sailing_2025')}?tab=map`, 6000) },
+  { id: 'album-info', run: (page) => open(page, `${album('sailing-2025')}?tab=info`, 5000) },
+  { id: 'album-map', run: (page) => open(page, `${album('sailing-2025')}?tab=map`, 6000) },
   {
     id: 'create-menu',
     clip: { x: 840, y: 0, width: 600, height: 400 },

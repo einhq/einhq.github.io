@@ -100,8 +100,18 @@ Choose **Create**. **Edit** on a recipe's page opens the same dialog; a field yo
 
 ## Cook from a recipe
 
-Open **Recipes** in the sidebar and pick a recipe. Type in **Filter recipes…** to narrow them by
-title, and use **Category** and **Sort** beside it.
+Open **Recipes** in the sidebar and pick a recipe. The page has the three tabs that
+[every page of things](../guide/interface.md#start-cards-and-list) has:
+
+- **Start** has the **Newest** recipes, those **Ready within half an hour**, and a shelf for each
+  category with at least four recipes, whose title opens all of it.
+- **Cards** and **List** have every recipe. A card says how long the recipe takes and how many it serves.
+
+Type in **Filter recipes…** to narrow them by title, and use **Category** and **Sort** beside it.
+**Sort** offers **Title (A-Z)**, **Newest first** and **Quickest first**, which has only the recipes
+that say how long they take.
+
+On a recipe's page:
 
 - The **−** and **+** beside **Ingredients** change the number of servings, and every amount EiN
   could read changes with them: `2 dl sugar` for four becomes `3 dl sugar` for six. A line without an

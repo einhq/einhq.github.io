@@ -31,9 +31,10 @@ menu. [Modules](../admin/modules.md) covers installing and removing modules.
 5. Choose **Create dashboard**. It opens, empty, ready to arrange.
 
 The **Dashboards** page shows every dashboard you can see as a tile. Its picture is the dashboard's
-layout in small, each card in its colour. Type in **Filter dashboards…** to narrow them by title.
+layout in small, each card in its colour, and under it are its title, its description and whose it is.
+Type in **Filter dashboards…** to narrow them by title and description.
 
-![The Dashboards page: the New dashboard button and the Filter dashboards… box above two tiles, Hallway, "The screen by the front door", with 4 cards, and Kitchen, "By the fridge", with 7 cards, each with its layout in small and By admin](../../assets/shots/dashboards.webp "Each tile draws its dashboard's layout in small, each card in its colour.")
+![The Dashboards page: the New dashboard button and the Filter dashboards… box above two tiles, Hallway, "The screen by the front door", and Kitchen, "By the fridge", each with its layout in small and "by admin"](../../assets/shots/dashboards.webp "Each tile draws its dashboard's layout in small, each card in its colour.")
 
 ## Add cards
 

@@ -2,7 +2,7 @@
 
 # Commands
 
-Every command an EiN with all its modules has: 563 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
+Every command an EiN with all its modules has: 568 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
 
 ## Reading an entry
 
@@ -21,7 +21,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Core
 
-[All 259 in full](commands-core.md).
+[All 261 in full](commands-core.md).
 
 | Command | What it does |
 | --- | --- |
@@ -36,7 +36,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [app-password](commands-core.md#app-password) | The app passwords an account has: each signs one app or phone in over WebDAV or as Nextcloud's apps do, never to the Web UI or a shell, so none needs the account's own; made (--new), listed, or taken back (--remove) |
 | [app-sign-in](commands-core.md#app-sign-in) | The app that waits at /connect/\<token> to act as you, which is how Nextcloud's apps sign in: which it is and where it asked from; let in (--allow) or refused (--refuse) |
 | [attrs](commands-core.md#attrs) | Display or set node attributes. |
-| [audit](commands-core.md#audit) | Show who created, changed, moved, linked or removed which node, and when (administrators only). Reads the last 14 days unless given --all, a time range, or a record, node, session or cause to find. |
+| [audit](commands-core.md#audit) | Show who created, changed, moved, linked or removed which node, and when (administrators only). Reads the last 14 days unless given --all, a time range, or a record, node, session, cause or decision to find. |
 | [awk](commands-core.md#awk) | Pattern scanning and text processing language (fields, patterns, arrays, printf) |
 | [base64](commands-core.md#base64) | Encode bytes as base64 text, or decode it with -d. |
 | [basename](commands-core.md#basename) | Strip directory and suffix from filenames. |
@@ -108,7 +108,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [group-list](commands-core.md#group-list) | List the groups; as JSON with each one's description, built-in role and whether it has a home. |
 | [group-members](commands-core.md#group-members) | List members of a group, each a member or an admin: the administrator's, and the group's members'. |
 | [group-remove-member](commands-core.md#group-remove-member) | Remove a user from a group, and its admin role there; from users (everyone), take the account out of what is shared with every account. The administrator's, and a group's admins' where its membership is not the administrator's alone, who never remove its last admin. |
-| [group-rename](commands-core.md#group-rename) | Change a group's name: its home, its members, the links into them, the settings that name it, the modules kept to it and what modules keep by its name follow, and what is shared with it stays shared with it. |
+| [group-rename](commands-core.md#group-rename) | Change a group's name: its home, its members, the links into them, the settings that name it, the modules kept to it, the saved mounts it may use and what modules keep by its name follow, and what is shared with it stays shared with it. |
 | [group-resolve](commands-core.md#group-resolve) | Resolve group name to GID or vice versa. |
 | [group-set-role](commands-core.md#group-set-role) | Make a member of a group an admin of it, or a member only. The administrator's, and a group's admins' where its membership is not the administrator's alone, who never take the role from its last admin. |
 | [group-update](commands-core.md#group-update) | Update a group's title or description; its gid is fixed when it is created. |
@@ -223,6 +223,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [service-stop](commands-core.md#service-stop) | Stop a service. |
 | [service-stop-all](commands-core.md#service-stop-all) | Stop all running services. |
 | [session-reap](commands-core.md#session-reap) | Remove session and tty nodes left behind by dead shells. |
+| [sftp-ls](commands-core.md#sftp-ls) | List a folder of another machine over SFTP (members of group ssh) |
 | [sh](commands-core.md#sh) | Run a script in a shell of its own, in POSIX mode. |
 | [share-link](commands-core.md#share-link) | Make, list, change and turn off links that open a node without signing in. |
 | [show-as](commands-core.md#show-as) | Run a command line showing things as one of your groups sees them: only what that group may read, and you too, and no writes. For a slideshow or a cast that leaves out what the group was never given. With --session, the whole sign-in shows things so until --off, which asks for your password. |
@@ -231,6 +232,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [ssh](commands-core.md#ssh) | Log in to another machine or run a command there (members of group ssh) |
 | [ssh-copy-id](commands-core.md#ssh-copy-id) | Install your public key in another machine's authorized_keys (members of group ssh) |
 | [ssh-keygen](commands-core.md#ssh-keygen) | Make an SSH key pair in ~/.ssh, show a fingerprint (-l) or forget a host key (-R) |
+| [ssh-keyscan](commands-core.md#ssh-keyscan) | Show another machine's host key, as a line for known_hosts or as its fingerprint (members of group ssh) |
 | [ssh-server](commands-core.md#ssh-server) | Start an SSH server. |
 | [star](commands-core.md#star) | Bookmark nodes as softlinks in $HOME/stars (star \<path>..., star -d \<path>..., star [list]) |
 | [stat](commands-core.md#stat) | Display file or node status. |
@@ -295,7 +297,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Archive
 
-[All 164 in full](../archive/commands.md).
+[All 167 in full](../archive/commands.md).
 
 | Command | What it does |
 | --- | --- |
@@ -376,6 +378,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [location-rename](../archive/commands.md#location-rename) | Give a location another slug, moving every link to it along (photos, residents, tracks, suggested albums) |
 | [location-timeline](../archive/commands.md#location-timeline) | What happened at one location as a chronological feed: residents moving in and out, its events and the albums with photos from it. |
 | [location-update](../archive/commands.md#location-update) | Change a location's name, address, description, city or country. |
+| [look-alike-repair](../archive/commands.md#look-alike-repair) | Check staged photos' look-alikes again, so those an earlier version found among different shots, edits and animations are no longer listed. |
 | [media-details](../archive/commands.md#media-details) | Read description, time, location, camera with owners, albums, tagged people (with age), comments and versions for a media file. |
 | [media-heal](../archive/commands.md#media-heal) | Start a pass of media-scan over the albums or a staging area when one is due, and none while a pass runs. |
 | [media-resolve-time](../archive/commands.md#media-resolve-time) | Re-resolve media originals' capture times from their stored exif, sidecar and manual sources. |
@@ -401,7 +404,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [person-how-related](../archive/commands.md#person-how-related) | Compute the kinship term between two persons (English/Swedish) |
 | [person-info](../archive/commands.md#person-info) | Show person details, relationships, and events. |
 | [person-list](../archive/commands.md#person-list) | List the named people, with how many files of the library each is seen or heard in. |
-| [person-merge](../archive/commands.md#person-merge) | Merge people into another (faces, events, relations and links to them move; the sources are removed) |
+| [person-merge](../archive/commands.md#person-merge) | Merge people into another (faces, events, relations, files and links to them move; the sources are removed) |
 | [person-name](../archive/commands.md#person-name) | Name an unidentified person and move them into /people. |
 | [person-prune](../archive/commands.md#person-prune) | Take away the unidentified people whose every face the detector was too unsure of to start a person, and leave those faces without a person. |
 | [person-relatives](../archive/commands.md#person-relatives) | Who a kin phrase reaches from a person through the family tree: 'moster', 'mammas syster', 'barn', 'my father's brother'. |
@@ -440,6 +443,8 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [subject-location](../archive/commands.md#subject-location) | What `search --subject location:<ref>` asks: the media linked to a location node. |
 | [subject-person](../archive/commands.md#subject-person) | What `search --subject person:<ref>` asks: the media a person is in: tagged with a box (a face or a drawn region) or without one. |
 | [subjects-in](../archive/commands.md#subjects-in) | Who and what the media in an album or folder have: the people in them, their locations, the cameras that took them and the photographers, counted. |
+| [takeout-album](../archive/commands.md#takeout-album) | List the albums of the Google Photos exports in staging, and make library albums of them. |
+| [takeout-album-repair](../archive/commands.md#takeout-album-repair) | List which photos each album of a staged Google Photos export holds, for exports staged by a version that noted only its title. |
 | [timeline](../archive/commands.md#timeline) | Chronological feed of albums, life events, birthdays and tracks, newest first. |
 | [timeline-facets](../archive/commands.md#timeline-facets) | Per-day, per-month and per-year counts for the timeline scrubber. |
 | [track-append](../archive/commands.md#track-append) | Append coordinate points to a track. |
@@ -640,7 +645,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [recipe-categories](../recipes/commands.md#recipe-categories) | List the categories recipes are in, with how many are in each. |
 | [recipe-cover](../recipes/commands.md#recipe-cover) | Make one of a recipe's pictures the one it is shown with; with none named, its first, when it has no cover yet. |
 | [recipe-create](../recipes/commands.md#recipe-create) | Add a recipe: its title, and its ingredients, steps and the rest if you like. |
-| [recipe-list](../recipes/commands.md#recipe-list) | List the recipes, by title or the newest first, in a category or with words in their title. |
+| [recipe-list](../recipes/commands.md#recipe-list) | List the recipes, by title, the newest first or the quickest first, in a category, ready within a time or with words in their title. |
 | [recipe-rename](../recipes/commands.md#recipe-rename) | Give recipes the address their title gives now, or another, moving every link to them along. recipe-set does it by itself when the title changes. |
 | [recipe-set](../recipes/commands.md#recipe-set) | Change what a recipe says; a field given empty is taken away, and a new title gives it a new address. |
 | [recipe-show](../recipes/commands.md#recipe-show) | Show a recipe: its facts, ingredients and steps. |

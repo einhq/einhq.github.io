@@ -91,19 +91,25 @@ can run it, such as when the doorbell is pressed.
 
 ## The Cameras page
 
-Open **Cameras** in the sidebar, under **Browse**.
+Open **Cameras** in the sidebar, under **Browse**. It has the three tabs that
+[every page of things](../guide/interface.md#start-cards-and-list) has.
 
-![The Cameras page: the header "13 cameras" with a filter box, Registered (13) and Unregistered, and the Name (A-Z) sort, above cards for David's 7D, David's camcorder, Erik's iPhone, Freya's Pentax, Helen's scanner and others, each with a picture, the make and model, and badges for the serial number, the time zone and "scanner"](../../assets/shots/cameras.webp "Every registered camera with the picture that stands for it; the badges show at a glance which ones carry a serial number, a time zone or the scanner setting.")
+![The Cameras page on its Start tab: the header "14 cameras" with a filter box, Registered (14) and Unregistered, and the Name (A-Z) sort, above the shelves Most used, Used since 2020 and Apple, each card with a picture, a camera's name, the years it was used and how many pictures it took](../../assets/shots/cameras.webp "The cameras by how much they were used, how lately, and who made them.")
 
+- **Start** has the 12 **Most used** cameras, those used in the last few years, such as **Used since
+  2020**, and a shelf for each of the five makers with the most cameras.
+- **Cards** and **List** have every registered camera. On **Cards**, those without a picture of their
+  own stand by name under the others, below **No pictures yet**.
+- Each card shows the camera's cover, its name, the years it took pictures in and how many it took.
+  As the pointer crosses it, it goes through those pictures. Rest the pointer on it to read its
+  description. Click a card to open the [camera's page](#a-cameras-page).
 - The header counts the registered cameras (**13 cameras**). The filter box (**Filter cameras…**)
   matches the name, make, model and serial number as you type.
 - **Show** switches between **Registered (N)** and **Unregistered**, the cameras EiN has seen in
   the pictures that match no registered camera.
-- **Sort** offers **Name (A-Z)** (the default), **Name (Z-A)** and **Make / model**. Your choice is
-  remembered in this browser. It has no effect on the unregistered list.
-- Each card shows the camera's cover, its name, its description or else its make and model, and
-  badges: the serial number, the time zone, **scanner** and **video UTC**. Click a card to open the
-  [camera's page](#a-cameras-page).
+- **Sort** offers **Name (A-Z)** (the default), **Name (Z-A)**, **Make / model**, **Most used first**
+  and **Latest used first**. Your choice is remembered in this browser. It has no effect on the
+  unregistered list.
 
 When nothing is registered yet, the page says **No cameras registered yet**: "The cameras and
 phones that took the pictures. Unregistered lists the ones the archive has already seen." with
@@ -440,8 +446,8 @@ The event appears on the camera's timeline, on its **Info** tab. Events are desc
 The picture on a camera's card and behind its page's header is its cover: the newest picture linked
 to it, by the date it was taken. The cover moves on by itself as newer pictures are linked. A camera
 that took only videos, such as a camcorder, gets the poster frame of its newest video once that
-video has been processed; recordings are never used. The card of a camera with no pictures shows
-a placeholder with its initials.
+video has been processed; recordings are never used. A camera with no pictures has no cover, and
+stands by name under the cards on **Cards**.
 
 The Web UI has no button to choose a camera's cover. In the terminal you can link a picture
 as the camera's `coverPhoto` yourself, and a cover chosen this way is kept. In the demo, Ruby's

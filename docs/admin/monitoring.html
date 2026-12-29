@@ -527,6 +527,7 @@ pool cancel /var/pools/media --kind gpu-describe</code></pre></div>
 access-log --event sign-in-failed --since 2026-11-01
 access-log /archive/albums/Wrenfield_Summer_1987 --event download --event download-archive
 audit --sid session-01JC4ZK3E2 --no-pipeline</code></pre></div>
+<p>A command that makes many changes for one decision can mark them all with the decision&#39;s id, as filing and discarding from <a href="../archive/staging.html">staging</a> do. <code>audit -v</code> shows it as <code>decision</code> beside such a change, and <code>audit --decision=&lt;id&gt;</code> lists all that was changed for it, however old. Changes with no <code>decision</code> were not marked.</p>
 <p>EiN keeps sign-ins and downloads for a year: the <code>access-log-purger</code> service removes older ones, after <strong>Days the access log keeps sign-ins and downloads</strong> (<a href="../reference/settings.html#cfg_access_log_retention_days"><code>CFG_ACCESS_LOG_RETENTION_DAYS</code></a>, 0 keeps them for good). Changes are kept for good, as <a href="../concepts/pipelines.html#trace-a-result-back-to-its-cause">Trace a result back to its cause</a> describes.</p>
 <h2 id="ask-in-the-terminal">Ask in the terminal<a class="anchor" href="#ask-in-the-terminal" aria-label="Link to this section"></a></h2>
 <p>Every figure on the Status page comes from an ordinary command, and you can run the same commands in EiN&#39;s terminal or over SSH. <code>health</code> gives the verdict and every check:</p>

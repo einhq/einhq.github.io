@@ -153,7 +153,8 @@ on **Settings → System → Language model**. [Modules](../admin/modules.md), [
 ## Decide who sees what
 
 **Settings**, under **System** in the sidebar, is where you set up EiN. Its tabs are **System**,
-with every system setting by category, **Users**, **Groups**, **Permissions** and **Modules**.
+with every system setting by category, **Users**, **Groups**, **Permissions**,
+**Mounts** and **Modules**.
 Each setting says what it does and which module brought it, and is saved on its own with
 **Save change**. [Configuration](../admin/configuration.md) explains the page and the same settings
 in the terminal. Start with who sees what.

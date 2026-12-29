@@ -30,19 +30,26 @@ draws, `ruby-phone/position` where the phone has been.
 ## The Devices page
 
 Open **Devices** in the sidebar, under **Browse**, or type a device's name in the
-[finder or on the Search page](search.md) to go to it. It has a card for every device you may see: its
-label, its main value, and badges for **online** or **offline**, what it is (such as **plug** or
-**phone**) and how many endpoints it has. A camera's card shows its picture as it was when the page
-last read the devices. The main value is a temperature when the device has one,
+[finder or on the Search page](search.md) to go to it. It has the three tabs that
+[every page of things](interface.md#start-cards-and-list) has: on **Start** the devices are on
+shelves by what they are, such as **Plugs**, **Phones** or **Trackers**, and on **Cards** and
+**List** are all of them.
+
+A device's card shows its main value, large, with a line for how it went over the last day when it is
+a number, and under it the device's label and what it is, such as "Plug" or "Phone, battery 80%". A
+green dot in the corner means that it is online; one that is not says "offline". A camera's card
+shows its picture as it was when the page last read the devices.
+
+The main value is a temperature when the device has one,
 then power, humidity, light or energy, else any other reading, else a switch; a device with none
 shows its manufacturer and model instead. A device that only posts what it has, such as a phone or
-tracker sending its position or one posting to a webhook, is **online** while it has been heard
-from in the last 15 minutes; a device that says nothing of whether it is on has neither **online**
-nor **offline**. Choose a card to open the device.
+tracker sending its position or one posting to a webhook, is online while it has been heard
+from in the last 15 minutes; a device that says nothing of whether it is on is not called offline.
+Choose a card to open the device.
 
-![The Devices page: the header "6 devices · 2 online" with a filter box, All and Online, and the Name (A-Z) sort, above cards for Erik's iPhone, Freya's phone, fry, Jon's X-Pro1, Media service and Ruby's iPhone, each with its initials and badges such as tracker, online, host and the number of endpoints; fry and Media service show their CPU use](../../assets/shots/devices.webp "Every device you may see, with what it is and how many endpoints it has.")
+![The Devices page on its Start tab: the header "14 devices · 6 online" with a filter box, All and Online, and the Name (A-Z) sort, above the shelves Plugs, Sensors and Trackers, each card with what its device reads now, a line of the last day behind it, and its name](../../assets/shots/devices.webp "A card says what its device reads now, with the last day behind it; a green dot marks the ones that are online.")
 
-- Type in the filter box to narrow the cards by label, name, what it is, manufacturer or model.
+- Type in the filter box to narrow the devices by label, name, what it is, manufacturer or model.
 - **Show** **All** devices or only those **Online**.
 - **Sort** by **Name (A-Z)** or by **Latest value**, the device that reported most lately first.
 

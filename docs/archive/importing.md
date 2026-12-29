@@ -29,9 +29,10 @@ box of scanned prints, an old phone. A category is only a name and a folder,
 same way.
 [Sorting in staging](staging.md) covers categories in full.
 
-Until they are filed, staged files stay out of the library's own views: the Media page, the map, On
-this day, the newest pictures and search leave them out. You find them on the **Staging** page,
-in the sidebar below **Media**.
+Until they are filed, staged files stay out of the library's own views: the map, On this day, the
+newest pictures and search leave them out. You find them on the **Staging** page, in the sidebar
+below **Media**, and among everything else on your own Media page, unless you turn on its
+**Hide staging**.
 
 EiN takes photos (camera RAW files too), videos, recordings, documents such as PDFs, GPX tracks
 and GEDCOM family trees. [Supported files](file-types.md) lists the formats and what EiN works out
@@ -250,20 +251,26 @@ favourite. EiN reads these files, called sidecars, and gives what they say to th
 
 What a paired JSON file gives its picture:
 
-| In the Takeout                  | In EiN                                                  |
-| ------------------------------- | ------------------------------------------------------- |
-| when the picture was taken      | its date                                                |
-| where it was taken              | its place, when the file has no GPS position of its own |
-| its caption                     | its description, when it has none                       |
-| marked as a favourite           | in your **Favourites**                                  |
-| an album's folder and its title | a suggested album under that title                      |
-| the people Google named in it   | not used: EiN finds the faces itself                    |
+| In the Takeout                  | In EiN                                                                        |
+| ------------------------------- | ----------------------------------------------------------------------------- |
+| when the picture was taken      | its date                                                                      |
+| where it was taken              | its place, when the file has no GPS position of its own                       |
+| its caption                     | its description, when it has none                                             |
+| marked as a favourite           | in your **Favourites**                                                        |
+| an album's folder and its title | a suggested album under that title, and an album on the **Google albums** tab |
+| the people Google named in it   | not used: EiN finds the faces itself                                          |
 
 A paired JSON file moves under its picture and is no longer listed as a file of its own. A JSON
 file that matches no picture stays where it is and counts among the category's **Other files**.
 The pairing knows Google's ways of naming: `IMG_0001.jpg.json` and
 `IMG_0001.jpg.supplemental-metadata.json`, names cut short, the `(1)` of a second picture of the
 same name, edited copies, and the video of a Live Photo.
+
+An export has most photos twice: in the folder of their year, and in the folder of each album they are in. The copies are
+on the **Duplicates** tab, a row for each album's folder, and you can remove them all: EiN keeps each photo in the
+album's folder unless you say otherwise, and remembers which photos each album had. The category's
+**Google albums** tab lists your albums, to make albums of them here, one by one or all at once
+([Google albums](staging.md#google-albums-the-albums-you-had-in-google-photos)).
 
 A category of its own keeps the export together, so you sort it apart from what else you upload.
 Sidecars are paired in every category, the Inbox too.
@@ -393,8 +400,9 @@ clashed with one already there. Your administrator can see the reason.
 (see [Keep folder names for the grouping](#keep-folder-names-for-the-grouping)), holds fewer than
 three pictures, or has a name a camera or an export gives.
 
-**New pictures are not on the Media page, the map or in search.** That is how staging works: they
-appear there once you file them. Look for them on the **Staging** page.
+**New pictures are not on the map or in search, and others do not see them.** That is how staging
+works: they appear there once you file them. Until then only you see them, on the **Staging** page and,
+unless **Hide staging** is on, on your Media page.
 
 **Over SFTP or WebDAV, `/home/<you>/staging` does not exist.** Open **Staging** in the Web UI
 once, then copy or send again.

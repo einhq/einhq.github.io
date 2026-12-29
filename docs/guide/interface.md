@@ -292,10 +292,41 @@ The **Map** page has no header; the map fills the page.
 **Move to trash** puts the thing in your trash and leaves its page. A message at the foot of the
 screen says it was moved, with **Undo** to put it back.
 
-The cards that list things, such as people, albums, locations, recipes, devices, games and search
-hits, are links to their pages: a click opens the page in place, and the browser's own ways open it
+## Start, Cards and List
+
+The pages of things, **Albums**, **People**, **Locations**, **Cameras**, **Devices**, **Recipes** and
+**Games**, and what **Search** finds, all work the same way. Each has three tabs at the foot of its
+header:
+
+- **Start** has the things on shelves, such as the newest albums or the birthdays coming up. A shelf
+  scrolls sideways, with the arrows over its ends or a swipe. A number beside a shelf's title is how many there are in all, and a title that is a link opens
+  all of them.
+- **Cards** has a card for each, in the order you choose.
+- **List** has a line for each, in as many columns as fit: the quickest way to one whose name you
+  know among hundreds. From 40 on they stand under years or letters, the letters in the order of the
+  [archive's language](../reference/settings.md#cfg_language), so Å comes after Z in Swedish and among
+  A in English, with names that begin with a mark or a number first. Rest the pointer on a line to see
+  its picture.
+
+At the header's right is a box that filters by name as you type, and beside it what the page is
+narrowed and ordered by, such as **Sort**. Case and accents do not matter, and every word must appear,
+in any order. While the box holds something, **Start** shows the cards that match in place of its
+shelves. Where the header is narrow, the choices fold into one button beside the box, and on a phone
+the tabs stand under it. The tab and what you typed are part of the page's address, so a link opens
+the same view, and **Back** returns to it.
+
+A card lifts under the pointer. As the pointer crosses the card of an album, a person, a location or a
+camera, its picture goes through others of the same thing, a bar along the foot of the picture
+marking which one you see; leave the card and its own picture is back. A card without a picture has
+the first letters of its name on EiN's hats.
+
+Every card and line is a link to its page: a click opens the page in place, and the browser's own ways open it
 in a new tab, a middle click, <kbd>Ctrl</kbd>+click (<kbd>⌘</kbd>+click on a Mac), or **Open link in
-new tab** from a right click anywhere on the card.
+new tab** from a right click anywhere on it.
+
+**Search** is where different kinds of things stand side by side, so there each kind has its colour,
+on its cards and on its lines: albums blue, people violet, locations teal, cameras green, devices
+orange, recipes red and games yellow. See [The Search page](search.md#the-search-page).
 
 ## Pages, dialogs, the side drawer and full screen
 

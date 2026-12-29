@@ -236,6 +236,9 @@ thumbnails, the metadata read from it, its links to people and places) stays beh
 | `-P`             | The port (capital P, unlike `ssh`).                                                            |
 | `-i`, `-F`, `-o` | A key, a config file, an option: as for `ssh`.                                                 |
 
+`sftp-ls anna@nas.local:photos` lists a folder there before you copy from it, also for an account that has no
+shell; `--dirs` shows its folders only.
+
 `scp` ends with `0` when every file was copied and `1` when any failed; each failure is printed with
 the path. It does not copy between two remote machines (`copying between two remote hosts is not
 supported; copy into EiN first`), nor between two EiN paths (use `cp`). All remote sources in one
@@ -295,6 +298,10 @@ What happens with a machine whose key is not in the file is up to `StrictHostKey
 | `accept-new`    | Adds the key without asking                 | Refuses              |
 | `no`            | Adds the key without asking                 | Warns, then connects |
 
+`ssh-keyscan nas.local` shows a machine's key as a line for `known_hosts`, and `ssh-keyscan -l nas.local`
+its fingerprint. Compare it with the machine's own before you trust it. It also says when the machine has
+only the outdated SHA-1 algorithms, which a [mount](#mount-a-folder-of-another-machine) can accept.
+
 In a script, `-o StrictHostKeyChecking=accept-new` saves the first question while still catching a
 key that changes later.
 
@@ -317,6 +324,36 @@ ssh-keygen -R '[backup.example.com]:2222'
 
 The administrator can mount a folder of another machine into the tree over SFTP. Its files then show
 under the mount point and stay on the other machine.
+
+On **Settings → Mounts**:
+
+1. Choose the **New mount** button beside the filter.
+2. Fill in the **Server** and the **Account on the server**.
+3. Under **Key**, choose a key or press **New key**. EiN signs in with a key, since it reconnects by itself
+   when nobody is there to type a password. The list has the keys in `/home/admin/.ssh`, where new ones are
+   made, those in your own `~/.ssh`, and those other mounts use.
+4. Press **Test connection**. The first time, EiN shows the server's host key. Compare it with the server's
+   own and press **Trust and connect**. An old server that has only SHA-1 algorithms is pointed out here:
+   if it cannot be updated and you trust the network between, press **Trust and accept SHA-1**.
+   When the server does not know the key yet, type the account's password there and press **Add the key**.
+   EiN uses the password once, to put the key in the account's `~/.ssh/authorized_keys`, and does not save
+   it. **Add it by hand instead** shows the line to put there yourself.
+5. Press **Choose…** beside **Folder on the server** and pick the folder from the server's own, or type its
+   path. Left empty, it is the account's home.
+6. Do the same for the **Mount point**, the folder in EiN it is mounted on, such as `/mnt/films`. In the
+   dialog, choose a folder and name the new one to make in it.
+7. Under **Access**, say who may use it. At first it is **Whoever the server's own permissions allow**: what
+   everyone may open or change on the server, everyone in EiN may too. To decide it yourself, choose **The
+   groups you choose** and add them, as when you share an album: a group's members view the mount, and its
+   [admins](../admin/accounts.md#a-groups-admins) change it. Nobody else gets in but the administrator.
+8. Press **Mount**.
+
+The list shows whether each mount answers. To change one, open it, edit it and press **Save**: what was
+there stays until EiN has connected with the new settings. After a change of server, account or key, test the
+connection again first. **Remove…** takes a mount out of EiN and
+leaves the files on the server.
+
+### Mount in the terminal
 
 1. As the administrator, make a key without a passphrase and put it on the other machine. A mount
    logs in with a key only, since it reconnects on its own when nobody is there to type a password.
@@ -344,25 +381,52 @@ under the mount point and stay on the other machine.
    mount to `/etc/fstab`, so it is made again every time EiN starts.
 3. Run `ls /mnt/nas` to see the files, and `mount` alone to list every mount.
 
-| Option       | What it is                                                                               |
-| ------------ | ---------------------------------------------------------------------------------------- |
-| `host`       | The machine. Required.                                                                   |
-| `port`       | The port; 22 unless set.                                                                 |
-| `user`       | The remote user; the administrator's EiN username unless set.                            |
-| `path`       | The remote folder to mount. A relative one starts in the remote user's home.             |
-| `key`        | The key file in EiN's tree. Without it, the default keys in `~/.ssh` are tried.          |
-| `hostkey`    | The host key's fingerprint (`SHA256:…`) to accept, instead of `known_hosts`.             |
-| `uid`, `gid` | The EiN user and group that own every file in the mount; the administrator's unless set. |
-| `readonly`   | Nothing in the mount can be changed from EiN.                                            |
-| `legacy`     | Also offer SHA-1 algorithms, for a server too old for others, such as an old NAS.        |
+| Option       | What it is                                                                                   |
+| ------------ | -------------------------------------------------------------------------------------------- |
+| `host`       | The machine. Required.                                                                       |
+| `port`       | The port; 22 unless set.                                                                     |
+| `user`       | The remote user; the administrator's EiN username unless set.                                |
+| `path`       | The remote folder to mount. A relative one starts in the remote user's home.                 |
+| `key`        | The key file in EiN's tree. Without it, the default keys in `~/.ssh` are tried.              |
+| `hostkey`    | The host key's fingerprint (`SHA256:…`) to accept, instead of `known_hosts`.                 |
+| `uid`, `gid` | The EiN user and group that own every file in the mount; the administrator's unless set.     |
+| `groups`     | The groups that may read everything in it, and whose admins may change it, separated by `:`. |
+| `read`       | The groups that may read everything in the mount, separated by `:`.                          |
+| `write`      | The groups that may read and change everything in it, separated by `:`.                      |
+| `readonly`   | Nothing in the mount can be changed from EiN.                                                |
+| `legacy`     | Also offer SHA-1 algorithms, for a server too old for others, such as an old NAS.            |
 
 Options are `key=value` pairs separated by commas; values cannot hold a comma or `=`.
+
+### Choose who may use a mount
+
+Name the groups in `groups`:
+
+```bash
+# in EiN's terminal, as the administrator
+mount --save /mnt/films sftp "host=nas.local,user=anna,path=/srv/films,key=/home/admin/.ssh/nas,groups=family:friends"
+```
+
+Members of `family` and `friends` can now open everything in `/mnt/films`, and the two groups'
+[admins](../admin/accounts.md#a-groups-admins) can also add, change and delete. Nobody else gets in, except
+the administrator and the mount's owner (`uid`). `users` is the group everyone with an account is in.
+
+Two more options name groups another way: those in `read` may only view, their admins included, and everyone
+in those in `write` may change everything. The three can be used together. **Settings → Mounts** lists the
+groups of all three, and adds to `groups`.
+
+- This applies in EiN only. The permissions on the other machine stay as they are, and no longer decide
+  who in EiN may do what. The remote user still needs to be allowed there to do what EiN asks for.
+- It is the same for the whole mount, so `chmod`, `access-set` and sharing are refused inside it. To
+  change it, mount again with other groups and `--replace`.
+- A group that is renamed keeps its access. One that is deleted is left out the next time EiN starts, and
+  the others keep theirs.
 
 How a mount behaves:
 
 - **Ownership comes from the mount, permissions from the other machine.** Every file belongs to the
-  mount's `uid` and `gid`, whoever owns it there; the permission bits are the other machine's. To let
-  a group read the files, give the mount that `gid` and make the files group-readable there.
+  mount's `uid` and `gid`, whoever owns it there; the permission bits are the other machine's, unless
+  [`groups`, `read` or `write`](#choose-who-may-use-a-mount) says who may use it.
 - **Nothing is processed.** The mount is a mirror: EiN makes no thumbnails, reads no dates and finds
   no faces in it. With the Archive installed, copy photos into staging to bring them into the
   archive.
@@ -380,6 +444,17 @@ How a mount behaves:
   machine, and connects once it answers. It asks nobody about host keys then, so a host must already
   be in `known_hosts` or be pinned with `hostkey=`. Pinning the fingerprint is the safer choice for a
   saved mount.
+
+To change a mount, give the whole line again with `--replace`. The old one stays if the new one cannot
+connect:
+
+```bash
+# in EiN's terminal, as the administrator
+mount --save --replace /mnt/nas sftp "host=nas.local,user=anna,path=/srv/photos,key=/home/admin/.ssh/nas,readonly"
+```
+
+`mount --check` lists the mounts and says which do not answer, and `mount --saved` lists those in
+`/etc/fstab` that are not mounted as well.
 
 To take a mount away, and out of `/etc/fstab`:
 

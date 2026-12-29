@@ -145,7 +145,7 @@ makes such a thing has the tab too, so you can choose who sees it before it is t
 open the same dialog; see <a href="#the-visibility-chip">The visibility chip</a>. Opened by someone who may
 only look, the dialog shows who has access without letting them change it, and says &quot;Only Helen
 Okafor and people who can edit it can change who it is shared with.&quot;</p>
-<figure class="shot"><a href="../../assets/shots/share@2x.webp"><img src="../../assets/shots/share.webp" srcset="../../assets/shots/share.webp 1x, ../../assets/shots/share@2x.webp 2x" alt="The Access dialog of the album &quot;Sailing in the archipelago&quot;: People with access with the Default and Private buttons beside it, the Add people or groups box and a button for the group Wrenfield family over the owner, Everyone with an account with a cross to remove it, and Visitors who are not signed in with its Can view switch off; Hidden with its switch; Share with a link with a Create link button; Close and Save at the foot" width="740" height="700" loading="lazy" decoding="async"></a><figcaption>One dialog decides who sees an album and who may change it, and makes the link for someone without an account.</figcaption></figure>
+<figure class="shot"><a href="../../assets/shots/share@2x.webp"><img src="../../assets/shots/share.webp" srcset="../../assets/shots/share.webp 1x, ../../assets/shots/share@2x.webp 2x" alt="The Access dialog of the album &quot;Sailing in the archipelago&quot;: People with access with the Default, All and Private buttons beside it, the Add people or groups box and a button for the group Wrenfield family over the owner, Everyone with an account with a cross to remove it, and Visitors who are not signed in with its Can view switch off; Hidden with its switch; Share with a link with a Create link button; Close and Save at the foot" width="740" height="700" loading="lazy" decoding="async"></a><figcaption>One dialog decides who sees an album and who may change it, and makes the link for someone without an account.</figcaption></figure>
 <p>The dialog is headed with what it is about, such as <strong>Access to “Christmas at the cottage”</strong>, and has
 up to four parts: <strong>People with access</strong>, <strong>Hidden</strong> (for its owner and the administrator),
 <strong>Share with a link</strong> (albums and documents) and <strong>With their own access</strong> (when some photos have access of
@@ -164,8 +164,8 @@ under the box. For anyone else, click <strong>Add people or groups</strong> and 
 <p>The buttons are the groups you belong to that are not on the list yet. The groups EiN makes itself,
 such as <strong>Users</strong>, those that open a feature, such as <strong>ssh</strong>, and the group of your own account are
 not among them, but the box finds them.</p>
-<h3 id="the-two-presets">The two presets<a class="anchor" href="#the-two-presets" aria-label="Link to this section"></a></h3>
-<p>Two buttons beside <strong>People with access</strong> fill the list for you:</p>
+<h3 id="the-three-presets">The three presets<a class="anchor" href="#the-three-presets" aria-label="Link to this section"></a></h3>
+<p>Three buttons beside <strong>People with access</strong> fill the list for you:</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -178,12 +178,17 @@ not among them, but the box finds them.</p>
 <td>The administrator&#39;s default sharing: its group, with what it gives the owner and the group. Nobody else is listed.</td>
 </tr>
 <tr>
+<td><strong>All</strong></td>
+<td>Everyone with an account can view it: every other person, group and visitor row is taken away.</td>
+</tr>
+<tr>
 <td><strong>Private</strong></td>
 <td>Nobody but the owner: every person, group and visitor row is taken away.</td>
 </tr>
 </tbody></table>
 </div>
-<p>The button that matches the list is highlighted. A preset only fills the list; <strong>Save</strong> applies
+<p>The button that matches the list is highlighted; two are when they set the same, as <strong>Default</strong> and
+<strong>All</strong> do where the default sharing is with everyone. A preset only fills the list; <strong>Save</strong> applies
 it.</p>
 <p><strong>Default</strong> is the sharing your administrator chose for what is created as shared, under
 <strong>Settings → Permissions → Access</strong>; resting the pointer on it says whom it shares with. Until
@@ -192,9 +197,11 @@ other person and group is taken away: an album you made yourself is then usually
 also named an owner, <strong>Default</strong> gives the album to that person, and the dialog shows them as its
 owner before you save; you then keep only the access the default sharing gives you. It is not
 <strong>Who has access to what you create</strong> on your profile, which is yours alone.</p>
-<p><strong>Private</strong> does not touch a share link. An album with a link stays <strong>Public</strong> to anyone holding
-the link until you choose <strong>Delete link</strong> under <strong>Share with a link</strong>.</p>
-<p>On a photo that has its own access there is a third button, <strong>Same access as the album</strong>. It gives the
+<p><strong>All</strong> gives the group <strong>Users</strong>, which every account belongs to, <strong>Can view</strong>. It does not show the
+album to visitors who are not signed in.</p>
+<p>Neither <strong>All</strong> nor <strong>Private</strong> touches a share link. An album with a link stays <strong>Public</strong> to
+anyone holding the link until you choose <strong>Delete link</strong> under <strong>Share with a link</strong>.</p>
+<p>On a photo that has its own access there is a fourth button, <strong>Same access as the album</strong>. It gives the
 photo the album&#39;s access, and lets the album&#39;s later changes reach it again. See
 <a href="../archive/albums.html#give-photos-the-albums-access-again">Give photos the album&#39;s access again</a>.</p>
 <h3 id="people-with-access">People with access<a class="anchor" href="#people-with-access" aria-label="Link to this section"></a></h3>
@@ -734,7 +741,7 @@ explains <code>chmod</code>, <code>chown</code> and <code>acl</code>, which the 
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/guide/access.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#who-can-see-an-album">Who can see an album</a></li><li><a href="#open-the-access-dialog">Open the Access dialog</a></li><li><a href="#share-an-album-with-people">Share an album with people</a></li><li class="nested"><a href="#the-two-presets">The two presets</a></li><li class="nested"><a href="#people-with-access">People with access</a></li><li class="nested"><a href="#visitors-who-are-not-signed-in">Visitors who are not signed in</a></li><li class="nested"><a href="#what-save-does">What Save does</a></li><li><a href="#the-visibility-chip">The visibility chip</a></li><li><a href="#share-an-album-with-a-link">Share an album with a link</a></li><li class="nested"><a href="#what-the-person-you-send-it-to-sees">What the person you send it to sees</a></li><li class="nested"><a href="#when-a-link-expires">When a link expires</a></li><li><a href="#keep-some-photos-private-in-a-shared-album">Keep some photos private in a shared album</a></li><li><a href="#hide-something-from-your-own-sign-in">Hide something from your own sign-in</a></li><li class="nested"><a href="#hide-photos-or-an-album">Hide photos or an album</a></li><li class="nested"><a href="#see-it-again">See it again</a></li><li class="nested"><a href="#make-photos-or-an-album-private">Make photos or an album private</a></li><li class="nested"><a href="#from-the-terminal">From the terminal</a></li><li><a href="#show-pictures-only-as-a-group-sees-them">Show pictures only as a group sees them</a></li><li class="nested"><a href="#show-your-own-screen-as-a-group-sees-it">Show your own screen as a group sees it</a></li><li><a href="#how-new-albums-start-out">How new albums start out</a></li><li><a href="#what-you-cannot-see">What you cannot see</a></li><li><a href="#when-something-goes-differently">When something goes differently</a></li><li><a href="#from-the-terminal-1">From the terminal</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#who-can-see-an-album">Who can see an album</a></li><li><a href="#open-the-access-dialog">Open the Access dialog</a></li><li><a href="#share-an-album-with-people">Share an album with people</a></li><li class="nested"><a href="#the-three-presets">The three presets</a></li><li class="nested"><a href="#people-with-access">People with access</a></li><li class="nested"><a href="#visitors-who-are-not-signed-in">Visitors who are not signed in</a></li><li class="nested"><a href="#what-save-does">What Save does</a></li><li><a href="#the-visibility-chip">The visibility chip</a></li><li><a href="#share-an-album-with-a-link">Share an album with a link</a></li><li class="nested"><a href="#what-the-person-you-send-it-to-sees">What the person you send it to sees</a></li><li class="nested"><a href="#when-a-link-expires">When a link expires</a></li><li><a href="#keep-some-photos-private-in-a-shared-album">Keep some photos private in a shared album</a></li><li><a href="#hide-something-from-your-own-sign-in">Hide something from your own sign-in</a></li><li class="nested"><a href="#hide-photos-or-an-album">Hide photos or an album</a></li><li class="nested"><a href="#see-it-again">See it again</a></li><li class="nested"><a href="#make-photos-or-an-album-private">Make photos or an album private</a></li><li class="nested"><a href="#from-the-terminal">From the terminal</a></li><li><a href="#show-pictures-only-as-a-group-sees-them">Show pictures only as a group sees them</a></li><li class="nested"><a href="#show-your-own-screen-as-a-group-sees-it">Show your own screen as a group sees it</a></li><li><a href="#how-new-albums-start-out">How new albums start out</a></li><li><a href="#what-you-cannot-see">What you cannot see</a></li><li><a href="#when-something-goes-differently">When something goes differently</a></li><li><a href="#from-the-terminal-1">From the terminal</a></li></ul></aside>
     </div>
   </body>
 </html>

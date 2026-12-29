@@ -112,7 +112,7 @@ Start `mod.json` with who the module is and the core it is written for:
 | `genre`       | Its genre, named as libretro's database names genres (`Shooter`, `Strategy`, `Platform`, `Role-playing (RPG)`), so that **Genre** on the Games page puts one genre's games of every module together |
 | `coreApi`     | The range of core's module API the module is written against; `mod setup` refuses it when this core does not satisfy it                                                                             |
 | `roots`       | Folders under `/archive` the module's content lives in; setup creates a missing one and nothing ever removes one                                                                                    |
-| `nodeTypes`   | The node types it defines, for the documentation; one with a `root` is what an `@` in the search box completes to                                                                                   |
+| `nodeTypes`   | The node types it defines, for the documentation; one with a `root` is what an `@` in the search box completes to, and a `searchable` one is found on the Search page, with its own icon and colour |
 | `ui.routes`   | Its pages, each route with the file that draws it                                                                                                                                                   |
 | `ui.workers`  | Web Workers its pages start, each name with its script                                                                                                                                              |
 
@@ -410,6 +410,54 @@ bare `Intl.DateTimeFormat` follow the browser's language instead, which gives an
 12-hour clock. `deno lint` refuses those in a page (the rule `ein/ui-date-locale`): `toLocaleDateString`,
 `toLocaleTimeString`, `toLocaleString` on what reads as a date, and an `Intl.DateTimeFormat` without
 a locale. A number's `toLocaleString()` stays allowed.
+
+### A page of things
+
+A page that lists things people know by their looks, as recipes are, takes the parts EiN's own pages
+of [albums, people and devices](../guide/interface.md#start-cards-and-list) are made of, all from
+`@ein/ui/components`:
+
+| Part         | What it draws                                                                                                                                                                        |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `BrowsePage` | The header with **Start**, **Cards** and **List**, the filter box as `input` and the `choices` beside it. It keeps the tab in the address, and hands the one to draw to its child    |
+| `Shelf`      | A row of cards that scrolls sideways and goes round. Without `items` it stands with empty cards, and with none it is not there. `onNear` is the moment to ask for what only it shows |
+| `CardGrid`   | Every card, those near the screen drawn                                                                                                                                              |
+| `EntityCard` | One thing: its `cover`, a path in EiN's tree, its `title`, a line of `description`, and `flip`, the pictures the pointer goes through                                                |
+| `NameList`   | A line for each, in columns, and what they stand under as `group`                                                                                                                    |
+
+Put names in order with `compareNames` and group a list by `initialOf`, both from `@ein/ui/lib`: they
+follow the [archive's language](../reference/settings.md#cfg_language), where `localeCompare` would
+follow each reader's browser.
+
+Here `recipe-list` also answers `cover`, the path of a recipe's picture, and `routeOf` gives the
+address of a recipe's page:
+
+```tsx
+export const handle = { fullBleed: true };
+
+const keyOf = (recipe: Recipe) => recipe.path;
+const card = (recipe: Recipe) => <EntityCard title={recipe.title} href={routeOf(recipe)} type='recipe' cover={recipe.cover} />;
+
+export default function Recipes() {
+  const [text, setText] = useUrlParam('q');
+  const { data } = useCommand<Recipe[]>('recipe-list');
+  const shown = (data ?? []).filter((recipe) => matchesText([recipe.title], text));
+  return (
+    <BrowsePage title='Recipes' pattern='mixed' narrowed={Boolean(text)} input={<ListFilterInput value={text} onChange={setText} what='recipes' />}>
+      {(view) => {
+        if (view === 'start') return <Shelf title='Newest' items={data?.slice(0, 20)} itemKey={keyOf}>{card}</Shelf>;
+        if (view === 'cards') return <CardGrid items={shown} itemKey={keyOf}>{card}</CardGrid>;
+        return <NameList items={shown} itemKey={keyOf} line={(recipe) => ({ name: recipe.title, href: routeOf(recipe), cover: recipe.cover })} />;
+      }}
+    </BrowsePage>
+  );
+}
+```
+
+`narrowed` says that the box or a choice leaves only some of them: **Start** then asks for the cards
+instead of the shelves. `CardLookProvider` around cards says what they have in common, such as the
+`aspect` of their pictures. The cards on the Search page are EiN's to draw, with the icon, colour and
+facts that the type's [`nodeTypes`](manifest.md#nodetypes) entry names.
 
 ### Where an entry opens a route
 

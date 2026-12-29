@@ -901,8 +901,8 @@ hers. The <a href="../reference/commands-core.html#audit">audit command</a> list
 The writes of runs are most of it, about ninety records for each photo an import indexes, so
 records older than 14 days are compressed, to about a seventh of their size. <code>audit</code> reads the last
 14 days unless you give it <code>--all</code> or a time range with <code>--since</code> and <code>--until</code>. A node&#39;s history
-(<code>--id</code>), one record (<code>--record</code>), what a write set off (<code>--cause</code>) and a session&#39;s writes
-(<code>--sid</code>) are found in the whole trail, and as quickly. Reading older records only by path or user
+(<code>--id</code>), one record (<code>--record</code>), what a write set off (<code>--cause</code>), what was changed for one
+decision (<code>--decision</code>) and a session&#39;s writes (<code>--sid</code>) are found in the whole trail, and as quickly. Reading older records only by path or user
 takes longer: the trail has to be read through for them.</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal, as an administrator: every change under an album, however old</span>
 audit --all /archive/albums/Wrenfield_Summer_1987</code></pre></div>

@@ -1252,7 +1252,7 @@ Every setting of an EiN with all its modules: 130 of them, in the groups the Set
 
 ### `CFG_UPLOAD_SPOOL_GB`
 
-**Unfinished uploads per account (GB)**. How much an account may have on its way in pieces at once: the sizes of its uploads that have begun and not yet arrived whole. An upload that would go past it is refused before it starts.
+**Unfinished uploads per account (GB)**. How much an account may have on its way in pieces at once: the sizes of its uploads that have begun and not yet arrived whole. An upload that would go past it waits for the ones before it, and a file larger than this cannot be uploaded.
 
 | | |
 | --- | --- |

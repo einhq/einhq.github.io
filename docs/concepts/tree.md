@@ -108,7 +108,8 @@ included. It has four folders of its own:
 | `routes/`            | GPX files waiting for the device they belong to              |
 
 Neither your trash nor, with the Archive, your staging is part of the library: search, and the
-Archive's Media and Year pages, map and **On this day**, leave out everything in them.
+Archive's Year page, map and **On this day**, leave out everything in them. The Media page shows you your
+own staging, unless you turn on **Hide staging**.
 
 ## /groups: what a group shares
 

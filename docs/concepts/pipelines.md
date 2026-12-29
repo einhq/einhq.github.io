@@ -522,8 +522,8 @@ The trail is kept for good, so every node keeps its whole history, whoever or wh
 The writes of runs are most of it, about ninety records for each photo an import indexes, so
 records older than 14 days are compressed, to about a seventh of their size. `audit` reads the last
 14 days unless you give it `--all` or a time range with `--since` and `--until`. A node's history
-(`--id`), one record (`--record`), what a write set off (`--cause`) and a session's writes
-(`--sid`) are found in the whole trail, and as quickly. Reading older records only by path or user
+(`--id`), one record (`--record`), what a write set off (`--cause`), what was changed for one
+decision (`--decision`) and a session's writes (`--sid`) are found in the whole trail, and as quickly. Reading older records only by path or user
 takes longer: the trail has to be read through for them.
 
 ```bash

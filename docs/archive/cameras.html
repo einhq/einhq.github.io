@@ -176,18 +176,24 @@ says.</li>
 on (<code>--post 30</code> for thirty), filed with the others; an <a href="../automation/automations.html">automation</a>
 can run it, such as when the doorbell is pressed.</p>
 <h2 id="the-cameras-page">The Cameras page<a class="anchor" href="#the-cameras-page" aria-label="Link to this section"></a></h2>
-<p>Open <strong>Cameras</strong> in the sidebar, under <strong>Browse</strong>.</p>
-<figure class="shot"><a href="../../assets/shots/cameras@2x.webp"><img src="../../assets/shots/cameras.webp" srcset="../../assets/shots/cameras.webp 1x, ../../assets/shots/cameras@2x.webp 2x" alt="The Cameras page: the header &quot;13 cameras&quot; with a filter box, Registered (13) and Unregistered, and the Name (A-Z) sort, above cards for David's 7D, David's camcorder, Erik's iPhone, Freya's Pentax, Helen's scanner and others, each with a picture, the make and model, and badges for the serial number, the time zone and &quot;scanner&quot;" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>Every registered camera with the picture that stands for it; the badges show at a glance which ones carry a serial number, a time zone or the scanner setting.</figcaption></figure>
+<p>Open <strong>Cameras</strong> in the sidebar, under <strong>Browse</strong>. It has the three tabs that
+<a href="../guide/interface.html#start-cards-and-list">every page of things</a> has.</p>
+<figure class="shot"><a href="../../assets/shots/cameras@2x.webp"><img src="../../assets/shots/cameras.webp" srcset="../../assets/shots/cameras.webp 1x, ../../assets/shots/cameras@2x.webp 2x" alt="The Cameras page on its Start tab: the header &quot;14 cameras&quot; with a filter box, Registered (14) and Unregistered, and the Name (A-Z) sort, above the shelves Most used, Used since 2020 and Apple, each card with a picture, a camera's name, the years it was used and how many pictures it took" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>The cameras by how much they were used, how lately, and who made them.</figcaption></figure>
 <ul>
+<li><strong>Start</strong> has the 12 <strong>Most used</strong> cameras, those used in the last few years, such as <strong>Used since
+2020</strong>, and a shelf for each of the five makers with the most cameras.</li>
+<li><strong>Cards</strong> and <strong>List</strong> have every registered camera. On <strong>Cards</strong>, those without a picture of their
+own stand by name under the others, below <strong>No pictures yet</strong>.</li>
+<li>Each card shows the camera&#39;s cover, its name, the years it took pictures in and how many it took.
+As the pointer crosses it, it goes through those pictures. Rest the pointer on it to read its
+description. Click a card to open the <a href="#a-cameras-page">camera&#39;s page</a>.</li>
 <li>The header counts the registered cameras (<strong>13 cameras</strong>). The filter box (<strong>Filter cameras…</strong>)
 matches the name, make, model and serial number as you type.</li>
 <li><strong>Show</strong> switches between <strong>Registered (N)</strong> and <strong>Unregistered</strong>, the cameras EiN has seen in
 the pictures that match no registered camera.</li>
-<li><strong>Sort</strong> offers <strong>Name (A-Z)</strong> (the default), <strong>Name (Z-A)</strong> and <strong>Make / model</strong>. Your choice is
-remembered in this browser. It has no effect on the unregistered list.</li>
-<li>Each card shows the camera&#39;s cover, its name, its description or else its make and model, and
-badges: the serial number, the time zone, <strong>scanner</strong> and <strong>video UTC</strong>. Click a card to open the
-<a href="#a-cameras-page">camera&#39;s page</a>.</li>
+<li><strong>Sort</strong> offers <strong>Name (A-Z)</strong> (the default), <strong>Name (Z-A)</strong>, <strong>Make / model</strong>, <strong>Most used first</strong>
+and <strong>Latest used first</strong>. Your choice is remembered in this browser. It has no effect on the
+unregistered list.</li>
 </ul>
 <p>When nothing is registered yet, the page says <strong>No cameras registered yet</strong>: &quot;The cameras and
 phones that took the pictures. Unregistered lists the ones the archive has already seen.&quot; with
@@ -524,8 +530,8 @@ that is not a device yet is made by a member of the <code>devices</code> group (
 <p>The picture on a camera&#39;s card and behind its page&#39;s header is its cover: the newest picture linked
 to it, by the date it was taken. The cover moves on by itself as newer pictures are linked. A camera
 that took only videos, such as a camcorder, gets the poster frame of its newest video once that
-video has been processed; recordings are never used. The card of a camera with no pictures shows
-a placeholder with its initials.</p>
+video has been processed; recordings are never used. A camera with no pictures has no cover, and
+stands by name under the cards on <strong>Cards</strong>.</p>
 <p>The Web UI has no button to choose a camera&#39;s cover. In the terminal you can link a picture
 as the camera&#39;s <code>coverPhoto</code> yourself, and a cover chosen this way is kept. In the demo, Ruby&#39;s
 iPhone is the folder <code>/archive/cameras/Ruby_Iphone</code>:</p>

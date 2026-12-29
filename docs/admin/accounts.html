@@ -406,7 +406,9 @@ puts <code>guest</code> in the group; you can.</li>
 <code>family-editors</code>, and add it to every album to let a few people edit.</p>
 <p>What the administrator owns is never edited through the role: the system&#39;s folders, a group&#39;s
 membership among them, and anything you keep as <code>admin</code>. To let a group&#39;s admins edit an album you
-own, give it to one of them (<code>chown</code>, or <strong>Owner</strong> on its permissions).</p>
+own, give it to one of them (<code>chown</code>, or <strong>Owner</strong> on its permissions). A
+<a href="../shell/remote.html#choose-who-may-use-a-mount">folder of another machine</a> mounted for a group is the
+exception: its admins change what is in it.</p>
 <p>Some groups&#39; membership stays yours whoever their admins are: <code>admin</code>, <code>users</code>, <code>guest</code>, <code>ssh</code>,
 <code>sudo</code>, <code>devices</code>, and every group a module is <a href="modules.html#keep-a-module-to-some-groups">kept to</a>.
 Their admins edit what is shared with them, but only you change who is in them. Only you name an

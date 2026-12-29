@@ -31,10 +31,17 @@ Games by itself, `mod install games`, but its page then says that no game module
 
 ## The Games page
 
-**Games** shows a card for each installed game, with its picture and a line on what it is, such as
-its size. A card opens the game's own page. With more than one game module installed, each card
-also names the module its game is from. The cards are drawn as you scroll, so a page of hundreds
-of games opens as fast as one of a few.
+**Games** has every installed game, on the three tabs that
+[every page of things](../guide/interface.md#start-cards-and-list) has:
+
+- **Start** has **Your favourites** first, then a shelf for each genre with at least two games, the
+  fullest first, whose title opens all of it, and the rest on **Other games**.
+- **Cards** and **List** have every game, in the order you choose. The cards are drawn as you scroll,
+  so a page of hundreds of games opens as fast as one of a few.
+
+A card has the game's picture, whole, and its name, and under it the year it is from, what it was
+made for, and how many can play it, as far as its game module says; with neither year nor machine it
+names the module. A card opens the game's own page.
 
 On the right of the filter box, **Genre** shows every game of one genre, such as **Shooter**,
 **Platform** or **Strategy**, a favourite or not, or **Every genre**. It lists the genres the games
@@ -42,20 +49,21 @@ have, as their game modules say them, and the modules name genres alike, so one 
 together the games of every module; a game whose module knows no genre for it shows under **Every
 genre** alone. **Genre** is there when the games have more than one way to narrow them. Type in
 **Filter games…** to narrow what the genre shows, by title, genre or game module. Beside **Genre**,
-the sort puts the installed games in order: **Name (A-Z)**, as they first show, or **Newest added**,
+the sort puts the installed games in order: **Name (A-Z)**, as they first show, **Latest made**, the
+youngest games first, or **Newest added**,
 the games put on EiN last first. On a phone, both are in the menu of the button beside the filter
 box. The free downloads are always in order of their names. **Games** at the top
-of a game's page goes back to the cards as you left them, filtered and in the order you chose.
+of a game's page goes back to the page as you left it, filtered and in the order you chose.
 
-Above the cards, **Playing now** lists the servers of games that run here, of every game module,
+Above the games, **Playing now** lists the servers of games that run here, of every game module,
 while there are any: a row each with the game's picture and title, whose server it is and how it is
 played, such as "anna's server · arena3 · deathmatch · 1/4 playing". A row opens the game's page with
 that server's **Join** first at the foot of its frame (see [Play together](#play-together)).
 
 Under **Free downloads** are the games a game module offers but that are not here yet, such as a
-free demo or a game whose makers gave it away, each with what it is. Only an administrator downloads
-one, since it comes from the internet: **Download** on its card, where an installed game's picture
-is, which also says how much it downloads. Everyone else sees "An administrator can download it."
+free demo or a game whose makers gave it away, a line each with what it is. Only an administrator
+downloads one, since it comes from the internet: the button at the end of its line, which says how
+much it downloads. Everyone else sees "An administrator can download them."
 Once it is downloaded, it moves up among the installed games.
 
 To the administrator, the page also lists at its foot what the game modules could not answer, such
@@ -63,11 +71,10 @@ as a game module whose list of games failed.
 
 ### Favourites
 
-The page opens on your favourite games, so the games you play are not lost among the hundreds a
-module for a console's may have; while you have none, it opens on every game. The heart at the top
-right of a card's picture makes the game one of your favourites, filled while it is one, and takes
-it out again. Under your favourites the page says how many more games there are, "851 more games
-are here"; choose a genre or type in the filter to find any of them.
+Your favourite games are the first shelf on **Start**, so the games you play are not lost among the
+hundreds a module for a console may have. The heart at the top right of a card's picture makes the
+game one of your favourites, and takes it out again. It is filled, and always there, while the game is
+one; with a mouse, another game's shows as you point at its card.
 
 Favourites are your own, the same ones you give pictures on the Media page, kept as links in your
 home's `stars` folder (`star`, in EiN's terminal). A game keeps its heart when it is moved or

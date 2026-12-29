@@ -7,7 +7,7 @@ EiN finds the faces in your photos and videos and the voices in your recordings,
 You do not have to tag anyone for recognition to start. Every photo, and frames sampled through every video, is searched for faces as it arrives, and every face that is found goes through the same three-way decision:
 
 1. **It joins a person** when it looks enough like faces of that person in other photos, and the comparison clearly favours that one person over everyone else: most of the likeness the face finds must be theirs. That person may be named or still unidentified. Faces you named count for more in that comparison than faces recognition placed itself, so one wrong guess does not pull in the next, and a face joins someone with a name only when it looks like one of the faces you said are them, and a face less than 40 px across joins nobody, since it is too small to tell anyone by.
-2. **It starts an unidentified person** when it matches nobody, but is clear and large enough to be worth treating as someone new. That person gets a placeholder name such as `Unknown 4XK9QM` and waits on the [Unidentified people](#name-the-people-recognition-found) page for someone to say who it is.
+2. **It starts an unidentified person** when it matches nobody, but is clear and large enough to be worth treating as someone new. That person gets a placeholder name such as `Unknown 4XK9QM` and waits on the [Unidentified](#name-the-people-recognition-found) tab of the People page for someone to say who it is.
 3. **It stays unknown** when it is too small or too unsure to join or start anyone. In the viewer its box reads **Unidentified**, and it is listed with the faces nobody has named, where you can say who it is or that it is not a person.
 
 The next photo of the same stranger finds the first one, sees that it already belongs to an unidentified person, and joins that person instead of starting another. So when you name an unidentified person you name every face in the group at once, and new pictures of them join the named person by themselves from then on.
@@ -36,7 +36,7 @@ belongs to someone, and the camera's **Faces** log says who it is, or `unknown`;
 at night. Once the person has gone, the clearest picture of their face is filed under the camera,
 on its page in [Cameras](cameras.md#a-security-camera), where it joins a person, starts an
 unidentified one, or stays unknown, as any photo's face does, beside a video clip of the visit. So someone the camera keeps seeing is
-named once, on the Unidentified people page, and known from then on.
+named once, on the Unidentified tab of the People page, and known from then on.
 
 Every face every camera sees is looked at; there is no camera left out and nobody who is not
 looked for. The pictures stay on your machine, as everything the media service does.
@@ -47,14 +47,25 @@ Voices are the same: when an update of the media service brings other models for
 
 ## The People page
 
-Open **People** in the sidebar, under **Browse**.
+Open **People** in the sidebar, under **Browse**. It has the three tabs that [every page of things](../guide/interface.md#start-cards-and-list) has, and a fourth, **Unidentified**, for the people nobody has named yet.
 
-![The People page: a header with "19 people", a filter box, a button counting the unidentified and the "Family first" sort, above cards with each person's face, name, relation and year of birth, under "Your family" and then "Everyone else"](../../assets/shots/people.webp "Your own family first, then everyone else by name; the button at the top leads to the people still waiting for one.")
+![The People page on its Start tab: a header with "19 people · 469 unidentified", the Start, Cards, List and Unidentified tabs, a filter box and the "Family first" sort, above shelves of portraits, each with a name, a relation and years](../../assets/shots/people.webp "Your own family first, then whose birthday comes next; the Unidentified tab has the people still waiting for a name.")
 
-- The header counts the named people (**19 people**). The filter box (**Filter people…**) matches the name, the full name and the birth name as you type, so someone who took another surname at marriage is found by the one they were born with too.
-- **N unidentified** opens the people recognition found but nobody has named yet. It is there only when there are some. On a phone it is an icon with the count as a badge.
-- **Sort** offers **Family first** (the default), **Name (A-Z)** and **Name (Z-A)**. **Family first** puts you and your closest family under **Your family**: your partner, children and their partners, parents, siblings, grandchildren and their partners, and grandparents, then your siblings' partners, children and grandchildren, with the partners of those. **Everyone else** follows by name. It is there when your account is linked to a person who is in the archive; otherwise the page is by name. Your choice is remembered in this browser. A name that starts with `?`, a placeholder for someone known only from a family record, sorts after the real names.
-- Each card shows the person's cover picture, their name, what they are to you when they are close family, and when they lived, or their full name when that is not known. What they are to you is written in the **Archive language** ([`CFG_LANGUAGE`](../reference/settings.md#cfg_language)): in Swedish a grandmother is _mormor_ or _farmor_, and a niece _brorsdotter_ or _systerdotter_. Click a card to open the [person's page](#a-persons-page).
+**Start** has these shelves, each when there is someone for it:
+
+| Shelf                                                               | Who is on it                                                                                                                                                                                                                                                                                                   |
+| ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Your family**                                                     | You and your closest family: your partner, children and their partners, parents, siblings, grandchildren and their partners, and grandparents, then your siblings' partners, children and grandchildren, with the partners of those. It is there when your account is linked to a person who is in the archive |
+| **Birthdays coming up**                                             | Those with a birthday in the next 45 days, the nearest first, with the day and what they turn: the living up to 100 years old who are in your family or have a portrait                                                                                                                                        |
+| **Most pictured**                                                   | The 16 people in the most pictures                                                                                                                                                                                                                                                                             |
+| **Born before 1940**, **Born 1940 to 1969** and **Born since 1970** | The others with a portrait, the eldest first                                                                                                                                                                                                                                                                   |
+
+**Cards** has a card for everyone with a portrait: **Your family** first and then **Everyone else** by name, and under them, by name, those **Without a portrait**. **List** has everyone by name.
+
+- Each card shows the person's portrait, their name, what they are to you when they are close family, and when they lived, or their full name when that is not known. As the pointer crosses the portrait it goes through their life, from the first picture of them to the last, with the year of each. What they are to you is written in the **Archive language** ([`CFG_LANGUAGE`](../reference/settings.md#cfg_language)): in Swedish a grandmother is _mormor_ or _farmor_, and a niece _brorsdotter_ or _systerdotter_. Click a card to open the [person's page](#a-persons-page).
+- The header counts the named people and those nobody has named yet (**19 people · 469 unidentified**). The filter box (**Filter people…**) matches the name, the full name and the birth name as you type, so someone who took another surname at marriage is found by the one they were born with too.
+- **Unidentified** has the people recognition found but nobody has named yet. The tab is there only when there are some.
+- **Sort** orders the cards and the list: **Family first** (the default), **Name (A-Z)** and **Name (Z-A)**. Without a family to put first, it is by name. Your choice is remembered in this browser. A name that starts with `?`, a placeholder for someone known only from a family record, sorts after the real names.
 
 When nobody has been named yet, the page says **No people yet** and "Face recognition finds people in the pictures; name them under Unidentified, or add someone here." with a **New person** button.
 
@@ -62,11 +73,11 @@ You can also find a person from the search box in the top bar, or with `@` and t
 
 ## Name the people recognition found
 
-Click **N unidentified** on the People page, or open `/people/unknown`.
+Open the **Unidentified** tab on the People page, or the address `/people?tab=unidentified`.
 
-![The Unidentified people page: the header "503 unidentified · 200 loaded" with "Most found" and "Any count", and cards that each show one large face, up to three small ones, a badge such as "6 FACES" and a "Who is this?" box](../../assets/shots/people-unknown.webp "Each card is one person recognition put together; typing a name in its box names every face in it.")
+![The People page on its Unidentified tab: the header "19 people · 469 unidentified" with "Most found" and "Any count", and cards that each show one large face, up to three small ones, a badge such as "6 FACES" and a "Who is this?" box](../../assets/shots/people-unknown.webp "Each card is one person recognition put together; typing a name in its box names every face in it.")
 
-The page is headed **Unidentified people**: "Faces and voices recognized as the same person, but nobody has said who they are." Under it, **N unidentified** says how many there are, and **N loaded** how many the page has fetched so far.
+Its cards are the faces and voices recognized as the same person, when nobody has said who they are. **N unidentified** under the page's title says how many there are in all, and goes down as you name them.
 
 - **Sort** offers **Most found** (the default) and **Newest**.
 - **Found** shows only people found at least so many times: **Any count**, **2+ times**, **5+ times**, **10+ times** or **50+ times**. A face and a recording the voice is heard in count one time each.
@@ -105,7 +116,7 @@ Click a card, anywhere but its name box and its tick box, to open the review. It
 
 To pick faces or recordings, tick the box in their corner. Once something is picked, a click on a face picks it too instead of opening its photo; <kbd>Shift</kbd>+click picks a range, and <kbd>Ctrl</kbd>+<kbd>A</kbd> (<kbd>⌘</kbd>+<kbd>A</kbd> on a Mac) picks everything shown. <kbd>Esc</kbd> closes an open photo first, then clears what is picked, then closes the review.
 
-The review has its own address, `/people/unknown?person=<id>`, so you can send it to a relative who may know who it is.
+The review has its own address, `/people?tab=unidentified&person=<id>`, so you can send it to a relative who may know who it is.
 
 ### Take some faces out (Split off, Move to…)
 
@@ -135,13 +146,13 @@ Only the 30 largest groups are shown; the rest are counted under them ("Move the
 
 Recognition often splits one person into a large group and a few small ones. To join them:
 
-1. On the **Unidentified people** page, tick the box in the corner of each card. Once one is ticked, a plain click on a card ticks it too; <kbd>Ctrl</kbd>+<kbd>A</kbd> ticks every loaded card and <kbd>Esc</kbd> clears.
+1. On the **Unidentified** tab, tick the box in the corner of each card. Once one is ticked, a plain click on a card ticks it too; <kbd>Ctrl</kbd>+<kbd>A</kbd> ticks every loaded card and <kbd>Esc</kbd> clears.
 2. In the bar at the bottom, press **Merge**. It needs two cards or more.
 3. The dialog **Merge N into one person?** names the one that survives: the card with the most faces, or the older one when two have as many. "&lt;name&gt; survives with all N faces. It keeps its own entry and stays unidentified — name it afterwards." It lists the others with their faces.
 4. Press **Merge**. The other entries are removed, and their faces are marked as decided by a human, so no later pass undoes it.
 5. Name the person that is left, from its card or its review.
 
-The Web UI merges only unidentified people. To fold one named person into another, for example a second Ruby made by a typo, use `person-merge` in the [terminal](../shell/terminal.md): faces, voices, events, relations and every other link move to the person you keep, and the other is removed. `--dry-run` shows what would move without changing anything.
+The Web UI merges only unidentified people. To fold one named person into another, for example a second Ruby made by a typo, use `person-merge` in the [terminal](../shell/terminal.md): faces, voices, events, relations, files and every other link move to the person you keep, and the other is removed. `--dry-run` shows what would move without changing anything.
 
 ```bash
 # in EiN's terminal
@@ -155,7 +166,7 @@ The last path is the person who stays. Faces in photos taken before that person 
 
 A poster, a statue, a doll, a pattern in the wallpaper or the back of a head can all be taken for a face. Saying so keeps recognition from trying again:
 
-- **Several cards at once:** tick them on the **Unidentified people** page and press **Not a person** in the bar.
+- **Several cards at once:** tick them on the **Unidentified** tab and press **Not a person** in the bar.
 - **One person:** press **Not a person** at the top of their review.
 
 The dialog (**Not a person?**, or **N: not a person?** for several) says what happens: every face and recording they hold loses its identity and is locked, so recognition leaves it alone from now on, and the entry is removed. "The photos and recordings themselves are untouched." Confirm with **Not a person**.
@@ -172,8 +183,8 @@ You can also name people while you look at a picture. The [viewer](viewer.md) de
 - Press <kbd>f</kbd>, or choose **Pin faces** in the **More** (⋮) menu, to show every face box with its name. Hovering a box, or a name in the details panel, lights up the other.
 - With the faces pinned, click a named box to open that person's page. Click the name of an unidentified person's box, or their row in the details panel (a crop of their face and their placeholder name), to open [**Who is this?**](viewer.md#who-is-this) over the viewer. Its name box is the review's: type someone who already has a name to add the faces to them, or a new name to name the person. The people you named lately and those in the album are shown under it as faces; clicking one saves at once.
 - For a person of several faces, its switch says whether your answer is for **All** their faces or **This face only**. **See all … faces** opens their review. Without the right to change the picture, the click opens the review itself.
-- On a computer, **Edit faces** on the toolbar, or <kbd>e</kbd> with the faces shown, lets you select a box and press its name ("Change who this is"). The same **Who is this?** opens, for this face only: type someone who already has a name to move the face to them, or a new name to make the face a new person of that name. Beside it are **Someone new** (a new unidentified person, for you to name now or later), for a face recognition found **Let recognition decide** (matched again against everyone except the person it is on now), and **Not a person**.
-- In **Edit faces** you can also drag a new box around a face recognition missed. It becomes a new unidentified person, and **Who is this?** opens for you to name it. A box drawn by hand names the person in that picture, but is not used to recognise them in others. Two boxes on one face, such as an imported one beside recognition's, become one with **Merge into this** in the middle of the box to keep; see [Merge two boxes of the same face](viewer.md#merge-two-boxes-of-the-same-face).
+- On a computer, **Edit faces** on the toolbar, or <kbd>e</kbd> with the faces shown, lets you press the name on a face, or select its box and press the name there ("Change who this is"). The same **Who is this?** opens, for this face only when it has a name or its box is selected: type someone who already has a name to move the face to them, or a new name to make the face a new person of that name. Beside it are **Someone new** (a new unidentified person, for you to name now or later), for a face recognition found **Let recognition decide** (matched again against everyone except the person it is on now), and **Not a person**.
+- In **Edit faces** you can also drag a new box around a face recognition missed. **Who is this?** opens as you let go of the mouse button, for you to name it; **Someone new** keeps it unidentified for now, and **Cancel** removes the box again. A box drawn by hand names the person in that picture, but is not used to recognise them in others. Two boxes on one face, such as an imported one beside recognition's, become one with **Merge into this** in the middle of the box to keep; see [Merge two boxes of the same face](viewer.md#merge-two-boxes-of-the-same-face).
 
 **Edit faces** is offered on a computer, on photos you may change.
 
@@ -202,7 +213,7 @@ The header shows:
 - where they live now, linking to the location, their contact details (not on a phone; the Info tab lists them), and how many photos they are in, over which years ("34 photos · 1968–2025");
 - allergies, marked with a warning sign, their labels, and the description.
 
-If you may change the person, the header has **Edit**, and under ⋮ **Add event**, **Split faces…** (administrators only) and **Move to trash**. The **Access** tab of the **Edit** dialog shares the person's page and what hangs off it, not the photos they are in; see [Access](../guide/access.md). **Move to trash** returns you to the People page with "&lt;name&gt; moved to the trash" and **Undo**.
+If you may change the person, the header has **Upload** and **Edit**, and under ⋮ **Add event**, **Split faces…** (administrators only) and **Move to trash**. The **Access** tab of the **Edit** dialog shares the person's page and what hangs off it, not the photos they are in; see [Access](../guide/access.md). **Move to trash** returns you to the People page with "&lt;name&gt; moved to the trash" and **Undo**.
 
 | Tab          | What it shows                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -213,10 +224,21 @@ If you may change the person, the header has **Edit**, and under ⋮ **Add event
 | **Heard in** | Every recording they speak in. See [Recordings a person is heard in](#recordings-a-person-is-heard-in).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | **Family**   | The family tree. See [Family tree, events and homes](family.md).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | **Homes**    | Where they have lived, with the years. See [Family tree, events and homes](family.md).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| **Files**    | The files kept with them, as the [Nodes](../concepts/nodes.md) page lists a folder. Shown once there are any. See [Keep files with a person](#keep-files-with-a-person).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 
 The open tab is kept in the address (`?tab=faces`, `?tab=voices` and so on), so you can link straight to it.
 
 When there is nothing to show, the Timeline says "Nothing recorded for &lt;name&gt; yet. Add an event to record something.", and the Media tab "No photos of &lt;name&gt; yet. They appear here once tagged, or once a detected face is assigned to them."
+
+### Keep files with a person
+
+If you may change the person, drop files or folders from your computer anywhere on their page, or press **Upload** in the header. Folders keep what is in them. The files are kept in `files` under the person, for example `/archive/people/Ruby_Wrenfield/files`, and the page opens its **Files** tab when they have arrived. Whoever may see the person sees them.
+
+On the **Files** tab you open, rename, move and delete them as on the [Nodes](../concepts/nodes.md) page. Files dropped while a folder is open there go into that folder. The tab is gone again when the last file is.
+
+A document that says something about the person, such as a church record an event's source names, or one that is about several people, is better kept as a source: see [Keep documents about a person](family.md#keep-documents-about-a-person).
+
+### Select pictures on the Media tab
 
 On the **Media** tab you can select pictures as in an album. If you may change the person, **Set as cover** in the selection bar makes the one selected picture their cover; **Set time** changes the capture time of pictures you may change (see [Dates and places of pictures](dates-places.md)).
 

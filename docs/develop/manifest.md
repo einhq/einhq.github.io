@@ -312,6 +312,38 @@ The node types the module defines, described for `docs node-types` and the [Node
 
 `type`, `label`, `description` and `category` are required. `category` is `content` (what the archive holds), `structure` (what organises it) or `system`. `plural` names several of them ("People"; the label with an `s` when it is left out), and `searchable: true` offers the type on the Search page as a choice of what to show, which needs a `root`; words find its nodes once a `search-*` command of the module names the type in its `--kinds` answer, as `search-recipe` does `recipe`.
 
+On the Search page, where kinds of things stand side by side, these say how the type's nodes look:
+
+| Field        | What it gives                                                                                                                                                                                                                                                        |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `icon`       | The name of a [Tabler icon](https://tabler.io/icons), such as `chef-hat`: before the kind's name, and before a line in the list                                                                                                                                      |
+| `color`      | One of `red`, `pink`, `grape`, `violet`, `indigo`, `blue`, `cyan`, `teal`, `green`, `lime`, `yellow` and `orange`: the ground under a card's name. Taken already are `blue` (albums), `grape` (people), `teal` (locations), `green` (cameras) and `orange` (devices) |
+| `facts`      | What is said beside its name, from the node's attributes                                                                                                                                                                                                             |
+| `coverWhole` | `true` draws its cover whole, over itself blurred, instead of filling the card with it: for box art, which comes in every shape                                                                                                                                      |
+
+`facts` is a list, of which the first that the node has is said. An attribute inside another is written with a dot, as `autoAlbum.timeStart`:
+
+| Fact                                          | Says, for example        |
+| --------------------------------------------- | ------------------------ |
+| `{ "when": "timeStart", "until": "timeEnd" }` | 12–14 Jun 1998           |
+| `{ "born": "born", "died": "died" }`          | 1931 – 2004, or b. 1983  |
+| `{ "minutes": "totalMinutes" }`               | 1 h 10 min               |
+| `{ "text": "city" }`                          | What the attribute holds |
+
+```json
+{
+  "type": "recipe",
+  "label": "Recipe",
+  "category": "content",
+  "root": "/archive/recipes",
+  "searchable": true,
+  "icon": "chef-hat",
+  "color": "red",
+  "facts": [{ "minutes": "totalMinutes" }],
+  "description": "One dish: its title and how many it serves."
+}
+```
+
 A type whose nodes live directly under one folder names that folder as `root`, and that makes it something an `@` in the search box completes to. Typing `@hel` lists the names, matching what you typed, of the nodes of every such type directly under its root, so Helen Okafor's person node comes up. `mod setup` registers the types with a root and `mod remove` drops them. When two modules give the same type a root, the first one set up keeps it. Core's own `device`, under `/dev`, is no module's to take.
 
 ## The archive

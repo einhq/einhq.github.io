@@ -92,12 +92,13 @@ it would without it. You never get an error for a mistyped parameter.
 
 Pages with tabs keep the open tab in `tab`. An address without `tab` opens the first one.
 
-| Page              | Values of `tab` (default first)                                                                                                                            |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/profile`        | `account` (**Account**), `preferences` (**Preferences**), `security` (**Security**)                                                                        |
-| `/settings`       | `system` (**System**), `users` (**Users**), `groups` (**Groups**), `permissions` (**Permissions**), `modules` (**Modules**)                                |
-| `/system`         | `overview` (**Overview**), `work` (**Work**), `ems.media-service` (**Media service**, with the `ems` module), `services` (**Services**), `log` (**Log**)   |
-| `/devices/<name>` | `overview` (**Overview**), `history` (**History**), `info` (**Info**), and the tabs modules add by their id: `archive.trips` (**Trips**, with the Archive) |
+| Page                  | Values of `tab` (default first)                                                                                                                            |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/search`, `/devices` | Left out (**Start**), `cards` (**Cards**), `list` (**List**); `/people` also `unidentified` (**Unidentified**)                                             |
+| `/profile`            | `account` (**Account**), `preferences` (**Preferences**), `security` (**Security**)                                                                        |
+| `/settings`           | `system` (**System**), `users` (**Users**), `groups` (**Groups**), `permissions` (**Permissions**), `modules` (**Modules**)                                |
+| `/system`             | `overview` (**Overview**), `work` (**Work**), `ems.media-service` (**Media service**, with the `ems` module), `services` (**Services**), `log` (**Log**)   |
+| `/devices/<name>`     | `overview` (**Overview**), `history` (**History**), `info` (**Info**), and the tabs modules add by their id: `archive.trips` (**Trips**, with the Archive) |
 
 A module's pages keep their tabs the same way; their values are under the module below.
 
@@ -260,7 +261,8 @@ most languages speak. The Web UI sends its uploads this way.
   upload. The answer to the last piece, and to any later `HEAD`, names it in `Content-Location`.
 - **Limits:** an account's uploads that have begun and not arrived whole may come to at most
   [`CFG_UPLOAD_SPOOL_GB`](settings.md#cfg_upload_spool_gb) together, 20 GB unless the administrator
-  changes it. An upload no piece has reached for
+  changes it. A larger file is answered 413. One that fits once the uploads before it have arrived is
+  answered 429: ask again a little later, as EiN's own pages do. An upload no piece has reached for
   [`CFG_UPLOAD_EXPIRES_HOURS`](settings.md#cfg_upload_expires_hours), 24 hours, is removed, and
   `Upload-Expires` says when that is.
 
@@ -285,7 +287,7 @@ is `/cameras/Canon_EOS_5D_Mark_III`. Addresses with `<path>` take the node's who
 | `/albums/<path>`          | One album, for example `/albums/%2Farchive%2Falbums%2FMalpas%201979`                                       |
 | `/people`                 | **People**, see [People and faces](../archive/people.md)                                                   |
 | `/people/<name>`          | One person, for example `/people/Peggy_Wrenfield`                                                          |
-| `/people/unknown`         | The people EiN has seen or heard but nobody has named                                                      |
+| `/people/unknown`         | Opens the **Unidentified** tab of `/people`, keeping the query                                             |
 | `/family`                 | A family tree of chosen people, see [Family tree, events and homes](../archive/family.md)                  |
 | `/locations`              | **Locations**                                                                                              |
 | `/locations/<name>`       | One location                                                                                               |
@@ -340,13 +342,14 @@ The **Media** page takes the parameters of [Search](#search).
 
 #### Tabs
 
-| Page                | Values of `tab` (default first)                                                                                                                             |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/people/<name>`    | `timeline` (**Timeline**), `info` (**Info**), `media` (**Media**), `faces` (**Faces**), `voices` (**Heard in**), `family` (**Family**), `homes` (**Homes**) |
-| `/albums/<path>`    | `media` (**Media**), `map` (**Map**), `info` (**Info**)                                                                                                     |
-| `/locations/<name>` | `info` (**Info**), `timeline` (**Timeline**), `media` (**Media**), `residents` (**Residents**)                                                              |
-| `/cameras/<name>`   | `info` (**Info**), `media` (**Media**)                                                                                                                      |
-| `/staging`          | `sort` (**Sort**), `duplicates` (**Duplicates**), `look-alikes` (**Look-alikes**), `files` (**Files**), `done` (**Done**)                                   |
+| Page                                           | Values of `tab` (default first)                                                                                                                                                  |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/albums`, `/people`, `/locations`, `/cameras` | Left out (**Start**), `cards` (**Cards**), `list` (**List**)                                                                                                                     |
+| `/people/<name>`                               | `timeline` (**Timeline**), `info` (**Info**), `media` (**Media**), `faces` (**Faces**), `voices` (**Heard in**), `family` (**Family**), `homes` (**Homes**), `files` (**Files**) |
+| `/albums/<path>`                               | `media` (**Media**), `map` (**Map**), `info` (**Info**)                                                                                                                          |
+| `/locations/<name>`                            | `info` (**Info**), `timeline` (**Timeline**), `media` (**Media**), `residents` (**Residents**)                                                                                   |
+| `/cameras/<name>`                              | `info` (**Info**), `media` (**Media**)                                                                                                                                           |
+| `/staging`                                     | `sort` (**Sort**), `duplicates` (**Duplicates**), `look-alikes` (**Look-alikes**), `files` (**Files**), `done` (**Done**)                                                        |
 
 #### Map
 
@@ -374,9 +377,9 @@ left out, so a plain `/map` stays plain.
 | `/year`                                        | `year`               | The year shown, for example `year=1979`; this year when left out                                                                         |
 | `/people`, `/albums`, `/locations`, `/cameras` | `q`                  | The filter typed into the page's own search box                                                                                          |
 | `/people/<name>`                               | `faces=doubtful`     | On **Faces**, only the faces somebody marked as doubtful                                                                                 |
-| `/people/unknown`                              | `sort`               | `faces` (the default) or `created`                                                                                                       |
-| `/people/unknown`                              | `min`                | Seen at least this many times: `0`, `2`, `5`, `10` or `50`                                                                               |
-| `/people/unknown`                              | `person`             | The unknown person open for review                                                                                                       |
+| `/people?tab=unidentified`                     | `sort`               | `faces` (the default) or `created`                                                                                                       |
+| `/people?tab=unidentified`                     | `min`                | Seen at least this many times: `0`, `2`, `5`, `10` or `50`                                                                               |
+| `/people?tab=unidentified`                     | `person`             | The unknown person open for review                                                                                                       |
 | `/staging`                                     | `c`                  | The category, by name, for example `c=inbox`                                                                                             |
 | `/staging`                                     | `lane`               | On **Sort**: `sort` (**To sort**), `everyday` (**Everyday**), `undated` (**Needs a date**), `clutter` (**Clutter**), `later` (**Later**) |
 | `/staging`                                     | `order=new`          | On **Sort**: newest first                                                                                                                |

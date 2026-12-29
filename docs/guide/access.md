@@ -57,7 +57,7 @@ open the same dialog; see [The visibility chip](#the-visibility-chip). Opened by
 only look, the dialog shows who has access without letting them change it, and says "Only Helen
 Okafor and people who can edit it can change who it is shared with."
 
-![The Access dialog of the album "Sailing in the archipelago": People with access with the Default and Private buttons beside it, the Add people or groups box and a button for the group Wrenfield family over the owner, Everyone with an account with a cross to remove it, and Visitors who are not signed in with its Can view switch off; Hidden with its switch; Share with a link with a Create link button; Close and Save at the foot](../../assets/shots/share.webp "One dialog decides who sees an album and who may change it, and makes the link for someone without an account.")
+![The Access dialog of the album "Sailing in the archipelago": People with access with the Default, All and Private buttons beside it, the Add people or groups box and a button for the group Wrenfield family over the owner, Everyone with an account with a cross to remove it, and Visitors who are not signed in with its Can view switch off; Hidden with its switch; Share with a link with a Create link button; Close and Save at the foot](../../assets/shots/share.webp "One dialog decides who sees an album and who may change it, and makes the link for someone without an account.")
 
 The dialog is headed with what it is about, such as **Access to “Christmas at the cottage”**, and has
 up to four parts: **People with access**, **Hidden** (for its owner and the administrator),
@@ -80,16 +80,18 @@ The buttons are the groups you belong to that are not on the list yet. The group
 such as **Users**, those that open a feature, such as **ssh**, and the group of your own account are
 not among them, but the box finds them.
 
-### The two presets
+### The three presets
 
-Two buttons beside **People with access** fill the list for you:
+Three buttons beside **People with access** fill the list for you:
 
 | Button      | What it sets                                                                                                       |
 | ----------- | ------------------------------------------------------------------------------------------------------------------ |
 | **Default** | The administrator's default sharing: its group, with what it gives the owner and the group. Nobody else is listed. |
+| **All**     | Everyone with an account can view it: every other person, group and visitor row is taken away.                     |
 | **Private** | Nobody but the owner: every person, group and visitor row is taken away.                                           |
 
-The button that matches the list is highlighted. A preset only fills the list; **Save** applies
+The button that matches the list is highlighted; two are when they set the same, as **Default** and
+**All** do where the default sharing is with everyone. A preset only fills the list; **Save** applies
 it.
 
 **Default** is the sharing your administrator chose for what is created as shared, under
@@ -100,10 +102,13 @@ also named an owner, **Default** gives the album to that person, and the dialog 
 owner before you save; you then keep only the access the default sharing gives you. It is not
 **Who has access to what you create** on your profile, which is yours alone.
 
-**Private** does not touch a share link. An album with a link stays **Public** to anyone holding
-the link until you choose **Delete link** under **Share with a link**.
+**All** gives the group **Users**, which every account belongs to, **Can view**. It does not show the
+album to visitors who are not signed in.
 
-On a photo that has its own access there is a third button, **Same access as the album**. It gives the
+Neither **All** nor **Private** touches a share link. An album with a link stays **Public** to
+anyone holding the link until you choose **Delete link** under **Share with a link**.
+
+On a photo that has its own access there is a fourth button, **Same access as the album**. It gives the
 photo the album's access, and lets the album's later changes reach it again. See
 [Give photos the album's access again](../archive/albums.md#give-photos-the-albums-access-again).
 

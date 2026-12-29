@@ -241,7 +241,8 @@ out:</p>
 <p><strong>Overview</strong> starts with <strong>Needs</strong>, the modules it needs, and <strong>Needed by</strong>, the modules that need
 it, when there are any: a row each with the versions accepted, such as &quot;Accepts ^0.14.0&quot;, the
 version installed, and a badge when that module does not work or is <strong>Not installed</strong>. Choose a row
-to open that module. Beside them, or under them on a narrow screen, are its <strong>Details</strong>:</p>
+to open that module. Someone who is not an administrator sees <strong>Not available to you</strong> on a module that
+is not installed or is kept to groups they are not in, and no such module under <strong>Needed by</strong>. Beside them, or under them on a narrow screen, are its <strong>Details</strong>:</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -286,7 +287,9 @@ ems (0.1.0)</code></pre></div>
 <code>mod list --long</code> adds each one&#39;s description, the problems its setup ran into, its path, the
 repository and commit it was installed from, and its commands and services. <code>mod info archive</code>
 shows one module&#39;s manifest: its version, core API, the modules it requires and whether they are
-installed, what it exports, and the modules that use it.</p>
+installed, what it exports, and the modules that use it. To someone outside the groups a module is
+<a href="#keep-a-module-to-some-groups">kept to</a>, it says so in place of the version installed, and leaves
+that module out of those that use it.</p>
 <h2 id="install-a-module">Install a module<a class="anchor" href="#install-a-module" aria-label="Link to this section"></a></h2>
 <p>You need to be an administrator: signed in as <code>admin</code>, or in
 <a href="../guide/interface.html#admin-mode">admin mode</a>. EiN needs to reach GitHub, or whichever forge holds
@@ -542,6 +545,8 @@ accept is updated together with the newer releases that accept it. <code>mod out
 the version, and says what holds the update when one has no such release yet:</p>
 <div class="code"><pre tabindex="0"><code>archive 0.3.1 → 0.4.0 (v0.4.0), with album-folders, letters
   held: letters 0.2.0 needs archive ^0.3.0, and nothing newer of letters takes archive 0.4.0</code></pre></div>
+<p>Someone who is not an administrator is not told of a module kept to groups they are not in: it is
+left out of the names, and when it holds the update the line says only <code>held: a module kept to groups you are not in holds it</code>.</p>
 <p><strong>Update</strong> does the same: when more than the module asked for has to be updated, it says which and
 why before it starts, as <strong>More than you asked for is updated</strong>, and installs them together. When
 something holds the update, it says which modules will stop working and offers <strong>Update anyway</strong>.</p>
@@ -620,6 +625,10 @@ mod <span class="hljs-built_in">groups</span> assistant --everyone
 mod install --<span class="hljs-built_in">groups</span> family,friends assistant</code></pre></div>
 <p><code>mod groups</code> names groups as <code>group-list</code> prints them, and refuses one there is not:
 <code>mod groups: no group famly</code>.</p>
+<p>For someone outside the groups, <code>mod list</code>, <code>mod info</code> and <code>mod outdated</code> leave the module out, and
+<code>mod search</code> and <strong>Install a module</strong> do not say that it is installed: there the group
+<strong>Not installed</strong> is headed <strong>Not installed or not available to you</strong> for anyone but an administrator.
+That another module needs it is still told, as that module&#39;s <code>mod.json</code> says it.</p>
 <p>Someone outside the groups who types one of the module&#39;s commands gets <code>command not found</code>, and
 one who names it by its path is refused:
 <code>/usr/modules/assistant/bin/assistant-ask: permission denied: module assistant is kept to groups you are not in</code>.

@@ -210,9 +210,9 @@ pictures get there is on <a href="importing.html">Getting your photos in</a>, an
 </tr>
 <tr>
 <td>Look-alike</td>
-<td>The same picture in other bytes: a smaller version a phone app or cloud service saved, a re-save in another format, a mild crop, a video or recording encoded again</td>
+<td>The same picture in other bytes: a smaller version a messenger or cloud service saved, a copy compressed again, a re-save in another format, a video or recording encoded again</td>
 <td>Once the file is prepared and its fingerprint is made</td>
-<td>Marked with how alike the files are, for example &quot;97% alike&quot;. EiN suggests the better one, and you decide</td>
+<td>Listed on a tab of its own, the plainly lesser versions apart from those worth a look. You decide</td>
 </tr>
 <tr>
 <td>Burst</td>
@@ -225,19 +225,24 @@ pictures get there is on <a href="importing.html">Getting your photos in</a>, an
 <p>EiN compares each new file with the library photos you can open and with the rest of your own
 staging area, across all your categories. A copy in someone else&#39;s staging area, or in a library
 album you cannot open, does not count.</p>
-<p>EiN does not take two shots for one picture when their times tell them apart:</p>
+<p>Two pictures are look-alikes only when they are at least 95% alike <strong>and</strong> something says that one
+is a version of the other:</p>
 <ul>
-<li>Two photos whose camera clocks (or GPS times) are a second or more apart are two shots. A copy
-that EiN placed in another time zone than its original is not, since its camera&#39;s clock read
-the same.</li>
-<li>Two photos from one camera, of one size and taken in the same second, are two shots when the
-camera recorded different fractions of that second. When it recorded the same fraction, they
-are one picture: an edit keeps the time, so a black-and-white or mirrored copy is a look-alike
-of its photo, even though it looks less alike than a smaller version does. Without a fraction
-to tell, such photos are one picture only if they are as alike as a re-saved copy.</li>
+<li>it has fewer pixels, in the same shape;</li>
+<li>it has lost the time it was taken, as pictures sent through a messenger do;</li>
+<li>or both are the same shot: taken in the same second, with the same fraction of it or the same
+file name.</li>
 </ul>
-<p>A crop that cuts away most of the picture is not found, and a picture turned on its side often is
-not. A picture that looks like thirty or more other files, such as a dark frame or a test chart,
+<p>Two photos that your camera took at different moments are therefore never look-alikes, however
+alike they look. EiN compares the camera&#39;s own clock in each file, also for photos from Google Takeout.</p>
+<p>These are not look-alikes either, since each is a picture of its own:</p>
+<ul>
+<li>an <strong>edit</strong>: a crop, a black-and-white copy, or one whose name says it was edited, such as
+<code>IMG_0001-edited.jpg</code> from Google Photos;</li>
+<li>an <strong>animation</strong>, such as a GIF that Google Photos made of several of your photos.</li>
+</ul>
+<p>A very small copy, such as a thumbnail of 320 pixels, is often less than 95% alike and is then not
+found, and neither is a picture turned on its side. A picture that looks like thirty or more other files, such as a dark frame or a test chart,
 counts as alike to none of them.</p>
 <h2 id="an-exact-copy-shows-its-original">An exact copy shows its original<a class="anchor" href="#an-exact-copy-shows-its-original" aria-label="Link to this section"></a></h2>
 <p>When a file arrives that is an exact copy of one you can open, in the library or earlier in your
@@ -245,7 +250,7 @@ staging area, EiN does not process it. It makes no previews, finds no faces and 
 search. Taking in a second copy of a large export therefore costs a moment per file, not minutes.</p>
 <p>While it stays a copy:</p>
 <ul>
-<li>the <strong>Duplicates</strong> tab shows it with its original&#39;s picture and size, since the bytes are the same;</li>
+<li>the <strong>Duplicates</strong> tab shows it with its original&#39;s picture, since the bytes are the same;</li>
 <li>it joins no suggested group in <strong>Sort</strong>;</li>
 <li>the <strong>Media</strong> view of the <strong>Files</strong> tab leaves it out (the <strong>Nodes</strong> view lists every file, copies too);</li>
 <li>it does not count among the files being prepared.</li>
@@ -264,26 +269,30 @@ library, it happens within the hour.</p>
 <h2 id="where-duplicates-are-marked">Where duplicates are marked<a class="anchor" href="#where-duplicates-are-marked" aria-label="Link to this section"></a></h2>
 <p>Only exact copies are marked: files with the same bytes. Look-alikes are not, since each is a
 picture of its own beside the other, where you can see them. They have a
-<a href="#the-duplicates-and-look-alikes-tabs">tab of their own</a>, and the viewer&#39;s <strong>Similar</strong> section shows
+<a href="#the-look-alikes-tab">tab of their own</a>, and the viewer&#39;s <strong>Similar</strong> section shows
 the pictures that look like one.</p>
 <h3 id="in-sort-and-on-the-files-tab">In Sort and on the Files tab<a class="anchor" href="#in-sort-and-on-the-files-tab" aria-label="Link to this section"></a></h3>
 <p>In the <strong>Sort</strong> stream and in the <strong>Media</strong> view of a category&#39;s <strong>Files</strong> tab, a picture that has
 exact copies carries a badge with a copy icon and how many identical files there are, itself
 included: <strong>⧉ 2</strong> for a photo and one copy. A library icon beside the number says that one of them
 is already in the library. The copies themselves join no group, so in Sort the badge is how you
-see them. Click the badge to <a href="#compare-side-by-side">compare</a> the files.</p>
+see them.</p>
+<p>Click the badge to see where the file lies. The dialog, <strong>The same file in two places</strong>, shows the
+picture once, and beside each place what becomes of the file there: <strong>Kept here</strong>, <strong>To the trash</strong>,
+or <strong>Stays, in another category</strong>. Choose the place to keep it in, then click <strong>Remove 1 copy</strong>. When
+the library has the file there is nothing to choose, since the library&#39;s is always the one kept.</p>
 <p>When you file a group into an album, its pictures go and their copies stay in staging. Each copy
-is then a copy of a library photo, listed under <strong>Copies of library photos</strong> on the <strong>Duplicates</strong>
+is then a copy of a library photo, listed under <strong>Already in the library</strong> on the <strong>Duplicates</strong>
 tab, where removing it first fills in the library photo with what the copy has that it lacks.</p>
 <h3 id="in-the-viewer">In the viewer<a class="anchor" href="#in-the-viewer" aria-label="Link to this section"></a></h3>
 <p>When you open one of your own staged pictures that has exact copies in the <a href="viewer.html">viewer</a>,
 its details panel has a <strong>Duplicates</strong> section with the number of other files: a small grid of
 them, like <strong>Similar</strong>. Point at one for its name, where it is (&quot;In the album Summer 2024&quot;, or
 &quot;Staged in phone/2024-06&quot; for a folder of your staging area) and its full path; a library one has
-a library icon in its corner. Click one to compare the files side by side with that one in focus,
-and remove one of them there. If you remove the picture you are viewing, the viewer closes.</p>
+a library icon in its corner. Click one for the same dialog as the badge opens. If you remove the
+picture you are viewing, the viewer closes.</p>
 <h3 id="bursts-become-stacks">Bursts become stacks<a class="anchor" href="#bursts-become-stacks" aria-label="Link to this section"></a></h3>
-<p>A burst is not a duplicate, so it has no set to remove. In a suggested group, consecutive photos that look alike
+<p>A burst is not a duplicate, so it has no copies to remove. In a suggested group, consecutive photos that look alike
 and were taken within seconds of each other are folded behind one tile, which shows a stack icon
 and the number of shots. Each album makes its own stacks the same way once the pictures are filed.
 The files never move. You can choose the front photo or keep one out of a stack: see
@@ -292,197 +301,290 @@ The files never move. You can choose the front photo or keep one out of a stack:
 <strong>Stack similarity</strong> (<a href="../reference/settings.html#cfg_album_stack_threshold"><code>CFG_ALBUM_STACK_THRESHOLD</code></a>,
 0.75 by default) and <strong>Stack time gap (seconds)</strong>
 (<a href="../reference/settings.html#cfg_album_stack_max_gap_seconds"><code>CFG_ALBUM_STACK_MAX_GAP_SECONDS</code></a>, 10).</p>
-<h2 id="the-duplicates-and-look-alikes-tabs">The Duplicates and Look-alikes tabs<a class="anchor" href="#the-duplicates-and-look-alikes-tabs" aria-label="Link to this section"></a></h2>
-<p>Open <strong>Staging</strong> and choose a category. Exact copies and look-alikes each have a tab, after
-<strong>Sort</strong>, and the number on each counts its own kind:</p>
-<ul>
-<li><strong>Duplicates</strong> holds exact copies only. Removing one loses nothing, since the same bytes stay.</li>
-<li><strong>Look-alikes</strong> holds pictures that are the same as another in other bytes. They are yours to
-judge, and leaving them alone does no harm.</li>
-</ul>
-<p>Both tabs read what EiN already found while the files arrived, so they open at once however large
-the category is. At the top of each, a switch shows two lists, each with its count:</p>
+<h2 id="the-duplicates-tab">The Duplicates tab<a class="anchor" href="#the-duplicates-tab" aria-label="Link to this section"></a></h2>
+<p>Open <strong>Staging</strong>, choose a category, and select <strong>Duplicates</strong>, after <strong>Sort</strong>. The number on the tab
+is how many exact copies the category holds.</p>
+<p>The copies of a photo are the same file, so it makes no difference which of them you keep, and
+removing the others loses nothing. What does make a difference is the folder: a photo kept in
+<code>Christmas at Nan&#39;s</code> tells Sort which album it belongs to, and one kept in <code>Photos from 2019</code> does not.
+The tab therefore has a row for each folder, or set of folders, and one decision covers all the
+photos in it, whether they are three or three thousand.</p>
+<p>The line at the top says how many copies are left and how much space they take up. Below it are two
+lists:</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>Tab</th>
 <th>List</th>
 <th>What it holds</th>
-<th>When it is empty</th>
+<th>What you decide</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><strong>Duplicates</strong></td>
-<td><strong>Copies of library photos</strong></td>
-<td>Staged photos with the same bytes as a photo in the library</td>
-<td>&quot;No photo of this category is a copy of one in the library.&quot;</td>
+<td><strong>Already in the library</strong></td>
+<td>Staged files with the same bytes as a photo in the library</td>
+<td>Nothing: the library&#39;s photo is always the one kept</td>
 </tr>
 <tr>
-<td></td>
-<td><strong>Copies within this import</strong></td>
-<td>Staged photos with the same bytes as another staged one, which arrived first</td>
-<td>&quot;No photo of this category is a copy of another one here.&quot;</td>
-</tr>
-<tr>
-<td><strong>Look-alikes</strong></td>
-<td><strong>Like library photos</strong></td>
-<td>Staged photos that are the same picture as a library photo, in other bytes</td>
-<td>&quot;No photo of this category looks like one in the library.&quot;</td>
-</tr>
-<tr>
-<td></td>
-<td><strong>Alike within this import</strong></td>
-<td>Staged photos that are the same picture as each other</td>
-<td>&quot;No two photos of this category look like one picture.&quot;</td>
+<td><strong>Twice in this import</strong></td>
+<td>Files with the same bytes as another one in your staging area</td>
+<td>Which folder to keep each photo in</td>
 </tr>
 </tbody></table>
 </div>
-<p>&quot;This import&quot; means your staging area: an original in another of your categories counts too. A
-category&#39;s tabs list the files that lie in that category. Each tab opens on the first list that
-has something in it. The lists hold videos and recordings as well as photos.</p>
-<h3 id="reading-a-set">Reading a set<a class="anchor" href="#reading-a-set" aria-label="Link to this section"></a></h3>
-<p>Each tab shows one card per <strong>set</strong>: the file kept and the files it would replace. The card
-heading says what the set is, for example &quot;2 copies of a library photo&quot;, &quot;1 copy of a photo in
-this import&quot;, &quot;1 photo like a library photo&quot; or &quot;2 photos alike in this import&quot;. Beside it, a set
-of look-alikes shows how alike they are (&quot;97% alike&quot;), and every set shows how much space removing
-the copies frees.</p>
-<p>Each file is a tile with a label in its corner:</p>
-<div class="table-scroll" role="region" tabindex="0"><table>
-<thead>
-<tr>
-<th>Label</th>
-<th>Means</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Keep · library</strong></td>
-<td>The kept file is a library photo</td>
-</tr>
-<tr>
-<td><strong>Keep</strong></td>
-<td>The kept file is one of your staged photos</td>
-</tr>
-<tr>
-<td><strong>Drop</strong></td>
-<td>This file goes to your trash when you remove the set</td>
-</tr>
-<tr>
-<td><strong>Elsewhere</strong></td>
-<td>A file of the set that this removal leaves alone, for example a copy in another category (dimmed)</td>
-</tr>
-</tbody></table>
-</div>
-<p>Under each tile are its name, where it is (&quot;In the album Summer 2024&quot;, or &quot;Staged in
-phone/2024-06&quot;; point at it for the full path), its picture size, file size and the time it was
-taken. A copy that holds
-something the kept file lacks says so, for example &quot;gives description, labels&quot;.</p>
-<p>Under the tiles, one line names the kept file, why it is kept and what it gains, for example
-&quot;Keeps IMG_0001.jpg because it is already in the library · the kept one gains: description, star&quot;. Yellow lines warn of anything to look
-out for. They are listed under <a href="#when-something-looks-wrong">When something looks wrong</a>.</p>
-<h3 id="which-copy-is-kept">Which copy is kept<a class="anchor" href="#which-copy-is-kept" aria-label="Link to this section"></a></h3>
-<p>A library photo is always kept: nothing in staging removes or changes a library photo, except to
-fill it in. Between your staged files, EiN keeps these:</p>
+<p>&quot;This import&quot; means your staging area: a file in another of your categories counts too. A
+category&#39;s tab lists the files that lie in that category, videos and recordings as well as photos.
+Both lists come from what EiN found while the files arrived, so the tab opens at once however large
+the category is.</p>
+<h3 id="photos-the-library-already-has">Photos the library already has<a class="anchor" href="#photos-the-library-already-has" aria-label="Link to this section"></a></h3>
+<p>A row is one folder of the category. It says how much of the folder the library has, and in which
+albums, for example &quot;60 of its 72 files are in the library: Falmouth 2007 (44), Boston 2011 (16)&quot;. Click
+an album&#39;s name to open it. Click the folder&#39;s name to see all it holds, copies too, in the <strong>Nodes</strong>
+view of the <strong>Files</strong> tab.</p>
 <ul>
-<li>In a set of exact copies, the file that arrived first (&quot;because it arrived in staging first&quot;).</li>
-<li>In a set of look-alikes, the better picture, by the first of these rules that tells two apart:</li>
+<li><strong>Remove 60</strong> moves the copies in that folder to your trash. The 12 files the library lacks stay, for
+you to sort.</li>
+<li><strong>Remove all</strong>, above the list, does so for every row.</li>
 </ul>
+<h3 id="photos-twice-in-the-import">Photos twice in the import<a class="anchor" href="#photos-twice-in-the-import" aria-label="Link to this section"></a></h3>
+<p>A row is the photos that lie in the same folders, for example &quot;33 photos in two folders, under the
+same names&quot;. A Google Photos export looks like this: each photo is in the folder of its year, and
+again in the folder of its album.</p>
+<ol>
+<li>Choose the folder to keep the photos in. Beside each folder is what happens there: <strong>Kept here</strong>, or
+for example <strong>33 to the trash</strong>. &quot;Kept here, so Sort can suggest the album&quot; marks a folder that has a
+name of its own, as an album&#39;s folder has.</li>
+<li>Click the button. It says how many files go, and from where: <strong>Remove 33 from Photos from 2019</strong>.</li>
+</ol>
+<p>A folder is already chosen in each row. EiN prefers one with a name of its own to one named by a
+camera, a phone or a year, then the one whose file names have no copy mark such as <code>(1)</code>, then the
+one whose files arrived first. <strong>Remove all</strong>, above the list, takes every row with the folder chosen
+in it, so look through the rows first and change those you want otherwise.</p>
+<p>Three details:</p>
+<ul>
+<li>When the photos have different names in the folders, each folder says what they are called there, for
+example &quot;named like IMG_0674.JPG&quot;.</li>
+<li>Photos that lie twice in one and the same folder leave no folder to choose. The file without a mark
+such as <code>(1)</code> in its name is kept, and the button says <strong>Remove the 4 marked copies</strong>. Without such a
+mark, the one that arrived first is kept.</li>
+<li>Nothing is removed here from a folder of another category. When the photos lie in one too, it is the
+one chosen to begin with; choose another folder, and its files stay all the same: &quot;Stays, in another
+category&quot;.</li>
+</ul>
+<p>Keeping another file than the one that arrived first costs nothing but some work in the background:
+EiN then reads that file as it does a new one.</p>
+<h3 id="leave-single-photos-out">Leave single photos out<a class="anchor" href="#leave-single-photos-out" aria-label="Link to this section"></a></h3>
+<p>Click the chevron at the end of a row, or the row&#39;s pictures, to show all its photos. Click a photo to
+leave it out: it is marked <strong>Left out</strong>, and the button counts one less. Click it again to take it in.</p>
+<h3 id="while-it-runs-and-after">While it runs, and after<a class="anchor" href="#while-it-runs-and-after" aria-label="Link to this section"></a></h3>
+<p>What you decide is carried out at once, and you can go on with the next row meanwhile. The row
+becomes a line where it stood, so nothing else on the page moves: &quot;33 copies removed, kept in
+Christmas at Nan&#39;s&quot;, with <strong>Undo</strong>. A long removal says how far it has come and has <strong>Stop</strong>, which ends
+it after the photos it is removing just then.</p>
+<p>You can leave the tab, or the category, while a removal runs. A message at the foot of the screen then
+shows how far it is, for example &quot;Removing copies: 36 of 108&quot;, with <strong>Stop</strong>. Keep EiN open until it
+ends: closing it stops the removal, and the browser asks first.</p>
+<p>Each photo is checked again right before its copies are removed. One that has changed is left as it
+is, and the line says so.</p>
+<h2 id="the-look-alikes-tab">The Look-alikes tab<a class="anchor" href="#the-look-alikes-tab" aria-label="Link to this section"></a></h2>
+<p>The <strong>Look-alikes</strong> tab, beside <strong>Duplicates</strong>, holds the pictures that are the same as another in other
+bytes. Leaving them alone does no harm. The number on the tab is how many of the category&#39;s files look
+like another one, in the library or in your staging area.</p>
+<p>Most of them need no thought: a photo as a messenger sent it on, a quarter of the size of the original. A
+few do. The tab keeps the two apart.</p>
+<h3 id="lesser-versions">Lesser versions<a class="anchor" href="#lesser-versions" aria-label="Link to this section"></a></h3>
+<p>A lesser version is alike in every way but size: it has fewer pixels than the one kept, or as
+many in a file that was compressed harder. They stand in groups, by what they are and where they
+lie, for example &quot;10 smaller versions of library photos&quot; in <code>WhatsApp Images</code>. The line under it says how
+they compare with those that are kept: &quot;At most 36% of the pixels, and no date. Keeps the library&#39;s.&quot;</p>
+<p><strong>Remove 10</strong> moves the lesser versions to your trash. To see first that they really are the same
+pictures:</p>
+<ol>
+<li>Click the chevron at the end of the group. Every photo is shown by the version that is kept. Point
+at one to see the version that goes, in the same place.</li>
+<li>Press and hold <strong>Hold to flip all</strong>. All the pictures switch to their other version at once. The same
+picture stands still, and one that is another shot jumps.</li>
+<li>Click <strong>Keep both</strong> on a picture that is not the same after all. It leaves the group.</li>
+</ol>
+<p>Click a picture, or <strong>Look through</strong>, to see them large, one at a time (see
+<a href="#look-through-them-one-at-a-time">Look through them one at a time</a>).</p>
+<p>A file counts as a lesser version only when it cannot as well come from another of your photos, and
+does not know better when it was taken. All others are for you to judge.</p>
+<h3 id="for-you-to-judge">For you to judge<a class="anchor" href="#for-you-to-judge" aria-label="Link to this section"></a></h3>
+<p>Each photo here has a card with its versions beside each other. The heading says why it is for you:</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>Rule</th>
-<th>The line says it is kept because…</th>
+<th>The card says</th>
+<th>What it means</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>More pixels</td>
-<td>&quot;it has more pixels (4032×3024 over 1600×1200)&quot;</td>
+<td><strong>Better than the one in the library</strong>, &quot;The library&#39;s has 25% of its pixels.&quot;</td>
+<td>The library has a small copy, and you have found a larger one</td>
 </tr>
 <tr>
-<td>A better format: RAW, then HEIC, then TIFF or PNG, then JPEG, then WebP, then GIF</td>
-<td>&quot;its file format is better&quot;</td>
+<td><strong>A smaller version of one of two photos</strong>, &quot;It could come from either of the two, so both stay.&quot;</td>
+<td>Two shots of one moment, and a small copy that is as much like one as the other</td>
 </tr>
 <tr>
-<td>A surer time: typed in by hand, then GPS, then the camera&#39;s clock, then a sidecar, then the file name</td>
-<td>&quot;its date comes from a surer source&quot;</td>
+<td><strong>Two versions of one photo</strong>, &quot;Only the smaller one knows when it was taken.&quot;</td>
+<td>The larger one has no date, or only one read from its name, and gets none from the smaller one</td>
 </tr>
 <tr>
-<td>The larger file</td>
-<td>&quot;it is the larger file&quot;</td>
-</tr>
-<tr>
-<td>A name that is not a copy&#39;s, such as one without <code>(2)</code>, a trailing <code>-1</code> or <code>copy</code></td>
-<td>&quot;its name has no copy mark such as “(1)”&quot;</td>
-</tr>
-<tr>
-<td>Otherwise, the one that arrived first</td>
-<td>&quot;it arrived in staging first&quot;</td>
+<td><strong>Two versions of one photo</strong>, &quot;97% alike.&quot;</td>
+<td>Neither is plainly the lesser one, as when they have the same size in two formats</td>
 </tr>
 </tbody></table>
 </div>
-<p>When you pick another one yourself, the line says &quot;because you chose it&quot;.</p>
-<h3 id="what-the-kept-one-gains">What the kept one gains<a class="anchor" href="#what-the-kept-one-gains" aria-label="Link to this section"></a></h3>
-<p>Removing a set merges the copies into the kept file before they go. The kept file is <strong>filled in,
-never overwritten</strong>. From the copies it takes a description, a time typed in by hand, a place or a
-sidecar when it has none, the labels and your star when it lacks them, and the copies&#39; people,
-comments and albums. The line &quot;the kept one gains: …&quot; lists what it will get.</p>
+<p>Under the pictures is only what differs between the versions: where they are, their name, pixels, file size,
+length, format, when they were taken and the camera. The better value is green. What is the same in
+all of them is in one line below.</p>
+<p>The first button is what EiN suggests:</p>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Use this one in Family 2021</strong></td>
+<td>Puts your file in the album in the place of the library&#39;s (<a href="#use-yours-in-the-album-instead">below</a>)</td>
+</tr>
+<tr>
+<td><strong>Remove the smaller one</strong>, <strong>Remove the other one</strong> and the like</td>
+<td>Moves the versions marked <strong>Goes</strong> to your trash. The one kept is first <a href="#what-the-kept-one-gains">filled in</a> with what it lacks</td>
+</tr>
+<tr>
+<td><strong>Keep both</strong>, <strong>Keep all three</strong></td>
+<td>Every version stays, and EiN remembers that they are not the same picture (<a href="#keep-both">below</a>)</td>
+</tr>
+<tr>
+<td><strong>Remove this one</strong></td>
+<td>On a card where yours is the better one: moves yours to the trash all the same</td>
+</tr>
+</tbody></table>
+</div>
+<p>To keep another of your staged files than the one EiN chose, click <strong>Keep this one</strong> under it. The marks
+and the buttons follow. Beside a library photo there is no such choice, since nothing you remove here
+is the library&#39;s.</p>
+<h3 id="look-through-them-one-at-a-time">Look through them one at a time<a class="anchor" href="#look-through-them-one-at-a-time" aria-label="Link to this section"></a></h3>
+<p><strong>Look through</strong>, on a group or above the cards, shows one photo at a time as large as the screen
+allows, with its versions in the same place. Click the picture to switch to the other version. What
+differs between them is what changes. Zoom in with the wheel, two fingers or the magnifier: the
+versions are zoomed together, so you can compare one detail. Videos and recordings play, and go on
+from the same moment when you switch.</p>
+<p>Beside the picture is the same comparison as on the card, and the same buttons. An answer is carried
+out at once and the next photo comes by itself, until the last one is done. <strong>Skip</strong> leaves a photo for
+another time. The arrows at the top lead back to one you have answered, which has <strong>Undo</strong>.</p>
+<h3 id="use-yours-in-the-album-instead">Use yours in the album instead<a class="anchor" href="#use-yours-in-the-album-instead" aria-label="Link to this section"></a></h3>
+<p>Sometimes the library has the small copy, sent by someone, and the original turns up in an old phone.
+<strong>Use this one in Family 2021</strong> puts your file in its place:</p>
+<ul>
+<li>Your file moves into the album&#39;s folder, under its own name, and is shared as the old one was.</li>
+<li>Everything that led to the old photo leads to yours: the albums that show it and their covers, its
+stack, everyone&#39;s favourites, the portraits cut from it and the share links that open it.</li>
+<li>Yours gets what was said of the old one that it lacks, such as its description, people and comments.</li>
+<li>The old photo goes to your trash, together with the other staged versions that look like yours.</li>
+</ul>
+<p><strong>Undo</strong> puts all of it back as it was.</p>
+<p>EiN offers this when you may change both the album and the photo. Otherwise the card says &quot;You cannot
+put this one in its place in Family 2021.&quot; It also declines, changing nothing, when it could not
+carry everything over, and the message says why:</p>
+<ul>
+<li>someone has written or corrected the text in the picture, what is said in it, who says it, or its
+chapters;</li>
+<li>a share link that somebody else made opens the old photo in their name, and only they can have it open
+yours;</li>
+<li>the old photo has a place in a second folder too;</li>
+<li>the album is on a storage of its own, apart from your staging area.</li>
+</ul>
+<p>Then choose <strong>Keep both</strong>, file yours into the album like any other, and remove the old one there.</p>
+<h3 id="keep-both">Keep both<a class="anchor" href="#keep-both" aria-label="Link to this section"></a></h3>
+<p>Look-alikes can be wrong: when a messenger has removed the time from two photos of the same view,
+nothing but their likeness is left to go by. <strong>Keep both</strong>, or <strong>Keep all three</strong> and so on, leaves every file
+where it is. EiN remembers it on each staged file and never pairs any two of those files again.</p>
+<p>This is not listed on the <strong>Done</strong> tab, as nothing was removed. <strong>Undo</strong> on its line, or <kbd>Z</kbd>, takes it
+back while you are there. Later it takes the terminal: <code>staging separate --mutual --off</code> and the files.</p>
+<h2 id="which-copy-is-kept">Which copy is kept<a class="anchor" href="#which-copy-is-kept" aria-label="Link to this section"></a></h2>
+<p>A library photo is always kept: removing something in staging never removes or changes a library
+photo, except to fill it in. Only <a href="#use-yours-in-the-album-instead">using yours instead</a> replaces one.</p>
+<p>Of exact copies within your import, the one in the folder you choose is kept. Of look-alikes, EiN keeps
+the better picture, by the first of these rules that tells two apart:</p>
+<ol>
+<li>More pixels.</li>
+<li>A better format: RAW, then HEIC, then TIFF or PNG, then JPEG, then WebP, then GIF.</li>
+<li>A surer time: typed in by hand, then GPS, then the camera&#39;s clock, then a sidecar, then the file
+name.</li>
+<li>The larger file.</li>
+<li>A name that is not a copy&#39;s, such as one without <code>(2)</code>, a trailing <code>-1</code> or <code>copy</code>.</li>
+<li>The one that arrived first.</li>
+</ol>
+<h2 id="what-the-kept-one-gains">What the kept one gains<a class="anchor" href="#what-the-kept-one-gains" aria-label="Link to this section"></a></h2>
+<p>Removing copies or look-alikes merges them into the kept file before they go. The kept file is
+<strong>filled in, never overwritten</strong>. From the ones that go it takes, when it has none of its own:</p>
+<ul>
+<li>a description, a place, who took it, a sidecar, and the files kept under it, such as its RAW;</li>
+<li>a time typed in by hand, unless its own says the same more exactly: a camera&#39;s 14 June 2019 at 10:12 does
+not give way to a typed June 2019;</li>
+<li>the camera, and the language of the text in it, when someone has said what they are;</li>
+<li>the labels and your star that it lacks, and the people, comments and albums of those that go.</li>
+</ul>
+<p>On the <strong>Look-alikes</strong> tab, the line of a group and the card of a photo say what the kept one gets, for example
+&quot;The one kept gets its description.&quot;</p>
 <p>Comments keep their author and time, and from then on whoever may see the kept file may read them,
 whatever the copy&#39;s access was. One <a href="../admin/permissions.html#give-one-photo-its-own-access">pinned to an access of its own</a>
 is not opened to more people.</p>
 <p>The copies then leave your suggested groups. When the kept file is staged in the same category,
 it takes a copy&#39;s place in its group. The copies go to your trash together, as one entry.</p>
-<h2 id="remove-the-copies-of-one-set">Remove the copies of one set<a class="anchor" href="#remove-the-copies-of-one-set" aria-label="Link to this section"></a></h2>
-<ol>
-<li>Open <strong>Staging</strong>, choose the category, and select the <strong>Duplicates</strong> or the <strong>Look-alikes</strong> tab.</li>
-<li>Choose a list at the top.</li>
-<li>Look at a set. If you are not sure which file is better, click <strong>Compare</strong>.</li>
-<li>Click <strong>Remove 1 copy</strong> (on <strong>Duplicates</strong>) or <strong>Remove 1 photo</strong> (on <strong>Look-alikes</strong>). The button
-gives the number of files that go.</li>
-</ol>
-<p>The set leaves the list at once, and a message says how many files were removed, for example
-&quot;2 removed&quot;, with <strong>Undo</strong>. While removals are still running, &quot;◌ 2 applying&quot; shows at the top.</p>
-<p>To keep a different staged file, click <strong>Keep this one</strong> under its tile. It is offered in sets
-within this import and in sets of look-alikes. EiN keeps that file and removes the other staged
-files of the set. A library photo stays whichever file you pick.</p>
-<p>On a computer you can work through the list with the keyboard:</p>
+<h2 id="with-the-keyboard">With the keyboard<a class="anchor" href="#with-the-keyboard" aria-label="Link to this section"></a></h2>
+<p>On a computer, both tabs can be worked through from the keyboard. <kbd>?</kbd> lists the keys.</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>Key</th>
-<th>What it does</th>
+<th>On <strong>Duplicates</strong></th>
+<th>On <strong>Look-alikes</strong></th>
 </tr>
 </thead>
 <tbody><tr>
 <td><kbd>J</kbd> / <kbd>K</kbd></td>
-<td>Mark the next or previous set</td>
+<td>Next / previous row</td>
+<td>Next / previous group or card</td>
 </tr>
 <tr>
 <td><kbd>Enter</kbd></td>
-<td>Remove what the marked set drops</td>
+<td>Remove the row&#39;s copies</td>
+<td>Remove the group, or do what the card&#39;s first button says</td>
 </tr>
 <tr>
-<td><kbd>C</kbd></td>
-<td>Compare the marked set</td>
+<td><kbd>1</kbd> to <kbd>5</kbd></td>
+<td>Keep the row&#39;s photos in its first folder, its second, and so on</td>
+<td></td>
+</tr>
+<tr>
+<td><kbd>Space</kbd></td>
+<td>Show the row&#39;s photos, or hide them</td>
+<td>Show the group&#39;s photos, or hide them; look at the card&#39;s large</td>
+</tr>
+<tr>
+<td><kbd>L</kbd></td>
+<td></td>
+<td>Look through the group, or the cards from this one on</td>
+</tr>
+<tr>
+<td><kbd>X</kbd></td>
+<td></td>
+<td>Keep every version of the card&#39;s photo</td>
 </tr>
 <tr>
 <td><kbd>Z</kbd></td>
-<td>Undo the last removal of this visit</td>
+<td>Undo the last decision</td>
+<td>Undo the last decision</td>
 </tr>
 </tbody></table>
 </div>
-<p>Clicking a set marks it too. All keys are on <a href="../reference/shortcuts.html">Keyboard shortcuts</a>.</p>
-<h2 id="compare-side-by-side">Compare side by side<a class="anchor" href="#compare-side-by-side" aria-label="Link to this section"></a></h2>
-<p><strong>Compare</strong> opens a set&#39;s files large, side by side. You can open it from the
-<strong>Duplicates</strong> and <strong>Look-alikes</strong> tabs, and for exact copies from a badge in <strong>Sort</strong> or on the
-<strong>Files</strong> tab and from the viewer. The dialog is titled
-<strong>Copies</strong> or <strong>Look-alikes</strong>. Under the title, the set&#39;s likeness, the kept file and why it is
-kept appear, for example &quot;97% alike · Keeps IMG_0001.jpg because it has more pixels (4032×3024
-over 1600×1200)&quot;.</p>
-<p>Each file is labelled <strong>Keep · library</strong>, <strong>Keep</strong>, <strong>Drop</strong>, <strong>Library</strong> (a library photo that
-stays) or <strong>Stays</strong>. Under each are its name, where it is (its album, or its folder in staging), its
-full path, its picture size, file size, the time it was taken, the camera,
-and how alike it is. When a file has exact copies of its own, &quot;and 2 byte copies&quot; says so: they
-go with it when it is removed. Under the files, &quot;Click the one to keep.&quot; Click a file you staged to
-keep it instead of the one EiN chose; a library photo cannot be chosen.</p>
+<p>While you look through photos one at a time:</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -491,90 +593,49 @@ keep it instead of the one EiN chose; a library photo cannot be chosen.</p>
 </tr>
 </thead>
 <tbody><tr>
-<td><kbd>←</kbd> / <kbd>→</kbd></td>
-<td>Move between the files</td>
-</tr>
-<tr>
-<td><kbd>K</kbd></td>
-<td>Keep the file in focus instead (staged files only)</td>
+<td><kbd>Space</kbd> or <kbd>→</kbd>, <kbd>←</kbd></td>
+<td>Show the next / previous version</td>
 </tr>
 <tr>
 <td><kbd>Enter</kbd></td>
-<td>Remove the others</td>
+<td>Do what the first button says</td>
+</tr>
+<tr>
+<td><kbd>U</kbd></td>
+<td>Use yours in the album</td>
 </tr>
 <tr>
 <td><kbd>X</kbd></td>
-<td>Not the same picture (look-alikes only)</td>
+<td>Keep every version</td>
+</tr>
+<tr>
+<td><kbd>J</kbd> or <kbd>S</kbd> / <kbd>K</kbd></td>
+<td>Next / previous photo</td>
+</tr>
+<tr>
+<td><kbd>Z</kbd></td>
+<td>Undo the last answer</td>
 </tr>
 <tr>
 <td><kbd>Esc</kbd></td>
-<td>Close without changing anything</td>
+<td>Back to the list</td>
 </tr>
 </tbody></table>
 </div>
-<p>The buttons at the bottom do the same: <strong>Not the same picture</strong> (for look-alikes), <strong>Cancel</strong> and
-<strong>Remove the others</strong>. On a phone, tap a file to keep it and use the buttons.</p>
-<h2 id="say-that-two-look-alikes-are-not-the-same-picture">Say that two look-alikes are not the same picture<a class="anchor" href="#say-that-two-look-alikes-are-not-the-same-picture" aria-label="Link to this section"></a></h2>
-<p>Look-alikes can be wrong: two photos of the same view, or two shots of one moment that the camera
-did not time apart. Click <strong>Not the same picture</strong> on the set or in <strong>Compare</strong>. The set leaves
-the list, and the message &quot;Kept apart: not the same picture&quot; has <strong>Undo</strong>. EiN remembers the
-choice on each staged file and never pairs those files again.</p>
-<p>This choice is not listed on the <strong>Done</strong> tab, so the message&#39;s <strong>Undo</strong> is the only way back in
-the Web UI. Exact copies cannot be kept apart, since their bytes are the same.</p>
-<h2 id="remove-a-whole-list-at-once">Remove a whole list at once<a class="anchor" href="#remove-a-whole-list-at-once" aria-label="Link to this section"></a></h2>
-<p>Three of the four lists have a button at the top that resolves every set needing no look:</p>
-<div class="table-scroll" role="region" tabindex="0"><table>
-<thead>
-<tr>
-<th>List</th>
-<th>Button</th>
-<th>What it removes</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Copies of library photos</strong></td>
-<td><strong>Remove all N copies…</strong></td>
-<td>Every copy</td>
-</tr>
-<tr>
-<td><strong>Copies within this import</strong></td>
-<td><strong>Remove all N copies…</strong></td>
-<td>Every copy but the one kept</td>
-</tr>
-<tr>
-<td><strong>Like library photos</strong></td>
-<td><strong>Remove all smaller versions…</strong></td>
-<td>Only staged photos that are smaller versions of a library photo, at least 95% alike, and that cannot be two shots of a burst</td>
-</tr>
-</tbody></table>
-</div>
-<p><strong>Alike within this import</strong> has no such button: those sets are for you to look at one by one.</p>
-<ol>
-<li>Choose the list and click its <strong>Remove all</strong> button.</li>
-<li>Read the dialog, for example <strong>Remove all copies of library photos?</strong> It explains that each
-copy goes to your trash once the kept file is filled in. It also says that a set whose kept
-file is gone, or that you cannot fill in, is left as it is.</li>
-<li>Click <strong>Remove 120 copies</strong> (or <strong>Remove them</strong> for smaller versions), or <strong>Cancel</strong>.</li>
-</ol>
-<p>A bar shows the progress, for example &quot;Removing copies of library photos: 40 so far, 80
-left&quot;. <strong>Stop</strong> ends the run once the batch being removed is done; the button reads
-<strong>Stopping…</strong> until then. Both stay in view on every tab of the category, so you can go on to
-another tab while it runs. On another page of EiN, a message at the foot of the screen shows the
-progress and has <strong>Stop</strong>, and the bar is back when you return to the category. Keep EiN open until
-the run ends: closing it stops the run, and the browser asks first. When the run ends, one message says how many files were removed and
-has <strong>Undo</strong> for the whole run. Each set is checked again right before it is removed, so a set that
-changed meanwhile is left alone.</p>
 <h2 id="undo-a-removal">Undo a removal<a class="anchor" href="#undo-a-removal" aria-label="Link to this section"></a></h2>
 <p>Nothing is deleted outright. Every removal can be taken back:</p>
 <ul>
-<li>with <strong>Undo</strong> in the message that follows it;</li>
-<li>with <kbd>Z</kbd> on the <strong>Duplicates</strong> and <strong>Look-alikes</strong> tabs or in <strong>Sort</strong>, for removals made during this visit to the category;</li>
-<li>from the <strong>Done</strong> tab, where each removal is one entry, for example &quot;3 copies of 2 photos
-removed&quot; or &quot;1 look-alike of 1 photo removed&quot;, with <strong>Undo</strong>. See <a href="staging.html">Sorting in staging</a>.</li>
+<li>with <strong>Undo</strong> on the line that stands where the row, group or card was;</li>
+<li>with <strong>Undo</strong> in the message that follows <strong>Remove all</strong>, for all of its rows, or a removal that ended while you were elsewhere;</li>
+<li>with <kbd>Z</kbd> on the two tabs;</li>
+<li>from the <strong>Done</strong> tab, where each removal is an entry, for example &quot;60 copies removed from Camera&quot;, &quot;33 copies
+removed, kept in Christmas at Nan&#39;s&quot; or &quot;10 look-alikes of 10 photos removed&quot;. A removal of more than 250 photos
+is several. See <a href="staging.html#done-what-you-decided-and-undo">Sorting in staging</a>.</li>
 </ul>
-<p>Undo brings the copies back where they were, with their places in their groups, and they are
-listed as copies again. What the kept file gained stays, since it overwrote nothing.</p>
-<p>Each removal is also one entry on your Trash page, named for example &quot;Duplicates from Phone: 3
+<p>Undo brings the files back where they were, with their places in their groups, and they are
+listed as copies again. What the kept file gained stays, since it overwrote nothing. When yours was used in an album
+instead, Undo puts the library photo back in every place it had, and yours back in staging.</p>
+<p>Each removal is also an entry on your Trash page, named for example &quot;Duplicates from Phone: 3
 copies&quot; or &quot;Look-alikes from Phone: 1 look-alike&quot;. Undo is the better way back, because it also puts the copies back into their groups.
 The Trash page is described on <a href="../guide/profile.html">Your profile, favourites and trash</a>.</p>
 <h2 id="when-something-looks-wrong">When something looks wrong<a class="anchor" href="#when-something-looks-wrong" aria-label="Link to this section"></a></h2>
@@ -587,44 +648,44 @@ The Trash page is described on <a href="../guide/profile.html">Your profile, fav
 </tr>
 </thead>
 <tbody><tr>
-<td>&quot;perhaps two shots of a burst: same size, same camera, same second&quot;</td>
-<td>The files may be two shots rather than one picture twice</td>
-<td><strong>Compare</strong> them. If they differ, click <strong>Not the same picture</strong></td>
+<td>&quot;1 photo was left as it is: it changed in the meantime&quot;</td>
+<td>It was moved, removed or changed after the page read it</td>
+<td>Look at what is left in the list, which has been read again</td>
 </tr>
 <tr>
-<td>&quot;a staged one has more pixels than the library’s&quot;</td>
-<td>Your new file is larger than the library photo, but the library photo is still the one kept</td>
-<td>To keep both, click <strong>Not the same picture</strong> and file your photo like any other. You can then remove the smaller one from its album yourself, as <a href="albums.html">Albums</a> describes</td>
+<td>&quot;… was left as it is: the photo it is a copy of is gone or changed&quot;</td>
+<td>The file it was a copy of is no longer there with the same bytes</td>
+<td>Nothing to do. EiN checks every finding each hour, and the copy becomes a file like any other</td>
 </tr>
 <tr>
-<td>&quot;files in other folders stay&quot;</td>
-<td>A copy lies in another category</td>
-<td>Remove it from that category&#39;s own tab</td>
+<td>&quot;3 files were copies of photos that have moved or gone.&quot;</td>
+<td>The same, found before you removed anything</td>
+<td>Click <strong>Look for their originals again</strong> to have it checked now</td>
 </tr>
 <tr>
-<td>&quot;its original is gone or changed: nothing is dropped&quot;</td>
-<td>The kept file is no longer there with the same bytes. <strong>Remove</strong> is greyed out</td>
-<td>Nothing to do. EiN checks every finding each hour, and the set changes or goes away</td>
+<td>&quot;… was left as it is: you may not change the photo kept, which would gain from it&quot;</td>
+<td>You may not change the library photo, and a copy holds something it would gain</td>
+<td>Ask someone who may change that photo, or, if what the copy holds does not matter, discard it in the <strong>Nodes</strong> view of the <strong>Files</strong> tab</td>
 </tr>
 <tr>
-<td>&quot;you cannot write the kept one, which would gain from the others&quot;</td>
-<td>You may not change the library photo, and a copy holds something it would gain. <strong>Remove</strong> is greyed out</td>
-<td>Ask someone who may change that photo, or, if what the copy holds does not matter, discard it on the <strong>Files</strong> tab (its <strong>Nodes</strong> view lists copies too)</td>
+<td>&quot;The one kept would get the others&#39; description, and you may not change it.&quot;</td>
+<td>The same, for look-alikes</td>
+<td><strong>Keep both</strong>, or ask someone who may change that photo</td>
 </tr>
 <tr>
-<td>&quot;it changed: look again&quot;</td>
-<td>The set changed after the page read it</td>
-<td>Open the tab again</td>
+<td>&quot;You cannot put this one in its place in Family 2021.&quot;</td>
+<td>You may not change that album or the photo in it, or the album is on a storage of its own</td>
+<td>Ask someone who may change the album. If you may file into it, choose <strong>Keep both</strong> and file yours like any other</td>
 </tr>
 <tr>
-<td>&quot;look-alikes are for you to look at: Remove all leaves them&quot;</td>
-<td><strong>Remove all</strong> skips this set</td>
-<td>Look at it and use <strong>Remove</strong>, <strong>Keep this one</strong> or <strong>Not the same picture</strong></td>
+<td>A group of lesser versions holds a picture that is another shot</td>
+<td>The two are so alike that EiN took them for one</td>
+<td>Click <strong>Keep both</strong> on it before you remove the group, or <strong>Undo</strong> afterwards</td>
 </tr>
 <tr>
-<td>The message &quot;Left as it is: …&quot; after <strong>Remove</strong></td>
-<td>The set changed before the removal ran, so nothing was removed. This also happens after <strong>Keep this one</strong> on the only staged photo beside a library photo, since nothing else is left to remove</td>
-<td>Look at the set again. To keep both pictures, use <strong>Not the same picture</strong></td>
+<td>A folder opened from a row looks empty in the <strong>Media</strong> view</td>
+<td>It holds only copies, which that view leaves out</td>
+<td>Choose <strong>Nodes</strong> at the end of the tab row, which lists every file</td>
 </tr>
 <tr>
 <td>A copy you expected is not listed</td>
@@ -645,11 +706,17 @@ aside without processing it. You do not need to check for copies before you uplo
 <p>Everything the two tabs do is a <code>staging</code> subcommand you can run yourself in
 <a href="../shell/terminal.html">EiN&#39;s terminal</a>:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
-staging duplicates inbox --counts                    <span class="hljs-comment"># copies and look-alikes in the inbox, by kind</span>
-staging duplicates inbox --exact --<span class="hljs-built_in">where</span> library     <span class="hljs-comment"># the sets of copies of library photos</span>
-staging dedupe inbox --apply --exact --<span class="hljs-built_in">where</span> library --dry-run   <span class="hljs-comment"># what Remove all would do</span>
-staging separate &lt;file&gt; &lt;other&gt;                      <span class="hljs-comment"># these files are not the same picture</span></code></pre></div>
-<p><code>staging dedupe</code> must be run by the owner of the staging area, since the copies go to their trash.
+staging duplicates inbox --counts                     <span class="hljs-comment"># copies and look-alikes in the inbox, by kind</span>
+staging duplicates inbox --by folder                  <span class="hljs-comment"># the copies, by the folders they lie in</span>
+staging duplicates inbox --near                       <span class="hljs-comment"># the look-alikes, each set with its key</span>
+staging dedupe inbox --apply --exact --<span class="hljs-built_in">where</span> library --dry-run   <span class="hljs-comment"># what removing every copy of a library photo would do</span>
+staging dedupe inbox &lt;key&gt;… --keep-in &lt;folder&gt;        <span class="hljs-comment"># keep these photos in that folder</span>
+staging dedupe inbox &lt;key&gt;… --from &lt;folder&gt;           <span class="hljs-comment"># remove only what lies in that folder</span>
+staging replace &lt;library photo&gt; &lt;staged file&gt; --dry-run          <span class="hljs-comment"># put yours in the library photo&#x27;s place</span>
+staging separate --mutual &lt;file&gt; &lt;other&gt;…             <span class="hljs-comment"># these files are not the same picture</span></code></pre></div>
+<p>A set&#39;s key, such as <code>exact:01J8…</code>, begins its line in the list of <code>staging duplicates</code>.</p>
+<p><code>staging dedupe</code> and <code>staging replace</code> must be run by the owner of the staging area, since what goes
+goes to their trash.
 Every flag is in the <a href="commands.html#staging"><code>staging</code> reference</a>, and the
 administrator&#39;s side of staging is on <a href="staging-admin.html">Staging and importing for administrators</a>.</p>
 
@@ -659,7 +726,7 @@ administrator&#39;s side of staging is on <a href="staging-admin.html">Staging a
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/archive/duplicates.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#copies-look-alikes-and-bursts">Copies, look-alikes and bursts</a></li><li><a href="#an-exact-copy-shows-its-original">An exact copy shows its original</a></li><li><a href="#where-duplicates-are-marked">Where duplicates are marked</a></li><li class="nested"><a href="#in-sort-and-on-the-files-tab">In Sort and on the Files tab</a></li><li class="nested"><a href="#in-the-viewer">In the viewer</a></li><li class="nested"><a href="#bursts-become-stacks">Bursts become stacks</a></li><li><a href="#the-duplicates-and-look-alikes-tabs">The Duplicates and Look-alikes tabs</a></li><li class="nested"><a href="#reading-a-set">Reading a set</a></li><li class="nested"><a href="#which-copy-is-kept">Which copy is kept</a></li><li class="nested"><a href="#what-the-kept-one-gains">What the kept one gains</a></li><li><a href="#remove-the-copies-of-one-set">Remove the copies of one set</a></li><li><a href="#compare-side-by-side">Compare side by side</a></li><li><a href="#say-that-two-look-alikes-are-not-the-same-picture">Say that two look-alikes are not the same picture</a></li><li><a href="#remove-a-whole-list-at-once">Remove a whole list at once</a></li><li><a href="#undo-a-removal">Undo a removal</a></li><li><a href="#when-something-looks-wrong">When something looks wrong</a></li><li><a href="#copies-already-in-the-library">Copies already in the library</a></li><li><a href="#from-the-shell">From the shell</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#copies-look-alikes-and-bursts">Copies, look-alikes and bursts</a></li><li><a href="#an-exact-copy-shows-its-original">An exact copy shows its original</a></li><li><a href="#where-duplicates-are-marked">Where duplicates are marked</a></li><li class="nested"><a href="#in-sort-and-on-the-files-tab">In Sort and on the Files tab</a></li><li class="nested"><a href="#in-the-viewer">In the viewer</a></li><li class="nested"><a href="#bursts-become-stacks">Bursts become stacks</a></li><li><a href="#the-duplicates-tab">The Duplicates tab</a></li><li class="nested"><a href="#photos-the-library-already-has">Photos the library already has</a></li><li class="nested"><a href="#photos-twice-in-the-import">Photos twice in the import</a></li><li class="nested"><a href="#leave-single-photos-out">Leave single photos out</a></li><li class="nested"><a href="#while-it-runs-and-after">While it runs, and after</a></li><li><a href="#the-look-alikes-tab">The Look-alikes tab</a></li><li class="nested"><a href="#lesser-versions">Lesser versions</a></li><li class="nested"><a href="#for-you-to-judge">For you to judge</a></li><li class="nested"><a href="#look-through-them-one-at-a-time">Look through them one at a time</a></li><li class="nested"><a href="#use-yours-in-the-album-instead">Use yours in the album instead</a></li><li class="nested"><a href="#keep-both">Keep both</a></li><li><a href="#which-copy-is-kept">Which copy is kept</a></li><li><a href="#what-the-kept-one-gains">What the kept one gains</a></li><li><a href="#with-the-keyboard">With the keyboard</a></li><li><a href="#undo-a-removal">Undo a removal</a></li><li><a href="#when-something-looks-wrong">When something looks wrong</a></li><li><a href="#copies-already-in-the-library">Copies already in the library</a></li><li><a href="#from-the-shell">From the shell</a></li></ul></aside>
     </div>
   </body>
 </html>

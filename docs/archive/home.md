@@ -32,9 +32,11 @@ The same rings stand above the feed on the **Media** page; see
 
 1. Press a ring. The story opens over the whole window, on black.
 2. At the top, a thin bar for each picture of that year fills as the picture shows; each picture
-   stays 5 seconds. Under the bars it says how long ago it was, such as "7 years ago", and the
-   date, such as "25 December 2019".
-3. The story plays that year's pictures in the order they were taken, up to 24 of them, then moves
+   stays 5 seconds, and a video plays, with its sound, for up to 30.
+   Under the bars it says how long ago it was, such as "7 years ago", and the date, such as "25 December 2019".
+3. At the bottom it says which album the picture is in, and its description when it has one. For a
+   picture in several albums it is the one the file itself lies in.
+4. The story plays that year's pictures in the order they were taken, up to 24 of them, then moves
    on to the next earlier year with pictures from this day, through every year that has
    pictures. After the last picture of the oldest year, it closes.
 
@@ -43,6 +45,7 @@ The same rings stand above the feed on the **Media** page; see
 | Go to the next picture         | Tap or click anywhere but the left third                                                            | <kbd>→</kbd>      |
 | Go back a picture              | Tap or click the left third                                                                         | <kbd>←</kbd>      |
 | Pause, and play again          | Hold your finger or the mouse button down, and let go to play on; or press **Pause**, then **Play** | <kbd>Space</kbd>  |
+| Turn a video's sound off or on | **Mute**, **Unmute**                                                                                | <kbd>M</kbd>      |
 | See the pictures in the viewer | **Open in the lightbox**                                                                            |                   |
 | Close the story                | **Close**                                                                                           | <kbd>Esc</kbd>    |
 
@@ -56,9 +59,11 @@ A few things work differently from a slideshow in the viewer:
   only; see [Watch a slideshow](viewer.md#watch-a-slideshow).
 - Each picture pans and zooms slowly whatever your **Ken Burns effect** preference says. On a device
   set to reduce motion, the pictures stay still.
-- A video shows as a still from it, and a recording as an empty slide. Use **Open in the lightbox**
-  to play them.
-- While a picture is still loading, its bar waits, so a slow picture still gets its full time.
+- Only the first 30 seconds of a video play. Use **Open in the lightbox** to see all of it. A video
+  your browser cannot play shows as a still from it.
+- A video starts muted when the browser does not let a page play sound by itself.
+- A recording shows as an empty slide. Use **Open in the lightbox** to play it.
+- While a picture or video is still loading, its bar waits, so a slow one still gets its full time.
 
 While the story plays, your screen is kept from going to sleep.
 

@@ -6,28 +6,38 @@ album, making one, filling it, changing it, and acting on the pictures in it.
 
 ## Browse the albums
 
-Choose **Albums** in the sidebar, under **Browse**. The page lists every album you may see, with
-their number under the title, for example **29 albums**.
+Choose **Albums** in the sidebar, under **Browse**. The page has every album you may see, with
+their number under the title, for example **29 albums**, on the three tabs that
+[every page of things](../guide/interface.md#start-cards-and-list) has.
 
-![The Albums page: a grid of album cards with covers, titles and dates, under a Filter albums box and the Newest first sort](../../assets/shots/albums.webp "Each card shows the album's cover, its name, its dates and how many items it holds.")
+![The Albums page on its Start tab: two shelves of album cards, Newest and This time of year, each card with a cover, a name, dates and a count, under the tabs Start, Cards and List, with a Filter albums… box and the Newest first sort at their right](../../assets/shots/albums.webp "Start has the albums on shelves: the newest, and those from this time of the year in the years before. A label that several albums carry has a shelf of its own.")
 
-Each card shows:
+**Start** has these shelves, each when there is something for it:
 
-- the album's cover, with the number of items it holds in the corner;
+| Shelf                          | What is on it                                                                                                                                   |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Newest**                     | The 20 albums with the latest dates                                                                                                             |
+| **This time of year**          | The largest album from around today's date in each of the years before, the latest year first; one that went on for weeks is left out           |
+| A label, such as **Christmas** | The newest albums that carry it, for each label at least four albums carry, up to 12 labels. The title opens all of them on the **Search** page |
+
+**Cards** and **List** have every album. Each card shows:
+
+- the album's cover, which goes through more of its pictures as the pointer crosses it;
 - its name;
 - its dates, from the first picture to the last, or the span someone set (see
   [Change an album's name, description and dates](#change-an-albums-name-description-and-dates));
-- its labels, if it has any.
+- how many items it holds, at the right.
 
-Rest the pointer on a card to read the album's description. A card with a photo icon instead of a
-picture belongs to an album with nothing to show yet, such as one that holds only documents.
+Rest the pointer on a card to read the album's description. A card with letters instead of a
+picture belongs to an album with nothing to show yet, such as one that holds only documents. **List**
+has the same as lines, under each year, or under each letter when they are sorted by name.
 
-To narrow the list, type in **Filter albums…**. It matches the album's name as you type. Case and
-accents do not matter, and every word must appear, in any order: `wellington christmas` finds
-"Christmas in Wellington". The **×** in the box clears it. When nothing matches, the page says
-`No albums found matching "<what you typed>"`.
+To narrow the albums, type in **Filter albums…**. It matches the album's name as you type:
+`wellington christmas` finds "Christmas in Wellington". The **×** in the box clears it. When nothing
+matches, the page says `No albums found matching "<what you typed>"`.
 
-**Sort** orders the cards. EiN remembers your choice in this browser.
+**Sort** orders the cards and the lines. EiN remembers your choice in this browser. By date, the
+albums without one come last, in the list under **No date**.
 
 | Choice                         | Order                                      |
 | ------------------------------ | ------------------------------------------ |
@@ -36,10 +46,10 @@ accents do not matter, and every word must appear, in any order: `wellington chr
 | **Name (A-Z)**                 | Alphabetical by name                       |
 | **Most items**                 | The albums holding the most pictures first |
 
-Sorted by date, the page has a rail at its right edge, **Scroll through time**, that marks the years
+Sorted by date, **Cards** has a rail at its right edge, **Scroll through time**, that marks the years
 with albums; drag along it to jump through them.
 
-The list holds the albums people made. The albums that [staging](staging.md) suggests for your
+The page has the albums people made. The albums that [staging](staging.md) suggests for your
 uploads stay in your staging area until you file them, so they are not here.
 
 On an archive with no albums yet, the page says **No albums yet** and, if you are signed in, offers
@@ -128,7 +138,7 @@ tab of its **Edit** dialog.
 
 ## What an album page shows
 
-![An album page, Sailing in the archipelago: dates, title and "All logged-in users" over the cover, the Upload and Edit buttons, the Search the album box with All, Images, Video and Oldest first at its right, the Media, Map and Info tabs under it, and the pictures of 4 August 2025](../../assets/shots/album.webp "An album opens on its pictures, one section for each day they were taken.")
+![An album page, Sailing in the archipelago: dates, title and "All logged-in users" over the cover, the Upload and Edit buttons, the Media, Map and Info tabs with the Search the album box and its choices at their right, and the pictures of 4 August 2025](../../assets/shots/album.webp "An album opens on its pictures, one section for each day they were taken.")
 
 The header holds, from the top:
 
@@ -159,7 +169,7 @@ address (`?tab=map`, `?tab=info`, `?tab=trip`), so a link can open the album on 
 
 ### The Media tab
 
-- **Search the album**, the box above the tabs, finds pictures in this album alone; see
+- **Search the album**, the box beside the tabs, finds pictures in this album alone; see
   [Search inside an album](#search-inside-an-album).
 - **Show** narrows the grid to one kind: **All**, **Images**, **Video**, **Audio** or
   **Documents**. It offers only the kinds the album holds, and is not there at all when the album
@@ -169,9 +179,9 @@ address (`?tab=map`, `?tab=info`, `?tab=trip`), so a link can open the album on 
 
 #### Search inside an album
 
-The box above the tabs on the Media tab, **Search the album — words, or type @ to pick someone**,
+The box at the right of the tabs on the Media tab, **Search the album — words, or type @ to pick someone**,
 searches the pictures of this album and nothing else. It stays at the top with the tabs while you
-scroll; on a phone it floats at the bottom of the screen instead.
+scroll; on a phone it is above the tabs, and floats at the bottom of the screen once you scroll.
 
 - **`@` and a name** picks a person, a location or a label from the list that opens, as in
   [search](search.md#pick-something-exactly-with-). The list offers only the people in this

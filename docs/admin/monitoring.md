@@ -171,6 +171,8 @@ access-log /archive/albums/Wrenfield_Summer_1987 --event download --event downlo
 audit --sid session-01JC4ZK3E2 --no-pipeline
 ```
 
+A command that makes many changes for one decision can mark them all with the decision's id, as filing and discarding from [staging](../archive/staging.md) do. `audit -v` shows it as `decision` beside such a change, and `audit --decision=<id>` lists all that was changed for it, however old. Changes with no `decision` were not marked.
+
 EiN keeps sign-ins and downloads for a year: the `access-log-purger` service removes older ones, after **Days the access log keeps sign-ins and downloads** ([`CFG_ACCESS_LOG_RETENTION_DAYS`](../reference/settings.md#cfg_access_log_retention_days), 0 keeps them for good). Changes are kept for good, as [Trace a result back to its cause](../concepts/pipelines.md#trace-a-result-back-to-its-cause) describes.
 
 ## Ask in the terminal

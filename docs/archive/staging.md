@@ -26,9 +26,9 @@ Only filing makes the files visible to anyone else. Every decision can be undone
 
 ![Four ways in (Upload, drag and drop, SFTP or WebDAV, a zip or Takeout) lead to a category folder in your staging area, where files go through arriving, being prepared and being grouped and become a suggested album in a lane; from there they are filed into the library as a new album or into an album already there, or discarded to your trash](../diagrams/staging-flow.svg "A file's way through staging: nothing reaches the shared library until you file it")
 
-Until a file is filed, the views of the whole library leave it out: the Media page and its
-counts, the map, On this day, search, and how many files a person is in (`person-list`). The
-faces and voices in it are found all the same, and count once the file is filed.
+Until a file is filed, nobody else sees it, and the views of the whole library leave it out: the
+map, On this day, search, and how many files a person is in (`person-list`). The faces and voices in it are found all the same, and count once the file is filed. Your own
+[Media page](media.md#hide-what-is-in-your-staging) does show it, unless **Hide staging** is on.
 
 > [!NOTE]
 > Staging is only for people who are signed in. A visitor browsing without an account does not see
@@ -106,10 +106,18 @@ Screenshots are left out, and the count on the Sort tab does not include the car
 - each folder with pictures **naming no camera**, with where they seem to come from, such as "from a
   messenger". **Camera…** at the top right says which registered camera took them
   ([Say which camera took a picture](cameras.md#say-which-camera-took-a-picture)): all of them, or
-  those of the rows you tick. A folder's name opens it on the **Files** tab.
+  those of the rows you tick. A folder's name opens it on the **Files** tab. The folders of a Google
+  Photos export are one row, **Google Photos export**; the arrow at its right shows them, each with
+  its own box to tick and its own ✕.
+
+Not sure whose camera it was? Click one of a row's small pictures. It opens in the viewer, and the
+arrow keys step through all of the row's pictures.
 
 The ✕ of a row ("Leave them without a camera, stop asking") puts its pictures aside for good; the
 message that follows has **Undo**.
+
+To answer later, fold the card to one line with the arrow at its top right. It stays folded for that
+category, in the browser you use, until you open it again.
 
 ## Categories
 
@@ -155,18 +163,20 @@ folder on screen (see [Files: folders and moving](#files-folders-and-moving)). Y
 files anywhere on the page, on any tab, and they go into the category on screen; a folder dropped
 there keeps its structure.
 
-The page has six tabs, and a category opens on **Files**:
+The page has these tabs, and a category opens on **Files**:
 
-| Tab             | What it is for                                                               | Its number                |
-| --------------- | ---------------------------------------------------------------------------- | ------------------------- |
-| **Files**       | The category's folders and files                                             | Files held                |
-| **Sort**        | Deciding the suggested albums, one after another                             | Groups                    |
-| **Duplicates**  | Exact copies, to remove                                                      | Exact copies              |
-| **Look-alikes** | The same picture in other bytes, such as a smaller version, for you to judge | Look-alikes               |
-| **Done**        | What was decided here, with **Undo**                                         | Files filed and discarded |
-| **Info**        | How to get files into it: its folder, SFTP and a phone backup                |                           |
+| Tab               | What it is for                                                                        | Its number                |
+| ----------------- | ------------------------------------------------------------------------------------- | ------------------------- |
+| **Files**         | The category's folders and files                                                      | Files held                |
+| **Sort**          | Deciding the suggested albums, one after another                                      | Groups                    |
+| **Duplicates**    | Exact copies, to remove a folder at a time                                            | Exact copies              |
+| **Look-alikes**   | The same picture in other bytes: lesser versions to remove, and some to judge         | Look-alikes               |
+| **Google albums** | The albums you had in Google Photos, while a Takeout export here has any to decide on | Albums to decide on       |
+| **Done**          | What was decided here, with **Undo**                                                  | Files filed and discarded |
+| **Info**          | How to get files into it: its folder, SFTP and a phone backup                         |                           |
 
 The **Duplicates** and **Look-alikes** tabs have a page of their own: [Duplicates](duplicates.md).
+**Google albums** is [further down](#google-albums-the-albums-you-had-in-google-photos).
 
 ## Sort: the stream of suggested albums
 
@@ -342,6 +352,10 @@ once they are filed. A new album is shared the way your new albums are, as the a
 it up (see [Access](../guide/access.md)). Filed into an existing album,
 the files are shared the way that album is. An album you may only look at is refused before
 anything moves: "You can't add to “Christmas 1975”."
+
+A link (`ln -s`) you put in your staging is not filed, nor is a file you name by a path through one:
+"nothing was filed: … is a link, which leads to …". File what it leads to instead, or discard the
+link. A link inside a folder is filed along with the folder.
 
 ### File part of a group
 
@@ -601,7 +615,8 @@ page. Undo, here or on the Done tab, puts them back where they were." Choose **D
 message has **Undo**.
 
 When a folder holds no pictures, videos or recordings, **Media** says so, adding "Nodes shows every
-file, whatever its type." when it holds other files or folders. An empty category says "Nothing in
+file, whatever its type." when it holds other files or folders. **Media** leaves
+[exact copies](duplicates.md) out, so a folder of copies alone looks empty there too; **Nodes** lists them. An empty category says "Nothing in
 Box 3 yet" (with its own name) and offers **Upload**, which picks files into it.
 
 ## Info: getting files in
@@ -615,6 +630,34 @@ The **Info** tab says how to get files into the category besides **Upload**:
   here**, which has the app's photo backup send into it; see
   [Back up your phone automatically](../guide/phone.md#back-up-your-phone-automatically).
 
+## Google albums: the albums you had in Google Photos
+
+A [Google Takeout export](importing.md#a-google-takeout-export) has a folder for each of your albums, and puts an
+album's photo there and in the folder of its year too. Whichever of the two copies you keep, EiN remembers which photos
+the album had. The **Google albums** tab lists the albums, newest first, each with its days, some of its pictures (choose
+one to look through them) and where its photos are now, for example "42 photos: 30 in staging, 12 in the library".
+Under that is the album in the library that has most of them already, when there is one.
+
+- **Create album** makes it an album in your library. The dialog starts with the name and the description it had in
+  Google Photos.
+- **Add to existing…** puts its photos in an album you have already. The one that has most of them is suggested; find
+  any other by name.
+- **Ignore** takes it off the list. Ignored albums are under **N ignored** below the list, each with **Bring back**.
+
+Photos still in staging are filed into the album. Photos the library has already stay where they are and are linked
+into the album, so nothing is stored twice.
+
+Tick several albums, or all of them with the box at the top, for **Create N albums…** and **Ignore N albums**. The
+dialog lists the albums that will be made, and what you choose under **Access** goes for all of them. Each becomes an
+album of its own, with its name from Google Photos.
+
+Each album has **Undo** in its message and on the **Done** tab: the photos that were filed come back to staging, the
+links are taken out, and the album is on the list again.
+
+"N no longer here" counts photos that are neither in staging nor in the library, such as those you discarded. An album
+with none left can only be ignored. When you file the group **Sort** made of an album's folder, the album leaves this list too, once all of its photos are in the album you
+filed it in.
+
 ## Done: what you decided, and Undo
 
 The **Done** tab lists what was decided in the category, newest first, 50 at a time (**Show
@@ -622,20 +665,35 @@ older** for more). At the top: "N filed · M discarded". **Everything** shows ev
 **Regrouping** shows only the changes you made to the groups.
 
 Each row shows when it happened and what it was: "86 files → Christmas at the cottage" with the
-album as a link, "12 files discarded", "Split “A week in London”", "“Christmas Eve · 24 Dec
+album as a link, "30 files and 12 from the library → Summer at the lake" for a Google album, "12 files discarded", "33 copies removed, kept in Christmas at Nan's", "IMG_1200.JPG → Family 2021, in place of IMG_1200.jpg", "Split “A week in London”", "“Christmas Eve · 24 Dec
 1975” is not for Christmas 1975", and so on, with the groups it touched. Badges: **only you** for a private album, **kept** for a change
 the organizer keeps, **in part** for a decision that stopped part-way. Each row has **Undo**, or
 "undone" and the time once it is undone.
 
 Undo puts things back:
 
-- filed files move back into staging, and an album the decision made is removed once it is empty;
-- discarded files come back from the trash, as long as they are still there;
+- filed files move back into staging, with who can see them as it was before, and an album the
+  decision made is removed once it is empty;
+- photos of the library that a Google album's decision linked into an album are taken out of it, and stay
+  where they are;
+- discarded files come back from the trash, as long as they are still there, and what was deleted from
+  it for good is named by its trash batch;
+- a library photo that [yours took the place of](duplicates.md#use-yours-in-the-album-instead) comes back from the
+  trash to every place it had, and yours comes back to staging;
 - the groups get their pictures back, and a change of the groups stops applying;
 - **Not this album** gives the group its candidates back.
 
-The message says "Undone:" and what was undone. A file that was moved after the decision stays where it is: "Undone in
-part: some files have moved since, and stay where they are".
+The message says "Undone:" and what was undone. What somebody changed after the decision is left
+alone, and the message says so:
+
+- a file that was moved stays where it is: "Undone in part: some files have moved since, and stay
+  where they are";
+- a file that comes back but was shared in another way than the album keeps that: "Undone in part:
+  some of what it changed was changed since, and stays as it is".
+
+If an undo stops part-way, because EiN was restarted say, press **Undo** again and it does the rest.
+Filing into an album that an administrator keeps on a mounted storage of its own cannot be undone, and
+Undo says so: move the files back to staging yourself.
 
 A new album may belong to someone else once it is made, and you may only look at it (the
 administrator's [default sharing](../admin/permissions.md#the-default-sharing) decides). You can
@@ -657,20 +715,23 @@ header has the pen to rename it, the [Add to existing](#add-to-existing) button,
 
 ## If something goes differently
 
-| What you see                                                            | What it means                                                                                  | What to do                                                                                     |
-| ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| **No groups yet**                                                       | The files are still being read, or the organizer has not grouped them yet                      | Wait a few minutes                                                                             |
-| **Still indexing** on a group                                           | Some of its pictures are still being read                                                      | Decide later, or go ahead; the group may still change                                          |
-| "it changed while you were deciding; look again"                        | The organizer changed the group after you opened it                                            | Look at the group, then **Retry**, or **Dismiss**                                              |
-| "You can't add to “…”."                                                 | The album is one you may only look at                                                          | Choose another album, or ask whoever owns it                                                   |
-| "Nothing is proposed for it: …"                                         | EiN has nothing to suggest                                                                     | Choose yourself: a new album, any album, or discard                                            |
-| **Remove** is greyed out in **Edit**                                    | The category still holds files                                                                 | Move or discard its files first                                                                |
-| "nothing was filed: … cannot be moved, as you may not change …"         | A photo or folder it names is not yours, so nothing was changed and no album was made          | Ask an administrator to give it to you, with `staging-owner-repair --user <your name> --apply` |
-| "Undone in part: some files have moved since, …"                        | Some files were moved after the decision                                                       | Look for them in the place they were moved to                                                  |
-| "Undone in part: the files are back, but not ruby's yet: …"             | They were filed before EiN kept a record of whose they were                                    | Ask an administrator to run the command it names                                               |
-| "Undone in part: some files are back, but still the default owner's: …" | The files are in another folder as well, or were hidden or closed to you while they were filed | Take them out of the other folder and wait an hour, or ask an administrator                    |
-| "you may only look at … now, and it is not known to be as you made it"  | The album has changed since you made it, or was made before EiN kept a record of that          | Ask an administrator to undo it                                                                |
-| "… is there again: move it away to undo this"                           | A file or group has the place in staging that Undo needs                                       | Move or rename it, then **Undo** again on the **Done** tab                                     |
+| What you see                                                                        | What it means                                                                                  | What to do                                                                                                                                 |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| **No groups yet**                                                                   | The files are still being read, or the organizer has not grouped them yet                      | Wait a few minutes                                                                                                                         |
+| **Still indexing** on a group                                                       | Some of its pictures are still being read                                                      | Decide later, or go ahead; the group may still change                                                                                      |
+| "it changed while you were deciding; look again"                                    | The organizer changed the group after you opened it                                            | Look at the group, then **Retry**, or **Dismiss**                                                                                          |
+| "You can't add to “…”."                                                             | The album is one you may only look at                                                          | Choose another album, or ask whoever owns it                                                                                               |
+| "Nothing is proposed for it: …"                                                     | EiN has nothing to suggest                                                                     | Choose yourself: a new album, any album, or discard                                                                                        |
+| **Remove** is greyed out in **Edit**                                                | The category still holds files                                                                 | Move or discard its files first                                                                                                            |
+| "nothing was filed: … cannot be moved, as you may not change …"                     | A photo or folder it names is not yours, so nothing was changed and no album was made          | Ask an administrator to give it to you, with `staging-owner-repair --user <your name> --apply`                                             |
+| "Undone in part: some files have moved since, …"                                    | Some files were moved after the decision                                                       | Look for them in the place they were moved to                                                                                              |
+| "Undone in part: the files are back, but not ruby's yet: …"                         | They were filed before EiN kept a record of whose they were                                    | Ask an administrator to run the command it names                                                                                           |
+| "Undone in part: some files are back, but still the default owner's: …"             | The files are in another folder as well, or were hidden or closed to you while they were filed | Take them out of the other folder and wait an hour, or ask an administrator                                                                |
+| "you may only look at … now, and it is not known to be as you made it"              | The album has changed since you made it, or was made before EiN kept a record of that          | Ask an administrator to undo it                                                                                                            |
+| "…, which its files came from, is not there any more: make that folder again first" | The folder in staging the files came from was deleted                                          | Make the folder again under that name, then **Undo** again                                                                                 |
+| "… of its files are hidden or closed to you: …"                                     | Some of the discarded files are hidden, and hidden things are not shown now                    | [Show what is hidden](../guide/access.md#hide-something-from-your-own-sign-in), then **Undo** again; an administrator cannot do it for you |
+| "its files are in the trash in …, which you cannot reach: …"                        | An administrator discarded them, into their own trash                                          | Ask an administrator to undo it                                                                                                            |
+| "… is there again: move it away to undo this"                                       | A file or group has the place in staging that Undo needs                                       | Move or rename it, then **Undo** again on the **Done** tab                                                                                 |
 
 The commands behind these pages, for use in the terminal, are under `staging` in the
 [Archive commands](commands.md#staging).

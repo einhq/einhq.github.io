@@ -91,12 +91,27 @@ cameras; see
 1. Open **Search** in the sidebar, or choose **Search for "…"** in the finder. The header reads
    **Search** and **Search by name, date or @mention**.
 2. Type in the box, **Search, or type @ to pick something by name**, and press <kbd>Enter</kbd>.
-3. The results appear as cards, 60 at a time, with more as you scroll. A card shows the name, a
-   cover picture and the kind. Click a card to open its page.
-4. When a module adds kinds to the devices, narrow the results with **Show**: **All**,
-   or one of the kinds.
-5. Order them with **Sort**: **Relevance** (the default), **Name (A-Z)**, **Newest first** or
-   **Oldest first**.
+3. The results appear on the three tabs that [every page of things](interface.md#start-cards-and-list)
+   has. **Start** has a shelf for each kind of thing found, whose title opens all of that kind, and
+   above them, when you asked with words, the **Best matches** of every kind. **Cards** and **List**
+   have all of them in one order, with more as you scroll. Click a card or a line to open its page.
+4. When more than one kind was found, a row above the results names each, with its icon and how many
+   there are. Choose one to see only those, and **All** or the same one again to see everything.
+5. Order **Cards** and **List** with **Sort**: **Relevance** (the default), **Name (A-Z)**,
+   **Newest first** or **Oldest first**.
+
+Different kinds of things stand side by side here, so each has its colour: in the row that names them,
+on the ground under a card's name, and in the icon before a line of the list.
+
+| Kind      | Colour | From        |
+| --------- | ------ | ----------- |
+| Albums    | Blue   | the Archive |
+| People    | Violet | the Archive |
+| Locations | Teal   | the Archive |
+| Cameras   | Green  | the Archive |
+| Devices   | Orange | EiN         |
+| Recipes   | Red    | Recipes     |
+| Games     | Yellow | Games       |
 
 When nothing is found, the page says **No results found**.
 
@@ -133,7 +148,7 @@ With no recent search and no module to offer a section, the page says **Search f
 
 ### Share or keep a search
 
-The address in your browser holds the whole search: the words, the chips, **Show** and **Sort**.
+The address in your browser holds the whole search: the words, the chips, the kind, **Sort** and the tab.
 So a search can be linked, and the browser's Back and Forward step through your searches. Copy the
 address to send a search to someone in the family, or to come back to it later. Whoever opens the
 link sees only what they are allowed to see. To keep a search in your sidebar, see
@@ -144,14 +159,14 @@ link sees only what they are allowed to see. To keep a search in your sidebar, s
 EiN's search is one command, `search`, and the modules supply what it searches. A module plugs in
 by the names of its commands and by its manifest:
 
-| What a module gives                                | What it adds to search                                                                             |
-| -------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `search-<x>` commands                              | Hits for the words of a search; `search` asks every one on the path and puts the hits together     |
-| `subject-<kind>` commands                          | What a person, location or camera picked with `@` has                                              |
-| Node types marked `searchable` in its manifest     | The kinds the Search page finds and offers under **Show**, and the things the finder finds by name |
-| Panels for the Search page                         | The sections shown before you search, and what a search for one label adds                         |
-| A reader for the box, named by `CFG_SEARCH_PARSER` | How a sentence is read into chips                                                                  |
-| A command finder, named by `CFG_COMMAND_FINDER`    | Commands found by what they are for, in the finder                                                 |
+| What a module gives                                | What it adds to search                                                                         |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `search-<x>` commands                              | Hits for the words of a search; `search` asks every one on the path and puts the hits together |
+| `subject-<kind>` commands                          | What a person, location or camera picked with `@` has                                          |
+| Node types marked `searchable` in its manifest     | The kinds the Search page finds, each in its colour, and the things the finder finds by name   |
+| Panels for the Search page                         | The sections shown before you search, and what a search for one label adds                     |
+| A reader for the box, named by `CFG_SEARCH_PARSER` | How a sentence is read into chips                                                              |
+| A command finder, named by `CFG_COMMAND_FINDER`    | Commands found by what they are for, in the finder                                             |
 
 EiN itself brings one provider, `search-device`, and one kind, **Devices**. The Archive
 brings the providers for albums, people, locations, cameras, tracks, media and documents, and the

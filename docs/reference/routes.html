@@ -269,6 +269,10 @@ it would without it. You never get an error for a mistyped parameter.</p>
 </tr>
 </thead>
 <tbody><tr>
+<td><code>/search</code>, <code>/devices</code></td>
+<td>Left out (<strong>Start</strong>), <code>cards</code> (<strong>Cards</strong>), <code>list</code> (<strong>List</strong>); <code>/people</code> also <code>unidentified</code> (<strong>Unidentified</strong>)</td>
+</tr>
+<tr>
 <td><code>/profile</code></td>
 <td><code>account</code> (<strong>Account</strong>), <code>preferences</code> (<strong>Preferences</strong>), <code>security</code> (<strong>Security</strong>)</td>
 </tr>
@@ -637,7 +641,8 @@ under a free name, <code>IMG_0001 (2).jpg</code> beside a taken one, and the pip
 upload. The answer to the last piece, and to any later <code>HEAD</code>, names it in <code>Content-Location</code>.</li>
 <li><strong>Limits:</strong> an account&#39;s uploads that have begun and not arrived whole may come to at most
 <a href="settings.html#cfg_upload_spool_gb"><code>CFG_UPLOAD_SPOOL_GB</code></a> together, 20 GB unless the administrator
-changes it. An upload no piece has reached for
+changes it. A larger file is answered 413. One that fits once the uploads before it have arrived is
+answered 429: ask again a little later, as EiN&#39;s own pages do. An upload no piece has reached for
 <a href="settings.html#cfg_upload_expires_hours"><code>CFG_UPLOAD_EXPIRES_HOURS</code></a>, 24 hours, is removed, and
 <code>Upload-Expires</code> says when that is.</li>
 </ul>
@@ -692,7 +697,7 @@ is <code>/cameras/Canon_EOS_5D_Mark_III</code>. Addresses with <code>&lt;path&gt
 </tr>
 <tr>
 <td><code>/people/unknown</code></td>
-<td>The people EiN has seen or heard but nobody has named</td>
+<td>Opens the <strong>Unidentified</strong> tab of <code>/people</code>, keeping the query</td>
 </tr>
 <tr>
 <td><code>/family</code></td>
@@ -835,8 +840,12 @@ its own too, which is mostly useful for linking to it.</p>
 </tr>
 </thead>
 <tbody><tr>
+<td><code>/albums</code>, <code>/people</code>, <code>/locations</code>, <code>/cameras</code></td>
+<td>Left out (<strong>Start</strong>), <code>cards</code> (<strong>Cards</strong>), <code>list</code> (<strong>List</strong>)</td>
+</tr>
+<tr>
 <td><code>/people/&lt;name&gt;</code></td>
-<td><code>timeline</code> (<strong>Timeline</strong>), <code>info</code> (<strong>Info</strong>), <code>media</code> (<strong>Media</strong>), <code>faces</code> (<strong>Faces</strong>), <code>voices</code> (<strong>Heard in</strong>), <code>family</code> (<strong>Family</strong>), <code>homes</code> (<strong>Homes</strong>)</td>
+<td><code>timeline</code> (<strong>Timeline</strong>), <code>info</code> (<strong>Info</strong>), <code>media</code> (<strong>Media</strong>), <code>faces</code> (<strong>Faces</strong>), <code>voices</code> (<strong>Heard in</strong>), <code>family</code> (<strong>Family</strong>), <code>homes</code> (<strong>Homes</strong>), <code>files</code> (<strong>Files</strong>)</td>
 </tr>
 <tr>
 <td><code>/albums/&lt;path&gt;</code></td>
@@ -930,17 +939,17 @@ left out, so a plain <code>/map</code> stays plain.</p>
 <td>On <strong>Faces</strong>, only the faces somebody marked as doubtful</td>
 </tr>
 <tr>
-<td><code>/people/unknown</code></td>
+<td><code>/people?tab=unidentified</code></td>
 <td><code>sort</code></td>
 <td><code>faces</code> (the default) or <code>created</code></td>
 </tr>
 <tr>
-<td><code>/people/unknown</code></td>
+<td><code>/people?tab=unidentified</code></td>
 <td><code>min</code></td>
 <td>Seen at least this many times: <code>0</code>, <code>2</code>, <code>5</code>, <code>10</code> or <code>50</code></td>
 </tr>
 <tr>
-<td><code>/people/unknown</code></td>
+<td><code>/people?tab=unidentified</code></td>
 <td><code>person</code></td>
 <td>The unknown person open for review</td>
 </tr>

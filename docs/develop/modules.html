@@ -338,7 +338,7 @@ aliases (<code>@recipes/…</code>).</p>
 </tr>
 <tr>
 <td><code>nodeTypes</code></td>
-<td>The node types it defines, for the documentation; one with a <code>root</code> is what an <code>@</code> in the search box completes to</td>
+<td>The node types it defines, for the documentation; one with a <code>root</code> is what an <code>@</code> in the search box completes to, and a <code>searchable</code> one is found on the Search page, with its own icon and colour</td>
 </tr>
 <tr>
 <td><code>ui.routes</code></td>
@@ -711,6 +711,67 @@ bare <code>Intl.DateTimeFormat</code> follow the browser&#39;s language instead,
 12-hour clock. <code>deno lint</code> refuses those in a page (the rule <code>ein/ui-date-locale</code>): <code>toLocaleDateString</code>,
 <code>toLocaleTimeString</code>, <code>toLocaleString</code> on what reads as a date, and an <code>Intl.DateTimeFormat</code> without
 a locale. A number&#39;s <code>toLocaleString()</code> stays allowed.</p>
+<h3 id="a-page-of-things">A page of things<a class="anchor" href="#a-page-of-things" aria-label="Link to this section"></a></h3>
+<p>A page that lists things people know by their looks, as recipes are, takes the parts EiN&#39;s own pages
+of <a href="../guide/interface.html#start-cards-and-list">albums, people and devices</a> are made of, all from
+<code>@ein/ui/components</code>:</p>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it draws</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>BrowsePage</code></td>
+<td>The header with <strong>Start</strong>, <strong>Cards</strong> and <strong>List</strong>, the filter box as <code>input</code> and the <code>choices</code> beside it. It keeps the tab in the address, and hands the one to draw to its child</td>
+</tr>
+<tr>
+<td><code>Shelf</code></td>
+<td>A row of cards that scrolls sideways and goes round. Without <code>items</code> it stands with empty cards, and with none it is not there. <code>onNear</code> is the moment to ask for what only it shows</td>
+</tr>
+<tr>
+<td><code>CardGrid</code></td>
+<td>Every card, those near the screen drawn</td>
+</tr>
+<tr>
+<td><code>EntityCard</code></td>
+<td>One thing: its <code>cover</code>, a path in EiN&#39;s tree, its <code>title</code>, a line of <code>description</code>, and <code>flip</code>, the pictures the pointer goes through</td>
+</tr>
+<tr>
+<td><code>NameList</code></td>
+<td>A line for each, in columns, and what they stand under as <code>group</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>Put names in order with <code>compareNames</code> and group a list by <code>initialOf</code>, both from <code>@ein/ui/lib</code>: they
+follow the <a href="../reference/settings.html#cfg_language">archive&#39;s language</a>, where <code>localeCompare</code> would
+follow each reader&#39;s browser.</p>
+<p>Here <code>recipe-list</code> also answers <code>cover</code>, the path of a recipe&#39;s picture, and <code>routeOf</code> gives the
+address of a recipe&#39;s page:</p>
+<div class="code" data-lang="tsx"><pre tabindex="0"><code>export const handle = { fullBleed: true };
+
+const keyOf = (recipe: Recipe) =&gt; recipe.path;
+const card = (recipe: Recipe) =&gt; &lt;EntityCard title={recipe.title} href={routeOf(recipe)} type='recipe' cover={recipe.cover} /&gt;;
+
+export default function Recipes() {
+  const [text, setText] = useUrlParam('q');
+  const { data } = useCommand&lt;Recipe[]&gt;('recipe-list');
+  const shown = (data ?? []).filter((recipe) =&gt; matchesText([recipe.title], text));
+  return (
+    &lt;BrowsePage title='Recipes' pattern='mixed' narrowed={Boolean(text)} input={&lt;ListFilterInput value={text} onChange={setText} what='recipes' /&gt;}&gt;
+      {(view) =&gt; {
+        if (view === 'start') return &lt;Shelf title='Newest' items={data?.slice(0, 20)} itemKey={keyOf}&gt;{card}&lt;/Shelf&gt;;
+        if (view === 'cards') return &lt;CardGrid items={shown} itemKey={keyOf}&gt;{card}&lt;/CardGrid&gt;;
+        return &lt;NameList items={shown} itemKey={keyOf} line={(recipe) =&gt; ({ name: recipe.title, href: routeOf(recipe), cover: recipe.cover })} /&gt;;
+      }}
+    &lt;/BrowsePage&gt;
+  );
+}</code></pre></div>
+<p><code>narrowed</code> says that the box or a choice leaves only some of them: <strong>Start</strong> then asks for the cards
+instead of the shelves. <code>CardLookProvider</code> around cards says what they have in common, such as the
+<code>aspect</code> of their pictures. The cards on the Search page are EiN&#39;s to draw, with the icon, colour and
+facts that the type&#39;s <a href="manifest.html#nodetypes"><code>nodeTypes</code></a> entry names.</p>
 <h3 id="where-an-entry-opens-a-route">Where an entry opens a route<a class="anchor" href="#where-an-entry-opens-a-route" aria-label="Link to this section"></a></h3>
 <p>A module gives the Web UI entries and routes, nothing more. Each entry says where its route
 opens:</p>
@@ -2759,7 +2820,7 @@ show them afterwards.</p>
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/develop/modules.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#what-a-module-is">What a module is</a></li><li><a href="#before-you-start">Before you start</a></li><li><a href="#lay-out-the-module">Lay out the module</a></li><li><a href="#write-the-manifest">Write the manifest</a></li><li><a href="#add-a-command-in-bash">Add a command in bash</a></li><li><a href="#add-a-command-in-typescript">Add a command in TypeScript</a></li><li><a href="#try-the-module-on-your-ein">Try the module on your EiN</a></li><li><a href="#change-it-and-see-the-change">Change it and see the change</a></li><li><a href="#add-a-page-and-a-sidebar-entry">Add a page and a sidebar entry</a></li><li class="nested"><a href="#where-an-entry-opens-a-route">Where an entry opens a route</a></li><li class="nested"><a href="#a-web-worker-for-a-page">A Web Worker for a page</a></li><li><a href="#add-a-setting">Add a setting</a></li><li class="nested"><a href="#give-a-settings-view">Give a settings view</a></li><li><a href="#run-something-in-the-background">Run something in the background</a></li><li><a href="#talk-live-with-a-page">Talk live with a page</a></li><li class="nested"><a href="#a-conversation-a-socket">A conversation: a socket</a></li><li class="nested"><a href="#one-writer-many-readers-a-stream">One writer, many readers: a stream</a></li><li class="nested"><a href="#who-may-open-them-and-how-they-end">Who may open them, and how they end</a></li><li class="nested"><a href="#someone-with-no-account-here">Someone with no account here</a></li><li><a href="#react-to-changes-with-pipelines">React to changes with pipelines</a></li><li><a href="#plug-into-search-the-home-page-and-other-places">Plug into search, the home page and other places</a></li><li><a href="#offer-cards-to-dashboards">Offer cards to dashboards</a></li><li><a href="#offer-games">Offer games</a></li><li class="nested"><a href="#where-games-are">Where games are</a></li><li class="nested"><a href="#the-drop-in">The drop-in</a></li><li class="nested"><a href="#the-list-command">The list command</a></li><li class="nested"><a href="#the-page-and-the-card">The page and the card</a></li><li class="nested"><a href="#the-adapter">The adapter</a></li><li class="nested"><a href="#the-engine-in-a-worker">The engine in a worker</a></li><li class="nested"><a href="#saves">Saves</a></li><li class="nested"><a href="#dropped-files">Dropped files</a></li><li class="nested"><a href="#playing-together">Playing together</a></li><li><a href="#write-documentation-for-it">Write documentation for it</a></li><li><a href="#use-another-module">Use another module</a></li><li><a href="#test-it">Test it</a></li><li><a href="#publish-it">Publish it</a></li><li><a href="#remove-it">Remove it</a></li><li><a href="#if-something-goes-differently">If something goes differently</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#what-a-module-is">What a module is</a></li><li><a href="#before-you-start">Before you start</a></li><li><a href="#lay-out-the-module">Lay out the module</a></li><li><a href="#write-the-manifest">Write the manifest</a></li><li><a href="#add-a-command-in-bash">Add a command in bash</a></li><li><a href="#add-a-command-in-typescript">Add a command in TypeScript</a></li><li><a href="#try-the-module-on-your-ein">Try the module on your EiN</a></li><li><a href="#change-it-and-see-the-change">Change it and see the change</a></li><li><a href="#add-a-page-and-a-sidebar-entry">Add a page and a sidebar entry</a></li><li class="nested"><a href="#a-page-of-things">A page of things</a></li><li class="nested"><a href="#where-an-entry-opens-a-route">Where an entry opens a route</a></li><li class="nested"><a href="#a-web-worker-for-a-page">A Web Worker for a page</a></li><li><a href="#add-a-setting">Add a setting</a></li><li class="nested"><a href="#give-a-settings-view">Give a settings view</a></li><li><a href="#run-something-in-the-background">Run something in the background</a></li><li><a href="#talk-live-with-a-page">Talk live with a page</a></li><li class="nested"><a href="#a-conversation-a-socket">A conversation: a socket</a></li><li class="nested"><a href="#one-writer-many-readers-a-stream">One writer, many readers: a stream</a></li><li class="nested"><a href="#who-may-open-them-and-how-they-end">Who may open them, and how they end</a></li><li class="nested"><a href="#someone-with-no-account-here">Someone with no account here</a></li><li><a href="#react-to-changes-with-pipelines">React to changes with pipelines</a></li><li><a href="#plug-into-search-the-home-page-and-other-places">Plug into search, the home page and other places</a></li><li><a href="#offer-cards-to-dashboards">Offer cards to dashboards</a></li><li><a href="#offer-games">Offer games</a></li><li class="nested"><a href="#where-games-are">Where games are</a></li><li class="nested"><a href="#the-drop-in">The drop-in</a></li><li class="nested"><a href="#the-list-command">The list command</a></li><li class="nested"><a href="#the-page-and-the-card">The page and the card</a></li><li class="nested"><a href="#the-adapter">The adapter</a></li><li class="nested"><a href="#the-engine-in-a-worker">The engine in a worker</a></li><li class="nested"><a href="#saves">Saves</a></li><li class="nested"><a href="#dropped-files">Dropped files</a></li><li class="nested"><a href="#playing-together">Playing together</a></li><li><a href="#write-documentation-for-it">Write documentation for it</a></li><li><a href="#use-another-module">Use another module</a></li><li><a href="#test-it">Test it</a></li><li><a href="#publish-it">Publish it</a></li><li><a href="#remove-it">Remove it</a></li><li><a href="#if-something-goes-differently">If something goes differently</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
     </div>
   </body>
 </html>

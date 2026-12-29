@@ -126,8 +126,9 @@ browser. The finder in the top bar and the Search page itself are EiN&#39;s own,
 <code>@</code>, and see what the box understood as chips you can remove one by one. The address in the browser
 holds the whole search, so a search can be linked, and the browser&#39;s Back and Forward step through
 your searches.</p>
-<p>Every search finds only what you are allowed to see. Files still in your staging area are left out
-until they are filed (<a href="staging.html">Sorting in staging</a>), unless <strong>Show only mine</strong> is on.</p>
+<p>Every search finds only what you are allowed to see. The Media page also finds the files still in
+your staging area, unless <strong>Hide staging</strong> is on; every other search leaves them out until they are
+filed (<a href="staging.html">Sorting in staging</a>).</p>
 <h2 id="find-photos-videos-recordings-and-documents">Find photos, videos, recordings and documents<a class="anchor" href="#find-photos-videos-recordings-and-documents" aria-label="Link to this section"></a></h2>
 <p>The Media page shows everything as a feed, newest first, until you ask it something. Then it turns
 into a search, with the best matches first in one grid.</p>
@@ -201,10 +202,10 @@ show a different number in another search.</p>
 <p>A search of chips alone, such as a person, a label or a year, has nothing to rank by: a picture is
 either in it or not. Its results show newest first, without percentages, and with the date rail
 beside them when they span enough dates.</p>
-<h3 id="show-only-your-own-files">Show only your own files<a class="anchor" href="#show-only-your-own-files" aria-label="Link to this section"></a></h3>
-<p><strong>Show only mine</strong> (only when you are signed in) limits the page, both the feed and a search, to
-the files you added yourself, those still in your staging included. EiN remembers the choice in this browser, not in your account. The
-Media page&#39;s other controls, its layouts and label pills, are covered in
+<h3 id="leave-out-your-staging">Leave out your staging<a class="anchor" href="#leave-out-your-staging" aria-label="Link to this section"></a></h3>
+<p><strong>Hide staging</strong> (only when you are signed in) leaves the files still in your staging out of the
+page, both the feed and a search. EiN remembers the choice in this browser, not in your account. The
+Media page&#39;s other controls, its layouts and labels, are covered in
 <a href="media.html#the-media-page">Media, Year and labels</a>.</p>
 <h2 id="write-what-you-are-looking-for">Write what you are looking for<a class="anchor" href="#write-what-you-are-looking-for" aria-label="Link to this section"></a></h2>
 <p>You can type a whole sentence. When you press <kbd>Enter</kbd>, the box turns what it understands
@@ -385,7 +386,7 @@ cannot be sent, a red message says <code>the picture could not be sent</code>, f
 <a href="viewer.html#the-details-panel">details panel</a> shows <strong>Similar</strong>, a strip of the nearest pictures, and
 <strong>Show all</strong> opens the same search on the Media page.</p>
 <h2 id="narrow-by-label">Narrow by label<a class="anchor" href="#narrow-by-label" aria-label="Link to this section"></a></h2>
-<p>Above the results, a row of label pills shows the labels the results carry, each with a count.
+<p>Above the results, a line of words has the labels the results carry, each with a count.
 Click one to add it to the search as a chip, such as <code>#harbour</code>. A label that every result carries
 is left out, as it would narrow nothing.</p>
 <p>A label shown anywhere else in EiN, on a picture or an album, opens the Search page for that label
@@ -395,9 +396,10 @@ that look like that label but do not carry it yet;
 and teach EiN what the label means.</p>
 <h2 id="find-albums-people-locations-and-cameras">Find albums, people, locations and cameras<a class="anchor" href="#find-albums-people-locations-and-cameras" aria-label="Link to this section"></a></h2>
 <p>The Search page finds the things pictures belong to. <a href="../guide/search.html#the-search-page">The Search page</a>
-explains its box, <strong>Show</strong> and <strong>Sort</strong>; with the Archive, <strong>Show</strong> offers <strong>All</strong>, <strong>Albums</strong>,
-<strong>People</strong>, <strong>Locations</strong>, <strong>Cameras</strong> and <strong>Devices</strong>, and an album&#39;s card also shows its dates and how many
-files it holds.</p>
+explains its box, its tabs and what colour each kind has. With the Archive, it finds <strong>Albums</strong>,
+<strong>People</strong>, <strong>Locations</strong> and <strong>Cameras</strong> beside your <strong>Devices</strong>. An album&#39;s card says when it is from,
+a person&#39;s when they lived and a location&#39;s which town it is in, and the picture on an album&#39;s, a location&#39;s or a
+camera&#39;s card goes through others of the same thing as the pointer crosses it.</p>
 <p>What each kind is found by:</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
@@ -410,7 +412,7 @@ files it holds.</p>
 <tbody><tr>
 <td>Albums</td>
 <td>Name, description, and what their pictures show</td>
-<td><code>album christmas</code> sets <strong>Show</strong> to <strong>Albums</strong> and finds the Christmas albums, such as Christmas 1975 and Christmas in Wellington</td>
+<td><code>album christmas</code> keeps to <strong>Albums</strong> and finds the Christmas albums, such as Christmas 1975 and Christmas in Wellington</td>
 </tr>
 <tr>
 <td>People</td>
@@ -437,20 +439,19 @@ Helen before an album called Helen Okafor in Falmouth and before a letter she si
 an album that carries it or holds a picture that does. A year alone also matches an album whose
 name carries it: <code>album christmas 1975</code> finds Christmas 1975 even when its scans have no date.</p>
 <h3 id="start-from-people-places-years-and-labels">Start from people, places, years and labels<a class="anchor" href="#start-from-people-places-years-and-labels" aria-label="Link to this section"></a></h3>
-<figure class="shot"><a href="../../assets/shots/search-page@2x.webp"><img src="../../assets/shots/search-page.webp" srcset="../../assets/shots/search-page.webp 1x, ../../assets/shots/search-page@2x.webp 2x" alt="The Search page before a search: the box with the Show choices All, Albums, People, Locations and Cameras and the Sort menu, and below it rows of People, Locations, Years and Labels" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>Before you type, the Search page offers places to start: the people and locations with the most pictures, every year, and the labels.</figcaption></figure>
+<figure class="shot"><a href="../../assets/shots/search-page@2x.webp"><img src="../../assets/shots/search-page.webp" srcset="../../assets/shots/search-page.webp 1x, ../../assets/shots/search-page@2x.webp 2x" alt="The Search page before a search: its box and the Sort menu, and below them a shelf of people with violet under their names and a shelf of locations with green under theirs" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>Before you type, the Search page offers places to start: your family and the locations with the most pictures, each kind in its colour, and further down every year and the labels.</figcaption></figure>
 <p>Before you type, the Search page shows your <strong>Recent searches</strong>
 (<a href="../guide/search.html#before-you-search">Before you search</a>), and under them the Archive&#39;s rows:</p>
 <ul>
-<li><strong>People</strong>: you and your closest family, then the others by name, in the order of the <a href="people.html#the-people-page">People page</a>.</li>
-<li><strong>Locations</strong>: up to 16 locations that have a place on the map, as small maps, those placed from
-the most geotagged pictures first.</li>
+<li><strong>People</strong>: you and your closest family, then others with a portrait by name, up to 24 of them.</li>
+<li><strong>Locations</strong>: the 16 locations most pictures were taken at, each as its photo or a small map.</li>
 <li><strong>Years</strong>: every year with something in it, each opening that year on the
 <a href="media.html#the-year-page">Year page</a>.</li>
 <li><strong>Labels</strong>: every label, the most used first, then suggested labels marked with a sparkle: words
 that at least five pictures look like although nothing carries them yet. Pointing at one shows
 <strong>A suggested label: N pictures look like it, and nothing carries it yet</strong>.</li>
 </ul>
-<p><strong>See all</strong> beside People, Locations and Years opens the <strong>People</strong>, <strong>Locations</strong> or <strong>Year</strong>
+<p><strong>People</strong> and <strong>Locations</strong> are links to their pages, and <strong>See all</strong> beside Years opens the <strong>Year</strong>
 page. A section with nothing to show is left out.</p>
 <p>With the assistant installed, it can search for you too: ask it in
 <a href="../assistant/chat.html">Chat</a>, and an answer that comes from a search offers <strong>Show in search</strong> to
@@ -556,7 +557,7 @@ as <a href="commands.html#search-media"><code>search-media</code></a>, are in <a
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/archive/search.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#two-pages-for-searching">Two pages for searching</a></li><li><a href="#find-photos-videos-recordings-and-documents">Find photos, videos, recordings and documents</a></li><li class="nested"><a href="#what-your-words-are-compared-with">What your words are compared with</a></li><li class="nested"><a href="#match-percentages">Match percentages</a></li><li class="nested"><a href="#show-only-your-own-files">Show only your own files</a></li><li><a href="#write-what-you-are-looking-for">Write what you are looking for</a></li><li class="nested"><a href="#the-chips">The chips</a></li><li class="nested"><a href="#see-what-the-box-understood">See what the box understood</a></li><li class="nested"><a href="#pick-something-exactly-with-">Pick something exactly with @</a></li><li><a href="#search-with-a-picture">Search with a picture</a></li><li><a href="#narrow-by-label">Narrow by label</a></li><li><a href="#find-albums-people-locations-and-cameras">Find albums, people, locations and cameras</a></li><li class="nested"><a href="#start-from-people-places-years-and-labels">Start from people, places, years and labels</a></li><li><a href="#what-needs-the-media-service-and-a-language-model">What needs the media service and a language model</a></li><li class="nested"><a href="#when-the-media-service-is-not-answering">When the media service is not answering</a></li><li><a href="#search-from-the-terminal">Search from the terminal</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#two-pages-for-searching">Two pages for searching</a></li><li><a href="#find-photos-videos-recordings-and-documents">Find photos, videos, recordings and documents</a></li><li class="nested"><a href="#what-your-words-are-compared-with">What your words are compared with</a></li><li class="nested"><a href="#match-percentages">Match percentages</a></li><li class="nested"><a href="#leave-out-your-staging">Leave out your staging</a></li><li><a href="#write-what-you-are-looking-for">Write what you are looking for</a></li><li class="nested"><a href="#the-chips">The chips</a></li><li class="nested"><a href="#see-what-the-box-understood">See what the box understood</a></li><li class="nested"><a href="#pick-something-exactly-with-">Pick something exactly with @</a></li><li><a href="#search-with-a-picture">Search with a picture</a></li><li><a href="#narrow-by-label">Narrow by label</a></li><li><a href="#find-albums-people-locations-and-cameras">Find albums, people, locations and cameras</a></li><li class="nested"><a href="#start-from-people-places-years-and-labels">Start from people, places, years and labels</a></li><li><a href="#what-needs-the-media-service-and-a-language-model">What needs the media service and a language model</a></li><li class="nested"><a href="#when-the-media-service-is-not-answering">When the media service is not answering</a></li><li><a href="#search-from-the-terminal">Search from the terminal</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
     </div>
   </body>
 </html>

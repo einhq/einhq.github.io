@@ -18,8 +18,9 @@ Both pages have the same kind of search box. You can write a sentence, pick some
 holds the whole search, so a search can be linked, and the browser's Back and Forward step through
 your searches.
 
-Every search finds only what you are allowed to see. Files still in your staging area are left out
-until they are filed ([Sorting in staging](staging.md)), unless **Show only mine** is on.
+Every search finds only what you are allowed to see. The Media page also finds the files still in
+your staging area, unless **Hide staging** is on; every other search leaves them out until they are
+filed ([Sorting in staging](staging.md)).
 
 ## Find photos, videos, recordings and documents
 
@@ -72,11 +73,11 @@ A search of chips alone, such as a person, a label or a year, has nothing to ran
 either in it or not. Its results show newest first, without percentages, and with the date rail
 beside them when they span enough dates.
 
-### Show only your own files
+### Leave out your staging
 
-**Show only mine** (only when you are signed in) limits the page, both the feed and a search, to
-the files you added yourself, those still in your staging included. EiN remembers the choice in this browser, not in your account. The
-Media page's other controls, its layouts and label pills, are covered in
+**Hide staging** (only when you are signed in) leaves the files still in your staging out of the
+page, both the feed and a search. EiN remembers the choice in this browser, not in your account. The
+Media page's other controls, its layouts and labels, are covered in
 [Media, Year and labels](media.md#the-media-page).
 
 ## Write what you are looking for
@@ -213,7 +214,7 @@ To find pictures like one that is already in the archive, open it in the [viewer
 
 ## Narrow by label
 
-Above the results, a row of label pills shows the labels the results carry, each with a count.
+Above the results, a line of words has the labels the results carry, each with a count.
 Click one to add it to the search as a chip, such as `#harbour`. A label that every result carries
 is left out, as it would narrow nothing.
 
@@ -226,18 +227,19 @@ and teach EiN what the label means.
 ## Find albums, people, locations and cameras
 
 The Search page finds the things pictures belong to. [The Search page](../guide/search.md#the-search-page)
-explains its box, **Show** and **Sort**; with the Archive, **Show** offers **All**, **Albums**,
-**People**, **Locations**, **Cameras** and **Devices**, and an album's card also shows its dates and how many
-files it holds.
+explains its box, its tabs and what colour each kind has. With the Archive, it finds **Albums**,
+**People**, **Locations** and **Cameras** beside your **Devices**. An album's card says when it is from,
+a person's when they lived and a location's which town it is in, and the picture on an album's, a location's or a
+camera's card goes through others of the same thing as the pointer crosses it.
 
 What each kind is found by:
 
-| Kind      | Found by                                                                                                                                         | Try it in the Wrenfield demo                                                                                                     |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| Albums    | Name, description, and what their pictures show                                                                                                  | `album christmas` sets **Show** to **Albums** and finds the Christmas albums, such as Christmas 1975 and Christmas in Wellington |
-| People    | Name; every word must match the same person. A first name and surname find them without their middle names, or with one half of a double surname | `helen okafor`                                                                                                                   |
-| Locations | Name                                                                                                                                             | `falmouth`                                                                                                                       |
-| Cameras   | Name, make, model or serial number                                                                                                               | `lumix` finds Peggy's Lumix                                                                                                      |
+| Kind      | Found by                                                                                                                                         | Try it in the Wrenfield demo                                                                                             |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| Albums    | Name, description, and what their pictures show                                                                                                  | `album christmas` keeps to **Albums** and finds the Christmas albums, such as Christmas 1975 and Christmas in Wellington |
+| People    | Name; every word must match the same person. A first name and surname find them without their middle names, or with one half of a double surname | `helen okafor`                                                                                                           |
+| Locations | Name                                                                                                                                             | `falmouth`                                                                                                               |
+| Cameras   | Name, make, model or serial number                                                                                                               | `lumix` finds Peggy's Lumix                                                                                              |
 
 A person's name typed in whole words, even without the middle names, finds the person ahead of the
 albums named after them and of the pictures with their name written in them: `helen okafor` puts
@@ -250,21 +252,20 @@ name carries it: `album christmas 1975` finds Christmas 1975 even when its scans
 
 ### Start from people, places, years and labels
 
-![The Search page before a search: the box with the Show choices All, Albums, People, Locations and Cameras and the Sort menu, and below it rows of People, Locations, Years and Labels](../../assets/shots/search-page.webp "Before you type, the Search page offers places to start: the people and locations with the most pictures, every year, and the labels.")
+![The Search page before a search: its box and the Sort menu, and below them a shelf of people with violet under their names and a shelf of locations with green under theirs](../../assets/shots/search-page.webp "Before you type, the Search page offers places to start: your family and the locations with the most pictures, each kind in its colour, and further down every year and the labels.")
 
 Before you type, the Search page shows your **Recent searches**
 ([Before you search](../guide/search.md#before-you-search)), and under them the Archive's rows:
 
-- **People**: you and your closest family, then the others by name, in the order of the [People page](people.md#the-people-page).
-- **Locations**: up to 16 locations that have a place on the map, as small maps, those placed from
-  the most geotagged pictures first.
+- **People**: you and your closest family, then others with a portrait by name, up to 24 of them.
+- **Locations**: the 16 locations most pictures were taken at, each as its photo or a small map.
 - **Years**: every year with something in it, each opening that year on the
   [Year page](media.md#the-year-page).
 - **Labels**: every label, the most used first, then suggested labels marked with a sparkle: words
   that at least five pictures look like although nothing carries them yet. Pointing at one shows
   **A suggested label: N pictures look like it, and nothing carries it yet**.
 
-**See all** beside People, Locations and Years opens the **People**, **Locations** or **Year**
+**People** and **Locations** are links to their pages, and **See all** beside Years opens the **Year**
 page. A section with nothing to show is left out.
 
 With the assistant installed, it can search for you too: ask it in

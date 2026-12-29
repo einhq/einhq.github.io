@@ -82,32 +82,34 @@ With `JSON_OUTPUT=1`: The new recipe: path, title, its facts, ingredients, steps
 
 ### `recipe-list`
 
-List the recipes, by title or the newest first, in a category or with words in their title.
+List the recipes, by title, the newest first or the quickest first, in a category, ready within a time or with words in their title.
 
 <small>reads only</small>
 
 ```text
-recipe-list [--category=<string>] [--sort=<string>] [--limit=<number>] [--after=<string>] <text>
+recipe-list [--category=<string>] [--max-minutes=<number>] [--sort=<string>] [--limit=<number>] [--after=<string>] <text>
 ```
 
 | Argument | What it is             |
 | -------- | ---------------------- |
 | `<text>` | words the title holds. |
 
-| Option                | What it does                                     |
-| --------------------- | ------------------------------------------------ |
-| `--category=<string>` | only the recipes in this category.               |
-| `--sort=<string>`     | title (the default) or newest.                   |
-| `--limit=<number>`    | how many to list, 48 unless said.                |
-| `--after=<string>`    | the next page, as the previous page answered it. |
+| Option                   | What it does                                                                                |
+| ------------------------ | ------------------------------------------------------------------------------------------- |
+| `--category=<string>`    | only the recipes in this category.                                                          |
+| `--max-minutes=<number>` | only the recipes ready within this many minutes, of those that say their time.              |
+| `--sort=<string>`        | title (the default), newest, or quickest, which lists only the recipes that say their time. |
+| `--limit=<number>`       | how many to list, 48 unless said.                                                           |
+| `--after=<string>`       | the next page, as the previous page answered it.                                            |
 
 ```bash
 recipe-list
 recipe-list --category Baking
 recipe-list cake --sort newest
+recipe-list --max-minutes 30 --sort quickest
 ```
 
-With `JSON_OUTPUT=1`: recipes (path, title, description, serves, totalMinutes, difficulty, rating, categories, lang, site), and next when there are more.
+With `JSON_OUTPUT=1`: recipes (path, title, description, serves, totalMinutes, difficulty, rating, categories, lang, site, cover), and next when there are more.
 
 ### `recipe-rename`
 

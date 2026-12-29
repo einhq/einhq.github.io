@@ -6,7 +6,7 @@ The **Media** page shows every photo, video, recording and document you may see,
 
 Open **Media** in the sidebar. The page is headed **Media**, "Photos, videos, audio and documents", with a search box and its controls under the title.
 
-![The Media page: the search box, the Show only mine switch, the layouts Default, Days and Months, the kinds All, Images, Video, Audio and Documents, and pictures in sections headed 29 June 2026 and 1 May 2026](../../assets/shots/media.webp "With nothing typed in the box, the Media page is a feed of everything you may see, newest first.")
+![The Media page: the search box, the Hide staging switch, the layouts Default, Days and Months, the kinds All, Images, Video, Audio and Documents, and pictures in sections headed 22, 21 and 20 November 2026](../../assets/shots/media.webp "With nothing typed in the box, the Media page is a feed of everything you may see, newest first.")
 
 The page works in two ways:
 
@@ -23,7 +23,7 @@ The page works in two ways:
 - Click a picture to open it in the viewer, where the arrows walk through the feed. The viewer's "N of M" counter is not shown here, because the feed loads part of the archive at a time. [Viewing photos, videos and recordings](viewer.md) covers the viewer.
 - On a phone, in the **Default** layout, pinch the grid to fit between 2 and 5 pictures across.
 
-Files in your staging area are not in the feed, and not in the page's searches, until you file them into an album. See [Sorting in staging](staging.md).
+Files still in your staging area are in the feed and in the page's searches too, among everything else by date. Only you see them there, until you file them into an album; see [Sorting in staging](staging.md). [**Hide staging**](#hide-what-is-in-your-staging) leaves them out.
 
 ### Choose a layout
 
@@ -37,11 +37,11 @@ Files in your staging area are not in the feed, and not in the page's searches, 
 
 A search is one grid without dates, so **Layout** is hidden while you search. Your choice is remembered in this browser, not for your account: another computer or phone starts with **Default**.
 
-### Show only what you added
+### Hide what is in your staging
 
-Turn on **Show only mine** to see only the files you added yourself, the ones uploaded or imported under your account, including those still waiting in your staging categories. It narrows searches from the box as well as the feed. With nothing of yours to show, the page says "Nothing you have added yet."
+Turn on **Hide staging** to leave out the files still waiting in your staging categories, and see only what is in the library. It applies to searches from the box as well as the feed.
 
-The switch is off by default, and like the layout it is remembered in this browser. Visitors who have not signed in do not have it.
+The switch is off by default, and like the layout it is remembered in this browser. Visitors who have not signed in have no staging, and no switch.
 
 ### Show one kind of file
 
@@ -70,9 +70,9 @@ focus) or `shaken` (camera shake) in place of `faded`. The kind shows as a chip 
 
 ### Narrow by label
 
-When the pictures shown carry labels, a row of label pills appears above them, each with the number of pictures that carry it. Click a pill to keep only those pictures: the label becomes a `#label` chip in the box, and the page turns into a search. Click another pill to narrow further, to pictures that carry both labels. Remove a chip with its × to widen the view again.
+When the pictures shown carry labels, a line of them appears above, each with the number of pictures that carry it. Click a label to keep only those pictures: it becomes a `#label` chip in the box, and the page turns into a search. Click another to narrow further, to pictures that carry both. Remove a chip with its × to widen the view again.
 
-A label that every picture shown already carries would narrow nothing, so it is left out of the row, as are the labels you have already chosen. [Labels](#labels) explains how pictures get them.
+A label that every picture shown already carries would narrow nothing, so it is left out of the line, as are the labels you have already chosen. [Labels](#labels) explains how pictures get them.
 
 ### Search from the Media page
 
@@ -118,7 +118,7 @@ every way in and what happens to a file afterwards.
 
 Open **Year** under **Explore** in the sidebar. The page is headed **Year**, "Everything from one year", and opens on the current year, or on the year its address names: `/year?year=1968` opens 1968.
 
-![The Year page on 2025: the year with its arrows at the top, a faint bar for each year behind the header with 2025 lit, the slider marked 1931, 1983, 2001 and 2020, the Show and Sort controls, and five album cards](../../assets/shots/year.webp "The histogram shows which years hold anything; the slider and the arrows move between them.")
+![The Year page on 2025: the year with its arrows at the top, a faint bar for each year behind the header with 2025 lit, the slider marked 1931, 1981, 2000 and 2020, the Show and Sort controls, and five album cards](../../assets/shots/year.webp "The histogram shows which years hold anything; the slider and the arrows move between them.")
 
 ### Pick a year
 
@@ -134,7 +134,7 @@ The year is kept in the page's address, so you can link to it, and a reload open
 
 The year shows two kinds of card:
 
-- **Albums that hold pictures taken that year.** An album with pictures from one December and the January after appears in both years. The card is the one the **Albums** page draws: the cover, the name, the dates and the number of items. An album with no dated pictures appears in no year, and suggested albums in your staging area do not appear.
+- **Albums that hold pictures taken that year.** An album with pictures from one December and the January after appears in both years. The card is the one the **Albums** page draws: the cover, the name, the dates and the number of items, going through more of the album's pictures as the pointer crosses it. An album with no dated pictures appears in no year, and suggested albums in your staging area do not appear.
 - **People born or died that year.** A person's card has the badge **Born**, or **Died**, with their age added when their birth date is known: Arthur Wrenfield appears in 2014 as **Died, aged 83**.
 
 Click a card to open the album or the person. Two controls at the right of the box arrange the cards:
@@ -195,23 +195,23 @@ The edit dialogs are also the only place in the Web UI where you take labels off
 
 Where you look decides what you find:
 
-| Where                                                            | What it finds                                                                                                                                            |
-| ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Click a label wherever it is shown                               | The [Search](search.md) page for that label: albums holding a picture that carries it, and any album, person, location or camera that carries it itself. |
-| The Media page: pick the label with `@`, or click its label pill | The pictures that carry the label.                                                                                                                       |
-| The Year page: pick the label with `@`                           | The albums of that year holding pictures that carry it.                                                                                                  |
-| An album's **Info** tab, under **Labels**                        | The album's pictures that carry each label, with their count. See [Albums](albums.md).                                                                   |
-| The **Labels** section of the Search page, before you search     | Every label in use, most used first, each with its count.                                                                                                |
+| Where                                                           | What it finds                                                                                                                                            |
+| --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Click a label wherever it is shown                              | The [Search](search.md) page for that label: albums holding a picture that carries it, and any album, person, location or camera that carries it itself. |
+| The Media page: pick the label with `@`, or click it above them | The pictures that carry the label.                                                                                                                       |
+| The Year page: pick the label with `@`                          | The albums of that year holding pictures that carry it.                                                                                                  |
+| An album's **Info** tab, under **Labels**                       | The album's pictures that carry each label, with their count. See [Albums](albums.md).                                                                   |
+| The **Labels** section of the Search page, before you search    | Every label in use, most used first, each with its count.                                                                                                |
 
 A label on an album finds the album on the Search page, but the Media and Year pages look at the pictures themselves: a picture carries a label only when it was put on the picture.
 
-The Search page's **Labels** section also lists suggested labels, drawn outlined with a sparkle: words that at least five pictures look like but that nothing carries yet. Pointing at one says, for example, "A suggested label: 12 pictures look like it, and nothing carries it yet". The words come from a list of things a family archive shows, such as `beach`, `wedding` or `christmas`, in the archive's language (`en` or `sv`, the setting [`CFG_LANGUAGE`](../reference/settings.md#cfg_language)).
+The Search page's **Labels** section also lists suggested labels, in grey with a sparkle: words that at least five pictures look like but that nothing carries yet. Pointing at one says, for example, "A suggested label: 12 pictures look like it, and nothing carries it yet". The words come from a list of things a family archive shows, such as `beach`, `wedding` or `christmas`, in the archive's language (`en` or `sv`, the setting [`CFG_LANGUAGE`](../reference/settings.md#cfg_language)).
 
 ### The labels folder
 
 Every label is also a folder: `/archive/tags/<label>` holds a link to each picture, album, person, location or camera that carries the label. You can look through it in the terminal, for example with `ls /archive/tags/sailing`. [Links](../concepts/links.md) explains links in the tree.
 
-A label is kept on the node that carries it: the label pills count it there, and a search for the label finds it there. The link in the folder is for looking through, so a link added or deleted by hand labels nothing and unlabels nothing. The dialogs, `label add` and `label remove` keep the folder in step, so put labels on and take them off with those. When something labelled is deleted, its link in the folder goes with it, and `label prune` clears any link left pointing at nothing. A label is listed while at least one thing carries it.
+A label is kept on the node that carries it: the pages count it there, and a search for the label finds it there. The link in the folder is for looking through, so a link added or deleted by hand labels nothing and unlabels nothing. The dialogs, `label add` and `label remove` keep the folder in step, so put labels on and take them off with those. When something labelled is deleted, its link in the folder goes with it, and `label prune` clears any link left pointing at nothing. A label is listed while at least one thing carries it.
 
 ### Let EiN suggest where a label belongs
 
@@ -242,17 +242,17 @@ Learning works from what the media service has worked out about each picture, so
 
 ## When something goes differently
 
-| What you see                                                                                                                  | What it means, and what to do                                                                                                                                                                                      |
-| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Incomplete answer**: "The content match did not answer in time, so these are filename matches only. Try again in a moment." | The media service did not answer the search in time, so only file names were searched. Try again shortly. If it keeps happening, tell whoever looks after EiN; [The media service](../ems/index.md) is theirs.     |
-| "No person or location filter matched … — searched those words as description instead."                                       | The Media page found no person or place by that name, and searched the words as text. Pick the person with `@` instead.                                                                                            |
-| "No match for @… — searched as plain text instead."                                                                           | The same on the Year page.                                                                                                                                                                                         |
-| Pictures you uploaded are missing from the Media page                                                                         | Files uploaded into staging wait in your staging area until you file them into an album; see [Sorting in staging](staging.md). A file that is still being prepared shows a placeholder until its thumbnail exists. |
-| An album is missing from a year                                                                                               | None of its pictures is dated in that year. Check the pictures' dates; see [Dates and places of pictures](dates-places.md).                                                                                        |
-| "The histogram counts only the first N matches."                                                                              | There is more than the histogram counts, so its bars show part of it. The cards for the chosen year are complete.                                                                                                  |
-| "Nothing matches that filter."                                                                                                | No picture meets every chip. Remove a chip, or choose **All** under **Show**.                                                                                                                                      |
-| **Label**, **Set time** or **Delete** is missing from the selection bar                                                       | You may not change every selected picture. Select only your own, or ask the person who shared them.                                                                                                                |
-| The layout, **Show only mine** or the Year page's **Show** and **Sort** are different on another device                       | They are remembered per browser, not per account.                                                                                                                                                                  |
+| What you see                                                                                                                  | What it means, and what to do                                                                                                                                                                                                                                                  |
+| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Incomplete answer**: "The content match did not answer in time, so these are filename matches only. Try again in a moment." | The media service did not answer the search in time, so only file names were searched. Try again shortly. If it keeps happening, tell whoever looks after EiN; [The media service](../ems/index.md) is theirs.                                                                 |
+| "No person or location filter matched … — searched those words as description instead."                                       | The Media page found no person or place by that name, and searched the words as text. Pick the person with `@` instead.                                                                                                                                                        |
+| "No match for @… — searched as plain text instead."                                                                           | The same on the Year page.                                                                                                                                                                                                                                                     |
+| Pictures you uploaded are missing from the Media page                                                                         | Turn off **Hide staging**: files uploaded into staging wait there until you file them into an album. Other people see them only once they are filed; see [Sorting in staging](staging.md). A file that is still being prepared shows a placeholder until its thumbnail exists. |
+| An album is missing from a year                                                                                               | None of its pictures is dated in that year. Check the pictures' dates; see [Dates and places of pictures](dates-places.md).                                                                                                                                                    |
+| "The histogram counts only the first N matches."                                                                              | There is more than the histogram counts, so its bars show part of it. The cards for the chosen year are complete.                                                                                                                                                              |
+| "Nothing matches that filter."                                                                                                | No picture meets every chip. Remove a chip, or choose **All** under **Show**.                                                                                                                                                                                                  |
+| **Label**, **Set time** or **Delete** is missing from the selection bar                                                       | You may not change every selected picture. Select only your own, or ask the person who shared them.                                                                                                                                                                            |
+| The layout, **Hide staging** or the Year page's **Show** and **Sort** are different on another device                         | They are remembered per browser, not per account.                                                                                                                                                                                                                              |
 
 ## In the terminal
 

@@ -87,7 +87,8 @@ out:
 **Overview** starts with **Needs**, the modules it needs, and **Needed by**, the modules that need
 it, when there are any: a row each with the versions accepted, such as "Accepts ^0.14.0", the
 version installed, and a badge when that module does not work or is **Not installed**. Choose a row
-to open that module. Beside them, or under them on a narrow screen, are its **Details**:
+to open that module. Someone who is not an administrator sees **Not available to you** on a module that
+is not installed or is kept to groups they are not in, and no such module under **Needed by**. Beside them, or under them on a narrow screen, are its **Details**:
 
 | Detail        | What it says                                                                                                                                                                             |
 | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -125,7 +126,9 @@ A module that does not work has `[setup failed]` or `[not set up]` after its ver
 `mod list --long` adds each one's description, the problems its setup ran into, its path, the
 repository and commit it was installed from, and its commands and services. `mod info archive`
 shows one module's manifest: its version, core API, the modules it requires and whether they are
-installed, what it exports, and the modules that use it.
+installed, what it exports, and the modules that use it. To someone outside the groups a module is
+[kept to](#keep-a-module-to-some-groups), it says so in place of the version installed, and leaves
+that module out of those that use it.
 
 ## Install a module
 
@@ -407,6 +410,10 @@ archive 0.3.1 → 0.4.0 (v0.4.0), with album-folders, letters
   held: letters 0.2.0 needs archive ^0.3.0, and nothing newer of letters takes archive 0.4.0
 ```
 
+Someone who is not an administrator is not told of a module kept to groups they are not in: it is
+left out of the names, and when it holds the update the line says only `held: a module kept to
+groups you are not in holds it`.
+
 **Update** does the same: when more than the module asked for has to be updated, it says which and
 why before it starts, as **More than you asked for is updated**, and installs them together. When
 something holds the update, it says which modules will stop working and offers **Update anyway**.
@@ -514,6 +521,11 @@ mod install --groups family,friends assistant
 
 `mod groups` names groups as `group-list` prints them, and refuses one there is not:
 `mod groups: no group famly`.
+
+For someone outside the groups, `mod list`, `mod info` and `mod outdated` leave the module out, and
+`mod search` and **Install a module** do not say that it is installed: there the group
+**Not installed** is headed **Not installed or not available to you** for anyone but an administrator.
+That another module needs it is still told, as that module's `mod.json` says it.
 
 Someone outside the groups who types one of the module's commands gets `command not found`, and
 one who names it by its path is refused:

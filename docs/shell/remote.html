@@ -326,6 +326,8 @@ thumbnails, the metadata read from it, its links to people and places) stays beh
 </tr>
 </tbody></table>
 </div>
+<p><code>sftp-ls anna@nas.local:photos</code> lists a folder there before you copy from it, also for an account that has no
+shell; <code>--dirs</code> shows its folders only.</p>
 <p><code>scp</code> ends with <code>0</code> when every file was copied and <code>1</code> when any failed; each failure is printed with
 the path. It does not copy between two remote machines (<code>copying between two remote hosts is not supported; copy into EiN first</code>), nor between two EiN paths (use <code>cp</code>). All remote sources in one
 command must be on the same machine. See <a href="../reference/commands-core.html#scp">scp</a>.</p>
@@ -428,6 +430,9 @@ and <code>-F none</code> reads none.</p>
 </tr>
 </tbody></table>
 </div>
+<p><code>ssh-keyscan nas.local</code> shows a machine&#39;s key as a line for <code>known_hosts</code>, and <code>ssh-keyscan -l nas.local</code>
+its fingerprint. Compare it with the machine&#39;s own before you trust it. It also says when the machine has
+only the outdated SHA-1 algorithms, which a <a href="#mount-a-folder-of-another-machine">mount</a> can accept.</p>
 <p>In a script, <code>-o StrictHostKeyChecking=accept-new</code> saves the first question while still catching a
 key that changes later.</p>
 <p>When a machine&#39;s key has changed, <code>ssh</code> stops with a warning that starts
@@ -443,6 +448,34 @@ ssh-keygen -R <span class="hljs-string">&#x27;[backup.example.com]:2222&#x27;</s
 <h2 id="mount-a-folder-of-another-machine">Mount a folder of another machine<a class="anchor" href="#mount-a-folder-of-another-machine" aria-label="Link to this section"></a></h2>
 <p>The administrator can mount a folder of another machine into the tree over SFTP. Its files then show
 under the mount point and stay on the other machine.</p>
+<p>On <strong>Settings → Mounts</strong>:</p>
+<ol>
+<li>Choose the <strong>New mount</strong> button beside the filter.</li>
+<li>Fill in the <strong>Server</strong> and the <strong>Account on the server</strong>.</li>
+<li>Under <strong>Key</strong>, choose a key or press <strong>New key</strong>. EiN signs in with a key, since it reconnects by itself
+when nobody is there to type a password. The list has the keys in <code>/home/admin/.ssh</code>, where new ones are
+made, those in your own <code>~/.ssh</code>, and those other mounts use.</li>
+<li>Press <strong>Test connection</strong>. The first time, EiN shows the server&#39;s host key. Compare it with the server&#39;s
+own and press <strong>Trust and connect</strong>. An old server that has only SHA-1 algorithms is pointed out here:
+if it cannot be updated and you trust the network between, press <strong>Trust and accept SHA-1</strong>.
+When the server does not know the key yet, type the account&#39;s password there and press <strong>Add the key</strong>.
+EiN uses the password once, to put the key in the account&#39;s <code>~/.ssh/authorized_keys</code>, and does not save
+it. <strong>Add it by hand instead</strong> shows the line to put there yourself.</li>
+<li>Press <strong>Choose…</strong> beside <strong>Folder on the server</strong> and pick the folder from the server&#39;s own, or type its
+path. Left empty, it is the account&#39;s home.</li>
+<li>Do the same for the <strong>Mount point</strong>, the folder in EiN it is mounted on, such as <code>/mnt/films</code>. In the
+dialog, choose a folder and name the new one to make in it.</li>
+<li>Under <strong>Access</strong>, say who may use it. At first it is <strong>Whoever the server&#39;s own permissions allow</strong>: what
+everyone may open or change on the server, everyone in EiN may too. To decide it yourself, choose <strong>The
+groups you choose</strong> and add them, as when you share an album: a group&#39;s members view the mount, and its
+<a href="../admin/accounts.html#a-groups-admins">admins</a> change it. Nobody else gets in but the administrator.</li>
+<li>Press <strong>Mount</strong>.</li>
+</ol>
+<p>The list shows whether each mount answers. To change one, open it, edit it and press <strong>Save</strong>: what was
+there stays until EiN has connected with the new settings. After a change of server, account or key, test the
+connection again first. <strong>Remove…</strong> takes a mount out of EiN and
+leaves the files on the server.</p>
+<h3 id="mount-in-the-terminal">Mount in the terminal<a class="anchor" href="#mount-in-the-terminal" aria-label="Link to this section"></a></h3>
 <ol>
 <li><p>As the administrator, make a key without a passphrase and put it on the other machine. A mount
 logs in with a key only, since it reconnects on its own when nobody is there to type a password.
@@ -498,6 +531,18 @@ mount to <code>/etc/fstab</code>, so it is made again every time EiN starts.</p>
 <td>The EiN user and group that own every file in the mount; the administrator&#39;s unless set.</td>
 </tr>
 <tr>
+<td><code>groups</code></td>
+<td>The groups that may read everything in it, and whose admins may change it, separated by <code>:</code>.</td>
+</tr>
+<tr>
+<td><code>read</code></td>
+<td>The groups that may read everything in the mount, separated by <code>:</code>.</td>
+</tr>
+<tr>
+<td><code>write</code></td>
+<td>The groups that may read and change everything in it, separated by <code>:</code>.</td>
+</tr>
+<tr>
 <td><code>readonly</code></td>
 <td>Nothing in the mount can be changed from EiN.</td>
 </tr>
@@ -508,11 +553,29 @@ mount to <code>/etc/fstab</code>, so it is made again every time EiN starts.</p>
 </tbody></table>
 </div>
 <p>Options are <code>key=value</code> pairs separated by commas; values cannot hold a comma or <code>=</code>.</p>
+<h3 id="choose-who-may-use-a-mount">Choose who may use a mount<a class="anchor" href="#choose-who-may-use-a-mount" aria-label="Link to this section"></a></h3>
+<p>Name the groups in <code>groups</code>:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal, as the administrator</span>
+mount --save /mnt/films sftp <span class="hljs-string">&quot;host=nas.local,user=anna,path=/srv/films,key=/home/admin/.ssh/nas,groups=family:friends&quot;</span></code></pre></div>
+<p>Members of <code>family</code> and <code>friends</code> can now open everything in <code>/mnt/films</code>, and the two groups&#39;
+<a href="../admin/accounts.html#a-groups-admins">admins</a> can also add, change and delete. Nobody else gets in, except
+the administrator and the mount&#39;s owner (<code>uid</code>). <code>users</code> is the group everyone with an account is in.</p>
+<p>Two more options name groups another way: those in <code>read</code> may only view, their admins included, and everyone
+in those in <code>write</code> may change everything. The three can be used together. <strong>Settings → Mounts</strong> lists the
+groups of all three, and adds to <code>groups</code>.</p>
+<ul>
+<li>This applies in EiN only. The permissions on the other machine stay as they are, and no longer decide
+who in EiN may do what. The remote user still needs to be allowed there to do what EiN asks for.</li>
+<li>It is the same for the whole mount, so <code>chmod</code>, <code>access-set</code> and sharing are refused inside it. To
+change it, mount again with other groups and <code>--replace</code>.</li>
+<li>A group that is renamed keeps its access. One that is deleted is left out the next time EiN starts, and
+the others keep theirs.</li>
+</ul>
 <p>How a mount behaves:</p>
 <ul>
 <li><strong>Ownership comes from the mount, permissions from the other machine.</strong> Every file belongs to the
-mount&#39;s <code>uid</code> and <code>gid</code>, whoever owns it there; the permission bits are the other machine&#39;s. To let
-a group read the files, give the mount that <code>gid</code> and make the files group-readable there.</li>
+mount&#39;s <code>uid</code> and <code>gid</code>, whoever owns it there; the permission bits are the other machine&#39;s, unless
+<a href="#choose-who-may-use-a-mount"><code>groups</code>, <code>read</code> or <code>write</code></a> says who may use it.</li>
 <li><strong>Nothing is processed.</strong> The mount is a mirror: EiN makes no thumbnails, reads no dates and finds
 no faces in it. With the Archive installed, copy photos into staging to bring them into the
 archive.</li>
@@ -531,6 +594,12 @@ machine, and connects once it answers. It asks nobody about host keys then, so a
 be in <code>known_hosts</code> or be pinned with <code>hostkey=</code>. Pinning the fingerprint is the safer choice for a
 saved mount.</li>
 </ul>
+<p>To change a mount, give the whole line again with <code>--replace</code>. The old one stays if the new one cannot
+connect:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal, as the administrator</span>
+mount --save --replace /mnt/nas sftp <span class="hljs-string">&quot;host=nas.local,user=anna,path=/srv/photos,key=/home/admin/.ssh/nas,readonly&quot;</span></code></pre></div>
+<p><code>mount --check</code> lists the mounts and says which do not answer, and <code>mount --saved</code> lists those in
+<code>/etc/fstab</code> that are not mounted as well.</p>
 <p>To take a mount away, and out of <code>/etc/fstab</code>:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal, as the administrator</span>
 unmount --save /mnt/nas</code></pre></div>
@@ -675,7 +744,7 @@ command; use <code>scp</code>, or a mount. <code>ssh</code> refuses flags it doe
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/shell/remote.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#what-you-need">What you need</a></li><li><a href="#let-someone-use-ssh">Let someone use ssh</a></li><li><a href="#log-in-to-another-machine">Log in to another machine</a></li><li><a href="#run-one-command-on-another-machine">Run one command on another machine</a></li><li><a href="#log-in-with-a-key-instead-of-a-password">Log in with a key instead of a password</a></li><li><a href="#copy-files-in-and-out">Copy files in and out</a></li><li><a href="#keep-settings-per-machine-in-sshconfig">Keep settings per machine in ~/.ssh/config</a></li><li><a href="#host-keys">Host keys</a></li><li><a href="#mount-a-folder-of-another-machine">Mount a folder of another machine</a></li><li><a href="#download-a-file-from-the-web">Download a file from the web</a></li><li><a href="#what-is-not-there">What is not there</a></li><li><a href="#when-something-goes-wrong">When something goes wrong</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#what-you-need">What you need</a></li><li><a href="#let-someone-use-ssh">Let someone use ssh</a></li><li><a href="#log-in-to-another-machine">Log in to another machine</a></li><li><a href="#run-one-command-on-another-machine">Run one command on another machine</a></li><li><a href="#log-in-with-a-key-instead-of-a-password">Log in with a key instead of a password</a></li><li><a href="#copy-files-in-and-out">Copy files in and out</a></li><li><a href="#keep-settings-per-machine-in-sshconfig">Keep settings per machine in ~/.ssh/config</a></li><li><a href="#host-keys">Host keys</a></li><li><a href="#mount-a-folder-of-another-machine">Mount a folder of another machine</a></li><li class="nested"><a href="#mount-in-the-terminal">Mount in the terminal</a></li><li class="nested"><a href="#choose-who-may-use-a-mount">Choose who may use a mount</a></li><li><a href="#download-a-file-from-the-web">Download a file from the web</a></li><li><a href="#what-is-not-there">What is not there</a></li><li><a href="#when-something-goes-wrong">When something goes wrong</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
     </div>
   </body>
 </html>

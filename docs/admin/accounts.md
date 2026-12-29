@@ -317,7 +317,9 @@ So one `family` group is enough where you would otherwise make a second group, s
 
 What the administrator owns is never edited through the role: the system's folders, a group's
 membership among them, and anything you keep as `admin`. To let a group's admins edit an album you
-own, give it to one of them (`chown`, or **Owner** on its permissions).
+own, give it to one of them (`chown`, or **Owner** on its permissions). A
+[folder of another machine](../shell/remote.md#choose-who-may-use-a-mount) mounted for a group is the
+exception: its admins change what is in it.
 
 Some groups' membership stays yours whoever their admins are: `admin`, `users`, `guest`, `ssh`,
 `sudo`, `devices`, and every group a module is [kept to](modules.md#keep-a-module-to-some-groups).

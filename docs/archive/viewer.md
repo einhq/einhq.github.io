@@ -236,7 +236,7 @@ folded is remembered in this browser, for the next picture and the next visit. F
 | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | The file    | The file name, which downloads the original, and its size. Under it a line of facts: `3200 × 2400 · 7.7 MP · ISO 100 · 1/250 s`; a video adds its length and frame rate, and a recording its length, kbps, kHz and `mono` or `stereo`; a document shows its first page's size in millimetres, such as `210 × 297 mm`. Then the sharing chip, which says who can see the file ([Access](../guide/access.md)), and the file's labels; a label opens a search for it ([Media, Year and labels](media.md)). On a computer close sits at the right.                                                                                                                          |
 | Description | What someone wrote about the file.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| Duplicates  | Only for a file of yours still in your staging area that has exact copies: the other files with its bytes, as a small grid; click one to compare. See [Duplicates](duplicates.md).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Duplicates  | Only for a file of yours still in your staging area that has exact copies: the other files with its bytes, as a small grid; click one to choose which to keep. See [Duplicates](duplicates.md).                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | Transcript  | For videos and recordings with speech: what is said, line by line. See [Read along with a transcript](#read-along-with-a-transcript).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | Camera      | The camera that took it, linking to its page; **Owned by** whoever owned it then, with the years; **Shot by** the photographer, when someone has said who. Without a registered camera, the make and model the file names. See [Cameras](cameras.md).                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | Albums      | Every album the file is in, with its cover. A file can be in several albums without being copied.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
@@ -437,17 +437,19 @@ be chosen and removed, given to someone else, or merged into another, but not mo
    under the picture reads **Draw a new box or select a face**, and every box shows, framed in blue
    while you edit rather than the viewer's white.
 2. To add a face, drag a box over it, also while another box is selected, which is then let go
-   (unless it waits for **Done** or **Cancel**). To change a face, click its box. To
-   only say who it is, click the name under it, **Unidentified** say: that does what it does outside
-   **Edit faces**, opening [**Who is this?**](#who-is-this) for an unidentified face and the person's
-   page for a named one, and selects no box.
+   (unless it waits for **Done** or **Cancel**). [**Who is this?**](#who-is-this) opens as soon as you
+   let go of the mouse button. To change a face, click its box. To
+   only say who it is, click the name under it: that opens [**Who is this?**](#who-is-this) and
+   selects no box. For a named face the answer is for that face only, so when two faces in a picture
+   have the same name you can correct the wrong one. Outside **Edit faces**, a person's name opens
+   their page instead.
 3. Drag the box to move it, or drag one of the round handles on its edges and corners to resize it.
    The bar reads **Adjust the box, change who it is, remove it, or merge it into another**. A box drawn
-   by hand (dashed) keeps its new place as soon as you let go. A box you have just drawn, and one
-   recognition found (solid), wait for **Done**: a found face whose box you move or resize no longer
+   by hand (dashed) keeps its new place as soon as you let go. A box
+   recognition found (solid) waits for **Done**: a found face whose box you move or resize no longer
    helps recognition.
 4. Under the box, or above it for a box along the bottom of the picture, a small toolbar offers:
-   - for a box you have just drawn, or a found face you have moved or resized, a green ✓ (**Done**,
+   - for a found face you have moved or resized, a green ✓ (**Done**,
      <kbd>Enter</kbd>) to save it, and × (**Cancel**, <kbd>Esc</kbd>) to drop the change;
    - a red bin (**Remove**), then **Remove?**, to take the face away. On the keyboard,
      <kbd>Delete</kbd>, then <kbd>Delete</kbd> or <kbd>Enter</kbd>;
@@ -457,8 +459,9 @@ be chosen and removed, given to someone else, or merged into another, but not mo
    it lights its box) makes the two boxes one: the box it is in stays, and the one you selected goes.
    See [Merge two boxes of the same face](#merge-two-boxes-of-the-same-face).
 
-A box you drew is given an unidentified person of its own, and **Who is this?** opens so you can
-name them or say they are someone already in the archive. **Edit faces** stays on, so you can draw
+For a box you have just drawn, name the person in **Who is this?**, or say they are someone already in
+the archive. **Someone new** keeps the box with an unidentified person of its own, to name later.
+**Cancel**, or closing the dialog any other way, removes the box again. **Edit faces** stays on, so you can draw
 the next one when the dialog closes. A found face whose box you move or resize
 keeps its person, but becomes a tag and no longer helps recognition.
 
@@ -494,8 +497,8 @@ person's placeholder name and how many faces they have, such as **Unknown 8F3C81
 
 When the face is one of an unidentified person's several, a switch at the top says what your answer
 is for: **All 6 faces of Unknown 8F3C81**, or **This face only**. It starts on all of them when you
-open the dialog from the face's name or row, and on this face only from a box selected in **Edit faces**, which is
-for correcting one box. For all of them, a name names the person, and someone who already has a
+open the dialog from the face's name or row, and on this face only from a box selected in **Edit
+faces**, which is for correcting one box. For all of them, a name names the person, and someone who already has a
 name takes in every face, as in their [review](people.md#look-at-everything-before-you-decide).
 
 Below the face is a **Their name** box, and under a line, **Named lately, or in this album**: the

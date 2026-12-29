@@ -123,18 +123,23 @@ own within it: <code>hall-plug/switch-0</code> is the plug&#39;s relay, <code>ha
 draws, <code>ruby-phone/position</code> where the phone has been.</p>
 <h2 id="the-devices-page">The Devices page<a class="anchor" href="#the-devices-page" aria-label="Link to this section"></a></h2>
 <p>Open <strong>Devices</strong> in the sidebar, under <strong>Browse</strong>, or type a device&#39;s name in the
-<a href="search.html">finder or on the Search page</a> to go to it. It has a card for every device you may see: its
-label, its main value, and badges for <strong>online</strong> or <strong>offline</strong>, what it is (such as <strong>plug</strong> or
-<strong>phone</strong>) and how many endpoints it has. A camera&#39;s card shows its picture as it was when the page
-last read the devices. The main value is a temperature when the device has one,
+<a href="search.html">finder or on the Search page</a> to go to it. It has the three tabs that
+<a href="interface.html#start-cards-and-list">every page of things</a> has: on <strong>Start</strong> the devices are on
+shelves by what they are, such as <strong>Plugs</strong>, <strong>Phones</strong> or <strong>Trackers</strong>, and on <strong>Cards</strong> and
+<strong>List</strong> are all of them.</p>
+<p>A device&#39;s card shows its main value, large, with a line for how it went over the last day when it is
+a number, and under it the device&#39;s label and what it is, such as &quot;Plug&quot; or &quot;Phone, battery 80%&quot;. A
+green dot in the corner means that it is online; one that is not says &quot;offline&quot;. A camera&#39;s card
+shows its picture as it was when the page last read the devices.</p>
+<p>The main value is a temperature when the device has one,
 then power, humidity, light or energy, else any other reading, else a switch; a device with none
 shows its manufacturer and model instead. A device that only posts what it has, such as a phone or
-tracker sending its position or one posting to a webhook, is <strong>online</strong> while it has been heard
-from in the last 15 minutes; a device that says nothing of whether it is on has neither <strong>online</strong>
-nor <strong>offline</strong>. Choose a card to open the device.</p>
-<figure class="shot"><a href="../../assets/shots/devices@2x.webp"><img src="../../assets/shots/devices.webp" srcset="../../assets/shots/devices.webp 1x, ../../assets/shots/devices@2x.webp 2x" alt="The Devices page: the header &quot;6 devices · 2 online&quot; with a filter box, All and Online, and the Name (A-Z) sort, above cards for Erik's iPhone, Freya's phone, fry, Jon's X-Pro1, Media service and Ruby's iPhone, each with its initials and badges such as tracker, online, host and the number of endpoints; fry and Media service show their CPU use" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>Every device you may see, with what it is and how many endpoints it has.</figcaption></figure>
+tracker sending its position or one posting to a webhook, is online while it has been heard
+from in the last 15 minutes; a device that says nothing of whether it is on is not called offline.
+Choose a card to open the device.</p>
+<figure class="shot"><a href="../../assets/shots/devices@2x.webp"><img src="../../assets/shots/devices.webp" srcset="../../assets/shots/devices.webp 1x, ../../assets/shots/devices@2x.webp 2x" alt="The Devices page on its Start tab: the header &quot;14 devices · 6 online&quot; with a filter box, All and Online, and the Name (A-Z) sort, above the shelves Plugs, Sensors and Trackers, each card with what its device reads now, a line of the last day behind it, and its name" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>A card says what its device reads now, with the last day behind it; a green dot marks the ones that are online.</figcaption></figure>
 <ul>
-<li>Type in the filter box to narrow the cards by label, name, what it is, manufacturer or model.</li>
+<li>Type in the filter box to narrow the devices by label, name, what it is, manufacturer or model.</li>
 <li><strong>Show</strong> <strong>All</strong> devices or only those <strong>Online</strong>.</li>
 <li><strong>Sort</strong> by <strong>Name (A-Z)</strong> or by <strong>Latest value</strong>, the device that reported most lately first.</li>
 </ul>

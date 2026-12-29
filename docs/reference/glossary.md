@@ -320,8 +320,8 @@ See [Processing and pipelines](../admin/processing.md#look-at-one-pipeline-and-i
 
 ### Journal
 
-_Archive._ The record of every staging decision, in `staging/journal` in your home folder, each with the plan
-that undoes it. The **Done** tab and `staging undo` undo an entry. See
+_Archive._ The record of every staging decision, in `staging/journal` in your home folder. The **Done**
+tab and `staging undo` undo an entry. See
 [Staging and importing for administrators](../archive/staging-admin.md#what-a-staging-area-is).
 
 ## L
@@ -358,9 +358,9 @@ A node that keeps lines appended to it for a time, such as the system log `/var/
 
 ### Look-alike
 
-_Archive._ A file that shows the same picture as another in other bytes: a smaller version, a re-save in
-another format, a mild crop. Staging lists them on a tab of their own, apart from exact copies, with
-how alike the two are and which one EiN suggests keeping. See
+_Archive._ A file that shows the same picture as another in other bytes: a smaller version, a copy
+compressed again, a re-save in another format. A crop or another edit is a picture of its own. Staging lists them on a tab of their own, apart from exact copies, with
+how the two differ and which one EiN suggests keeping. See
 [Duplicates](../archive/duplicates.md#copies-look-alikes-and-bursts).
 
 ## M
