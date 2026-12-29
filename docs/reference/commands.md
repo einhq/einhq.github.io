@@ -378,7 +378,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [location-rename](../archive/commands.md#location-rename) | Give a location another slug, moving every link to it along (photos, residents, tracks, suggested albums) |
 | [location-timeline](../archive/commands.md#location-timeline) | What happened at one location as a chronological feed: residents moving in and out, its events and the albums with photos from it. |
 | [location-update](../archive/commands.md#location-update) | Change a location's name, address, description, city or country. |
-| [look-alike-repair](../archive/commands.md#look-alike-repair) | Check staged photos' look-alikes again, so those an earlier version found among different shots, edits and animations are no longer listed. |
+| [look-alike-repair](../archive/commands.md#look-alike-repair) | Check staged photos' look-alikes again, so those an earlier version found among different shots, edits, animations and camera RAWs are no longer listed. |
 | [media-details](../archive/commands.md#media-details) | Read description, time, location, camera with owners, albums, tagged people (with age), comments and versions for a media file. |
 | [media-heal](../archive/commands.md#media-heal) | Start a pass of media-scan over the albums or a staging area when one is due, and none while a pass runs. |
 | [media-resolve-time](../archive/commands.md#media-resolve-time) | Re-resolve media originals' capture times from their stored exif, sidecar and manual sources. |

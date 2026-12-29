@@ -106,15 +106,28 @@ JPEG time to arrive too. The RAW is then a version of that JPEG:
 - the faces found on the RAW are deleted, since the JPEG has the same ones. A person who was only
   in those faces, and has no name, goes with them.
 
-A RAW whose JPEG came later, or that was uploaded before EiN did this, is filed with
+EiN also knows a picture you developed from the RAW and saved under another name. It goes by the
+moment the two were taken: the same second, the same fraction of it and the same camera. The second
+alone is not enough, since a burst has several shots in one. This works whichever file comes first,
+once both are read, and in [staging](staging.md) as well as in an album. Some cameras write no
+fraction of a second; their RAW files are matched by name only.
+
+A RAW stays a picture of its own when:
+
+- no picture has its name or its moment;
+- two pictures of its name are in the folder (a JPEG and a HEIC, say), and EiN cannot tell which it
+  belongs to;
+- it is in an album, and its picture is still in staging or in another album. When you put the picture
+  in the RAW's album, the RAW goes under it.
+
+A RAW that was there before EiN did this is filed with
 [**Hide RAW files**](albums.md#hide-raw-files) in its album's menu, or with
-[`raw --sort`](commands.md#raw). A RAW with no JPEG of its name stays a picture of its own, and so
-does one with two pictures of its name in the folder (a JPEG and a HEIC, say), since EiN cannot
-tell which it belongs to. A RAW that arrives again after it was filed, as an import run a second
+[`raw --sort`](commands.md#raw). A RAW that arrives again after it was filed, as an import run a second
 time can bring it, takes the place of the version already under its JPEG when the two hold the
 same bytes; when they differ it stays where it is, and the sort says the version already exists.
-When EiN finds a RAW of its own to be a duplicate of another picture, it
-suggests keeping the RAW, as the better format ([Which copy is kept](duplicates.md#which-copy-is-kept)).
+
+A RAW is never a [look-alike](duplicates.md) of a picture. It is that picture's negative, so EiN does
+not ask you to choose between the two, and never suggests removing one because of the other.
 
 ## Videos
 

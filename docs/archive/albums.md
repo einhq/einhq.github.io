@@ -152,7 +152,7 @@ The header holds, from the top:
 
 If you may change the album, the header also has **Upload** and **Edit**, and under
 **⋮** the items **Add event** and **Move to trash**, and **Hide RAW files** while the album has
-camera RAW files that a picture of the same name can take ([Hide RAW files](#hide-raw-files)). On a phone they are all under **⋮**, but for the cast icon, which stays beside it. If you may
+camera RAW files that a picture of the same shot can take ([Hide RAW files](#hide-raw-files)). On a phone they are all under **⋮**, but for the cast icon, which stays beside it. If you may
 only look at the album, none of them is there. Anyone may give the album's slideshow to a TV where
 they are with the cast icon after them, **Show on a screen near you**
 ([On a TV where your phone is](../dashboard/screens.md#on-a-tv-where-your-phone-is)), as the album
@@ -720,13 +720,13 @@ album undo "/archive/albums/Erik's archipelago"
 A camera that saves each shot twice, as a RAW file and a JPEG of the same name (`IMG_1234.CR2` and
 `IMG_1234.JPG`), puts two pictures in the album for each shot. EiN files such a RAW under its JPEG
 by itself two minutes after it is uploaded ([Camera RAW](file-types.md#camera-raw)). One it did not
-file, because its JPEG came later or it was there before EiN did this, is filed from the album's
+file, because it was there before EiN did this, is filed from the album's
 menu.
 
 In the album's header, choose **⋮**, then **Hide RAW files**. The number after it says how many RAW
-files have a picture of the same name. The item is there only while there are some, and only if you
+files have a picture of the same name, or one taken at the very same moment. The item is there only while there are some, and only if you
 may change the album. EiN says, for example, **12 RAW files filed under their pictures**. If some
-stay, because no picture has their name, or two do, it adds how many.
+stay, because no picture is of their shot, or two could be, it adds how many.
 
 A RAW file filed under its picture:
 

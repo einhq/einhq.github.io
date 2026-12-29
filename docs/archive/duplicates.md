@@ -39,7 +39,9 @@ These are not look-alikes either, since each is a picture of its own:
 
 - an **edit**: a crop, a black-and-white copy, or one whose name says it was edited, such as
   `IMG_0001-edited.jpg` from Google Photos;
-- an **animation**, such as a GIF that Google Photos made of several of your photos.
+- an **animation**, such as a GIF that Google Photos made of several of your photos;
+- a **camera RAW** and the JPEG made from it. EiN files the RAW under its picture instead
+  ([Camera RAW](file-types.md#camera-raw)), so neither is ever suggested for removal because of the other.
 
 A very small copy, such as a thumbnail of 320 pixels, is often less than 95% alike and is then not
 found, and neither is a picture turned on its side. A picture that looks like thirty or more other files, such as a dark frame or a test chart,
@@ -317,7 +319,7 @@ Of exact copies within your import, the one in the folder you choose is kept. Of
 the better picture, by the first of these rules that tells two apart:
 
 1. More pixels.
-2. A better format: RAW, then HEIC, then TIFF or PNG, then JPEG, then WebP, then GIF.
+2. A better format: HEIC, then TIFF or PNG, then JPEG, then WebP, then GIF.
 3. A surer time: typed in by hand, then GPS, then the camera's clock, then a sidecar, then the file
    name.
 4. The larger file.

@@ -3094,7 +3094,7 @@ location-rename --all --dry-run</code></pre></div>
 location-update /archive/locations/Ekbacksvagen --clear description</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: which fields changed, and where the location is: at another path when its name changed.</p>
 <h3 id="look-alike-repair"><code>look-alike-repair</code><a class="anchor" href="#look-alike-repair" aria-label="Link to this section"></a></h3>
-<p>Check staged photos&#39; look-alikes again, so those an earlier version found among different shots, edits and animations are no longer listed.</p>
+<p>Check staged photos&#39; look-alikes again, so those an earlier version found among different shots, edits, animations and camera RAWs are no longer listed.</p>
 <p><small>administrators only · reads only</small></p>
 <div class="code"><pre tabindex="0"><code>look-alike-repair [--apply]</code></pre></div>
 <div class="table-scroll" role="region" tabindex="0"><table>
@@ -4681,7 +4681,7 @@ person-update /archive/people/Anna_Andersson --contact <span class="hljs-string"
 </thead>
 <tbody><tr>
 <td><code>--sort</code></td>
-<td>move each RAW under the versions/ dir of its partner of the same name, and delete its regions; a RAW with no such partner is left as is. On a non-RAW file, sort its RAWs under it.</td>
+<td>move each RAW under the versions/ dir of its partner of the same name or capture, and delete its regions; a RAW with no such partner is left as is. On a non-RAW file, sort its RAWs under it.</td>
 </tr>
 <tr>
 <td><code>-n &lt;string&gt;</code></td>

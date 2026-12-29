@@ -1925,7 +1925,7 @@ With `JSON_OUTPUT=1`: which fields changed, and where the location is: at anothe
 
 ### `look-alike-repair`
 
-Check staged photos' look-alikes again, so those an earlier version found among different shots, edits and animations are no longer listed.
+Check staged photos' look-alikes again, so those an earlier version found among different shots, edits, animations and camera RAWs are no longer listed.
 
 <small>administrators only · reads only</small>
 
@@ -3017,12 +3017,12 @@ raw [--sort] [-n <string>] [--unmatched] [-v] <path>
 | -------- | ---------------------------------------------------- |
 | `<path>` | file, album, subtree, or omit for the whole library. |
 
-| Option        | What it does                                                                                                                                                                        |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--sort`      | move each RAW under the versions/ dir of its partner of the same name, and delete its regions; a RAW with no such partner is left as is. On a non-RAW file, sort its RAWs under it. |
-| `-n <string>` | max partner candidates per file (default 5)                                                                                                                                         |
-| `--unmatched` | scan: list only RAW files with no partner found.                                                                                                                                    |
-| `-v`          | verbose output.                                                                                                                                                                     |
+| Option        | What it does                                                                                                                                                                                   |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--sort`      | move each RAW under the versions/ dir of its partner of the same name or capture, and delete its regions; a RAW with no such partner is left as is. On a non-RAW file, sort its RAWs under it. |
+| `-n <string>` | max partner candidates per file (default 5)                                                                                                                                                    |
+| `--unmatched` | scan: list only RAW files with no partner found.                                                                                                                                               |
+| `-v`          | verbose output.                                                                                                                                                                                |
 
 ```bash
 raw /archive/albums/Exempelalbum_2019/files/DSC_0001.NEF
