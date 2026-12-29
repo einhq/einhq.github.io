@@ -10,7 +10,7 @@ The [Dashboards](../../docs/dashboard/index.md) module puts **cards** together o
 
 It is the last of three posts on devices. The first covers [device nodes, drivers and the sidecar](https://einhq.eu/blog/devices/), and the second [automation](https://einhq.eu/blog/automation/). Nodes, routes and modules are explained in [the post about the core](../meet-ein/index.md).
 
-![A dashboard in full screen: a clock, a camera's picture of a porch, a shopping list, a greenhouse's temperature with a line for its last day, birthdays with faces, a picture of a forest path, and two round buttons: Coffee, which is lit, and Porch.](wall.webp "Eight cards from four modules, as a screen on the wall shows them. The devices are stand-ins and the family is the demo archive's.")
+![A dashboard in full screen: a clock, a camera's picture of a porch, a shopping list, a greenhouse's temperature with a line for its last day, birthdays with faces, a picture of a forest path, and two round buttons: Coffee, which is lit, and Porch.](wall.webp "Eight cards from four modules, as a screen on the wall shows them. The devices are stand-ins and the family is invented.")
 
 ## A dashboard is a file
 

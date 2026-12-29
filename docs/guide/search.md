@@ -47,7 +47,7 @@ As you type, the list changes to these groups, in this order:
 
 The first row is lit, so <kbd>Enter</kbd> opens the Search page for your words, and so does the
 arrow button at the end of the box. To go straight to a page or a thing, light its row with the
-arrow keys or click it. With the Archive installed, in the Wrenfield demo, typing `peggy` offers
+arrow keys or click it. With the Archive installed, in the Wrenfield family's archive, typing `peggy` offers
 Peggy Wrenfield, and typing `christmas` offers albums such as Christmas 1975, Christmas 1998 and
 Christmas in Wellington.
 

@@ -46,7 +46,7 @@ chips.
 
 Each search looks in several places at once and puts the results together:
 
-| What is searched                                                                  | How                                                      | Try it in the Wrenfield demo                                                                                         |
+| What is searched                                                                  | How                                                      | In the Wrenfield family's archive                                                                                    |
 | --------------------------------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | What a photo shows, and what a video shows in its frames                          | By meaning; nothing needs a label or a description first | `Christmas tree`, `harbour`                                                                                          |
 | Text in pictures: printed and handwritten letters, postcards, recipe cards, signs | By meaning and by its exact words                        | `the cottage is ours` finds Peggy's postcard from Cornwall in 1968; `self-raising flour` finds her recipe for scones |
@@ -113,7 +113,7 @@ found more.
   it is searched as words; name the person instead. `show me` at the start of a search asks for
   nobody.
 
-Some examples on the Media page of the Wrenfield demo:
+Some examples on the Media page of the Wrenfields, the invented family in these pages' examples:
 
 - `videos 1998` sets **Show** to **Video** and adds the chip `1998`, leaving the box empty: every
   video from 1998.
@@ -234,7 +234,7 @@ camera's card goes through others of the same thing as the pointer crosses it.
 
 What each kind is found by:
 
-| Kind      | Found by                                                                                                                                         | Try it in the Wrenfield demo                                                                                             |
+| Kind      | Found by                                                                                                                                         | In the Wrenfield family's archive                                                                                        |
 | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
 | Albums    | Name, description, and what their pictures show                                                                                                  | `album christmas` keeps to **Albums** and finds the Christmas albums, such as Christmas 1975 and Christmas in Wellington |
 | People    | Name; every word must match the same person. A first name and surname find them without their middle names, or with one half of a double surname | `helen okafor`                                                                                                           |

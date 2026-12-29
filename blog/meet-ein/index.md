@@ -253,4 +253,4 @@ curl -fsSL https://einhq.eu/install.sh | bash
 
 ## Status
 
-EiN runs, but **nothing is released yet**, and interfaces may still change. [The demo](https://demo.einhq.eu) is an EiN with the Archive that anyone can browse without signing in. It holds the archive of an invented family. [How EiN works](../../docs/start/how-ein-works.md) covers the same ground from the user's side. [Install EiN](../../docs/start/install.md) has the details of the install. The source of the core, the shell and every module is on [GitHub](https://github.com/einhq).
+EiN runs, but **nothing is released yet**, and interfaces may still change. [How EiN works](../../docs/start/how-ein-works.md) covers the same ground from the user's side. [Install EiN](../../docs/start/install.md) has the details of the install. The source of the core, the shell and every module is on [GitHub](https://github.com/einhq).

@@ -173,9 +173,7 @@ make images                                                       # build/ into 
 ```
 
 The demo archive alone is not all the shots show: they also need the assistant, todo, recipes and
-dashboard modules, a shared todo list Shopping and a dashboard Kitchen with its cards. The public demo
-(demo.einhq.eu) has none of these, so take those shots from an instance of your own, such as a copy
-of the demo with them added.
+dashboard modules, a shared todo list Shopping and a dashboard Kitchen with its cards.
 
 The instance must be fully processed for every shot to show what the page says. `search` and
 `postcard` need its media service answering, `chat` needs the assistant's language model, and

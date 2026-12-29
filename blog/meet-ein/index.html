@@ -70,7 +70,7 @@
         <div class="blog-band" data-head-hats aria-hidden="true"></div>
         <p class="crumb"><a href="../">Blog</a></p>
         <h1>EiN's core: nodes, the VFS, the shell and pipelines</h1>
-        <p class="byline"><span>The EiN team</span><time datetime="2026-12-01">1 December 2026</time><span>14 min read</span></p>
+        <p class="byline"><span>The EiN team</span><time datetime="2026-12-01">1 December 2026</time><span>13 min read</span></p>
       </header>
       <article class="prose">
 <p>EiN is a self-hosted platform for a household. It is one process, written in TypeScript on Deno, with PostgreSQL beside it. It is <strong>loosely modelled on a Unix system</strong>. There is a single tree rooted at <code>/</code>, with users, groups and permission bits. There are mounts, <code>/etc</code>, <code>/var</code>, <code>/tmp</code> and <code>/dev</code>, and a bash shell over all of it. Unix says that everything is a file. EiN says that <strong>everything is a node</strong>, and a node&#39;s type decides what reading and writing it mean. <strong>Modules</strong> build on this core and decide what EiN is for. The family archive is the first of them. This post walks through the core, and its figures are live: type into them and click.</p>
@@ -315,7 +315,7 @@ service-restart media-worker</code></pre></div>
 <p>Installing is one command, and it checks the machine before it installs anything:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>curl -fsSL https://einhq.eu/install.sh | bash</code></pre></div>
 <h2 id="status">Status<a class="anchor" href="#status" aria-label="Link to this section"></a></h2>
-<p>EiN runs, but <strong>nothing is released yet</strong>, and interfaces may still change. <a href="https://demo.einhq.eu">The demo</a> is an EiN with the Archive that anyone can browse without signing in. It holds the archive of an invented family. <a href="../../docs/start/how-ein-works.html">How EiN works</a> covers the same ground from the user&#39;s side. <a href="../../docs/start/install.html">Install EiN</a> has the details of the install. The source of the core, the shell and every module is on <a href="https://github.com/einhq">GitHub</a>.</p>
+<p>EiN runs, but <strong>nothing is released yet</strong>, and interfaces may still change. <a href="../../docs/start/how-ein-works.html">How EiN works</a> covers the same ground from the user&#39;s side. <a href="../../docs/start/install.html">Install EiN</a> has the details of the install. The source of the core, the shell and every module is on <a href="https://github.com/einhq">GitHub</a>.</p>
 
       </article>
       <footer class="docs-foot">

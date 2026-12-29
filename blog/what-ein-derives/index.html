@@ -70,7 +70,7 @@
         <div class="blog-band" data-head-hats aria-hidden="true"></div>
         <p class="crumb"><a href="../">Blog</a></p>
         <h1>The Archive: what EiN derives from each file</h1>
-        <p class="byline"><span>The EiN team</span><time datetime="2026-12-05">5 December 2026</time><span>10 min read</span></p>
+        <p class="byline"><span>The EiN team</span><time datetime="2026-12-05">5 December 2026</time><span>9 min read</span></p>
       </header>
       <article class="prose">
 <p>A photo is uploaded to the Archive, EiN&#39;s family archive. Soon it has thumbnails, a date, a place and names on its faces, and a search for &quot;boat at sunset&quot; can find it. This post is part of a series on the Archive, and it follows how that happens. It goes through the pipelines of the <strong>Media module</strong>, what they write, the workers that run them, and the <strong>media service</strong> that holds the models. An earlier part covers the Archive&#39;s <a href="https://einhq.eu/blog/the-archive/">files, albums, people and places</a>, and <a href="../meet-ein/index.html">the first post</a> explains nodes, events and pipelines.</p>
@@ -139,7 +139,7 @@
 <p>Step through the pipelines that follow one photo or one video. Choose a box to see what starts it and what it writes:</p>
 <figure class="demo" id="graph"><p class="demo-fallback">For a photo, <code>media-ingest</code> runs first. Then <code>media-stills</code>, <code>media-embed-picture</code>, <code>media-fingerprint</code>, <code>media-ocr</code> and <code>media-interpret</code> run side by side. When the date and the position are known, <code>media-faces</code>, <code>media-camera</code>, <code>media-geocode</code>, <code>location-link-point</code> and <code>media-weather</code> run, and <code>media-face-assign</code> runs after the faces. A video also gets <code>media-transcode</code> and <code>media-transcribe</code>, and then <code>media-voiceprint</code> and <code>media-speaker-assign</code>.</p></figure><p>A folder can turn off a family of pipelines. If a folder&#39;s <code>processing</code> setting is <code>[&quot;renditions&quot;]</code>, its files get their sizes made, but no faces, text, vectors or fingerprints. The list is in <a href="../../docs/concepts/pipelines.html">Which processing a folder wants</a>.</p>
 <h2 id="what-is-written-and-where">What is written, and where<a class="anchor" href="#what-is-written-and-where" aria-label="Link to this section"></a></h2>
-<p>Everything that EiN derives from a file is stored <strong>beneath the file</strong>, or in its attributes. Here are some attributes of a 20-second video from <a href="https://demo.einhq.eu">the demo</a>, filmed on a sailing trip:</p>
+<p>Everything that EiN derives from a file is stored <strong>beneath the file</strong>, or in its attributes. Here are some attributes of a 20-second video from the archive of the Wrenfields, an invented family, filmed on a sailing trip:</p>
 <div class="code" data-lang="yaml"><pre tabindex="0"><code><span class="hljs-attr">codec:</span> <span class="hljs-string">hevc</span>
 <span class="hljs-attr">duration:</span> <span class="hljs-number">19.6</span>
 <span class="hljs-attr">faceCount:</span> <span class="hljs-number">1</span>
@@ -339,13 +339,13 @@ pool-stat                     <span class="hljs-comment"># each line: what is le
 pipeline-instances -s failed  <span class="hljs-comment"># what failed</span>
 pipeline-heal                 <span class="hljs-comment"># what would be run again</span>
 ems-status --brief            <span class="hljs-comment"># the media service, in one line</span></code></pre></div>
-<p>This is what the commands print on the demo when nothing is waiting:</p>
+<p>This is what the commands print when nothing is waiting:</p>
 <div class="code" data-lang="console"><pre tabindex="0"><code><span class="hljs-meta prompt_">$ </span><span class="language-bash">health</span>
 healthy: nothing waiting
 <span class="hljs-meta prompt_">$ </span><span class="language-bash">pipeline-heal</span>
 would rerun 0, would mark 0 for a person; 0 waiting, 0 failed on their input</code></pre></div>
 <h2 id="where-to-read-more">Where to read more<a class="anchor" href="#where-to-read-more" aria-label="Link to this section"></a></h2>
-<p><a href="https://demo.einhq.eu">The demo</a> holds the archive of the invented Wrenfield family. The documentation covers the <a href="../../docs/media/index.html">Media module</a>, the <a href="../../docs/ems/index.html">media service</a>, the <a href="../../docs/ems/gpu.html">graphics card</a> and <a href="../../docs/admin/processing.html">failed work</a>. The source of <a href="https://github.com/einhq/module-media">the Media module</a> and <a href="https://github.com/einhq/ems">the media service</a> is on GitHub.</p>
+<p>The documentation covers the <a href="../../docs/media/index.html">Media module</a>, the <a href="../../docs/ems/index.html">media service</a>, the <a href="../../docs/ems/gpu.html">graphics card</a> and <a href="../../docs/admin/processing.html">failed work</a>. The source of <a href="https://github.com/einhq/module-media">the Media module</a> and <a href="https://github.com/einhq/ems">the media service</a> is on GitHub.</p>
 
       </article>
       <footer class="docs-foot">

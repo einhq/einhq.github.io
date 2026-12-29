@@ -103,7 +103,7 @@ The [Assistant](../../docs/assistant/index.md) is a module of its own. It adds a
 
 So the Assistant sees exactly what you see. It has no access of its own and no copy of the archive.
 
-Here is one exchange with the demo archive of the invented Wrenfield family. Step through it, or choose a step:
+Here is one exchange with the archive of the invented Wrenfield family. Step through it, or choose a step:
 
 <figure class="demo" id="chat"><p class="demo-fallback">The question was <em>What did Peggy write on the postcard from Cornwall? How old was Helen when it was sent?</em> The Assistant first ran <code>search --limit=20 'postcard Cornwall Peggy'</code>. Then it ran <code>media-details</code> on the first hit, which holds the text read from the card. Last, it ran <code>person-info</code> on Helen Okafor, born 3 May 1958. It answered with the text of the postcard and said that Helen was 10.</p></figure>
 
@@ -167,4 +167,4 @@ With either choice, one thing is sent out. If a search names a place that is not
 
 ## Where to read more
 
-[The demo](https://demo.einhq.eu) has the Wrenfield archive, and you can browse it without signing in. The Assistant is not installed there. The documentation covers [searching](../../docs/archive/search.md), [the chat](../../docs/assistant/chat.md) and [the language model](../../docs/assistant/language-model.md). The source of the Assistant is on [GitHub](https://github.com/einhq/module-assistant).
+The documentation covers [searching](../../docs/archive/search.md), [the chat](../../docs/assistant/chat.md) and [the language model](../../docs/assistant/language-model.md). The source of the Assistant is on [GitHub](https://github.com/einhq/module-assistant).

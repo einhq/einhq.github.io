@@ -43,7 +43,7 @@ Each file in a folder is a **hard link** to the stored original. A hard link is 
 
 A folder has the same name as the album in the tree. That is the name in the album's address, not the title on its card. Each file also has the same name as in the album. A photo can be [added to an album as a link](../../docs/archive/albums.md), and in that album's folder it is a real file, like the others. When EiN stacks similar photos into one, the folder still holds all of them.
 
-![The Albums page in the demo. Each album has a card with a cover, a title, the years and the number of pictures](../../assets/shots/albums.webp "The albums of the demo's invented family. On disk, each album would be a folder named after its address.")
+![The Albums page. Each album has a card with a cover, a title, the years and the number of pictures](../../assets/shots/albums.webp "The albums of the invented Wrenfield family. On disk, each album would be a folder named after its address.")
 
 ## What is left out
 

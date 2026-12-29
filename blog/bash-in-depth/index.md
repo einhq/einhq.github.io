@@ -8,7 +8,7 @@ cover: ../../assets/shots/terminal-top@2x.webp
 
 The shell in [EiN](../meet-ein/index.md) is bash, but it is not the bash that you have on your machine. It is written in TypeScript, because it runs inside EiN's process and works on EiN's tree of nodes instead of a disk. The shell comes as two libraries. [bash-parser](https://github.com/einhq/bash-parser) turns source text into a syntax tree. [bash-executor](https://github.com/einhq/bash-executor) runs the tree. Both are MIT licensed, and you can use them without EiN. This post walks through the grammar, the expansions, the host interface, bash's test suite and what EiN adds. All three figures run the real parser and executor in your browser.
 
-![EiN's terminal: ls, a pipeline, a command's output and a photo shown by cat](../../assets/shots/terminal.webp "The demo's archive in EiN's terminal")
+![EiN's terminal: ls, a pipeline, a command's output and a photo shown by cat](../../assets/shots/terminal.webp "An invented family's archive in EiN's terminal")
 
 ## The parser: bash has no tokens without context
 
@@ -188,4 +188,4 @@ Text tools such as `grep`, `sort`, `head` and `wc` keep writing text, so pipes w
 - `globstar`, `expand_aliases` and job control are on from the start.
 - Process substitution is not streamed. `<(cmd)` writes the output to a node in `/tmp` first.
 
-The documentation's [page on the shell language](../../docs/shell/bash.md) has the rest, including background jobs and scripts with options. The source is in [bash-parser](https://github.com/einhq/bash-parser) and [bash-executor](https://github.com/einhq/bash-executor), and in the [demo](https://demo.einhq.eu) you can look around an EiN.
+The documentation's [page on the shell language](../../docs/shell/bash.md) has the rest, including background jobs and scripts with options. The source is in [bash-parser](https://github.com/einhq/bash-parser) and [bash-executor](https://github.com/einhq/bash-executor).

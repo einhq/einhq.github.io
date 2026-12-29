@@ -140,7 +140,7 @@ matches.<span class="hljs-title function_">push</span>(...<span class="hljs-keyw
 <li>When the model has enough information, it answers. It gets 12 tool calls. If its answer is sent back to it so that it can read more, it gets a few more calls.</li>
 </ul>
 <p>So the Assistant sees exactly what you see. It has no access of its own and no copy of the archive.</p>
-<p>Here is one exchange with the demo archive of the invented Wrenfield family. Step through it, or choose a step:</p>
+<p>Here is one exchange with the archive of the invented Wrenfield family. Step through it, or choose a step:</p>
 <figure class="demo" id="chat"><p class="demo-fallback">The question was <em>What did Peggy write on the postcard from Cornwall? How old was Helen when it was sent?</em> The Assistant first ran <code>search --limit=20 'postcard Cornwall Peggy'</code>. Then it ran <code>media-details</code> on the first hit, which holds the text read from the card. Last, it ran <code>person-info</code> on Helen Okafor, born 3 May 1958. It answered with the text of the postcard and said that Helen was 10.</p></figure><p>The answer is right about the card and about Helen&#39;s age. It also says that the card was sent on 30 August. It was not. The card is dated 21 August, and says &quot;Back on the 30th&quot;. The model is small, and it can misread a result and still sound sure. That is why <strong>every command and its output can be opened</strong> under the answer.</p>
 <figure class="shot"><a href="chat@2x.webp"><img src="chat.webp" srcset="chat.webp 1x, chat@2x.webp 2x" alt="The Chat page. It shows the question about the postcard, the line Ran 3 commands, an answer that quotes the card and gives Helen's age, a grid of pictures and the button Show in search" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>The grid shows what the last search found, with the postcard first. The Show in search button opens the same search on the Media page.</figcaption></figure>
 <p>Links in an answer are checked before you get it. A link is left as plain words if it points to something that does not exist, or that you may not see.</p>
@@ -202,7 +202,7 @@ write
 <p><strong>Pictures, videos and recordings are never sent.</strong> Above the question box, the chat shows a line that names the provider. Whichever model you choose, your own media service processes the pictures.</p>
 <p>With either choice, one thing is sent out. If a search names a place that is not one of your saved locations, EiN looks it up with OpenStreetMap&#39;s Nominatim service, to find its area.</p>
 <h2 id="where-to-read-more">Where to read more<a class="anchor" href="#where-to-read-more" aria-label="Link to this section"></a></h2>
-<p><a href="https://demo.einhq.eu">The demo</a> has the Wrenfield archive, and you can browse it without signing in. The Assistant is not installed there. The documentation covers <a href="../../docs/archive/search.html">searching</a>, <a href="../../docs/assistant/chat.html">the chat</a> and <a href="../../docs/assistant/language-model.html">the language model</a>. The source of the Assistant is on <a href="https://github.com/einhq/module-assistant">GitHub</a>.</p>
+<p>The documentation covers <a href="../../docs/archive/search.html">searching</a>, <a href="../../docs/assistant/chat.html">the chat</a> and <a href="../../docs/assistant/language-model.html">the language model</a>. The source of the Assistant is on <a href="https://github.com/einhq/module-assistant">GitHub</a>.</p>
 
       </article>
       <footer class="docs-foot">

@@ -450,7 +450,7 @@ video has been processed; recordings are never used. A camera with no pictures h
 stands by name under the cards on **Cards**.
 
 The Web UI has no button to choose a camera's cover. In the terminal you can link a picture
-as the camera's `coverPhoto` yourself, and a cover chosen this way is kept. In the demo, Ruby's
+as the camera's `coverPhoto` yourself, and a cover chosen this way is kept. In the Wrenfields' archive, Ruby's
 iPhone is the folder `/archive/cameras/Ruby_Iphone`:
 
 ```bash

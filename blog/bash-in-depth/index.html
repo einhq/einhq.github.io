@@ -74,7 +74,7 @@
       </header>
       <article class="prose">
 <p>The shell in <a href="../meet-ein/index.html">EiN</a> is bash, but it is not the bash that you have on your machine. It is written in TypeScript, because it runs inside EiN&#39;s process and works on EiN&#39;s tree of nodes instead of a disk. The shell comes as two libraries. <a href="https://github.com/einhq/bash-parser">bash-parser</a> turns source text into a syntax tree. <a href="https://github.com/einhq/bash-executor">bash-executor</a> runs the tree. Both are MIT licensed, and you can use them without EiN. This post walks through the grammar, the expansions, the host interface, bash&#39;s test suite and what EiN adds. All three figures run the real parser and executor in your browser.</p>
-<figure class="shot"><a href="../../assets/shots/terminal@2x.webp"><img src="../../assets/shots/terminal.webp" srcset="../../assets/shots/terminal.webp 1x, ../../assets/shots/terminal@2x.webp 2x" alt="EiN's terminal: ls, a pipeline, a command's output and a photo shown by cat" width="840" height="780" loading="lazy" decoding="async"></a><figcaption>The demo&#39;s archive in EiN&#39;s terminal</figcaption></figure>
+<figure class="shot"><a href="../../assets/shots/terminal@2x.webp"><img src="../../assets/shots/terminal.webp" srcset="../../assets/shots/terminal.webp 1x, ../../assets/shots/terminal@2x.webp 2x" alt="EiN's terminal: ls, a pipeline, a command's output and a photo shown by cat" width="840" height="780" loading="lazy" decoding="async"></a><figcaption>An invented family&#39;s archive in EiN&#39;s terminal</figcaption></figure>
 <h2 id="the-parser-bash-has-no-tokens-without-context">The parser: bash has no tokens without context<a class="anchor" href="#the-parser-bash-has-no-tokens-without-context" aria-label="Link to this section"></a></h2>
 <p>Most languages can be split into tokens first and parsed afterwards. Bash cannot. What a character means depends on where it stands:</p>
 <ul>
@@ -215,7 +215,7 @@
 <li><code>globstar</code>, <code>expand_aliases</code> and job control are on from the start.</li>
 <li>Process substitution is not streamed. <code>&lt;(cmd)</code> writes the output to a node in <code>/tmp</code> first.</li>
 </ul>
-<p>The documentation&#39;s <a href="../../docs/shell/bash.html">page on the shell language</a> has the rest, including background jobs and scripts with options. The source is in <a href="https://github.com/einhq/bash-parser">bash-parser</a> and <a href="https://github.com/einhq/bash-executor">bash-executor</a>, and in the <a href="https://demo.einhq.eu">demo</a> you can look around an EiN.</p>
+<p>The documentation&#39;s <a href="../../docs/shell/bash.html">page on the shell language</a> has the rest, including background jobs and scripts with options. The source is in <a href="https://github.com/einhq/bash-parser">bash-parser</a> and <a href="https://github.com/einhq/bash-executor">bash-executor</a>.</p>
 
       </article>
       <footer class="docs-foot">

@@ -50,7 +50,7 @@ A folder can turn off a family of pipelines. If a folder's `processing` setting 
 
 ## What is written, and where
 
-Everything that EiN derives from a file is stored **beneath the file**, or in its attributes. Here are some attributes of a 20-second video from [the demo](https://demo.einhq.eu), filmed on a sailing trip:
+Everything that EiN derives from a file is stored **beneath the file**, or in its attributes. Here are some attributes of a 20-second video from the archive of the Wrenfields, an invented family, filmed on a sailing trip:
 
 ```yaml
 codec: hevc
@@ -206,7 +206,7 @@ pipeline-heal                 # what would be run again
 ems-status --brief            # the media service, in one line
 ```
 
-This is what the commands print on the demo when nothing is waiting:
+This is what the commands print when nothing is waiting:
 
 ```console
 $ health
@@ -217,4 +217,4 @@ would rerun 0, would mark 0 for a person; 0 waiting, 0 failed on their input
 
 ## Where to read more
 
-[The demo](https://demo.einhq.eu) holds the archive of the invented Wrenfield family. The documentation covers the [Media module](../../docs/media/index.md), the [media service](../../docs/ems/index.md), the [graphics card](../../docs/ems/gpu.md) and [failed work](../../docs/admin/processing.md). The source of [the Media module](https://github.com/einhq/module-media) and [the media service](https://github.com/einhq/ems) is on GitHub.
+The documentation covers the [Media module](../../docs/media/index.md), the [media service](../../docs/ems/index.md), the [graphics card](../../docs/ems/gpu.md) and [failed work](../../docs/admin/processing.md). The source of [the Media module](https://github.com/einhq/module-media) and [the media service](https://github.com/einhq/ems) is on GitHub.

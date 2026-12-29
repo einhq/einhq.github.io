@@ -27,7 +27,7 @@ The folders belong to the content, not to the module. Removing the module **leav
 
 An uploaded photo is a `file` node, and it is **frozen**. Nothing in EiN writes over its bytes again. EiN puts what it works out about the photo in two places. Short facts, such as the capture time, become attributes on the file. The rest becomes **children of the file**, since any node in EiN can have children.
 
-Below is a photo from [the demo](https://demo.einhq.eu), together with the nodes that it has there. Step through to see how the nodes appear, or choose a node. Once the metadata is read, many of the steps run side by side:
+Below is a photo from the archive of the Wrenfields, an invented family, together with its nodes. Step through to see how the nodes appear, or choose a node. Once the metadata is read, many of the steps run side by side:
 
 <figure class="demo" id="photo"><p class="demo-fallback">A photo arrives as a file node with nothing beneath it. <code>exif-extract</code> writes <code>metadata/exif</code>. <code>exif-interpret</code> sets the capture time and writes <code>position</code>. Softlinks named <code>camera</code> and <code>location</code> point to the phone that took the photo and to the place where it was taken. <code>thumbnails</code> gets five AVIF pictures, and <code>metadata</code> gets a vector for search and a fingerprint for finding copies. <code>regions</code> gets one node for each face, with the face's vector and a crop. Then each face gets a person.</p></figure>
 
@@ -56,7 +56,7 @@ Several sources can say when a photo was taken, and they often disagree. The Arc
 
 A file name never dates a photo. The time of the upload never dates it either. If the camera is registered as a scanner, EiN ignores its clock, because that clock says when the print was scanned.
 
-The result is **two attributes**, not one. Here they are for the demo photo:
+The result is **two attributes**, not one. Here they are for the photo above:
 
 ```yaml
 takenAt: '2025-12-27T13:16:18+13:00'
@@ -162,7 +162,7 @@ EiN asks outside services for two things here: **addresses and place names** fro
 
 The viewer shows one file with everything the tree knows about it. The panel on the right comes from one command, `media-details`. It reads the file's attributes and the nodes beneath it, and it follows their links.
 
-![The viewer shows the photo of Ruby Wrenfield, Helen Okafor and David Okafor by the sea, with their names on the face boxes. The details panel shows the camera, the album, the three people with their ages, the place on a map and the weather](../../assets/shots/lightbox.webp "The demo photo again. Most rows in the panel come from the nodes in the figure above.")
+![The viewer shows the photo of Ruby Wrenfield, Helen Okafor and David Okafor by the sea, with their names on the face boxes. The details panel shows the camera, the album, the three people with their ages, the place on a map and the weather](../../assets/shots/lightbox.webp "The same photo again. Most rows in the panel come from the nodes in the figure above.")
 
 The rows are not stored on the photo. They are **joined when the panel is read**. The ages come from each person's date of birth and the photo's date. If you correct a birthday, every photo of that person shows the right age. The names, the camera and the place each lead to a page of their own, and each of these pages has its own media.
 
@@ -193,4 +193,4 @@ The behaviour is in about 150 commands, 26 pipelines and a few services. The pag
 
 ## Where to read more
 
-[The demo](https://demo.einhq.eu) holds the archive of the invented Wrenfield family, and you can browse it without signing in. [The Archive's documentation](../../docs/archive/index.md) covers it from the user's side, and [Access](../../docs/guide/access.md) covers sharing. The source is on [GitHub](https://github.com/einhq/module-archive).
+[The documentation](../../docs/archive/index.md) covers the Archive from the user's side, and [Access](../../docs/guide/access.md) covers sharing. The source is on [GitHub](https://github.com/einhq/module-archive).

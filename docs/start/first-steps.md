@@ -161,7 +161,7 @@ in the terminal. Start with who sees what.
 
 Open **Settings → Permissions**. Its cards each say in a sentence what their settings come to.
 
-![Settings → Permissions with the New users, Visitors and Access cards](../../assets/shots/settings-permissions.webp "The demo shown here lets visitors browse and shares new albums with Users; a new install does neither")
+![Settings → Permissions with the New users, Visitors and Access cards](../../assets/shots/settings-permissions.webp "The EiN shown here lets visitors browse and shares new albums with Users; a new install does neither")
 
 **Visitors.** **Visitors may browse** is **Off** on a new install, and the setting itself advises
 keeping it off for a family's own archive. Off, anyone who has not signed in is asked to sign in.

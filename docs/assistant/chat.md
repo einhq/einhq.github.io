@@ -221,7 +221,7 @@ With a provider, what goes there is your questions, what is on your screen (the 
 
 ## Questions to try
 
-These work on the demo archive of the Wrenfield family; use the names in your own archive instead.
+These are for the archive of the Wrenfields, an invented family; use the names in your own archive instead.
 
 | Ask                                                                            | What you get                                                             |
 | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
