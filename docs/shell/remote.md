@@ -330,14 +330,16 @@ On **Settings → Mounts**:
 1. Choose the **New mount** button beside the filter.
 2. Fill in the **Server** and the **Account on the server**.
 3. Under **Key**, choose a key or press **New key**. EiN signs in with a key, since it reconnects by itself
-   when nobody is there to type a password. The list has the keys in `/home/admin/.ssh`, where new ones are
-   made, those in your own `~/.ssh`, and those other mounts use.
+   when nobody is there to type a password. The list shows each key's type. It has the keys in
+   `/home/admin/.ssh`, where new ones are made whoever is signed in, and those other mounts use.
 4. Press **Test connection**. The first time, EiN shows the server's host key. Compare it with the server's
    own and press **Trust and connect**. An old server that has only SHA-1 algorithms is pointed out here:
    if it cannot be updated and you trust the network between, press **Trust and accept SHA-1**.
    When the server does not know the key yet, type the account's password there and press **Add the key**.
    EiN uses the password once, to put the key in the account's `~/.ssh/authorized_keys`, and does not save
    it. **Add it by hand instead** shows the line to put there yourself.
+   An old server may know only RSA keys, while a new key is ED25519. When it does not take such a key,
+   press **Make an RSA key** and add that one instead.
 5. Press **Choose…** beside **Folder on the server** and pick the folder from the server's own, or type its
    path. Left empty, it is the account's home.
 6. Do the same for the **Mount point**, the folder in EiN it is mounted on, such as `/mnt/films`. In the

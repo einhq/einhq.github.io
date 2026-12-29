@@ -453,14 +453,16 @@ under the mount point and stay on the other machine.</p>
 <li>Choose the <strong>New mount</strong> button beside the filter.</li>
 <li>Fill in the <strong>Server</strong> and the <strong>Account on the server</strong>.</li>
 <li>Under <strong>Key</strong>, choose a key or press <strong>New key</strong>. EiN signs in with a key, since it reconnects by itself
-when nobody is there to type a password. The list has the keys in <code>/home/admin/.ssh</code>, where new ones are
-made, those in your own <code>~/.ssh</code>, and those other mounts use.</li>
+when nobody is there to type a password. The list shows each key&#39;s type. It has the keys in
+<code>/home/admin/.ssh</code>, where new ones are made whoever is signed in, and those other mounts use.</li>
 <li>Press <strong>Test connection</strong>. The first time, EiN shows the server&#39;s host key. Compare it with the server&#39;s
 own and press <strong>Trust and connect</strong>. An old server that has only SHA-1 algorithms is pointed out here:
 if it cannot be updated and you trust the network between, press <strong>Trust and accept SHA-1</strong>.
 When the server does not know the key yet, type the account&#39;s password there and press <strong>Add the key</strong>.
 EiN uses the password once, to put the key in the account&#39;s <code>~/.ssh/authorized_keys</code>, and does not save
-it. <strong>Add it by hand instead</strong> shows the line to put there yourself.</li>
+it. <strong>Add it by hand instead</strong> shows the line to put there yourself.
+An old server may know only RSA keys, while a new key is ED25519. When it does not take such a key,
+press <strong>Make an RSA key</strong> and add that one instead.</li>
 <li>Press <strong>Choose…</strong> beside <strong>Folder on the server</strong> and pick the folder from the server&#39;s own, or type its
 path. Left empty, it is the account&#39;s home.</li>
 <li>Do the same for the <strong>Mount point</strong>, the folder in EiN it is mounted on, such as <code>/mnt/films</code>. In the
