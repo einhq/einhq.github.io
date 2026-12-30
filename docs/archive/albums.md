@@ -101,6 +101,40 @@ that for everyone, and you can change it for yourself with **Who has access to w
 under **Profile → Preferences**: [How new albums start out](#how-new-albums-start-out) explains both.
 [Access](../guide/access.md) covers what the choices under **Access** mean, and changing them later.
 
+## Make an album of a year's highlights
+
+`highlights` chooses pictures and short videos from a year, a month or a day, and makes an album of
+them. It is a command, for the [terminal](../shell/terminal.md):
+
+```bash
+# in EiN's terminal
+highlights 2025 --owner Ruby_Wrenfield --owner Helen_Okafor --album
+```
+
+This makes the album **Highlights 2025** with at most 150 pictures, all taken with cameras and phones
+that Ruby or Helen owned that day. Without `--owner` it chooses among everything in the library.
+
+- `--owner` takes a person, by the last part of the address of their page. It needs their cameras to
+  have owners: see [Say who owned a camera](cameras.md#say-who-owned-a-camera). Give it once per person.
+- `--camera` adds a single camera, and `--not-camera` leaves one out.
+- `--staging` chooses from your own [staging area](staging.md) too, for pictures you have not filed yet.
+- `--count` changes how many are chosen, and `--name` what the album is called.
+- Without `--album` the command only lists what it would choose.
+
+Your [favourites](../guide/profile.md#favourites) go in first, whatever camera took them, unless you
+left that camera out. The rest is spread over the albums and days of the period, so that one long trip
+does not fill it: one picture of each burst, and pictures with the owners in them before others.
+Screenshots, hidden pictures and videos longer than a minute are left out, and so is what is still in
+staging unless you give `--staging`.
+EiN does not judge how good a picture is, so look through the album and remove what does not belong.
+
+The pictures stay where they are and the album links them, as when you
+[add pictures that are already in EiN](#add-pictures-that-are-already-in-ein). It plays as a slideshow
+like any other album. A picture from your staging area stays there too: only you see it in the album,
+though others who open the album's folder can see its file name, and once you file it, it shows for
+everyone who may see it where you filed it. Staging never suggests a highlights album for your uploads. Running the command again makes another album, and never changes the one you have.
+The command says how many pictures it left out because another camera, or no known one, took them.
+
 ## How new albums start out
 
 Unless you choose otherwise on the **Access** tab of **Create Album**, a new
@@ -792,6 +826,7 @@ album-device-list Christmas_In_Wellington
 album-device-add Christmas_In_Wellington gps-tracker
 album-device-rm Christmas_In_Wellington ruby-phone
 album-random
+highlights 2025 --album
 ```
 
 An album's path is its folder under `/archive/albums`. `album set <album> name` moves it to the

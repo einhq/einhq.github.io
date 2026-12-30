@@ -75,7 +75,7 @@ devices-found --all
 devices-found 7c2ebd614055
 ```
 
-With `JSON_OUTPUT=1`: FoundAnswer: round, broker, devices [{id, ip, mac, names, seen, services, kind, vendor, label, model, firmware, class, addable, adopt, connect, device, ignored}]; with an id, FoundDetail: one of those and host {ip, mac, names, seen, mdns, ssdp}.
+With `JSON_OUTPUT=1`: FoundAnswer: round, broker, count, devices [{id, ip, mac, names, seen, services, kind, vendor, label, model, firmware, class, addable, adopt, connect, device, ignored}]; with an id, FoundDetail: one of those and host {ip, mac, names, seen, mdns, ssdp}.
 
 ### `devices-ignore`
 

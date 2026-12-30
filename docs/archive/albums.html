@@ -211,6 +211,33 @@ into an album of its own makes one.</p>
 that for everyone, and you can change it for yourself with <strong>Who has access to what you create</strong>
 under <strong>Profile → Preferences</strong>: <a href="#how-new-albums-start-out">How new albums start out</a> explains both.
 <a href="../guide/access.html">Access</a> covers what the choices under <strong>Access</strong> mean, and changing them later.</p>
+<h2 id="make-an-album-of-a-years-highlights">Make an album of a year&#39;s highlights<a class="anchor" href="#make-an-album-of-a-years-highlights" aria-label="Link to this section"></a></h2>
+<p><code>highlights</code> chooses pictures and short videos from a year, a month or a day, and makes an album of
+them. It is a command, for the <a href="../shell/terminal.html">terminal</a>:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
+highlights 2025 --owner Ruby_Wrenfield --owner Helen_Okafor --album</code></pre></div>
+<p>This makes the album <strong>Highlights 2025</strong> with at most 150 pictures, all taken with cameras and phones
+that Ruby or Helen owned that day. Without <code>--owner</code> it chooses among everything in the library.</p>
+<ul>
+<li><code>--owner</code> takes a person, by the last part of the address of their page. It needs their cameras to
+have owners: see <a href="cameras.html#say-who-owned-a-camera">Say who owned a camera</a>. Give it once per person.</li>
+<li><code>--camera</code> adds a single camera, and <code>--not-camera</code> leaves one out.</li>
+<li><code>--staging</code> chooses from your own <a href="staging.html">staging area</a> too, for pictures you have not filed yet.</li>
+<li><code>--count</code> changes how many are chosen, and <code>--name</code> what the album is called.</li>
+<li>Without <code>--album</code> the command only lists what it would choose.</li>
+</ul>
+<p>Your <a href="../guide/profile.html#favourites">favourites</a> go in first, whatever camera took them, unless you
+left that camera out. The rest is spread over the albums and days of the period, so that one long trip
+does not fill it: one picture of each burst, and pictures with the owners in them before others.
+Screenshots, hidden pictures and videos longer than a minute are left out, and so is what is still in
+staging unless you give <code>--staging</code>.
+EiN does not judge how good a picture is, so look through the album and remove what does not belong.</p>
+<p>The pictures stay where they are and the album links them, as when you
+<a href="#add-pictures-that-are-already-in-ein">add pictures that are already in EiN</a>. It plays as a slideshow
+like any other album. A picture from your staging area stays there too: only you see it in the album,
+though others who open the album&#39;s folder can see its file name, and once you file it, it shows for
+everyone who may see it where you filed it. Staging never suggests a highlights album for your uploads. Running the command again makes another album, and never changes the one you have.
+The command says how many pictures it left out because another camera, or no known one, took them.</p>
 <h2 id="how-new-albums-start-out">How new albums start out<a class="anchor" href="#how-new-albums-start-out" aria-label="Link to this section"></a></h2>
 <p>Unless you choose otherwise on the <strong>Access</strong> tab of <strong>Create Album</strong>, a new
 album gets the sharing your new albums start with, which comes from two places, both EiN&#39;s own
@@ -1121,7 +1148,8 @@ album-stack refresh Christmas_In_Wellington --dry-run -v
 album-device-list Christmas_In_Wellington
 album-device-add Christmas_In_Wellington gps-tracker
 album-device-rm Christmas_In_Wellington ruby-phone
-album-random</code></pre></div>
+album-random
+highlights 2025 --album</code></pre></div>
 <p>An album&#39;s path is its folder under <code>/archive/albums</code>. <code>album set &lt;album&gt; name</code> moves it to the
 address the new name gives, and prints where it is. A device is its name, its path under <code>/dev</code>, or a track of it.
 <a href="commands.html#album"><code>album</code></a>, <a href="commands.html#album-rename"><code>album-rename</code></a>, <a href="commands.html#album-stack"><code>album-stack</code></a>,
@@ -1145,7 +1173,7 @@ and <a href="commands.html#album-random"><code>album-random</code></a> have ever
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/archive/albums.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#browse-the-albums">Browse the albums</a></li><li class="nested"><a href="#open-an-album-at-random">Open an album at random</a></li><li><a href="#create-an-album">Create an album</a></li><li><a href="#how-new-albums-start-out">How new albums start out</a></li><li><a href="#what-an-album-page-shows">What an album page shows</a></li><li class="nested"><a href="#the-media-tab">The Media tab</a></li><li class="nested"><a href="#the-trip-tab">The Trip tab</a></li><li class="nested"><a href="#the-map-tab">The Map tab</a></li><li class="nested"><a href="#the-info-tab">The Info tab</a></li><li><a href="#choose-which-devices-the-map-shows">Choose which devices the map shows</a></li><li><a href="#add-pictures-to-an-album">Add pictures to an album</a></li><li class="nested"><a href="#upload-straight-into-the-album">Upload straight into the album</a></li><li class="nested"><a href="#add-pictures-that-are-already-in-ein">Add pictures that are already in EiN</a></li><li><a href="#change-an-albums-name-description-and-dates">Change an album's name, description and dates</a></li><li><a href="#choose-the-cover">Choose the cover</a></li><li><a href="#stacks-of-similar-photos">Stacks of similar photos</a></li><li><a href="#folders-inside-an-album">Folders inside an album</a></li><li><a href="#add-a-note-to-a-day">Add a note to a day</a></li><li><a href="#select-pictures">Select pictures</a></li><li><a href="#the-selection-bar">The selection bar</a></li><li><a href="#keep-some-photos-private-in-a-shared-album">Keep some photos private in a shared album</a></li><li class="nested"><a href="#give-photos-the-albums-access-again">Give photos the album's access again</a></li><li><a href="#delete-or-remove-pictures">Delete or remove pictures</a></li><li class="nested"><a href="#move-pictures-to-another-album">Move pictures to another album</a></li><li><a href="#undo-a-change">Undo a change</a></li><li><a href="#hide-raw-files">Hide RAW files</a></li><li><a href="#move-an-album-to-the-trash">Move an album to the trash</a></li><li><a href="#suggested-albums-from-staging">Suggested albums from staging</a></li><li><a href="#if-something-looks-different">If something looks different</a></li><li><a href="#in-the-terminal">In the terminal</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#browse-the-albums">Browse the albums</a></li><li class="nested"><a href="#open-an-album-at-random">Open an album at random</a></li><li><a href="#create-an-album">Create an album</a></li><li><a href="#make-an-album-of-a-years-highlights">Make an album of a year's highlights</a></li><li><a href="#how-new-albums-start-out">How new albums start out</a></li><li><a href="#what-an-album-page-shows">What an album page shows</a></li><li class="nested"><a href="#the-media-tab">The Media tab</a></li><li class="nested"><a href="#the-trip-tab">The Trip tab</a></li><li class="nested"><a href="#the-map-tab">The Map tab</a></li><li class="nested"><a href="#the-info-tab">The Info tab</a></li><li><a href="#choose-which-devices-the-map-shows">Choose which devices the map shows</a></li><li><a href="#add-pictures-to-an-album">Add pictures to an album</a></li><li class="nested"><a href="#upload-straight-into-the-album">Upload straight into the album</a></li><li class="nested"><a href="#add-pictures-that-are-already-in-ein">Add pictures that are already in EiN</a></li><li><a href="#change-an-albums-name-description-and-dates">Change an album's name, description and dates</a></li><li><a href="#choose-the-cover">Choose the cover</a></li><li><a href="#stacks-of-similar-photos">Stacks of similar photos</a></li><li><a href="#folders-inside-an-album">Folders inside an album</a></li><li><a href="#add-a-note-to-a-day">Add a note to a day</a></li><li><a href="#select-pictures">Select pictures</a></li><li><a href="#the-selection-bar">The selection bar</a></li><li><a href="#keep-some-photos-private-in-a-shared-album">Keep some photos private in a shared album</a></li><li class="nested"><a href="#give-photos-the-albums-access-again">Give photos the album's access again</a></li><li><a href="#delete-or-remove-pictures">Delete or remove pictures</a></li><li class="nested"><a href="#move-pictures-to-another-album">Move pictures to another album</a></li><li><a href="#undo-a-change">Undo a change</a></li><li><a href="#hide-raw-files">Hide RAW files</a></li><li><a href="#move-an-album-to-the-trash">Move an album to the trash</a></li><li><a href="#suggested-albums-from-staging">Suggested albums from staging</a></li><li><a href="#if-something-looks-different">If something looks different</a></li><li><a href="#in-the-terminal">In the terminal</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
     </div>
   </body>
 </html>

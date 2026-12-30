@@ -30,7 +30,7 @@ household that uses them.
 | The `onvif` driver                                                 | A camera that speaks ONVIF, found on the network: its streams as `rtsp`'s, its events (motion, the people it sees, tampering, a line crossed and the like), and its presets and moves where it turns; see [An ONVIF camera](#an-onvif-camera)                           |
 | The **Live** tab                                                   | A camera's picture as it comes, on its device page                                                                                                                                                                                                                      |
 | **Browser display**                                                | Makes a browser a screen to show on, with a button on the **Devices** page and a **Display** tab on its device page; see [A browser as a screen](#a-browser-as-a-screen)                                                                                                |
-| **Found on the network**                                           | The devices on the network that are not devices yet, with a button on the **Devices** page; see [Add a device found on the network](#add-a-device-found-on-the-network)                                                                                                 |
+| **Found on the network**                                           | The devices on the network that are not devices yet, on a **Found** tab of the **Devices** page; see [Add a device found on the network](#add-a-device-found-on-the-network)                                                                                            |
 | The **Camera** and **Button** cards                                | For [dashboards](../dashboard/index.md): a camera's picture, and one large button for a control; see [On a dashboard](#on-a-dashboard)                                                                                                                                  |
 | **MQTT broker** and **Restreamer**                                 | Two pages under **Set up** on **Settings → System**, for a [broker](#a-broker-you-already-run) and a restreamer of your own                                                                                                                                             |
 | The `devices-bridge` service                                       | Hears the broker and runs the drivers                                                                                                                                                                                                                                   |
@@ -204,9 +204,10 @@ by what it said, such as a Shelly Plus 1PM, an ESPHome board, a HomeKit or Matte
 bridge, a camera, a speaker, a TV or a printer, and is matched to the devices EiN has already, by its name and
 its hardware address.
 
-When something found can become a device and is none yet, the **Devices** page's header has a
-button that says how many, such as **2 found**. It opens **Found on the network**, a card for each,
-and **Add** on a card makes it a device:
+When something found can become a device and is none yet, the **Devices** page has a **Found** tab,
+and its header says how many, such as **2 found**. The choice at the
+tab's top right shows the rest of what was found too: **Not a device yet**, or **Everything**. The
+tab has a card for each, and **Add** on a card makes it a device:
 
 | What was found                                | What **Add** does                                                                                                                                                                                                                                                                                                                                   |
 | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -838,7 +839,7 @@ CFG_DEVICES_MEDIA_URL`.
 Any browser can be a screen to show on: a computer by the TV, a tablet on the wall, a second
 monitor. It shows what it is given full screen, and waits in between.
 
-1. On the **Devices** page, choose **Browser display**, give the screen a name such as
+1. On the **Devices** page, choose **Browser display** at the top right, give the screen a name such as
    **Living room TV**, and choose **Make**. This is for the administrator and the devices group.
 2. EiN gives the display's address, such as
    `https://ein.example/display?device=living-room-tv&key=…`. Copy it and open it in the browser

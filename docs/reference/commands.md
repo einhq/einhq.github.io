@@ -2,7 +2,7 @@
 
 # Commands
 
-Every command an EiN with all its modules has: 568 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
+Every command an EiN with all its modules has: 569 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
 
 ## Reading an entry
 
@@ -297,7 +297,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Archive
 
-[All 167 in full](../archive/commands.md).
+[All 168 in full](../archive/commands.md).
 
 | Command | What it does |
 | --- | --- |
@@ -369,6 +369,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [geocode-status](../archive/commands.md#geocode-status) | Say whether many pictures wait for their street address at OpenStreetMap's public server. |
 | [gpx-info](../archive/commands.md#gpx-info) | Say what GPX files hold without importing them: size, name, description, time, creator, tracks, points and their time span, and the tracks of the devices each names. |
 | [hello](../archive/commands.md#hello) | Say hello (example TypeScript module command) |
+| [highlights](../archive/commands.md#highlights) | Choose a period's highlights, spread over its albums and days, and make an album of them. |
 | [label-model](../archive/commands.md#label-model) | Learn labels from their pictures, so search --like /archive/tags/\<label> can suggest where else they belong. |
 | [latest](../archive/commands.md#latest) | List the most recently captured media, newest first. |
 | [location-link-media](../archive/commands.md#location-link-media) | Link geotagged media files to the location whose shape contains them (\<file>/location softlink) |
