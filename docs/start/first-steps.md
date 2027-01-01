@@ -145,7 +145,7 @@ does not install the service. If you left it out at the install, add it on the m
 ```
 
 It downloads the media service's image, about 30 GB, and starts EiN again. Without
-it, uploads arrive but wait in staging as **being prepared**. The assistant needs a language
+it, uploads arrive but wait in staging as **waiting to be prepared**. The assistant needs a language
 model the same way: `~/ein/setup.sh --llm` runs one on this machine, and a hosted provider is chosen
 on **Settings → System → Language model**. [Modules](../admin/modules.md), [The media service](../ems/index.md) and
 [The language model](../assistant/language-model.md) have the details.

@@ -267,7 +267,7 @@ engine, which <a href="../admin/processing.html">Processing and pipelines</a> co
 <tr>
 <td><code>staging-organizer</code> (service)</td>
 <td>Every 15 minutes</td>
-<td>Asks for an organizer run of each category that something waits for, and matches the groups due a match against the library&#39;s albums.</td>
+<td>Takes away what phones sent again, asks for an organizer run of each category that something waits for, and matches the groups due a match against the library&#39;s albums.</td>
 </tr>
 <tr>
 <td><code>staging-organizer</code> (service)</td>
@@ -289,12 +289,14 @@ pipeline-instances -s failed staging-unzip
 service-status staging-organizer</code></pre></div>
 <h2 id="look-at-a-persons-staging-area">Look at a person&#39;s staging area<a class="anchor" href="#look-at-a-persons-staging-area" aria-label="Link to this section"></a></h2>
 <p><code>staging status</code> reads a staging area without changing it: per category, its media, its other
-files (anything that is not a picture, video or recording), those still being read and those
-without a date.</p>
+files (anything that is not a picture, video or recording), those still to be read (<code>indexing</code>),
+those read whose date and place are still to be made out (<code>interpreting</code>), and those without a date.</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal, as the administrator</span>
 staging status --user helen</code></pre></div>
-<div class="code"><pre tabindex="0"><code>inbox: 1204 media, 37 other, 212 indexing, 18 undated
-google-photos: 48210 media, 1391 other, 30544 indexing, 66 undated
+<p>Name categories after <code>status</code> to count only those, which is quicker when another is large, or add
+<code>--list</code> for the categories alone, without counting.</p>
+<div class="code"><pre tabindex="0"><code>inbox: 1204 media, 37 other, 212 indexing, 40 interpreting, 18 undated
+google-photos: 48210 media, 1391 other, 30544 indexing, 5120 interpreting, 66 undated
 1 route(s) waiting for a device
 1 family tree(s) waiting to be imported</code></pre></div>
 <p>A staging area that was never set up answers <code>helen: not initialized; run staging init</code>. With
@@ -573,8 +575,8 @@ that name is in the folder already. Free space or move the clashing file, then e
 by hand as its owner, as the pipeline does: <code>runas &lt;name&gt; unzip --as-upload -d &lt;folder&gt; &lt;zip&gt;</code> goes
 on where the last run stopped, freezing what the run would have, and <code>-o</code> writes over the files
 there.</p>
-<p><strong>Files stay &quot;being prepared&quot; for hours.</strong> A large import takes hours. If <code>staging status</code> shows
-the <code>indexing</code> count not going down at all, see whether the media service answers
+<p><strong>Files stay &quot;waiting to be prepared&quot; for hours.</strong> A large import takes hours. If <code>staging status</code> shows
+the <code>indexing</code> and <code>interpreting</code> counts not going down at all, see whether the media service answers
 (<a href="../ems/index.html">The media service</a>) and whether the <strong>Status</strong> says <strong>Stuck</strong>.</p>
 <p><strong>The Sort tab stays at &quot;No groups yet&quot; though the files are read.</strong> Ask for a run with
 <code>staging organize &lt;category&gt; --user &lt;name&gt; --queue</code>; it answers <code>helen/inbox: run asked for at …</code>.

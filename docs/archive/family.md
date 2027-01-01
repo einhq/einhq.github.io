@@ -580,7 +580,8 @@ household record naming the whole family, is kept once and listed on each of the
 
 The **×** beside a file takes it away from the person: press it, then press it again to confirm.
 The file itself is removed with it when you added it and nobody else has it listed; a GEDCOM file
-stays where it is.
+stays where it is. Someone in a trash who has the file listed counts too, so it is still there if
+they are restored.
 
 When an event's source names a file kept for the person, such as a citation "Stockholms stadsarkiv,
 image 01_00042.pdf" and a kept `01_00042.pdf` or `01_00042 Anna Andersson.pdf`, the source on the
@@ -596,7 +597,9 @@ source-list /archive/people/Ruby_Wrenfield
 source-rm /archive/people/Ruby_Wrenfield baptism-1962.pdf
 ```
 
-Without `--copy`, the file is moved, not copied.
+Without `--copy`, the file is moved, not copied. A link is never moved: naming one in
+another person's `sources/` lists the file it leads to on this person too, and that person keeps
+theirs.
 
 ## Birthdays, memorials and anniversaries on the Home page
 

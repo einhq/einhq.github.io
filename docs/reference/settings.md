@@ -2,7 +2,7 @@
 
 # Settings
 
-Every setting of an EiN with all its modules: 130 of them, in the groups the Settings page shows. [Configuration](../admin/configuration.md) says where each value comes from and how to change it.
+Every setting of an EiN with all its modules: 131 of them, in the groups the Settings page shows. [Configuration](../admin/configuration.md) says where each value comes from and how to change it.
 
 - **Who it is for**: _everyone_ is a system setting, which only an administrator changes, on Settings → System or with `config set`; _each person_ is a preference everyone sets for themselves, on Profile → Preferences.
 - **Default**: the value until someone changes it. A deployment can set another in `.env`, and a module can choose one.
@@ -510,7 +510,7 @@ Every setting of an EiN with all its modules: 130 of them, in the groups the Set
 
 ### `CFG_FACE_VOTE_THRESHOLD`
 
-**Face neighbour similarity**. How similar a known face must be to count as a vote for its person. Faces less alike than this are ignored when deciding who an unknown face is.
+**Face neighbour similarity**. How similar a known face must be to count as a vote for its person. Faces less alike than this are ignored when deciding who an unknown face is; in photos taken at most two years apart, a face may be 0.06 less alike.
 
 | | |
 | --- | --- |
@@ -543,7 +543,7 @@ Every setting of an EiN with all its modules: 130 of them, in the groups the Set
 
 ### `CFG_FACE_MAX_YAW`
 
-**Maximum head turn (degrees)**. How far a head may be turned away from the camera, estimated from the eyes, nose and mouth, and still be kept as a face. Full profiles beyond this match the wrong person far more often.
+**Maximum head turn (degrees)**. How far a head may be turned away from the camera, estimated from the eyes, nose and mouth, and still help decide who other faces are. A profile beyond this is found and can be named like any other face, but is not compared with others, since it looks like the wrong person far more often.
 
 | | |
 | --- | --- |
@@ -1165,7 +1165,7 @@ Every setting of an EiN with all its modules: 130 of them, in the groups the Set
 
 ### `CFG_SESSION_REAP_INTERVAL`
 
-**Session cleanup interval (seconds)**. How often expired sessions and stranded terminals are collected, and expired share links turned off.
+**Session cleanup interval (seconds)**. How often expired sessions and stranded terminals are collected, and share links turned off that expired or whose node was deleted for good.
 
 | | |
 | --- | --- |
@@ -1249,6 +1249,16 @@ Every setting of an EiN with all its modules: 130 of them, in the groups the Set
 | Default | `24` |
 | Kind | number |
 | Restarts | `tmp-sweeper` |
+
+### `CFG_UPLOAD_RESERVE_GB`
+
+**Room uploads leave on the fast disk (GB)**. The pieces of an upload collect on the disk of the renditions, and the whole file is then written to that of the originals, which rests until then. An upload that would leave less than this free there, with the others under way, collects on the disk of the originals instead.
+
+| | |
+| --- | --- |
+| Who it is for | Everyone (an administrator sets it) |
+| Default | `20` |
+| Kind | number |
 
 ### `CFG_UPLOAD_SPOOL_GB`
 

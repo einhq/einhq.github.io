@@ -414,7 +414,9 @@ Archive the Media feed, the map, a person's faces and duplicates. A node shows u
 its paths is open to you all the way down.
 
 With the Archive, this is what keeps staging private. `/home/<user>/staging` is `0700`, so the uploads inside it stay
-out of everyone else's search and map, whatever their own modes say.
+out of everyone else's search and map, whatever their own modes say. `stat --reached <path>` adds
+`reached`, who a node is shared with once the folders above it are counted, and `access-info` has it when they keep
+someone out.
 
 - **A node linked in two places is reachable through either.** A hard link (`ln` without `-s`) into
   an open folder makes it visible there even when its other path is closed.

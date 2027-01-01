@@ -53,7 +53,7 @@ The media service generates no text. The chat belongs to the assistant's
 With the Archive installed and no media service, EiN still takes in, keeps and shares what you
 upload, but nothing new is read:
 
-- Uploads wait in staging as **being prepared**.
+- Uploads stay **waiting to be prepared** in staging.
 - New files get no metadata, thumbnails, faces, transcripts or search vectors.
 - The **Status** shows the warning `http://ems:8181 is not answering; work that needs it waits`
   on its **Overview** tab. A warning does not stop **Healthy**.
@@ -97,8 +97,8 @@ the scratch detector also when a scan arrives, to tell how dusty and scratched i
 | Colours for black-and-white photos                      | [DDColor](https://github.com/piddnad/DDColor), its weights [`ddcolor_modelscope`](https://huggingface.co/piddnad/ddcolor_modelscope)                                                                                               | [Apache-2.0][apache] / [Apache-2.0][apache]                                                                    | Trained on ImageNet's pictures                          |
 | Larger copies of small photos                           | [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN), its weights `RealESRNet_x4plus` from its [v0.1.1 release](https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.1.1)                                                       | [BSD-3-Clause][bsd-3] / [BSD-3-Clause][bsd-3]                                                                  | Trained on DIV2K, Flickr2K and OutdoorSceneTraining     |
 | Shot boundaries: chapters in a video                    | [TransNetV2](https://github.com/soCzech/TransNetV2), its weights [converted to PyTorch](https://huggingface.co/Sn4kehead/TransNetV2)                                                                                               | [MIT][mit] / [Apache-2.0][apache]                                                                              | The authors' own weights are in their MIT repository    |
-| Video and audio: renditions, stills, waveforms          | [FFmpeg](https://github.com/BtbN/FFmpeg-Builds#package-list) 9.0, BtbN's `lgpl` build                                                                                                                                              | [LGPL-3.0][lgpl-3.0], as built                                                                                 |                                                         |
-| Pictures: turning, sizes, AVIF                          | [ImageMagick](https://imagemagick.org/) with [libheif](https://github.com/strukturag/libheif) and [aom](https://aomedia.googlesource.com/aom)                                                                                      | [ImageMagick License][imagemagick]; [LGPL-3.0][lgpl-3.0]; [BSD-2-Clause][bsd-2]                                |                                                         |
+| Video and audio: renditions, stills, waveforms; AVIF    | [FFmpeg](https://github.com/BtbN/FFmpeg-Builds#package-list) 9.0, BtbN's `lgpl` build                                                                                                                                              | [LGPL-3.0][lgpl-3.0], as built                                                                                 |                                                         |
+| Pictures: turning, sizes, AVIF with transparency        | [ImageMagick](https://imagemagick.org/) with [libheif](https://github.com/strukturag/libheif) and [aom](https://aomedia.googlesource.com/aom)                                                                                      | [ImageMagick License][imagemagick]; [LGPL-3.0][lgpl-3.0]; [BSD-2-Clause][bsd-2]                                |                                                         |
 | Dates, places, cameras: metadata                        | [ExifTool](https://exiftool.org/), with [Archive::Zip](https://metacpan.org/dist/Archive-Zip) to look inside Office files                                                                                                          | The same terms as Perl: [Artistic][artistic] or [GPL][gpl-perl]                                                |                                                         |
 | Camera RAW files                                        | [rawpy](https://github.com/letmaik/rawpy) with [LibRaw](https://github.com/LibRaw/LibRaw)                                                                                                                                          | [MIT][mit]; [LGPL-2.1][lgpl-2.1] or [CDDL-1.0][cddl]                                                           |                                                         |
 | Pictures for the models, HEIC included                  | [Pillow](https://github.com/python-pillow/Pillow) and [pi-heif](https://github.com/bigcat88/pillow_heif), pillow-heif without its encoders                                                                                         | [MIT-CMU][mit-cmu]; [BSD-3-Clause][bsd-3]                                                                      | Its wheels bundle libheif and libde265, both LGPL-3.0   |
@@ -267,9 +267,11 @@ EIN_EMS_BIND=192.168.1.20
 with `0.0.0.0`, at `EIN_EMS_PORT` (18181). It answers plain HTTP with no certificate, so publish it
 only on a network you trust. `ems.keys` gives each caller a key of its own; the weight is its share
 of the media service when requests wait, so a caller with a long queue does not hold EiN up, which
-keeps `EMS_KEY` as the caller `default`. `setup.sh` mounts the file into the media service when it
-is there. Run `./setup.sh` after changing either. The caller names the media service
-`http://<this machine>:18181` and serves its own files the way EiN does
+keeps `EMS_KEY` as the caller `default`. Give every EiN that shares a media service a key and a name
+of its own: the cameras it has watched for faces are then its own, and no other EiN stops them.
+`setup.sh` mounts the file into the media service when it is there. Run `./setup.sh` after changing
+either. The caller names the media service `http://<this machine>:18181` and serves its own files
+the way EiN does
 ([How the media service reaches your files](#how-the-media-service-reaches-your-files)).
 
 ### How the media service reaches your files
@@ -544,7 +546,7 @@ memory limit (`EMS_MEMORY`) and how much it runs at once (`EMS_LIMIT_MODELS` and
 | `EMS_PAGES`             | `2`                           | Pages of EiN rendered into live video at once: each holds a browser, about two processor cores while the page moves, and an encoder session.                                                                                                   |
 | `EMS_PAGE_MEMORY_MB`    | `2048`                        | The most one page's browser may hold before its stream is stopped.                                                                                                                                                                             |
 | `EMS_AFFINITY_WAIT`     | `300`                         | Seconds a model request may wait while requests for a model already working go before it.                                                                                                                                                      |
-| `EMS_VIDEO_ENCODER`     | empty                         | The video encoder: empty picks `av1_nvenc` on a card that offers it and `libsvtav1` otherwise.                                                                                                                                                 |
+| `EMS_VIDEO_ENCODER`     | empty                         | The encoder of video and of large pictures: empty picks `av1_nvenc` on a card that offers it and `libsvtav1` otherwise.                                                                                                                        |
 | `EMS_CPU_ENCODE_MAX_MB` | `4000`                        | Memory one video decode on the CPU may grow to. A long video is encoded in pieces within it; one that cannot be is refused. `0` turns the CPU encode off.                                                                                      |
 | `EMS_TOOL_STALL`        | `900`                         | Seconds a tool may go without using the CPU or moving a byte before it is stopped as stuck. Not a limit on how long it may take.                                                                                                               |
 
@@ -645,7 +647,7 @@ usual cause; [The graphics card](gpu.md) has the fix.
 is set in `compose.ems.yaml`; undo a change to that file with `git -C ~/ein checkout compose.ems.yaml`
 and run `podman compose up -d`.
 
-**Uploads stay being prepared for a long time.** Look at **Executing** on the **Media service** tab.
+**Uploads stay waiting to be prepared for a long time.** Look at **Executing** on the **Media service** tab.
 Requests waiting in the lanes mean the media service is busy: after a large import, the **Status**
 reads **Catching up** until the work is done. With a card, a model shown as **CPU loaded** is several
 times slower than on the card; see [Performance and sizing](../admin/performance.md).

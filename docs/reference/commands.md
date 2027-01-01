@@ -2,7 +2,7 @@
 
 # Commands
 
-Every command an EiN with all its modules has: 570 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
+Every command an EiN with all its modules has: 577 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
 
 ## Reading an entry
 
@@ -21,7 +21,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Core
 
-[All 261 in full](commands-core.md).
+[All 263 in full](commands-core.md).
 
 | Command | What it does |
 | --- | --- |
@@ -247,7 +247,9 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [system-info](commands-core.md#system-info) | Which instance this is: host name, uptime, core's version and commit, the module API, each module's commit, the bundled documentation's commit, the PostgreSQL and Deno versions, and its time zone. |
 | [tail](commands-core.md#tail) | Output the last part of files, logs, or stdin (with -f to follow) |
 | [tar](commands-core.md#tar) | List (-t) or expand (-x) a tar archive, gzip-compressed or not, streaming each entry. Expanding refuses an archive with an entry that would land outside the directory, or whose files would not leave a tenth of their size free. A softlink below the directory is not followed. A file already there at its entry’s size is left as it is, so a run that stopped can be run again. Softlinks and hard links are made as links; devices and fifos are not expanded. |
-| [tier-repair](commands-core.md#tier-repair) | Put versions and renditions that nothing makes again on the disk tier with the originals: ones copied by an earlier release, moved from their file, or whose frozen mark an earlier release lifted. |
+| [tier-move](commands-core.md#tier-move) | Move the bytes of files to another storage tier: safe (the originals), volatile (what can be made again, and a backup may leave out) or db (small files, in the database). A file keeps its id, links, history and content. |
+| [tier-rename](commands-core.md#tier-rename) | Store the storage tier of files that an earlier release stored as 'disk' as 'safe', the name that tier has now. |
+| [tier-repair](commands-core.md#tier-repair) | Put versions and renditions that nothing makes again on the safe tier with the originals: ones copied by an earlier release, moved from their file, or whose frozen mark an earlier release lifted. |
 | [top](commands-core.md#top) | Watch the system live: CPU graph, memory and event-loop lag, disks, pipeline work, running commands, sessions, services and recent problems. Keys: q quits, arrows scroll, s sorts, + and - change the interval, p pauses. |
 | [tr](commands-core.md#tr) | Translate or delete characters. |
 | [trash](commands-core.md#trash) | Move nodes into the reader's trash, alone or as one batch, list it, restore entries, or empty it. |
@@ -297,7 +299,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Archive
 
-[All 168 in full](../archive/commands.md).
+[All 172 in full](../archive/commands.md).
 
 | Command | What it does |
 | --- | --- |
@@ -339,6 +341,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [camera-usage](../archive/commands.md#camera-usage) | What a camera's pictures' maker notes say about it: its shutter count over time, the firmware it ran and the lenses used on it. |
 | [cluster-faces](../archive/commands.md#cluster-faces) | Recognize untagged faces as existing people (label propagation) + optionally create unnamed people for leftover clusters. |
 | [cluster-voices](../archive/commands.md#cluster-voices) | Recognize untagged speech turns as existing people (label propagation) + optionally create unnamed people for leftover clusters. |
+| [cover-repair](../archive/commands.md#cover-repair) | Point the covers an import left at a picture's place outside its album's files/ at the picture, and remove those whose picture is gone. |
 | [dayinhistory](../archive/commands.md#dayinhistory) | List media taken on a given day (MM-DD, default today) in past years. |
 | [detect-faces](../archive/commands.md#detect-faces) | Detect faces in an image or a video and keep the usable ones as face regions. |
 | [duplicates](../archive/commands.md#duplicates) | Find duplicate files by checksum (exact) or by fingerprint, copies with other bytes (--fuzzy); record the staged exact copies of files (--record), or look checksums up before an upload (--checksum) |
@@ -346,13 +349,16 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [exif-interpret](../archive/commands.md#exif-interpret) | Read what a file's metadata means in the archive: its capture time, resolved from its clocks, its camera and a paired sidecar, whether it is a scan (its camera is a digitizer), and its position node from the GPS fix or the sidecar. |
 | [face-add](../archive/commands.md#face-add) | Add a human-drawn face box to an image or a video frame as a new unidentified person. |
 | [face-confirm](../archive/commands.md#face-confirm) | Confirm that regions show the person they are assigned to. |
+| [face-crops-repair](../archive/commands.md#face-crops-repair) | Find the animated GIF and WebP pictures and the TIFFs with faces in them, whose face crops an older media service cut from the last frame or page, and cut those again from the first. |
 | [face-crops-scan](../archive/commands.md#face-crops-scan) | Announce every picture and video whose face crops were lost from the disk, so they are cut again. |
 | [face-doubt](../archive/commands.md#face-doubt) | Question whether regions show the person they are assigned to. |
 | [face-merge](../archive/commands.md#face-merge) | Merge two faces of one file that are the same face: keep one box, remove the other, and keep the person a human decided. |
+| [face-profiles-repair](../archive/commands.md#face-profiles-repair) | Find the photos whose faces were detected when faces in profile were left out, and have those photos looked through for them, behind all other work. |
 | [face-rematch](../archive/commands.md#face-rematch) | Decide faces without a named person again, and put the ones that match somebody named on them. |
 | [face-remove](../archive/commands.md#face-remove) | Remove faces, and the unidentified people left with none. |
 | [face-reset](../archive/commands.md#face-reset) | Undo automatic face→person assignments by provenance, leaving manual ones intact. |
 | [face-set-box](../archive/commands.md#face-set-box) | Change a region's box and regenerate its preview crop; a moved face stops voting in recognition. |
+| [face-track-repair](../archive/commands.md#face-track-repair) | Move the small files that say where a face is as a video plays into the database, for those an earlier version kept among the originals. |
 | [file-set-description](../archive/commands.md#file-set-description) | Set a file's hand-written description. |
 | [file-set-orientation](../archive/commands.md#file-set-orientation) | Rotate or mirror a file for good: writes angle/angleManual/mirror, remaps face boxes and regenerates renditions (a video re-encodes on the media pool) |
 | [file-set-photographer](../archive/commands.md#file-set-photographer) | Link the person who took a file (photographer softlink) |
@@ -405,7 +411,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [person-how-related](../archive/commands.md#person-how-related) | Compute the kinship term between two persons (English/Swedish) |
 | [person-info](../archive/commands.md#person-info) | Show person details, relationships, and events. |
 | [person-list](../archive/commands.md#person-list) | List the named people, with how many files of the library each is seen or heard in. |
-| [person-merge](../archive/commands.md#person-merge) | Merge people into another (faces, events, relations, files and links to them move; the sources are removed) |
+| [person-merge](../archive/commands.md#person-merge) | Merge people into another (faces, voices, events, relations, homes, measurements, comments, files and links to them move; the sources are removed) |
 | [person-name](../archive/commands.md#person-name) | Name an unidentified person and move them into /people. |
 | [person-prune](../archive/commands.md#person-prune) | Take away the unidentified people whose every face the detector was too unsure of to start a person, and leave those faces without a person. |
 | [person-relatives](../archive/commands.md#person-relatives) | Who a kin phrase reaches from a person through the family tree: 'moster', 'mammas syster', 'barn', 'my father's brother'. |
@@ -420,6 +426,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [person-unknown](../archive/commands.md#person-unknown) | List auto-created people nobody has named yet, with face counts and crops. |
 | [person-update](../archive/commands.md#person-update) | Change a person's profile: names, birth and death dates, gender, allergies, description, contact details, details. An empty value clears the field. |
 | [person-voices](../archive/commands.md#person-voices) | Every recording a person is heard in, with how long they speak and a moment to hear them. |
+| [phone-category-repair](../archive/commands.md#phone-category-repair) | Have the staging categories phones already send to take away photos the phone sends again, and write down which photos they were sent. |
 | [phone-uploads](../archive/commands.md#phone-uploads) | The staging category a phone's photo backup goes into: yours called what the phone is, made when there is none. |
 | [raw](../archive/commands.md#raw) | Detect RAW image files and report (or --sort) the non-RAW file(s) they are related to. |
 | [regenerate-face-crops](../archive/commands.md#regenerate-face-crops) | Re-encode a bounded, resumable batch of existing face crops without re-detecting faces, or with --missing cut the ones that have no bytes. |
@@ -433,7 +440,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [see-speakers](../archive/commands.md#see-speakers) | Tie a video's voices to the faces seen speaking them, the video's own face regions first. |
 | [source-add](../archive/commands.md#source-add) | Keep a file as a source of a node, such as a scanned record of a person: moved to /archive/sources/documents, kept once, and linked from the node's sources/. |
 | [source-list](../archive/commands.md#source-list) | List the files a node was read from: the links in its sources/, such as a track's GPX files or a person's GEDCOM files. |
-| [source-rm](../archive/commands.md#source-rm) | Take a source away from a node: its link to a file, and the file kept in /archive/sources/documents when you added it and nothing else links it. |
+| [source-rm](../archive/commands.md#source-rm) | Take a source away from a node: its link to a file, and the file kept in /archive/sources/documents when you added it and no other link names it, one in a trash included. |
 | [staging](../archive/commands.md#staging) | Manage a user's private staging area: its categories and where a newly arrived folder looks like it came from, their suggested groups and the organizer that makes them, the edits that change them, and the decisions that file them into the library or discard them, each journaled and undoable. |
 | [staging-hold](../archive/commands.md#staging-hold) | Decide a file's duplicate finding before the media module reads it: a staged exact copy of a file its owner can read is held unread (deferred) unless forced, another staged file's finding is recorded, and one left on a file no longer staged is taken off. |
 | [staging-link-repair](../archive/commands.md#staging-link-repair) | Take out of albums the links to hidden photos in staging that an earlier version left there when a suggested group became the album. |
@@ -604,7 +611,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Media
 
-[All 29 in full](../media/commands.md).
+[All 30 in full](../media/commands.md).
 
 | Command | What it does |
 | --- | --- |
@@ -621,6 +628,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [file-set-transcript](../media/commands.md#file-set-transcript) | Write what is said in a video or a recording by hand, in place of the transcript, from WebVTT on stdin. |
 | [find-damage](../media/commands.md#find-damage) | Read how faded, dusty, scratched, blurred and shaken a picture is, and keep it on the file to find those worth restoring. |
 | [fingerprints-scan](../media/commands.md#fingerprints-scan) | Announce every picture, video and recording that was never fingerprinted to the end: it has no fingerprintedAt. |
+| [first-image-repair](../media/commands.md#first-image-repair) | Find the animated GIF and WebP pictures and the TIFFs, whose thumbnails an older media service made of the last frame or page, and make those again of the first, with the fingerprints and picture vectors made from them. |
 | [generate-derivatives](../media/commands.md#generate-derivatives) | Generate web derivatives (still pictures, transcoded renditions, a document's PDF) for a media file or a document. |
 | [index-document](../media/commands.md#index-document) | Extract text content and generate embedding for a document file. |
 | [keyframes-repair](../media/commands.md#keyframes-repair) | Find the videos whose fingerprints or picture vectors lack a keyframe the graphics card failed on, and make those again. |

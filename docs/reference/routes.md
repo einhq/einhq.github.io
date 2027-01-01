@@ -265,6 +265,8 @@ most languages speak. The Web UI sends its uploads this way.
   answered 429: ask again a little later, as EiN's own pages do. An upload no piece has reached for
   [`CFG_UPLOAD_EXPIRES_HOURS`](settings.md#cfg_upload_expires_hours), 24 hours, is removed, and
   `Upload-Expires` says when that is.
+- **Lost pieces:** the pieces are not safe until the whole file is stored. After a power cut an upload
+  may be gone, and is answered 404: begin it again.
 
 ## The Archive's pages
 

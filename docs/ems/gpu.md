@@ -22,7 +22,7 @@ A card changes how fast the work is done, not what comes out of it, with one exc
 | 8 GB  | on the card                              | on the card when there is room, or the processor | on the processor   |
 | none  | on the processor, about 2x the recording | on the processor                                 | on the processor   |
 
-A smaller card only makes the work slower: every output is made on any card or none. Video renditions are AV1. The media service encodes them on the card when the card and its build offer the `av1_nvenc` encoder, and on the processor otherwise; on a card without an AV1 encoder the attempt on the card fails and the processor encodes the video instead. `EMS_VIDEO_ENCODER=libsvtav1` in `~/ein/.env` keeps video encoding on the processor.
+A smaller card only makes the work slower: every output is made on any card or none. Video renditions are AV1. The media service encodes them on the card when the card and its build offer the `av1_nvenc` encoder, and on the processor otherwise; on a card without an AV1 encoder the attempt on the card fails and the processor encodes the video instead. The large sizes of a picture, AVIF, are encoded on the card the same way, and the small ones always on the processor, which is quicker for them. `EMS_VIDEO_ENCODER=libsvtav1` in `~/ein/.env` keeps both on the processor.
 
 Search uses the card too, when the media service has no indexing work: after 10 minutes without any, it unloads its indexing models and moves the search models onto the card, as far as they fit, and gives the card back to indexing as soon as work arrives. The **Media service** tab on the Status page shows which of the two has it, under [Check that EiN uses the card](#check-that-ein-uses-the-card).
 

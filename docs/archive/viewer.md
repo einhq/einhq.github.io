@@ -503,9 +503,9 @@ name takes in every face, as in their [review](people.md#look-at-everything-befo
 
 Below the face is a **Their name** box, and under a line, **Named lately, or in this album**: the
 faces of who it may be, all of them, a few of the people you named last on this device first, then
-the people in the album's other pictures, the most pictured first, then the rest of the recent ones.
-Whoever is already in this picture is left out. Click a face to add to that person at once; the
-dialog closes.
+the people in the album's pictures, the most pictured first, then the rest of the recent ones.
+Whoever is already in this photo is left out; in a video they are shown too, since one person can
+have several faces there to name. Click a face to add to that person at once; the dialog closes.
 
 - Type a name. As you type, the box lists the people who already have a name, each with their
   picture, and with their full name in brackets when it says more, such as **Ruby Wrenfield (Ruby

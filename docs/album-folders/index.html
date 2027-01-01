@@ -137,10 +137,10 @@ hard link. The folders take no room of their own, and the files keep their dates
 they were added.</p>
 <h2 id="what-is-left-out">What is left out<a class="anchor" href="#what-is-left-out" aria-label="Link to this section"></a></h2>
 <ul>
-<li><strong>Files whose bytes are not on the <code>disk</code> tier.</strong> A hard link can only be made to a file on the
+<li><strong>Files whose bytes are not on the <code>safe</code> tier.</strong> A hard link can only be made to a file on the
 same disk, so a folder holds only what EiN keeps with your originals, in <code>files</code>. Renditions on
 the <code>volatile</code> tier and content kept in the database, the <code>db</code> tier, never show up there, nor does
-a picture made on either of them with <code>mknode --tier</code>. <code>album-folders status</code> counts what it left
+a picture put on either of them with <code>mknode --tier</code> or <code>tier-move</code>. <code>album-folders status</code> counts what it left
 out. <a href="../concepts/files.html#where-the-bytes-are-kept">Where the bytes are kept</a> explains the tiers.</li>
 <li><strong>What EiN knows about the pictures</strong>: faces, people, places, descriptions and comments stay in
 EiN, as do thumbnails and video renditions. The folders hold the originals.</li>
@@ -253,7 +253,7 @@ own and so stores every picture in an album twice: leave the folders out with
 </tr>
 <tr>
 <td>An album&#39;s folder is empty</td>
-<td>The album has no pictures, or none whose bytes are on the <code>disk</code> tier (<a href="#what-is-left-out">What is left out</a>).</td>
+<td>The album has no pictures, or none whose bytes are on the <code>safe</code> tier (<a href="#what-is-left-out">What is left out</a>).</td>
 </tr>
 <tr>
 <td>A picture is missing in a folder after a change</td>

@@ -66,7 +66,7 @@ The search ranks commands by their name, description and `returns` sentence, so 
 assistant-commands find 'find a recipe by ingredient'
 ```
 
-The answer lists the best commands with their description, whether they change anything, and a score. An administrator's command (`admin: true` in its spec) is only found for administrators, a daemon is never run from the chat, and `edit`, `login`, `logout`, `assistant-ask` and `agent-eval` are refused outright. The full list of the command's options is in [the command reference](commands.md#assistant-commands).
+The answer lists the best commands with their description, whether they change anything, and a score. An administrator's command (`admin: true` in its spec) is only found for administrators, a daemon is never run from the chat, nor is a command whose spec says `assistant: false`, and `edit`, `login`, `logout`, `assistant-ask` and `agent-eval` are refused outright. The full list of the command's options is in [the command reference](commands.md#assistant-commands).
 
 ### Write a spec the model can use
 

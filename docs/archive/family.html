@@ -792,7 +792,8 @@ where anyone who sees the person can download it. The same file added to someone
 household record naming the whole family, is kept once and listed on each of them.</p>
 <p>The <strong>×</strong> beside a file takes it away from the person: press it, then press it again to confirm.
 The file itself is removed with it when you added it and nobody else has it listed; a GEDCOM file
-stays where it is.</p>
+stays where it is. Someone in a trash who has the file listed counts too, so it is still there if
+they are restored.</p>
 <p>When an event&#39;s source names a file kept for the person, such as a citation &quot;Stockholms stadsarkiv,
 image 01_00042.pdf&quot; and a kept <code>01_00042.pdf</code> or <code>01_00042 Anna Andersson.pdf</code>, the source on the
 <strong>Timeline</strong> opens that file (see the GEDCOM import&#39;s
@@ -802,7 +803,9 @@ image 01_00042.pdf&quot; and a kept <code>01_00042.pdf</code> or <code>01_00042 
 source-add /archive/people/Ruby_Wrenfield <span class="hljs-string">&quot;<span class="hljs-variable">$HOME</span>/scans/baptism-1962.pdf&quot;</span> --copy
 source-list /archive/people/Ruby_Wrenfield
 source-rm /archive/people/Ruby_Wrenfield baptism-1962.pdf</code></pre></div>
-<p>Without <code>--copy</code>, the file is moved, not copied.</p>
+<p>Without <code>--copy</code>, the file is moved, not copied. A link is never moved: naming one in
+another person&#39;s <code>sources/</code> lists the file it leads to on this person too, and that person keeps
+theirs.</p>
 <h2 id="birthdays-memorials-and-anniversaries-on-the-home-page">Birthdays, memorials and anniversaries on the Home page<a class="anchor" href="#birthdays-memorials-and-anniversaries-on-the-home-page" aria-label="Link to this section"></a></h2>
 <p>The <strong>Events</strong> panel on the Home page lists what comes round in the next 30 days and what came round
 in the last 7, under <strong>Today</strong>, <strong>Coming up</strong> and <strong>Recently</strong>. It is filled from the dates on this

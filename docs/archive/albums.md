@@ -93,7 +93,7 @@ The album's page and its folder in the tree are named after it, such as
 it. See [Addresses](index.md#addresses).
 
 You can also make an album while adding pictures to it: in **Add to an album**, type a name no album
-has and choose **New album “<name>”**. And when you sort your uploads in staging, filing a group
+has and choose **New album “<name>”…**, which opens the same dialog. And when you sort your uploads in staging, filing a group
 into an album of its own makes one.
 
 An album you create starts out shared the way your albums are by default. An administrator sets
@@ -103,37 +103,131 @@ under **Profile → Preferences**: [How new albums start out](#how-new-albums-st
 
 ## Make an album of a year's highlights
 
-`highlights` chooses pictures and short videos from a year, a month or a day, and makes an album of
-them. It is a command, for the [terminal](../shell/terminal.md):
+The **Highlights** page chooses pictures and short videos from a year or a month, a few of each of its
+most memorable events, and makes an album of them. You need to be signed in.
+
+1. Choose **Highlights** at the top of the **Albums** page, which starts with last year (in December,
+   with this one), or at the top of the **Year** page, for the year shown there.
+2. Choose the **Year**, and a **Month** if you want less than the whole year.
+3. Under **Taken with the cameras of**, pick the people whose cameras and phones count. With nobody
+   picked, it chooses among everything in the library. It needs their cameras to have owners: see
+   [Say who owned a camera](cameras.md#say-who-owned-a-camera).
+4. **At most** is how many are chosen: 90 of a year and 30 of a month when it is empty. **From my staging
+   too** adds the pictures you have not filed yet.
+5. Look through the events. Open a picture to see it large, and give it a heart to make sure it is in.
+   The **×** beside an event leaves it out, and others take its place. **Left out**, at the foot of the
+   page, lists those you left out and the sad ones EiN did, each with **Bring back**.
+6. Choose **Make album**. The form is that of [Create an album](#create-an-album), with the name filled
+   in; **Create album** makes the album and opens it.
+
+The page chooses again at each change, which takes some seconds for a year. Another year or month
+starts without what you left out or brought back, and after a change of people or staging only what you
+said of albums still holds. Under the events the page says how many pictures it did not choose from
+because another camera, or no known one, took them.
+
+### With a command
+
+`highlights` does the same in the [terminal](../shell/terminal.md), for a single day too:
 
 ```bash
 # in EiN's terminal
 highlights 2025 --owner Ruby_Wrenfield --owner Helen_Okafor --album
 ```
 
-This makes the album **Highlights 2025** with at most 150 pictures, all taken with cameras and phones
-that Ruby or Helen owned that day. Without `--owner` it chooses among everything in the library.
+This makes the album **Highlights 2025** with at most 90 pictures, all taken with cameras and phones
+that Ruby or Helen owned that day. Without `--owner` or `--camera` it chooses among everything in the
+library. A month gives at most 30 and a day at most 12.
 
 - `--owner` takes a person, by the last part of the address of their page. It needs their cameras to
   have owners: see [Say who owned a camera](cameras.md#say-who-owned-a-camera). Give it once per person.
 - `--camera` adds a single camera, and `--not-camera` leaves one out.
 - `--staging` chooses from your own [staging area](staging.md) too, for pictures you have not filed yet.
+- `--exclude` leaves out an event, and `--include` keeps one that would be left out:
+  [Events left out](#events-left-out).
 - `--count` changes how many are chosen, and `--name` what the album is called.
-- Without `--album` the command only lists what it would choose.
+- Without `--album` the command only lists what it would choose. Add `--events` to list the events
+  instead, each with its score out of 100.
 
-Your [favourites](../guide/profile.md#favourites) go in first, whatever camera took them, unless you
-left that camera out. The rest is spread over the albums and days of the period, so that one long trip
-does not fill it: one picture of each burst, and pictures with the owners in them before others.
-Screenshots, hidden pictures and videos longer than a minute are left out, and so is what is still in
-staging unless you give `--staging`.
-EiN does not judge how good a picture is, so look through the album and remove what does not belong.
+### How the pictures are chosen
+
+An **event** is an album that covers no more than three weeks, with what else was taken close to its
+time, and of the other pictures a trip, an outing or a day. Each event is scored by who is in it, what
+kind of event it is and whether it has a favourite, how unusual and varied its pictures are, how much
+people are enjoying themselves in them, and where it was. How many pictures it has does not count. The
+events with the highest scores go first, spread over the months and kinds of event, and each is shown
+by two to four pictures, more for a trip of many days. Room that is left goes to the same events again.
+
+Your [favourites](../guide/profile.md#favourites) go in first while there is room, whatever camera
+took them, unless that camera or their event is left out. The rest are picked to differ: one picture
+of each burst, no two that look almost the same, and pictures with people you have named in them
+before others, the owners most of all. Blurred and dark pictures, receipts and the like are passed
+over. Screenshots and videos longer than a minute are left out unless they are favourites, hidden
+pictures always, and so is what is still in staging unless you give `--staging`.
+
+What a picture shows is known from what the [media service](search.md#what-needs-the-media-service-and-a-language-model)
+saw in it. When the service does not answer, `highlights` says so and chooses without looking at the
+pictures. Either way, look through the album and remove what does not belong.
+
+### Events left out
+
+Highlights are not lowlights: funerals, memorial services and the like are left out. EiN knows one by
+the album's title, by a [label](media.md#labels) on the album, or by what its pictures show. When it
+lasted at most two days, other pictures of those days that are in no album are left out with it. The
+command names every event it left out, and why.
+
+- `--exclude` leaves out other events, and `--include` keeps ones that were left out. Name them by the
+  last part of the address of an album, the path of a picture in it, words of a title, a label on an album, or a date, month or year
+  that all of an event falls in. Every event that fits is meant, and either option can be given more
+  than once.
+
+```bash
+# in EiN's terminal
+highlights 2025 --events --exclude 2025-08 --include 2025-03-14
+```
+
+### The album
 
 The pictures stay where they are and the album links them, as when you
 [add pictures that are already in EiN](#add-pictures-that-are-already-in-ein). It plays as a slideshow
 like any other album. A picture from your staging area stays there too: only you see it in the album,
 though others who open the album's folder can see its file name, and once you file it, it shows for
-everyone who may see it where you filed it. Staging never suggests a highlights album for your uploads. Running the command again makes another album, and never changes the one you have.
-The command says how many pictures it left out because another camera, or no known one, took them.
+everyone who may see it where you filed it. Staging never suggests a highlights album for your
+uploads. The command says how many pictures it left out because another camera, or no known one,
+took them.
+
+Running the command again with `--album` makes another album, and never changes the one you have. To
+choose again for that one, see below.
+
+### Choose again for an album
+
+An album made this way remembers how it was made. `--update` chooses for it again, for instance when the
+year has gone on, when you have filed more pictures or when you want an event left out:
+
+```bash
+# in EiN's terminal
+highlights --update Highlights_2025
+highlights --update Highlights_2025 --exclude 2025-08
+```
+
+The album is named by the last part of its address. What you did to it by hand stays as you left it:
+
+- Pictures you added stay, whenever they were taken.
+- Pictures you removed stay out, and so do others of the same burst. Add one to the album again to have it back.
+
+Everything else is chosen anew, so a picture may give way to a better one. A cover that is no longer among
+the pictures is replaced by another.
+
+The album keeps its period, people, cameras, number of pictures and the events you named. An option you give
+takes the place of what the album had, and is kept for the next time; `--exclude` and `--include` add to the
+events named before, and naming an event in one takes it from the other. `--count` is for the whole album,
+with what you added.
+
+Anyone who may change the album can choose again for it. The pictures are then chosen from what that person
+may see, with their favourites, and not from your staging area. Pictures in
+the album that they cannot see, and those still in your staging area, stay.
+
+When the album was chosen by what the pictures show and the media service does not answer, the album is left as
+it is. An album that was made before EiN kept how cannot be chosen for again: make a new one.
 
 ## How new albums start out
 
@@ -401,7 +495,9 @@ A suggested album from staging takes no uploads.
 
 The list holds the albums you may change. An album whose whole name you type but cannot change is
 listed greyed out, marked **View only**. To put the pictures in an album that does not exist yet,
-type its name and choose **New album “<name>”**.
+type its name and choose **New album “<name>”…**. The **Create album** dialog opens with that name and
+the pictures' days filled in, and has the same **Details** and **Access** as [making an album](#create-an-album)
+does. Choose **Create album** there to make it and put the pictures in it; **Cancel** takes you back to the list.
 
 EiN says what it did, for example **12 added to Christmas in Wellington**, adding **3 already
 there** when some were in it before, and offers **Undo**.
@@ -419,8 +515,10 @@ what will happen before you choose the album:
   do not see them there until you file them, in this album or another; the link then follows them.
 
 A new album made here is shared, and owned, [as your new albums are](#how-new-albums-start-out),
-once the pictures are in it. Where the administrator has chosen an account that owns new albums, the
-album becomes that account's; the pictures keep their owners.
+once the pictures are in it, unless you choose otherwise under **Access**. Pictures moved out of
+staging get the album's access; linked ones keep their own. Where the administrator has chosen an account
+that owns new albums, the album becomes that account's. Pictures moved out of staging stay yours when
+you give the new album nothing but a name, and otherwise go to that account with it.
 
 ## Change an album's name, description and dates
 
@@ -698,7 +796,7 @@ it, and comes back with it if you restore it.
 3. **Move to an album** opens. Before you type, it lists the albums you moved or sorted pictures
    into lately; choose one, or press its number. Otherwise type part of an album's name in **Find an
    album, or name a new one** and choose it from the list, or type a name that is not taken and
-   choose **New album “<name>”** to make that album.
+   choose **New album “<name>”…**, which opens the **Create album** dialog, where you can set its access too.
 
 The pictures leave this album and go into the other album itself, not into one of its folders. EiN says, for example,
 **12 moved to Erik's archipelago**, and offers **Undo**, which moves them back.
@@ -835,6 +933,7 @@ album-device-add Christmas_In_Wellington gps-tracker
 album-device-rm Christmas_In_Wellington ruby-phone
 album-random
 highlights 2025 --album
+highlights --update Highlights_2025
 ```
 
 An album's path is its folder under `/archive/albums`. `album set <album> name` moves it to the

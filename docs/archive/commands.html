@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Archive commands – EiN documentation</title>
-    <meta name="description" content="The commands the archive module adds. They are there once the module is installed. 168 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
+    <meta name="description" content="The commands the archive module adds. They are there once the module is installed. 172 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
     <meta name="theme-color" content="#12151c">
     <meta name="color-scheme" content="dark">
     <link rel="canonical" href="https://einhq.eu/docs/archive/commands.html">
     <meta property="og:title" content="Archive commands – EiN documentation">
-    <meta property="og:description" content="The commands the archive module adds. They are there once the module is installed. 168 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
+    <meta property="og:description" content="The commands the archive module adds. They are there once the module is installed. 172 of them, by name. Every command also says this with --help; Commands explains how to read an entry.">
     <meta property="og:image" content="https://einhq.eu/assets/og.jpg">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="EiN">
@@ -96,8 +96,8 @@
           <h1>Archive commands</h1>
         </header>
         <article class="prose">
-<!-- Written by tools/reference.ts from `docs commands` on a running EiN: make reference, never by hand. --><p>The commands the archive module adds. They are there once the module is installed. 168 of them, by name. Every command also says this with <code>--help</code>; <a href="../reference/commands.html">Commands</a> explains how to read an entry.</p>
-<p><a href="#album">album</a> · <a href="#album-cover">album-cover</a> · <a href="#album-device-add">album-device-add</a> · <a href="#album-device-list">album-device-list</a> · <a href="#album-device-rm">album-device-rm</a> · <a href="#album-profile">album-profile</a> · <a href="#album-random">album-random</a> · <a href="#album-rename">album-rename</a> · <a href="#album-span">album-span</a> · <a href="#album-stack">album-stack</a> · <a href="#album-stack-repair">album-stack-repair</a> · <a href="#anniversaries">anniversaries</a> · <a href="#archive-bridge">archive-bridge</a> · <a href="#archive-parse">archive-parse</a> · <a href="#assign-faces">assign-faces</a> · <a href="#assign-speakers">assign-speakers</a> · <a href="#auto-album-assign">auto-album-assign</a> · <a href="#auto-album-cluster">auto-album-cluster</a> · <a href="#camera">camera</a> · <a href="#camera-clip">camera-clip</a> · <a href="#camera-cover">camera-cover</a> · <a href="#camera-create">camera-create</a> · <a href="#camera-device">camera-device</a> · <a href="#camera-faces">camera-faces</a> · <a href="#camera-info">camera-info</a> · <a href="#camera-link">camera-link</a> · <a href="#camera-list">camera-list</a> · <a href="#camera-match">camera-match</a> · <a href="#camera-relink">camera-relink</a> · <a href="#camera-remove-owner">camera-remove-owner</a> · <a href="#camera-rename">camera-rename</a> · <a href="#camera-scan">camera-scan</a> · <a href="#camera-set-owner">camera-set-owner</a> · <a href="#camera-timeline">camera-timeline</a> · <a href="#camera-update">camera-update</a> · <a href="#camera-usage">camera-usage</a> · <a href="#cluster-faces">cluster-faces</a> · <a href="#cluster-voices">cluster-voices</a> · <a href="#dayinhistory">dayinhistory</a> · <a href="#detect-faces">detect-faces</a> · <a href="#duplicates">duplicates</a> · <a href="#events-anniversaries">events-anniversaries</a> · <a href="#exif-interpret">exif-interpret</a> · <a href="#face-add">face-add</a> · <a href="#face-confirm">face-confirm</a> · <a href="#face-crops-scan">face-crops-scan</a> · <a href="#face-doubt">face-doubt</a> · <a href="#face-merge">face-merge</a> · <a href="#face-rematch">face-rematch</a> · <a href="#face-remove">face-remove</a> · <a href="#face-reset">face-reset</a> · <a href="#face-set-box">face-set-box</a> · <a href="#file-set-description">file-set-description</a> · <a href="#file-set-orientation">file-set-orientation</a> · <a href="#file-set-photographer">file-set-photographer</a> · <a href="#file-set-position">file-set-position</a> · <a href="#file-set-speaker">file-set-speaker</a> · <a href="#file-set-time">file-set-time</a> · <a href="#find-within">find-within</a> · <a href="#gedcom-import">gedcom-import</a> · <a href="#gedcom-read">gedcom-read</a> · <a href="#gedcom-stage">gedcom-stage</a> · <a href="#geocode-files">geocode-files</a> · <a href="#geocode-location">geocode-location</a> · <a href="#geocode-position">geocode-position</a> · <a href="#geocode-status">geocode-status</a> · <a href="#gpx-info">gpx-info</a> · <a href="#hello">hello</a> · <a href="#highlights">highlights</a> · <a href="#label-model">label-model</a> · <a href="#latest">latest</a> · <a href="#location-link-media">location-link-media</a> · <a href="#location-list">location-list</a> · <a href="#location-locate">location-locate</a> · <a href="#location-region">location-region</a> · <a href="#location-rename">location-rename</a> · <a href="#location-timeline">location-timeline</a> · <a href="#location-update">location-update</a> · <a href="#look-alike-repair">look-alike-repair</a> · <a href="#media-details">media-details</a> · <a href="#media-heal">media-heal</a> · <a href="#media-resolve-time">media-resolve-time</a> · <a href="#media-scan">media-scan</a> · <a href="#media-sidecars">media-sidecars</a> · <a href="#members-album">members-album</a> · <a href="#merge-duplicates">merge-duplicates</a> · <a href="#news-albums">news-albums</a> · <a href="#onthisday-media">onthisday-media</a> · <a href="#parse-eval">parse-eval</a> · <a href="#person">person</a> · <a href="#person-add-event">person-add-event</a> · <a href="#person-check">person-check</a> · <a href="#person-children">person-children</a> · <a href="#person-cover">person-cover</a> · <a href="#person-create">person-create</a> · <a href="#person-detach">person-detach</a> · <a href="#person-discard">person-discard</a> · <a href="#person-faces">person-faces</a> · <a href="#person-family-tree">person-family-tree</a> · <a href="#person-fixup">person-fixup</a> · <a href="#person-graph">person-graph</a> · <a href="#person-how-related">person-how-related</a> · <a href="#person-info">person-info</a> · <a href="#person-list">person-list</a> · <a href="#person-merge">person-merge</a> · <a href="#person-name">person-name</a> · <a href="#person-prune">person-prune</a> · <a href="#person-relatives">person-relatives</a> · <a href="#person-remove">person-remove</a> · <a href="#person-remove-home">person-remove-home</a> · <a href="#person-rename">person-rename</a> · <a href="#person-set-home">person-set-home</a> · <a href="#person-set-parent">person-set-parent</a> · <a href="#person-set-partner">person-set-partner</a> · <a href="#person-stats">person-stats</a> · <a href="#person-timeline">person-timeline</a> · <a href="#person-unknown">person-unknown</a> · <a href="#person-update">person-update</a> · <a href="#person-voices">person-voices</a> · <a href="#phone-uploads">phone-uploads</a> · <a href="#raw">raw</a> · <a href="#regenerate-face-crops">regenerate-face-crops</a> · <a href="#search-album">search-album</a> · <a href="#search-camera">search-camera</a> · <a href="#search-document">search-document</a> · <a href="#search-location">search-location</a> · <a href="#search-media">search-media</a> · <a href="#search-people">search-people</a> · <a href="#search-track">search-track</a> · <a href="#see-speakers">see-speakers</a> · <a href="#source-add">source-add</a> · <a href="#source-list">source-list</a> · <a href="#source-rm">source-rm</a> · <a href="#staging">staging</a> · <a href="#staging-hold">staging-hold</a> · <a href="#staging-link-repair">staging-link-repair</a> · <a href="#staging-owner-repair">staging-owner-repair</a> · <a href="#subcluster-faces">subcluster-faces</a> · <a href="#subcluster-voices">subcluster-voices</a> · <a href="#subject-camera">subject-camera</a> · <a href="#subject-location">subject-location</a> · <a href="#subject-person">subject-person</a> · <a href="#subjects-in">subjects-in</a> · <a href="#takeout-album">takeout-album</a> · <a href="#takeout-album-repair">takeout-album-repair</a> · <a href="#timeline">timeline</a> · <a href="#timeline-facets">timeline-facets</a> · <a href="#track-append">track-append</a> · <a href="#track-home">track-home</a> · <a href="#track-import">track-import</a> · <a href="#track-list">track-list</a> · <a href="#track-mark">track-mark</a> · <a href="#track-move">track-move</a> · <a href="#track-places">track-places</a> · <a href="#track-read">track-read</a> · <a href="#track-stage">track-stage</a> · <a href="#track-trips">track-trips</a> · <a href="#track-update">track-update</a> · <a href="#track-weather">track-weather</a> · <a href="#trip-album">trip-album</a> · <a href="#trip-edit">trip-edit</a> · <a href="#trip-list">trip-list</a> · <a href="#user-set-person">user-set-person</a> · <a href="#video-faces-repair">video-faces-repair</a> · <a href="#voiceprint-file">voiceprint-file</a> · <a href="#weather">weather</a> · <a href="#weather-forecast">weather-forecast</a> · <a href="#weather-photo">weather-photo</a></p>
+<!-- Written by tools/reference.ts from `docs commands` on a running EiN: make reference, never by hand. --><p>The commands the archive module adds. They are there once the module is installed. 172 of them, by name. Every command also says this with <code>--help</code>; <a href="../reference/commands.html">Commands</a> explains how to read an entry.</p>
+<p><a href="#album">album</a> · <a href="#album-cover">album-cover</a> · <a href="#album-device-add">album-device-add</a> · <a href="#album-device-list">album-device-list</a> · <a href="#album-device-rm">album-device-rm</a> · <a href="#album-profile">album-profile</a> · <a href="#album-random">album-random</a> · <a href="#album-rename">album-rename</a> · <a href="#album-span">album-span</a> · <a href="#album-stack">album-stack</a> · <a href="#album-stack-repair">album-stack-repair</a> · <a href="#anniversaries">anniversaries</a> · <a href="#archive-bridge">archive-bridge</a> · <a href="#archive-parse">archive-parse</a> · <a href="#assign-faces">assign-faces</a> · <a href="#assign-speakers">assign-speakers</a> · <a href="#auto-album-assign">auto-album-assign</a> · <a href="#auto-album-cluster">auto-album-cluster</a> · <a href="#camera">camera</a> · <a href="#camera-clip">camera-clip</a> · <a href="#camera-cover">camera-cover</a> · <a href="#camera-create">camera-create</a> · <a href="#camera-device">camera-device</a> · <a href="#camera-faces">camera-faces</a> · <a href="#camera-info">camera-info</a> · <a href="#camera-link">camera-link</a> · <a href="#camera-list">camera-list</a> · <a href="#camera-match">camera-match</a> · <a href="#camera-relink">camera-relink</a> · <a href="#camera-remove-owner">camera-remove-owner</a> · <a href="#camera-rename">camera-rename</a> · <a href="#camera-scan">camera-scan</a> · <a href="#camera-set-owner">camera-set-owner</a> · <a href="#camera-timeline">camera-timeline</a> · <a href="#camera-update">camera-update</a> · <a href="#camera-usage">camera-usage</a> · <a href="#cluster-faces">cluster-faces</a> · <a href="#cluster-voices">cluster-voices</a> · <a href="#cover-repair">cover-repair</a> · <a href="#dayinhistory">dayinhistory</a> · <a href="#detect-faces">detect-faces</a> · <a href="#duplicates">duplicates</a> · <a href="#events-anniversaries">events-anniversaries</a> · <a href="#exif-interpret">exif-interpret</a> · <a href="#face-add">face-add</a> · <a href="#face-confirm">face-confirm</a> · <a href="#face-crops-repair">face-crops-repair</a> · <a href="#face-crops-scan">face-crops-scan</a> · <a href="#face-doubt">face-doubt</a> · <a href="#face-merge">face-merge</a> · <a href="#face-profiles-repair">face-profiles-repair</a> · <a href="#face-rematch">face-rematch</a> · <a href="#face-remove">face-remove</a> · <a href="#face-reset">face-reset</a> · <a href="#face-set-box">face-set-box</a> · <a href="#face-track-repair">face-track-repair</a> · <a href="#file-set-description">file-set-description</a> · <a href="#file-set-orientation">file-set-orientation</a> · <a href="#file-set-photographer">file-set-photographer</a> · <a href="#file-set-position">file-set-position</a> · <a href="#file-set-speaker">file-set-speaker</a> · <a href="#file-set-time">file-set-time</a> · <a href="#find-within">find-within</a> · <a href="#gedcom-import">gedcom-import</a> · <a href="#gedcom-read">gedcom-read</a> · <a href="#gedcom-stage">gedcom-stage</a> · <a href="#geocode-files">geocode-files</a> · <a href="#geocode-location">geocode-location</a> · <a href="#geocode-position">geocode-position</a> · <a href="#geocode-status">geocode-status</a> · <a href="#gpx-info">gpx-info</a> · <a href="#hello">hello</a> · <a href="#highlights">highlights</a> · <a href="#label-model">label-model</a> · <a href="#latest">latest</a> · <a href="#location-link-media">location-link-media</a> · <a href="#location-list">location-list</a> · <a href="#location-locate">location-locate</a> · <a href="#location-region">location-region</a> · <a href="#location-rename">location-rename</a> · <a href="#location-timeline">location-timeline</a> · <a href="#location-update">location-update</a> · <a href="#look-alike-repair">look-alike-repair</a> · <a href="#media-details">media-details</a> · <a href="#media-heal">media-heal</a> · <a href="#media-resolve-time">media-resolve-time</a> · <a href="#media-scan">media-scan</a> · <a href="#media-sidecars">media-sidecars</a> · <a href="#members-album">members-album</a> · <a href="#merge-duplicates">merge-duplicates</a> · <a href="#news-albums">news-albums</a> · <a href="#onthisday-media">onthisday-media</a> · <a href="#parse-eval">parse-eval</a> · <a href="#person">person</a> · <a href="#person-add-event">person-add-event</a> · <a href="#person-check">person-check</a> · <a href="#person-children">person-children</a> · <a href="#person-cover">person-cover</a> · <a href="#person-create">person-create</a> · <a href="#person-detach">person-detach</a> · <a href="#person-discard">person-discard</a> · <a href="#person-faces">person-faces</a> · <a href="#person-family-tree">person-family-tree</a> · <a href="#person-fixup">person-fixup</a> · <a href="#person-graph">person-graph</a> · <a href="#person-how-related">person-how-related</a> · <a href="#person-info">person-info</a> · <a href="#person-list">person-list</a> · <a href="#person-merge">person-merge</a> · <a href="#person-name">person-name</a> · <a href="#person-prune">person-prune</a> · <a href="#person-relatives">person-relatives</a> · <a href="#person-remove">person-remove</a> · <a href="#person-remove-home">person-remove-home</a> · <a href="#person-rename">person-rename</a> · <a href="#person-set-home">person-set-home</a> · <a href="#person-set-parent">person-set-parent</a> · <a href="#person-set-partner">person-set-partner</a> · <a href="#person-stats">person-stats</a> · <a href="#person-timeline">person-timeline</a> · <a href="#person-unknown">person-unknown</a> · <a href="#person-update">person-update</a> · <a href="#person-voices">person-voices</a> · <a href="#phone-category-repair">phone-category-repair</a> · <a href="#phone-uploads">phone-uploads</a> · <a href="#raw">raw</a> · <a href="#regenerate-face-crops">regenerate-face-crops</a> · <a href="#search-album">search-album</a> · <a href="#search-camera">search-camera</a> · <a href="#search-document">search-document</a> · <a href="#search-location">search-location</a> · <a href="#search-media">search-media</a> · <a href="#search-people">search-people</a> · <a href="#search-track">search-track</a> · <a href="#see-speakers">see-speakers</a> · <a href="#source-add">source-add</a> · <a href="#source-list">source-list</a> · <a href="#source-rm">source-rm</a> · <a href="#staging">staging</a> · <a href="#staging-hold">staging-hold</a> · <a href="#staging-link-repair">staging-link-repair</a> · <a href="#staging-owner-repair">staging-owner-repair</a> · <a href="#subcluster-faces">subcluster-faces</a> · <a href="#subcluster-voices">subcluster-voices</a> · <a href="#subject-camera">subject-camera</a> · <a href="#subject-location">subject-location</a> · <a href="#subject-person">subject-person</a> · <a href="#subjects-in">subjects-in</a> · <a href="#takeout-album">takeout-album</a> · <a href="#takeout-album-repair">takeout-album-repair</a> · <a href="#timeline">timeline</a> · <a href="#timeline-facets">timeline-facets</a> · <a href="#track-append">track-append</a> · <a href="#track-home">track-home</a> · <a href="#track-import">track-import</a> · <a href="#track-list">track-list</a> · <a href="#track-mark">track-mark</a> · <a href="#track-move">track-move</a> · <a href="#track-places">track-places</a> · <a href="#track-read">track-read</a> · <a href="#track-stage">track-stage</a> · <a href="#track-trips">track-trips</a> · <a href="#track-update">track-update</a> · <a href="#track-weather">track-weather</a> · <a href="#trip-album">trip-album</a> · <a href="#trip-edit">trip-edit</a> · <a href="#trip-list">trip-list</a> · <a href="#user-set-person">user-set-person</a> · <a href="#video-faces-repair">video-faces-repair</a> · <a href="#voiceprint-file">voiceprint-file</a> · <a href="#weather">weather</a> · <a href="#weather-forecast">weather-forecast</a> · <a href="#weather-photo">weather-photo</a></p>
 <h2 id="a">A<a class="anchor" href="#a" aria-label="Link to this section"></a></h2>
 <h3 id="album"><code>album</code><a class="anchor" href="#album" aria-label="Link to this section"></a></h3>
 <p>Manage albums (create, info, list, set, add or move files, undo making one)</p>
@@ -622,7 +622,7 @@ archive-parse --rules <span class="hljs-string">&#x27;filmer från 2010&#x27;</s
 </thead>
 <tbody><tr>
 <td><code>--vote-threshold=&lt;string&gt;</code></td>
-<td>min cosine similarity for a neighbour vote (default 0.51)</td>
+<td>min cosine similarity for a neighbour vote (default 0.51); 0.06 less for a face in a photo at most two years apart.</td>
 </tr>
 <tr>
 <td><code>--attach-threshold=&lt;string&gt;</code></td>
@@ -1605,6 +1605,30 @@ camera-rename --all --dry-run</code></pre></div>
 </div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>cluster-voices --create-people --min-cluster 4</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: how many speech turns were recognised and how many clusters became new unnamed people.</p>
+<h3 id="cover-repair"><code>cover-repair</code><a class="anchor" href="#cover-repair" aria-label="Link to this section"></a></h3>
+<p>Point the covers an import left at a picture&#39;s place outside its album&#39;s files/ at the picture, and remove those whose picture is gone.</p>
+<p><small>administrators only · reads only</small></p>
+<div class="code"><pre tabindex="0"><code>cover-repair [--apply] [--verbose]</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--apply</code></td>
+<td>write it (default is a dry run)</td>
+</tr>
+<tr>
+<td><code>--verbose</code></td>
+<td>name each cover.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>cover-repair
+cover-repair --apply</code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: how many covers it looked at, how many it pointed at their picture and how many it removed, or would, and how many failed. No picture is changed.</p>
 <h2 id="d">D<a class="anchor" href="#d" aria-label="Link to this section"></a></h2>
 <h3 id="dayinhistory"><code>dayinhistory</code><a class="anchor" href="#dayinhistory" aria-label="Link to this section"></a></h3>
 <p>List media taken on a given day (MM-DD, default today) in past years.</p>
@@ -1652,7 +1676,7 @@ dayinhistory 06-21 --captions</code></pre></div>
 <h3 id="detect-faces"><code>detect-faces</code><a class="anchor" href="#detect-faces" aria-label="Link to this section"></a></h3>
 <p>Detect faces in an image or a video and keep the usable ones as face regions.</p>
 <p><small>changes things</small></p>
-<div class="code"><pre tabindex="0"><code>detect-faces [-c &lt;string&gt;] [-f] [-v] &lt;input&gt;</code></pre></div>
+<div class="code"><pre tabindex="0"><code>detect-faces [-c &lt;string&gt;] [-f] [--profiles] [-v] &lt;input&gt;</code></pre></div>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -1680,6 +1704,10 @@ dayinhistory 06-21 --captions</code></pre></div>
 <tr>
 <td><code>-f</code></td>
 <td>Re-detect: each face found continues the face-* region it is the same face as; manual-* boxes are kept.</td>
+</tr>
+<tr>
+<td><code>--profiles</code></td>
+<td>Only add the faces turned to a profile that an earlier detection of the photo left out; every box there stays as it is.</td>
 </tr>
 <tr>
 <td><code>-v</code></td>
@@ -1898,6 +1926,39 @@ face-add --box 0.4,0.1,0.2,0.3 --at 12.5 /archive/albums/Exempelalbum_2019/files
 </div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>face-confirm /archive/photos/2001/IMG_0001.jpg/regions/face-0</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: the regions confirmed.</p>
+<h3 id="face-crops-repair"><code>face-crops-repair</code><a class="anchor" href="#face-crops-repair" aria-label="Link to this section"></a></h3>
+<p>Find the animated GIF and WebP pictures and the TIFFs with faces in them, whose face crops an older media service cut from the last frame or page, and cut those again from the first.</p>
+<p><small>reads only</small></p>
+<div class="code"><pre tabindex="0"><code>face-crops-repair [--apply] [&lt;path&gt;]</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[&lt;path&gt;]</code></td>
+<td>The tree to look in (default /)</td>
+</tr>
+</tbody></table>
+</div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--apply</code></td>
+<td>Cut them again (default is to say how many files)</td>
+</tr>
+</tbody></table>
+</div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>face-crops-repair
+face-crops-repair --apply</code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: how many such files have faces whose crops were not cut again yet, and how many face crops were cut again.</p>
 <h3 id="face-crops-scan"><code>face-crops-scan</code><a class="anchor" href="#face-crops-scan" aria-label="Link to this section"></a></h3>
 <p>Announce every picture and video whose face crops were lost from the disk, so they are cut again.</p>
 <p><small>changes things</small></p>
@@ -1995,6 +2056,44 @@ face-doubt --clear /archive/photos/2001/IMG_0001.jpg/regions/face-0</code></pre>
 </div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>face-merge /archive/albums/Exempelalbum_2019/files/IMG_0007.jpg/regions/manual-1 --into /archive/albums/Exempelalbum_2019/files/IMG_0007.jpg/regions/face-2</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: the kept region, the removed one, its person, whether the person moved with the merge, and any unnamed person left empty and removed.</p>
+<h3 id="face-profiles-repair"><code>face-profiles-repair</code><a class="anchor" href="#face-profiles-repair" aria-label="Link to this section"></a></h3>
+<p>Find the photos whose faces were detected when faces in profile were left out, and have those photos looked through for them, behind all other work.</p>
+<p><small>reads only</small></p>
+<div class="code"><pre tabindex="0"><code>face-profiles-repair [--apply] [-v] [&lt;path&gt;]</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[&lt;path&gt;]</code></td>
+<td>The tree to look in (default /)</td>
+</tr>
+</tbody></table>
+</div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--apply</code></td>
+<td>Have up to 5000 of the photos looked through, when no other media work waits (default is to say how many)</td>
+</tr>
+<tr>
+<td><code>-v</code></td>
+<td>Name each photo.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>face-profiles-repair
+face-profiles-repair --apply
+face-profiles-repair -v /archive/albums/Exempelalbum_2019</code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: how many photos have yet to be looked through for faces in profile, or with --apply how many it sent and whether more are left.</p>
 <h3 id="face-rematch"><code>face-rematch</code><a class="anchor" href="#face-rematch" aria-label="Link to this section"></a></h3>
 <p>Decide faces without a named person again, and put the ones that match somebody named on them.</p>
 <p><small>changes things</small></p>
@@ -2113,6 +2212,26 @@ face-rematch --apply</code></pre></div>
 </div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>face-set-box --box 0.1,0.2,0.3,0.4 /archive/albums/Exempelalbum_2019/files/IMG_0007.jpg/regions/face-1</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: nothing; the box is changed and its crop regenerated.</p>
+<h3 id="face-track-repair"><code>face-track-repair</code><a class="anchor" href="#face-track-repair" aria-label="Link to this section"></a></h3>
+<p>Move the small files that say where a face is as a video plays into the database, for those an earlier version kept among the originals.</p>
+<p><small>administrators only · reads only</small></p>
+<div class="code"><pre tabindex="0"><code>face-track-repair [--apply]</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--apply</code></td>
+<td>move them (default is a dry run)</td>
+</tr>
+</tbody></table>
+</div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>face-track-repair
+face-track-repair --apply</code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: how many face tracks it checked, how many it moved into the database, or would, and how many failed.</p>
 <h3 id="file-set-description"><code>file-set-description</code><a class="anchor" href="#file-set-description" aria-label="Link to this section"></a></h3>
 <p>Set a file&#39;s hand-written description.</p>
 <p><small>changes things</small></p>
@@ -2717,7 +2836,7 @@ gpx-info /home/anna/staging/files/inbox/upload-2026-10-16/*.gpx</code></pre></di
 <h3 id="highlights"><code>highlights</code><a class="anchor" href="#highlights" aria-label="Link to this section"></a></h3>
 <p>Choose a period&#39;s highlights, a few pictures of each of its most memorable events, and make an album of them.</p>
 <p><small>reads only</small></p>
-<div class="code"><pre tabindex="0"><code>highlights [--owner=&lt;string&gt;] [--camera=&lt;string&gt;] [--not-camera=&lt;string&gt;] [--staging] [--exclude=&lt;string&gt;] [--include=&lt;string&gt;] [--events] [--count=&lt;number&gt;] [--album] [--name=&lt;string&gt;] [--access=&lt;string&gt;] [&lt;period&gt;]</code></pre></div>
+<div class="code"><pre tabindex="0"><code>highlights [--owner=&lt;string&gt;] [--camera=&lt;string&gt;] [--not-camera=&lt;string&gt;] [--staging] [--exclude=&lt;string&gt;] [--include=&lt;string&gt;] [--events] [--count=&lt;number&gt;] [--album] [--update=&lt;string&gt;] [--name=&lt;string&gt;] [--access=&lt;string&gt;] [&lt;period&gt;]</code></pre></div>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -2756,7 +2875,7 @@ gpx-info /home/anna/staging/files/inbox/upload-2026-10-16/*.gpx</code></pre></di
 </tr>
 <tr>
 <td><code>--exclude=&lt;string&gt;</code></td>
-<td>leave out an event: an album&#39;s path or slug, words of a title, a label, or a date (repeatable). Funerals and the like are left out by themselves.</td>
+<td>leave out an event: an album&#39;s path or slug, the path of a picture in it, words of a title, a label, or a date (repeatable). Funerals and the like are left out by themselves.</td>
 </tr>
 <tr>
 <td><code>--include=&lt;string&gt;</code></td>
@@ -2775,6 +2894,10 @@ gpx-info /home/anna/staging/files/inbox/upload-2026-10-16/*.gpx</code></pre></di
 <td>make a new album that links what was chosen.</td>
 </tr>
 <tr>
+<td><code>--update=&lt;string&gt;</code></td>
+<td>choose again for an album --album made, by its path or slug: as it was made, but for the options given here. --exclude and --include add to those it has. What was added to or removed from the album by hand stays so, and --count is of the whole album.</td>
+</tr>
+<tr>
 <td><code>--name=&lt;string&gt;</code></td>
 <td>the album&#39;s name (default: Highlights and the period)</td>
 </tr>
@@ -2788,8 +2911,9 @@ gpx-info /home/anna/staging/files/inbox/upload-2026-10-16/*.gpx</code></pre></di
 highlights 2025 --owner Anna_Andersson --owner Bo_Andersson --album
 highlights --staging --album
 highlights 2025 --events --exclude 2025-01-01
+highlights --update Highlights_2025 --exclude 2025-08
 highlights 2025-07 --camera Sailboat_Camera --count 40 --album --name <span class="hljs-string">&#x27;Juli&#x27;</span></code></pre></div>
-<p>With <code>JSON_OUTPUT=1</code>: HighlightsAnswer: the first and last day, how many there were to choose from, how many were left out for their camera, the events left out and those shown with their scores, what was chosen, oldest first, and the album made of it.</p>
+<p>With <code>JSON_OUTPUT=1</code>: HighlightsAnswer: the first and last day, how many there were to choose from, how many were left out for their camera, the events left out and those shown with their scores, what was chosen, oldest first, and the album made of it or chosen for again, with what changed in it.</p>
 <h2 id="l">L<a class="anchor" href="#l" aria-label="Link to this section"></a></h2>
 <h3 id="label-model"><code>label-model</code><a class="anchor" href="#label-model" aria-label="Link to this section"></a></h3>
 <p>Learn labels from their pictures, so search --like /archive/tags/&lt;label&gt; can suggest where else they belong.</p>
@@ -4139,7 +4263,7 @@ person-how-related --lang sv /archive/people/Anna_Exempel /archive/people/Bo_Exe
 </div>
 <p>With <code>JSON_OUTPUT=1</code>: the named people with the number of files each is in and where their portrait is, as JSON (PersonListEntry[]).</p>
 <h3 id="person-merge"><code>person-merge</code><a class="anchor" href="#person-merge" aria-label="Link to this section"></a></h3>
-<p>Merge people into another (faces, events, relations, files and links to them move; the sources are removed)</p>
+<p>Merge people into another (faces, voices, events, relations, homes, measurements, comments, files and links to them move; the sources are removed)</p>
 <p><small>changes things</small></p>
 <div class="code"><pre tabindex="0"><code>person-merge [--dry-run] [--force] [--before-birth] [--verbose] &lt;src...&gt; &lt;dst&gt;</code></pre></div>
 <div class="table-scroll" role="region" tabindex="0"><table>
@@ -4172,11 +4296,11 @@ person-how-related --lang sv /archive/people/Anna_Exempel /archive/people/Bo_Exe
 </tr>
 <tr>
 <td><code>--force</code></td>
-<td>merge even if a source has children this cannot move.</td>
+<td>merge even if a source has what the destination cannot take (children this cannot move, a home it has with other dates, a folder you may not write in), which goes with the source.</td>
 </tr>
 <tr>
 <td><code>--before-birth</code></td>
-<td>move faces from photos taken before the destination was born too; without it they stay on the source.</td>
+<td>move faces from photos taken before the destination was born too; without it they stay on the source, and one in a trash or out of your reach is left without a person.</td>
 </tr>
 <tr>
 <td><code>--verbose</code></td>
@@ -4716,6 +4840,26 @@ person-update /archive/people/Anna_Andersson --contact <span class="hljs-string"
 </div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>person-voices /archive/people/Anna_Exempel</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: every recording voice assigned to the person, with its talk time and the moment to play.</p>
+<h3 id="phone-category-repair"><code>phone-category-repair</code><a class="anchor" href="#phone-category-repair" aria-label="Link to this section"></a></h3>
+<p>Have the staging categories phones already send to take away photos the phone sends again, and write down which photos they were sent.</p>
+<p><small>administrators only · reads only</small></p>
+<div class="code"><pre tabindex="0"><code>phone-category-repair [--apply]</code></pre></div>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--apply</code></td>
+<td>write what was found (default is a dry run)</td>
+</tr>
+</tbody></table>
+</div>
+<div class="code" data-lang="bash"><pre tabindex="0"><code>phone-category-repair
+phone-category-repair --apply</code></pre></div>
+<p>With <code>JSON_OUTPUT=1</code>: how many categories it set, or would, how many photos it wrote down as sent, and how many accounts could not be repaired.</p>
 <h3 id="phone-uploads"><code>phone-uploads</code><a class="anchor" href="#phone-uploads" aria-label="Link to this section"></a></h3>
 <p>The staging category a phone&#39;s photo backup goes into: yours called what the phone is, made when there is none.</p>
 <p><small>changes things</small></p>
@@ -5188,7 +5332,7 @@ search-people -l 5 Anna</code></pre></div>
 </thead>
 <tbody><tr>
 <td><code>--copy</code></td>
-<td>copy the file and leave it where it is, instead of moving it.</td>
+<td>copy the file and leave it where it is, instead of moving it, as is always done for a softlink.</td>
 </tr>
 <tr>
 <td><code>--name=&lt;string&gt;</code></td>
@@ -5220,7 +5364,7 @@ source-add /archive/people/Harold_Wrenfield /archive/sources/documents/baptism-1
 source-list /archive/people/Ruby_Wrenfield</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: one row per kept file: its link name, path, size, type, when written, and the GEDCOM record for a person.</p>
 <h3 id="source-rm"><code>source-rm</code><a class="anchor" href="#source-rm" aria-label="Link to this section"></a></h3>
-<p>Take a source away from a node: its link to a file, and the file kept in /archive/sources/documents when you added it and nothing else links it.</p>
+<p>Take a source away from a node: its link to a file, and the file kept in /archive/sources/documents when you added it and no other link names it, one in a trash included.</p>
 <p><small>changes things</small></p>
 <div class="code"><pre tabindex="0"><code>source-rm &lt;node&gt; &lt;file&gt;</code></pre></div>
 <div class="table-scroll" role="region" tabindex="0"><table>
@@ -5245,7 +5389,7 @@ source-list /archive/people/Ruby_Wrenfield</code></pre></div>
 <h3 id="staging"><code>staging</code><a class="anchor" href="#staging" aria-label="Link to this section"></a></h3>
 <p>Manage a user&#39;s private staging area: its categories and where a newly arrived folder looks like it came from, their suggested groups and the organizer that makes them, the edits that change them, and the decisions that file them into the library or discard them, each journaled and undoable.</p>
 <p><small>reads only</small></p>
-<div class="code"><pre tabindex="0"><code>staging [--user=&lt;string&gt;] [--all] [--stale] [--since=&lt;string&gt;] [--full] [--queue] [--if-pending] [--at=&lt;path&gt;] [--new] [--to=&lt;string&gt;] [--name=&lt;string&gt;] [--into=&lt;path&gt;] [--access=&lt;string&gt;] [--except=&lt;path&gt;] [--expect=&lt;string&gt;] [--confidence=&lt;string&gt;] [--action=&lt;string&gt;] [--limit=&lt;string&gt;] [--cursor=&lt;string&gt;] [--refresh] [--force] [--repair] [--counts] [--where=&lt;string&gt;] [--by=&lt;string&gt;] [--keep=&lt;string&gt;] [--keep-in=&lt;path&gt;] [--from=&lt;path&gt;] [--apply] [--off] [--mutual] [--exact] [--near] [--loose-batch=&lt;string&gt;] [--layout-only] [--idle-minutes=&lt;string&gt;] [--dry-run] [--create] [--remove] [--label=&lt;string&gt;] &lt;subcommand&gt; &lt;path&gt;...</code></pre></div>
+<div class="code"><pre tabindex="0"><code>staging [--user=&lt;string&gt;] [--all] [--stale] [--since=&lt;string&gt;] [--full] [--queue] [--if-pending] [--at=&lt;path&gt;] [--new] [--to=&lt;string&gt;] [--name=&lt;string&gt;] [--into=&lt;path&gt;] [--access=&lt;string&gt;] [--except=&lt;path&gt;] [--expect=&lt;string&gt;] [--confidence=&lt;string&gt;] [--action=&lt;string&gt;] [--limit=&lt;string&gt;] [--cursor=&lt;string&gt;] [--refresh] [--force] [--repair] [--counts] [--where=&lt;string&gt;] [--by=&lt;string&gt;] [--keep=&lt;string&gt;] [--keep-in=&lt;path&gt;] [--from=&lt;path&gt;] [--apply] [--off] [--list] [--mutual] [--exact] [--near] [--loose-batch=&lt;string&gt;] [--layout-only] [--idle-minutes=&lt;string&gt;] [--dry-run] [--create] [--remove] [--label=&lt;string&gt;] [--resent=&lt;string&gt;] &lt;subcommand&gt; &lt;path&gt;...</code></pre></div>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -5255,11 +5399,11 @@ source-list /archive/people/Ruby_Wrenfield</code></pre></div>
 </thead>
 <tbody><tr>
 <td><code>&lt;subcommand&gt;</code></td>
-<td>One of <code>init</code>, <code>status</code>, <code>check</code>, <code>detect</code>, <code>category</code>, <code>organize</code>, <code>promote</code>, <code>discard</code>, <code>accept</code>, <code>undo</code>, <code>journal</code>, <code>move</code>, <code>split</code>, <code>regroup</code>, <code>merge</code>, <code>delete</code>, <code>rename</code>, <code>pin</code>, <code>reject</code>, <code>match</code>, <code>dedupe</code>, <code>duplicates</code>, <code>separate</code>, <code>replace</code>.</td>
+<td>One of <code>init</code>, <code>status</code>, <code>check</code>, <code>detect</code>, <code>category</code>, <code>organize</code>, <code>promote</code>, <code>discard</code>, <code>accept</code>, <code>undo</code>, <code>journal</code>, <code>move</code>, <code>split</code>, <code>regroup</code>, <code>merge</code>, <code>delete</code>, <code>rename</code>, <code>pin</code>, <code>reject</code>, <code>match</code>, <code>dedupe</code>, <code>duplicates</code>, <code>resent</code>, <code>separate</code>, <code>replace</code>.</td>
 </tr>
 <tr>
 <td><code>&lt;path&gt;...</code></td>
-<td>a category&#39;s name, or suggested groups by path or slug in the default category of --user, as required; detect takes at most 20 folders, of staging or not (by default the folders newly arrived in the default category); organize takes the categories to organize (every one by default); discard also takes staged files and folders; accept takes at most 20 groups (50 with --dry-run); undo takes at most 20 journal entries; move takes what to move, then the folder; regroup takes the group, then the staged files to move into it (at most 2000), or with --new the files alone; merge takes the group to keep, then the groups to fold into it; rename takes the new name after it; reject takes the group, then the library album it does not go into; match takes groups (every group of the user&#39;s by default); duplicates takes a category, a folder of staged files (all of them by default), a suggested group, staged files (at most 200) for the sets they belong to, or sets by key (at most 200); dedupe takes the sets to resolve (exact:&lt;id&gt; or near:&lt;id&gt;), with a category, a folder in one or a suggested group to drop their files from (the default category by default); separate takes a staged file, then the look-alikes that are not the same picture as it; replace takes a library photo, then the staged file to have in its place.</td>
+<td>a category&#39;s name, or suggested groups by path or slug in the default category of --user, as required; status takes the categories to count (every one by default); detect takes at most 20 folders, of staging or not (by default the folders newly arrived in the default category); organize takes the categories to organize (every one by default); discard also takes staged files and folders; accept takes at most 20 groups (50 with --dry-run); undo takes at most 20 journal entries; move takes what to move, then the folder; regroup takes the group, then the staged files to move into it (at most 2000), or with --new the files alone; merge takes the group to keep, then the groups to fold into it; rename takes the new name after it; reject takes the group, then the library album it does not go into; match takes groups (every group of the user&#39;s by default); duplicates takes a category, a folder of staged files (all of them by default), a suggested group, staged files (at most 200) for the sets they belong to, or sets by key (at most 200); dedupe takes the sets to resolve (exact:&lt;id&gt; or near:&lt;id&gt;), with a category, a folder in one or a suggested group to drop their files from (the default category by default); resent takes the categories to look in (every one by default); separate takes a staged file, then the look-alikes that are not the same picture as it; replace takes a library photo, then the staged file to have in its place.</td>
 </tr>
 </tbody></table>
 </div>
@@ -5276,7 +5420,7 @@ source-list /archive/people/Ruby_Wrenfield</code></pre></div>
 </tr>
 <tr>
 <td><code>--all</code></td>
-<td>init, organize, match, duplicates --repair: act on every user who has a staging area (administrator only)</td>
+<td>init, organize, match, resent, duplicates --repair: act on every user who has a staging area (administrator only)</td>
 </tr>
 <tr>
 <td><code>--stale</code></td>
@@ -5391,6 +5535,10 @@ source-list /archive/people/Ruby_Wrenfield</code></pre></div>
 <td>pin: unpin, so the organizer manages the group again; separate: no longer keep the files apart.</td>
 </tr>
 <tr>
+<td><code>--list</code></td>
+<td>status: the categories alone, without counting what they hold.</td>
+</tr>
+<tr>
 <td><code>--mutual</code></td>
 <td>separate: no two of the files named are the same picture, not only the first and each other one.</td>
 </tr>
@@ -5412,7 +5560,7 @@ source-list /archive/people/Ruby_Wrenfield</code></pre></div>
 </tr>
 <tr>
 <td><code>--idle-minutes=&lt;string&gt;</code></td>
-<td>init: leave the loose files of files/ changed within this many minutes, which may still be being copied.</td>
+<td>init: leave the loose files of files/ changed within this many minutes, which may still be being copied; resent: leave the photos that arrived within this many minutes, which the app that sent them may still ask for.</td>
 </tr>
 <tr>
 <td><code>--dry-run</code></td>
@@ -5430,16 +5578,25 @@ source-list /archive/people/Ruby_Wrenfield</code></pre></div>
 <td><code>--label=&lt;string&gt;</code></td>
 <td>category: what a page calls it.</td>
 </tr>
+<tr>
+<td><code>--resent=&lt;string&gt;</code></td>
+<td>category: what becomes of a photo that is sent here again, as by a phone that was reset: <code>remove</code> has staging resent take away one EiN has or that was discarded or deleted since, <code>keep</code> leaves it. A phone&#39;s category removes, any other keeps.</td>
+</tr>
 </tbody></table>
 </div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>staging init --all --loose-batch old-scans --dry-run
 staging status --user anna
+staging status inbox
+staging status --list
 staging check
 staging detect
 staging detect /home/anna/staging/files/inbox/upload-2026-10-18/Takeout
 staging category scans --create --label <span class="hljs-string">&quot;Box 3&quot;</span>
 staging category scans --label <span class="hljs-string">&#x27;Family prints&#x27;</span>
 staging category scans --remove
+staging category helens-phone --resent keep
+staging resent helens-phone
+staging resent --all --idle-minutes 10
 staging organize --all
 staging organize inbox --user anna --full --dry-run
 staging organize inbox --queue
@@ -5483,7 +5640,7 @@ staging separate /home/anna/staging/files/inbox/IMG_0001.jpg /home/anna/staging/
 staging separate --mutual /home/anna/staging/files/inbox/IMG_0001.jpg /home/anna/staging/files/inbox/IMG_0002.jpg /home/anna/staging/files/inbox/IMG_0003.jpg
 staging replace /archive/albums/Lake_Trip_2019/IMG_0001-small.jpg /home/anna/staging/files/inbox/IMG_0001.jpg --dry-run
 staging replace /archive/albums/Lake_Trip_2019/IMG_0001-small.jpg /home/anna/staging/files/inbox/IMG_0001.jpg</code></pre></div>
-<p>With <code>JSON_OUTPUT=1</code>: promote: StagingPromoteResult; discard: StagingDiscardResult; accept: StagingAcceptResult; undo: StagingUndoResult; journal: StagingJournalPage; move: StagingMoveResult; split, regroup, merge, delete, rename, pin, reject: StagingEditResult; match: StagingMatchResult; organize: StagingOrganizeReport, with --queue StagingQueueReport; init: StagingInitAnswer; status: StagingStatus; check: StagingCheckAnswer; detect: StagingDetectAnswer; category: StagingCategoryAnswer; duplicates: DuplicatePage; duplicates --counts: DuplicateCounts; duplicates --by folder: DuplicateFolders; dedupe: DuplicateResolveResult; separate: DuplicateSeparateResult; replace: StagingReplaceResult; duplicates --refresh: DuplicateRefreshResult; duplicates --repair: DuplicateRepairResult.</p>
+<p>With <code>JSON_OUTPUT=1</code>: promote: StagingPromoteResult; discard: StagingDiscardResult; accept: StagingAcceptResult; undo: StagingUndoResult; journal: StagingJournalPage; move: StagingMoveResult; split, regroup, merge, delete, rename, pin, reject: StagingEditResult; match: StagingMatchResult; organize: StagingOrganizeReport, with --queue StagingQueueReport; init: StagingInitAnswer; status: StagingStatus, with --list StagingList; check: StagingCheckAnswer; detect: StagingDetectAnswer; category: StagingCategoryAnswer; duplicates: DuplicatePage; duplicates --counts: DuplicateCounts; duplicates --by folder: DuplicateFolders; dedupe: DuplicateResolveResult; resent: StagingResentAnswer; separate: DuplicateSeparateResult; replace: StagingReplaceResult; duplicates --refresh: DuplicateRefreshResult; duplicates --repair: DuplicateRepairResult.</p>
 <h3 id="staging-hold"><code>staging-hold</code><a class="anchor" href="#staging-hold" aria-label="Link to this section"></a></h3>
 <p>Decide a file&#39;s duplicate finding before the media module reads it: a staged exact copy of a file its owner can read is held unread (deferred) unless forced, another staged file&#39;s finding is recorded, and one left on a file no longer staged is taken off.</p>
 <p><small>changes things</small></p>

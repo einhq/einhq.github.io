@@ -366,10 +366,11 @@ folder, <strong>InstantUpload</strong> on Android and <strong>Photos</strong> on
 <ul>
 <li><strong>It sends what is new</strong>, on Wi-Fi alone if you choose so. On Android, <strong>Also upload existing files</strong>, on at first, sends the photos already on the phone too; on an iPhone, <strong>All photos and videos</strong> does.</li>
 <li><strong>A long video goes in pieces.</strong> When the connection drops, it goes on where it stopped at the app&#39;s next round, within about a quarter of an hour on Android.</li>
-<li><strong>A photo you file or discard is not sent again.</strong> The app keeps its own list of what it has sent.
-If you install it anew and have it send everything again, photos you already have wait on the
-category&#39;s <strong>Duplicates</strong> tab, where you take them away in one go; see
-<a href="../archive/duplicates.html">Duplicates</a>.</li>
+<li><strong>A photo you file or discard is not sent again.</strong> The app keeps its own list of what it has sent.</li>
+<li><strong>A phone that starts over leaves no copies.</strong> After a reset, or when you install the app anew, that list is gone and
+the app sends everything once more, which takes the time and data it took the first time. EiN remembers what your phones
+have sent, and within about half an hour takes away what it has already, in staging or in an album, and what you have
+discarded or deleted since. Only photos it was never sent stay. See <a href="#when-a-phone-sends-everything-again">When a phone sends everything again</a>.</li>
 <li><strong>Nothing you delete on the phone is deleted in EiN.</strong> Deleting a file inside the Nextcloud app
 does delete it in EiN, into your <a href="profile.html#the-trash">trash</a>.</li>
 </ul>
@@ -381,6 +382,17 @@ signs the app out, for example when the phone is lost; see
 its search and its notifications. Its <strong>Media</strong>, <strong>Favorites</strong> and <strong>Albums</strong> tabs stay empty, whatever
 you have in EiN: look at your photos in EiN itself, in the phone&#39;s browser. Nextcloud&#39;s program for computers cannot sync with EiN yet, and EiN
 refuses it when it signs in.</p>
+<h4 id="when-a-phone-sends-everything-again">When a phone sends everything again<a class="anchor" href="#when-a-phone-sends-everything-again" aria-label="Link to this section"></a></h4>
+<p>Let the phone in under the name it had and its photos go on in the same category. Under a new name it gets a
+category of its own, and EiN knows its photos all the same.</p>
+<ul>
+<li><strong>What EiN takes away is in your <a href="profile.html#the-trash">trash</a></strong>, and the category&#39;s <strong>Done</strong> tab says how many photos it was. <strong>Undo</strong>
+there puts them back, and they then stay.</li>
+<li><strong>Only the very same file counts.</strong> A photo you edited on the phone, or one that came to EiN another way and was
+compressed on it, stays for you to sort; see <a href="../archive/duplicates.html#the-look-alikes-tab">Look-alikes</a>.</li>
+<li><strong>To get back a photo you deleted in EiN</strong>, upload it from the phone&#39;s browser into another category, such as
+<strong>Inbox</strong>, or turn off <strong>Remove photos sent again</strong> on the phone&#39;s category, under <strong>Info</strong>, before it is sent.</li>
+</ul>
 <h3 id="with-another-backup-app">With another backup app<a class="anchor" href="#with-another-backup-app" aria-label="Link to this section"></a></h3>
 <p>A phone with neither app can send its photos with any app that copies a folder one way to EiN&#39;s
 <a href="webdav.html">WebDAV</a> address, which needs EiN at an address that begins with <code>https://</code>. The steps
@@ -464,7 +476,8 @@ background, without battery optimisation, so it is not stopped half-way.</p>
 </ol>
 <p>The photos then arrive in the category as the app&#39;s do. Photos
 you already have in the library arrive as exact copies and wait on the category&#39;s <strong>Duplicates</strong>
-tab, where you take them away in one go; see <a href="../archive/duplicates.html">Duplicates</a>. A photo you
+tab, where you take them away in one go; see <a href="../archive/duplicates.html">Duplicates</a>. To have EiN do that by itself,
+turn on <strong>Remove photos sent again</strong> on the category&#39;s <strong>Info</strong> tab. A photo you
 edit on the phone after it was sent is refused while the old one is still in the category, as it is
 frozen; once you have filed or discarded the old one, the app sends the edited one as a new
 photo.</p>
@@ -601,7 +614,7 @@ Pictures, videos and recordings shared to it from the gallery or another app go 
 <li>In the gallery, select the pictures and tap <strong>Share</strong>, then <strong>EiN</strong>.</li>
 <li>Sign in first if it asks, or, in an app not paired yet, pair it first.</li>
 </ol>
-<p>The files start uploading at once, and the Inbox opens on its <strong>Files</strong> tab while they upload, as
+<p>The files start uploading at once, and the Inbox opens while they upload, its <strong>Files</strong> tab showing them, as
 after any <a href="../archive/importing.html#upload-into-staging">upload into staging</a>. <strong>Cancel</strong> in the
 <strong>Uploads</strong> panel stops them. Sharing to EiN needs the
 <a href="../archive/index.html">Archive</a>; without it, EiN says nothing takes the files.</p>

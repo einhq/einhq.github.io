@@ -190,7 +190,7 @@ else.</p>
 <p>With the Archive installed and no media service, EiN still takes in, keeps and shares what you
 upload, but nothing new is read:</p>
 <ul>
-<li>Uploads wait in staging as <strong>being prepared</strong>.</li>
+<li>Uploads stay <strong>waiting to be prepared</strong> in staging.</li>
 <li>New files get no metadata, thumbnails, faces, transcripts or search vectors.</li>
 <li>The <strong>Status</strong> shows the warning <code>http://ems:8181 is not answering; work that needs it waits</code>
 on its <strong>Overview</strong> tab. A warning does not stop <strong>Healthy</strong>.</li>
@@ -354,13 +354,13 @@ the scratch detector also when a scan arrives, to tell how dusty and scratched i
 <td>The authors&#39; own weights are in their MIT repository</td>
 </tr>
 <tr>
-<td>Video and audio: renditions, stills, waveforms</td>
+<td>Video and audio: renditions, stills, waveforms; AVIF</td>
 <td><a href="https://github.com/BtbN/FFmpeg-Builds#package-list">FFmpeg</a> 9.0, BtbN&#39;s <code>lgpl</code> build</td>
 <td><a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL-3.0</a>, as built</td>
 <td></td>
 </tr>
 <tr>
-<td>Pictures: turning, sizes, AVIF</td>
+<td>Pictures: turning, sizes, AVIF with transparency</td>
 <td><a href="https://imagemagick.org/">ImageMagick</a> with <a href="https://github.com/strukturag/libheif">libheif</a> and <a href="https://aomedia.googlesource.com/aom">aom</a></td>
 <td><a href="https://imagemagick.org/license/">ImageMagick License</a>; <a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL-3.0</a>; <a href="https://opensource.org/license/bsd-2-clause">BSD-2-Clause</a></td>
 <td></td>
@@ -546,9 +546,11 @@ station that sends it photos to restore. Two lines make that possible:</p>
 with <code>0.0.0.0</code>, at <code>EIN_EMS_PORT</code> (18181). It answers plain HTTP with no certificate, so publish it
 only on a network you trust. <code>ems.keys</code> gives each caller a key of its own; the weight is its share
 of the media service when requests wait, so a caller with a long queue does not hold EiN up, which
-keeps <code>EMS_KEY</code> as the caller <code>default</code>. <code>setup.sh</code> mounts the file into the media service when it
-is there. Run <code>./setup.sh</code> after changing either. The caller names the media service
-<code>http://&lt;this machine&gt;:18181</code> and serves its own files the way EiN does
+keeps <code>EMS_KEY</code> as the caller <code>default</code>. Give every EiN that shares a media service a key and a name
+of its own: the cameras it has watched for faces are then its own, and no other EiN stops them.
+<code>setup.sh</code> mounts the file into the media service when it is there. Run <code>./setup.sh</code> after changing
+either. The caller names the media service <code>http://&lt;this machine&gt;:18181</code> and serves its own files
+the way EiN does
 (<a href="#how-the-media-service-reaches-your-files">How the media service reaches your files</a>).</p>
 <h3 id="how-the-media-service-reaches-your-files">How the media service reaches your files<a class="anchor" href="#how-the-media-service-reaches-your-files" aria-label="Link to this section"></a></h3>
 <p>The media service mounts none of EiN&#39;s folders. It reaches the files of each request through EiN&#39;s
@@ -913,7 +915,7 @@ memory limit (<code>EMS_MEMORY</code>) and how much it runs at once (<code>EMS_L
 <tr>
 <td><code>EMS_VIDEO_ENCODER</code></td>
 <td>empty</td>
-<td>The video encoder: empty picks <code>av1_nvenc</code> on a card that offers it and <code>libsvtav1</code> otherwise.</td>
+<td>The encoder of video and of large pictures: empty picks <code>av1_nvenc</code> on a card that offers it and <code>libsvtav1</code> otherwise.</td>
 </tr>
 <tr>
 <td><code>EMS_CPU_ENCODE_MAX_MB</code></td>
@@ -1062,7 +1064,7 @@ usual cause; <a href="gpu.html">The graphics card</a> has the fix.</p>
 <p><strong>A warning <code>no roots configured: every file request will be refused</code>.</strong> <code>EMS_ROOTS</code> is empty. It
 is set in <code>compose.ems.yaml</code>; undo a change to that file with <code>git -C ~/ein checkout compose.ems.yaml</code>
 and run <code>podman compose up -d</code>.</p>
-<p><strong>Uploads stay being prepared for a long time.</strong> Look at <strong>Executing</strong> on the <strong>Media service</strong> tab.
+<p><strong>Uploads stay waiting to be prepared for a long time.</strong> Look at <strong>Executing</strong> on the <strong>Media service</strong> tab.
 Requests waiting in the lanes mean the media service is busy: after a large import, the <strong>Status</strong>
 reads <strong>Catching up</strong> until the work is done. With a card, a model shown as <strong>CPU loaded</strong> is several
 times slower than on the card; see <a href="../admin/performance.html">Performance and sizing</a>.</p>

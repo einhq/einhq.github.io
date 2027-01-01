@@ -233,12 +233,14 @@ into that category&#39;s folder for today, folders and all.</p>
 a crossed-out picture when it holds none;</li>
 <li>the category&#39;s name;</li>
 <li>a pen, <strong>Edit</strong>;</li>
-<li>a bar of its files by how far along they are: <strong>Being prepared</strong>, <strong>To sort</strong>, <strong>Needs a
+<li>a bar of its files by how far along they are: <strong>Waiting to be prepared</strong>, <strong>To sort</strong>, <strong>Needs a
 date</strong> and <strong>Other files</strong> (files that are not pictures, videos or recordings), or &quot;Nothing here
 yet.&quot;;</li>
 <li>how many files it holds and their size;</li>
 <li>where the newest files are on their way in (below).</li>
 </ul>
+<p>Each card counts its own files. One that holds tens of thousands says &quot;Counting its files…&quot; until it
+has; its page opens without waiting for that.</p>
 <p>While files are on their way in, the overview&#39;s card for their category shows up to three
 stages. Hold the pointer over one to see what it means.</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
@@ -253,8 +255,8 @@ stages. Hold the pointer over one to see what it means.</p>
 <td>Uploading from this browser</td>
 </tr>
 <tr>
-<td><code>N being prepared, about &lt;time&gt;</code></td>
-<td>Their dates and places are being read; the groups they join may still change</td>
+<td><code>N waiting to be prepared, about &lt;time&gt;</code></td>
+<td>Their dates and places are still to be read; the groups they join may still change</td>
 </tr>
 <tr>
 <td><code>N being grouped</code></td>
@@ -318,7 +320,7 @@ with, and otherwise like any other. Files shared to EiN from another app land in
 <li>On the overview, choose <strong>New category</strong> in the header.</li>
 <li>Fill in <strong>Name</strong>, the name the pages show, for example <code>Box 3</code>. When you came from a folder&#39;s
 hint (<strong>New category…</strong>), it holds the source&#39;s name, such as <code>Google Photos</code>.</li>
-<li>Choose <strong>Create</strong>. The new category&#39;s page opens on its <strong>Files</strong> tab.</li>
+<li>Choose <strong>Create</strong>. The new category&#39;s page opens, with <strong>Upload</strong> for its first files.</li>
 </ol>
 <p>Its folder is made from the name, <code>files/box-3</code> for <code>Box 3</code>, or <code>files/box-3-2</code> when that is
 taken. The folder never changes, even when you rename the category.</p>
@@ -340,7 +342,7 @@ under ⋮ <strong>Keyboard shortcuts</strong>. Inside a folder, the ⋮ menu als
 folder on screen (see <a href="#files-folders-and-moving">Files: folders and moving</a>). You can also drop
 files anywhere on the page, on any tab, and they go into the category on screen; a folder dropped
 there keeps its structure.</p>
-<p>The page has these tabs, and a category opens on <strong>Files</strong>:</p>
+<p>The page has these tabs, and a category opens on <strong>Sort</strong>:</p>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -350,14 +352,14 @@ there keeps its structure.</p>
 </tr>
 </thead>
 <tbody><tr>
-<td><strong>Files</strong></td>
-<td>The category&#39;s folders and files</td>
-<td>Files held</td>
-</tr>
-<tr>
 <td><strong>Sort</strong></td>
 <td>Deciding the suggested albums, one after another</td>
 <td>Groups</td>
+</tr>
+<tr>
+<td><strong>Files</strong></td>
+<td>The category&#39;s folders and files</td>
+<td>Files held</td>
 </tr>
 <tr>
 <td><strong>Duplicates</strong></td>
@@ -753,7 +755,8 @@ without the dates.</li>
 <li><kbd>Enter</kbd> accepts each group&#39;s proposal, after the <strong>Accept the proposals?</strong> dialog has
 asked which to take (<strong>Every proposal</strong>, <strong>Likely and sure</strong> or <strong>Only sure</strong>);</li>
 <li><kbd>N</kbd> makes one album of everything selected, in the same <strong>Create album</strong> dialog;</li>
-<li><kbd>A</kbd> files it into an album you find by name, in the <strong>Add to an album</strong> dialog;</li>
+<li><kbd>A</kbd> files it into an album you find by name, in the <strong>Add to an album</strong> dialog, or into a new one, set up in
+the <strong>Create album</strong> dialog;</li>
 <li><kbd>X</kbd> discards it after asking.</li>
 </ul>
 <p><kbd>Esc</kbd> clears the selection. A message shows the progress, for example &quot;Filing 1,840 of
@@ -1004,7 +1007,7 @@ do not join it.</li>
 changed while you were deciding; look again&quot;. The group comes back with <strong>Retry</strong> and
 <strong>Dismiss</strong>; look at it again before you decide.</p>
 <h2 id="files-folders-and-moving">Files: folders and moving<a class="anchor" href="#files-folders-and-moving" aria-label="Link to this section"></a></h2>
-<p>The <strong>Files</strong> tab, the one a category opens on, shows the category one folder at a time.
+<p>The <strong>Files</strong> tab shows the category one folder at a time.
 Subfolders are cards with the number of entries in each; click one to go into it. The link above
 the page&#39;s title leads one level up (see <a href="#a-categorys-page">A category&#39;s page</a>). At the end of the tab
 row, <strong>Media</strong> and <strong>Nodes</strong> choose what the tab shows:</p>
@@ -1012,7 +1015,9 @@ row, <strong>Media</strong> and <strong>Nodes</strong> choose what the tab shows
 <li><strong>Media</strong> shows every picture, video and recording in the folder and its subfolders, by day.
 Select pictures to use <strong>Move to album</strong>, which files them, <strong>Link to album</strong>, which shows them in
 an album and leaves them in staging (<a href="albums.html#add-pictures-that-are-already-in-ein">how they differ</a>), <strong>Set time</strong>, and, when you may change them all, <strong>Set
-location</strong> and <strong>Label</strong>.</li>
+location</strong> and <strong>Label</strong>.
+A category with folders and more than 2,000 pictures, videos and recordings shows its folders alone
+until you choose <strong>Show all media</strong>; inside a folder they always show.</li>
 <li><strong>Nodes</strong> lists every entry of the folder, whatever its type (a PDF, a sidecar file), as the
 Nodes page does, filling the page below its header: details, list or icons, sorted by a click
 on a column&#39;s name, a folder opened in place with its arrow or gone into with a double click or
@@ -1040,7 +1045,7 @@ message has <strong>Undo</strong>.</p>
 <p>When a folder holds no pictures, videos or recordings, <strong>Media</strong> says so, adding &quot;Nodes shows every
 file, whatever its type.&quot; when it holds other files or folders. <strong>Media</strong> leaves
 <a href="duplicates.html">exact copies</a> out, so a folder of copies alone looks empty there too; <strong>Nodes</strong> lists them. An empty category says &quot;Nothing in
-Box 3 yet&quot; (with its own name) and offers <strong>Upload</strong>, which picks files into it.</p>
+Box 3 yet&quot; (with its own name), here and on <strong>Sort</strong>, and offers <strong>Upload</strong>, which picks files into it.</p>
 <h2 id="info-getting-files-in">Info: getting files in<a class="anchor" href="#info-getting-files-in" aria-label="Link to this section"></a></h2>
 <p>The <strong>Info</strong> tab says how to get files into the category besides <strong>Upload</strong>:</p>
 <ul>
@@ -1049,7 +1054,10 @@ of files; see <a href="../shell/ssh-sftp.html">SSH and SFTP</a> and
 <a href="staging-admin.html">Staging and importing for administrators</a>;</li>
 <li>the address and folder a phone&#39;s backup app sends into, and in the EiN app <strong>Back up this phone
 here</strong>, which has the app&#39;s photo backup send into it; see
-<a href="../guide/phone.html#back-up-your-phone-automatically">Back up your phone automatically</a>.</li>
+<a href="../guide/phone.html#back-up-your-phone-automatically">Back up your phone automatically</a>;</li>
+<li><strong>Remove photos sent again</strong>, which has EiN take away by itself, into your trash, a photo sent here that it has already or that was sent
+here before and you have discarded or deleted since. It is on in a category made for a phone that signs in with
+the Nextcloud app, and off in any other; see <a href="../guide/phone.html#when-a-phone-sends-everything-again">When a phone sends everything again</a>.</li>
 </ul>
 <h2 id="google-albums-the-albums-you-had-in-google-photos">Google albums: the albums you had in Google Photos<a class="anchor" href="#google-albums-the-albums-you-had-in-google-photos" aria-label="Link to this section"></a></h2>
 <p>A <a href="importing.html#a-google-takeout-export">Google Takeout export</a> has a folder for each of your albums, and puts an

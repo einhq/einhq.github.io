@@ -403,7 +403,7 @@ on each trip's card:
   albums whose dates overlap the trip and whose map draws this device's track (see
   [Choose which devices the map shows](albums.md#choose-which-devices-the-map-shows));
   their number keys pick them. Type part of a name to find any album you may change, or type a new
-  name and press **New album “…”** to make an album of the trip under that name. Choosing an album
+  name and press **New album “…”…** to make an album of the trip, set up in the **Create album** dialog. Choosing an album
   makes it the trip's. An album that already holds another trip is refused with a message saying
   so.
 

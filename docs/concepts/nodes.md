@@ -24,7 +24,7 @@ Every node has the same five parts, whatever its type:
 Some types also hold **content**: a file its bytes, a log its lines, a queue its messages, a
 position its shape on the map. And any node can hold **children**, a file included.
 
-![One node taken apart: the album Christmas_2019 holds it under the name 20191225_155434.jpg, which gives its path; the node has the id 01JA7Q3M5X8R2C4V6B9N0P1T2W, the type file and the tier disk, properties (owner helen, group users, mode rwxr-x---, no access list, who created, changed and modified it and when, and 1 link) and attributes (name, mimetype image/jpeg, size, sha256, takenAt and labels), and beneath it its content, the bytes on disk in files/2W/, and its children thumbnails/, metadata/, regions/ and position](../diagrams/node.svg "A node keeps its id, type, properties and attributes; its name belongs to the folder that holds it.")
+![One node taken apart: the album Christmas_2019 holds it under the name 20191225_155434.jpg, which gives its path; the node has the id 01JA7Q3M5X8R2C4V6B9N0P1T2W, the type file and the tier safe, properties (owner helen, group users, mode rwxr-x---, no access list, who created, changed and modified it and when, and 1 link) and attributes (name, mimetype image/jpeg, size, sha256, takenAt and labels), and beneath it its content, the bytes on disk in files/2W/, and its children thumbnails/, metadata/, regions/ and position](../diagrams/node.svg "A node keeps its id, type, properties and attributes; its name belongs to the folder that holds it.")
 
 Take a photo from the Wrenfield family's album:
 
@@ -143,7 +143,7 @@ Properties are the same for every type. `props` prints them under these names:
 | `modtime`    | **Modified**            | When its attributes last changed, and by whom.                                                                                      |
 | `count`      | **Links**               | How many folders hold the node. Usually 1; more when it has hard links.                                                             |
 | `softlink`   | **Link to**             | Where a `softlink` points. Only on links.                                                                                           |
-| `tier`       | (beside **Type**)       | Where a file's bytes are stored: `disk`, `volatile` or `db`. Fixed when the file is made.                                           |
+| `tier`       | (beside **Type**)       | Where a file's bytes are stored: `safe`, `volatile` or `db`. [`tier-move`](files.md#move-files-to-another-tier) changes it.         |
 
 Each time is a pair of the account's number and the moment, in milliseconds since 1970. `ls -l`
 shows the later of the changed and modified times, with owner and group by name.
@@ -295,7 +295,7 @@ own installation lists what it has, with how many of each:
   to change the link node.
 - **`mknode` answers _missing type_.** It needs `-t` and a type.
 - **`mknode` answers _tier is not an attribute; use --tier_.** The storage tier is a property:
-  give it with `--tier=disk`, `--tier=volatile` or `--tier=db`.
+  give it with `--tier=safe`, `--tier=volatile` or `--tier=db`.
 - **The Attributes tab is read-only.** You may read the node but not change it.
 
 ## Related pages

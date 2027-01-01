@@ -242,17 +242,18 @@ and folder made in it or moved there, and to what a moved folder holds. A module
 
 And the parts of `spec`:
 
-| Field         | What it says                                                                                                                      |
-| ------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `name`        | The command's name, the same as the file's                                                                                        |
-| `description` | What it is for, in one line, for `--help`, the command reference and the assistant                                                |
-| `args`        | Each positional argument: `name`, `type` (`string`, `path`, `user`, `group`, `command`, `number`, `subcommand`) and `description` |
-| `flags`       | Each flag: `name`, `type` (`bool` for a switch) and `description`                                                                 |
-| `effect`      | `read` or `write`; a reading command marks the arguments or flags that make it a write with `writes`                              |
-| `examples`    | One or two real command lines                                                                                                     |
-| `returns`     | What it answers with under `JSON_OUTPUT=1`, in a sentence                                                                         |
-| `admin`       | `true` when only an administrator may run it; for anyone else it is left out of completion and the reference                      |
-| `json`        | `false` for a command that writes text even when JSON is asked for                                                                |
+| Field         | What it says                                                                                                                                                                       |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`        | The command's name, the same as the file's                                                                                                                                         |
+| `description` | What it is for, in one line, for `--help`, the command reference and the assistant                                                                                                 |
+| `args`        | Each positional argument: `name`, `type` (`string`, `path`, `user`, `group`, `command`, `number`, `subcommand`) and `description`                                                  |
+| `flags`       | Each flag: `name`, `type` (`bool` for a switch) and `description`                                                                                                                  |
+| `effect`      | `read` or `write`; a reading command marks the arguments or flags that make it a write with `writes`                                                                               |
+| `assistant`   | `false` keeps the command from the Assistant, which then neither finds nor runs it; for what its model, perhaps another company's, may not read (module contract 0.16.92 or later) |
+| `examples`    | One or two real command lines                                                                                                                                                      |
+| `returns`     | What it answers with under `JSON_OUTPUT=1`, in a sentence                                                                                                                          |
+| `admin`       | `true` when only an administrator may run it; for anyone else it is left out of completion and the reference                                                                       |
+| `json`        | `false` for a command that writes text even when JSON is asked for                                                                                                                 |
 
 A command may import packages through the manifest's `imports`, such as
 `"@std/path": "jsr:@std/path@^1.1.3"`, and files of its own through aliases named after the module,

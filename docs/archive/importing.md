@@ -170,7 +170,7 @@ scp -P 2222 -r "From the old laptop" anna@ein.local:/home/anna/staging/files/inb
 ```
 
 Mind the capital `-P` for the port in `scp` and `sftp`. Files copied over SFTP are taken in exactly
-as a browser upload is; on the Staging page they show as "being prepared" (the "arriving" stage
+as a browser upload is; on the Staging page they show as "waiting to be prepared" (the "arriving" stage
 counts uploads from your browser only). The same goes for files a program sends over WebDAV.
 
 ### Keep folder names for the grouping
@@ -301,11 +301,11 @@ from a messenger and screenshots.
 Each category's card on the Staging page, and the strip under a category's title, show where your
 newest files are. Each stage shows while it holds files:
 
-| You see                          | Its tooltip                                                                    |
-| -------------------------------- | ------------------------------------------------------------------------------ |
-| "N of M arriving"                | "Uploading from this browser"                                                  |
-| "N being prepared, about 12 min" | "Their dates and places are being read; the groups they join may still change" |
-| "N being grouped"                | "Read, and waiting for the organizer to put them in a group"                   |
+| You see                                  | Its tooltip                                                                          |
+| ---------------------------------------- | ------------------------------------------------------------------------------------ |
+| "N of M arriving"                        | "Uploading from this browser"                                                        |
+| "N waiting to be prepared, about 12 min" | "Their dates and places are still to be read; the groups they join may still change" |
+| "N being grouped"                        | "Read, and waiting for the organizer to put them in a group"                         |
 
 1. **Arriving.** The files are on their way from your browser. Files copied over SFTP skip this
    stage and show first as being prepared.
@@ -329,7 +329,7 @@ the disk, can write over it. What EiN works out about it, from its date to the f
 beside it, so filing, turning and correcting it never change the file. So is one taken out of a zip
 or a Takeout export you upload.
 
-The card's bar shows the same files by how far along they are: **Being prepared**, **To sort**
+The card's bar shows the same files by how far along they are: **Waiting to be prepared**, **To sort**
 (read, with a date), **Needs a date** (read, but with no date) and **Other files** (files that are
 not pictures, videos or recordings). An exact copy that went no further, and an empty picture,
 video or recording, are in none of them. How to go through the groups is on
@@ -358,7 +358,7 @@ it makes the same things, more slowly. A few new pictures take moments; an expor
 thousands keeps it busy for a long while. While files are being prepared, their category's card
 on the Staging page estimates how long that stage has left, as in "about 12 min".
 
-If the media service is not running, nothing new is read: files stay "being prepared", while
+If the media service is not running, nothing new is read: files stay "waiting to be prepared", while
 uploading and browsing go on working. Nothing is lost; the work waits and goes on once the media
 service answers. [The media service](../ems/index.md) is the administrator's page on it.
 
@@ -387,7 +387,7 @@ staging. Filing from staging into an album also needs you to be able to change i
 shares the album to let you edit it ([Access](../guide/access.md)), or file the pictures into an album of
 your own.
 
-**Files stay "being prepared" for a long time.** A large import can take hours. If the count does not
+**Files stay "waiting to be prepared" for a long time.** A large import can take hours. If the count does not
 go down at all, the media service may not be running; tell your administrator.
 
 **The Sort tab says "No groups yet".** The files are still being prepared, or the organizer has not

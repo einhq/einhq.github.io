@@ -73,41 +73,75 @@ Over SFTP these children are in a hidden folder named after the file with `_` ad
 
 EiN keeps the bytes of files in three places, called tiers. Each file's bytes are on exactly one:
 
-| Tier       | What goes there                                                                                                                                                                                                                                                                                                  | Where it is in a standard install                      |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| `disk`     | Your originals: every file you upload or write, unless it belongs to another tier                                                                                                                                                                                                                                | `files` in the data folder                             |
-| `volatile` | What EiN makes from another file and can make again: with the Archive, thumbnails, playable videos and recordings, face crops                                                                                                                                                                                    | `files-volatile` in the data folder                    |
-| `db`       | Small content that belongs with the database: the settings file, comments, SSH keys and `known_hosts`, the host keys of EiN's SSH server, password hashes, `/etc/fstab`, and with the Archive the events in a person's story, the text read from pictures and documents, and staging's record of what you sorted | Large objects in PostgreSQL, in the data folder's `db` |
+| Tier       | What goes there                                                                                                                                                                                                                                                                                                         | Where it is in a standard install                      |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| `safe`     | Your originals: every file you upload or write, unless it belongs to another tier                                                                                                                                                                                                                                       | `files` in the data folder                             |
+| `volatile` | What EiN makes from another file and can make again: with the Archive, thumbnails, playable videos and recordings, face crops. Also the modules' pages as built for the browser, and the output of detached jobs                                                                                                        | `files-volatile` in the data folder                    |
+| `db`       | Small content that belongs with the database: what is in `/etc`, such as the settings, comments, SSH keys and `known_hosts`, password hashes, and with the Archive the events in a person's story, the text read from pictures and documents, where a face is as a video plays, and staging's record of what you sorted | Large objects in PostgreSQL, in the data folder's `db` |
 
 EiN decides the tier when the file is made:
 
 - A file that names the file it was made from in `sourceId` goes on `volatile`, unless it is frozen.
-  A copy you make of one without the file it was made from goes on `disk`, since nothing makes it again.
-- Everything else goes on `disk`.
-- Content that belongs with the database is put on `db` by the command that writes it.
+  A copy you make of one without the file it was made from goes on `safe`, since nothing makes it again.
+- Content that belongs with the database is put on `db` by the command that writes it, and so is every
+  file made in `/etc`, by EiN or by you. Keep large files out of that folder: the database is slow with
+  them, and they make each backup of it larger.
+- Everything else goes on `safe`, the tier whose files must not be lost.
 
-The tier is fixed once the file exists, because the bytes stay where they were first written. Two
-things move a file, and only to `disk`, when nothing would make it again:
+A file stays on its tier while you edit, move and rename it. EiN moves one by itself only to `safe`,
+when nothing would make it again:
 
 - [`tier-repair`](../reference/commands-core.md#tier-repair), for one you copied or moved away from
   the file it was made from.
 - Freezing a file that was made from another, or removing its `sourceId`. It is then kept with your
   originals, and stays there when you lift the mark.
 
-Trying to change it fails with `storage tier is set once at creation and cannot be changed`. To make
-a file on a tier of your choosing, give it when you make the file:
+To have a file on a tier of your choosing from the start, give it when you make the file:
 
 ```bash
 # in EiN's terminal
 mknode -t file /home/anna/notes/recipes.txt --as mimetype=text/plain --tier db
 ```
 
-`--tier` takes `disk`, `volatile` or `db`; see [mknode](../reference/commands-core.md#mknode).
+`--tier` takes `safe`, `volatile` or `db`, and the name `safe` had in EiN 0.3.23 and earlier, `disk`; see [mknode](../reference/commands-core.md#mknode).
 
 Because the volatile tier holds only what EiN can make again, it can sit on a faster or cheaper disk
 than your originals. The deployment sets the two places with `FILE_ROOT_PATH` and
 `VOLATILE_FILE_ROOT_PATH`; when the second is not set, both tiers share the first.
 [Environment variables](../reference/environment.md) lists both.
+
+### Move files to another tier
+
+An administrator moves files that exist already with
+[`tier-move`](../reference/commands-core.md#tier-move). See first what it would do:
+
+```bash
+# in EiN's terminal
+tier-move --to safe -n -r /home/anna/boats
+tier-move --to safe -r /home/anna/boats
+```
+
+`-r` takes everything in and below a folder, and `-n` only says what would be moved. Each file keeps
+its id, links, history, dates and content, and nothing that follows new files starts for it. The
+bytes are copied, compared and only then removed from the tier they were on, so a file can be read
+all the time. If EiN stops in the middle, the file is whole on one of the tiers, and EiN removes what
+is left on the other when it starts again. You can also stop the command with Ctrl+C and run it again.
+
+It names each file it leaves where it is:
+
+- One that is being written, by EiN or by the media service, which has a file it makes until its request is done.
+  Run the command again later.
+- One whose bytes have other names on the disk, such as in an [album folder](../album-folders/index.md),
+  or are kept elsewhere and only linked to. `--shared` moves those too; the other names then keep
+  bytes of their own, which take room of their own.
+- A comment, which is one only while it is in the database.
+
+Before you move originals, know what each tier means for them:
+
+- Keep on `volatile` only what can be made again: a [backup](../admin/data.md) may leave that tier out.
+- After a move, take a new backup. A dump of the database from before it still says the files are
+  where they were, and does not have those moved to `db` since.
+- Keep large files off `db`. Every dump of the database holds them.
 
 ## On the machine's disk
 
@@ -116,13 +150,13 @@ install. EiN sees its folders at fixed paths inside its container:
 
 | Folder in the data folder | Path inside EiN   | What it holds                                                                                               |
 | ------------------------- | ----------------- | ----------------------------------------------------------------------------------------------------------- |
-| `files`                   | `/files`          | the `disk` tier: your originals                                                                             |
+| `files`                   | `/files`          | the `safe` tier: your originals                                                                             |
 | `files-volatile`          | `/files-volatile` | the `volatile` tier: thumbnails and other renditions; `setup.sh --volatile-dir` puts them in another folder |
 | `old`                     | `/old`            | files kept from an older installation, which EiN reads but never writes; empty unless you put files there   |
 
 The media service, which the Archive needs, mounts none of these folders: it reaches the files of each request through EiN,
 which serves it those files alone, by names of their own, while the request runs. A tool there reads only the part of a file it
-needs, so the files on the `disk` and `volatile` tiers are not copied before it starts. It may read your originals but never write them.
+needs, so the files on the `safe` and `volatile` tiers are not copied before it starts. It may read your originals but never write them.
 [Installing in detail](../admin/install.md#the-data-folder) has the whole layout, and
 [The media service](../ems/index.md) how the two share it.
 
@@ -214,6 +248,12 @@ your permissions the same way.
 | A shell redirect, `cp`, `unzip`, `tar` | Written by the command, in EiN's terminal or over SSH. `unzip` and `tar` refuse an archive whose files would not leave a tenth of their size free, and follow no softlink below the folder they expand into.                                                                                                                                                                                                                            |
 | **Download** in the Web UI             | The original's bytes, exactly as they were uploaded.                                                                                                                                                                                                                                                                                                                                                                                    |
 | Downloading several files at once      | One zip of at most 5000 files, made while it downloads. The files are stored in it, not compressed, since photos and videos are compressed already.                                                                                                                                                                                                                                                                                     |
+
+An upload is answered as stored only once the disk itself has the file, so a power cut right after does
+not take it: you can delete your own copy then. That holds for the Web UI, the EiN app, WebDAV, the
+Nextcloud apps, SFTP, `scp` and sshfs. When the disk does not take the file, the upload fails. In a folder
+mounted from another machine over SFTP, that machine decides when its disk has it. What a command in the
+shell writes is not waited for: the system puts it on the disk within about half a minute.
 
 ## Frozen files
 
@@ -338,7 +378,7 @@ df
 ```
 
 ```text
-tier    disk       12% used  801 GB free  full in ~912d
+tier    safe       12% used  801 GB free  full in ~912d
 tier    volatile   12% used  801 GB free  full in ~912d
 database  3.4 GB
 ```
@@ -366,16 +406,16 @@ how to make room.
 
 ## When something goes differently
 
-| What you see                                                                                          | Why                                                                                                                                   | What to do                                                                                                                                                                                                                                                      |
-| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| With the Archive, a picture's thumbnail is missing although the picture was read long ago             | Its rendition was never finished, or its bytes on the `volatile` tier are gone.                                                       | EiN finds the ones that are gone once a week and makes them again: [`volatile-check`](../reference/commands-core.md#volatile-check) looks now. For one picture, run `regenerate --force` on it or its album. See [regenerate](../media/commands.md#regenerate). |
-| A file's size or checksum is wrong                                                                    | The bytes changed without passing through EiN, or core 0.3.16 or older was stopped while it saved the file, so the node was not told. | Run `file-sync` on the file.                                                                                                                                                                                                                                    |
-| `file is frozen and cannot be modified`, an upload refused with 403, or `Permission denied` over SFTP | The file is marked `frozen`, so its content cannot be written.                                                                        | Leave its content as it is, or upload the new version under another name. Someone who may change the file can lift the mark with `attrs -d frozen <file>`; see [Frozen files](#frozen-files).                                                                   |
-| `storage tier is set once at creation and cannot be changed`                                          | A command tried to move a file to another tier.                                                                                       | Copy the content into a new file made with `--tier`, then remove the old one.                                                                                                                                                                                   |
-| `a filesystem is mounted at /mnt/nas` when removing or moving a folder                                | A mount stands on that folder or below it.                                                                                            | Unmount it first with `unmount`, or `unmount --save` to keep it from coming back at the next start.                                                                                                                                                             |
-| `mount: permission denied, only admin is allowed to mount`                                            | Only the administrator mounts.                                                                                                        | Ask the administrator.                                                                                                                                                                                                                                          |
-| `df` says `no disk sample yet — is metrics-sampler running?`                                          | The service that measures the disk has not taken a sample yet, or is not running.                                                     | It takes its first sample as it starts, so wait a minute. If it stays, see [Services and logs](../admin/services-logs.md).                                                                                                                                      |
-| `unzip` or `tar` says `not enough space`                                                              | The files in the archive would not leave a tenth of their size free.                                                                  | Free space on the disk, or expand the archive on a machine with room and copy the files in.                                                                                                                                                                     |
+| What you see                                                                                                                                      | Why                                                                                                                                   | What to do                                                                                                                                                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| With the Archive, a picture's thumbnail is missing although the picture was read long ago                                                         | Its rendition was never finished, or its bytes on the `volatile` tier are gone.                                                       | EiN finds the ones that are gone once a week and makes them again: [`volatile-check`](../reference/commands-core.md#volatile-check) looks now. For one picture, run `regenerate --force` on it or its album. See [regenerate](../media/commands.md#regenerate). |
+| A file's size or checksum is wrong                                                                                                                | The bytes changed without passing through EiN, or core 0.3.16 or older was stopped while it saved the file, so the node was not told. | Run `file-sync` on the file.                                                                                                                                                                                                                                    |
+| `file is frozen and cannot be modified`, an upload refused with 403, or `Permission denied` over SFTP                                             | The file is marked `frozen`, so its content cannot be written.                                                                        | Leave its content as it is, or upload the new version under another name. Someone who may change the file can lift the mark with `attrs -d frozen <file>`; see [Frozen files](#frozen-files).                                                                   |
+| `an update cannot change a file's storage tier, tier-move can`, or `storage tier is set once at creation and cannot be changed` from an older EiN | A command tried to change the tier of a file as if it were one of its properties.                                                     | Move the file with [`tier-move`](#move-files-to-another-tier).                                                                                                                                                                                                  |
+| `a filesystem is mounted at /mnt/nas` when removing or moving a folder                                                                            | A mount stands on that folder or below it.                                                                                            | Unmount it first with `unmount`, or `unmount --save` to keep it from coming back at the next start.                                                                                                                                                             |
+| `mount: permission denied, only admin is allowed to mount`                                                                                        | Only the administrator mounts.                                                                                                        | Ask the administrator.                                                                                                                                                                                                                                          |
+| `df` says `no disk sample yet — is metrics-sampler running?`                                                                                      | The service that measures the disk has not taken a sample yet, or is not running.                                                     | It takes its first sample as it starts, so wait a minute. If it stays, see [Services and logs](../admin/services-logs.md).                                                                                                                                      |
+| `unzip` or `tar` says `not enough space`                                                                                                          | The files in the archive would not leave a tenth of their size free.                                                                  | Free space on the disk, or expand the archive on a machine with room and copy the files in.                                                                                                                                                                     |
 
 [Troubleshooting](../admin/troubleshooting.md) covers a disk that has filled up and other problems
 of the whole installation.

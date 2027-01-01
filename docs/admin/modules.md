@@ -680,6 +680,9 @@ does. The usual ones:
 | `archive: needs @ein/client ^0.7.0, this core provides 0.8.0: EiN is too new for it, …`                | EiN was updated, and its start found no release of the module that fits. Update the module once one is published; until then it waits. |
 | `archive: needs @ein/client ^0.9.0, this core provides 0.8.0: EiN is too old for it: update EiN first` | The module is written for a newer EiN. Update EiN.                                                                                     |
 
+Someone who is not an administrator is not told more of a module kept to groups they are not in than
+that it is: `archive: requires 'ems' ^0.2.0, which is kept to groups you are not in`.
+
 After fixing the cause, set the module up again with `mod setup archive`, or every module with
 `mod setup --all`, which is what EiN runs at each start. Restarting EiN does the same.
 

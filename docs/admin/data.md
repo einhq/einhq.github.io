@@ -16,7 +16,7 @@ An installation keeps its data in two places: the data folder, which holds the d
 | `files`                         | the data folder, `~/ein/data` unless `EIN_DATA` names another | your originals                                                                                                                                                              | Yes, without the [Album folders](../album-folders/index.md) in `files/albums`, which EiN makes again                 |
 | `old`                           | the data folder                                               | files kept from an older installation, which `files` links to; empty unless you put files there                                                                             | Yes                                                                                                                  |
 | `modules`                       | the data folder                                               | the installed modules                                                                                                                                                       | Yes; the folder is EiN's list of what is installed                                                                   |
-| `files-volatile`                | the data folder, or the folder `EIN_VOLATILE_DIR` names       | with the Archive, the thumbnails, video renditions, face crops and the other renditions it makes from the originals                                                         | No: EiN [makes the ones that are gone again](#renditions-that-are-gone), which takes as long as the first processing |
+| `files-volatile`                | the data folder, or the folder `EIN_VOLATILE_DIR` names       | with the Archive, the thumbnails, video renditions, face crops and the other renditions it makes from the originals; and the pieces of uploads under way                    | No: EiN [makes the ones that are gone again](#renditions-that-are-gone), which takes as long as the first processing |
 | `mqtt`                          | the data folder                                               | with `--devices`, the MQTT broker's accounts, hashed, and what the devices announced                                                                                        | No; `setup.sh` writes the accounts again from `.env`, and the devices announce themselves again when they connect    |
 | `llm`                           | the data folder                                               | with `--llm`, the language model, downloaded at its first start                                                                                                             | No; it is downloaded again                                                                                           |
 | `nominatim`                     | the data folder, or the folder `EIN_NOMINATIM_DIR` names      | with `--nominatim`, the map the address lookup server answers from                                                                                                          | No; it is imported again                                                                                             |
@@ -297,6 +297,8 @@ To put the database on a disk of its own, such as an SSD, stop it, copy its fold
 
 On a machine with a small fast disk and a large slow one, such as an SSD and a pair of spinning disks, keep the originals on the large disk and the renditions on the fast one. Every page of pictures reads many small thumbnails from all over the renditions' folder, which a spinning disk is slow at.
 
+The pieces of an upload collect in the renditions' folder too, and the whole file is then written to the originals' disk, before EiN says it is stored. So a slow upload, or one given up on, does not keep the large disk awake. EiN leaves 20 GB of the fast disk free ([`CFG_UPLOAD_RESERVE_GB`](../reference/settings.md#cfg_upload_reserve_gb)): an upload that would go below that collects on the originals' disk instead.
+
 At an install, `--volatile-dir` names the folder, beside `--data` for the large disk and `--db-dir` for the database:
 
 ```bash
@@ -353,7 +355,7 @@ df
 ```
 
 ```text
-tier    disk       41% used  1.1 TB free  full in ~212d
+tier    safe       41% used  1.1 TB free  full in ~212d
 tier    volatile   41% used  1.1 TB free  full in ~212d
 database  6.2 GB
   root_nodes_attr                      2.1 GB
@@ -363,7 +365,7 @@ database  6.2 GB
   root_pools_job                       230 MB
 ```
 
-`disk` is `files` and `volatile` is `files-volatile`. When they are folders on one disk, as in a default install, they show the same free space. [`du`](../reference/commands-core.md#du) measures part of the tree, such as `du -sh /archive`.
+`safe` is `files` and `volatile` is `files-volatile`. When they are folders on one disk, as in a default install, they show the same free space. [`du`](../reference/commands-core.md#du) measures part of the tree, such as `du -sh /archive`.
 
 On the machine itself, `du -sh ~/ein/data/*` shows each folder of the data folder, and `podman system df` what the images and the database volume take in the container engine's storage. Each update downloads new images and removes the ones they replaced; `podman image prune` removes other images without a name that nothing uses any more.
 

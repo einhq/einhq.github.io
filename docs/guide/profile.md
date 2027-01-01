@@ -187,7 +187,7 @@ export CFG_USER_MAP_STYLE='ui.dark-map'
 ### Who has access to what you create
 
 This preference decides how an album you create starts out: one made with **Create → Album**, with
-**New album “…”** in **Add to an album**, or with **Create album** in staging. The **Access** tab of the dialog that makes the
+**New album “…”…** in **Add to an album**, or with **Create album** in staging. The **Access** tab of the dialog that makes the
 album starts from it, and you can choose otherwise there. It does not change albums
 that exist already; to change who sees one of those, use the **Access** tab under its **Edit**. Albums come with the
 Archive; without it, nothing you create follows this preference.

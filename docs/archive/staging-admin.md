@@ -99,7 +99,7 @@ engine, which [Processing and pipelines](../admin/processing.md) covers.
 | `staging-organize`                                   | A category's files arrive, leave, move or are read, or someone asks for a run; held two minutes                                              | Plans the category's groups again where its files changed, and writes what differs (`staging organize`).                                                                                                                                                                                                                                                                            |
 | `track-stage`                                        | A `.gpx` file lands anywhere in staging                                                                                                      | Writes it to the device it names, whose driver reads its points into the device's track, and moves the file to the track's `routes/`; one that names no device, or several, is marked `trackPending` and waits in its category for its owner.                                                                                                                                       |
 | `gedcom-stage`                                       | A `.ged` file lands under `files/`                                                                                                           | Gives it the GEDCOM type where it is, in its category, where it waits for its owner to look it over and import it (`gedcom-import`, which moves it to `/archive/sources/genealogy/` and imports as the staging area's owner).                                                                                                                                                       |
-| `staging-organizer` (service)                        | Every 15 minutes                                                                                                                             | Asks for an organizer run of each category that something waits for, and matches the groups due a match against the library's albums.                                                                                                                                                                                                                                               |
+| `staging-organizer` (service)                        | Every 15 minutes                                                                                                                             | Takes away what phones sent again, asks for an organizer run of each category that something waits for, and matches the groups due a match against the library's albums.                                                                                                                                                                                                            |
 | `staging-organizer` (service)                        | Every hour                                                                                                                                   | Sets up every account's staging area and moves a file copied loose into `files/`, once nothing has changed on it for six hours, into `files/inbox/unsorted/` and gives back what an interrupted Undo left with the default owner (`staging init --all --idle-minutes 360`); and checks every duplicate finding against where its file is now (`staging duplicates --repair --all`). |
 
 The organizer reads what changed since its last run and plans only that again. A run while
@@ -122,17 +122,20 @@ service-status staging-organizer
 ## Look at a person's staging area
 
 `staging status` reads a staging area without changing it: per category, its media, its other
-files (anything that is not a picture, video or recording), those still being read and those
-without a date.
+files (anything that is not a picture, video or recording), those still to be read (`indexing`),
+those read whose date and place are still to be made out (`interpreting`), and those without a date.
 
 ```bash
 # in EiN's terminal, as the administrator
 staging status --user helen
 ```
 
+Name categories after `status` to count only those, which is quicker when another is large, or add
+`--list` for the categories alone, without counting.
+
 ```text
-inbox: 1204 media, 37 other, 212 indexing, 18 undated
-google-photos: 48210 media, 1391 other, 30544 indexing, 66 undated
+inbox: 1204 media, 37 other, 212 indexing, 40 interpreting, 18 undated
+google-photos: 48210 media, 1391 other, 30544 indexing, 5120 interpreting, 66 undated
 1 route(s) waiting for a device
 1 family tree(s) waiting to be imported
 ```
@@ -383,8 +386,8 @@ by hand as its owner, as the pipeline does: `runas <name> unzip --as-upload -d <
 on where the last run stopped, freezing what the run would have, and `-o` writes over the files
 there.
 
-**Files stay "being prepared" for hours.** A large import takes hours. If `staging status` shows
-the `indexing` count not going down at all, see whether the media service answers
+**Files stay "waiting to be prepared" for hours.** A large import takes hours. If `staging status` shows
+the `indexing` and `interpreting` counts not going down at all, see whether the media service answers
 ([The media service](../ems/index.md)) and whether the **Status** says **Stuck**.
 
 **The Sort tab stays at "No groups yet" though the files are read.** Ask for a run with

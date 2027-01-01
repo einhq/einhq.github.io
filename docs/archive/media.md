@@ -118,6 +118,9 @@ every way in and what happens to a file afterwards.
 
 Open **Year** under **Explore** in the sidebar. The page is headed **Year**, "Everything from one year", and opens on the current year, or on the year its address names: `/year?year=1968` opens 1968.
 
+**Highlights**, at the top of the page when you are signed in, chooses the best of that year and makes an
+album of it: see [Make an album of a year's highlights](albums.md#make-an-album-of-a-years-highlights).
+
 ![The Year page on 2025: the year with its arrows at the top, a faint bar for each year behind the header with 2025 lit, the slider marked 1931, 1981, 2000 and 2020, the Show and Sort controls, and five album cards](../../assets/shots/year.webp "The histogram shows which years hold anything; the slider and the arrows move between them.")
 
 ### Pick a year

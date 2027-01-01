@@ -605,7 +605,9 @@ the same rule wherever it finds a node without walking a path: search and links,
 Archive the Media feed, the map, a person&#39;s faces and duplicates. A node shows up only when you may read it <strong>and</strong> at least one of
 its paths is open to you all the way down.</p>
 <p>With the Archive, this is what keeps staging private. <code>/home/&lt;user&gt;/staging</code> is <code>0700</code>, so the uploads inside it stay
-out of everyone else&#39;s search and map, whatever their own modes say.</p>
+out of everyone else&#39;s search and map, whatever their own modes say. <code>stat --reached &lt;path&gt;</code> adds
+<code>reached</code>, who a node is shared with once the folders above it are counted, and <code>access-info</code> has it when they keep
+someone out.</p>
 <ul>
 <li><strong>A node linked in two places is reachable through either.</strong> A hard link (<code>ln</code> without <code>-s</code>) into
 an open folder makes it visible there even when its other path is closed.</li>

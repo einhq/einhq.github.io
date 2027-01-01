@@ -153,7 +153,7 @@
 </tr>
 </tbody></table>
 </div>
-<p>A smaller card only makes the work slower: every output is made on any card or none. Video renditions are AV1. The media service encodes them on the card when the card and its build offer the <code>av1_nvenc</code> encoder, and on the processor otherwise; on a card without an AV1 encoder the attempt on the card fails and the processor encodes the video instead. <code>EMS_VIDEO_ENCODER=libsvtav1</code> in <code>~/ein/.env</code> keeps video encoding on the processor.</p>
+<p>A smaller card only makes the work slower: every output is made on any card or none. Video renditions are AV1. The media service encodes them on the card when the card and its build offer the <code>av1_nvenc</code> encoder, and on the processor otherwise; on a card without an AV1 encoder the attempt on the card fails and the processor encodes the video instead. The large sizes of a picture, AVIF, are encoded on the card the same way, and the small ones always on the processor, which is quicker for them. <code>EMS_VIDEO_ENCODER=libsvtav1</code> in <code>~/ein/.env</code> keeps both on the processor.</p>
 <p>Search uses the card too, when the media service has no indexing work: after 10 minutes without any, it unloads its indexing models and moves the search models onto the card, as far as they fit, and gives the card back to indexing as soon as work arrives. The <strong>Media service</strong> tab on the Status page shows which of the two has it, under <a href="#check-that-ein-uses-the-card">Check that EiN uses the card</a>.</p>
 <h2 id="what-card-you-need">What card you need<a class="anchor" href="#what-card-you-need" aria-label="Link to this section"></a></h2>
 <ul>

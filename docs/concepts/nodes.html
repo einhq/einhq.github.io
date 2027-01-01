@@ -142,7 +142,7 @@ installed; what the page says about nodes is core&#39;s and holds for every type
 </div>
 <p>Some types also hold <strong>content</strong>: a file its bytes, a log its lines, a queue its messages, a
 position its shape on the map. And any node can hold <strong>children</strong>, a file included.</p>
-<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 552" role="img" aria-label="One node taken apart: the album Christmas_2019 holds it under the name 20191225_155434.jpg, which gives its path; the node has the id 01JA7Q3M5X8R2C4V6B9N0P1T2W, the type file and the tier disk, properties (owner helen, group users, mode rwxr-x---, no access list, who created, changed and modified it and when, and 1 link) and attributes (name, mimetype image/jpeg, size, sha256, takenAt and labels), and beneath it its content, the bytes on disk in files/2W/, and its children thumbnails/, metadata/, regions/ and position">
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 552" role="img" aria-label="One node taken apart: the album Christmas_2019 holds it under the name 20191225_155434.jpg, which gives its path; the node has the id 01JA7Q3M5X8R2C4V6B9N0P1T2W, the type file and the tier safe, properties (owner helen, group users, mode rwxr-x---, no access list, who created, changed and modified it and when, and 1 link) and attributes (name, mimetype image/jpeg, size, sha256, takenAt and labels), and beneath it its content, the bytes on disk in files/2W/, and its children thumbnails/, metadata/, regions/ and position">
   <title>One node, taken apart</title>
   <defs>
     <marker id="concepts-nodes-md-1-node-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -171,7 +171,7 @@ position its shape on the map. And any node can hold <strong>children</strong>, 
   <text x="432" y="178" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#7d8697">Type</text>
   <text x="472" y="178" font-family="Fragment Mono, ui-monospace, monospace" font-size="14" fill="#eceff4">file</text>
   <text x="600" y="178" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#7d8697">Tier</text>
-  <text x="634" y="178" font-family="Fragment Mono, ui-monospace, monospace" font-size="14" fill="#eceff4">disk</text>
+  <text x="634" y="178" font-family="Fragment Mono, ui-monospace, monospace" font-size="14" fill="#eceff4">safe</text>
   <line x1="44" y1="198" x2="756" y2="198" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1" />
 
   
@@ -380,7 +380,7 @@ without it the node the link points to. That is the opposite of <code>stat -L</c
 <tr>
 <td><code>tier</code></td>
 <td>(beside <strong>Type</strong>)</td>
-<td>Where a file&#39;s bytes are stored: <code>disk</code>, <code>volatile</code> or <code>db</code>. Fixed when the file is made.</td>
+<td>Where a file&#39;s bytes are stored: <code>safe</code>, <code>volatile</code> or <code>db</code>. <a href="files.html#move-files-to-another-tier"><code>tier-move</code></a> changes it.</td>
 </tr>
 </tbody></table>
 </div>
@@ -588,7 +588,7 @@ it. Add <code>-L</code> to see the link itself.</li>
 to change the link node.</li>
 <li><strong><code>mknode</code> answers <em>missing type</em>.</strong> It needs <code>-t</code> and a type.</li>
 <li><strong><code>mknode</code> answers <em>tier is not an attribute; use --tier</em>.</strong> The storage tier is a property:
-give it with <code>--tier=disk</code>, <code>--tier=volatile</code> or <code>--tier=db</code>.</li>
+give it with <code>--tier=safe</code>, <code>--tier=volatile</code> or <code>--tier=db</code>.</li>
 <li><strong>The Attributes tab is read-only.</strong> You may read the node but not change it.</li>
 </ul>
 <h2 id="related-pages">Related pages<a class="anchor" href="#related-pages" aria-label="Link to this section"></a></h2>

@@ -68,6 +68,10 @@ For each photo, EiN:
 An animated GIF, PNG or WebP plays in the viewer. Everywhere else it shows as a still picture, with a
 play symbol on its tile, and its length when the file says it.
 
+That still picture is the first frame, and of a TIFF with several pages the first page. Up to version 0.6.15 the
+media service took the last one, which in many animations is only the parts that changed. EiN makes those
+pictures again by itself [after the update](../admin/updating.md#repairs-after-an-update).
+
 ![The viewer on a handwritten postcard from 1968, with the text read from it laid over a darkened copy: Dear Joan, the cottage is ours, signed Love, Peggy](../../assets/shots/postcard.webp "Text in a photo is read, handwriting included, and search finds the picture by it.")
 
 ### Camera RAW

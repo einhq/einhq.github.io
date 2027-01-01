@@ -142,7 +142,8 @@ lists:
 "This import" means your staging area: a file in another of your categories counts too. A
 category's tab lists the files that lie in that category, videos and recordings as well as photos.
 Both lists come from what EiN found while the files arrived, so the tab opens at once however large
-the category is.
+the category is. In a phone's category EiN removes the copies by itself, so they are listed only for a
+short while; see [When a phone sends everything again](../guide/phone.md#when-a-phone-sends-everything-again).
 
 ### Photos the library already has
 

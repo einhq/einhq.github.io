@@ -27,7 +27,7 @@
   <text x="432" y="178" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#7d8697">Type</text>
   <text x="472" y="178" font-family="Fragment Mono, ui-monospace, monospace" font-size="14" fill="#eceff4">file</text>
   <text x="600" y="178" font-family="Familjen Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#7d8697">Tier</text>
-  <text x="634" y="178" font-family="Fragment Mono, ui-monospace, monospace" font-size="14" fill="#eceff4">disk</text>
+  <text x="634" y="178" font-family="Fragment Mono, ui-monospace, monospace" font-size="14" fill="#eceff4">safe</text>
   <line x1="44" y1="198" x2="756" y2="198" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1" />
 
   <!-- Properties -->

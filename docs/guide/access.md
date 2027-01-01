@@ -198,6 +198,10 @@ clicking it opens a list of who, and what each may do, with a link to the Access
 | **Private**, red, with a lock                  | Nobody but its owner.                                                                                                                                       | "Only its owner can see it"                                           |
 | **Hidden**, purple, with an eye struck through | It is [hidden](#hide-something-from-your-own-sign-in), and you show hidden things now. It shows beside the other chips, as it is apart from who may see it. | "Seen only while hidden things are shown, by whoever may see it"      |
 
+The chip counts the folders above too: a file in a folder only you can open, such as your staging area, is
+**Private** whatever its own access says, since nobody else gets to it there. The Access dialog then says so above the
+people it lists.
+
 The orange chip says the first two names, a group or a person, and how many more there are, for
 example _Wrenfield family, Cousins +1_; beside a photo it says one name and the count. The
 list it opens has them all. A group is named only when it is not the group its owner's new things
@@ -280,6 +284,9 @@ An expired link opens nothing. The dialog shows it marked **Expired** until EiN 
 links, which it does every hour by default. While it is still listed, choose a new time in its
 **Works for** menu to make the same address work again, or choose **Delete link** and then
 **Create link** for a new address.
+
+When an album is deleted, its links open nothing. They work again if it is put back from the trash;
+once it is deleted for good, EiN removes them within the hour, whoever made them.
 
 ## Keep some photos private in a shared album
 

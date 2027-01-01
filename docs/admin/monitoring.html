@@ -376,6 +376,12 @@
 <td>Look at them with <code>queue-dead &lt;path&gt;</code>, then put them back with <code>--retry</code> or delete them with <code>--drop</code>.</td>
 </tr>
 <tr>
+<td><code>queue &lt;name&gt;</code></td>
+<td>warn</td>
+<td><code>1,200 entries waiting, and 4 held without an answer, the oldest for 3h05m: what reads it has stopped taking more (restart the service that reads it)</code></td>
+<td>Changes wait in a queue that nothing takes from, so new files, say, are not taken in. On <strong>Services</strong>, restart the service that reads it: for <code>archive-bridge</code>, <code>media-bridge</code> and <code>pipeline-engine</code> it has the queue&#39;s name.</td>
+</tr>
+<tr>
 <td><code>service &lt;name&gt;</code></td>
 <td>fail</td>
 <td><code>it failed with exit code 1 and stays down; its errors are in /var/logs/services/&lt;name&gt;/stderr.log (service restart &lt;name&gt; starts it again)</code></td>

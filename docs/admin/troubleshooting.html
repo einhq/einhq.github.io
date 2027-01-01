@@ -348,6 +348,10 @@ pipeline-heal --now --apply  <span class="hljs-comment"># does it</span></code><
 <td><code>… entries dropped after their delivery attempts (queue-dead /var/queues/…: --retry or --drop)</code></td>
 <td>Events a queue gave up delivering. Look at them with <code>queue-dead &lt;path&gt;</code>, then put them back with <code>queue-dead --retry &lt;path&gt;</code> once the cause is fixed, or remove them with <code>queue-dead --drop &lt;path&gt;</code>.</td>
 </tr>
+<tr>
+<td><code>… entries waiting, and 4 held without an answer, the oldest for 3h05m: …</code></td>
+<td>What reads that queue has stopped, so new files or changes are not taken in. Restart the service that reads it, which most often has the queue&#39;s name.</td>
+</tr>
 </tbody></table>
 </div>
 <p>With the Archive, a kind can also wait for the media service; see <a href="#media-service">Media service</a>. <code>pipeline-overview</code> and <code>pool-stat</code> show the counts behind these checks, and <code>top</code> shows them live. A step that could not run reads <code>waiting</code>, as one waiting its turn does: <code>pipeline-overview</code> lists each kind held so, such as <code>held media ingest: 200 waiting, could not run for 3h12m: ems: media.probe unreachable: …</code>, and <code>pipeline-status &lt;pipeline&gt;/&lt;id&gt;</code> says why each waiting or failed step of an instance is so. <code>pipeline-repair</code> finds instances marked finished while steps of theirs still wait, and with <code>--apply</code> sets them running again; run it without <code>--apply</code> first to see what it would change.</p>

@@ -2,9 +2,9 @@
 
 # Media commands
 
-The commands the media module adds. They are there once the module is installed. 29 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
+The commands the media module adds. They are there once the module is installed. 30 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
 
-[animated-repair](#animated-repair) · [compute-fingerprint](#compute-fingerprint) · [detect-chapters](#detect-chapters) · [embed-picture](#embed-picture) · [exif-extract](#exif-extract) · [file-crop](#file-crop) · [file-restore](#file-restore) · [file-set-chapters](#file-set-chapters) · [file-set-text](#file-set-text) · [file-set-text-language](#file-set-text-language) · [file-set-transcript](#file-set-transcript) · [find-damage](#find-damage) · [fingerprints-scan](#fingerprints-scan) · [generate-derivatives](#generate-derivatives) · [index-document](#index-document) · [keyframes-repair](#keyframes-repair) · [media-bridge](#media-bridge) · [media-pool-kinds](#media-pool-kinds) · [media-reembed](#media-reembed) · [pictures-scan](#pictures-scan) · [promote-exif-attrs](#promote-exif-attrs) · [read-text](#read-text) · [regenerate](#regenerate) · [renditions-deinterlace](#renditions-deinterlace) · [renditions-scan](#renditions-scan) · [sound-repair](#sound-repair) · [text-scan](#text-scan) · [transcribe-file](#transcribe-file) · [video-stream](#video-stream)
+[animated-repair](#animated-repair) · [compute-fingerprint](#compute-fingerprint) · [detect-chapters](#detect-chapters) · [embed-picture](#embed-picture) · [exif-extract](#exif-extract) · [file-crop](#file-crop) · [file-restore](#file-restore) · [file-set-chapters](#file-set-chapters) · [file-set-text](#file-set-text) · [file-set-text-language](#file-set-text-language) · [file-set-transcript](#file-set-transcript) · [find-damage](#find-damage) · [fingerprints-scan](#fingerprints-scan) · [first-image-repair](#first-image-repair) · [generate-derivatives](#generate-derivatives) · [index-document](#index-document) · [keyframes-repair](#keyframes-repair) · [media-bridge](#media-bridge) · [media-pool-kinds](#media-pool-kinds) · [media-reembed](#media-reembed) · [pictures-scan](#pictures-scan) · [promote-exif-attrs](#promote-exif-attrs) · [read-text](#read-text) · [regenerate](#regenerate) · [renditions-deinterlace](#renditions-deinterlace) · [renditions-scan](#renditions-scan) · [sound-repair](#sound-repair) · [text-scan](#text-scan) · [transcribe-file](#transcribe-file) · [video-stream](#video-stream)
 
 ## A
 
@@ -33,7 +33,7 @@ animated-repair --apply
 animated-repair -v /archive/albums/Exempelalbum_2019
 ```
 
-With `JSON_OUTPUT=1`: how many pictures it looked at, and how many of them are animated.
+With `JSON_OUTPUT=1`: how many pictures it looked at, how many of them are animated, and how many could not be marked.
 
 ## C
 
@@ -358,6 +358,33 @@ fingerprints-scan --if-idle --limit 0
 ```
 
 With `JSON_OUTPUT=1`: how many files it looked at and how many it announced as media.fingerprints.stale.
+
+### `first-image-repair`
+
+Find the animated GIF and WebP pictures and the TIFFs, whose thumbnails an older media service made of the last frame or page, and make those again of the first, with the fingerprints and picture vectors made from them.
+
+<small>reads only</small>
+
+```text
+first-image-repair [--apply] [-v] [<path>]
+```
+
+| Argument   | What it is                      |
+| ---------- | ------------------------------- |
+| `[<path>]` | The tree to look in (default /) |
+
+| Option    | What it does                                       |
+| --------- | -------------------------------------------------- |
+| `--apply` | Make them again (default is to say how many files) |
+| `-v`      | Name each file found.                              |
+
+```bash
+first-image-repair
+first-image-repair --apply
+first-image-repair -v /archive/albums/Exempelalbum_2019
+```
+
+With `JSON_OUTPUT=1`: how many such files have thumbnails not made again yet, and how many had them made again.
 
 ## G
 

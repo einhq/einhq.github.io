@@ -53,20 +53,23 @@ Each card shows:
   a crossed-out picture when it holds none;
 - the category's name;
 - a pen, **Edit**;
-- a bar of its files by how far along they are: **Being prepared**, **To sort**, **Needs a
+- a bar of its files by how far along they are: **Waiting to be prepared**, **To sort**, **Needs a
   date** and **Other files** (files that are not pictures, videos or recordings), or "Nothing here
   yet.";
 - how many files it holds and their size;
 - where the newest files are on their way in (below).
 
+Each card counts its own files. One that holds tens of thousands says "Counting its files…" until it
+has; its page opens without waiting for that.
+
 While files are on their way in, the overview's card for their category shows up to three
 stages. Hold the pointer over one to see what it means.
 
-| Stage                            | What it means                                                                |
-| -------------------------------- | ---------------------------------------------------------------------------- |
-| `N of M arriving`                | Uploading from this browser                                                  |
-| `N being prepared, about <time>` | Their dates and places are being read; the groups they join may still change |
-| `N being grouped`                | Read, and waiting for the organizer to put them in a group                   |
+| Stage                                    | What it means                                                                      |
+| ---------------------------------------- | ---------------------------------------------------------------------------------- |
+| `N of M arriving`                        | Uploading from this browser                                                        |
+| `N waiting to be prepared, about <time>` | Their dates and places are still to be read; the groups they join may still change |
+| `N being grouped`                        | Read, and waiting for the organizer to put them in a group                         |
 
 The organizer groups new files within a few minutes of their arrival.
 
@@ -134,7 +137,7 @@ with, and otherwise like any other. Files shared to EiN from another app land in
 1. On the overview, choose **New category** in the header.
 2. Fill in **Name**, the name the pages show, for example `Box 3`. When you came from a folder's
    hint (**New category…**), it holds the source's name, such as `Google Photos`.
-3. Choose **Create**. The new category's page opens on its **Files** tab.
+3. Choose **Create**. The new category's page opens, with **Upload** for its first files.
 
 Its folder is made from the name, `files/box-3` for `Box 3`, or `files/box-3-2` when that is
 taken. The folder never changes, even when you rename the category.
@@ -163,12 +166,12 @@ folder on screen (see [Files: folders and moving](#files-folders-and-moving)). Y
 files anywhere on the page, on any tab, and they go into the category on screen; a folder dropped
 there keeps its structure.
 
-The page has these tabs, and a category opens on **Files**:
+The page has these tabs, and a category opens on **Sort**:
 
 | Tab               | What it is for                                                                        | Its number                |
 | ----------------- | ------------------------------------------------------------------------------------- | ------------------------- |
-| **Files**         | The category's folders and files                                                      | Files held                |
 | **Sort**          | Deciding the suggested albums, one after another                                      | Groups                    |
+| **Files**         | The category's folders and files                                                      | Files held                |
 | **Duplicates**    | Exact copies, to remove a folder at a time                                            | Exact copies              |
 | **Look-alikes**   | The same picture in other bytes: lesser versions to remove, and some to judge         | Look-alikes               |
 | **Google albums** | The albums you had in Google Photos, while a Takeout export here has any to decide on | Albums to decide on       |
@@ -449,7 +452,8 @@ Its ✕ clears the selection. The keys decide on them too:
 - <kbd>Enter</kbd> accepts each group's proposal, after the **Accept the proposals?** dialog has
   asked which to take (**Every proposal**, **Likely and sure** or **Only sure**);
 - <kbd>N</kbd> makes one album of everything selected, in the same **Create album** dialog;
-- <kbd>A</kbd> files it into an album you find by name, in the **Add to an album** dialog;
+- <kbd>A</kbd> files it into an album you find by name, in the **Add to an album** dialog, or into a new one, set up in
+  the **Create album** dialog;
 - <kbd>X</kbd> discards it after asking.
 
 <kbd>Esc</kbd> clears the selection. A message shows the progress, for example "Filing 1,840 of
@@ -580,7 +584,7 @@ changed while you were deciding; look again". The group comes back with **Retry*
 
 ## Files: folders and moving
 
-The **Files** tab, the one a category opens on, shows the category one folder at a time.
+The **Files** tab shows the category one folder at a time.
 Subfolders are cards with the number of entries in each; click one to go into it. The link above
 the page's title leads one level up (see [A category's page](#a-categorys-page)). At the end of the tab
 row, **Media** and **Nodes** choose what the tab shows:
@@ -589,6 +593,8 @@ row, **Media** and **Nodes** choose what the tab shows:
   Select pictures to use **Move to album**, which files them, **Link to album**, which shows them in
   an album and leaves them in staging ([how they differ](albums.md#add-pictures-that-are-already-in-ein)), **Set time**, and, when you may change them all, **Set
   location** and **Label**.
+  A category with folders and more than 2,000 pictures, videos and recordings shows its folders alone
+  until you choose **Show all media**; inside a folder they always show.
 - **Nodes** lists every entry of the folder, whatever its type (a PDF, a sidecar file), as the
   Nodes page does, filling the page below its header: details, list or icons, sorted by a click
   on a column's name, a folder opened in place with its arrow or gone into with a double click or
@@ -618,7 +624,7 @@ message has **Undo**.
 When a folder holds no pictures, videos or recordings, **Media** says so, adding "Nodes shows every
 file, whatever its type." when it holds other files or folders. **Media** leaves
 [exact copies](duplicates.md) out, so a folder of copies alone looks empty there too; **Nodes** lists them. An empty category says "Nothing in
-Box 3 yet" (with its own name) and offers **Upload**, which picks files into it.
+Box 3 yet" (with its own name), here and on **Sort**, and offers **Upload**, which picks files into it.
 
 ## Info: getting files in
 
@@ -629,7 +635,10 @@ The **Info** tab says how to get files into the category besides **Upload**:
   [Staging and importing for administrators](staging-admin.md);
 - the address and folder a phone's backup app sends into, and in the EiN app **Back up this phone
   here**, which has the app's photo backup send into it; see
-  [Back up your phone automatically](../guide/phone.md#back-up-your-phone-automatically).
+  [Back up your phone automatically](../guide/phone.md#back-up-your-phone-automatically);
+- **Remove photos sent again**, which has EiN take away by itself, into your trash, a photo sent here that it has already or that was sent
+  here before and you have discarded or deleted since. It is on in a category made for a phone that signs in with
+  the Nextcloud app, and off in any other; see [When a phone sends everything again](../guide/phone.md#when-a-phone-sends-everything-again).
 
 ## Google albums: the albums you had in Google Photos
 

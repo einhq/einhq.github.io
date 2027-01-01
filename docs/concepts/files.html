@@ -210,18 +210,18 @@ beside the file, not the file. Deleting the file deletes everything beneath it.<
 </tr>
 </thead>
 <tbody><tr>
-<td><code>disk</code></td>
+<td><code>safe</code></td>
 <td>Your originals: every file you upload or write, unless it belongs to another tier</td>
 <td><code>files</code> in the data folder</td>
 </tr>
 <tr>
 <td><code>volatile</code></td>
-<td>What EiN makes from another file and can make again: with the Archive, thumbnails, playable videos and recordings, face crops</td>
+<td>What EiN makes from another file and can make again: with the Archive, thumbnails, playable videos and recordings, face crops. Also the modules&#39; pages as built for the browser, and the output of detached jobs</td>
 <td><code>files-volatile</code> in the data folder</td>
 </tr>
 <tr>
 <td><code>db</code></td>
-<td>Small content that belongs with the database: the settings file, comments, SSH keys and <code>known_hosts</code>, the host keys of EiN&#39;s SSH server, password hashes, <code>/etc/fstab</code>, and with the Archive the events in a person&#39;s story, the text read from pictures and documents, and staging&#39;s record of what you sorted</td>
+<td>Small content that belongs with the database: what is in <code>/etc</code>, such as the settings, comments, SSH keys and <code>known_hosts</code>, password hashes, and with the Archive the events in a person&#39;s story, the text read from pictures and documents, where a face is as a video plays, and staging&#39;s record of what you sorted</td>
 <td>Large objects in PostgreSQL, in the data folder&#39;s <code>db</code></td>
 </tr>
 </tbody></table>
@@ -229,27 +229,55 @@ beside the file, not the file. Deleting the file deletes everything beneath it.<
 <p>EiN decides the tier when the file is made:</p>
 <ul>
 <li>A file that names the file it was made from in <code>sourceId</code> goes on <code>volatile</code>, unless it is frozen.
-A copy you make of one without the file it was made from goes on <code>disk</code>, since nothing makes it again.</li>
-<li>Everything else goes on <code>disk</code>.</li>
-<li>Content that belongs with the database is put on <code>db</code> by the command that writes it.</li>
+A copy you make of one without the file it was made from goes on <code>safe</code>, since nothing makes it again.</li>
+<li>Content that belongs with the database is put on <code>db</code> by the command that writes it, and so is every
+file made in <code>/etc</code>, by EiN or by you. Keep large files out of that folder: the database is slow with
+them, and they make each backup of it larger.</li>
+<li>Everything else goes on <code>safe</code>, the tier whose files must not be lost.</li>
 </ul>
-<p>The tier is fixed once the file exists, because the bytes stay where they were first written. Two
-things move a file, and only to <code>disk</code>, when nothing would make it again:</p>
+<p>A file stays on its tier while you edit, move and rename it. EiN moves one by itself only to <code>safe</code>,
+when nothing would make it again:</p>
 <ul>
 <li><a href="../reference/commands-core.html#tier-repair"><code>tier-repair</code></a>, for one you copied or moved away from
 the file it was made from.</li>
 <li>Freezing a file that was made from another, or removing its <code>sourceId</code>. It is then kept with your
 originals, and stays there when you lift the mark.</li>
 </ul>
-<p>Trying to change it fails with <code>storage tier is set once at creation and cannot be changed</code>. To make
-a file on a tier of your choosing, give it when you make the file:</p>
+<p>To have a file on a tier of your choosing from the start, give it when you make the file:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
 mknode -t file /home/anna/notes/recipes.txt --as mimetype=text/plain --tier db</code></pre></div>
-<p><code>--tier</code> takes <code>disk</code>, <code>volatile</code> or <code>db</code>; see <a href="../reference/commands-core.html#mknode">mknode</a>.</p>
+<p><code>--tier</code> takes <code>safe</code>, <code>volatile</code> or <code>db</code>, and the name <code>safe</code> had in EiN 0.3.23 and earlier, <code>disk</code>; see <a href="../reference/commands-core.html#mknode">mknode</a>.</p>
 <p>Because the volatile tier holds only what EiN can make again, it can sit on a faster or cheaper disk
 than your originals. The deployment sets the two places with <code>FILE_ROOT_PATH</code> and
 <code>VOLATILE_FILE_ROOT_PATH</code>; when the second is not set, both tiers share the first.
 <a href="../reference/environment.html">Environment variables</a> lists both.</p>
+<h3 id="move-files-to-another-tier">Move files to another tier<a class="anchor" href="#move-files-to-another-tier" aria-label="Link to this section"></a></h3>
+<p>An administrator moves files that exist already with
+<a href="../reference/commands-core.html#tier-move"><code>tier-move</code></a>. See first what it would do:</p>
+<div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
+tier-move --to safe -n -r /home/anna/boats
+tier-move --to safe -r /home/anna/boats</code></pre></div>
+<p><code>-r</code> takes everything in and below a folder, and <code>-n</code> only says what would be moved. Each file keeps
+its id, links, history, dates and content, and nothing that follows new files starts for it. The
+bytes are copied, compared and only then removed from the tier they were on, so a file can be read
+all the time. If EiN stops in the middle, the file is whole on one of the tiers, and EiN removes what
+is left on the other when it starts again. You can also stop the command with Ctrl+C and run it again.</p>
+<p>It names each file it leaves where it is:</p>
+<ul>
+<li>One that is being written, by EiN or by the media service, which has a file it makes until its request is done.
+Run the command again later.</li>
+<li>One whose bytes have other names on the disk, such as in an <a href="../album-folders/index.html">album folder</a>,
+or are kept elsewhere and only linked to. <code>--shared</code> moves those too; the other names then keep
+bytes of their own, which take room of their own.</li>
+<li>A comment, which is one only while it is in the database.</li>
+</ul>
+<p>Before you move originals, know what each tier means for them:</p>
+<ul>
+<li>Keep on <code>volatile</code> only what can be made again: a <a href="../admin/data.html">backup</a> may leave that tier out.</li>
+<li>After a move, take a new backup. A dump of the database from before it still says the files are
+where they were, and does not have those moved to <code>db</code> since.</li>
+<li>Keep large files off <code>db</code>. Every dump of the database holds them.</li>
+</ul>
 <h2 id="on-the-machines-disk">On the machine&#39;s disk<a class="anchor" href="#on-the-machines-disk" aria-label="Link to this section"></a></h2>
 <p>In a standard install, the data folder is <code>~/ein/data</code> unless you chose another place at the
 install. EiN sees its folders at fixed paths inside its container:</p>
@@ -264,7 +292,7 @@ install. EiN sees its folders at fixed paths inside its container:</p>
 <tbody><tr>
 <td><code>files</code></td>
 <td><code>/files</code></td>
-<td>the <code>disk</code> tier: your originals</td>
+<td>the <code>safe</code> tier: your originals</td>
 </tr>
 <tr>
 <td><code>files-volatile</code></td>
@@ -280,7 +308,7 @@ install. EiN sees its folders at fixed paths inside its container:</p>
 </div>
 <p>The media service, which the Archive needs, mounts none of these folders: it reaches the files of each request through EiN,
 which serves it those files alone, by names of their own, while the request runs. A tool there reads only the part of a file it
-needs, so the files on the <code>disk</code> and <code>volatile</code> tiers are not copied before it starts. It may read your originals but never write them.
+needs, so the files on the <code>safe</code> and <code>volatile</code> tiers are not copied before it starts. It may read your originals but never write them.
 <a href="../admin/install.html#the-data-folder">Installing in detail</a> has the whole layout, and
 <a href="../ems/index.html">The media service</a> how the two share it.</p>
 <p>Inside <code>files</code> and <code>files-volatile</code>, each file&#39;s bytes are stored under its node id, in a folder named
@@ -407,6 +435,11 @@ your permissions the same way.</p>
 </tr>
 </tbody></table>
 </div>
+<p>An upload is answered as stored only once the disk itself has the file, so a power cut right after does
+not take it: you can delete your own copy then. That holds for the Web UI, the EiN app, WebDAV, the
+Nextcloud apps, SFTP, <code>scp</code> and sshfs. When the disk does not take the file, the upload fails. In a folder
+mounted from another machine over SFTP, that machine decides when its disk has it. What a command in the
+shell writes is not waited for: the system puts it on the disk within about half a minute.</p>
 <h2 id="frozen-files">Frozen files<a class="anchor" href="#frozen-files" aria-label="Link to this section"></a></h2>
 <p>A frozen file keeps the content it arrived with. EiN refuses to write it, and its bytes on the disk
 are read-only as well, so a program on the machine that reaches them cannot change them either: a
@@ -564,7 +597,7 @@ shows how to mount a folder of another machine and keep the mount across restart
 and the size of the database:</p>
 <div class="code" data-lang="bash"><pre tabindex="0"><code><span class="hljs-comment"># in EiN&#x27;s terminal</span>
 <span class="hljs-built_in">df</span></code></pre></div>
-<div class="code"><pre tabindex="0"><code>tier    disk       12% used  801 GB free  full in ~912d
+<div class="code"><pre tabindex="0"><code>tier    safe       12% used  801 GB free  full in ~912d
 tier    volatile   12% used  801 GB free  full in ~912d
 database  3.4 GB</code></pre></div>
 <p>In a standard install the two folders are on one disk, so they show the same figures, and <code>full in</code> appears once EiN has measured the disk for a day, if it is filling. The <strong>Storage</strong> card on the <strong>Status</strong> shows the same;
@@ -604,9 +637,9 @@ how to make room.</p>
 <td>Leave its content as it is, or upload the new version under another name. Someone who may change the file can lift the mark with <code>attrs -d frozen &lt;file&gt;</code>; see <a href="#frozen-files">Frozen files</a>.</td>
 </tr>
 <tr>
-<td><code>storage tier is set once at creation and cannot be changed</code></td>
-<td>A command tried to move a file to another tier.</td>
-<td>Copy the content into a new file made with <code>--tier</code>, then remove the old one.</td>
+<td><code>an update cannot change a file&#39;s storage tier, tier-move can</code>, or <code>storage tier is set once at creation and cannot be changed</code> from an older EiN</td>
+<td>A command tried to change the tier of a file as if it were one of its properties.</td>
+<td>Move the file with <a href="#move-files-to-another-tier"><code>tier-move</code></a>.</td>
 </tr>
 <tr>
 <td><code>a filesystem is mounted at /mnt/nas</code> when removing or moving a folder</td>
@@ -649,7 +682,7 @@ of the whole installation.</p>
           <p class="page-source"><a href="https://github.com/einhq/einhq.github.io/blob/main/docs/concepts/files.md">This page's source</a> · <a href="../../">einhq.eu</a></p>
         </footer>
       </main>
-      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#a-file-is-a-node-with-bytes">A file is a node with bytes</a></li><li><a href="#what-a-file-keeps-beneath-it">What a file keeps beneath it</a></li><li><a href="#where-the-bytes-are-kept">Where the bytes are kept</a></li><li><a href="#on-the-machines-disk">On the machine's disk</a></li><li><a href="#size-checksum-and-when-the-content-changed">Size, checksum and when the content changed</a></li><li><a href="#how-bytes-come-in-and-go-out">How bytes come in and go out</a></li><li><a href="#frozen-files">Frozen files</a></li><li><a href="#copying-moving-linking-and-deleting">Copying, moving, linking and deleting</a></li><li><a href="#mounts-parts-of-the-tree-kept-elsewhere">Mounts: parts of the tree kept elsewhere</a></li><li><a href="#see-how-much-space-is-used">See how much space is used</a></li><li><a href="#when-something-goes-differently">When something goes differently</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
+      <aside class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li><a href="#a-file-is-a-node-with-bytes">A file is a node with bytes</a></li><li><a href="#what-a-file-keeps-beneath-it">What a file keeps beneath it</a></li><li><a href="#where-the-bytes-are-kept">Where the bytes are kept</a></li><li class="nested"><a href="#move-files-to-another-tier">Move files to another tier</a></li><li><a href="#on-the-machines-disk">On the machine's disk</a></li><li><a href="#size-checksum-and-when-the-content-changed">Size, checksum and when the content changed</a></li><li><a href="#how-bytes-come-in-and-go-out">How bytes come in and go out</a></li><li><a href="#frozen-files">Frozen files</a></li><li><a href="#copying-moving-linking-and-deleting">Copying, moving, linking and deleting</a></li><li><a href="#mounts-parts-of-the-tree-kept-elsewhere">Mounts: parts of the tree kept elsewhere</a></li><li><a href="#see-how-much-space-is-used">See how much space is used</a></li><li><a href="#when-something-goes-differently">When something goes differently</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
     </div>
   </body>
 </html>

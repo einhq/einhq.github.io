@@ -256,9 +256,10 @@ What the app does then:
 - **It sends what is new**, on Wi-Fi alone if you choose so. On Android, **Also upload existing files**, on at first, sends the photos already on the phone too; on an iPhone, **All photos and videos** does.
 - **A long video goes in pieces.** When the connection drops, it goes on where it stopped at the app's next round, within about a quarter of an hour on Android.
 - **A photo you file or discard is not sent again.** The app keeps its own list of what it has sent.
-  If you install it anew and have it send everything again, photos you already have wait on the
-  category's **Duplicates** tab, where you take them away in one go; see
-  [Duplicates](../archive/duplicates.md).
+- **A phone that starts over leaves no copies.** After a reset, or when you install the app anew, that list is gone and
+  the app sends everything once more, which takes the time and data it took the first time. EiN remembers what your phones
+  have sent, and within about half an hour takes away what it has already, in staging or in an album, and what you have
+  discarded or deleted since. Only photos it was never sent stay. See [When a phone sends everything again](#when-a-phone-sends-everything-again).
 - **Nothing you delete on the phone is deleted in EiN.** Deleting a file inside the Nextcloud app
   does delete it in EiN, into your [trash](profile.md#the-trash).
 
@@ -271,6 +272,18 @@ The app is made for Nextcloud, so some of what it offers does nothing here: shar
 its search and its notifications. Its **Media**, **Favorites** and **Albums** tabs stay empty, whatever
 you have in EiN: look at your photos in EiN itself, in the phone's browser. Nextcloud's program for computers cannot sync with EiN yet, and EiN
 refuses it when it signs in.
+
+#### When a phone sends everything again
+
+Let the phone in under the name it had and its photos go on in the same category. Under a new name it gets a
+category of its own, and EiN knows its photos all the same.
+
+- **What EiN takes away is in your [trash](profile.md#the-trash)**, and the category's **Done** tab says how many photos it was. **Undo**
+  there puts them back, and they then stay.
+- **Only the very same file counts.** A photo you edited on the phone, or one that came to EiN another way and was
+  compressed on it, stays for you to sort; see [Look-alikes](../archive/duplicates.md#the-look-alikes-tab).
+- **To get back a photo you deleted in EiN**, upload it from the phone's browser into another category, such as
+  **Inbox**, or turn off **Remove photos sent again** on the phone's category, under **Info**, before it is sent.
 
 ### With another backup app
 
@@ -311,7 +324,8 @@ between versions; what each is for is said with it.
 
 The photos then arrive in the category as the app's do. Photos
 you already have in the library arrive as exact copies and wait on the category's **Duplicates**
-tab, where you take them away in one go; see [Duplicates](../archive/duplicates.md). A photo you
+tab, where you take them away in one go; see [Duplicates](../archive/duplicates.md). To have EiN do that by itself,
+turn on **Remove photos sent again** on the category's **Info** tab. A photo you
 edit on the phone after it was sent is refused while the old one is still in the category, as it is
 frozen; once you have filed or discarded the old one, the app sends the edited one as a new
 photo.
@@ -464,7 +478,7 @@ Pictures, videos and recordings shared to it from the gallery or another app go 
 1. In the gallery, select the pictures and tap **Share**, then **EiN**.
 2. Sign in first if it asks, or, in an app not paired yet, pair it first.
 
-The files start uploading at once, and the Inbox opens on its **Files** tab while they upload, as
+The files start uploading at once, and the Inbox opens while they upload, its **Files** tab showing them, as
 after any [upload into staging](../archive/importing.md#upload-into-staging). **Cancel** in the
 **Uploads** panel stops them. Sharing to EiN needs the
 [Archive](../archive/index.md); without it, EiN says nothing takes the files.

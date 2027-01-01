@@ -54,10 +54,10 @@ they were added.
 
 ## What is left out
 
-- **Files whose bytes are not on the `disk` tier.** A hard link can only be made to a file on the
+- **Files whose bytes are not on the `safe` tier.** A hard link can only be made to a file on the
   same disk, so a folder holds only what EiN keeps with your originals, in `files`. Renditions on
   the `volatile` tier and content kept in the database, the `db` tier, never show up there, nor does
-  a picture made on either of them with `mknode --tier`. `album-folders status` counts what it left
+  a picture put on either of them with `mknode --tier` or `tier-move`. `album-folders status` counts what it left
   out. [Where the bytes are kept](../concepts/files.md#where-the-bytes-are-kept) explains the tiers.
 - **What EiN knows about the pictures**: faces, people, places, descriptions and comments stay in
   EiN, as do thumbnails and video renditions. The folders hold the originals.
@@ -172,7 +172,7 @@ own and so stores every picture in an album twice: leave the folders out with
 | `holds files but no .ein-album-folders; not taken as the album folders`        | The location already holds files the module did not make. It only takes an empty folder or one it made, since it removes every file there that no album wants. Choose an empty folder.                                                           |
 | `not on the same mount as the stored files`                                    | `CFG_ALBUM_FOLDERS_PATH` is outside `/files`. Choose a folder inside it.                                                                                                                                                                         |
 | `… of … files belong to no album; not removing them (--force does)` in the log | A full comparison would have emptied more than half the folders, which is what an archive not yet in place looks like. If the albums really are gone, run `album-folders sync --force`.                                                          |
-| An album's folder is empty                                                     | The album has no pictures, or none whose bytes are on the `disk` tier ([What is left out](#what-is-left-out)).                                                                                                                                   |
+| An album's folder is empty                                                     | The album has no pictures, or none whose bytes are on the `safe` tier ([What is left out](#what-is-left-out)).                                                                                                                                   |
 | A picture is missing in a folder after a change                                | Wait a few seconds, or run `album-folders sync` with the album's path. What the service did is in `/var/logs/services/album-folders/stdout.log`, its errors in `stderr.log` ([Services and logs](../admin/services-logs.md#where-the-logs-are)). |
 
 ## Related pages
