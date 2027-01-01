@@ -15,20 +15,21 @@ Manage albums (create, info, list, set, add or move files, undo making one)
 <small>reads only</small>
 
 ```text
-album [--name=<string>] [--access=<string>] [--create] [--description=<string>] [--cover=<string>] [--limit=<string>] [--cursor=<string>] [--uncounted] <subcommand> [<path>] <files>...
+album [--name=<string>] [--access=<string>] [--create] [--link] [--description=<string>] [--cover=<string>] [--limit=<string>] [--cursor=<string>] [--uncounted] <subcommand> [<path>] <files>...
 ```
 
-| Argument       | What it is                                                                                                                                                                    |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `<subcommand>` | create \| info \| list \| set \| add \| move \| undo.                                                                                                                         |
-| `[<path>]`     | album path; create without one makes it in the library, at the slug of its --name; undo: an album you made with add or move --create, whose files go back to where they were. |
-| `<files>...`   | add: the files to put in the album: linked, or moved there out of staging; move: the files or links to move into the album; info: more albums, up to 50 in all.               |
+| Argument       | What it is                                                                                                                                                                       |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `<subcommand>` | create \| info \| list \| set \| add \| move \| undo.                                                                                                                            |
+| `[<path>]`     | album path; create without one makes it in the library, at the slug of its --name; undo: an album you made with add or move --create, whose files go back to where they were.    |
+| `<files>...`   | add: the files to put in the album: linked, or moved there out of staging (without --link); move: the files or links to move into the album; info: more albums, up to 50 in all. |
 
 | Option                   | What it does                                                                                                                   |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
 | `--name=<string>`        | create, add or move --create: the album display name (defaults to the slug)                                                    |
 | `--access=<string>`      | create, add or move --create: who has access to it (default, private, shared, everyone; default: as your new albums are)       |
 | `--create`               | add, move: make the album first when it is not there, or at the next free number when an album of another name than --name is. |
+| `--link`                 | add: link staged files too, which stay in staging; others see them in the album once they are filed.                           |
 | `--description=<string>` | album description (create)                                                                                                     |
 | `--cover=<string>`       | cover media path (create)                                                                                                      |
 | `--limit=<string>`       | albums per list page (max 1000)                                                                                                |
@@ -43,6 +44,7 @@ album set /archive/albums/Exempelalbum_2019 spanStart 2019-05-30
 album set /archive/albums/Exempelalbum_2019 next /archive/albums/Exempelalbum_2020
 album create /archive/albums/Stugan --name 'Stugan' --access private
 album add /archive/albums/Sommar_2020 /home/anna/staging/files/inbox/upload-2026-10-01/IMG_0001.jpg --create --name 'Sommar 2020'
+album add /archive/albums/Sommar_2020 /home/anna/staging/files/inbox/upload-2026-10-01/IMG_0002.jpg --link
 album move /archive/albums/Sommar_2020 /archive/albums/Exempelalbum_2019/IMG_0412.jpg /archive/albums/Exempelalbum_2019/IMG_0413.jpg
 album undo /archive/albums/Sommar_2020
 ```
@@ -1688,37 +1690,41 @@ hello <name>
 
 ### `highlights`
 
-Choose a period's highlights, spread over its albums and days, and make an album of them.
+Choose a period's highlights, a few pictures of each of its most memorable events, and make an album of them.
 
 <small>reads only</small>
 
 ```text
-highlights [--owner=<string>] [--camera=<string>] [--not-camera=<string>] [--staging] [--count=<number>] [--album] [--name=<string>] [--access=<string>] [<period>]
+highlights [--owner=<string>] [--camera=<string>] [--not-camera=<string>] [--staging] [--exclude=<string>] [--include=<string>] [--events] [--count=<number>] [--album] [--name=<string>] [--access=<string>] [<period>]
 ```
 
 | Argument     | What it is                                                                    |
 | ------------ | ----------------------------------------------------------------------------- |
 | `[<period>]` | a year, a month or a day, as YYYY, YYYY-MM or YYYY-MM-DD (default: this year) |
 
-| Option                  | What it does                                                                                                                         |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `--owner=<string>`      | only what the cameras of this person took while they were theirs, favouring pictures the person is in; a path or a slug (repeatable) |
-| `--camera=<string>`     | only what this camera took, beside those of each --owner; a path or a slug (repeatable)                                              |
-| `--not-camera=<string>` | nothing this camera took, starred or not; a path or a slug (repeatable)                                                              |
-| `--staging`             | choose from your own staging area too; what is chosen stays there, and others see it in the album once it is filed.                  |
-| `--count=<number>`      | how many to choose at most (default 150, at most 1000)                                                                               |
-| `--album`               | make a new album that links what was chosen.                                                                                         |
-| `--name=<string>`       | the album's name (default: Highlights and the period)                                                                                |
-| `--access=<string>`     | who has access to the album (default, private, shared, everyone; default: as your new albums are)                                    |
+| Option                  | What it does                                                                                                                                      |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--owner=<string>`      | only what the cameras of this person took while they were theirs, favouring pictures the person is in; a path or a slug (repeatable)              |
+| `--camera=<string>`     | only what this camera took, beside those of each --owner; a path or a slug (repeatable)                                                           |
+| `--not-camera=<string>` | nothing this camera took, starred or not; a path or a slug (repeatable)                                                                           |
+| `--staging`             | choose from your own staging area too; what is chosen stays there, and others see it in the album once it is filed.                               |
+| `--exclude=<string>`    | leave out an event: an album's path or slug, words of a title, a label, or a date (repeatable). Funerals and the like are left out by themselves. |
+| `--include=<string>`    | keep an event that would be left out as a funeral or the like, named as for --exclude (repeatable)                                                |
+| `--events`              | list the events chosen, with their scores, instead of the pictures.                                                                               |
+| `--count=<number>`      | how many to choose at most (default 90 of a year, 30 of a month, 12 of a day; at most 1000)                                                       |
+| `--album`               | make a new album that links what was chosen.                                                                                                      |
+| `--name=<string>`       | the album's name (default: Highlights and the period)                                                                                             |
+| `--access=<string>`     | who has access to the album (default, private, shared, everyone; default: as your new albums are)                                                 |
 
 ```bash
 highlights 2025
 highlights 2025 --owner Anna_Andersson --owner Bo_Andersson --album
 highlights --staging --album
+highlights 2025 --events --exclude 2025-01-01
 highlights 2025-07 --camera Sailboat_Camera --count 40 --album --name 'Juli'
 ```
 
-With `JSON_OUTPUT=1`: HighlightsAnswer: the first and last day, how many there were to choose from, how many were left out for their camera, what was chosen, oldest first, and the album made of it.
+With `JSON_OUTPUT=1`: HighlightsAnswer: the first and last day, how many there were to choose from, how many were left out for their camera, the events left out and those shown with their scores, what was chosen, oldest first, and the album made of it.
 
 ## L
 

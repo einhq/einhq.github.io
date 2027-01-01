@@ -65,7 +65,8 @@ For each photo, EiN:
 - works out what it shows, so that you can search for "a dog on a beach";
 - takes a fingerprint, which finds copies, look-alikes and bursts ([Duplicates](duplicates.md)).
 
-An animated GIF plays in the viewer. Everywhere else it shows as a still picture.
+An animated GIF, PNG or WebP plays in the viewer. Everywhere else it shows as a still picture, with a
+play symbol on its tile, and its length when the file says it.
 
 ![The viewer on a handwritten postcard from 1968, with the text read from it laid over a darkened copy: Dear Joan, the cottage is ours, signed Love, Peggy](../../assets/shots/postcard.webp "Text in a photo is read, handwriting included, and search finds the picture by it.")
 

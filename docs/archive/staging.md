@@ -586,7 +586,8 @@ the page's title leads one level up (see [A category's page](#a-categorys-page))
 row, **Media** and **Nodes** choose what the tab shows:
 
 - **Media** shows every picture, video and recording in the folder and its subfolders, by day.
-  Select pictures to use **Add to album**, **Set time**, and, when you may change them all, **Set
+  Select pictures to use **Move to album**, which files them, **Link to album**, which shows them in
+  an album and leaves them in staging ([how they differ](albums.md#add-pictures-that-are-already-in-ein)), **Set time**, and, when you may change them all, **Set
   location** and **Label**.
 - **Nodes** lists every entry of the folder, whatever its type (a PDF, a sidecar file), as the
   Nodes page does, filling the page below its header: details, list or icons, sorted by a click

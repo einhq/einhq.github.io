@@ -2,9 +2,38 @@
 
 # Media commands
 
-The commands the media module adds. They are there once the module is installed. 28 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
+The commands the media module adds. They are there once the module is installed. 29 of them, by name. Every command also says this with `--help`; [Commands](../reference/commands.md) explains how to read an entry.
 
-[compute-fingerprint](#compute-fingerprint) · [detect-chapters](#detect-chapters) · [embed-picture](#embed-picture) · [exif-extract](#exif-extract) · [file-crop](#file-crop) · [file-restore](#file-restore) · [file-set-chapters](#file-set-chapters) · [file-set-text](#file-set-text) · [file-set-text-language](#file-set-text-language) · [file-set-transcript](#file-set-transcript) · [find-damage](#find-damage) · [fingerprints-scan](#fingerprints-scan) · [generate-derivatives](#generate-derivatives) · [index-document](#index-document) · [keyframes-repair](#keyframes-repair) · [media-bridge](#media-bridge) · [media-pool-kinds](#media-pool-kinds) · [media-reembed](#media-reembed) · [pictures-scan](#pictures-scan) · [promote-exif-attrs](#promote-exif-attrs) · [read-text](#read-text) · [regenerate](#regenerate) · [renditions-deinterlace](#renditions-deinterlace) · [renditions-scan](#renditions-scan) · [sound-repair](#sound-repair) · [text-scan](#text-scan) · [transcribe-file](#transcribe-file) · [video-stream](#video-stream)
+[animated-repair](#animated-repair) · [compute-fingerprint](#compute-fingerprint) · [detect-chapters](#detect-chapters) · [embed-picture](#embed-picture) · [exif-extract](#exif-extract) · [file-crop](#file-crop) · [file-restore](#file-restore) · [file-set-chapters](#file-set-chapters) · [file-set-text](#file-set-text) · [file-set-text-language](#file-set-text-language) · [file-set-transcript](#file-set-transcript) · [find-damage](#find-damage) · [fingerprints-scan](#fingerprints-scan) · [generate-derivatives](#generate-derivatives) · [index-document](#index-document) · [keyframes-repair](#keyframes-repair) · [media-bridge](#media-bridge) · [media-pool-kinds](#media-pool-kinds) · [media-reembed](#media-reembed) · [pictures-scan](#pictures-scan) · [promote-exif-attrs](#promote-exif-attrs) · [read-text](#read-text) · [regenerate](#regenerate) · [renditions-deinterlace](#renditions-deinterlace) · [renditions-scan](#renditions-scan) · [sound-repair](#sound-repair) · [text-scan](#text-scan) · [transcribe-file](#transcribe-file) · [video-stream](#video-stream)
+
+## A
+
+### `animated-repair`
+
+Find the animated GIF, PNG and WebP pictures whose file does not say that they move, and mark them, so that their tile shows it and the viewer plays them.
+
+<small>reads only</small>
+
+```text
+animated-repair [--apply] [-v] [<path>]
+```
+
+| Argument   | What it is                      |
+| ---------- | ------------------------------- |
+| `[<path>]` | The tree to look in (default /) |
+
+| Option    | What it does                           |
+| --------- | -------------------------------------- |
+| `--apply` | Mark them (default is to say how many) |
+| `-v`      | Name each animated picture found.      |
+
+```bash
+animated-repair
+animated-repair --apply
+animated-repair -v /archive/albums/Exempelalbum_2019
+```
+
+With `JSON_OUTPUT=1`: how many pictures it looked at, and how many of them are animated.
 
 ## C
 
@@ -89,7 +118,7 @@ With `JSON_OUTPUT=1`: the vectors written under the file's metadata/picture and 
 
 ### `exif-extract`
 
-Read a media file's metadata: the probe's dump and what it says of the file under metadata/exif, and its mimetype, dimensions, angle, duration, codec, whether a video is interlaced and whether it can be decoded on the file. Each module's hold command runs first, and a file it holds is not read unless forced.
+Read a media file's metadata: the probe's dump and what it says of the file under metadata/exif, and its mimetype, dimensions, angle, duration, codec, whether a video is interlaced, whether a picture moves and whether it can be decoded on the file. Each module's hold command runs first, and a file it holds is not read unless forced.
 
 <small>changes things</small>
 

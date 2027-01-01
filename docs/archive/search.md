@@ -32,7 +32,7 @@ into a search, with the best matches first in one grid.
    what you are looking for, for example `Christmas tree`.
 3. Press <kbd>Enter</kbd>, or click the arrow at the end of the box.
 4. The results take the place of the feed, the closest first. Each tile shows a match percentage,
-   and a video its length.
+   and a video its length; a picture that moves, such as an animated GIF, has a play symbol.
 5. To see one kind only, choose it under **Show**: **All**, **Images**, **Video**, **Audio** or
    **Documents**.
 6. Click a tile to open it in the [viewer](viewer.md).

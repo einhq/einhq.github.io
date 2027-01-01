@@ -527,8 +527,15 @@ type its name and choose <strong>New album “<name>”</strong>.</p>
 there</strong> when some were in it before, and offers <strong>Undo</strong>.</p>
 <p>The pictures are not copied. Each stays where it lives, and the album gets a link to it, so one
 picture can be in several albums at once. A date, a place, a name on a face or a label given to it
-shows in every album it is in. The one exception is a file from your staging area: it moves into
-the album, and the message adds <strong>N moved out of staging</strong>.</p>
+shows in every album it is in.</p>
+<p>With a picture from your <a href="staging.html">staging area</a> selected, there are two buttons instead, and the dialog says
+what will happen before you choose the album:</p>
+<ul>
+<li><strong>Move to album</strong> files the pictures: they leave staging for the album and are shared as it is. The
+message adds <strong>N moved out of staging</strong>. Pictures in the selection that are not in staging are linked.</li>
+<li><strong>Link to album</strong> leaves the pictures in staging and links to them. Others who can open the album
+do not see them there until you file them, in this album or another; the link then follows them.</li>
+</ul>
 <p>A new album made here is shared, and owned, <a href="#how-new-albums-start-out">as your new albums are</a>,
 once the pictures are in it. Where the administrator has chosen an account that owns new albums, the
 album becomes that account&#39;s; the pictures keep their owners.</p>
@@ -750,7 +757,7 @@ buttons than the window has room for, they fold into one <strong>Actions</strong
 </tr>
 <tr>
 <td><strong>Add to album</strong></td>
-<td>Adds the pictures to another album, as <a href="#add-pictures-that-are-already-in-ein">above</a>.</td>
+<td>Adds the pictures to another album, as <a href="#add-pictures-that-are-already-in-ein">above</a>. With a picture from staging selected it is <strong>Link to album</strong>, which leaves that picture in staging.</td>
 <td>When you are signed in</td>
 </tr>
 <tr>
@@ -982,6 +989,10 @@ album move <span class="hljs-string">&quot;/archive/albums/Erik&#x27;s archipela
 <tr>
 <td><strong>Add to album</strong></td>
 <td><strong>Undo</strong> in EiN&#39;s message takes the pictures out again, and files from staging go back to it. An album made in the same step is removed once it is empty.</td>
+</tr>
+<tr>
+<td><strong>Link to album</strong></td>
+<td><strong>Undo</strong> in EiN&#39;s message takes the links out again; the pictures stay in staging.</td>
 </tr>
 <tr>
 <td><strong>Move to album</strong></td>

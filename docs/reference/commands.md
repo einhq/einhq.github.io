@@ -2,7 +2,7 @@
 
 # Commands
 
-Every command an EiN with all its modules has: 569 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
+Every command an EiN with all its modules has: 570 of them. Each module's page describes its commands in full; this page lists them by what they are for, in a line each.
 
 ## Reading an entry
 
@@ -369,7 +369,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [geocode-status](../archive/commands.md#geocode-status) | Say whether many pictures wait for their street address at OpenStreetMap's public server. |
 | [gpx-info](../archive/commands.md#gpx-info) | Say what GPX files hold without importing them: size, name, description, time, creator, tracks, points and their time span, and the tracks of the devices each names. |
 | [hello](../archive/commands.md#hello) | Say hello (example TypeScript module command) |
-| [highlights](../archive/commands.md#highlights) | Choose a period's highlights, spread over its albums and days, and make an album of them. |
+| [highlights](../archive/commands.md#highlights) | Choose a period's highlights, a few pictures of each of its most memorable events, and make an album of them. |
 | [label-model](../archive/commands.md#label-model) | Learn labels from their pictures, so search --like /archive/tags/\<label> can suggest where else they belong. |
 | [latest](../archive/commands.md#latest) | List the most recently captured media, newest first. |
 | [location-link-media](../archive/commands.md#location-link-media) | Link geotagged media files to the location whose shape contains them (\<file>/location softlink) |
@@ -604,14 +604,15 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 
 ## Media
 
-[All 28 in full](../media/commands.md).
+[All 29 in full](../media/commands.md).
 
 | Command | What it does |
 | --- | --- |
+| [animated-repair](../media/commands.md#animated-repair) | Find the animated GIF, PNG and WebP pictures whose file does not say that they move, and mark them, so that their tile shows it and the viewer plays them. |
 | [compute-fingerprint](../media/commands.md#compute-fingerprint) | Compute the fingerprints that find copies of a media file: SSCD for pictures and video keyframes, chromaprint for sound. |
 | [detect-chapters](../media/commands.md#detect-chapters) | Find a video's cuts and write them as its chapters (metadata/chapters) |
 | [embed-picture](../media/commands.md#embed-picture) | Embed a photo or a video's keyframes for search by what is in the picture. |
-| [exif-extract](../media/commands.md#exif-extract) | Read a media file's metadata: the probe's dump and what it says of the file under metadata/exif, and its mimetype, dimensions, angle, duration, codec, whether a video is interlaced and whether it can be decoded on the file. Each module's hold command runs first, and a file it holds is not read unless forced. |
+| [exif-extract](../media/commands.md#exif-extract) | Read a media file's metadata: the probe's dump and what it says of the file under metadata/exif, and its mimetype, dimensions, angle, duration, codec, whether a video is interlaced, whether a picture moves and whether it can be decoded on the file. Each module's hold command runs first, and a file it holds is not read unless forced. |
 | [file-crop](../media/commands.md#file-crop) | Cut a part of a picture out at its own resolution, into a new file. |
 | [file-restore](../media/commands.md#file-restore) | Restore a photo into a new version beside it: faded colours back, dust and scratches filled, blur taken out, grain lessened, a black-and-white one coloured, a small one enlarged; or a video: noise lessened, shake taken out. |
 | [file-set-chapters](../media/commands.md#file-set-chapters) | Set where a video's chapters start, by hand: add, remove or move a cut. |

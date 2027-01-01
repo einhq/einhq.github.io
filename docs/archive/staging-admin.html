@@ -529,6 +529,12 @@ left it since: <code>(sharing)</code> or <code>(owner)</code> after a path is wh
 <p>A discard is undone by the audit trail as well. The files lie in the trash of whoever discarded them,
 so one you made comes out of your trash, and only an administrator can undo it. One the person made
 themselves comes out of theirs, and is undone with their rights.</p>
+<p>If the person has let others write in their staging area, one of those can file or discard from it too. You
+cannot undo such a decision as an administrator, since your rights go further than those of whoever
+made it, and EiN answers:</p>
+<div class="code"><pre tabindex="0"><code>staging undo: 01JA2B3C4D5E6F7G8H9J0K1M2N: it was made by neither helen nor an administrator, so no administrator's rights undo it: helen can, as far as their own go</code></pre></div>
+<p>The person can undo it themselves on their <strong>Done</strong> tab. Where their rights fall short, move the files
+back with <code>mv</code> once you have looked at them. Members of the <code>sudo</code> group count as administrators here.</p>
 <p>A filing or a discard made with archive 0.22.23 or earlier, and every other decision, is undone by its journal
 entry instead. The journal lies in their home, where they can change it. Archive 0.22.23 also kept a record of its own
 of what each filing did, and EiN undoes such a filing with your rights only while the entry still matches

@@ -319,6 +319,17 @@ A discard is undone by the audit trail as well. The files lie in the trash of wh
 so one you made comes out of your trash, and only an administrator can undo it. One the person made
 themselves comes out of theirs, and is undone with their rights.
 
+If the person has let others write in their staging area, one of those can file or discard from it too. You
+cannot undo such a decision as an administrator, since your rights go further than those of whoever
+made it, and EiN answers:
+
+```
+staging undo: 01JA2B3C4D5E6F7G8H9J0K1M2N: it was made by neither helen nor an administrator, so no administrator's rights undo it: helen can, as far as their own go
+```
+
+The person can undo it themselves on their **Done** tab. Where their rights fall short, move the files
+back with `mv` once you have looked at them. Members of the `sudo` group count as administrators here.
+
 A filing or a discard made with archive 0.22.23 or earlier, and every other decision, is undone by its journal
 entry instead. The journal lies in their home, where they can change it. Archive 0.22.23 also kept a record of its own
 of what each filing did, and EiN undoes such a filing with your rights only while the entry still matches

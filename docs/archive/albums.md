@@ -408,8 +408,15 @@ there** when some were in it before, and offers **Undo**.
 
 The pictures are not copied. Each stays where it lives, and the album gets a link to it, so one
 picture can be in several albums at once. A date, a place, a name on a face or a label given to it
-shows in every album it is in. The one exception is a file from your staging area: it moves into
-the album, and the message adds **N moved out of staging**.
+shows in every album it is in.
+
+With a picture from your [staging area](staging.md) selected, there are two buttons instead, and the dialog says
+what will happen before you choose the album:
+
+- **Move to album** files the pictures: they leave staging for the album and are shared as it is. The
+  message adds **N moved out of staging**. Pictures in the selection that are not in staging are linked.
+- **Link to album** leaves the pictures in staging and links to them. Others who can open the album
+  do not see them there until you file them, in this album or another; the link then follows them.
 
 A new album made here is shared, and owned, [as your new albums are](#how-new-albums-start-out),
 once the pictures are in it. Where the administrator has chosen an account that owns new albums, the
@@ -590,7 +597,7 @@ Which buttons you see depends on the page and on what you may change. On an albu
 | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
 | **Favourite** / **Unfavourite**                            | Adds the pictures to your favourites, or takes them out when every one is there already. EiN says, for example, **12 files added to favourites**, with **Undo**. [Your profile, favourites and trash](../guide/profile.md) has the Favourites page.                                                                                                 | When you are signed in                                             |
 | **Download**                                               | Saves the original files: one file as itself, several as one zip named after the album.                                                                                                                                                                                                                                                             | Always                                                             |
-| **Add to album**                                           | Adds the pictures to another album, as [above](#add-pictures-that-are-already-in-ein).                                                                                                                                                                                                                                                              | When you are signed in                                             |
+| **Add to album**                                           | Adds the pictures to another album, as [above](#add-pictures-that-are-already-in-ein). With a picture from staging selected it is **Link to album**, which leaves that picture in staging.                                                                                                                                                          | When you are signed in                                             |
 | **Move to album**                                          | Moves the pictures out of this album into another one, as [below](#move-pictures-to-another-album).                                                                                                                                                                                                                                                 | On an album you may change                                         |
 | **Set time**                                               | Gives the pictures a date and time. [Dates and places of pictures](dates-places.md) covers the dialog.                                                                                                                                                                                                                                              | When you may change every selected picture                         |
 | **Rotate left**, **Rotate right**, **Mirror horizontally** | Turns or mirrors the photos and videos, for good, as the viewer's buttons do for one. They are icons in the bar, and a message counts them as they are done, with **Cancel**. The pictures stay selected, so you can turn them again. Other files in the selection are left out. A video plays the old way round until it has been converted again. | When you may change every selected photo and video                 |
@@ -727,6 +734,7 @@ album move "/archive/albums/Erik's archipelago" "/archive/albums/Sailing in the 
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Favourite** or **Unfavourite** | **Undo** in EiN's message, or the other button                                                                                                            |
 | **Add to album**                 | **Undo** in EiN's message takes the pictures out again, and files from staging go back to it. An album made in the same step is removed once it is empty. |
+| **Link to album**                | **Undo** in EiN's message takes the links out again; the pictures stay in staging.                                                                        |
 | **Move to album**                | **Undo** in EiN's message moves the pictures back. An album made in the same step is removed once it is empty.                                            |
 | **Delete** or **Remove**         | **Undo** in EiN's message, or **Restore** on the Trash page for what was deleted                                                                          |
 | **Move to trash** on an album    | **Undo** in EiN's message, or **Restore** on the Trash page                                                                                               |

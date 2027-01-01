@@ -102,7 +102,7 @@
 <h3 id="album"><code>album</code><a class="anchor" href="#album" aria-label="Link to this section"></a></h3>
 <p>Manage albums (create, info, list, set, add or move files, undo making one)</p>
 <p><small>reads only</small></p>
-<div class="code"><pre tabindex="0"><code>album [--name=&lt;string&gt;] [--access=&lt;string&gt;] [--create] [--description=&lt;string&gt;] [--cover=&lt;string&gt;] [--limit=&lt;string&gt;] [--cursor=&lt;string&gt;] [--uncounted] &lt;subcommand&gt; [&lt;path&gt;] &lt;files&gt;...</code></pre></div>
+<div class="code"><pre tabindex="0"><code>album [--name=&lt;string&gt;] [--access=&lt;string&gt;] [--create] [--link] [--description=&lt;string&gt;] [--cover=&lt;string&gt;] [--limit=&lt;string&gt;] [--cursor=&lt;string&gt;] [--uncounted] &lt;subcommand&gt; [&lt;path&gt;] &lt;files&gt;...</code></pre></div>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -120,7 +120,7 @@
 </tr>
 <tr>
 <td><code>&lt;files&gt;...</code></td>
-<td>add: the files to put in the album: linked, or moved there out of staging; move: the files or links to move into the album; info: more albums, up to 50 in all.</td>
+<td>add: the files to put in the album: linked, or moved there out of staging (without --link); move: the files or links to move into the album; info: more albums, up to 50 in all.</td>
 </tr>
 </tbody></table>
 </div>
@@ -142,6 +142,10 @@
 <tr>
 <td><code>--create</code></td>
 <td>add, move: make the album first when it is not there, or at the next free number when an album of another name than --name is.</td>
+</tr>
+<tr>
+<td><code>--link</code></td>
+<td>add: link staged files too, which stay in staging; others see them in the album once they are filed.</td>
 </tr>
 <tr>
 <td><code>--description=&lt;string&gt;</code></td>
@@ -172,6 +176,7 @@ album <span class="hljs-built_in">set</span> /archive/albums/Exempelalbum_2019 s
 album <span class="hljs-built_in">set</span> /archive/albums/Exempelalbum_2019 next /archive/albums/Exempelalbum_2020
 album create /archive/albums/Stugan --name <span class="hljs-string">&#x27;Stugan&#x27;</span> --access private
 album add /archive/albums/Sommar_2020 /home/anna/staging/files/inbox/upload-2026-10-01/IMG_0001.jpg --create --name <span class="hljs-string">&#x27;Sommar 2020&#x27;</span>
+album add /archive/albums/Sommar_2020 /home/anna/staging/files/inbox/upload-2026-10-01/IMG_0002.jpg --<span class="hljs-built_in">link</span>
 album move /archive/albums/Sommar_2020 /archive/albums/Exempelalbum_2019/IMG_0412.jpg /archive/albums/Exempelalbum_2019/IMG_0413.jpg
 album undo /archive/albums/Sommar_2020</code></pre></div>
 <p>With <code>JSON_OUTPUT=1</code>: for <code>info</code>, each album&#39;s list row with its id, cover, neighbours in a series and child count, a suggested album&#39;s parts and candidate albums, and the paths that name none (AlbumInfoAnswer); for <code>list</code>, the albums under a root, a suggested album&#39;s with what staging decides it by and its best match (AlbumListResult); for <code>add</code>, the files linked and moved and where each now files, whether it made the album, and the staging journal entries that undo the moves (AlbumAddResult); for <code>move</code>, each file moved and where it now is, the links removed, and what was already there or did not move (AlbumMoveResult); for <code>undo</code>, how many files went back and links were taken out, whether the album is gone, and what stayed (AlbumUndoResult); for <code>set</code> of a name or description, where the album is, which is another path when its name changed (AlbumSetResult); for <code>create</code>, where it is (AlbumCreateAnswer).</p>
@@ -2710,9 +2715,9 @@ gpx-info /home/anna/staging/files/inbox/upload-2026-10-16/*.gpx</code></pre></di
 </tbody></table>
 </div>
 <h3 id="highlights"><code>highlights</code><a class="anchor" href="#highlights" aria-label="Link to this section"></a></h3>
-<p>Choose a period&#39;s highlights, spread over its albums and days, and make an album of them.</p>
+<p>Choose a period&#39;s highlights, a few pictures of each of its most memorable events, and make an album of them.</p>
 <p><small>reads only</small></p>
-<div class="code"><pre tabindex="0"><code>highlights [--owner=&lt;string&gt;] [--camera=&lt;string&gt;] [--not-camera=&lt;string&gt;] [--staging] [--count=&lt;number&gt;] [--album] [--name=&lt;string&gt;] [--access=&lt;string&gt;] [&lt;period&gt;]</code></pre></div>
+<div class="code"><pre tabindex="0"><code>highlights [--owner=&lt;string&gt;] [--camera=&lt;string&gt;] [--not-camera=&lt;string&gt;] [--staging] [--exclude=&lt;string&gt;] [--include=&lt;string&gt;] [--events] [--count=&lt;number&gt;] [--album] [--name=&lt;string&gt;] [--access=&lt;string&gt;] [&lt;period&gt;]</code></pre></div>
 <div class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -2750,8 +2755,20 @@ gpx-info /home/anna/staging/files/inbox/upload-2026-10-16/*.gpx</code></pre></di
 <td>choose from your own staging area too; what is chosen stays there, and others see it in the album once it is filed.</td>
 </tr>
 <tr>
+<td><code>--exclude=&lt;string&gt;</code></td>
+<td>leave out an event: an album&#39;s path or slug, words of a title, a label, or a date (repeatable). Funerals and the like are left out by themselves.</td>
+</tr>
+<tr>
+<td><code>--include=&lt;string&gt;</code></td>
+<td>keep an event that would be left out as a funeral or the like, named as for --exclude (repeatable)</td>
+</tr>
+<tr>
+<td><code>--events</code></td>
+<td>list the events chosen, with their scores, instead of the pictures.</td>
+</tr>
+<tr>
 <td><code>--count=&lt;number&gt;</code></td>
-<td>how many to choose at most (default 150, at most 1000)</td>
+<td>how many to choose at most (default 90 of a year, 30 of a month, 12 of a day; at most 1000)</td>
 </tr>
 <tr>
 <td><code>--album</code></td>
@@ -2770,8 +2787,9 @@ gpx-info /home/anna/staging/files/inbox/upload-2026-10-16/*.gpx</code></pre></di
 <div class="code" data-lang="bash"><pre tabindex="0"><code>highlights 2025
 highlights 2025 --owner Anna_Andersson --owner Bo_Andersson --album
 highlights --staging --album
+highlights 2025 --events --exclude 2025-01-01
 highlights 2025-07 --camera Sailboat_Camera --count 40 --album --name <span class="hljs-string">&#x27;Juli&#x27;</span></code></pre></div>
-<p>With <code>JSON_OUTPUT=1</code>: HighlightsAnswer: the first and last day, how many there were to choose from, how many were left out for their camera, what was chosen, oldest first, and the album made of it.</p>
+<p>With <code>JSON_OUTPUT=1</code>: HighlightsAnswer: the first and last day, how many there were to choose from, how many were left out for their camera, the events left out and those shown with their scores, what was chosen, oldest first, and the album made of it.</p>
 <h2 id="l">L<a class="anchor" href="#l" aria-label="Link to this section"></a></h2>
 <h3 id="label-model"><code>label-model</code><a class="anchor" href="#label-model" aria-label="Link to this section"></a></h3>
 <p>Learn labels from their pictures, so search --like /archive/tags/&lt;label&gt; can suggest where else they belong.</p>
