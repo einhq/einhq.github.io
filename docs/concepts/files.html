@@ -275,7 +275,9 @@ bytes of their own, which take room of their own.</li>
 <ul>
 <li>Keep on <code>volatile</code> only what can be made again: a <a href="../admin/data.html">backup</a> may leave that tier out.</li>
 <li>After a move, take a new backup. A dump of the database from before it still says the files are
-where they were, and does not have those moved to <code>db</code> since.</li>
+where they were. After a restore of such a dump alone,
+<a href="../admin/data.html#restore-the-database-alone"><code>restore-check --apply</code></a> finds those moved between
+<code>safe</code> and <code>volatile</code>. Nothing finds those moved to <code>db</code> since: they are not in the dump.</li>
 <li>Keep large files off <code>db</code>. Every dump of the database holds them.</li>
 </ul>
 <h2 id="on-the-machines-disk">On the machine&#39;s disk<a class="anchor" href="#on-the-machines-disk" aria-label="Link to this section"></a></h2>
@@ -439,7 +441,10 @@ your permissions the same way.</p>
 not take it: you can delete your own copy then. That holds for the Web UI, the EiN app, WebDAV, the
 Nextcloud apps, SFTP, <code>scp</code> and sshfs. When the disk does not take the file, the upload fails. In a folder
 mounted from another machine over SFTP, that machine decides when its disk has it. What a command in the
-shell writes is not waited for: the system puts it on the disk within about half a minute.</p>
+shell writes is not waited for: the system puts it on the disk within about half a minute. <code>unzip</code>, <code>tar</code>,
+<code>gzip</code> and <code>gunzip</code> do wait for the files they write themselves, not for what they send through a redirect, so
+the archive can be removed once they have succeeded. On a spinning disk that takes up to a tenth of a second
+for each file.</p>
 <h2 id="frozen-files">Frozen files<a class="anchor" href="#frozen-files" aria-label="Link to this section"></a></h2>
 <p>A frozen file keeps the content it arrived with. EiN refuses to write it, and its bytes on the disk
 are read-only as well, so a program on the machine that reaches them cannot change them either: a
@@ -586,6 +591,10 @@ machine. Both are mirrors: their files are the other side&#39;s files, and nothi
 in EiN. A file in a mirror cannot have children, so EiN makes no thumbnails, reads no dates and
 finds no faces in them, and changes in an <code>sftp</code> mount start no pipelines at all. With the Archive, to
 bring files from a mount into the archive, copy them into staging.</p>
+<p>A file you move into or out of a mount is copied, and the original goes only once the disk itself has the
+copy, so a power cut on the way does not take both. When the disk does not take the copy, the move fails and
+the original stays where it was. Many small files therefore take longer to move than to copy: on a hard disk
+some 25 seconds for a thousand. In an <code>sftp</code> mount, the other machine decides when its disk has the copy.</p>
 <p>When the other side is away, as when a disk was taken out, a folder was removed or a machine is turned
 off, the mount is listed as an empty folder. Everything beside it shows as before, and opening the
 mount gives the error.</p>

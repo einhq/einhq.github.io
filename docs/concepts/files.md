@@ -140,7 +140,9 @@ Before you move originals, know what each tier means for them:
 
 - Keep on `volatile` only what can be made again: a [backup](../admin/data.md) may leave that tier out.
 - After a move, take a new backup. A dump of the database from before it still says the files are
-  where they were, and does not have those moved to `db` since.
+  where they were. After a restore of such a dump alone,
+  [`restore-check --apply`](../admin/data.md#restore-the-database-alone) finds those moved between
+  `safe` and `volatile`. Nothing finds those moved to `db` since: they are not in the dump.
 - Keep large files off `db`. Every dump of the database holds them.
 
 ## On the machine's disk
@@ -253,7 +255,10 @@ An upload is answered as stored only once the disk itself has the file, so a pow
 not take it: you can delete your own copy then. That holds for the Web UI, the EiN app, WebDAV, the
 Nextcloud apps, SFTP, `scp` and sshfs. When the disk does not take the file, the upload fails. In a folder
 mounted from another machine over SFTP, that machine decides when its disk has it. What a command in the
-shell writes is not waited for: the system puts it on the disk within about half a minute.
+shell writes is not waited for: the system puts it on the disk within about half a minute. `unzip`, `tar`,
+`gzip` and `gunzip` do wait for the files they write themselves, not for what they send through a redirect, so
+the archive can be removed once they have succeeded. On a spinning disk that takes up to a tenth of a second
+for each file.
 
 ## Frozen files
 
@@ -358,6 +363,11 @@ machine. Both are mirrors: their files are the other side's files, and nothing i
 in EiN. A file in a mirror cannot have children, so EiN makes no thumbnails, reads no dates and
 finds no faces in them, and changes in an `sftp` mount start no pipelines at all. With the Archive, to
 bring files from a mount into the archive, copy them into staging.
+
+A file you move into or out of a mount is copied, and the original goes only once the disk itself has the
+copy, so a power cut on the way does not take both. When the disk does not take the copy, the move fails and
+the original stays where it was. Many small files therefore take longer to move than to copy: on a hard disk
+some 25 seconds for a thousand. In an `sftp` mount, the other machine decides when its disk has the copy.
 
 When the other side is away, as when a disk was taken out, a folder was removed or a machine is turned
 off, the mount is listed as an empty folder. Everything beside it shows as before, and opening the

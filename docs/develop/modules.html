@@ -825,6 +825,10 @@ family tree draws with it, and so does the Automation module&#39;s graph.</p>
 <p>A graph of cards joined by wires, as the automation editor and the map of the pipelines draw it, is
 <code>useGraphView</code> in <code>@ein/ui/hooks</code> with <code>GraphCanvas</code>, <code>GraphCard</code> and <code>GraphWire</code> in
 <code>@ein/ui/components</code>; <code>placeNodes</code> in <code>@ein/api</code> places the cards left to right as their wires go.</p>
+<p>Cards may be of any size and stand anywhere, as on a board of notes and pictures. A <code>GraphCard</code>
+without a <code>title</code> is a frame alone, which its children fill. To join such cards, <code>lineBetween</code> in
+<code>@ein/ui/lib</code> answers the straight line from the edge of one to the edge of the other; <code>GraphWire</code>
+draws it, with <code>linePath</code> of it as <code>d</code> and, for a line with a direction, <code>arrowHead</code> of it as <code>heads</code>.</p>
 <h3 id="a-web-worker-for-a-page">A Web Worker for a page<a class="anchor" href="#a-web-worker-for-a-page" aria-label="Link to this section"></a></h3>
 <p>Work that would stall the page, such as a solver, a decoder or a program compiled to WebAssembly,
 runs in a Web Worker. Name the worker and its script in <code>mod.json</code>

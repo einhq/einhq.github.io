@@ -202,11 +202,12 @@ restore-check --apply --to /home/helen/staging/files/inbox/restored
 ```
 
 - **Stored files without a node** came after the dump, or were left behind by a fault before it. With `--apply` they are put in the folder of `--to`, which is made for the owner of the folder it is in. EiN no longer knows what they were called or where they were, so each is named by the day it came and its id. In the example they come to Helen's [staging](../archive/importing.md), to be sorted again. A camera's RAW file may get the name of a TIFF: give it its own ending, such as `.CR2`, and run [`file-sync`](../reference/commands-core.md#file-sync) on it. The pieces of an upload that was cut short come too, as files that do not open or stop early.
-- **Files without their bytes** were deleted after the dump, and the older database still lists them. They are named, and nothing is done to them: delete them again, or bring the files back from another backup.
+- **Files on another tier than recorded** were moved between the `safe` and the `volatile` [tier](../concepts/files.md#move-files-to-another-tier) after the dump. Their bytes are compared with the recorded hash, and with `--apply` EiN records the tier they are on. They stay where they are, but for a frozen version of another file with no tier recorded, which is moved to `safe`.
+- **Files without their bytes** were deleted after the dump, and the older database still lists them. One moved to the `db` tier after the dump is among them too: its bytes went into the newer database, so only another backup has them. They are named, and nothing is done to them: delete them again, or bring the files back from another backup.
 - **Files with other bytes than recorded** were written after the dump, or are recorded as empty while their content is there. With `--apply`, EiN records what they hold now.
 - **Damaged files** have another length than recorded and are no newer than their record. They are named and left as they are, and so is the record, which tells a good copy from a bad one.
 
-Files written in the last ten minutes are left for the next run. It can be stopped and run again. Paths under `/var/spool/uploads` are pieces of uploads that have ended since, and nothing to mind.
+Files written in the last ten minutes are left for the next run. It can be stopped and run again. Paths under `/var/spool/uploads` are pieces of uploads that have ended since, and nothing to mind. Nor are missing ones marked `(volatile)` under `/var`, which are EiN's caches and logs.
 
 Files in a trash are not looked at. What was in the trash at the time of the dump is there again, also what someone took out of it since, so look through your [trash](../guide/profile.md) before you empty it. EiN empties it by itself only after the usual 30 days, counted from the restore.
 

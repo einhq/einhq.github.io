@@ -5213,7 +5213,7 @@ repairs skip core/hidden</code></pre></div>
 </tbody></table>
 </div>
 <h3 id="restore-check"><code>restore-check</code><a class="anchor" href="#restore-check" aria-label="Link to this section"></a></h3>
-<p>After a restore of the database onto files of a later moment: find the stored files that have no node, the files whose bytes are gone or damaged, and those written since.</p>
+<p>After a restore of the database onto files of a later moment: find the stored files that have no node, the files whose bytes are on another storage tier, gone or damaged, and those written since.</p>
 <p><small>administrators only · reads only</small></p>
 <div class="code"><pre tabindex="0"><code>restore-check [--apply] [--to=&lt;path&gt;] [-v]</code></pre></div>
 <div class="table-scroll" role="region" tabindex="0"><table>
@@ -5225,7 +5225,7 @@ repairs skip core/hidden</code></pre></div>
 </thead>
 <tbody><tr>
 <td><code>--apply</code></td>
-<td>Put the files without a node in the folder of <code>--to</code>, and record what the ones written since hold (default is a dry run)</td>
+<td>Put the files without a node in the folder of <code>--to</code>, and record what the ones written since hold and where the moved ones are (default is a dry run)</td>
 </tr>
 <tr>
 <td><code>--to=&lt;path&gt;</code></td>
@@ -5239,7 +5239,7 @@ repairs skip core/hidden</code></pre></div>
 </div>
 <div class="code" data-lang="bash"><pre tabindex="0"><code>restore-check
 restore-check --apply --to /home/helen/staging/files/inbox/restored</code></pre></div>
-<p>With <code>JSON_OUTPUT=1</code>: how many files it looked at, the paths of those whose bytes are gone, damaged or written since, and how many stored files have no node. Those are named by the day they came and their id, since their names went with the database. A file in a trash is not looked at.</p>
+<p>With <code>JSON_OUTPUT=1</code>: how many files it looked at, the paths of those whose bytes are on the other of the safe and the volatile tier, gone, damaged or written since, and how many stored files have no node. Those are named by the day they came and their id, since their names went with the database. A file in a trash is not looked at.</p>
 <h3 id="rev"><code>rev</code><a class="anchor" href="#rev" aria-label="Link to this section"></a></h3>
 <p>Reverse lines character-wise.</p>
 <p><small>reads only</small></p>

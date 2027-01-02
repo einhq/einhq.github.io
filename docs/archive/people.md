@@ -154,7 +154,7 @@ Recognition often splits one person into a large group and a few small ones. To 
 4. Press **Merge**. The other entries are removed, and their faces are marked as decided by a human, so no later pass undoes it.
 5. Name the person that is left, from its card or its review.
 
-The Web UI merges only unidentified people. To fold one named person into another, for example a second Ruby made by a typo, use `person-merge` in the [terminal](../shell/terminal.md): faces, voices, events, relations, homes, measurements, comments, files and every other link move to the person you keep, and the other is removed. Their cover moves too when the person you keep has none. Links in folders you cannot open follow too: they are counted in the answer, which does not say where they are. What lies in a [trash](../guide/profile.md#the-trash) follows as well, so a photo or folder restored later names the person you kept. `--dry-run` shows what would move without changing anything.
+The Web UI merges only unidentified people. To fold one named person into another, for example a second Ruby made by a typo, use `person-merge` in the [terminal](../shell/terminal.md): faces, voices, events, relations, homes, measurements, comments, files and every other link move to the person you keep, and the other is removed. Their cover moves too when the person you keep has none. Links, faces and voices in folders you cannot open follow too: they are counted in the answer, which does not say where they are. What lies in a [trash](../guide/profile.md#the-trash) follows as well, so a photo or folder restored later names the person you kept. `--dry-run` shows what would move without changing anything.
 
 ```bash
 # in EiN's terminal
@@ -164,7 +164,7 @@ person-merge /archive/people/Ruby_Wrenfeld /archive/people/Ruby_Wrenfield
 
 A person has one home at each place. When both have lived at the same one and their dates differ, the merge is refused and names it: correct the dates with `person-set-home --update`, or pass `--force` to go by those of the person you keep. The merge is refused in the same way, before anything has moved, when you may not write in the folder something would go to. What you may not read, such as somebody's private comment, moves too, but is not counted. What both measured under the same name, such as `weight`, stays two series: the one that moves becomes `weight-2`.
 
-The last path is the person who stays. Faces in photos taken before that person was born stay on the other, which is then kept; `--before-birth` moves them too. Such a face in a trash, or in a photo you cannot open, does not keep the other person: without `--before-birth` it is left without a name. `person-check /archive/people` lists the faces already on someone in a photo taken before their birth. See [`person-merge`](commands.md#person-merge) in the command reference.
+The last path is the person who stays. Faces in photos taken before that person was born stay on the other, which is then kept; `--before-birth` moves them too. That goes for faces you cannot see as well, and the answer says how many there are. Such a face on a photo in a trash does not keep the other person: without `--before-birth` it is left without a name. `person-check /archive/people` lists the faces already on someone in a photo taken before their birth. See [`person-merge`](commands.md#person-merge) in the command reference.
 
 ## Say what is not a person
 

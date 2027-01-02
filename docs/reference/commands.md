@@ -200,7 +200,7 @@ A command of a family, such as `mod-install` or `user-passwd`, can be typed as t
 | [renditions](commands-core.md#renditions) | The renditions made of every picture, video and recording, by role, from /etc/renditions.yaml. |
 | [repairs](commands-core.md#repairs) | List what mends data an earlier release stored wrong, which EiN runs by itself once after an update, run one now, or leave one be. |
 | [resolve-id](commands-core.md#resolve-id) | Resolve node ID to path. |
-| [restore-check](commands-core.md#restore-check) | After a restore of the database onto files of a later moment: find the stored files that have no node, the files whose bytes are gone or damaged, and those written since. |
+| [restore-check](commands-core.md#restore-check) | After a restore of the database onto files of a later moment: find the stored files that have no node, the files whose bytes are on another storage tier, gone or damaged, and those written since. |
 | [rev](commands-core.md#rev) | Reverse lines character-wise. |
 | [rm](commands-core.md#rm) | Remove (delete) files or directories. |
 | [rmdir](commands-core.md#rmdir) | Remove empty directories. |

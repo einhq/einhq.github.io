@@ -501,6 +501,11 @@ A graph of cards joined by wires, as the automation editor and the map of the pi
 `useGraphView` in `@ein/ui/hooks` with `GraphCanvas`, `GraphCard` and `GraphWire` in
 `@ein/ui/components`; `placeNodes` in `@ein/api` places the cards left to right as their wires go.
 
+Cards may be of any size and stand anywhere, as on a board of notes and pictures. A `GraphCard`
+without a `title` is a frame alone, which its children fill. To join such cards, `lineBetween` in
+`@ein/ui/lib` answers the straight line from the edge of one to the edge of the other; `GraphWire`
+draws it, with `linePath` of it as `d` and, for a line with a direction, `arrowHead` of it as `heads`.
+
 ### A Web Worker for a page
 
 Work that would stall the page, such as a solver, a decoder or a program compiled to WebAssembly,

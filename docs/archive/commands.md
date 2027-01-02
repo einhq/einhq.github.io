@@ -2752,7 +2752,7 @@ person-merge [--dry-run] [--force] [--before-birth] [--verbose] <src...> <dst>
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `--dry-run`      | report what would move without changing anything.                                                                                                                                   |
 | `--force`        | merge even if a source has what the destination cannot take (children this cannot move, a home it has with other dates, a folder you may not write in), which goes with the source. |
-| `--before-birth` | move faces from photos taken before the destination was born too; without it they stay on the source, and one in a trash or out of your reach is left without a person.             |
+| `--before-birth` | move faces from photos taken before the destination was born too; without it they stay on the source, also those you cannot see, and one in a trash is left without a person.       |
 | `--verbose`      | print detail.                                                                                                                                                                       |
 
 ```bash

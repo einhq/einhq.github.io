@@ -3430,7 +3430,7 @@ resolve-id <id>
 
 ### `restore-check`
 
-After a restore of the database onto files of a later moment: find the stored files that have no node, the files whose bytes are gone or damaged, and those written since.
+After a restore of the database onto files of a later moment: find the stored files that have no node, the files whose bytes are on another storage tier, gone or damaged, and those written since.
 
 <small>administrators only · reads only</small>
 
@@ -3440,7 +3440,7 @@ restore-check [--apply] [--to=<path>] [-v]
 
 | Option | What it does |
 | --- | --- |
-| `--apply` | Put the files without a node in the folder of `--to`, and record what the ones written since hold (default is a dry run) |
+| `--apply` | Put the files without a node in the folder of `--to`, and record what the ones written since hold and where the moved ones are (default is a dry run) |
 | `--to=<path>` | With `--apply`, the folder for the files without a node, made for the owner of the folder it is in when it is not there. |
 | `-v` | Name each stored file without a node too. |
 
@@ -3449,7 +3449,7 @@ restore-check
 restore-check --apply --to /home/helen/staging/files/inbox/restored
 ```
 
-With `JSON_OUTPUT=1`: how many files it looked at, the paths of those whose bytes are gone, damaged or written since, and how many stored files have no node. Those are named by the day they came and their id, since their names went with the database. A file in a trash is not looked at.
+With `JSON_OUTPUT=1`: how many files it looked at, the paths of those whose bytes are on the other of the safe and the volatile tier, gone, damaged or written since, and how many stored files have no node. Those are named by the day they came and their id, since their names went with the database. A file in a trash is not looked at.
 
 ### `rev`
 
